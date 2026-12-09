@@ -11,4 +11,6 @@
 | [figure_paths.py](figure_paths.py) · [figure_qa.py](figure_qa.py) | 统一 300 dpi 栅格存储，核查字体、排版与图元碰撞 |
 | [plot_style.py](plot_style.py) · [playback_style.py](playback_style.py) | 科研图与场景回放的字体、配色、道路和坐标样式 |
 
-重绘可通过 `FITWMAMS_FIGURE_AUDIT_SCRIPTS` 指定已有的 nature-figure 审计脚本目录。实验入口随阶段源码维护。[数据预处理](../process_dataset/README.md) · [Flow](../normalizing_flow/README.md) · [Diffusion](../diffusion/README.md) · [交通世界](../hierarchical_world_model/README.md) · [ADS](../ads/README.md)
+重绘可通过 `FITWMAMS_FIGURE_AUDIT_SCRIPTS` 指定已有的 nature-figure 审计脚本目录，通过 `FITWMAMS_FONT_DIR` 指定 Times New Roman 字体目录。实验入口随阶段源码维护。[数据预处理](../process_dataset/README.md) · [Flow](../normalizing_flow/README.md) · [Diffusion](../diffusion/README.md) · [交通世界](../hierarchical_world_model/README.md) · [ADS](../ads/README.md)
+
+目录、脚本命名和工程清理约定见[编码规范](../doc/style.md)。

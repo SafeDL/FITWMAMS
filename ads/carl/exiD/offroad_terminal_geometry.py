@@ -1,4 +1,4 @@
-"""Classify every frozen off-road endpoint using its terminal ego footprint."""
+"""Classify exiD CaRL off-road endpoints using the terminal ego footprint."""
 
 import argparse
 from concurrent.futures import ProcessPoolExecutor
@@ -135,7 +135,6 @@ def reusable_geometry(output, arm):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("dataset", choices=("exiD",))
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--shards", type=int, default=2)
     args = parser.parse_args()

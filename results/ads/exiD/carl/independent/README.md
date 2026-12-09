@@ -36,3 +36,5 @@
 按原始地图标注，录像中 2,323 个窗存在人类车身压线或应急道重叠。Base 与纯权重修复在这些窗内分别出现 1,318 和 1,288 次越界。在实测车身始终位于走廊内的 21,380 个窗中，两臂越界由 1,367 降为 1,101 次。分层反映该录像窗的实测背景，ADS 首帧越界位置需结合其闭环几何判断。[地图分层](offroad_map_context_summary.csv) · [越界逐例标注](offroad_recorded_map_context.csv)
 
 三臂共核验 11,087 个越界终点的首个越界车框。在 Base 的 895 个生成长尾越界终点中，652 个与应急道标签重叠，241 个为车身触边且车心离走廊不超过 0.25 m，2 个为无标签重叠的车心驶离。纯权重臂的对应计数为 531、196 和 0。综合违规仍使用原先的严格车框定义。[终点车框几何](offroad_terminal_geometry.csv) · [按地图标签汇总](offroad_terminal_geometry_summary.csv)
+
+在项目根目录运行 `python -m ads.carl.exiD.offroad_terminal_geometry`，用冻结策略重放首个越界车框并复核上述分类。

@@ -120,7 +120,7 @@ python hierarchical_world_model/highD/verify_contextual_traffic_response.py
 python hierarchical_world_model/highD/plot_contextual_traffic_response.py
 ```
 
-执行协议、参数、源码及资产哈希见 [execution_identity.json](execution_identity.json)，原启动源码逐文件归档于 [execution_source_snapshot.zip](execution_source_snapshot.zip)，资产前后检查见 [asset_verification.json](asset_verification.json)。恢复只接纳同协议及源码身份的已完成受控任务，不发布模型。核查时修复了一处恢复入口的 JSON 列表／元组比较问题，原启动身份未覆写；[兼容记录](resume_compatibility.json)核实仅恢复校验函数变化，全部执行与指标函数、协议及资产不变。恢复核查复用了全部 147 份受控配对记录，新增积分为 0，记录修改时间不变。49 项已完成任务的进度指标与正式 CSV 逐字节等价，只保留正式表和逐例轨迹。highD 源文件只读，去重后内容 SHA256 不变。
+原执行协议和资产指纹以冻结清单为准。读取历史结果时，`--stage existing` 回读已保存的轨迹。复跑受控执行时使用原始源码快照。独立复核覆盖 147 份受控配对记录。[执行身份](execution_identity.json) · [源码快照](execution_source_snapshot.zip) · [资产核对](asset_verification.json)
 
 原执行时43项相关测试通过。[执行后独立回读](validation.json)核查 294 次起点与步数、294 项自然／干预公共前缀、756 项模式间参考及随机数组、882 项指标重算、379 个既有输入文件，以及全部 4 张 PNG；固定资产 10 项未变。渲染核查使用实际输出的字体、字形尺寸和面板几何；源码静态检查不跟踪共享绘图帮助函数，相关结果与解释见 `../figures/figure_contract.json` 的 `source_validation_scope` 字段。
 

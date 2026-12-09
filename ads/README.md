@@ -7,20 +7,25 @@
 | Flow-Planner | [通用策略](flow_planner/policy.py) · [rounD](flow_planner/rounD/) | [rounD](../results/ads/rounD/flow_planner/) |
 | VectorPlanner | [inD 准入](vector_planner/inD/admission.py) · [等预算搜索](vector_planner/inD/search.py) · [开发复核](vector_planner/inD/development.py) | [inD 独立结果](../results/ads/inD/README.md) |
 
-`common/` 负责观测、Policy 推理和 25 Hz HighwayEnv 物理执行。`search/` 负责成本感知提议、预算流水、同条件示范复验和搜索对照。`comparison/` 汇总各域的独立配对安全评价。训练和开发阶段隔离固定面板的场景根及外生实现。主指标为碰撞或越界构成的综合违规，分列碰撞、越界、消除、新增与共同安全窗进度。highD 主表单列纯训练权重与叠加制动规则的部署。[方法和冻结结果](../results/ads/dataset_comparison/README.md)
+`common/` 提供观测、动作接口和 25 Hz HighwayEnv 执行。`search/` 负责风险提议、费用账本与同条件复验。各策略目录保存动作或轨迹的执行对齐训练，`comparison/` 复核冻结独立面板的配对结果。综合违规按碰撞或越界计数，同例分列消除、新增和共同安全窗进度。highD 将纯权重与前车制动保持归因分开报告。[方法总览](../doc/algorithm_design.md) · [四域配对结果](../results/ads/dataset_comparison/README.md)
 
-在项目根激活 `tread`。现用入口如下。
+在项目根目录的 `tread` 环境运行下列命令，项目主种子为 `20260926`。
 
 ```bash
 python -m ads.comparison.execution_matrix
-python -m ads.comparison.highD.plot_search_and_repair
-python -m ads.carl.exiD.highway_search --help
-python -m ads.carl.exiD.highway_evaluation --help
-python -m ads.vector_planner.inD.admission --help
-python -m ads.flow_planner.rounD.independent_evaluate --help
+python -m ads.comparison.search_comparison
+python -m ads.comparison.frozen_safety
 ```
 
-ADS 主种子为 `20260926`。公共官方模型随策略保存。各数据集的权重、材料、预算和配对轨迹存于 `results/ads/<dataset>/<planner>/`。[结果索引](../results/README.md) · [外部工作区](../external_resources/nuplan_workspace/README.md)
+若需重建 `tread` 环境依赖（对应 [requirements.txt](requirements.txt)）：
+
+```bash
+pip install -r ads/requirements.txt
+pip install --no-deps mmengine==0.10.7
+pip install --no-deps -e external_resources/upstream_code/nuplan-devkit
+```
+
+各策略的开发、修复与独立协议随数据集结果保存。原生 nuPlan 的保持数据与来源另见数据协议。[结果索引](../results/README.md) · [nuPlan 数据协议](../results/ads/nuplan/data_protocol/README.md)
 
 ## CaRL 上游授权说明
 

@@ -1,9 +1,7 @@
 """Render registered four-topology independent safety comparisons."""
 
 import json
-import subprocess
 
-from matplotlib import font_manager
 from matplotlib.colors import LinearSegmentedColormap, TwoSlopeNorm
 import numpy as np
 import pandas as pd

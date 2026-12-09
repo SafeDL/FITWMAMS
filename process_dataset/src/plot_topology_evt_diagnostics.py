@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 from scipy.stats import genpareto
 
-from process_dataset.src.plot_multi_topology_evt import DOMAINS
+from process_dataset.src.plot_cross_topology_evt_calibration import DOMAINS
 from tools.artifact_paths import PROJECT_ROOT
 from tools.figure_qa import save_audited_panels
 from tools.plot_style import (

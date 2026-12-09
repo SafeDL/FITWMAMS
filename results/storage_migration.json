@@ -1514,10 +1514,6 @@
       "destination": "/home/hp/FITWMAMS/results/ads/nuplan/data_protocol/nuplan-v1.1/LICENSE"
     },
     {
-      "source": "/media/hp/DATA/nuplan_workspace/data/nuplan-v1.1/benchmarks",
-      "destination": "/home/hp/FITWMAMS/results/ads/nuplan/data_protocol/nuplan-v1.1/benchmarks"
-    },
-    {
       "source": "/media/hp/DATA/nuplan_workspace/data/nuplan-v1.1/manifests",
       "destination": "/home/hp/FITWMAMS/results/ads/nuplan/data_protocol/nuplan-v1.1/manifests"
     },

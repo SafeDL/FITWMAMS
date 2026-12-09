@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 import torch
 
-from diffusion.src.curved_reference_evidence import MEAN, SINGLE, test_references, validate_pairs, window_seed
+from diffusion.src.curved_reference_evidence import MEAN, test_references, validate_pairs, window_seed
 from diffusion.src.reference_multidraw import roundabout_case_draws, roundabout_residual_draws
 from normalizing_flow.src.curved_conditions import KNOTS, Observations
 from normalizing_flow.src.utils import select_device

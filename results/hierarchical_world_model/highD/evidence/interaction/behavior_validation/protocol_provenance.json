@@ -1,6 +1,0 @@
-{
-  "plan_sha256_before_status_update": "1a267aecd9c5045bbd13b5e125567fdaf3118b50dac2f43f966572323163c88b",
-  "capture_stage": "post-execution archival of the existing protocol; not a claimed pre-execution hash record",
-  "selection_and_execution_freeze": "execution_freeze.json recorded before Test execution",
-  "statistics": "Definitions followed the existing plan; aggregation implementation completed during/after raw execution; not described as preregistered statistical code"
-}

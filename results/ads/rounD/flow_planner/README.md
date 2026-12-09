@@ -6,7 +6,7 @@
 
 独立评价使用 5,000 个长尾、5,000 个常规和 4 段录像的 2,338 个固定窗口。相对官方原版，长尾综合违规由 1,854 降至 1,613，常规由 1,307 降至 1,098。采用实测窗前历史的录像回归由 437 降至 306。[独立终测报告](independent/README.md) · [执行及复核命令](../../../../ads/flow_planner/rounD/README.md)
 
-rounD 的论文正式策略为上述独立评价使用的 `Tail-Repaired`。越界专项按停止规则结项，归因证据用于解释环岛中剩余的规划侵入与跟踪偏差。[正式权重收据](repair/observed_routes/joint_sequence_refit/weights.json) · [论文讨论](../../../../doc/algorithm_design.md#43-round-环岛的综合安全收益与剩余越界) · [越界归因与示范采集结果](offroad_repair/README.md)
+rounD 的论文正式策略为上述独立评价使用的 `Tail-Repaired`。越界专项按停止规则结项，归因证据用于解释环岛中剩余的规划侵入与跟踪偏差。[正式权重收据](repair/observed_routes/joint_sequence_refit/weights.json) · [越界归因与示范采集结果](offroad_repair/README.md)
 
 ## 环岛早期碰撞与慢行审计
 

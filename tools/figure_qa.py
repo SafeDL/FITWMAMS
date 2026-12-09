@@ -11,19 +11,35 @@ from pathlib import Path
 
 from tools.figure_paths import save_research_figure, temporary_geometry_pdf
 
-AUDIT_SCRIPTS = Path(
-    os.environ.get(
-        "FITWMAMS_FIGURE_AUDIT_SCRIPTS",
+def _audit_scripts_dir() -> Path:
+    env_dir = os.environ.get("FITWMAMS_FIGURE_AUDIT_SCRIPTS")
+    if env_dir:
+        return Path(env_dir).expanduser()
+    candidates = (
         Path.home() / ".codex/skills/nature-figure/scripts",
+        Path.home() / ".gemini/config/plugins/mycodexskills/skills/nature-figure/scripts",
     )
-).expanduser()
+    for candidate in candidates:
+        if candidate.is_dir():
+            return candidate
+    return candidates[0]
+
+
+_DEFAULT_AUDIT_SCRIPTS = _audit_scripts_dir()
+AUDIT_SCRIPTS = _DEFAULT_AUDIT_SCRIPTS
 
 
 def audit_script(name):
-    script = AUDIT_SCRIPTS / name
+    if os.environ.get("FITWMAMS_FIGURE_AUDIT_SCRIPTS"):
+        base = _audit_scripts_dir()
+    elif AUDIT_SCRIPTS != _DEFAULT_AUDIT_SCRIPTS:
+        base = Path(AUDIT_SCRIPTS).expanduser()
+    else:
+        base = _audit_scripts_dir()
+    script = base / name
     if not script.is_file():
         raise FileNotFoundError(
-            f"Cannot find {name} in {AUDIT_SCRIPTS}. "
+            f"Cannot find {name} in {base}. "
             "Set FITWMAMS_FIGURE_AUDIT_SCRIPTS to the directory containing the figure auditors."
         )
     return script

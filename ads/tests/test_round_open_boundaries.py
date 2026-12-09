@@ -64,7 +64,7 @@ def test_named_run_isolates_evt_and_application_outputs(monkeypatch):
     monkeypatch.setenv("FITWMAMS_ROUND_RUN", "independent")
     subprocess.run([sys.executable, "-c", """
 from tools.artifact_paths import PROJECT_ROOT
-from process_dataset.src import calibrate_multi_topology_evt as evt
+from process_dataset.src import calibrate_topology_evt as evt
 from process_dataset.rounD import events
 from process_dataset.rounD import config as paths
 from ads.flow_planner.rounD import gate_a_panel

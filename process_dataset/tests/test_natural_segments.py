@@ -7,14 +7,14 @@ import pandas as pd
 import pytest
 import yaml
 
-from process_dataset.highD.extract_highd_natural_segments import (
+from process_dataset.highD.extract_natural_segments import (
     DEFAULT_CONFIG_PATH as EXTRACT_CONFIG,
 )
 from process_dataset.highD.fit_evt import DEFAULT_CONFIG_PATH as EVT_CONFIG
-from process_dataset.highD.play_highd_natural_events import (
+from process_dataset.highD.render_natural_event_playbacks import (
     DEFAULT_CONFIG_PATH as PLAYBACK_CONFIG,
 )
-from process_dataset.highD.prepare_highd_sequences import CONFIG as SEQUENCE_CONFIG
+from process_dataset.highD.prepare_sequences import CONFIG as SEQUENCE_CONFIG
 from process_dataset.src.natural_segments import (
     NaturalSegmentOptions,
     _audit_lateral_events,

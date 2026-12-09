@@ -72,7 +72,12 @@ def _register_times_new_roman() -> None:
     """Register genuine Times New Roman font files when available."""
     from matplotlib import font_manager
 
-    font_dir = Path.home() / ".local/share/fonts/MicrosoftTimesNewRoman"
+    env_dir = os.environ.get("FITWMAMS_FONT_DIR")
+    font_dir = (
+        Path(env_dir).expanduser()
+        if env_dir
+        else Path.home() / ".local/share/fonts/MicrosoftTimesNewRoman"
+    )
     if font_dir.is_dir():
         for path in font_dir.glob("*.TTF"):
             font_manager.fontManager.addfont(str(path))
