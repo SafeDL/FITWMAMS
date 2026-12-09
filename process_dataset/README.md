@@ -5,8 +5,8 @@
 | 数据集 | 预处理入口 | 数据集特有内容 |
 | --- | --- | --- |
 | highD | [配置](highD/config.yaml) 和下列 highD 脚本 | 高速直道的行驶方向、换道窗口和六个邻车槽位 |
-| exiD | `python -m process_dataset.scripts.calibrate_multi_topology_evt exiD` | [93 段录像、60 m 邻域](exiD/config.yaml)，用 [Lanelet2 车道连通关系](exiD/carriageways.py)排除对面分隔车道上的来车 |
-| inD | `python -m process_dataset.scripts.calibrate_multi_topology_evt inD` | [33 段录像、30 m 邻域](inD/config.yaml)，与 exiD 共用机动车窗口提取和整录像留出标定 |
+| exiD | `python -m process_dataset.src.calibrate_multi_topology_evt exiD` | [93 段录像、60 m 邻域](exiD/config.yaml)，用 [Lanelet2 车道连通关系](exiD/carriageways.py)排除对面分隔车道上的来车 |
+| inD | `python -m process_dataset.src.calibrate_multi_topology_evt inD` | [33 段录像、30 m 邻域](inD/config.yaml)，与 exiD 共用机动车窗口提取和整录像留出标定 |
 | rounD | `python -m process_dataset.rounD.events` | 从 Neuweiler 的 22 段录像抽取入环、环内、出环窗口，保存路由、参与车辆及其实测帧和进出场时段。[窗口提取](rounD/events.py) · [地图与路由](rounD/road.py) |
 
 inD 和 exiD 共用 Lanelet2 槽位实现。`python -m process_dataset.src.curved_slots inD` 构建 inD 槽位，`python -m normalizing_flow.exiD --help` 显示 exiD 的 Flow 训练参数。各阶段读取所选数据集的配置并写入本域结果目录。[交通世界](../hierarchical_world_model/README.md)
@@ -52,7 +52,7 @@ python process_dataset/highD/audit_highd_data_usage.py
 
 ## 整录像跨拓扑标定
 
-`python -m process_dataset.scripts.calibrate_multi_topology_evt exiD` 与 `inD` 读取两套数据的原生 25 Hz 机动车观测。按地点随机划分整录像，每个地点均有留出录像。exiD 使用 Lanelet2 车道关系排除已知位于分隔车道网络的反向来车。`summary` 汇合这两套标定、rounD 回归及 highD 冻结校准，报告五档超越概率和逐录像聚类区间。[标定汇总](../results/evt/dataset_comparison/calibration.csv) · [源交互构成](../results/evt/dataset_comparison/interaction_counts.csv)
+`python -m process_dataset.src.calibrate_multi_topology_evt exiD` 与 `inD` 读取两套数据的原生 25 Hz 机动车观测。按地点随机划分整录像，每个地点均有留出录像。exiD 使用 Lanelet2 车道关系排除已知位于分隔车道网络的反向来车。`summary` 汇合这两套标定、rounD 回归及 highD 冻结校准，报告五档超越概率和逐录像聚类区间。[标定汇总](../results/evt/dataset_comparison/calibration.csv) · [源交互构成](../results/evt/dataset_comparison/interaction_counts.csv)
 
 exiD、rounD 和 inD 的标定表均写入各自结果目录的 `evt/`。rounD 根据录像划分、窗口编号和路由定位片段，[录像与窗口清单](../results/evt/rounD/recording_inputs.json) 汇总窗口数、尾部保留和地图对齐率。预处理只为录像划分协议计算一次地图哈希。发布结果中已有的原始录像身份记录随原实验保留。
 
@@ -61,6 +61,6 @@ exiD、rounD 和 inD 的标定表均写入各自结果目录的 `evt/`。rounD �
 - [results/evt/](../results/evt/highD/README.md)：片段与风险数据、EVT 模型、事件清单、诊断图及原始轨迹 GIF。
 - [natural_dataset/highD/prepared/](../natural_dataset/highD/prepared/README.md)：供各组件共用的 highD 场景条件、时序缓存及驾驶行为数据。
 
-四域标定总图由 [plot_multi_topology_evt.py](scripts/plot_multi_topology_evt.py) 生成。运行 `python -m process_dataset.scripts.plot_evt_by_topology` 复现各域的留出尾生存曲线和逐录像超越率，以及三个曲域的超额 Q–Q、平均超额和阈值稳定性图。[EVT 图件](../figures/evt/)
+四域标定总图由 [plot_multi_topology_evt.py](src/plot_multi_topology_evt.py) 生成。运行 `python -m process_dataset.src.plot_evt_by_topology` 复现各域的留出尾生存曲线和逐录像超越率，以及三个曲域的超额 Q–Q、平均超额和阈值稳定性图。[EVT 图件](../figures/evt/)
 
 验证代码：`pytest -q process_dataset/tests`。

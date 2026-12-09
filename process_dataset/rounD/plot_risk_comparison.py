@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 
 from process_dataset.rounD.risk_comparison import METHODS, OUTPUT, SOURCE
-from process_dataset.scripts.plot_multi_topology_evt import plot_exceedance_rates
+from process_dataset.src.plot_multi_topology_evt import plot_exceedance_rates
 from tools.figure_paths import save_research_figure
 from tools.figure_qa import audit_manuscript_render, require_panel_alignment
 from tools.plot_style import GENERATED_COLOR, REAL_COLOR, REFERENCE_COLOR, get_pyplot, style_axes

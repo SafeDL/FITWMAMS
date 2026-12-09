@@ -1,6 +1,6 @@
 # 数据目录
 
-nuPlan 数据按版本集中保存；评测场景清单、训练输入与核验记录都跟随该版本管理。原始日志、地图、保持材料及划分核验记录保留；正式结果位于 `exp/`。
+nuPlan 数据按版本集中保存；评测场景清单、训练输入与核验记录都跟随该版本管理。原始日志、地图、保持材料及划分核验记录保留，用于支持 `highD` `Diffusion-Planner` 的保持特征与数据协议核验（纯原生 `nuPlan` 闭环仿真评测已退出）。
 
 ```text
  data/
@@ -26,7 +26,7 @@ nuPlan 数据按版本集中保存；评测场景清单、训练输入与核验�
 
 三份配置复制自 Diffusion Planner 作者发布的配置，内容保持不变；正式实验还在各自输出目录保存当次快照。Test14 与 Test14-hard 使用同一份测试数据库，通过场景筛选区分。实际完成数量由仿真报告确认。
 
-`trainval/` 沿用 nuPlan 的目录命名，本工作区其中仅存放完整验证日志。`run_closed_loop.sh` 根据 `SCENARIO_SPLIT` 自动选择对应日志目录、场景构建器和共享配置。
+`trainval/` 沿用 nuPlan 的目录命名，本目录其中仅存放完整验证日志。
 
 本次测试数据已逐个核对 1,349 个数据库的文件集合、大小及 ZIP CRC32，并记录 SHA256、检查必要 SQLite 表。解压后的全部数据库和 LICENSE 保留，重复 ZIP 已删除。[测试数据核验](nuplan-v1.1/manifests/test_verification.json)
 
@@ -56,9 +56,9 @@ highD 原始数据和共享 Train／Val／Test 数据继续在 FITWMAMS 工程�
 
 | 数据 | 当前位置 |
 | --- | --- |
-| highD 原始录像表格 | `/home/hp/FITWMAMS/highD_dataset/` |
-| 场景条件、真实时序、驾驶行为数据 | `/home/hp/FITWMAMS/results/highd_shared_training_data/` |
-| highD 策略修复材料与评价证据 | `/home/hp/FITWMAMS/results/ads/` 所属实验 |
+| highD 原始录像表格 | `natural_dataset/highD/data/` |
+| 场景条件、真实时序、驾驶行为数据 | `natural_dataset/highD/prepared/` |
+| highD 策略修复材料与评价证据 | `results/ads/highD/` |
 
 共享数据包含 Train 72,771、Val 13,133、Test 10,151 个片段。详情见 [highD 数据说明](../../../../natural_dataset/highD/prepared/README.md)。
 

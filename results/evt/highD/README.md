@@ -21,4 +21,4 @@ EVT 在全部 96,055 个自然驾驶片段上统一拟合和筛选，得到 2,96
 
 ## 四数据集整录像留出校准
 
-[校准主表](../dataset_comparison/calibration.csv) 汇总 highD、exiD、rounD 和 inD 在五档目标超越概率上的观测率与按录像重采样的区间。[交互构成](../dataset_comparison/interaction_counts.csv) 给出各域的窗口数和尾部窗口数。使用 `python -m process_dataset.scripts.calibrate_multi_topology_evt summary` 从已有各域结果重算这两张表。
+[校准主表](../dataset_comparison/calibration.csv) 汇总 highD、exiD、rounD 和 inD 在五档目标超越概率上的观测率与按录像重采样的区间。[交互构成](../dataset_comparison/interaction_counts.csv) 给出各域的窗口数和尾部窗口数。使用 `python -m process_dataset.src.calibrate_multi_topology_evt summary` 从已有各域结果重算这两张表。

@@ -25,8 +25,8 @@ python -m ads.comparison.plot_safety
 python -m ads.comparison.plot_equal_budget_search
 python -m ads.comparison.highD.plot_search_and_repair
 python -m ads.flow_planner.rounD.independent_artifacts --render
-python -m process_dataset.scripts.plot_multi_topology_evt
-python -m process_dataset.scripts.plot_evt_by_topology
+python -m process_dataset.src.plot_multi_topology_evt
+python -m process_dataset.src.plot_evt_by_topology
 python -m process_dataset.rounD.plot_risk_comparison
 python -m normalizing_flow.src.plot_distribution_evidence
 python -m diffusion.src.plot_reference_evidence

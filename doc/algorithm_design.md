@@ -145,4 +145,4 @@ inD 的两条微调臂使用同容量的制动、保速与道路修正专家。�
 3. **300 dpi 静态科研统计图与图注数值包：** `figures/ads/highD/equal_cost_failure_search.png`、`figures/ads/highD/independent_safety_repair.png`、[源数据](../results/ads/highD/evaluation/figure_evidence/source_data/)和[图注](../results/ads/highD/evaluation/figure_evidence/figure_contract.json)（由 `ads/comparison/highD/plot_search_and_repair.py` 只读生成）；
 4. **32 组实际保存物理轨迹的配对回放 GIF 与逐帧物理 CSV：** Diffusion Planner 16 组（`figures/ads/highD/diffusion_planner/corner_cases/`、`results/ads/highD/diffusion_planner/repair/paper_evidence/`）与 CaRL 16 组（`figures/ads/highD/carl/corner_cases/`、`results/ads/highD/carl/repair/independent/paper_evidence/`），按预设输入情境与四类结局（全窗修复、双方安全保持、持续失效、新增回归反例）取字典序首例。
 
-读取冻结协议和逐例报告时，按现行路径表定位项目内的模型、训练材料和历史执行证据。nuPlan 原生地图、日志、保持特征与仿真回放位于外盘，评测脚本与结果表保存在项目内。[路径解析](../tools/artifact_paths.py) · [路径表](../results/storage_migration.json)
+读取冻结协议和逐例报告时，按现行路径表定位项目内的模型、训练材料和历史执行证据。nuPlan 原生地图、日志与保持特征位于外盘及数据协议目录，纯原生 nuPlan 闭环仿真评测脚本与结果已从项目退出。[路径解析](../tools/artifact_paths.py) · [路径表](../results/storage_migration.json)
