@@ -594,10 +594,6 @@
       "destination": "/home/hp/FITWMAMS/results/ads/inD/vector_planner/search/prior_exclusions/uniform_2/outcomes.csv"
     },
     {
-      "source": "/home/hp/FITWMAMS/results/ads/nuplan/scenario_selection/preparation/config/scenario_filter/manual_evaluation.yaml",
-      "destination": "/home/hp/FITWMAMS/ads/configs/scenario_filter/manual_evaluation.yaml"
-    },
-    {
       "source": "/home/hp/FITWMAMS/results/ads/repair_consistency",
       "destination": "/home/hp/FITWMAMS/results/ads/highD/evaluation"
     },
