@@ -10,7 +10,7 @@ from ..core.dynamics import HIGHD_INTEGRATION_SPEED_MAX_MPS, KinematicTrafficDyn
 
 MODEL_PATH = (
     Path(__file__).resolve().parents[3]
-    / "results/hierarchical_world_model/model_assets/lane_trajectory.json"
+    / "results/hierarchical_world_model/highD/model_assets/lane_trajectory.json"
 )
 DT = 0.04
 SHAPE_BASIS = (

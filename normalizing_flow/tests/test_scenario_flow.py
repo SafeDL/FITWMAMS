@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import numpy as np
+import pytest
 import torch
 
 from normalizing_flow.src.constraints import (
@@ -13,7 +14,11 @@ from normalizing_flow.src.features import (
     feature_index,
 )
 from normalizing_flow.src.metrics import physical_validity_flags
-from normalizing_flow.src.scenario import DirectScenarioFlow, project_constraint
+from normalizing_flow.src.scenario import (
+    DirectScenarioFlow,
+    project_constraint,
+    project_physical_c0,
+)
 
 
 class _GaussianFlow(torch.nn.Module):
@@ -164,3 +169,77 @@ def test_initial_overlap_checks_npc_pairs() -> None:
     invalid, reasons, _ = physical_validity_flags(c0, slots, dimensions)
     assert invalid.item()
     assert reasons["npc_pair_box_overlap"] == 1
+
+
+def test_oriented_long_trucks_are_detected_and_projected_without_changing_motion():
+    c0 = np.zeros((1, 26), np.float32)
+    c0[:, :2] = (23.345184, -0.114539)
+    mask = np.zeros((1, 6), bool)
+    dims = np.tile([4.8, 1.8], (1, 7, 1)).astype(np.float32)
+    for name, position, velocity, size in (
+        ("right_front", (2.860913, -3.939039), (21.527462, 0.225147), (16.98, 2.5)),
+        ("right_rear", (-11.654087, -3.808035), (18.685223, -0.089593), (12.03, 2.83)),
+    ):
+        slot = SLOT_NAMES.index(name)
+        mask[:, slot] = True
+        offset = feature_index(name, "rel_x_m")
+        c0[:, offset : offset + 2] = position
+        c0[:, offset + 2 : offset + 4] = np.asarray(velocity) - c0[:, :2]
+        dims[:, slot + 1] = size
+    invalid, reasons, _ = physical_validity_flags(c0, mask, dims)
+    assert invalid.item() and reasons["npc_pair_box_overlap"] == 1
+    projected = project_physical_c0(c0, mask, dims)
+    assert not physical_validity_flags(projected, mask, dims)[0].any()
+    changed = np.abs(projected - c0) > 1e-6
+    assert changed.sum() == 1
+    assert changed[0, feature_index("right_rear", "rel_x_m")]
+    assert np.abs(projected - c0).max() < 0.1
+    np.testing.assert_array_equal(project_physical_c0(projected, mask, dims), projected)
+
+
+def test_projection_clears_multiple_pairs_and_preserves_slot_directions():
+    c0 = np.zeros((1, 26), np.float32)
+    c0[:, 0] = 20
+    mask = np.ones((1, 6), bool)
+    dims = np.tile([12.0, 2.5], (1, 7, 1)).astype(np.float32)
+    for name in SLOT_NAMES:
+        c0[:, feature_index(name, "rel_x_m")] = 0.1 if "front" in name else -0.1
+        c0[:, feature_index(name, "rel_y_left_m")] = (
+            3.0 if name.startswith("left") else -3.0 if name.startswith("right") else 0
+        )
+        c0[:, feature_index(name, "rel_vy_left_mps")] = 1.0
+    projected = project_physical_c0(c0, mask, dims)
+    assert not physical_validity_flags(projected, mask, dims)[0].any()
+    for name in SLOT_NAMES:
+        assert (projected[0, feature_index(name, "rel_x_m")] > 0) == ("front" in name)
+
+
+def test_road_projection_uses_rotated_footprints_and_rechecks_collisions():
+    from hierarchical_world_model.src.scene_geometry import (
+        SceneGeometry,
+        initial_state_geometry,
+    )
+    from normalizing_flow.src.features import initial_states_from_c0
+
+    c0 = np.zeros((1, 26), np.float32)
+    c0[:, 0] = 20
+    mask = np.zeros((1, 6), bool)
+    mask[:, 4:] = True
+    for name, x in (("right_front", 3), ("right_rear", -3)):
+        c0[:, feature_index(name, "rel_x_m")] = x
+        c0[:, feature_index(name, "rel_y_left_m")] = -5.5
+        c0[:, feature_index(name, "rel_vy_left_mps")] = 0.2
+    dims = np.tile([16.0, 2.5], (1, 7, 1)).astype(np.float32)
+    fixed = project_physical_c0(c0, mask, dims, road_lateral_bounds=(-6, 6))
+    geometry = SceneGeometry.straight_template(
+        lane_centers_y=np.array([-4, 0, 4]), lane_widths=4
+    )
+    valid = np.column_stack((np.ones(1, bool), mask))
+    assert not initial_state_geometry(
+        initial_states_from_c0(fixed, mask), valid, dims, geometry
+    ).any()
+    np.testing.assert_array_equal(
+        project_physical_c0(fixed, mask, dims, road_lateral_bounds=(-6, 6)), fixed
+    )
+    with pytest.raises(ValueError, match="cannot fit"):
+        project_physical_c0(c0, mask, dims, road_lateral_bounds=(-0.5, 0.5))

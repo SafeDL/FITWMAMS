@@ -1,0 +1,48 @@
+{
+  "rendered": {
+    "fonts": {
+      "families": [
+        "TimesNewRomanPS-BoldMT",
+        "TimesNewRomanPSMT"
+      ],
+      "all_times_new_roman": true
+    },
+    "text": {
+      "pdf": "/tmp/figure_geometry_j9hr8ejj/geometry.pdf",
+      "auditable": true,
+      "minimum_required_pt": 5.0,
+      "minimum_found_pt": 7.2,
+      "text_run_count": 28,
+      "below_minimum_count": 0,
+      "below_minimum": [],
+      "warnings": []
+    },
+    "collisions": {
+      "pdf": "/tmp/figure_geometry_j9hr8ejj/geometry.pdf",
+      "auditable": true,
+      "verdict": "PASS",
+      "page_count": 1,
+      "visible_text_box_count": 174,
+      "text_trace_count": 174,
+      "stroke_path_count": 28,
+      "filled_region_count": 6,
+      "image_region_count": 2,
+      "summary": {
+        "fail": 0,
+        "warn": 0,
+        "contained_fill_overlays": 0,
+        "contained_image_overlays": 0
+      },
+      "thresholds": {
+        "text_inset_pt": 0.6,
+        "min_overlap_ratio": 0.05,
+        "clipping_tolerance_pt": 0.5
+      },
+      "findings": []
+    },
+    "return_codes": {
+      "text": 0,
+      "collisions": 0
+    }
+  }
+}

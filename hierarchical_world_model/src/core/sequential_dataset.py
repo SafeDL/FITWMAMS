@@ -11,20 +11,28 @@ import numpy as np
 import pandas as pd
 
 from normalizing_flow.src.features import SLOT_NAMES
-from process_highD.src.lane_utils import parse_lane_markings
-from process_highD.src.natural_segments import (
+from process_dataset.src.lane_utils import parse_lane_markings
+from process_dataset.src.natural_segments import (
     _build_vehicle_cache,
     _position_at,
     _slice_range,
     _values,
 )
-from process_highD.src.preprocess import prepare_recording
+from process_dataset.src.preprocess import prepare_recording
 
-from .schema import AGENT_NAMES, AGENT_STATE_FEATURES
 from .utils import ensure_dir, load_json, save_json
 
 logger = logging.getLogger(__name__)
 SPLIT_TO_INDEX = {"train": 0, "val": 1, "test": 2}
+AGENT_NAMES: tuple[str, ...] = ("ego", *SLOT_NAMES)
+AGENT_STATE_FEATURES: tuple[str, ...] = (
+    "x_m",
+    "y_left_m",
+    "vx_mps",
+    "vy_left_mps",
+    "ax_mps2",
+    "ay_left_mps2",
+)
 
 
 def cohort_manifest(arrays: dict[str, np.ndarray]) -> dict[str, Any]:
@@ -343,12 +351,14 @@ def prepare_sequential_dataset(
         raise RuntimeError("No source sequences selected")
     recording_cache: dict[int, tuple[Any, dict[int, dict[str, Any]]]] = {}
     highd_cfg: dict[str, Any] | None = None
-    raw_dir = Path(flow_schema.get("raw_dir", ""))
+    from tools.artifact_paths import resolve_artifact_path
+
+    raw_dir = resolve_artifact_path(flow_schema.get("raw_dir", ""))
     if not raw_dir.exists():
         raise FileNotFoundError(
             f"sequence construction requires raw highD data: {raw_dir}"
         )
-    from process_highD.src.io_utils import load_config as load_highd_config
+    from process_dataset.src.io_utils import load_config as load_highd_config
 
     highd_config_value = paths.get("highd_preprocessing_config")
     if not highd_config_value:

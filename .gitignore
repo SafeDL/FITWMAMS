@@ -22,7 +22,7 @@ build/
 dist/
 .eggs/
 
-# Notebooks and editor state
+# Notebooks, editor state, and temporary/lock files
 .ipynb_checkpoints/
 .vscode/
 .idea/
@@ -31,18 +31,31 @@ dist/
 *~
 *.tmp
 *.part
+*.pending
+.pending-*
+*.lock
 
 # OS metadata
 .DS_Store
 Thumbs.db
 
-# Raw highD data and MATLAB exports (large, reproducible source data)
-highD_dataset/Matlab/data/
-highD_dataset/Matlab/bin/
-highD_dataset/**/*.csv
+# Local manuscript drafts
+/main.pdf
+/*.pdf
+*.docx
+~$*.docx
+
+# Raw naturalistic driving datasets and vendor metadata (large, reproducible source data)
+natural_dataset/*/data/
+natural_dataset/*/maps/
+natural_dataset/*/*.txt
+natural_dataset/**/*.csv
+natural_dataset/**/*.osm
+natural_dataset/**/*.xodr
+natural_dataset/*/prepared/driver_behavior/interaction_response/recordings/
 *.mat
 
-# Generated datasets and binary arrays
+# Generated binary arrays, databases, archives, checkpoints, and playback animations
 *.npz
 *.npy
 *.pkl
@@ -52,25 +65,20 @@ highD_dataset/**/*.csv
 *.feather
 *.h5
 *.hdf5
-
-# Curated external-baseline inputs, posteriors and compact evidence
-!external_model_baselines/models/active_inference_driver/artifacts/native_reproduction/full_torch220/Results_rear_end/Extracted_data.npy
-!external_model_baselines/models/bayesian_ma_idm/evidence/**/*.npz
-!external_model_baselines/models/dynamic_ar_idm/artifacts/data/*.npz
-!external_model_baselines/models/dynamic_ar_idm/artifacts/full_data/*.npz
-!external_model_baselines/models/dynamic_ar_idm/artifacts/full_evaluation/*.npz
-!external_model_baselines/models/dynamic_ar_idm/artifacts/full_posterior/*.npz
-!external_model_baselines/models/multi_regime_bidm/evidence/**/*.npz
-!external_model_baselines/evaluation/driver_reproduction/artifacts/matched/b_idm_train25.npz
-!external_model_baselines/evaluation/driver_reproduction/artifacts/matched/ma_idm_train25.npz
-!external_model_baselines/evaluation/driver_reproduction/artifacts/matched/dynamic_ar5_train25.npz
-
-# Model checkpoints and learned weights
 *.pt
 *.pth
 *.ckpt
 *.onnx
 *.safetensors
+*.sqlite
+*.sqlite*
+*.jsonl
+*.tar.gz
+*.zip
+*.gz
+*.gif
+*.mp4
+*.avi
 
 # Logs and transient experiment directories
 *.log
@@ -80,43 +88,54 @@ wandb/
 mlruns/
 tensorboard/
 
-# Historical material stays on disk and is not versioned.
-/archive/
-
-# Large per-event/per-run outputs; keep reports, protocols and summary tables
-results/evt/natural_segments.csv
-results/evt/event_bank/events.csv
-# Individual generated outputs larger than 10 MiB.
-results/highd_shared_training_data/driver_behavior/train_behavior_events.csv
-results/hierarchical_world_model/npc_response/animations/moderate_traffic.gif
-results/hierarchical_world_model/npc_response/animations/higher_density_traffic.gif
-results/hierarchical_world_model/npc_response/autonomous_traffic/continuous_runs/events.csv
-
-# Small reports, configurations, figures and storage links remain versioned.
-# Full numeric datasets and model bytes are excluded by the extensions above.
-!results/ads/assets/runtime_reference/*.npz
-
-# ADS protocols, frozen source, compact reports and handoff metadata are versioned.
-# Keep large execution data and resumable learning state on disk, outside Git.
-results/ads/runs/**/*.jsonl
-results/ads/runs/**/*.sqlite*
-results/ads/runs/**/*.lock
-results/ads/runs/*/instances/
-results/ads/runs/*/collection/
-results/ads/runs/*/experts/phase_one/
-results/ads/runs/*/experts/inputs/
-results/ads/runs/*/training_diagnostics/
-results/ads/runs/*/diagnostics/
-results/ads/runs/*/validation/
-results/ads/runs/*/final/
-results/ads/runs/*/result.json
-results/ads/runs/*/repairs/**/training.json
-results/ads/runs/*/repairs/**/training_losses.csv
-
-# Current bridge: regenerable execution caches and compact runtime bank.
-results/hierarchical_world_model/bridge/.cache/
-!results/hierarchical_world_model/model_assets/interaction_errors.npz
-
-# Published model packages; source manifests remain versioned.
+# Published model packages; source manifests remain versioned
 ads/*/artifacts/*.tar.gz
 ads/*/artifacts/*.part
+
+# Experiment results stay local by default; keep index docs, manifests,
+# cross-dataset comparison summaries, compact aggregate reports, and the
+# compact runtime interaction-error bank visible to Git.
+/results/**
+!/results/**/
+!/results/storage_migration.json
+!/results/*/dataset_comparison/**
+!/results/hierarchical_world_model/highD/model_assets/interaction_errors.npz
+!/results/**/method_freeze.json
+!/results/**/freeze.json
+!/results/**/protocol.json
+!/results/**/summary.json
+!/results/**/summary.csv
+!/results/**/report.json
+!/results/**/acceptance.json
+!/results/**/metrics.json
+!/results/**/calibration.json
+!/results/**/calibration.csv
+!/results/**/paired_by_seed.csv
+!/results/**/paired_summary.json
+!/results/**/provenance.json
+!/results/**/source_manifest.json
+
+# Re-ignore bulk per-run, per-window, training-input, and machine-local subtrees
+# even when they contain summary filenames above.
+/results/**/execution/**
+/results/**/executions/**
+/results/**/attempts/**
+/results/**/windows/**
+/results/**/traces/**
+/results/**/scenes/**
+/results/**/batches/**
+/results/**/recordings/**
+/results/**/shards/**
+/results/**/runs/**
+/results/**/training_inputs/**
+/results/**/materials/**
+/results/**/keep/**
+/results/**/topology_*/**
+/results/**/uniform_*/**
+/results/**/adaptive_*/**
+/results/ads/nuplan/data_protocol/maps/**
+/results/ads/nuplan/data_protocol/nuplan-v1.1/splits
+/results/ads/nuplan/data_protocol/nuplan-v1.1/retention/**
+
+# Always keep Markdown documentation under results/ (including READMEs inside ignored subtrees)
+!/results/**/*.md

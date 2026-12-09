@@ -51,6 +51,9 @@ highway-env = "highway_env:_register_highway_envs"
 [tool.setuptools]
 include-package-data = true
 
+[tool.setuptools.dynamic]
+version = { attr = "highway_env.__version__" }
+
 [tool.setuptools.packages.find]
 include = ["highway_env", "highway_env.*"]
 
@@ -61,7 +64,7 @@ include = ["highway_env", "highway_env.*"]
 [tool.isort]
 atomic = true
 profile = "black"
-src_paths = ["highway_env", "tests", "docs/_scripts"]
+src_paths = ["highway_env"]
 extra_standard_library = ["typing_extensions"]
 indent = 4
 lines_after_imports = 2

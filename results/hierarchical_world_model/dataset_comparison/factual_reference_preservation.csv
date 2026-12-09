@@ -1,0 +1,13 @@
+dataset,mode,ade_m,windows,source
+highD,always_reference,0.0746550153743678,27,results/hierarchical_world_model/highD/evidence/figures/source_data/factual_estimates.csv
+highD,selective_handover,0.0746550153743678,27,results/hierarchical_world_model/highD/evidence/figures/source_data/factual_estimates.csv
+highD,always_autonomous,2.226405722449557,27,results/hierarchical_world_model/highD/evidence/figures/source_data/factual_estimates.csv
+exiD,always_reference,1.0237241170011373,23703,results/hierarchical_world_model/exiD/world_evaluation/test_fixed/test_report.json
+exiD,selective_handover,1.0523080988177773,23703,results/hierarchical_world_model/exiD/world_evaluation/test_fixed/test_report.json
+exiD,always_autonomous,6.23062178571873,23703,results/hierarchical_world_model/exiD/world_evaluation/test_fixed/test_report.json
+rounD,always_reference,0.649583294388435,3154,results/hierarchical_world_model/rounD/world_evaluation/causal_response_fixed/factual_summary.csv
+rounD,selective_handover,0.6530892641217552,3154,results/hierarchical_world_model/rounD/world_evaluation/causal_response_fixed/factual_summary.csv
+rounD,always_autonomous,5.590067129671723,3154,results/hierarchical_world_model/rounD/world_evaluation/causal_response_fixed/factual_summary.csv
+inD,always_reference,0.5665477651862524,1813,results/hierarchical_world_model/inD/world_evaluation/test_fixed/test_report.json
+inD,selective_handover,0.5984705230012638,1813,results/hierarchical_world_model/inD/world_evaluation/test_fixed/test_report.json
+inD,always_autonomous,2.552063541672961,1813,results/hierarchical_world_model/inD/world_evaluation/test_fixed/test_report.json

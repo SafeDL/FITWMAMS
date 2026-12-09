@@ -343,12 +343,12 @@ def train_tail_flow(
         "fit_scope": "all_evt_tail_events",
         "num_fit_events": len(rows),
         "epochs": int(training["epochs"]),
-        "cross_validation": "results/flow/reports/cross_validation.json",
+        "cross_validation": "results/normalizing_flow/highD/reports/cross_validation.json",
     }
     save_checkpoint(checkpoint, model, model_cfg, metrics)
     summary = {
         "model": "tail_scenario_flow",
-        "checkpoint": "results/flow/checkpoints/scenario_flow.pt",
+        "checkpoint": "results/normalizing_flow/highD/checkpoints/scenario_flow.pt",
         "dataset": str(Path(schema["dataset_npz"]).resolve().relative_to(repo_root)),
         "evt_tail_events": len(rows),
         "fit_events": len(rows),
@@ -379,7 +379,7 @@ def train_natural_flow(config, *, config_dir, repo_root):
     """Explicit opt-in entrypoint; never overwrites the released tail checkpoint."""
     config_dir, repo_root = Path(config_dir).resolve(), Path(repo_root).resolve()
     output = output_dir_from_config(config, config_dir)
-    tail_output = (repo_root / "results/flow").resolve()
+    tail_output = (repo_root / "results/normalizing_flow/highD").resolve()
     checkpoint = output / "checkpoints/scenario_flow.pt"
     if (
         output.resolve() == tail_output
@@ -414,7 +414,6 @@ def train_natural_flow(config, *, config_dir, repo_root):
         {
             **metrics,
             "checkpoint": str(checkpoint),
-            "fit_event_ids": schema["fit_event_ids"],
         },
         output / "reports/training_summary.json",
     )

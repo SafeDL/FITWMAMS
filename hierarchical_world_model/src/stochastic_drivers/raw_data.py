@@ -12,9 +12,9 @@ import pandas as pd
 import torch
 from scipy.ndimage import uniform_filter1d
 
-from process_highD.src.io_utils import load_config, resolve_data_path
-from process_highD.src.lane_utils import parse_lane_markings
-from process_highD.src.preprocess import prepare_recording
+from process_dataset.src.io_utils import load_config, resolve_data_path
+from process_dataset.src.lane_utils import parse_lane_markings
+from process_dataset.src.preprocess import prepare_recording
 
 from ..npc_experiments.lateral import (
     EVENT_FIELDS,
@@ -24,7 +24,7 @@ from ..npc_experiments.lateral import (
 )
 
 ROOT = Path(__file__).resolve().parents[3]
-DRIVER_DATA_DIR = ROOT / "results/highd_shared_training_data/driver_behavior"
+DRIVER_DATA_DIR = ROOT / "natural_dataset/highD/prepared/driver_behavior"
 SPLITS = ("train", "val", "test")
 BEHAVIOR_PROTOCOL = "causal_maneuver_and_swept_body_leaders"
 LABEL_PROTOCOL = {
@@ -77,10 +77,29 @@ EVENT_COLUMNS = (
 
 
 def recording_splits():
-    report = json.loads(
-        (ROOT / "results/hierarchical_world_model/model_assets/mobil.json").read_text()
-    )
-    return report["split_recordings"]
+    """Read the shared data partition, independently of fitted NPC assets."""
+    config_path = ROOT / "process_dataset/highD/config.yaml"
+    config = load_config(config_path)
+    schema_path = resolve_data_path(config["paths"]["flow_schema"], config_path)
+    with np.load(schema_path.with_name("dataset.npz"), allow_pickle=False) as data:
+        pairs = np.unique(
+            np.column_stack((data["recording_id"], data["split_index"])), axis=0
+        )
+    if len(np.unique(pairs[:, 0])) != len(pairs):
+        raise ValueError("A canonical highD recording belongs to multiple splits")
+    if not np.isin(pairs[:, 1], np.arange(len(SPLITS))).all():
+        raise ValueError("Unknown canonical highD split index")
+    return {
+        name: pairs[pairs[:, 1] == index, 0].astype(int).tolist()
+        for index, name in enumerate(SPLITS)
+    }
+
+
+def require_shared_recording_splits(stored):
+    """Keep cached behavior data and fitted assets on the shared partition."""
+    expected = recording_splits()
+    if {name: sorted(stored[name]) for name in SPLITS} != expected:
+        raise ValueError("NPC recording splits differ from the canonical highD data")
 
 
 def canonical_lateral(recording, geometry):
@@ -672,6 +691,7 @@ def extract_recording(recording_id, split, raw_dir, cfg, output):
 
 def load_group(output=DRIVER_DATA_DIR, group="follow", splits=SPLITS):
     manifest = json.loads((Path(output) / "manifest.json").read_text())
+    require_shared_recording_splits(manifest["split_recordings"])
     result = {}
     for split in splits:
         blocks = []
@@ -720,6 +740,8 @@ def load_following(output=DRIVER_DATA_DIR, splits=SPLITS):
 
 
 def load_lane_events(output=DRIVER_DATA_DIR, splits=SPLITS):
+    manifest = json.loads((Path(output) / "manifest.json").read_text())
+    require_shared_recording_splits(manifest["split_recordings"])
     result = {}
     for split in splits:
         events = pd.read_csv(Path(output) / f"{split}_events.csv")
@@ -732,7 +754,7 @@ def load_lane_events(output=DRIVER_DATA_DIR, splits=SPLITS):
 def prepare_raw_data(output=DRIVER_DATA_DIR, workers=4):
     output = Path(output)
     output.mkdir(parents=True, exist_ok=True)
-    cfg_path = ROOT / "process_highD/config.yaml"
+    cfg_path = ROOT / "process_dataset/highD/config.yaml"
     cfg = load_config(cfg_path)
     raw_dir = resolve_data_path(cfg["paths"]["raw_dir"], cfg_path)
     splits = recording_splits()

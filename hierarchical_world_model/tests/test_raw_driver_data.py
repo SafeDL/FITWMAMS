@@ -1,8 +1,12 @@
 """Physical identity, original-track coverage and causal-neighbor data checks."""
 
+import json
+
 import numpy as np
 import pandas as pd
+import pytest
 
+from hierarchical_world_model.src.stochastic_drivers import raw_data, response_data
 from hierarchical_world_model.src.stochastic_drivers.raw_data import (
     canonical_lateral,
     extract_complete_events,
@@ -10,7 +14,7 @@ from hierarchical_world_model.src.stochastic_drivers.raw_data import (
     nearest_neighbors,
     recording_splits,
 )
-from process_highD.src.loader import HighDRecording
+from process_dataset.src.loader import HighDRecording
 
 
 def test_frozen_recording_splits_cover_all_sixty_without_overlap():
@@ -18,6 +22,62 @@ def test_frozen_recording_splits_cover_all_sixty_without_overlap():
     assert [len(splits[name]) for name in ("train", "val", "test")] == [42, 9, 9]
     recordings = [recording for values in splits.values() for recording in values]
     assert sorted(recordings) == list(range(1, 61))
+
+
+@pytest.mark.parametrize("inconsistent", [False, True])
+def test_recording_splits_come_from_shared_data_without_npc_assets(
+    tmp_path, monkeypatch, inconsistent
+):
+    monkeypatch.setattr(raw_data, "ROOT", tmp_path)
+    config = tmp_path / "process_dataset/highD/config.yaml"
+    config.parent.mkdir(parents=True)
+    config.write_text("paths:\n  flow_schema: ../../shared/dataset_schema.json\n")
+    shared = tmp_path / "shared"
+    shared.mkdir()
+    np.savez(
+        shared / "dataset.npz",
+        recording_id=[1, 1, 2, 3],
+        split_index=[0, 2 if inconsistent else 0, 1, 2],
+    )
+    if inconsistent:
+        with pytest.raises(ValueError, match="multiple splits"):
+            recording_splits()
+    else:
+        assert recording_splits() == {"train": [1], "val": [2], "test": [3]}
+
+
+@pytest.mark.parametrize(
+    "loader",
+    [raw_data.load_group, raw_data.load_lane_events, response_data.load_response],
+)
+def test_behavior_loaders_reject_a_different_recording_partition(
+    tmp_path, monkeypatch, loader
+):
+    monkeypatch.setattr(
+        raw_data, "recording_splits", lambda: {"train": [1], "val": [2], "test": [3]}
+    )
+    (tmp_path / "manifest.json").write_text(
+        json.dumps({"split_recordings": {"train": [3], "val": [2], "test": [1]}})
+    )
+    with pytest.raises(ValueError, match="canonical highD"):
+        loader(tmp_path, splits=("train",))
+
+
+def test_complete_response_cache_cannot_bypass_shared_partition(tmp_path, monkeypatch):
+    monkeypatch.setattr(response_data, "RESPONSE_DATA_DIR", tmp_path)
+    monkeypatch.setattr(
+        raw_data, "recording_splits", lambda: {"train": [1], "val": [2], "test": [3]}
+    )
+    (tmp_path / "manifest.json").write_text(
+        json.dumps(
+            {
+                "complete": True,
+                "split_recordings": {"train": [3], "val": [2], "test": [1]},
+            }
+        )
+    )
+    with pytest.raises(ValueError, match="canonical highD"):
+        response_data.prepare_response_data()
 
 
 def test_physical_neighbors_cover_full_scene_and_separate_direction_and_frame():

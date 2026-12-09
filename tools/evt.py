@@ -128,11 +128,6 @@ class GPDTailModel:
             survival_eps=float(payload.get("survival_eps", 1.0e-12)),
         )
 
-    @classmethod
-    def from_json(cls, path: str | Path) -> GPDTailModel:
-        with open(path, encoding="utf-8") as f:
-            return cls.from_dict(json.load(f))
-
     def to_json(self, path: str | Path, model_type: str | None = None) -> None:
         path = Path(path)
         path.parent.mkdir(parents=True, exist_ok=True)

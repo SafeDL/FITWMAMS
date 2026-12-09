@@ -11,7 +11,6 @@ from diffusion.src.data import (
     CONDITION_DIM,
     CONSTRAINT_FEATURE_DIM,
     BackgroundTrajectoryDataset,
-    c0_states_from_physical_features,
     condition_vector,
     decode_residual_trajectory,
     extract_trajectory_constraint,
@@ -27,6 +26,7 @@ from normalizing_flow.src.features import (
     build_feature_schema,
     feature_index,
     feature_valid_from_slot_mask,
+    initial_states_from_c0,
 )
 
 
@@ -57,7 +57,7 @@ def test_c0_restoration_sets_controller_acceleration_to_zero() -> None:
     c0[feature_index(None, "ego_vy_left_mps")] = 0.4
     c0[feature_index("same_front", "rel_x_m")] = 10.0
     c0[feature_index("same_front", "rel_vx_mps")] = 3.0
-    states = c0_states_from_physical_features(
+    states = initial_states_from_c0(
         c0, np.array([True, False, False, False, False, False])
     )
     np.testing.assert_allclose(states[0], [0, 0, 25, 0.4, 0, 0])
@@ -111,7 +111,7 @@ def test_external_condition_matches_dataset_item() -> None:
     config = load_yaml(config_path)
     bundle = load_data_bundle(config, config_path.parent)
     row = int(np.flatnonzero(np.asarray(bundle.arrays["split_index"]) == 2)[0])
-    contract = load_json(root / "results/diffusion/dataset_contract.json")
+    contract = load_json(root / "results/diffusion/highD/dataset_contract.json")
     item = BackgroundTrajectoryDataset(bundle, np.asarray([row]), contract)[0]
     flow_row = int(bundle.flow_row_for_sequence[row])
     prepared = prepare_external_condition(
@@ -256,7 +256,7 @@ def test_training_report_and_interrupted_resume(tmp_path, monkeypatch) -> None:
     config["training"].update(device="cpu", epochs=2, num_workers=0)
     config["model"].update(hidden_dim=32, num_layers=1)
     config["diffusion"]["steps"] = 4
-    contract = load_json(root / "results/diffusion/dataset_contract.json")
+    contract = load_json(root / "results/diffusion/highD/dataset_contract.json")
     bundle = SimpleNamespace(
         arrays={
             "split_index": np.array([0, 0, 1, 1]),

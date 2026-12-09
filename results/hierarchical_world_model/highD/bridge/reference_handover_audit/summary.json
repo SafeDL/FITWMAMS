@@ -1,0 +1,207 @@
+{
+  "tracker": {
+    "natural_events": 24,
+    "natural_runs": 24,
+    "natural_collision_runs": 0,
+    "natural_npc_offroad_runs": 3,
+    "natural_logged_npc_offroad_runs": 4,
+    "ADE_event_mean_m": 0.03982928139157593,
+    "FDE_event_mean_m": 0.0019870697821412855,
+    "maneuver_agreement_event_mean": 1.0,
+    "logged_lane_change_episodes": 0,
+    "retained_logged_lane_change_episodes": 0,
+    "speed_JSD_nats": 9.88627290294418e-05,
+    "headway_JSD_nats": 0.0001428905849973432,
+    "existing/braking": {
+      "events": 9,
+      "runs": 9,
+      "responses": 0,
+      "response_types": {
+        "none": 9
+      },
+      "response_delay_median_s": null,
+      "response_delay_range_s": null,
+      "collision_runs": 5,
+      "target_collision_runs": 5,
+      "target_lane_change_runs": 0,
+      "minimum_target_longitudinal_gap_m": -0.0018672943115234375
+    },
+    "existing/cut_in": {
+      "events": 7,
+      "runs": 7,
+      "responses": 0,
+      "response_types": {
+        "none": 7
+      },
+      "response_delay_median_s": null,
+      "response_delay_range_s": null,
+      "collision_runs": 0,
+      "target_collision_runs": 0,
+      "target_lane_change_runs": 0,
+      "minimum_target_longitudinal_gap_m": 12.007242202758789
+    },
+    "closing_cut_in/cut_in": {
+      "events": 9,
+      "runs": 9,
+      "responses": 0,
+      "response_types": {
+        "none": 9
+      },
+      "response_delay_median_s": null,
+      "response_delay_range_s": null,
+      "collision_runs": 8,
+      "target_collision_runs": 8,
+      "target_lane_change_runs": 0,
+      "minimum_target_longitudinal_gap_m": -0.0038733482360839844
+    }
+  },
+  "takeover": {
+    "natural_events": 24,
+    "natural_runs": 72,
+    "natural_collision_runs": 0,
+    "natural_npc_offroad_runs": 9,
+    "natural_logged_npc_offroad_runs": 12,
+    "ADE_event_mean_m": 0.03982928139157593,
+    "FDE_event_mean_m": 0.0019870697821412855,
+    "maneuver_agreement_event_mean": 1.0,
+    "logged_lane_change_episodes": 0,
+    "retained_logged_lane_change_episodes": 0,
+    "speed_JSD_nats": 9.88627290294303e-05,
+    "headway_JSD_nats": 0.00014289058499734734,
+    "existing/braking": {
+      "events": 9,
+      "runs": 27,
+      "responses": 15,
+      "response_types": {
+        "brake": 10,
+        "brake+steer": 5,
+        "none": 12
+      },
+      "response_delay_median_s": 1.44,
+      "response_delay_range_s": [
+        1.0,
+        3.2800000000000002
+      ],
+      "collision_runs": 0,
+      "target_collision_runs": 0,
+      "target_lane_change_runs": 0,
+      "minimum_target_longitudinal_gap_m": 3.1300880908966064
+    },
+    "existing/cut_in": {
+      "events": 7,
+      "runs": 21,
+      "responses": 0,
+      "response_types": {
+        "none": 21
+      },
+      "response_delay_median_s": null,
+      "response_delay_range_s": null,
+      "collision_runs": 0,
+      "target_collision_runs": 0,
+      "target_lane_change_runs": 0,
+      "minimum_target_longitudinal_gap_m": 12.007242202758789
+    },
+    "closing_cut_in/cut_in": {
+      "events": 9,
+      "runs": 27,
+      "responses": 24,
+      "response_types": {
+        "none": 3,
+        "brake": 21,
+        "brake+steer": 3
+      },
+      "response_delay_median_s": 1.78,
+      "response_delay_range_s": [
+        1.36,
+        2.0
+      ],
+      "collision_runs": 0,
+      "target_collision_runs": 0,
+      "target_lane_change_runs": 0,
+      "minimum_target_longitudinal_gap_m": 0.5732297897338867
+    }
+  },
+  "autonomous": {
+    "natural_events": 24,
+    "natural_runs": 72,
+    "natural_collision_runs": 1,
+    "natural_npc_offroad_runs": 3,
+    "natural_logged_npc_offroad_runs": 12,
+    "ADE_event_mean_m": 1.480538960132334,
+    "FDE_event_mean_m": 4.107192421952884,
+    "maneuver_agreement_event_mean": 1.0,
+    "logged_lane_change_episodes": 0,
+    "retained_logged_lane_change_episodes": 0,
+    "speed_JSD_nats": 0.008040896989467161,
+    "headway_JSD_nats": 0.008696638591057605,
+    "existing/braking": {
+      "events": 9,
+      "runs": 27,
+      "responses": 27,
+      "response_types": {
+        "brake": 27
+      },
+      "response_delay_median_s": 0.04,
+      "response_delay_range_s": [
+        0.04,
+        0.08
+      ],
+      "collision_runs": 0,
+      "target_collision_runs": 0,
+      "target_lane_change_runs": 0,
+      "minimum_target_longitudinal_gap_m": 4.602014541625977
+    },
+    "existing/cut_in": {
+      "events": 7,
+      "runs": 21,
+      "responses": 9,
+      "response_types": {
+        "none": 12,
+        "brake": 9
+      },
+      "response_delay_median_s": 1.12,
+      "response_delay_range_s": [
+        0.96,
+        4.84
+      ],
+      "collision_runs": 1,
+      "target_collision_runs": 0,
+      "target_lane_change_runs": 0,
+      "minimum_target_longitudinal_gap_m": 11.381497383117676
+    },
+    "closing_cut_in/cut_in": {
+      "events": 9,
+      "runs": 27,
+      "responses": 27,
+      "response_types": {
+        "brake": 27
+      },
+      "response_delay_median_s": 0.92,
+      "response_delay_range_s": [
+        0.84,
+        1.32
+      ],
+      "collision_runs": 0,
+      "target_collision_runs": 0,
+      "target_lane_change_runs": 0,
+      "minimum_target_longitudinal_gap_m": 6.106525421142578
+    }
+  },
+  "handover_continuity": {
+    "handover_count": 42,
+    "max_position_integration_residual_m": 3.82214057026431e-06,
+    "max_velocity_integration_residual_mps": 1.9492874026437844e-06,
+    "max_acceleration_step_mps2": 0.48000001907348633,
+    "max_yaw_rate_step_rps": 0.0025301582645624876
+  },
+  "replay": {
+    "runs": 50,
+    "maximum_state_error": 0.0,
+    "maximum_action_error": 0.0,
+    "outcome_agreement": 1.0,
+    "all_trace_arrays_bitwise_equal": true,
+    "scope": "Fresh initialization from saved full exogenous arrays on the same CPU/software; not cross-platform determinism."
+  },
+  "executed_rollouts": 400,
+  "scope": "Targeted mechanism supplement, not a population estimate or a blind test; no parameter fitting."
+}

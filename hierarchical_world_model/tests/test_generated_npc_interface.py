@@ -8,9 +8,6 @@ import numpy as np
 import pytest
 import torch
 
-from hierarchical_world_model.scripts.evaluate_generated_online_ads import (
-    plan_diagnostics,
-)
 from hierarchical_world_model.src.composition import (
     HierarchicalWorldSampler,
     SampledWorldBatch,
@@ -44,28 +41,6 @@ def test_episode_parameters_replay_independently_of_batch_position() -> None:
     alone = sample_theta(population, exogenous.driver_latent[1:])
     np.testing.assert_array_equal(together[1:], alone)
     assert np.isfinite(together).all()
-
-
-def test_generated_plan_checks_the_composed_motion_and_keeps_sampled_dimensions():
-    initial = np.zeros((2, 7, 6), np.float32)
-    initial[..., 0] = np.arange(7) * 20
-    initial[..., 2] = 20
-    time = np.arange(1, 150, dtype=np.float32) * 0.04
-    plan = initial[:, None, 1:, :2] + time[None, :, None, None] * np.array([20, 0])
-    # The second condition accelerates strongly; it must not be repaired by the audit.
-    plan[1, :, :, 0] += 0.5 * 20 * time[:, None] ** 2
-    sample = SimpleNamespace(
-        initial_states=initial,
-        initial_valid=np.ones((2, 7), bool),
-        soft_plan=plan.astype(np.float32),
-        vehicle_dimensions=np.broadcast_to([4.8, 1.8], (2, 7, 2)).copy(),
-    )
-    original = sample.soft_plan.copy()
-    result = plan_diagnostics(sample)
-    assert result["plan_finite"].all()
-    assert result["ax_outside_minus8_4_fraction"][0] == 0
-    assert result["ax_outside_minus8_4_fraction"][1] > 0.9
-    np.testing.assert_array_equal(sample.soft_plan, original)
 
 
 def test_create_world_uses_only_the_maintained_response_chain(monkeypatch):

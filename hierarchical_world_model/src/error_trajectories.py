@@ -23,7 +23,7 @@ STEPS = int(HORIZON / DT)
 REPRESENTATIVES = 32
 MODEL_PATH = (
     Path(__file__).resolve().parents[2]
-    / "results/hierarchical_world_model/model_assets/interaction_errors.npz"
+    / "results/hierarchical_world_model/highD/model_assets/interaction_errors.npz"
 )
 
 

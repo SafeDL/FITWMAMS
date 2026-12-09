@@ -1,0 +1,44 @@
+{
+  "specifications": 4,
+  "paired_records": 12,
+  "actual_scene_rollouts": 24,
+  "groups": [
+    {
+      "kind": "acceleration",
+      "mode": "stimulus_target_autonomous",
+      "events": 2,
+      "recordings": 2,
+      "runs": 6,
+      "responding_runs": 6,
+      "event_equal_response_rate": 1.0,
+      "collision_runs": 0,
+      "event_equal_collision_rate": 0.0,
+      "responding_run_median_delay_s": 0.04,
+      "actual_action_types": {
+        "positive_acceleration": 5,
+        "mixed_sign": 1
+      },
+      "release_reference_blocked_runs": 0,
+      "prefix_state_error_max": 0.0
+    },
+    {
+      "kind": "corridor_release",
+      "mode": "stimulus_target_autonomous",
+      "events": 2,
+      "recordings": 1,
+      "runs": 6,
+      "responding_runs": 5,
+      "event_equal_response_rate": 0.8333333333333333,
+      "collision_runs": 0,
+      "event_equal_collision_rate": 0.0,
+      "responding_run_median_delay_s": 2.48,
+      "actual_action_types": {
+        "positive_acceleration": 4,
+        "reduced_braking": 1,
+        "no_positive_delta_response": 1
+      },
+      "release_reference_blocked_runs": 0,
+      "prefix_state_error_max": 0.0
+    }
+  ]
+}

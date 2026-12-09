@@ -15,16 +15,9 @@ from hierarchical_world_model.src.core.utils import (
     select_device,
     set_seed,
 )
-from tools.plot_style import (
-    GENERATED_COLOR,
-    PAPER_FIGURE_DPI,
-    PAPER_PANEL_LABELSIZE,
-    REAL_COLOR,
-    get_pyplot,
-    style_axes,
-)
 
 from .data import (
+    output_directory,
     BackgroundTrajectoryDataset,
     decode_residual_trajectory,
     load_data_bundle,
@@ -472,20 +465,6 @@ def _cohort_metrics(
     return result
 
 
-def _panel_labels(axes: np.ndarray | list[Any]) -> None:
-    for label, axis in zip("abcdefghijklmnopqrstuvwxyz", np.asarray(axes).ravel()):
-        text = getattr(axis, "text2D", axis.text)
-        x_position = 0.035 if hasattr(axis, "text2D") else -0.11
-        text(
-            x_position,
-            1.05,
-            label,
-            transform=axis.transAxes,
-            fontsize=PAPER_PANEL_LABELSIZE,
-            fontweight="bold",
-        )
-
-
 def _trajectory_pca(
     samples: np.ndarray,
     initial_positions: np.ndarray,
@@ -515,361 +494,32 @@ def _trajectory_pca(
     return projection[: len(pairs)], projection[len(pairs) :], explained, pairs
 
 
-def _recording_mean_interval(
-    values: np.ndarray, recording_ids: np.ndarray
-) -> np.ndarray:
-    """Bootstrap recordings rather than treating overlapping scenes as independent."""
-    _, inverse = np.unique(recording_ids, return_inverse=True)
-    count = np.bincount(inverse)
-    total = np.bincount(inverse, weights=values)
-    rng = np.random.default_rng(20260812)
-    indices = rng.integers(0, len(count), size=(500, len(count)))
-    means = total[indices].sum(axis=1) / count[indices].sum(axis=1)
-    return np.quantile(means, (0.025, 0.975))
+def _render_background_diagnostics(output, split, dataset, rows, recordings, baseline_ade, sample_ade,
+                                   truth, samples, active):
+    import pandas as pd
 
+    from diffusion.src.curved_reference_evidence import SINGLE
+    from diffusion.src.diagnostic_cases import DRAW_COUNT, diagnostic_cases, highd_case, write_cases
+    from diffusion.src.plot_reference_diagnostics import render_dataset
+    from tools.plot_style import manuscript_pyplot
 
-def _save_evaluation_diagnostics(
-    summary: dict[str, Any],
-    sample_ade: np.ndarray,
-    recording_ids: np.ndarray,
-    velocity_error: np.ndarray,
-    real_projection: np.ndarray,
-    generated_projection: np.ndarray,
-    explained: np.ndarray,
-    output: Path,
-) -> None:
-    """Summarize Test accuracy, sample utility, and trajectory coverage."""
-    metrics = summary["metrics"]
-    all_metrics = metrics["all"]
-    sample_ade = np.asarray(sample_ade, np.float64)
-    velocity_error = np.asarray(velocity_error, np.float64)
-    per_condition = sample_ade.mean(axis=1)
-    plt = get_pyplot()
-    figure = plt.figure(figsize=(17.2, 8.8), constrained_layout=True)
-    grid = figure.add_gridspec(
-        2,
-        4,
-        width_ratios=(1.30, 1.30, 1.0, 1.0),
-        wspace=0.18,
-        hspace=0.18,
-    )
-    axes = np.asarray(
-        [
-            figure.add_subplot(grid[:, :2], projection="3d"),
-            figure.add_subplot(grid[0, 2]),
-            figure.add_subplot(grid[0, 3]),
-            figure.add_subplot(grid[1, 2]),
-            figure.add_subplot(grid[1, 3]),
-        ],
-        dtype=object,
-    )
-
-    # The shared projection is deliberately the dominant panel. Thin connectors
-    # identify a fixed subset of paired highD/generated position trajectories.
-    pooled_projection = np.concatenate((real_projection, generated_projection), axis=0)
-    limits = np.quantile(pooled_projection, (0.005, 0.995), axis=0)
-    margin = 0.04 * (limits[1] - limits[0])
-    limits += np.stack((-margin, margin))
-    real_visible = (
-        (real_projection >= limits[0]) & (real_projection <= limits[1])
-    ).all(1)
-    generated_visible = (
-        (generated_projection >= limits[0]) & (generated_projection <= limits[1])
-    ).all(1)
-    paired_visible = np.flatnonzero(real_visible & generated_visible)
-    connector_rows = paired_visible[
-        np.linspace(
-            0, len(paired_visible) - 1, min(120, len(paired_visible)), dtype=int
-        )
-    ]
-    for row in connector_rows:
-        axes[0].plot(
-            (real_projection[row, 0], generated_projection[row, 0]),
-            (real_projection[row, 1], generated_projection[row, 1]),
-            (real_projection[row, 2], generated_projection[row, 2]),
-            color="#6F6F6F",
-            alpha=0.10,
-            linewidth=0.45,
-            zorder=0,
-        )
-    axes[0].scatter(
-        real_projection[real_visible, 0],
-        real_projection[real_visible, 1],
-        real_projection[real_visible, 2],
-        s=8,
-        alpha=0.20,
-        color=REAL_COLOR,
-        edgecolors="none",
-        rasterized=True,
-        label="highD",
-    )
-    axes[0].scatter(
-        generated_projection[generated_visible, 0],
-        generated_projection[generated_visible, 1],
-        generated_projection[generated_visible, 2],
-        s=8,
-        alpha=0.24,
-        color=GENERATED_COLOR,
-        edgecolors="none",
-        rasterized=True,
-        label="Diffusion",
-    )
-    for projection, color in (
-        (real_projection, REAL_COLOR),
-        (generated_projection, GENERATED_COLOR),
-    ):
-        center = np.asarray(projection, np.float64).mean(axis=0)
-        axes[0].scatter(
-            *center,
-            marker="X",
-            s=90,
-            color=color,
-            edgecolor="white",
-            linewidth=0.8,
-            depthshade=False,
-            zorder=5,
-        )
-    for dimension, setter in enumerate(
-        (axes[0].set_xlim, axes[0].set_ylim, axes[0].set_zlim)
-    ):
-        setter(*limits[:, dimension])
-    axes[0].set(
-        xlabel=f"PC1 ({100 * explained[0]:.1f}%)",
-        ylabel=f"PC2 ({100 * explained[1]:.1f}%)",
-        zlabel=f"PC3 ({100 * explained[2]:.1f}%)",
-        title="Shared 3D position-trajectory embedding",
-    )
-    axes[0].view_init(elev=21, azim=-56)
-    axes[0].set_box_aspect((1.0, 1.0, 0.78))
-    axes[0].tick_params(labelsize=11, pad=1)
-    axes[0].xaxis.labelpad = 5
-    axes[0].yaxis.labelpad = 5
-    axes[0].zaxis.labelpad = 5
-    axes[0].legend(
-        markerscale=2.7,
-        frameon=False,
-        loc="upper left",
-        bbox_to_anchor=(0.02, 0.94),
-    )
-    axes[0].text2D(
-        0.02,
-        0.02,
-        "Initial-relative trajectories; central 99% per-axis limits",
-        transform=axes[0].transAxes,
-        fontsize=10.5,
-        color="#555555",
-    )
-    axes[0].grid(True, color="#D9D9D9", linewidth=0.4, alpha=0.55)
-
-    # Knot errors vanish by construction, not by free trajectory prediction.
-    times = np.asarray((1.0, 2.0, 3.0, 4.0, 5.0, 5.96))
-    horizon_keys = tuple(all_metrics["horizons"])
-    time_curves = (
-        (
-            "Single-draw mean",
-            "sample_mean_FDE_m",
-            GENERATED_COLOR,
-            "o",
-        ),
-        ("Ensemble mean", "ensemble_mean_FDE_m", REAL_COLOR, "s"),
-        ("Best of 16", "min_FDE_m", "#54A24B", "^"),
-    )
-    for label, key, color, marker in time_curves:
-        axes[1].plot(
-            times,
-            [all_metrics["horizons"][horizon][key] for horizon in horizon_keys],
-            marker=marker,
-            markersize=4.2,
-            color=color,
-            label=label,
-        )
-    for index, knot in enumerate((2.0, 4.0, 5.96)):
-        axes[1].axvline(
-            knot,
-            color="#777777",
-            linestyle=(0, (2, 2)),
-            linewidth=0.8,
-            alpha=0.65,
-            label="Hard-constrained knot" if index == 0 else None,
-        )
-    axes[1].set(
-        xlabel="Time (s)",
-        ylabel="Displacement error at time $t$ (m)",
-        title="Displacement error (knots enforced)",
-        xticks=times,
-        xticklabels=("1", "2", "3", "4", "5", "5.96"),
-        ylim=(
-            0.0,
-            1.3
-            * max(
-                all_metrics["horizons"][horizon]["sample_mean_FDE_m"]
-                for horizon in horizon_keys
-            ),
-        ),
-    )
-    axes[1].legend(frameon=False, fontsize=9.5, ncol=2, columnspacing=0.9)
-    style_axes(axes[1])
-
-    # Estimate best-of-K with every one of the 16 stored draws: for K < 16,
-    # disjoint groups are averaged so the curve is not tied to a single draw.
-    sample_count = sample_ade.shape[1]
-    k_values = np.asarray([k for k in (1, 2, 4, 8, 16) if sample_count % k == 0])
-    best_of_k = []
-    best_of_k_ci = []
-    for k in k_values:
-        condition_values = (
-            sample_ade.reshape(len(sample_ade), sample_count // k, k)
-            .min(axis=2)
-            .mean(axis=1)
-        )
-        best_of_k.append(condition_values.mean())
-        best_of_k_ci.append(_recording_mean_interval(condition_values, recording_ids))
-    best_of_k = np.asarray(best_of_k)
-    best_of_k_ci = np.asarray(best_of_k_ci)
-    axes[2].fill_between(
-        k_values,
-        best_of_k_ci[:, 0],
-        best_of_k_ci[:, 1],
-        color="#54A24B",
-        alpha=0.18,
-        linewidth=0,
-        label="95% recording CI",
-    )
-    axes[2].plot(
-        k_values,
-        best_of_k,
-        marker="o",
-        markersize=4.8,
-        color="#54A24B",
-        label="Best-of-$K$ ADE",
-    )
-    improvement = 100.0 * (1.0 - best_of_k[-1] / best_of_k[0])
-    axes[2].annotate(
-        f"{improvement:.1f}% lower",
-        xy=(k_values[-1], best_of_k[-1]),
-        xytext=(-10, 16),
-        textcoords="offset points",
-        ha="right",
-        color="#3B7D35",
-        fontsize=10.5,
-    )
-    axes[2].set_xscale("log", base=2)
-    axes[2].set(
-        xlabel="Number of generated samples, $K$",
-        ylabel="Best-of-$K$ ADE (m)",
-        title="Utility of stochastic samples",
-        xticks=k_values,
-        xticklabels=[str(value) for value in k_values],
-    )
-    axes[2].legend(frameon=False, fontsize=9.5)
-    style_axes(axes[2])
-
-    ordered = np.sort(per_condition)
-    cumulative = np.arange(1, len(ordered) + 1) / len(ordered)
-    axes[3].plot(ordered, cumulative, color=GENERATED_COLOR, linewidth=1.8, label="ADE")
-    median, p95 = np.quantile(per_condition, (0.5, 0.95))
-    axes[3].axvspan(median, p95, color=GENERATED_COLOR, alpha=0.08, linewidth=0)
-    axes[3].scatter(
-        (median, p95),
-        (0.5, 0.95),
-        color=(REAL_COLOR, "#E45756"),
-        zorder=3,
-    )
-    axes[3].text(
-        0.04,
-        0.96,
-        f"ADE median {median:.3f} m\nADE P95 {p95:.3f} m",
-        transform=axes[3].transAxes,
-        va="top",
-        fontsize=10.0,
-        bbox={"facecolor": "white", "edgecolor": "none", "alpha": 0.85},
-    )
-    axes[3].set(
-        xlabel="Mean error per condition (m)",
-        ylabel="Cumulative probability",
-        title="Trajectory ADE distribution",
-        xlim=(ordered[0] * 0.9, ordered[-1] * 1.04),
-        ylim=(0.0, 1.01),
-    )
-    axes[3].set_xscale("log")
-    from matplotlib.ticker import LogLocator, StrMethodFormatter
-
-    axes[3].xaxis.set_major_locator(LogLocator(base=10, subs=(1, 2, 5)))
-    axes[3].xaxis.set_major_formatter(StrMethodFormatter("{x:g}"))
-    axes[3].legend(frameon=False, loc="lower right", fontsize=10.5)
-    style_axes(axes[3])
-
-    log_position = np.log10(per_condition)
-    log_velocity = np.log10(velocity_error)
-    density = axes[4].hexbin(
-        log_position,
-        log_velocity,
-        gridsize=42,
-        bins="log",
-        mincnt=1,
-        cmap="viridis",
-        linewidths=0.08,
-        rasterized=True,
-    )
-    slope, intercept = np.polyfit(log_position, log_velocity, 1)
-    x_limits = np.quantile(log_position, (0.005, 0.995))
-    y_limits = np.quantile(log_velocity, (0.005, 0.995))
-    regression_x = np.linspace(*x_limits, 100)
-    axes[4].plot(
-        regression_x,
-        slope * regression_x + intercept,
-        color="white",
-        linewidth=2.2,
-        alpha=0.9,
-    )
-    axes[4].plot(
-        regression_x,
-        slope * regression_x + intercept,
-        color="#303030",
-        linewidth=0.9,
-    )
-    from matplotlib.ticker import MaxNLocator
-
-    tick_locator = MaxNLocator(nbins=4)
-    position_ticks = tick_locator.tick_values(*x_limits)
-    velocity_ticks = tick_locator.tick_values(*y_limits)
-    axes[4].set(
-        xlabel="Expected ADE (m)",
-        ylabel="Mean velocity error (m/s)",
-        title="Position–velocity error density",
-        xlim=x_limits,
-        ylim=y_limits,
-        xticks=position_ticks,
-        xticklabels=[f"{10 ** value:.2g}" for value in position_ticks],
-        yticks=velocity_ticks,
-        yticklabels=[f"{10 ** value:.2g}" for value in velocity_ticks],
-    )
-    correlation = np.corrcoef(log_position, log_velocity)[0, 1]
-    axes[4].text(
-        0.04,
-        0.94,
-        f"log-scale $r={correlation:.2f}$",
-        transform=axes[4].transAxes,
-        ha="left",
-        va="top",
-        color="white",
-        fontsize=10.5,
-        bbox={
-            "boxstyle": "round,pad=0.20",
-            "facecolor": "#303030",
-            "edgecolor": "none",
-            "alpha": 0.75,
-        },
-    )
-    colorbar = figure.colorbar(density, ax=axes[4], pad=0.02, fraction=0.05)
-    colorbar.set_label("Condition count", fontsize=10.5)
-    colorbar.ax.tick_params(labelsize=9)
-    style_axes(axes[4], grid=False)
-
-    _panel_labels(axes)
-    figures = ensure_dir(output / "figures")
-    figure.savefig(figures / "evaluation_diagnostics.png", dpi=PAPER_FIGURE_DPI)
-    plt.close(figure)
+    modeled = active.any(axis=1)
+    draws = min(sample_ade.shape[1], DRAW_COUNT)
+    pairs = pd.DataFrame({
+        "row_index": rows[modeled], "recording_id": recordings[modeled], "pchip": baseline_ade[modeled],
+        "residual": sample_ade[modeled].mean(axis=1), "weight": 1,
+    })
+    pairs.to_csv(output / "pchip_reference_pairs.csv", index=False)
+    pairs = pairs.assign(**{SINGLE: sample_ade[modeled, 0]},
+                         min_ade_k_m=sample_ade[modeled, :draws].min(axis=1), draws=draws)
+    index = {int(row): i for i, row in enumerate(rows)}
+    tables = []
+    for name, case in diagnostic_cases(pairs).items():
+        local = index[case.row_index]
+        reference = dataset[local]["trajectory_reference"].numpy()
+        tables.append(highd_case(case, truth[local], reference, samples[local], active[local], name))
+    write_cases(output, tables)
+    render_dataset("highD", pairs, output, manuscript_pyplot(), split=split)
 
 
 @torch.no_grad()
@@ -879,11 +529,11 @@ def evaluate_background_diffusion(
     config_dir: Path,
 ) -> dict[str, Any]:
     evaluation = config["evaluation"]
-    output = ensure_dir(config["paths"]["output_dir"])
+    output = ensure_dir(output_directory(config, config_dir))
     cohort_path = output / "cohorts/cut_in.npz"
     if not cohort_path.is_file():
         raise FileNotFoundError(
-            f"missing {cohort_path}; run diffusion/scripts/prepare.py"
+            f"missing {cohort_path}; run diffusion/highD/prepare.py"
         )
     device = select_device(evaluation.get("device", "auto"))
     set_seed(int(evaluation.get("seed", 42)))
@@ -916,6 +566,7 @@ def evaluate_background_diffusion(
     generated_vx_batches: list[np.ndarray] = []
     target_vx_batches: list[np.ndarray] = []
     velocity_error_batches: list[np.ndarray] = []
+    pchip_ade_batches: list[np.ndarray] = []
     c0_batches: list[np.ndarray] = []
     ego_future_batches: list[np.ndarray] = []
     generated_risk_batches: list[dict[str, np.ndarray]] = []
@@ -959,6 +610,7 @@ def evaluate_background_diffusion(
         )
         full_target = raw_batch["future_states"].numpy()
         target = full_target[:, :, 1:]
+        pchip_ade_batches.append(_errors(reference[:, None], target[..., :2], active)[0][:, 0])
         _accumulate_component_errors(
             velocity_error_totals,
             generated_states[..., 2:4],
@@ -1180,14 +832,8 @@ def evaluate_background_diffusion(
         trajectory_pca_sequence_row=row_index[projection_pairs[:, 0]],
         trajectory_pca_agent_slot=projection_pairs[:, 1] + 1,
     )
-    _save_evaluation_diagnostics(
-        summary,
-        sample_ade[modeled],
-        recording_ids[modeled],
-        velocity_error[modeled],
-        real_projection,
-        generated_projection,
-        explained,
-        output,
+    _render_background_diagnostics(
+        output, str(evaluation["split"]), dataset, row_index, recording_ids, np.concatenate(pchip_ade_batches),
+        sample_ade, targets, samples, active,
     )
     return summary

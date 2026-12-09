@@ -1,0 +1,4 @@
+# Local Git checkouts are pinned in checkouts.json.
+/flow_planner/
+/carl/
+/nuplan-devkit/

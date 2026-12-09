@@ -1,1 +1,0 @@
-"""Upstream TrafficBots model namespace."""

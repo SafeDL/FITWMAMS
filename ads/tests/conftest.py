@@ -6,6 +6,7 @@ import pytest
 import torch
 
 from ads.common.instances import GeneratedSource
+from hierarchical_world_model.src.qualification import initial_state_geometry
 from tools.evt import GPDTailModel
 
 
@@ -22,13 +23,15 @@ class SmallSampler:
         valid[:, :2] = True
         plan = (
             states[:, None, 1:, :2]
-            + np.arange(149)[None, :, None, None] * 0.04 * states[:, None, 1:, 2:4]
+            + np.arange(1, 150)[None, :, None, None] * 0.04 * states[:, None, 1:, 2:4]
         )
         return SimpleNamespace(
             initial_states=states,
             initial_valid=valid,
             soft_plan=plan.astype(np.float32),
             vehicle_dimensions=np.tile(np.asarray((4.8, 1.8), np.float32), (n, 7, 1)),
+            road_projection_delta=None,
+            qualification=None,
         )
 
 
@@ -88,3 +91,25 @@ def evt():
 @pytest.fixture
 def world_factory():
     return lambda event: SmallWorld()
+
+
+@pytest.fixture
+def collision_factory(world_factory):
+    def make_world(event):
+        world = world_factory(event)
+        advance = world.advance_response
+
+        def with_collision(action):
+            diagnostics = advance(action)
+            flags = initial_state_geometry(
+                world.states.numpy(), event.valid, event.vehicle_dimensions, event.geometry
+            )[0]
+            if flags[0] or flags[2]:
+                diagnostics["collision"] = torch.ones(1, dtype=torch.bool)
+                diagnostics["crashed"][:, :2] = True
+            return diagnostics
+
+        world.advance_response = with_collision
+        return world
+
+    return make_world

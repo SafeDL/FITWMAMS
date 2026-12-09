@@ -17,6 +17,10 @@ import torch
 LANE_ADJACENCY_GAP_TOLERANCE_M = 2.1
 
 
+class InvalidScene(ValueError):
+    """A generated physical state cannot satisfy the declared scene support."""
+
+
 def _lane_adjacency(
     centers_y: np.ndarray,
     widths_m: np.ndarray,
@@ -413,4 +417,90 @@ def paired_rectangle_separation(pi, hi, di, pj, hj, dj):
             (dx * cj + dy * sj).abs() - lj - li * cosine - wi * sine,
             (-dx * sj + dy * cj).abs() - wj - li * sine - wi * cosine,
         ),
+    )
+
+
+def initial_state_separation(states: np.ndarray, dimensions: np.ndarray) -> np.ndarray:
+    """All-pair SAT gaps using the backend's velocity-derived initial headings."""
+    state = torch.as_tensor(np.asarray(states), dtype=torch.float64)
+    dims = torch.as_tensor(np.asarray(dimensions), dtype=torch.float64)
+    heading = torch.atan2(state[..., 3], state[..., 2])
+    heading = torch.where(
+        torch.linalg.vector_norm(state[..., 2:4], dim=-1) < 1e-6, 0, heading
+    )
+    return paired_rectangle_separation(
+        state[..., :, None, :2],
+        heading[..., :, None],
+        dims[..., :, None, :],
+        state[..., None, :, :2],
+        heading[..., None, :],
+        dims[..., None, :, :],
+    ).numpy()
+
+
+def initial_state_collision_envelope(states, dimensions, dt_s):
+    """SAT gap after the backend's constant-velocity interval expansion.
+
+    HighwayEnv can schedule an impact for the next step while rectangles are
+    still separated at both recorded frames. Admission must inspect that
+    expansion as well as instantaneous geometry.
+    """
+    state = np.asarray(states, np.float64)
+    half = np.asarray(dimensions, np.float64) * 0.5
+    heading = np.arctan2(state[..., 3], state[..., 2])
+    ci, si = np.cos(heading[..., :, None]), np.sin(heading[..., :, None])
+    cj, sj = np.cos(heading[..., None, :]), np.sin(heading[..., None, :])
+    cosine, sine = np.abs(ci * cj + si * sj), np.abs(si * cj - ci * sj)
+    li, wi = half[:, None, 0], half[:, None, 1]
+    lj, wj = half[None, :, 0], half[None, :, 1]
+    delta = state[..., None, :, :2] - state[..., :, None, :2]
+    displacement = dt_s * (state[..., :, None, 2:4] - state[..., None, :, 2:4])
+
+    def gap(x, y, radius):
+        distance = delta[..., 0] * x + delta[..., 1] * y
+        travel = displacement[..., 0] * x + displacement[..., 1] * y
+        return np.abs(distance - travel * 0.5) - radius - np.abs(travel) * 0.5
+
+    return np.maximum.reduce(
+        (
+            gap(ci, si, li + lj * cosine + wj * sine),
+            gap(-si, ci, wi + lj * sine + wj * cosine),
+            gap(cj, sj, lj + li * cosine + wi * sine),
+            gap(-sj, cj, wj + li * sine + wi * cosine),
+        )
+    )
+
+
+def rectangle_lateral_span(heading: np.ndarray, dimensions: np.ndarray) -> np.ndarray:
+    """Full lateral footprint of each rotated vehicle on the straight road."""
+    dims = np.asarray(dimensions)
+    return (
+        np.abs(np.sin(heading)) * dims[..., 0] + np.abs(np.cos(heading)) * dims[..., 1]
+    )
+
+
+def initial_state_geometry(states, valid, dimensions, geometry):
+    """Ego overlap/offroad and NPC overlap/offroad, optionally batched."""
+    state, present = np.asarray(states), np.asarray(valid, bool)
+    overlap = (
+        (initial_state_separation(state, dimensions) <= 0)
+        & (present[..., :, None] & present[..., None, :])
+        & ~np.eye(state.shape[-2], dtype=bool)
+    )
+    heading = np.arctan2(state[..., 3], state[..., 2])
+    heading[np.linalg.norm(state[..., 2:4], axis=-1) < 1e-6] = 0
+    offroad = (
+        geometry.offroad(
+            state[..., :2], vehicle_width_m=rectangle_lateral_span(heading, dimensions)
+        )
+        & present
+    )
+    return np.stack(
+        (
+            overlap[..., 0, :].any(axis=-1),
+            offroad[..., 0],
+            overlap[..., 1:, 1:].any(axis=(-1, -2)),
+            offroad[..., 1:].any(axis=-1),
+        ),
+        axis=-1,
     )

@@ -8,15 +8,15 @@ import numpy as np
 import pytest
 import torch
 
+from ads import NATIVE_PLANNERS
 from ads.common.control import NuplanTrajectoryController
 from ads.common.environment import PolicyEnvironment
 from ads.common.randomness import PolicyRandomContext
 from ads.common.setup import load_policy
-from ads.nuplan.assets import official_path
-from ads.nuplan.features import build_features, sample_history
-from ads.nuplan.losses import OBJECTIVES
-from ads.nuplan.teacher import demonstration
-from ads.tasks import NATIVE_PLANNERS
+from ads.common.nuplan.assets import official_path
+from ads.common.nuplan.features import build_features, sample_history
+from ads.common.nuplan.losses import OBJECTIVES
+from ads.common.nuplan.teacher import demonstration
 
 
 @pytest.fixture(params=NATIVE_PLANNERS)
@@ -92,7 +92,7 @@ def test_masks_apply_to_native_training_inputs_and_objectives(planner, instance)
 def test_full_valid_objective_matches_published_training(
     planner, instance, world_factory
 ):
-    from ads.nuplan.losses import targets
+    from ads.common.nuplan.losses import targets
 
     env = PolicyEnvironment(planner.algorithm, [instance], world_factory)
     observation, _ = env.reset()
@@ -115,7 +115,7 @@ def test_full_valid_objective_matches_published_training(
         torch.manual_seed(20260926)
         actual = OBJECTIVES[planner.algorithm](planner, [sample])
         torch.manual_seed(20260926)
-        from ads.diffusion_planner.vendor.diffusion_planner.loss import (
+        from ads.diffusion_planner.upstream.loss import (
             diffusion_loss_func,
         )
 
@@ -199,9 +199,20 @@ def test_missing_checkpoint_is_never_replaced_with_random_weights(algorithm, tmp
         load_policy(algorithm, tmp_path / "missing", device="cpu")
 
 
+def test_trajectory_tracking_uses_the_world_speed_range(instance):
+    states = instance.event.initial_states.copy()
+    states[0, 2] = 48.8
+    event = replace(instance.event, initial_states=states)
+    controller = NuplanTrajectoryController(event)
+    poses = np.zeros((80, 3))
+    poses[:, 0] = np.arange(1, 81) * 4.88
+    controller.update_target(poses)
+    np.testing.assert_allclose(controller.control(states[0]), [0, 0], atol=1e-5)
+
+
 @pytest.mark.parametrize("algorithm", NATIVE_PLANNERS)
 def test_export_entrypoint_preserves_official_configuration(algorithm, tmp_path):
-    from ads.nuplan.export import export_policy
+    from ads.common.nuplan.export import export_policy
 
     with pytest.raises(ValueError, match="official artifact directory"):
         export_policy(

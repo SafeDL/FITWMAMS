@@ -1,0 +1,18 @@
+{
+  "source_scenes": 10151,
+  "prequalified_pairs": 544,
+  "geometry_specifications": 1261,
+  "specifications": 4,
+  "by_kind": {
+    "corridor_release": 2,
+    "acceleration": 2
+  },
+  "reasons": {
+    "prescribed_ego_body_conflict_with_full_source_context": 654,
+    "omitted_critical_neighbor": 515,
+    "prescribed_ego_leaves_observed_camera_interior": 64,
+    "prescribed_ego_crosses_road_boundary": 22,
+    "accepted": 4,
+    "remaining_front_constraint_after_nominal_release": 2
+  }
+}

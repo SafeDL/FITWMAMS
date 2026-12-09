@@ -76,6 +76,10 @@ def load_world(settings, *, distribution="tail_generated"):
             "excluded_slots": [],
             "fit_events": metrics["num_fit_events"],
             "distribution": distribution,
+            "initial_support": "oriented_vehicle_boxes_and_fixed_road_projection",
+            "reference_support": "full_horizon_road_speed_acceleration_yaw_bounds",
+            "nominal_execution_support": "calibrated_background_tracking_inside_road_pairwise_separation_and_backend_collision_envelope_without_ads",
+            "generation_budget": "qualified_scenarios_rejection_draws_separate",
         }
     )
     implementation = {}
@@ -83,7 +87,7 @@ def load_world(settings, *, distribution="tail_generated"):
         "hierarchical_world_model/src",
         "normalizing_flow/src",
         "diffusion/src",
-        "process_highD/src",
+        "process_dataset/src",
         "HighwayEnv/highway_env",
     ):
         for path in sorted((REPO_ROOT / directory).rglob("*.py")):
@@ -102,6 +106,10 @@ def load_policy(algorithm, path, *, device):
 
         return CaRLPolicy.load(path, device=device)
     if algorithm == "diffusion_planner":
+        if Path(path).suffix == ".json":
+            from ads.diffusion_planner.front_brake_policy import FrontBrakePolicy
+
+            return FrontBrakePolicy.load(path, device=device)
         from ads.diffusion_planner.policy import DiffusionPlannerPolicy
 
         return DiffusionPlannerPolicy.load(path, device=device)

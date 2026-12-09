@@ -11,7 +11,7 @@ from ads.common.randomness import PolicyRandomContext
 from ads.common.safety import initial_safety
 from hierarchical_world_model.src.execution import trajectory_event_risk
 from hierarchical_world_model.src.reaction_controller import ManeuverPhase
-from process_highD.src.safety_envelope_risk import (
+from process_dataset.src.safety_envelope_risk import (
     SafetyEnvelopeRiskOptions,
     pairwise_safety_envelope_intrusion,
 )
@@ -31,10 +31,14 @@ class EpisodeResult:
 
     @property
     def score(self):
+        if self.record.get("initial_safety_failure", False):
+            return -1.0
         return float(self.record["event_risk"])
 
     @property
     def level_score(self):
+        if self.record.get("initial_safety_failure", False):
+            return -1.0
         return 1.0 if self.failure else self.score / (1.0 + self.score)
 
     @property
@@ -101,8 +105,10 @@ def summarise_trace(
         mask = (gap > 0) & (lateral < 0) & (closing > 0.05)
         if mask.any():
             minimum_ttc = min(minimum_ttc, float(np.min(gap[mask] / closing[mask])))
-    collision = bool(info.get("collision", False))
-    offroad = bool(info.get("offroad", False))
+    initial = initial_safety(event)
+    environment_valid = not any(initial)
+    collision = bool(info.get("collision", False)) and environment_valid
+    offroad = bool(info.get("offroad", False)) and environment_valid
     safety_failure = collision or offroad
     npc_collision = initial_safety(event)[2] or any(
         np.asarray(d.get("collision_pairs", np.zeros((7, 7), bool)))[1:, 1:].any()
@@ -201,7 +207,12 @@ def summarise_trace(
         "critical_frame": int(critical_frame),
         "physics_steps": frames - 1,
         "elapsed_s": elapsed_s,
-        "initial_safety_failure": bool(any(initial_safety(event)[:2])),
+        "initial_safety_failure": not environment_valid,
+        "environment_valid": environment_valid,
+        "initial_ego_collision": initial[0],
+        "initial_ego_offroad": initial[1],
+        "initial_npc_collision": initial[2],
+        "initial_npc_offroad": initial[3],
         "source_kind": instance.source_kind,
         "source_metadata": instance.source_metadata,
         "recording_id": str(instance.source_metadata.get("recording_id", "")),
@@ -215,20 +226,26 @@ def summarise_trace(
     )
 
 
-def annotate_dependencies(result, controller):
+def annotate_dependencies(result, controller, *, scope="critical"):
     """Trace random writes through the frozen residual recurrence and ownership.
 
     Reading a noise row does not imply that row changes persistent state. The
     residual's age gate is replayed at float32 precision, including writes made
     before takeover. This bookkeeping never changes the traffic controller.
     """
+    if scope not in ("critical", "full"):
+        raise ValueError("dependency scope must be critical or full")
     omega = result.instance.event.exogenous_state
     masks = {
         name: np.zeros_like(value, bool) for name, value in omega.as_dict().items()
     }
     slot = int(result.record.get("critical_slot", -1))
-    related = {slot}
-    for diagnostic in result.diagnostics[: result.record["critical_frame"]]:
+    related = (
+        set(map(int, np.flatnonzero(result.instance.event.valid[1:]) + 1))
+        if scope == "full" else {slot}
+    )
+    stop = len(result.diagnostics) if scope == "full" else result.record["critical_frame"]
+    for diagnostic in result.diagnostics[:stop]:
         for name in ("takeover_influencer", "controller_realized_leader_index"):
             values = np.asarray(diagnostic.get(name, [])).reshape(-1)
             for actor in tuple(related):
@@ -247,7 +264,7 @@ def annotate_dependencies(result, controller):
     missing_maneuver_frames, unknown_admissions = [], []
     onset = controller.mobil_onset_calibration is not None
     for tick, diagnostic in enumerate(
-        result.diagnostics[: result.record["critical_frame"]]
+        result.diagnostics[:stop]
     ):
         owned = np.asarray(diagnostic.get("takeover_owned", np.zeros(6)), bool).reshape(
             -1
@@ -336,6 +353,8 @@ def annotate_dependencies(result, controller):
         maneuver = [0, 2, 3]
     masks["maneuver_latent"][..., [i for i in range(4) if i not in maneuver]] = False
     result.record.update(
+        dependency_scope=scope,
+        dependency_completeness="estimated_not_a_noninterference_certificate",
         input_dependencies={
             name: np.flatnonzero(mask).tolist()
             for name, mask in masks.items()
@@ -369,11 +388,15 @@ class WorldEvaluator:
         ledger=None,
         purpose="search",
         seed=20260926,
+        dependency_scope="critical",
     ):
         self.model, self.algorithm = model, algorithm
         self.world_factory, self.evt_model = world_factory, evt_model
         self.ledger, self.purpose = ledger, purpose
         self.seed = seed
+        if dependency_scope not in ("critical", "full"):
+            raise ValueError("dependency scope must be critical or full")
+        self.dependency_scope = dependency_scope
 
     def __call__(self, instance):
         started = time.perf_counter()
@@ -394,15 +417,8 @@ class WorldEvaluator:
             random_events=False,
         )
         obs, info = env.reset()
-        collision, offroad, npc_collision = initial_safety(instance.event)
-        info.update(
-            collision=collision,
-            offroad=offroad,
-            npc_collision=npc_collision,
-            stalled=False,
-        )
         total = 0.0
-        terminated = collision or offroad
+        terminated = env.initial_failure
         truncated = False
         decision = 0
         while not (terminated or truncated):
@@ -425,5 +441,5 @@ class WorldEvaluator:
         result.record["policy_random_mode"] = context.mode
         controller = getattr(env.world, "controller", None)
         if controller is not None:
-            annotate_dependencies(result, controller)
+            annotate_dependencies(result, controller, scope=self.dependency_scope)
         return result

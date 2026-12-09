@@ -3,6 +3,7 @@
 import numpy as np
 
 from ads.common.observations import from_local, to_local
+from hierarchical_world_model.src.core.dynamics import HIGHD_INTEGRATION_SPEED_MAX_MPS
 from hierarchical_world_model.src.highway import (
     steering_to_yaw_rate,
     yaw_rate_to_steering,
@@ -100,7 +101,7 @@ class NuplanTrajectoryController(ContinuousController):
 
     def __init__(self, event):
         super().__init__(event)
-        from ads.nuplan.features import rear_offset
+        from ads.common.nuplan.features import rear_offset
 
         self.current_ego = event.initial_states[0].copy()
         self.rear_offset = rear_offset(event.vehicle_dimensions)
@@ -120,7 +121,9 @@ class NuplanTrajectoryController(ContinuousController):
     def control(self, state):
         # Use the imminent part of the temporal plan, not its eight-second mean speed.
         index = min(int(self.time / 0.1), 79)
-        self.target_speed_mps = float(np.clip(self.speeds[index], 0, 45))
+        self.target_speed_mps = float(
+            np.clip(self.speeds[index], 0, HIGHD_INTEGRATION_SPEED_MAX_MPS)
+        )
         self.current_ego = np.asarray(state).copy()
         speed = float(np.linalg.norm(state[2:4]))
         local = to_local(self.path, state)

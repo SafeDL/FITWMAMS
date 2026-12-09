@@ -8,12 +8,8 @@ from matplotlib.collections import LineCollection, PolyCollection
 from matplotlib.colors import to_rgba
 from PIL import Image
 
-from process_highD.src.natural_event_playback import (
-    ROAD_COLOR,
-    SLOT_COLOR,
-    TARGET_COLOR,
-    NaturalPlaybackOptions,
-)
+from process_dataset.src.natural_event_playback import NaturalPlaybackOptions
+from tools.playback_style import SLOT_COLOR, TARGET_COLOR, road_boundaries
 from tools.plot_style import get_pyplot
 
 from ..core.utils import load_json, save_json
@@ -79,21 +75,12 @@ def render_movie(cohort, states, valid, run, destination, title, *, event=None):
     motion = states.copy()
     motion[..., :2] -= np.asarray([origin_x, origin_y])
     lane_edges = np.r_[centers - widths / 2, centers[-1] + widths[-1] / 2] - origin_y
-    axis.set_facecolor(ROAD_COLOR)
     axis.set_ylim(lane_edges[0] - 2.5, lane_edges[-1] + 2.5)
     axis.set_aspect("equal", adjustable="box")
     axis.set_xlabel("x [m]", fontsize=10)
     axis.set_ylabel("y [m]", fontsize=10)
     axis.tick_params(labelsize=8)
-    for boundary, edge in enumerate(lane_edges):
-        outer = boundary in (0, len(lane_edges) - 1)
-        axis.axhline(
-            edge,
-            color="white",
-            linewidth=0.8,
-            linestyle="-" if outer else "--",
-            alpha=0.45 if outer else 0.28,
-        )
+    road_boundaries(axis, lane_edges)
     body = PolyCollection([], edgecolors="black", linewidths=0.8, zorder=4)
     trail = LineCollection([], linewidths=1.6, alpha=0.78, zorder=2)
     axis.add_collection(trail)
@@ -175,7 +162,7 @@ def render_movie(cohort, states, valid, run, destination, title, *, event=None):
     )
     plt.close(figure)
     return {
-        "gif": destination.name,
+        "gif": str(destination.resolve()),
         "frame_count": len(frames),
         "first_frame": int(begin),
         "last_frame": int(end),
@@ -186,7 +173,7 @@ def render_movie(cohort, states, valid, run, destination, title, *, event=None):
         "resolution": [1440, 360],
         "view_width_m": options.view_width_m,
         "camera": "focus NPC" if actor is not None else "fixed road midpoint",
-        "format_reference": "results/evt/playbacks/",
+        "format_reference": "figures/evt/highD/playbacks/",
     }
 
 
@@ -222,8 +209,10 @@ def select_lane_example(directory):
 
 def render_autonomous_examples(output):
     output = Path(output)
-    destination = output / "animations"
-    destination.mkdir(exist_ok=True)
+    from tools.figure_paths import research_figure_directory
+
+    destination = research_figure_directory(output / "animations")
+    destination.mkdir(parents=True, exist_ok=True)
     selected_stage, models = stage_models(output)
     candidate, population, mobil = models[selected_stage]
     report = load_json(output / "autonomous_traffic/report.json")
@@ -237,7 +226,7 @@ def render_autonomous_examples(output):
         "seed": SEED,
         "duration_s": report["long"]["duration_seconds"],
     }
-    manifest_path = destination / "manifest.json"
+    manifest_path = output / "animations/manifest.json"
     if (
         manifest_path.exists()
         and load_json(manifest_path).get("parameters") == parameters
@@ -387,5 +376,5 @@ def render_autonomous_examples(output):
         "movies": movies,
         "lane_change": detail,
     }
-    save_json(manifest, destination / "manifest.json")
+    save_json(manifest, manifest_path)
     return manifest

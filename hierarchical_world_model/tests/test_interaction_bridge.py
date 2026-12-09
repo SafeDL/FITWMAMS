@@ -223,7 +223,7 @@ def test_natural_thresholds_keep_conflict_and_noncollision_budgets_separate(
     import numpy as np
     import yaml
 
-    from hierarchical_world_model.scripts import calibrate_bridge as calibration
+    from hierarchical_world_model.highD import calibrate_bridge as calibration
 
     monkeypatch.setattr(calibration, "ROOT", tmp_path)
     monkeypatch.setattr(calibration, "OUTPUT", tmp_path)

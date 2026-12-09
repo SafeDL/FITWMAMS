@@ -6,7 +6,12 @@ import torch
 
 from hierarchical_world_model.src.core.sequential_dataset import recording_lane_map
 from hierarchical_world_model.src.highway import HighwayEnvTraffic
-from hierarchical_world_model.src.scene_geometry import SceneGeometry, VehicleDimensions
+from hierarchical_world_model.src.scene_geometry import (
+    SceneGeometry,
+    VehicleDimensions,
+    initial_state_collision_envelope,
+    initial_state_separation,
+)
 from hierarchical_world_model.src.stochastic_drivers.online import (
     nearest_leader_observation,
 )
@@ -109,6 +114,63 @@ def test_geometry_and_offroad_are_translation_invariant() -> None:
             np.asarray(((0.0, shift + 5.3),)),
             vehicle_width_m=np.asarray((2.0,)),
         ).item()
+
+
+def test_initial_sat_matches_backend_for_rotated_long_trucks():
+    states = np.zeros((7, 6), np.float32)
+    states[0, :4] = (0, 0, 23.345184, -0.114539)
+    states[1, :4] = (2.860913, -3.939039, 21.527462, 0.225147)
+    states[2, :4] = (-11.654087, -3.808035, 18.685223, -0.089593)
+    dims = np.tile([4.8, 1.8], (7, 1))
+    dims[1:3] = ((16.98, 2.5), (12.03, 2.83))
+    traffic = HighwayEnvTraffic()
+    traffic.reset(states, np.arange(7) < 3, vehicle_dimensions=dims)
+    gaps = initial_state_separation(states, dims)
+    vehicles = traffic._slot_vehicles()
+    for a, b in ((0, 1), (0, 2), (1, 2)):
+        assert (gaps[a, b] <= 0) == vehicles[a]._is_colliding(vehicles[b], 0)[0]
+    assert gaps[1, 2] < 0
+
+
+def test_collision_envelope_matches_backend_prediction_for_rotated_pairs():
+    from HighwayEnv.highway_env.utils import are_polygons_intersecting, rect_corners
+
+    rng = np.random.default_rng(139)
+    states = np.zeros((256, 2, 6))
+    states[..., :2] = rng.uniform(-8, 8, (256, 2, 2))
+    heading = rng.uniform(-0.4, 0.4, (256, 2))
+    speed = rng.uniform(5, 45, (256, 2))
+    states[..., 2] = speed * np.cos(heading)
+    states[..., 3] = speed * np.sin(heading)
+    dimensions = np.array([[16.0, 2.5], [4.8, 1.8]])
+    gaps = initial_state_collision_envelope(states, dimensions, 0.04)[:, 0, 1]
+    prediction_only = 0
+    for index, state in enumerate(states):
+        polygons = []
+        for slot in range(2):
+            corners = rect_corners(
+                state[slot, :2], *dimensions[slot], heading[index, slot]
+            )
+            polygons.append(np.vstack((corners, corners[0])))
+        current, predicted, _ = are_polygons_intersecting(
+            *polygons, state[0, 2:4] * 0.04, state[1, 2:4] * 0.04
+        )
+        assert (gaps[index] <= 0) == predicted
+        prediction_only += predicted and not current
+    assert prediction_only > 0
+
+
+def test_rotated_vehicle_road_overhang_is_checked_during_execution():
+    geometry = SceneGeometry.straight_template(lane_centers_y=np.array([0.0]))
+    states = np.zeros((7, 6), np.float32)
+    states[0, 2:4] = (10, 1)
+    dims = np.tile([16.0, 2.5], (7, 1))
+    traffic = HighwayEnvTraffic()
+    traffic.reset(
+        states, np.arange(7) == 0, scene_geometry=geometry, vehicle_dimensions=dims
+    )
+    result = traffic.step(np.zeros((6, 2)), ego_action=np.zeros(2))
+    assert result.offroad[0]
 
 
 def test_boundary_clearance_distinguishes_small_overhang_from_center_outside():

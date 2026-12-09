@@ -1,0 +1,103 @@
+{
+  "cohorts": {
+    "path": "/home/hp/FITWMAMS/results/ads/diffusion_planner_repair/action_aligned/front_braking_preservation/independent/sealed.json",
+    "sha256": "929d5d45b2dbca0b1e9bd8e20a3c382e3de1a580fc0b522d3b7518a6f82b5d94"
+  },
+  "deployment": {
+    "path": "/home/hp/FITWMAMS/results/ads/diffusion_planner_repair/action_aligned/front_braking_preservation/protocol.json",
+    "sha256": "73caaf0f45e29e40acd5baff4ca8dbd3bbb14dbeee167aecfc87600a505f9964"
+  },
+  "development": {
+    "path": "/home/hp/FITWMAMS/results/ads/diffusion_planner_repair/action_aligned/front_braking_preservation/development_replay.json",
+    "sha256": "8b2fb26c9c46fe379ba74ed5c02a4ae18e55148ccb5670fd2f466ac8bc015a2b"
+  },
+  "implementation": {
+    "path": "/home/hp/FITWMAMS/ads/diffusion_planner/repair_tracker_independent.py",
+    "sha256": "c04d1bf8517b9f817297f20b3afa90bb2f2fe61985166192cb55bd16aa968d6c"
+  },
+  "isolation": {
+    "path": "/home/hp/FITWMAMS/results/ads/diffusion_planner_repair/action_aligned/front_braking_preservation/independent/isolation.json",
+    "sha256": "f6c1bbd16732e601215643a5515b8faeb49146a27f30c8d3d4099c932c9298fe"
+  },
+  "models": {
+    "conservative": {
+      "path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/diffusion_planner_repair/action_aligned/front_braking_preservation/deployment/conservative/candidate.json",
+      "sha256": "8d512e8233ac12486b5a66e935042b1d3c5960b4bf863c28213991ef41402c27"
+    },
+    "early": {
+      "path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/diffusion_planner_repair/action_aligned/front_braking_preservation/deployment/early/candidate.json",
+      "sha256": "74ce02afcbebde3e3d3f7d62b48f16437b770b461d2ee938cb1ed618f1d5ff43"
+    },
+    "official": {
+      "path": "/home/hp/FITWMAMS/ads/diffusion_planner/artifacts/model.pth",
+      "sha256": "7a441df91ebe1c912d8262010c40486da24f425f757e2b4228072e251ab67d45"
+    },
+    "recent": {
+      "path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/diffusion_planner_repair/action_aligned/front_braking_preservation/deployment/recent/candidate.json",
+      "sha256": "fc1b1c0c6fb03238c78e0c89be526dd69508090442ca2a8ea5b866435482f273"
+    }
+  },
+  "settings": {
+    "admission_reuse_index": "results/ads/runs/domain_repair/admission_reuse_index.json",
+    "ddim_steps": 20,
+    "evaluation": {
+      "instances": 5000,
+      "natural_flow_checkpoint": "results/flow/natural/checkpoints/scenario_flow.pt"
+    },
+    "evt_model": "results/evt/evt_model.json",
+    "master_seed": 20260926,
+    "materials": {
+      "development_instances": 5000,
+      "retention_source": "results/ads/history/safety_enhanced/materials.json"
+    },
+    "methods": [
+      "guided"
+    ],
+    "native_materials": "/media/hp/DATA/nuplan_workspace/data/nuplan-v1.1/retention/diffusion_planner/materials.json",
+    "output_dir": "results/ads/runs/domain_repair",
+    "repair": {
+      "ema_decay": 0.999,
+      "expert_candidates": 128,
+      "learning_rate": 1e-05,
+      "micro_batch_size": 8,
+      "minimum_phase_updates": 250,
+      "reference_updates": 250,
+      "retention_coefficient": 1.0
+    },
+    "reuse_search": "results/ads/runs/domain_repair/search",
+    "run_kind": "diffusion_planner_action_aligned",
+    "runtime": {
+      "device": "cuda",
+      "expert_workers": 16,
+      "generation_batch_size": 32,
+      "search_workers": 6,
+      "torch_threads": 1,
+      "workers": 12,
+      "world_device": "cpu"
+    },
+    "search": {
+      "active_paths": 2,
+      "archive_capacity": 16,
+      "archive_root_limit": 4,
+      "batch_size": 500,
+      "beta": 0.2,
+      "budget": 5000,
+      "coverage_delta": 0.05,
+      "elite_fraction": 0.1,
+      "fixed_budget": true,
+      "generation_batch_size": 32,
+      "initial_samples": 1024,
+      "joint_fraction": 0.2,
+      "stall_batches": 2,
+      "subset_max_levels": 8,
+      "terminal_batch_size": 50,
+      "terminal_proposals": 250
+    },
+    "search_controls": [],
+    "world_config": "hierarchical_world_model/config.yaml"
+  },
+  "training": {
+    "path": "/home/hp/FITWMAMS/results/ads/diffusion_planner_repair/action_aligned/tracking_execution_retention/protocol.json",
+    "sha256": "5942b548d72dfc9f22c77abc5212ddaed447783d53c9f6c54d9d69b4e53783f7"
+  }
+}

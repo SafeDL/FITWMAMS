@@ -31,21 +31,22 @@ def evaluate_mobil_candidates(
     safe_braking_mps2: float | torch.Tensor = 4.0,
     plan_keep_bias_mps2: float | torch.Tensor = 0.1,
 ) -> MOBILDecision:
-    """Evaluate lower-y and higher-y candidate lanes for all six NPCs."""
+    """Evaluate lower-y and higher-y candidate lanes for every NPC."""
     batch = states.shape[0]
-    if states.shape[1:] != (7, 6) or valid.shape != states.shape[:2]:
-        raise ValueError("MOBIL expects states [batch,7,6] and valid [batch,7]")
-    if theta.shape != (batch, 6, 5):
-        raise ValueError("theta must have shape [batch,6,5]")
+    count = states.shape[1] - 1
+    if states.shape[-1] != 6 or count < 1 or valid.shape != states.shape[:2]:
+        raise ValueError("MOBIL expects states [batch,actors,6] and matching valid")
+    if theta.shape != (batch, count, 5):
+        raise ValueError("theta must have shape [batch,NPCs,5]")
 
     def actor_parameter(value: float | torch.Tensor, name: str) -> torch.Tensor:
         result = torch.as_tensor(value, dtype=states.dtype, device=states.device)
         if result.ndim == 0:
-            return result.expand(batch, 6)
-        if result.shape == (6,):
+            return result.expand(batch, count)
+        if result.shape == (count,):
             return result[None].expand(batch, -1)
-        if result.shape != (batch, 6):
-            raise ValueError(f"{name} must be scalar, [6], or [batch,6]")
+        if result.shape != (batch, count):
+            raise ValueError(f"{name} must be scalar, [NPCs], or [batch,NPCs]")
         return result
 
     politeness_value = actor_parameter(politeness, "politeness")
@@ -61,13 +62,15 @@ def evaluate_mobil_candidates(
             vehicle_lengths_m, dtype=states.dtype, device=states.device
         )
     )
-    actor_index = torch.arange(1, 7, device=states.device)[None].expand(batch, -1)
+    actor_index = torch.arange(1, count + 1, device=states.device)[None].expand(
+        batch, -1
+    )
 
     def acceleration(
         follower_actor: torch.Tensor, leader_actor: torch.Tensor
     ) -> torch.Tensor:
         has_follower = follower_actor.gt(0)
-        follower = follower_actor.clamp(1, 6)
+        follower = follower_actor.clamp(1, count)
         leader = leader_actor.clamp_min(0)
         follower_state = torch.gather(states, 1, follower[..., None].expand(-1, -1, 6))
         leader_state = torch.gather(states, 1, leader[..., None].expand(-1, -1, 6))
@@ -92,9 +95,9 @@ def evaluate_mobil_candidates(
     current_leader = relations.leader_index[:, 1:]
     current_acceleration = acceleration(actor_index, current_leader)
     incentives = torch.full(
-        (batch, 6, 2), -float("inf"), dtype=states.dtype, device=states.device
+        (batch, count, 2), -float("inf"), dtype=states.dtype, device=states.device
     )
-    safe = torch.zeros((batch, 6, 2), dtype=torch.bool, device=states.device)
+    safe = torch.zeros((batch, count, 2), dtype=torch.bool, device=states.device)
     for side_index in range(2):
         front = relations.adjacent_front_index[:, 1:, side_index]
         rear = relations.adjacent_rear_index[:, 1:, side_index]

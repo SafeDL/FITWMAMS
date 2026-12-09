@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 from collections.abc import Callable, Sequence
-from copy import deepcopy
 from typing import Any, ClassVar
 
 import gymnasium as gym
@@ -11,6 +10,7 @@ import numpy as np
 import torch
 from gymnasium import spaces
 
+from ads import NATIVE_PLANNERS, POLICY_SUFFIX
 from ads.common.control import (
     ContinuousController,
     NuplanTrajectoryController,
@@ -22,7 +22,6 @@ from ads.common.observations import (
 )
 from ads.common.safety import initial_safety
 from ads.common.world import WorldEvent
-from ads.tasks import NATIVE_PLANNERS, POLICY_SUFFIX
 from hierarchical_world_model.src.highway import yaw_rate_to_steering
 
 LONGITUDINAL_RESPONSE_THRESHOLD_MPS2 = 0.2
@@ -318,57 +317,6 @@ class _WorldEnvironment(gym.Env):
 
 
 class PolicyEnvironment(_WorldEnvironment):
-    SNAPSHOT_FIELDS = (
-        "controller",
-        "decision_count",
-        "_last_ego_action",
-        "_next_event",
-        "_npc_response_mode_counts",
-        "_npc_action_delta_sum",
-        "_npc_action_delta_count",
-        "physics_states",
-        "physics_controls",
-        "physics_diagnostics",
-        "previous_native_action",
-        "initial_failure",
-        "initial_info",
-    )
-
-    def snapshot(self, policy=None):
-        if self.world is None or self.event is None:
-            raise RuntimeError("Reset before capturing an ADS snapshot")
-        state = {
-            "algorithm": self.algorithm,
-            "event_id": self.event.event_id,
-            "world": self.world.snapshot(),
-            "runtime": {
-                name: deepcopy(getattr(self, name)) for name in self.SNAPSHOT_FIELDS
-            },
-            "environment_rng": deepcopy(self._rng.bit_generator.state),
-        }
-        if policy is not None:
-            state["policy"] = {
-                "random_context": policy.random_context,
-                "decision": policy.decision,
-            }
-        return state
-
-    def restore(self, snapshot, policy=None):
-        if (
-            self.event is None
-            or snapshot["event_id"] != self.event.event_id
-            or snapshot["algorithm"] != self.algorithm
-        ):
-            raise ValueError("ADS snapshot belongs to another algorithm or instance")
-        self.world.restore(snapshot["world"])
-        for name, value in snapshot["runtime"].items():
-            setattr(self, name, deepcopy(value))
-        self._rng.bit_generator.state = deepcopy(snapshot["environment_rng"])
-        if policy is not None:
-            policy.random_context = snapshot["policy"]["random_context"]
-            policy.decision = snapshot["policy"]["decision"]
-        return self._observation()
-
     def __init__(
         self,
         algorithm,
@@ -411,7 +359,7 @@ class PolicyEnvironment(_WorldEnvironment):
                 }
             )
         elif algorithm in NATIVE_PLANNERS:
-            from ads.nuplan.features import PlannerObservationSpace
+            from ads.common.nuplan.features import PlannerObservationSpace
 
             self.action_space = spaces.Box(-np.inf, np.inf, (80, 3), dtype=np.float32)
             self.observation_space = PlannerObservationSpace()
@@ -419,19 +367,21 @@ class PolicyEnvironment(_WorldEnvironment):
 
     def reset(self, **kwargs):
         observation, info = super().reset(**kwargs)
-        collision, offroad, npc = initial_safety(self.event)
-        self.initial_failure = collision or offroad
+        collision, offroad, npc, npc_offroad = initial_safety(self.event)
+        self.initial_failure = collision or offroad or npc or npc_offroad
         self.initial_info = {
             **info,
             "collision": collision,
             "offroad": offroad,
             "npc_collision": npc,
-            "safety_failure": self.initial_failure,
+            "npc_offroad": npc_offroad,
+            "safety_failure": False,
             "stalled": False,
             "progress_m": 0.0,
             "executed_physics_steps": 0,
             "speed_mps": float(np.linalg.norm(self.event.initial_states[0, 2:4])),
             "initial_safety_failure": self.initial_failure,
+            "environment_valid": not self.initial_failure,
         }
         return observation, self.initial_info.copy()
 
@@ -504,7 +454,7 @@ class PolicyEnvironment(_WorldEnvironment):
         if self.algorithm == "carl":
             return carl_observation(self.causal_scene())
         if self.algorithm in NATIVE_PLANNERS:
-            from ads.nuplan.features import build_features, sample_history
+            from ads.common.nuplan.features import build_features, sample_history
 
             scene = self.causal_scene()
             history, valid = sample_history(

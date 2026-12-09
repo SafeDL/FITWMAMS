@@ -2,6 +2,7 @@ from dataclasses import replace
 from types import SimpleNamespace
 
 import numpy as np
+import pytest
 import torch
 from gymnasium.utils.env_checker import check_env
 
@@ -11,8 +12,7 @@ from ads.common.expert import (
     coarse_candidates,
     refine_candidates,
 )
-from ads.common.repair import RepairEnvironment
-from ads.nuplan.teacher import demonstration
+from ads.common.nuplan.teacher import demonstration
 from ads.tests.conftest import SmallWorld
 
 
@@ -67,7 +67,7 @@ def test_shared_execution_replays_all_149_physics_steps(instance, world_factory,
     assert first.record["safety_failure"] is False
 
 
-def test_initial_collision_is_retained_and_never_labelled_success(
+def test_initial_collision_is_retained_as_invalid_environment(
     instance, world_factory, evt
 ):
     states = instance.event.initial_states.copy()
@@ -78,16 +78,48 @@ def test_initial_collision_is_retained_and_never_labelled_success(
         defective, event=replace(event, event_id=defective.instance_hash)
     )
     result = WorldEvaluator(Idle(), "diffusion_planner", world_factory, evt)(defective)
-    assert result.failure and result.record["initial_safety_failure"]
+    assert not result.failure and result.record["initial_safety_failure"]
+    assert not result.record["environment_valid"]
+    assert result.record["initial_ego_collision"]
+    assert not result.record["collision"]
+    assert result.level_score < 0
     assert result.record["physics_steps"] == 0
     env = PolicyEnvironment("diffusion_planner", [defective], world_factory)
     env.reset()
     _, _, terminated, _, info = env.step(1)
-    assert terminated and info["safety_failure"]
+    assert terminated and not info["safety_failure"]
+    assert not info["environment_valid"]
+
+
+def test_initial_npc_overlap_cannot_be_an_ads_failure_or_safe_expert(
+    instance, world_factory, evt
+):
+    from ads.common.expert import execute_candidate
+
+    states = instance.event.initial_states.copy()
+    states[1, :4] = (25, 4, 20, 0)
+    states[2, :4] = (26, 4, 20, 0)
+    valid = instance.event.valid.copy()
+    valid[:3] = True
+    event = replace(instance.event, initial_states=states, valid=valid)
+    bad = replace(instance, event=event)
+    bad = replace(bad, event=replace(event, event_id=bad.instance_hash))
+
+    class NoInference:
+        def predict(self, *args, **kwargs):
+            pytest.fail("invalid initial environment must stop before inference")
+
+    result = WorldEvaluator(NoInference(), "diffusion_planner", world_factory, evt)(bad)
+    assert result.record["initial_npc_collision"]
+    assert result.record["physics_steps"] == 0
+    assert not result.failure and not result.record["collision"]
+    assert result.score < 0 and result.level_score < 0
+    teacher = execute_candidate(bad, world_factory, coarse_candidates(event)[0])
+    assert not teacher.success and not len(teacher.controls)
 
 
 def test_causal_encoders_and_native_action_spaces(instance, world_factory):
-    from ads.tasks import POLICY_SUFFIX
+    from ads import POLICY_SUFFIX
 
     for algorithm in POLICY_SUFFIX:
         env = PolicyEnvironment(algorithm, [instance], world_factory)
@@ -108,18 +140,6 @@ def test_causal_encoders_and_native_action_spaces(instance, world_factory):
     action, _ = Idle().predict(observation)
     env.step(action)
     assert len(env.physics_controls) == 5
-
-
-def test_empty_history_and_no_new_failures_transfer_to_normal(instance, world_factory):
-    env = RepairEnvironment(
-        "diffusion_planner",
-        {"normal": [(instance, "normal")]},
-        world_factory,
-        round_index=1,
-    )
-    np.testing.assert_array_equal(env.weights, (1, 0, 0))
-    env.reset()
-    assert env.category_counts["normal"] == 1
 
 
 def test_expert_parameter_budget_and_real_future_labels(instance, world_factory):
@@ -171,3 +191,74 @@ def test_ego_npc_collision_is_not_reported_as_npc_npc_collision(instance, evt):
         Idle(), "diffusion_planner", lambda e: EgoCollisionWorld(), evt
     )(instance)
     assert result.failure and not result.record["npc_collision"]
+
+
+@pytest.mark.parametrize(
+    "phase,cooldown,entered,adopted,y,width,expected",
+    [
+        (0, 0, False, False, 0.0, 4.0, True),
+        (3, 1, False, False, 0.0, 4.0, True),
+        (3, 2, False, False, 0.0, 4.0, False),
+        (2, 0, False, False, 0.0, 4.0, False),
+        (0, 0, True, True, 0.0, 4.0, False),
+        (0, 0, True, False, 0.0, 4.0, True),
+        (0, 0, True, None, 0.0, 4.0, False),
+        (None, None, False, None, 0.0, 4.0, False),
+        (0, 0, False, False, 0.75, 3.5, False),
+        (0, 0, False, False, 0.65, 3.5, True),
+    ],
+)
+def test_maneuver_dependencies_follow_observed_policy_stage(
+    instance, phase, cooldown, entered, adopted, y, width, expected
+):
+    from ads.common.evaluation import annotate_dependencies
+    from hierarchical_world_model.src.scene_geometry import SceneGeometry
+
+    result = SimpleNamespace(record={})
+    event = instance.event
+    geometry = SceneGeometry.straight_template(
+        lane_centers_y=np.array((-4.0, 0.0, 4.0)), lane_widths=width
+    )
+    result.instance = SimpleNamespace(
+        event=SimpleNamespace(
+            exogenous_state=event.exogenous_state, valid=event.valid, geometry=geometry
+        )
+    )
+    result.states = np.repeat(event.initial_states[None], 2, axis=0)
+    result.states[:, 1, 1] = y
+    result.controls = np.zeros((1, 2), np.float32)
+    result.record.update(critical_slot=1, critical_frame=1, physics_steps=1)
+    diagnostic = {
+        "takeover_owned": np.array((True, False, False, False, False, False)),
+        "takeover_started": np.array((entered, False, False, False, False, False)),
+    }
+    if phase is not None:
+        diagnostic["input_maneuver_phase"] = np.array((phase, 0, 0, 0, 0, 0))
+        diagnostic["input_maneuver_cooldown"] = np.array((cooldown, 0, 0, 0, 0, 0))
+    if adopted is not None:
+        diagnostic["input_maneuver_adopted"] = np.array(
+            (adopted, False, False, False, False, False)
+        )
+    result.diagnostics = [diagnostic]
+    controller = SimpleNamespace(
+        driver_correction=None,
+        mobil_onset_calibration={},
+        mobil_parameter_variation=False,
+        lane_style=object(),
+    )
+    annotate_dependencies(result, controller)
+    response = np.zeros_like(event.exogenous_state.policy_response_innovations, bool)
+    response.reshape(-1)[
+        result.record["input_dependencies"]["policy_response_innovations"]
+    ] = True
+    assert bool(response[0, 0, 0, 0]) == expected
+    assert int(response.sum()) == int(expected)
+    assert result.record["maneuver_unobserved_frames"] == ([0] if phase is None else [])
+    assert result.record["maneuver_unobserved_admissions"] == (
+        [[0, 0]] if entered and adopted is None else []
+    )
+    if adopted:
+        assert result.record["maneuver_adoptions"] == [[0, 0]]
+        style = np.zeros_like(event.exogenous_state.maneuver_latent, bool)
+        style.reshape(-1)[result.record["input_dependencies"]["maneuver_latent"]] = True
+        np.testing.assert_array_equal(style[0, 0], (False, False, True, True))

@@ -1,0 +1,213 @@
+{
+  "runs": 648,
+  "groups": [
+    {
+      "reference": "diffusion",
+      "mode": "frozen_autonomous",
+      "events": 27,
+      "recordings": 8,
+      "runs": 81,
+      "event_equal": {
+        "ade_m": 2.228035714891222,
+        "fde_m": 6.076561156614328,
+        "target_ade_m": 3.5482932917865706,
+        "nontarget_ade_m": 1.7616192926595238,
+        "completed": 0.0,
+        "strict_complete": 0.0,
+        "collision": 0.037037037037037035,
+        "offroad": 0.1111111111111111,
+        "handover_count": 3.6666666666666665
+      },
+      "completed_runs": 0,
+      "collision_runs": 3,
+      "release_extra_admissions": 0,
+      "unowned_actor_frames": 0,
+      "exact_unowned_actor_frames": 0,
+      "continuity_status_counts": {
+        "complete": 81
+      }
+    },
+    {
+      "reference": "diffusion",
+      "mode": "frozen_full",
+      "events": 27,
+      "recordings": 8,
+      "runs": 81,
+      "event_equal": {
+        "ade_m": 0.07415731527187207,
+        "fde_m": 0.005405706017174655,
+        "target_ade_m": 0.09479453676828632,
+        "nontarget_ade_m": 0.06524652739365895,
+        "completed": 0.6296296296296297,
+        "strict_complete": 0.037037037037037035,
+        "collision": 0.0,
+        "offroad": 0.1111111111111111,
+        "handover_count": 0.0
+      },
+      "completed_runs": 51,
+      "collision_runs": 0,
+      "release_extra_admissions": 0,
+      "unowned_actor_frames": 44253,
+      "exact_unowned_actor_frames": 44253,
+      "continuity_status_counts": {
+        "complete": 81
+      }
+    },
+    {
+      "reference": "diffusion",
+      "mode": "history_autonomous",
+      "events": 27,
+      "recordings": 8,
+      "runs": 81,
+      "event_equal": {
+        "ade_m": 2.2115630176332264,
+        "fde_m": 6.000327537089219,
+        "target_ade_m": 3.549940652317471,
+        "nontarget_ade_m": 1.7390056097948994,
+        "completed": 0.0,
+        "strict_complete": 0.0,
+        "collision": 0.037037037037037035,
+        "offroad": 0.1111111111111111,
+        "handover_count": 3.6666666666666665
+      },
+      "completed_runs": 0,
+      "collision_runs": 3,
+      "release_extra_admissions": 0,
+      "unowned_actor_frames": 0,
+      "exact_unowned_actor_frames": 0,
+      "continuity_status_counts": {
+        "complete": 81
+      }
+    },
+    {
+      "reference": "diffusion",
+      "mode": "history_full",
+      "events": 27,
+      "recordings": 8,
+      "runs": 81,
+      "event_equal": {
+        "ade_m": 0.07415731527187207,
+        "fde_m": 0.005405706017174655,
+        "target_ade_m": 0.09479453676828632,
+        "nontarget_ade_m": 0.06524652739365895,
+        "completed": 0.6296296296296297,
+        "strict_complete": 0.037037037037037035,
+        "collision": 0.0,
+        "offroad": 0.1111111111111111,
+        "handover_count": 0.0
+      },
+      "completed_runs": 51,
+      "collision_runs": 0,
+      "release_extra_admissions": 0,
+      "unowned_actor_frames": 44253,
+      "exact_unowned_actor_frames": 44253,
+      "continuity_status_counts": {
+        "complete": 81
+      }
+    },
+    {
+      "reference": "log",
+      "mode": "frozen_autonomous",
+      "events": 27,
+      "recordings": 8,
+      "runs": 81,
+      "event_equal": {
+        "ade_m": 2.228035714891222,
+        "fde_m": 6.076561156614328,
+        "target_ade_m": 3.5482932917865706,
+        "nontarget_ade_m": 1.7616192926595238,
+        "completed": 0.0,
+        "strict_complete": 0.0,
+        "collision": 0.037037037037037035,
+        "offroad": 0.1111111111111111,
+        "handover_count": 3.6666666666666665
+      },
+      "completed_runs": 0,
+      "collision_runs": 3,
+      "release_extra_admissions": 0,
+      "unowned_actor_frames": 0,
+      "exact_unowned_actor_frames": 0,
+      "continuity_status_counts": {
+        "complete": 81
+      }
+    },
+    {
+      "reference": "log",
+      "mode": "frozen_full",
+      "events": 27,
+      "recordings": 8,
+      "runs": 81,
+      "event_equal": {
+        "ade_m": 0.03710013487732705,
+        "fde_m": 0.03781583449331883,
+        "target_ade_m": 0.034351406067057895,
+        "nontarget_ade_m": 0.03903300986613756,
+        "completed": 1.0,
+        "strict_complete": 0.9629629629629629,
+        "collision": 0.0,
+        "offroad": 0.1111111111111111,
+        "handover_count": 0.037037037037037035
+      },
+      "completed_runs": 81,
+      "collision_runs": 0,
+      "release_extra_admissions": 0,
+      "unowned_actor_frames": 44052,
+      "exact_unowned_actor_frames": 44052,
+      "continuity_status_counts": {
+        "complete": 81
+      }
+    },
+    {
+      "reference": "log",
+      "mode": "history_autonomous",
+      "events": 27,
+      "recordings": 8,
+      "runs": 81,
+      "event_equal": {
+        "ade_m": 2.2115630176332264,
+        "fde_m": 6.000327537089219,
+        "target_ade_m": 3.549940652317471,
+        "nontarget_ade_m": 1.7390056097948994,
+        "completed": 0.0,
+        "strict_complete": 0.0,
+        "collision": 0.037037037037037035,
+        "offroad": 0.1111111111111111,
+        "handover_count": 3.6666666666666665
+      },
+      "completed_runs": 0,
+      "collision_runs": 3,
+      "release_extra_admissions": 0,
+      "unowned_actor_frames": 0,
+      "exact_unowned_actor_frames": 0,
+      "continuity_status_counts": {
+        "complete": 81
+      }
+    },
+    {
+      "reference": "log",
+      "mode": "history_full",
+      "events": 27,
+      "recordings": 8,
+      "runs": 81,
+      "event_equal": {
+        "ade_m": 0.03710013487732705,
+        "fde_m": 0.03781583449331883,
+        "target_ade_m": 0.034351406067057895,
+        "nontarget_ade_m": 0.03903300986613756,
+        "completed": 1.0,
+        "strict_complete": 0.9629629629629629,
+        "collision": 0.0,
+        "offroad": 0.1111111111111111,
+        "handover_count": 0.037037037037037035
+      },
+      "completed_runs": 81,
+      "collision_runs": 0,
+      "release_extra_admissions": 0,
+      "unowned_actor_frames": 44052,
+      "exact_unowned_actor_frames": 44052,
+      "continuity_status_counts": {
+        "complete": 81
+      }
+    }
+  ]
+}

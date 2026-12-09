@@ -1,9 +1,9 @@
 paths:
-  sequence_cache_dir: results/highd_shared_training_data/highd_sequence_cache
-  source_schema: results/highd_shared_training_data/scenario_conditions/dataset_schema.json
-  flow_checkpoint: results/flow/checkpoints/scenario_flow.pt
-  diffusion_checkpoint: results/diffusion/checkpoints/best_background_diffusion.pt
-  diffusion_contract: results/diffusion/dataset_contract.json
+  sequence_cache_dir: natural_dataset/highD/prepared
+  source_schema: natural_dataset/highD/prepared/scenario_conditions/dataset_schema.json
+  flow_checkpoint: results/normalizing_flow/highD/checkpoints/scenario_flow.pt
+  diffusion_checkpoint: results/diffusion/highD/checkpoints/best_background_diffusion.pt
+  diffusion_contract: results/diffusion/highD/dataset_contract.json
 tracking:
   longitudinal_frequency: 1.0
   lateral_frequency: 1.0
@@ -11,7 +11,7 @@ tracking:
 takeover:
   lookahead_s: 1.5
   support_threshold: 0.0625
-  error_trajectories_path: results/hierarchical_world_model/model_assets/interaction_errors.npz
+  error_trajectories_path: results/hierarchical_world_model/highD/model_assets/interaction_errors.npz
   interaction_threshold: 0.8392310738563538
   following_scale_s: 0.4361090779304503
   release_scale_per_s: 1.4608998537063567
@@ -25,7 +25,7 @@ generated_road:
   - 4.0
   lane_width_m: 4.0
 npc_response:
-  output_dir: results/hierarchical_world_model/npc_response
+  output_dir: results/hierarchical_world_model/highD/npc_response
   workers: 24
   world_batch_size: 64
   world_workers: 6

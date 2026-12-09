@@ -1,0 +1,40 @@
+{
+  "groups": [
+    {
+      "window_type": "long_log",
+      "source_events": 382,
+      "accepted": 215,
+      "accepted_recordings": 9,
+      "reasons": {
+        "accepted": 215,
+        "no_valid_semantic_ego_anchor": 167
+      },
+      "accepted_topology": {
+        "front+rear": 155,
+        "unknown_visibility": 39,
+        "rear": 14,
+        "front": 7
+      }
+    },
+    {
+      "window_type": "short",
+      "source_events": 382,
+      "accepted": 27,
+      "accepted_recordings": 8,
+      "reasons": {
+        "duration_exceeds_short_window_with_margins": 348,
+        "accepted": 27,
+        "no_valid_semantic_ego_anchor": 6,
+        "target_execution_not_fully_observed": 1
+      },
+      "accepted_topology": {
+        "front+rear": 21,
+        "unknown_visibility": 4,
+        "rear": 1,
+        "front": 1
+      }
+    }
+  ],
+  "split": "test",
+  "parameters_changed_after_Test": false
+}

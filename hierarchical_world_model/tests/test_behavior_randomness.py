@@ -3,7 +3,6 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from hierarchical_world_model.src.empirical_context import EmpiricalKWorldState
 from hierarchical_world_model.src.randomness import (
     WORLD_RANDOM_BLOCKS,
     WORLD_RANDOM_STREAMS,
@@ -18,14 +17,14 @@ from hierarchical_world_model.src.stochastic_drivers.online import (
 )
 
 
-def test_empirical_k_random_streams_replay_and_reject_invalid_lengths() -> None:
-    first = EmpiricalKWorldState.sample(2, seed=19, response_steps=8)
-    replay = EmpiricalKWorldState.sample(2, seed=19, response_steps=8)
+def test_world_random_streams_replay_and_reject_invalid_lengths() -> None:
+    first = WorldExogenousState.sample(2, seed=19, response_steps=8)
+    replay = WorldExogenousState.sample(2, seed=19, response_steps=8)
     for name, value in first.as_dict().items():
         np.testing.assert_array_equal(value, replay.as_dict()[name])
 
     with pytest.raises(ValueError, match="must be positive"):
-        EmpiricalKWorldState.sample(1, seed=19, response_steps=0)
+        WorldExogenousState.sample(1, seed=19, response_steps=0)
 
 
 def test_world_random_stream_ids_are_explicit_and_unique() -> None:
@@ -43,17 +42,6 @@ def test_randomness_concatenation_preserves_blocks() -> None:
         np.testing.assert_array_equal(
             getattr(combined, name),
             np.concatenate([getattr(world, name) for world in worlds]),
-        )
-
-    contexts = [
-        EmpiricalKWorldState.sample(1, seed=seed, response_steps=8) for seed in (3, 7)
-    ]
-    combined_context = EmpiricalKWorldState.concatenate(contexts)
-    combined_context.validate()
-    for name in contexts[0].as_dict():
-        np.testing.assert_array_equal(
-            getattr(combined_context, name),
-            np.concatenate([getattr(context, name) for context in contexts]),
         )
 
 

@@ -54,6 +54,28 @@ def test_cross_validation_normalization_uses_only_fit_rows() -> None:
     assert transformed["features_normalized"][2, 0] == 98.0
 
 
+def test_natural_population_keeps_tail_and_non_tail_train_val_events():
+    names = build_feature_schema().feature_names
+    features = np.ones((4, len(names)), np.float32)
+    arrays = {
+        "features": features,
+        "feature_valid": np.ones_like(features, bool),
+        "trajectory_constraint": np.zeros((4, 6, 6), np.float32),
+        "trajectory_constraint_valid": np.ones((4, 6, 6), bool),
+        "split_index": np.array([0, 0, 1, 2]),
+        "segment_id": np.array(["train_tail", "train_body", "val_tail", "test_tail"]),
+        "is_evt_tail": np.array([True, False, True, True]),
+    }
+    schema = {
+        "feature_names": list(names),
+        "normalization": {},
+        "long_horizon_constraint": {},
+    }
+    _, fitted, rows = train.natural_fit_population(arrays, schema)
+    assert rows.tolist() == [0, 1, 2]
+    assert fitted["fit_event_ids"] == ["train_tail", "train_body", "val_tail"]
+
+
 def test_natural_training_honors_configured_epochs(tmp_path, monkeypatch):
     features = np.random.default_rng(7).uniform(0.1, 1.0, (4, 26)).astype(np.float32)
     arrays = {
@@ -85,7 +107,7 @@ def test_natural_training_honors_configured_epochs(tmp_path, monkeypatch):
     config = {
         "seed": 7,
         "device": "cpu",
-        "paths": {"dataset_dir": ".", "output_dir": "results/flow/natural"},
+        "paths": {"dataset_dir": ".", "output_dir": "results/normalizing_flow/highD/natural"},
         "model": {"c0_flow": flow_config, "constraint_flow": flow_config},
         "training": {
             "epochs": 2,
@@ -95,15 +117,18 @@ def test_natural_training_honors_configured_epochs(tmp_path, monkeypatch):
             "grad_clip": 5.0,
         },
     }
-    tail_checkpoint = tmp_path / "results/flow/checkpoints/scenario_flow.pt"
+    tail_checkpoint = tmp_path / "results/normalizing_flow/highD/checkpoints/scenario_flow.pt"
     tail_checkpoint.parent.mkdir(parents=True)
     tail_checkpoint.write_bytes(b"frozen tail model")
-    (tmp_path / "external_resources").symlink_to(
-        Path(__file__).resolve().parents[2] / "external_resources"
+    flow_dir = tmp_path / "normalizing_flow"
+    flow_dir.mkdir()
+    (flow_dir / "nflows").symlink_to(
+        Path(__file__).resolve().parents[1] / "nflows",
+        target_is_directory=True,
     )
     train.train_natural_flow(config, config_dir=tmp_path, repo_root=tmp_path)
     assert tail_checkpoint.read_bytes() == b"frozen tail model"
-    output = tmp_path / "results/flow/natural"
+    output = tmp_path / "results/normalizing_flow/highD/natural"
     assert pd.read_csv(output / "reports/training_history.csv").epoch.tolist() == [1, 2]
     checkpoint = torch.load(output / "checkpoints/scenario_flow.pt", weights_only=False)
     assert checkpoint["metrics"]["epochs"] == 2
@@ -113,7 +138,7 @@ def test_natural_training_honors_configured_epochs(tmp_path, monkeypatch):
 
 @pytest.mark.parametrize("linked_checkpoint", [False, True])
 def test_natural_training_cannot_overwrite_tail(tmp_path, linked_checkpoint):
-    tail = tmp_path / "results/flow"
+    tail = tmp_path / "results/normalizing_flow/highD"
     checkpoint = tail / "checkpoints/scenario_flow.pt"
     checkpoint.parent.mkdir(parents=True)
     checkpoint.write_bytes(b"frozen tail model")

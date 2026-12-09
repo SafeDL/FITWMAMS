@@ -1,0 +1,47 @@
+{
+  "dataset": "inD",
+  "test_recordings": [
+    4,
+    7,
+    11,
+    19,
+    26,
+    30
+  ],
+  "windows": 1813,
+  "baseline_offroad": 660,
+  "revised_offroad": 564,
+  "baseline_offroad_rate": 0.36403750689464975,
+  "revised_offroad_rate": 0.3110865968008825,
+  "seam_corrected_frames": 5412,
+  "exit_corrected_frames": 0,
+  "new_offroad_frames": 0,
+  "lanelet_geometry_sha256": "e18ffc505412e83f8ab7b1873782435c4dcac89300c2d708e2a5a025a9ba8fbb",
+  "windows_sha256": "6544d09862d7b045f13c29db0a89c6fe20c93d5af22a599aa931bae2d9b10553",
+  "ego_corridor_sha256": "607d11706d891964453357e2af2939a940025ca8edfb9c700bba06a3bbe40845",
+  "passed": true,
+  "map_seams_only": true,
+  "filled_seams": 9,
+  "registered_exits": 23,
+  "highway_env_exit_checks": 23,
+  "all_exits_verified": true,
+  "moving_windows": 1528,
+  "moving_center_outside_windows": 4,
+  "moving_center_outside_rate": 0.002617801047120419,
+  "moving_center_outside_limit": 0.01,
+  "checks": {
+    "geometry_and_seams": true,
+    "source_annotations_and_maps": true,
+    "moving_center": true,
+    "highway_env_exits": true
+  },
+  "evidence_sha256": {
+    "ego_corridor.csv": "607d11706d891964453357e2af2939a940025ca8edfb9c700bba06a3bbe40845",
+    "map_geometry.csv": "c0139197b1ae020c44914660bc0b98eea4e12aff62022650275d0be49b6c0910",
+    "exit_step_check.csv": "f1fdd7d2d2d21fa430d56d2eb4cba4566b2ff8535baf7a99b898f92d2bca1b22",
+    "raw_annotation_check.csv": "84d9f261c90ce84083556f828da9ba4ba072e1ce38a49ff8ae4a0a32b16201d9",
+    "raw_annotation_check.json": "99ebb8cea5278567ef10dcc194dd6bf5a10556276cba13f6ed20b8531741d2e7",
+    "orthophoto_frames.csv": "30f92dff79f46caa495820511b8ab7d72804b1e1a6c9e24fd97577162229b8c6",
+    "opendrive_check.csv": "e556137c3ebe18533181f647a8bed9d1df9effb30e238751028d24202c9a1f19"
+  }
+}

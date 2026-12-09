@@ -1,0 +1,145 @@
+{
+  "specifications": 4,
+  "paired_records": 52,
+  "scene_rollouts": 104,
+  "groups": [
+    {
+      "kind": "acceleration",
+      "mode": "frozen_autonomous",
+      "events": 2,
+      "recordings": 2,
+      "runs": 6,
+      "responses": 6,
+      "collisions": 0,
+      "actual_action_types": {
+        "positive_acceleration": 4,
+        "mixed_sign": 2
+      },
+      "responding_run_median_delay_s": 0.04
+    },
+    {
+      "kind": "acceleration",
+      "mode": "frozen_full",
+      "events": 2,
+      "recordings": 2,
+      "runs": 6,
+      "responses": 6,
+      "collisions": 0,
+      "actual_action_types": {
+        "positive_acceleration": 6
+      },
+      "responding_run_median_delay_s": 0.96
+    },
+    {
+      "kind": "acceleration",
+      "mode": "history_autonomous",
+      "events": 2,
+      "recordings": 2,
+      "runs": 6,
+      "responses": 6,
+      "collisions": 0,
+      "actual_action_types": {
+        "positive_acceleration": 4,
+        "mixed_sign": 2
+      },
+      "responding_run_median_delay_s": 0.04
+    },
+    {
+      "kind": "acceleration",
+      "mode": "history_full",
+      "events": 2,
+      "recordings": 2,
+      "runs": 6,
+      "responses": 6,
+      "collisions": 0,
+      "actual_action_types": {
+        "positive_acceleration": 6
+      },
+      "responding_run_median_delay_s": 0.96
+    },
+    {
+      "kind": "acceleration",
+      "mode": "tracker",
+      "events": 2,
+      "recordings": 2,
+      "runs": 2,
+      "responses": 0,
+      "collisions": 0,
+      "actual_action_types": {
+        "no_positive_delta_response": 2
+      },
+      "responding_run_median_delay_s": null
+    },
+    {
+      "kind": "corridor_release",
+      "mode": "frozen_autonomous",
+      "events": 2,
+      "recordings": 1,
+      "runs": 6,
+      "responses": 4,
+      "collisions": 0,
+      "actual_action_types": {
+        "no_positive_delta_response": 2,
+        "reduced_braking": 2,
+        "positive_acceleration": 2
+      },
+      "responding_run_median_delay_s": 0.8200000000000001
+    },
+    {
+      "kind": "corridor_release",
+      "mode": "frozen_full",
+      "events": 2,
+      "recordings": 1,
+      "runs": 6,
+      "responses": 3,
+      "collisions": 0,
+      "actual_action_types": {
+        "no_positive_delta_response": 3,
+        "reduced_braking": 3
+      },
+      "responding_run_median_delay_s": 2.24
+    },
+    {
+      "kind": "corridor_release",
+      "mode": "history_autonomous",
+      "events": 2,
+      "recordings": 1,
+      "runs": 6,
+      "responses": 4,
+      "collisions": 0,
+      "actual_action_types": {
+        "no_positive_delta_response": 2,
+        "reduced_braking": 2,
+        "positive_acceleration": 2
+      },
+      "responding_run_median_delay_s": 0.8200000000000001
+    },
+    {
+      "kind": "corridor_release",
+      "mode": "history_full",
+      "events": 2,
+      "recordings": 1,
+      "runs": 6,
+      "responses": 3,
+      "collisions": 0,
+      "actual_action_types": {
+        "no_positive_delta_response": 3,
+        "reduced_braking": 3
+      },
+      "responding_run_median_delay_s": 2.24
+    },
+    {
+      "kind": "corridor_release",
+      "mode": "tracker",
+      "events": 2,
+      "recordings": 1,
+      "runs": 2,
+      "responses": 0,
+      "collisions": 0,
+      "actual_action_types": {
+        "no_positive_delta_response": 2
+      },
+      "responding_run_median_delay_s": null
+    }
+  ]
+}

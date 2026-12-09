@@ -10,12 +10,12 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
-from process_highD.src.io_utils import load_config as load_highd_config
-from process_highD.src.io_utils import resolve_data_path
-from process_highD.src.natural_segments import (
+from process_dataset.src.io_utils import load_config as load_highd_config
+from process_dataset.src.io_utils import resolve_data_path
+from process_dataset.src.natural_segments import (
     validate_natural_segment_contract,
 )
-from process_highD.src.preprocess import prepare_recording
+from process_dataset.src.preprocess import prepare_recording
 
 from .constraints import (
     KNOT_FEATURE_NAMES,

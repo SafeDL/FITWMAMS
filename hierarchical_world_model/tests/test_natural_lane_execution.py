@@ -134,10 +134,13 @@ def test_lane_shape_is_mirrored_for_left_and_right_motion():
 
 
 def test_fitted_asset_uses_shared_train_events_and_val_selection():
+    from tools.artifact_paths import resolve_artifact_path
+
     report = json.loads(MODEL_PATH.read_text())
     assert report["train_events"] == len(report["fit"]["residuals"])
     assert (
-        "highd_shared_training_data/driver_behavior/coverage.json" in report["source"]
+        "natural_dataset/highD/prepared/driver_behavior/coverage.json"
+        in str(resolve_artifact_path(report["source"]))
     )
     assert report["test_used_for_parameter_selection"] is False
     assert report["validation_selection"]["selected"]["execution"]["events"] > 0

@@ -10,6 +10,7 @@ import pytest
 from ads.common import expert
 from ads.common.instances import UsageLedger, file_hash
 from ads.diffusion_planner import expert_materials as module
+from ads.common.nuplan.teacher import demonstration
 
 
 def tracking_report(states, path, success):
@@ -32,15 +33,6 @@ def test_untrackable_positive_expert_is_not_a_learning_label(
 ):
     path = tmp_path / "instance.npz"
     instance.save(path)
-    monkeypatch.setattr(
-        module,
-        "_settings",
-        {
-            "historical_run": str(tmp_path / "no_history"),
-            "repair": {"expert_candidates": 128},
-        },
-        raising=False,
-    )
     monkeypatch.setattr(module, "_output", tmp_path, raising=False)
     monkeypatch.setattr(module, "_factory", SimpleNamespace(steps=0), raising=False)
     monkeypatch.setattr(
@@ -85,15 +77,6 @@ def test_initial_expert_budget_includes_tracking_and_resume(
 ):
     path = tmp_path / "instance.npz"
     instance.save(path)
-    monkeypatch.setattr(
-        module,
-        "_settings",
-        {
-            "historical_run": str(tmp_path / "no_history"),
-            "repair": {"expert_candidates": 128},
-        },
-        raising=False,
-    )
     monkeypatch.setattr(module, "_output", tmp_path, raising=False)
     monkeypatch.setattr(module, "_factory", SimpleNamespace(steps=0), raising=False)
     monkeypatch.setattr(
@@ -153,3 +136,24 @@ def test_initial_expert_budget_includes_tracking_and_resume(
         module.execute(job)
     assert len(calls) == 127
     assert len(tracking_calls) == int(expert_success)
+
+
+def test_correction_labels_use_observed_history_and_future(instance):
+    states = np.tile(instance.event.initial_states, (150, 1, 1))
+    states[:, :, :2] += np.arange(150)[:, None, None] * 0.04 * states[:, :, 2:4]
+    frame = 50
+    sample = demonstration(instance, states, "diffusion_planner", frames=[frame])[0]
+    assert sample["frame_id"] == frame
+    assert sample["instance_id"] == instance.instance_hash
+    assert sample["observation"]["history_valid"][:, 0].all()
+    assert sample["future_valid"][0].sum() == 39
+    np.testing.assert_array_equal(sample["target"][~sample["future_valid"]], 0)
+
+
+def test_last_decisions_have_partial_labels_without_fabricating_future(instance):
+    states = np.tile(instance.event.initial_states, (150, 1, 1))
+    samples = demonstration(instance, states, "diffusion_planner")
+    last = samples[-1]
+    assert last["frame_id"] == 145
+    assert last["future_valid"][0].sum() == 1
+    np.testing.assert_array_equal(last["target"][~last["future_valid"]], 0)

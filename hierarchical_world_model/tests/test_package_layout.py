@@ -32,14 +32,14 @@ def test_npc_package_keeps_repository_and_model_paths():
     assert calibration.ROOT == road_evaluation.ROOT == root
     assert (
         calibration.MOBIL_PATH
-        == root / "results/hierarchical_world_model/model_assets/mobil.json"
+        == root / "results/hierarchical_world_model/highD/model_assets/mobil.json"
     )
 
 
 def test_runtime_artifacts_have_descriptive_names_without_single_file_folders():
     artifacts = (
         Path(__file__).resolve().parents[2]
-        / "results/hierarchical_world_model/model_assets"
+        / "results/hierarchical_world_model/highD/model_assets"
     )
     assert IDM_PATH == artifacts / "idm_population.npz"
     assert LANE_PATH == artifacts / "lane_trajectory.json"
@@ -68,7 +68,7 @@ def test_code_directory_contains_no_model_files_or_training_data():
 
 
 def test_driver_and_gate_training_inputs_are_owned_by_the_shared_data_directory():
-    shared = Path(__file__).resolve().parents[2] / "results/highd_shared_training_data"
+    shared = Path(__file__).resolve().parents[2] / "natural_dataset/highD/prepared"
     assert DRIVER_DATA_DIR == shared / "driver_behavior"
     assert (DRIVER_DATA_DIR / "manifest.json").is_file()
     assert (DRIVER_DATA_DIR / "road_cohorts.npz").is_file()

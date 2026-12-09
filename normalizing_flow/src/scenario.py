@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from itertools import combinations
 from pathlib import Path
 from typing import Any
 
@@ -11,13 +10,24 @@ import numpy as np
 import torch
 from torch import nn
 
+from hierarchical_world_model.src.scene_geometry import (
+    InvalidScene,
+    initial_state_separation,
+)
+
 from .constraints import (
     KNOT_FEATURE_NAMES,
     KNOT_TIMES_S,
     constraint_from_model_coordinates,
     constraint_to_model_coordinates,
 )
-from .features import SLOT_NAMES, feature_index, feature_valid_from_slot_mask
+from .features import (
+    SLOT_NAMES,
+    feature_index,
+    feature_valid_from_slot_mask,
+    initial_states_from_c0,
+)
+from .metrics import physical_validity_flags
 from .model import build_maf_flow
 from .sampling import inverse_normalize_features, normalize_features
 
@@ -67,7 +77,11 @@ def inverse_constraint(
 
 
 def project_physical_c0(
-    values: np.ndarray, slot_mask: np.ndarray, dimensions: np.ndarray
+    values: np.ndarray,
+    slot_mask: np.ndarray,
+    dimensions: np.ndarray,
+    *,
+    road_lateral_bounds: tuple[float, float] | None = None,
 ) -> np.ndarray:
     """Project generated initial position and velocity states to road semantics."""
     output = np.asarray(values, np.float32).copy()
@@ -103,37 +117,56 @@ def project_physical_c0(
         other_vy = output[:, ego_vy] + output[:, dvy]
         output[active, dvx] += np.clip(other_vx[active], 0.0, 70.0) - other_vx[active]
         output[active, dvy] += np.clip(other_vy[active], -10.0, 10.0) - other_vy[active]
-    positions = np.stack(
-        [
-            output[
-                :,
-                [feature_index(name, "rel_x_m"), feature_index(name, "rel_y_left_m")],
-            ]
-            for name in SLOT_NAMES
-        ],
-        axis=1,
-    )
-    for left, right in combinations(range(len(SLOT_NAMES)), 2):
-        separation = positions[:, right, 0] - positions[:, left, 0]
-        required_x = (
-            0.5 * (dimensions[:, left + 1, 0] + dimensions[:, right + 1, 0]) + 0.01
+    states = initial_states_from_c0(output, slots)
+    heading = np.arctan2(states[..., 3], states[..., 2])
+    heading[np.linalg.norm(states[..., 2:4], axis=-1) < 1e-6] = 0
+    cosine, sine = np.abs(np.cos(heading)), np.abs(np.sin(heading))
+    half_x = 0.5 * (dimensions[..., 0] * cosine + dimensions[..., 1] * sine)
+    half_y = 0.5 * (dimensions[..., 0] * sine + dimensions[..., 1] * cosine)
+    present = np.column_stack((np.ones(len(slots), bool), slots))
+    if road_lateral_bounds is not None:
+        lower, upper = road_lateral_bounds
+        low, high = lower + half_y + 0.01, upper - half_y - 0.01
+        if np.any((low >= high) & present) or np.any(
+            (low[:, 0] > 0) | (high[:, 0] < 0)
+        ):
+            raise InvalidScene("vehicle footprint cannot fit the generated road")
+        states[:, 1:, 1] = np.clip(states[:, 1:, 1], low[:, 1:], high[:, 1:])
+    placed = np.zeros_like(present)
+    placed[:, 0] = True
+    order = np.argsort(np.abs(states[:, 1:, 0]), axis=1, kind="stable") + 1
+    rows = np.arange(len(output))
+    # Place overlapping cars outward from ego; clear all previously placed boxes
+    # together so resolving one pair cannot recreate an earlier collision.
+    for rank in range(6):
+        agent = order[:, rank]
+        gaps = initial_state_separation(states, dimensions)[rows, agent]
+        overlap = ((gaps <= 0) & placed).any(axis=1) & present[rows, agent]
+        direction = np.where(states[rows, agent, 0] >= 0, 1.0, -1.0)
+        lateral = (
+            np.abs(states[rows, agent, 1, None] - states[:, :, 1])
+            <= half_y[rows, agent, None] + half_y
         )
-        required_y = 0.5 * (dimensions[:, left + 1, 1] + dimensions[:, right + 1, 1])
-        overlap = (
-            slots[:, left]
-            & slots[:, right]
-            & (np.abs(separation) < required_x)
-            & (np.abs(positions[:, right, 1] - positions[:, left, 1]) <= required_y)
+        required = (
+            direction[:, None] * states[:, :, 0]
+            + half_x[rows, agent, None]
+            + half_x
+            + 0.01
         )
-        direction = np.where(separation >= 0.0, 1.0, -1.0)
-        correction = direction * (required_x - np.abs(separation))
-        right_x = feature_index(SLOT_NAMES[right], "rel_x_m")
-        output[overlap, right_x] += correction[overlap]
-        positions[overlap, right, 0] += correction[overlap]
+        bound = np.where(placed & lateral, required, -np.inf).max(axis=1)
+        states[overlap, agent[overlap], 0] = direction[overlap] * np.maximum(
+            direction[overlap] * states[overlap, agent[overlap], 0], bound[overlap]
+        )
+        placed[rows, agent] = present[rows, agent]
+    output[:, 2::4] = states[:, 1:, 0]
+    output[:, 3::4] = states[:, 1:, 1]
     valid = feature_valid_from_slot_mask(
         {"feature_names": list(range(output.shape[1]))}, slots
     )
     output[~valid] = 0.0
+    invalid, reasons, _ = physical_validity_flags(output, slots, dimensions)
+    if invalid.any():
+        raise InvalidScene(f"initial projection left invalid scenes: {reasons}")
     return output
 
 
@@ -417,7 +450,19 @@ class DirectScenarioFlow(nn.Module):
         c0_override: np.ndarray | None = None,
     ) -> ScenarioBatch:
         generator = torch.Generator(device=c0_norm.device).manual_seed(int(k_seed))
-        context = torch.cat((c0_norm, slots.float()), dim=-1)
+        if c0_override is None:
+            slot_values = slots.cpu().numpy()
+            c0_override = inverse_normalize_features(c0_norm.cpu().numpy(), self.schema)
+            c0_override[~feature_valid_from_slot_mask(self.schema, slot_values)] = 0.0
+            c0_override = project_physical_c0(c0_override, slot_values, dimensions)
+        actual_norm = normalize_features(
+            c0_override,
+            feature_valid_from_slot_mask(self.schema, slots.cpu().numpy()),
+            self.schema,
+        )
+        context = torch.cat(
+            (torch.as_tensor(actual_norm, device=c0_norm.device), slots.float()), dim=-1
+        )
         k_norm = _sample_flow(self.constraint_flow, context, generator).reshape(
             -1, 6, len(KNOT_FEATURE_NAMES)
         )
@@ -442,6 +487,9 @@ class DirectScenarioFlow(nn.Module):
         else:
             c0 = np.asarray(c0_override, np.float32).copy()
             c0[~feature_valid_from_slot_mask(self.schema, slot_values)] = 0.0
+            invalid, reasons, _ = physical_validity_flags(c0, slot_values, dimensions)
+            if invalid.any():
+                raise ValueError(f"supplied initial conditions are invalid: {reasons}")
         constraint, valid = inverse_constraint(
             k_norm.cpu().numpy(), slot_values, self.schema, c0
         )

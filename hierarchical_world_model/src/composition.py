@@ -9,6 +9,8 @@ from typing import Any
 import numpy as np
 import torch
 
+from tools.artifact_paths import resolve_artifact_path
+
 from diffusion.src.data import decode_residual_trajectory, prepare_flow_condition
 from diffusion.src.train import load_checkpoint as load_diffusion_checkpoint
 from hierarchical_world_model.src.core.evaluation_scope import (
@@ -19,11 +21,14 @@ from hierarchical_world_model.src.core.evaluation_scope import (
 from hierarchical_world_model.src.core.utils import load_json, load_yaml
 from normalizing_flow.src.features import feature_valid_from_slot_mask
 from normalizing_flow.src.scenario import load_checkpoint as load_flow_checkpoint
+from normalizing_flow.src.scenario import project_physical_c0
 
 from .config import WorldModelConfig
 from .data import artifact_identity
 from .highway import HighwayEnvClosedLoopWorld
+from .qualification import reference_qualification
 from .randomness import WorldExogenousState
+from .scene_geometry import InvalidScene, SceneGeometry, initial_state_geometry
 from .stochastic_drivers.idm_population import (
     MODEL_PATH as DRIVER_MODEL_PATH,
 )
@@ -36,7 +41,7 @@ from .tracking import TrackingConfig
 
 DEFAULT_WORLD_SELECTION = (
     Path(__file__).resolve().parents[2]
-    / "results/hierarchical_world_model/model_assets/selection.json"
+    / "results/hierarchical_world_model/highD/model_assets/selection.json"
 )
 
 
@@ -45,17 +50,19 @@ def load_selected_components():
     from .shared_evaluation import load_shared_components
 
     selection = load_json(DEFAULT_WORLD_SELECTION)
+    diffusion_path = resolve_artifact_path(selection["diffusion"]["path"]).resolve()
+    diffusion_identity = {**selection["diffusion"], "path": str(diffusion_path)}
     population, fit = load_shared_components()
     if (
         selection["status"] != "selected_after_shared_val_review"
         or selection["mobil"] != fit["mobil"]
         or selection["selected_model"] != "mobil"
-        or selection["diffusion"] != artifact_identity(selection["diffusion"]["path"])
-        or Path(selection["driver_parameter_source"]).resolve()
+        or diffusion_identity != artifact_identity(diffusion_path)
+        or resolve_artifact_path(selection["driver_parameter_source"]).resolve()
         != DRIVER_MODEL_PATH.resolve()
         or selection["driver_population"]
         != {name: population[name].tolist() for name in ("log_mean", "log_cov")}
-        or Path(selection["lane_trajectory_model"]).resolve()
+        or resolve_artifact_path(selection["lane_trajectory_model"]).resolve()
         != LANE_MODEL_PATH.resolve()
         or selection["lane_trajectory_model_mtime_ns"]
         != LANE_MODEL_PATH.stat().st_mtime_ns
@@ -84,6 +91,8 @@ class SampledWorldBatch:
     response_seed: int
     exogenous_state: WorldExogenousState | None = None
     vehicle_dimensions: np.ndarray | None = None
+    road_projection_delta: np.ndarray | None = None
+    qualification: list[dict] | None = None
 
 
 class HierarchicalWorldSampler:
@@ -154,6 +163,15 @@ class HierarchicalWorldSampler:
         values[~feature_valid_from_slot_mask(self.flow_schema, slots)] = 0.0
         return values, slots
 
+    def _project_generated_road(self, c0, slots, dimensions):
+        geometry = SceneGeometry.straight_template(
+            lane_centers_y=np.asarray(self.generated_road["lane_centers_m"]),
+            lane_widths=self.generated_road["lane_width_m"],
+        )
+        return project_physical_c0(
+            c0, slots, dimensions, road_lateral_bounds=geometry.lateral_bounds
+        )
+
     @torch.no_grad()
     def sample_world_exogenous(
         self, n: int, *, seed: int, response_steps: int = 149
@@ -173,6 +191,7 @@ class HierarchicalWorldSampler:
         motion_seed: int,
         exogenous_state: WorldExogenousState | None = None,
         diffusion_noise: np.ndarray | None = None,
+        road_projection_delta: np.ndarray | None = None,
     ) -> SampledWorldBatch:
         prepared = [
             prepare_flow_condition(
@@ -183,6 +202,28 @@ class HierarchicalWorldSampler:
             )
             for index in range(len(scenario.c0))
         ]
+        active = np.asarray(scenario.slot_mask, bool)
+        initial = np.stack([item["c0_states"] for item in prepared])
+        valid = np.concatenate((np.ones((len(active), 1), bool), active), axis=1)
+        dimensions = np.where(
+            valid[..., None],
+            np.asarray(scenario.vehicle_dimensions, np.float32),
+            np.asarray((4.8, 1.8), np.float32),
+        )
+        if dimensions.shape != (len(active), 7, 2):
+            raise ValueError("vehicle_dimensions must have shape [batch,7,2]")
+        if not np.isfinite(dimensions).all() or np.any(dimensions <= 0.0):
+            raise ValueError("vehicle_dimensions must be finite and positive")
+        geometry = SceneGeometry.straight_template(
+            lane_centers_y=np.asarray(self.generated_road["lane_centers_m"]),
+            lane_widths=self.generated_road["lane_width_m"],
+        )
+        defects = initial_state_geometry(initial, valid, dimensions, geometry)
+        if defects.any():
+            rows = np.flatnonzero(defects.any(axis=-1)).tolist()
+            raise InvalidScene(
+                f"generated initial environment is invalid at rows {rows}"
+            )
         condition = (
             torch.from_numpy(np.stack([item["condition"] for item in prepared]))
             .float()
@@ -218,24 +259,12 @@ class HierarchicalWorldSampler:
             initial_noise=initial_noise,
             generator=generator,
         )
-        active = np.asarray(scenario.slot_mask, bool)
-        initial = np.stack([item["c0_states"] for item in prepared])
         soft = decode_residual_trajectory(
             normalized.cpu().numpy(),
             np.stack([item["trajectory_reference"] for item in prepared]),
             active,
             self.diffusion_contract,
         )
-        valid = np.concatenate((np.ones((len(active), 1), bool), active), axis=1)
-        dimensions = np.where(
-            valid[..., None],
-            np.asarray(scenario.vehicle_dimensions, np.float32),
-            np.asarray((4.8, 1.8), np.float32),
-        )
-        if dimensions.shape != (len(active), 7, 2):
-            raise ValueError("vehicle_dimensions must have shape [batch,7,2]")
-        if not np.isfinite(dimensions).all() or np.any(dimensions <= 0.0):
-            raise ValueError("vehicle_dimensions must be finite and positive")
         return SampledWorldBatch(
             scenario=scenario,
             initial_states=initial,
@@ -246,6 +275,19 @@ class HierarchicalWorldSampler:
             response_seed=response_seed,
             exogenous_state=exogenous_state,
             vehicle_dimensions=dimensions,
+            road_projection_delta=road_projection_delta,
+            qualification=[
+                reference_qualification(
+                    initial[i],
+                    valid[i],
+                    dimensions[i],
+                    geometry,
+                    soft[i],
+                    tracking_config=self.tracking_config,
+                    dynamics_config=self.cfg,
+                )
+                for i in range(len(initial))
+            ],
         )
 
     def compose_exogenous(
@@ -260,6 +302,8 @@ class HierarchicalWorldSampler:
             )
         )
         c0, slot_mask = self._scope_condition(c0, slot_mask)
+        before_road = c0.copy()
+        c0 = self._project_generated_road(c0, slot_mask, dimensions)
         scenario = self.flow.sample_constraints_from_base_randomness(
             c0,
             slot_mask,
@@ -271,6 +315,7 @@ class HierarchicalWorldSampler:
             scenario_seed=0,
             motion_seed=0,
             exogenous_state=exogenous_state,
+            road_projection_delta=c0 - before_road,
         )
 
     def sample_scenarios(
@@ -279,6 +324,8 @@ class HierarchicalWorldSampler:
         """Sample unconstrained scenarios and attach frozen response plans."""
         sampled = self.flow.sample_scenarios(int(n), int(scenario_seed))
         c0, slot_mask = self._scope_condition(sampled.c0, sampled.slot_mask)
+        before_road = c0.copy()
+        c0 = self._project_generated_road(c0, slot_mask, sampled.vehicle_dimensions)
         scenario = self.flow.sample_constraints(
             c0,
             slot_mask,
@@ -287,7 +334,10 @@ class HierarchicalWorldSampler:
             int(scenario_seed) + 1,
         )
         return self._compose(
-            scenario, scenario_seed=scenario_seed, motion_seed=motion_seed
+            scenario,
+            scenario_seed=scenario_seed,
+            motion_seed=motion_seed,
+            road_projection_delta=c0 - before_road,
         )
 
     def sample_constraints(
@@ -323,6 +373,10 @@ class HierarchicalWorldSampler:
         takeover_config: TakeoverConfig | None = None,
     ) -> HighwayEnvClosedLoopWorld:
         """Use the published shared IDM, MOBIL and actual-state continuation."""
+        if sample.qualification is not None and any(
+            not row["qualified"] for row in sample.qualification
+        ):
+            raise InvalidScene("unqualified generated reference cannot enter execution")
         if sample.exogenous_state is None:
             raise ValueError("HighwayEnv execution requires explicit world randomness")
         if isinstance(controller, str):

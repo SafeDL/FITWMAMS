@@ -1,0 +1,59 @@
+{
+  "protocol": {
+    "version": "source_centered_lane_windows_v1",
+    "short_state_frames": 150,
+    "short_margin_frames": 12,
+    "history_frames_including_current": 25,
+    "long_margin_frames": 25,
+    "slot_range_m": 150,
+    "absence_sight_requirement_m": 120,
+    "anchor_order": "fewest missing raw target-lane nearest neighbors over the window, then at event start, then initial |dx| to target, then ego ID",
+    "eligibility": "source target and ego observed throughout execution; semantic slots assigned at execution start and retained, every present NPC observed throughout execution; partial past retained with mask; no model outcomes",
+    "target": "one physical source event, target must occupy an NPC slot",
+    "short_start": "floor((source_start + source_end - 149)/2), requires >=12 source frames on both sides",
+    "long_start_end": "source_start-25, source_end+25; own denominator, no long Diffusion claim",
+    "topology": "raw target-lane nearest front/rear at source start; absence unknown with sight <120 m; separately check nearest target-lane front/rear at every execution state"
+  },
+  "split": "train",
+  "groups": [
+    {
+      "window_type": "long_log",
+      "source_events": 2879,
+      "accepted": 1961,
+      "accepted_recordings": 42,
+      "reasons": {
+        "accepted": 1961,
+        "no_valid_semantic_ego_anchor": 918
+      },
+      "accepted_topology": {
+        "front+rear": 1468,
+        "unknown_visibility": 338,
+        "front": 87,
+        "rear": 58,
+        "none": 10
+      },
+      "accepted_topology_complete_at_anchor": 665,
+      "accepted_topology_complete_over_horizon": 519
+    },
+    {
+      "window_type": "short",
+      "source_events": 2879,
+      "accepted": 253,
+      "accepted_recordings": 42,
+      "reasons": {
+        "duration_exceeds_short_window_with_margins": 2586,
+        "accepted": 253,
+        "no_valid_semantic_ego_anchor": 40
+      },
+      "accepted_topology": {
+        "front+rear": 173,
+        "unknown_visibility": 49,
+        "front": 20,
+        "rear": 9,
+        "none": 2
+      },
+      "accepted_topology_complete_at_anchor": 128,
+      "accepted_topology_complete_over_horizon": 119
+    }
+  ]
+}

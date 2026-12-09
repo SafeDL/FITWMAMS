@@ -122,7 +122,11 @@ def lane_events(
                     start >= 12 and abs(y[start] - centers[lane[start]]) < 0.7
                 )
                 source = int(lane[max(0, start - 1)])
-                if not observed_start and start < 12:
+                if len(nearby) == 1:
+                    # An observed crossing identifies both lanes, including
+                    # motion already underway at the window boundary.
+                    source = int(lane[crossing - 1])
+                elif not observed_start and start < 12:
                     width = np.median(np.diff(centers)) if len(centers) > 1 else 4.0
                     source = int(
                         np.abs(centers - (y[start] - direction * width / 2)).argmin()

@@ -1,0 +1,13 @@
+master_seed: 20260926
+runtime:
+  device: cuda
+  world_device: cpu
+  torch_threads: 1
+  generation_batch_size: 32
+  workers: 12
+  expert_workers: 16
+world_config: hierarchical_world_model/config.yaml
+evt_model: results/evt/highD/evt_model.json
+ddim_steps: 20
+evaluation:
+  natural_flow_checkpoint: results/normalizing_flow/highD/natural/checkpoints/scenario_flow.pt

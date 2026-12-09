@@ -7,14 +7,15 @@ from types import SimpleNamespace
 import numpy as np
 import torch
 
-from ads.diffusion_planner.vendor.diffusion_planner.model.diffusion_planner import (
+from ads.diffusion_planner.features import speed_condition
+from ads.diffusion_planner.upstream.model.diffusion_planner import (
     Diffusion_Planner,
 )
-from ads.diffusion_planner.vendor.diffusion_planner.utils.normalizer import (
+from ads.diffusion_planner.upstream.utils.normalizer import (
     ObservationNormalizer,
     StateNormalizer,
 )
-from ads.nuplan.policy import NativePlannerPolicy, collate, prefixed_state, strip_module
+from ads.common.nuplan.policy import NativePlannerPolicy, collate, prefixed_state, strip_module
 
 
 class DiffusionPlannerPolicy(NativePlannerPolicy):
@@ -55,7 +56,36 @@ class DiffusionPlannerPolicy(NativePlannerPolicy):
         }
         return policy
 
+    def enable_measured_speed(self, mean, std):
+        """Attach the zero-initialized adapter to a fresh official initialization."""
+        if self.repair_state or "repair_speed" in self.config or not np.isfinite([mean, std]).all() or std <= 0:
+            raise ValueError("Expected an official initialization and finite keep speed statistics")
+        self.config = {**self.config, "repair_speed": {"mean": float(mean), "std": float(std)}}
+        self.network.decoder.enable_speed(self.args.hidden_dim)
+        self.network.decoder.speed_projection.to(self.device)
+        key = "decoder.speed_projection.weight"
+        self.training_state[key] = self.network.state_dict()[key].detach().cpu().clone()
+        self.ema_state[key] = self.training_state[key].clone()
+
+    def deployment_features(self, features):
+        values = dict(features)
+        if "repair_speed" in self.config:
+            values["speed_measurement"] = np.asarray(
+                np.linalg.norm(features["ego_current_state"][4:6]), dtype=np.float32)
+        values["ego_current_state"] = np.array((0, 0, 1, 0, 0, 0, 0, 0, 0, 0), np.float32)
+        return values
+
     def inputs(self, samples):
+        if "repair_speed" in self.config:
+            stats = self.config["repair_speed"]
+            prepared = []
+            for sample in samples:
+                values = dict(sample)
+                velocity = values["ego_current_state"][4:6]
+                measured = values.pop("speed_measurement", np.linalg.norm(velocity) if len(velocity) == 2 else None)
+                values["repair_speed"] = speed_condition(measured, stats)
+                prepared.append(values)
+            samples = prepared
         inputs = collate(samples, self.device)
         inputs.pop("ego_agent_past", None)
         return self.args.observation_normalizer(inputs)
@@ -71,17 +101,13 @@ class DiffusionPlannerPolicy(NativePlannerPolicy):
         return self.network.decoder.decoder.dit(
             trajectories.reshape(batch, agents, -1),
             time,
-            context,
+            self.network.decoder.conditioned_context(context, inputs),
             inputs["route_lanes"],
             missing,
         ).reshape(batch, agents, -1, 4)
 
     def _predict(self, observation):
-        features = {key: value.copy() for key, value in observation["features"].items()}
-        # The native nuPlan inference builder intentionally leaves ego dynamics zero.
-        features["ego_current_state"] = np.array(
-            (0, 0, 1, 0, 0, 0, 0, 0, 0, 0), np.float32
-        )
+        features = self.deployment_features(observation["features"])
         _, output = self.network(self.inputs([features]))
         future = output["prediction"][0, 0].cpu().numpy()
         return np.column_stack((future[:, :2], np.arctan2(future[:, 3], future[:, 2])))
@@ -90,21 +116,15 @@ class DiffusionPlannerPolicy(NativePlannerPolicy):
         """Native ego (x, y, cos, sin) samples, optionally retaining solver gradients."""
         from torch.utils.checkpoint import checkpoint
 
-        from ads.diffusion_planner.vendor.diffusion_planner.model.diffusion_utils.sampling import (
+        from ads.diffusion_planner.upstream.model.diffusion_utils.sampling import (
             dpm_sampler,
         )
 
         self.network.eval()
-        features = []
-        for sample in samples:
-            values = {k: v.copy() for k, v in sample["features"].items()}
-            values["ego_current_state"] = np.array(
-                (0, 0, 1, 0, 0, 0, 0, 0, 0, 0), np.float32
-            )
-            features.append(values)
+        features = [self.deployment_features(s["features"]) for s in samples]
         inputs = self.inputs(features)
         decoder = self.network.decoder.decoder
-        encoding = self.network.encoder(inputs)["encoding"]
+        encoding = self.network.decoder.conditioned_context(self.network.encoder(inputs)["encoding"], inputs)
         neighbors = inputs["neighbor_agents_past"][
             :, : decoder._predicted_neighbor_num, -1, :4
         ]

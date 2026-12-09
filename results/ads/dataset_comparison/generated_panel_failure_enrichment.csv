@@ -1,0 +1,11 @@
+dataset,ads,panel,n,before,rate_percent,tail_minus_natural_pp,tail_enrichment_fisher_one_sided_p
+highD,carl,tail_generated,5000,92,1.84,0.78,0.0006981273475377494
+highD,carl,natural_generated,5000,53,1.06,0.78,0.0006981273475377494
+highD,diffusion_planner,tail_generated,5000,129,2.58,0.72,0.00866679245395573
+highD,diffusion_planner,natural_generated,5000,93,1.86,0.72,0.00866679245395573
+rounD,flow_planner,tail_generated,5000,1854,37.08,10.939999999999998,2.951365952107245e-32
+rounD,flow_planner,natural_generated,5000,1307,26.14,10.939999999999998,2.951365952107245e-32
+exiD,carl,tail_generated,5000,1731,34.62,24.799999999999997,1.325071831121876e-204
+exiD,carl,natural_generated,5000,491,9.82,24.799999999999997,1.325071831121876e-204
+inD,vector_planner,tail_generated,5000,2154,43.08,12.959999999999997,1.383339428877256e-41
+inD,vector_planner,natural_generated,5000,1506,30.12,12.959999999999997,1.383339428877256e-41

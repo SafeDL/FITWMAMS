@@ -1,0 +1,94 @@
+"""Persistent scientific-figure storage and format contract."""
+
+import ast
+
+import pytest
+
+from tools import figure_paths
+
+
+def test_project_figure_paths_share_one_output_directory():
+    root = figure_paths.ROOT
+    expected = root / "figures/evt/highD/tail_survival.png"
+    assert (
+        figure_paths.research_figure_path(
+            root / "results/evt/highD/figures/tail_survival.png"
+        )
+        == expected
+    )
+    assert figure_paths.research_figure_path(expected) == expected
+
+
+def test_frozen_highd_plot_writes_to_its_diagnostic_directory():
+    root = figure_paths.FIGURES / "hierarchical_world_model/highD"
+    for stem in ("long_horizon_natural_traffic", "long_horizon_traffic_distributions",
+                 "long_horizon_distribution_evolution"):
+        filename = f"{stem}.png"
+        expected = root / "supporting_diagnostics/long_horizon" / filename
+        assert figure_paths.research_figure_path(root / "natural_traffic" / filename) == expected
+
+
+def test_pdf_and_disguised_pdf_are_rejected_before_export():
+    class Figure:
+        def savefig(self, *args, **kwargs):
+            raise AssertionError("Forbidden export reached Matplotlib")
+
+    with pytest.raises(ValueError):
+        figure_paths.save_research_figure(
+            Figure(), figure_paths.FIGURES / "forbidden.pdf"
+        )
+    with pytest.raises(ValueError):
+        figure_paths.save_research_figure(
+            Figure(), figure_paths.FIGURES / "disguised.png", format="pdf"
+        )
+
+
+@pytest.mark.parametrize("failed_audit", [False, True])
+def test_temporary_geometry_pdf_is_removed_after_success_or_audit_failure(failed_audit):
+    class Figure:
+        def savefig(self, path):
+            path.write_bytes(b"temporary geometry")
+
+    try:
+        with figure_paths.temporary_geometry_pdf(Figure()) as path:
+            assert path.read_bytes() == b"temporary geometry"
+            assert not path.is_relative_to(figure_paths.ROOT)
+            if failed_audit:
+                raise RuntimeError("audit failed")
+    except RuntimeError:
+        assert failed_audit
+    assert not path.exists()
+    assert not path.parent.exists()
+
+
+def test_external_destination_is_rejected(tmp_path):
+    with pytest.raises(ValueError, match="must identify a project directory"):
+        figure_paths.research_figure_path(tmp_path / "loss.png")
+
+
+def test_first_party_matplotlib_exports_use_the_shared_contract():
+    root = figure_paths.ROOT
+    violations = []
+    for folder in (
+        "process_dataset",
+        "normalizing_flow",
+        "diffusion",
+        "hierarchical_world_model",
+        "ads",
+        "tools",
+    ):
+        for path in (root / folder).rglob("*.py"):
+            if path.name == "figure_paths.py" or any(
+                part in {"tests", "upstream", "source", "control_source", "nuplan_eval_packages", "__pycache__"}
+                for part in path.parts
+            ):
+                continue
+            for node in ast.walk(ast.parse(path.read_text())):
+                if (
+                    isinstance(node, ast.Call)
+                    and isinstance(node.func, ast.Attribute)
+                    and (node.func.attr in {"savefig", "errorbar"}
+                         or any(key.arg in {"xerr", "yerr"} for key in node.keywords))
+                ):
+                    violations.append(str(path.relative_to(root)))
+    assert not violations

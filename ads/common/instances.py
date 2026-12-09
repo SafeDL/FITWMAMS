@@ -5,18 +5,21 @@ from __future__ import annotations
 import hashlib
 import json
 import sqlite3
-import time
 from collections.abc import Sequence
 from dataclasses import dataclass, field, replace
 from pathlib import Path
 
 import numpy as np
 
+from tools.artifact_paths import resolve_artifact_path
+
 from ads.common.world import WorldEvent
+from hierarchical_world_model.src.qualification import scenario_qualification
 from hierarchical_world_model.src.randomness import (
     WORLD_RANDOM_BLOCKS,
     WorldExogenousState,
 )
+from hierarchical_world_model.src.scene_geometry import InvalidScene
 
 PURPOSES = {"development": 11, "search": 23, "repair": 37, "final_test": 101}
 SCHEMA = "ads_world_instance_v2"
@@ -24,7 +27,7 @@ SOURCE_KINDS = ("tail_generated", "natural_generated", "empirical_natural")
 
 
 def file_hash(path: str | Path) -> str:
-    path = Path(path)
+    path = resolve_artifact_path(path)
     digest = hashlib.sha256()
     if path.is_dir():
         for entry in sorted(p for p in path.rglob("*") if p.is_file()):
@@ -156,7 +159,7 @@ class GeneratedInstance:
 
     @classmethod
     def load(cls, path: str | Path) -> GeneratedInstance:
-        with np.load(path, allow_pickle=False) as data:
+        with np.load(resolve_artifact_path(path), allow_pickle=False) as data:
             meta = json.loads(str(data["metadata"]))
             if meta["schema"] != SCHEMA:
                 raise ValueError("unsupported generated instance schema")
@@ -244,9 +247,7 @@ class UsageLedger:
         group = (
             "test"
             if purpose == "final_test"
-            else "validation"
-            if instance.purpose == "development"
-            else "learning"
+            else "validation" if instance.purpose == "development" else "learning"
         )
         identities = [
             "instance:" + instance.instance_hash,
@@ -333,14 +334,53 @@ class GeneratedSource:
             raise ValueError("GeneratedSource requires a generated distribution")
         self.source_kind = source_kind
         self.index = 0
-        self.generation_elapsed_s = 0.0
+        self.generation_physics_steps = 0
+        self.rejections = []
+        self.draw_indices = {}
 
-    def _materialise(
-        self, omega, roots, parents, blocks, *, record_elapsed=True
-    ) -> list[GeneratedInstance]:
-        started = time.perf_counter()
-        sample = self.sampler.compose_exogenous(omega)
+    def _reject(self, omega, root, parent, block, reasons):
+        digest = hashlib.sha256()
+        for name, value in sorted(omega.as_dict().items()):
+            digest.update(name.encode())
+            digest.update(np.ascontiguousarray(value).tobytes())
+        self.rejections.append(
+            {
+                "root_sample_id": root,
+                "prior_draw_index": self.draw_indices.get(root),
+                "parent_id": parent,
+                "mutation_block": block,
+                "exogenous_sha256": digest.hexdigest(),
+                "reasons": reasons,
+            }
+        )
+
+    def _materialise(self, omega, roots, parents, blocks) -> list[GeneratedInstance | None]:
+        try:
+            sample = self.sampler.compose_exogenous(omega)
+        except InvalidScene as error:
+            if omega.batch_size == 1:
+                self._reject(omega, roots[0], parents[0], blocks[0], [str(error)])
+                results = [None]
+            else:
+                middle = omega.batch_size // 2
+                results = []
+                for selection in (slice(0, middle), slice(middle, None)):
+                    results.extend(
+                        self._materialise(
+                            omega.select(selection),
+                            roots[selection],
+                            parents[selection],
+                            blocks[selection],
+                        )
+                    )
+            return results
         # This is exactly the existing HierarchicalWorldSampler.create_world map.
+        if sample.qualification is not None:
+            self.generation_physics_steps += sum(
+                len(sample.soft_plan[i])
+                for i, q in enumerate(sample.qualification)
+                if q["nominal_tracking_min_clearance_m"] is not None
+            )
         x = np.linspace(-200, 200, 8, dtype=np.float32)
         offsets = np.asarray(self.sampler.generated_road["lane_centers_m"], np.float32)
         results = []
@@ -374,14 +414,40 @@ class GeneratedSource:
                 dict(self.assets),
                 blocks[i],
                 self.source_kind,
+                source_metadata={
+                    "prior_draw_index": self.draw_indices.get(roots[i]),
+                    **(
+                        {}
+                        if sample.road_projection_delta is None
+                        else {
+                            "road_projection_delta": sample.road_projection_delta[
+                                i
+                            ].tolist()
+                        }
+                    ),
+                },
             )
             instance = replace(
                 instance, event=replace(event, event_id=instance.instance_hash)
             )
             instance.validate()
-            results.append(instance)
-        if record_elapsed:
-            self.generation_elapsed_s += time.perf_counter() - started
+            qualification = (
+                scenario_qualification(event)
+                if sample.qualification is None
+                else sample.qualification[i]
+            )
+            if qualification["qualified"]:
+                instance.source_metadata["qualification"] = qualification
+                results.append(instance)
+            else:
+                self._reject(
+                    omega.select(slice(i, i + 1)),
+                    roots[i],
+                    parents[i],
+                    blocks[i],
+                    qualification["reasons"],
+                )
+                results.append(None)
         return results
 
     def prior_identity(self, index):
@@ -390,24 +456,38 @@ class GeneratedSource:
         return seed, json_hash({"seed": seed, "assets": self.assets})
 
     def sample(self, n: int) -> list[GeneratedInstance]:
-        states, roots = [], []
-        for _ in range(n):
-            seed, root = self.prior_identity(self.index)
-            roots.append(root)
-            states.append(WorldExogenousState.sample(1, seed=seed))
-            self.index += 1
-        return self._materialise(
-            WorldExogenousState.concatenate(states), roots, [None] * n, [None] * n
-        )
+        results, attempted = [], 0
+        # A failed generator must stop explicitly, never return an undersized pool.
+        limit = max(1000, 100 * n)
+        while len(results) < n:
+            width = min(n - len(results), limit - attempted)
+            if not width:
+                raise RuntimeError(
+                    f"Only {len(results)}/{n} qualified after {attempted} draws"
+                )
+            states, roots = [], []
+            for _ in range(width):
+                seed, root = self.prior_identity(self.index)
+                roots.append(root)
+                self.draw_indices[root] = self.index
+                states.append(WorldExogenousState.sample(1, seed=seed))
+                self.index += 1
+            materialised = self._materialise(
+                WorldExogenousState.concatenate(states),
+                roots,
+                [None] * width,
+                [None] * width,
+            )
+            results.extend(value for value in materialised if value is not None)
+            attempted += width
+        return results
 
     def mutation(
         self,
         parent: GeneratedInstance,
         omega: WorldExogenousState,
         block: str,
-        *,
-        record_elapsed=True,
-    ) -> GeneratedInstance:
+    ) -> GeneratedInstance | None:
         if parent.purpose == "final_test" or parent.assets != self.assets:
             raise ValueError("cannot mutate test data or a different frozen world")
         return self._materialise(
@@ -415,23 +495,4 @@ class GeneratedSource:
             [parent.root_sample_id],
             [parent.instance_hash],
             [block],
-            record_elapsed=record_elapsed,
         )[0]
-
-    def mutations(self, jobs, executor):
-        def generate(job):
-            return self.mutation(*job, record_elapsed=False)
-
-        started = time.perf_counter()
-        try:
-            return list(executor.map(generate, jobs))
-        finally:
-            self.generation_elapsed_s += time.perf_counter() - started
-
-
-def generate_to_store(
-    source: GeneratedSource, store: InstanceStore, n: int, batch_size: int = 32
-) -> None:
-    for start in range(0, n, batch_size):
-        for instance in source.sample(min(batch_size, n - start)):
-            store.add(instance)

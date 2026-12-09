@@ -13,16 +13,18 @@ from types import SimpleNamespace
 
 import numpy as np
 
+from tools.artifact_paths import resolve_artifact_path
+
 from ads.common.instances import file_hash, json_hash
 from ads.common.reporting import write_json
-from ads.nuplan.prepare_data import SEED, WORKSPACE, session_id
-from ads.nuplan.verify_data import REPORT
+from ads.common.nuplan.prepare_data import DATA_PROTOCOL, SEED, WORKSPACE, session_id
+from ads.common.nuplan.verify_data import REPORT
 
-ROOT = WORKSPACE / "data/nuplan-v1.1/retention"
-MANIFEST = ROOT / "scenes.json"
+ROOT = DATA_PROTOCOL / "nuplan-v1.1/retention"
+MANIFEST = DATA_PROTOCOL / "nuplan-v1.1/retention/scenes.json"
 COUNTS = {"replay": 2000, "development": 200}
 MATERIAL_ROOT = ROOT / "diffusion_planner"
-MATERIAL_REPORT = MATERIAL_ROOT / "materials.json"
+MATERIAL_REPORT = DATA_PROTOCOL / "nuplan-v1.1/retention/diffusion_planner/materials.json"
 CONFIG = Path(__file__).resolve().parent / "artifacts/args.json"
 
 
@@ -146,7 +148,7 @@ def native_scenario(row):
 
 
 def encode_scene(row, directory=None):
-    from ads.diffusion_planner.vendor.diffusion_planner.data_process.data_processor import (
+    from ads.diffusion_planner.upstream.data_process.data_processor import (
         DataProcessor,
     )
 
@@ -291,7 +293,7 @@ def prepare(workers=4):
 
 
 def load_training_samples(report_path=MATERIAL_REPORT, *, purpose="replay"):
-    report = json.loads(Path(report_path).read_text())
+    report = json.loads(resolve_artifact_path(report_path).read_text())
     if (
         report["status"] != "passed"
         or report["model_config_sha256"] != file_hash(CONFIG)
@@ -316,7 +318,7 @@ def load_training_samples(report_path=MATERIAL_REPORT, *, purpose="replay"):
             or file_hash(row["path"]) != row["sha256"]
         ):
             raise ValueError("Native retention material identity mismatch")
-        with np.load(row["path"], allow_pickle=False) as data:
+        with np.load(resolve_artifact_path(row["path"]), allow_pickle=False) as data:
             neighbors = data["neighbor_agents_future"][:10]
             target = np.concatenate(
                 (data["ego_agent_future"][None], neighbors), axis=0

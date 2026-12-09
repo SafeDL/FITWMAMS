@@ -16,7 +16,7 @@ from .config import WorldModelConfig
 from .core.dynamics import HIGHD_INTEGRATION_SPEED_MAX_MPS
 from .influence_graph import build_dynamic_interaction_relations
 from .reaction_controller import ReactionControllerContext
-from .scene_geometry import SceneGeometry, VehicleDimensions
+from .scene_geometry import SceneGeometry, VehicleDimensions, rectangle_lateral_span
 from .tracking import TrackingConfig, tracking_actions, tracking_reference
 
 HIGHWAY_ENV_DYNAMICS_CONTRACT = "kinematic_unicycle_on_highwayenv_road"
@@ -491,9 +491,20 @@ class HighwayEnvTraffic:
                 )
         assert self.scene_geometry is not None
         assert self.vehicle_dimensions is not None
+        headings = np.zeros(7)
+        for slot, vehicle in vehicles.items():
+            headings[slot] = vehicle.heading
         offroad = self.scene_geometry.offroad(
             self.states()[:, :2],
-            vehicle_width_m=self.vehicle_dimensions.width_m,
+            vehicle_width_m=rectangle_lateral_span(
+                headings,
+                np.column_stack(
+                    (
+                        self.vehicle_dimensions.length_m,
+                        self.vehicle_dimensions.width_m,
+                    )
+                ),
+            ),
         )
         return HighwayEnvStep(
             states=self.states(),

@@ -9,6 +9,14 @@ import numpy as np
 import torch
 
 
+def named_stream(*parts):
+    integers = [
+        int.from_bytes(hashlib.sha256(str(part).encode()).digest()[:4], "little")
+        for part in parts
+    ]
+    return int(np.random.SeedSequence(integers).generate_state(1)[0])
+
+
 @dataclass(frozen=True)
 class PolicyRandomContext:
     algorithm: str

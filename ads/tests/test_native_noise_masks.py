@@ -7,9 +7,9 @@ import pytest
 import torch
 
 from ads.common.setup import load_policy
-from ads.nuplan.assets import official_path
-from ads.nuplan.losses import OBJECTIVES, targets
-from ads.nuplan.teacher import demonstration
+from ads.common.nuplan.assets import official_path
+from ads.common.nuplan.losses import OBJECTIVES, targets
+from ads.common.nuplan.teacher import demonstration
 
 
 @pytest.fixture(params=("diffusion_planner",))
@@ -89,7 +89,7 @@ def test_unknown_label_values_cannot_change_corruption_or_loss(native_policy, in
 
 
 def test_diffusion_partial_neighbor_future_matches_official_objective(instance):
-    from ads.diffusion_planner.vendor.diffusion_planner.loss import diffusion_loss_func
+    from ads.diffusion_planner.upstream.loss import diffusion_loss_func
 
     torch.set_num_threads(1)
     policy = load_policy(

@@ -1,0 +1,13 @@
+{
+  "reused_paired_runs": 329,
+  "reused_integrations": 658,
+  "intervention_specifications": 47,
+  "source_scenes": 27,
+  "recordings": 9,
+  "factual_runs": 1883,
+  "factual_physical_events": 217,
+  "context_windows": 242,
+  "strict_context_windows": 0,
+  "new_integrations": 0,
+  "source_data_unchanged": true
+}

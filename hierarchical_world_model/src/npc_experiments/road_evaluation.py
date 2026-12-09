@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from process_highD.src.io_utils import load_config, resolve_data_path
+from process_dataset.src.io_utils import load_config, resolve_data_path
 
 from ..core.utils import load_json, save_json
 from ..stochastic_drivers.raw_data import (
@@ -37,7 +37,7 @@ SEED = 20261012
 def load_cohorts():
     path = DRIVER_DATA_DIR / "road_cohorts.npz"
     if not path.exists():
-        config_path = ROOT / "process_highD/config.yaml"
+        config_path = ROOT / "process_dataset/highD/config.yaml"
         config = load_config(config_path)
         raw = resolve_data_path(config["paths"]["raw_dir"], config_path)
         manifest = load_json(DRIVER_DATA_DIR / "manifest.json")

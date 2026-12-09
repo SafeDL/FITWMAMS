@@ -44,8 +44,8 @@ def mobil_parameters_from_maneuver_latent(
 ) -> dict[str, torch.Tensor]:
     """Map persistent standard-normal traits to bounded MOBIL parameters."""
     latent = torch.as_tensor(maneuver_latent, dtype=torch.float32)
-    if latent.ndim not in (2, 3) or tuple(latent.shape[-2:]) != (6, 4):
-        raise ValueError("maneuver_latent must have shape [6,4] or [batch,6,4]")
+    if latent.ndim not in (2, 3) or latent.shape[-1] != 4:
+        raise ValueError("maneuver_latent must have shape [NPCs,4] or [batch,NPCs,4]")
     probability = torch.sigmoid(latent)
     return {
         "politeness": 0.05 + 0.55 * probability[..., 0],
@@ -90,8 +90,8 @@ class NPCPolicy(nn.Module):
     ) -> None:
         super().__init__()
         values = torch.as_tensor(theta, dtype=torch.float32)
-        if values.ndim not in (2, 3) or tuple(values.shape[-2:]) != (6, 5):
-            raise ValueError("theta must have shape [6,5] or [batch,6,5]")
+        if values.ndim not in (2, 3) or values.shape[-1] != 5:
+            raise ValueError("theta must have shape [NPCs,5] or [batch,NPCs,5]")
         if (
             min(
                 prediction_horizon_s,
@@ -125,9 +125,9 @@ class NPCPolicy(nn.Module):
         )
         if maneuver_values is not None and (
             maneuver_values.ndim not in (2, 3)
-            or tuple(maneuver_values.shape[-2:]) != (6, 4)
+            or tuple(maneuver_values.shape[-2:]) != (values.shape[-2], 4)
         ):
-            raise ValueError("maneuver_latent must have shape [6,4] or [batch,6,4]")
+            raise ValueError("maneuver_latent must match theta's NPC count")
         self.register_buffer(
             "maneuver_latent",
             None if maneuver_values is None else maneuver_values.clone(),
@@ -497,11 +497,11 @@ class NPCPolicy(nn.Module):
                 mobil.best_side.ne(0), mobil.best_side, fallback_side
             )
         npc_dx = (npc[..., 0, None] - npc[:, None, :, 0]).abs()
-        different = torch.arange(6, device=npc.device)[:, None].ne(
-            torch.arange(6, device=npc.device)[None, :]
+        different = torch.arange(npc.shape[1], device=npc.device)[:, None].ne(
+            torch.arange(npc.shape[1], device=npc.device)[None, :]
         )
-        lower_slot = torch.arange(6, device=npc.device)[None, :] < (
-            torch.arange(6, device=npc.device)[:, None]
+        lower_slot = torch.arange(npc.shape[1], device=npc.device)[None, :] < (
+            torch.arange(npc.shape[1], device=npc.device)[:, None]
         )
         active_target_index, _, _, _ = torch_nearest_lane_geometry(
             self._autonomous_lane_target_y,
@@ -523,7 +523,9 @@ class NPCPolicy(nn.Module):
             target_indices = context.interaction_relations.adjacent_lane_index[
                 :, 1:
             ].clamp_min(0)
-            targets = torch.gather(lane_y[:, None].expand(-1, 6, -1), 2, target_indices)
+            targets = torch.gather(
+                lane_y[:, None].expand(-1, npc.shape[1], -1), 2, target_indices
+            )
             candidate_clear = []
             for side_index in (0, 1):
                 path, clear = self.lane_trajectory.safe_plan(
@@ -563,8 +565,8 @@ class NPCPolicy(nn.Module):
             if candidate_clear is None:
                 other = context.current[:, None]
                 dx = other[..., 0] - npc[:, :, None, 0]
-                own = torch.arange(7, device=npc.device)[None, None] == (
-                    torch.arange(6, device=npc.device)[None, :, None] + 1
+                own = torch.arange(npc.shape[1] + 1, device=npc.device)[None, None] == (
+                    torch.arange(npc.shape[1], device=npc.device)[None, :, None] + 1
                 )
                 clear = target_available.clone()
                 for time in (0.0, 1.5, 3.0):

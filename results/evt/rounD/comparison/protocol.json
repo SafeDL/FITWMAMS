@@ -1,0 +1,58 @@
+{
+  "seed": 20260926,
+  "source_events_sha256": "ea4036c6d44f5b1772c4804bcafb9b053b4308e09c3a58e5a4cb6a8f9914293b",
+  "splits": {
+    "test": [
+      2,
+      5,
+      8,
+      21
+    ],
+    "train": [
+      4,
+      6,
+      7,
+      9,
+      10,
+      11,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      22,
+      23
+    ],
+    "val": [
+      3,
+      12,
+      13
+    ]
+  },
+  "fixed_budget_fraction": 0.09862997449736077,
+  "source_pot_threshold": 0.6694183349609375,
+  "ranking": "Fixed top fraction per scope and maneuver, nearest integer with at least one where nonempty; event ID breaks ties.",
+  "ttc": "Closing speed along ego heading, positive front bumper gap, lateral footprint overlap, heading difference <=15 deg.",
+  "distance": "Minimum Euclidean center distance over co-observed motor pairs.",
+  "close_gap_m": 2.0,
+  "sustained_close_min_s": 0.5,
+  "oblique_close_heading_deg": [
+    45.0,
+    150.0
+  ],
+  "observed_extreme": "Oblique close or continuous close with the same observed vehicle; independent of ranking scores.",
+  "comparison_ci": "95% paired recording-cluster percentile interval on fixed selected event membership.",
+  "recall_criteria": "Compare full vs controls on entry oblique recall and pooled sustained recall in both scopes; require positive hit differences to confirm both advantages.",
+  "distance_sensitivity": {
+    "exploratory": true,
+    "gap_m": [
+      0.5,
+      1.0,
+      2.0
+    ],
+    "geometry": "Shortest Euclidean polygon distance between observed oriented footprints.",
+    "selection": "Reuse all original selected windows; keep the duration and angle cutoffs and the formal decision fixed."
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "design_cells": 21,
+  "paired_runs": 147,
+  "integrations": 294,
+  "replay_integrations": 42,
+  "technical_seeds": [
+    20261015,
+    20261016,
+    20261017
+  ],
+  "all_road_steps": 149,
+  "no_factual_ground_truth": true,
+  "collision_runs": {
+    "history_autonomous": 0,
+    "history_full": 3,
+    "tracker": 4
+  }
+}

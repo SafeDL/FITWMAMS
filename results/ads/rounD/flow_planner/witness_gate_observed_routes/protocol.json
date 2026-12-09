@@ -1,0 +1,12 @@
+{
+  "gate_a_deployment_sha256": "87d2391cdc85988cb87f951da6110530b5525710db4970c07e4dacffe597272f",
+  "per_start": 1192,
+  "road_conflict_forecast": null,
+  "seed": 20260926,
+  "side_actor_inputs": "current visible states and static Lanelet2, with unknown ring exit continued on the ring",
+  "sources_sha256": {
+    "results/rounD/runs/policy_repair/audit/audit_gate.json": "4060fcdfdd4001775744104e62778489056e9c16f635e7d19d74c3485cc2bf32",
+    "results/rounD/runs/traffic_world/gate_a/flow_full_native_lqr_outcomes.csv": "253489e6c6f1568a329bbb2d15baaef5a89e0fedb9305d10170a37ef1d074a02"
+  },
+  "training_updates": 0
+}

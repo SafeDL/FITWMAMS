@@ -7,8 +7,9 @@ import numpy as np
 from ads.common.environment import PolicyEnvironment
 from ads.common.instances import file_hash
 from ads.common.observations import to_local
-from ads.nuplan.features import rear_offset
+from ads.common.nuplan.features import rear_offset
 from hierarchical_world_model.src.execution import trajectory_event_risk
+from hierarchical_world_model.src.qualification import execution_qualification
 
 
 class LabelTracker:
@@ -45,7 +46,7 @@ class LabelTracker:
         return np.column_stack((local, relative)).astype(np.float32), None
 
 
-def check(instance, states, factory, ledger, *, snapshot=None, trace_path=None):
+def check(instance, states, factory, ledger, *, trace_path=None):
     ledger.register(instance, "repair")
     started = time.perf_counter()
     env = PolicyEnvironment(
@@ -57,8 +58,6 @@ def check(instance, states, factory, ledger, *, snapshot=None, trace_path=None):
         random_events=False,
     )
     observation, _ = env.reset()
-    if snapshot is not None:
-        observation = env.restore(snapshot)
     start = int(env.world.reference_index)
     policy = LabelTracker(instance, states)
     terminated, truncated = env.initial_failure, False
@@ -71,13 +70,19 @@ def check(instance, states, factory, ledger, *, snapshot=None, trace_path=None):
         action, _ = policy.predict(observation)
         observation, _, terminated, truncated, info = env.step(action)
     actual = np.asarray(env.physics_states)
+    qualification = execution_qualification(
+        instance.event, actual, env.physics_diagnostics
+    )
     overlap = min(len(actual), len(states))
     error = np.linalg.norm(
         actual[start:overlap, 0, :2] - np.asarray(states)[start:overlap, 0, :2], axis=-1
     )
     report = {
         "helper_sha256": file_hash(__file__),
-        "success": not terminated and not info["stalled"],
+        "success": not terminated
+        and not info["stalled"]
+        and qualification["qualified"],
+        "traffic_qualification": qualification,
         "collision": info["collision"],
         "offroad": info["offroad"],
         "stalled": info["stalled"],

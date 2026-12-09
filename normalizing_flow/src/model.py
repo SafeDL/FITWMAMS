@@ -48,3 +48,22 @@ def build_maf_flow(
     transform = CompositeTransform(layers)
     distribution = StandardNormal([int(num_features)])
     return Flow(transform=transform, distribution=distribution)
+
+
+def build_coupling_flow(num_features, context_features, repo_root):
+    """Alternating conditional spline couplings for joint state and soft-plan features."""
+    add_local_nflows_to_path(repo_root)
+    from nflows.distributions.normal import StandardNormal
+    from nflows.flows.base import Flow
+    from nflows.nn.nets import ResidualNet
+    from nflows.transforms import CompositeTransform, PiecewiseRationalQuadraticCouplingTransform
+    from nflows.utils.torchutils import create_alternating_binary_mask
+
+    def net(source, target):
+        return ResidualNet(source, target, hidden_features=128, context_features=context_features,
+                           num_blocks=2, activation=F.silu)
+
+    layers = [PiecewiseRationalQuadraticCouplingTransform(
+        create_alternating_binary_mask(num_features, even=(i % 2 == 0)), net, num_bins=8,
+        tails="linear", tail_bound=5.) for i in range(6)]
+    return Flow(CompositeTransform(layers), StandardNormal([num_features]))

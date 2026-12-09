@@ -36,10 +36,10 @@ def build_dynamic_interaction_relations(
     prediction_horizon_s: float = 1.5,
 ) -> DynamicInteractionRelations:
     """Resolve leaders and adjacent-lane neighbors from realized state only."""
-    if states.ndim != 3 or states.shape[1:] != (7, 6):
-        raise ValueError("states must have shape [batch,7,6]")
+    if states.ndim != 3 or states.shape[-1] != 6 or states.shape[1] < 2:
+        raise ValueError("states must have shape [batch,actors,6]")
     if valid.shape != states.shape[:2]:
-        raise ValueError("valid must have shape [batch,7]")
+        raise ValueError("valid must have shape [batch,actors]")
     lane_y, lane_present, lane_width = torch_map_lane_geometry(
         map_polylines,
         map_polyline_valid,
@@ -68,7 +68,7 @@ def build_dynamic_interaction_relations(
         )
     )
     if lengths.shape != states.shape[:2]:
-        raise ValueError("vehicle_lengths_m must have shape [batch,7]")
+        raise ValueError("vehicle_lengths_m must have shape [batch,actors]")
     pair_length = 0.5 * (lengths[:, :, None] + lengths[:, None, :])
     gap = dx - pair_length
     closing = follower[..., 2] - other[..., 2]

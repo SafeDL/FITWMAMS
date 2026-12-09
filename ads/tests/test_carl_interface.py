@@ -1,13 +1,11 @@
-import json
 from dataclasses import replace
+
 from pathlib import Path
 
 import numpy as np
 import pytest
 import torch
-import yaml
 
-from ads.carl.export import export_policy
 from ads.carl.policy import CaRLPolicy
 from ads.common.control import (
     CARL_MAX_STEERING,
@@ -16,7 +14,7 @@ from ads.common.control import (
 )
 from ads.common.environment import PolicyEnvironment
 from ads.common.observations import carl_observation
-from ads.tasks import training_budget
+from ads.common.nuplan.export import export_policy
 
 
 def test_carl_raster_matches_official_forward_right_and_route_roadblock(
@@ -97,9 +95,9 @@ def test_native_export_preserves_parameters_and_actions(
     policy = CaRLPolicy.load("ads/carl/artifacts/official.pth")
     with torch.no_grad():
         policy.network.dist_mu[0].bias.add_(0.1)
-    checkpoint, output = tmp_path / "training.pth", tmp_path / "native.pth"
-    policy.save(checkpoint)
-    export_policy(checkpoint, output)
+    checkpoint, output = tmp_path / "source.pth", tmp_path / "native.pth"
+    torch.save(policy.network.state_dict(), checkpoint)
+    export_policy("carl", checkpoint, output)
     state = torch.load(output, weights_only=True)
     assert all(torch.is_tensor(v) for v in state.values())
     restored = CaRLPolicy.load(output)
@@ -111,62 +109,13 @@ def test_native_export_preserves_parameters_and_actions(
     )
 
 
-def test_new_protocol_has_one_seed_and_no_carl_adaptation():
-    config = yaml.safe_load(
-        (Path(__file__).parents[1] / "configs/carl_experiment.yaml").read_text()
-    )
-    assert config["seeds"] == [20260926]
-    assert config["search"]["budget"] == 5000
-    assert config["rounds"] == 2
-    assert training_budget(config, "carl", baseline=True) == ("actual_steps", 0)
-    assert training_budget(config, "carl", baseline=False) == ("actual_steps", 20480)
-
-
-def test_carl_initialization_cannot_call_optimizer_or_world(tmp_path, monkeypatch):
-    from ads.risk_stratified_repair import Campaign
-
-    class UnchangedPolicy:
-        def save(self, path):
-            Path(path).write_bytes(b"unchanged weights")
-
-    def forbidden(*args, **kwargs):
-        pytest.fail(
-            "initializing the native policy must not train or execute the world"
-        )
-
-    monkeypatch.setattr(
-        "ads.risk_stratified_repair.load_policy", lambda *a, **k: UnchangedPolicy()
-    )
-    monkeypatch.setattr(
-        "ads.risk_stratified_repair.persist_curriculum", lambda *a, **k: "manifest"
-    )
-    monkeypatch.setattr("ads.carl.train.train", forbidden)
-    campaign = object.__new__(Campaign)
-    campaign.config = {"run_kind": "formal"}
-    campaign.output = tmp_path / "campaign"
-    campaign.device = "cpu"
-    campaign.factory = forbidden
-    campaign.ledger = None
-    campaign.protocol_hash = "protocol"
-    output = campaign.baseline("carl", 20260926)
-    assert output.read_bytes() == b"unchanged weights"
-    metadata = json.loads((output.parent / "training.json").read_text())
-    assert metadata["learning"]["actual_steps"] == 0
-    assert metadata["learning"]["gradient_updates"] == 0
-    assert metadata["baseline"] is True
-    assert metadata["source_path"].endswith("ads/carl/artifacts/official.pth")
-
-
-def test_selected_official_carl_checkpoint_matches_source_and_loads(
+def test_selected_official_carl_checkpoint_matches_published_hash_and_loads(
     instance, world_factory
 ):
     from ads.common.instances import file_hash
 
-    source = Path(
-        "/media/hp/DATA/nuplan_workspace/FITWMAMS_models/ads/carl/artifacts/nuplan_51892_1B/model_best.pth"
-    )
-    local = Path("ads/carl/artifacts/official.pth")
-    assert local.resolve() == source
+    local = Path(__file__).resolve().parents[1] / "carl/artifacts/official.pth"
+    assert local.is_file() and not local.is_symlink()
     assert file_hash(local) == "b3d7c9f687743dd3a9b2377b177ada37dc4ae7c9a563a853c18b3158b8d2954d"
     policy = CaRLPolicy.load(local)
     observation, _ = PolicyEnvironment("carl", [instance], world_factory).reset()

@@ -1,0 +1,30 @@
+{
+  "audit": {
+    "attempts": 1817,
+    "new_simulator_or_policy_calls": 0,
+    "objective": 294.35479662340464,
+    "operator_feedback": {
+      "completed_mutations": 1392,
+      "new_policy_or_world_calls": 0,
+      "reference_cost_s": 2.1159682830038946,
+      "status": "passed"
+    },
+    "qualified_outputs": 427,
+    "resource_calls": 8232,
+    "scope": "saved input identity, execution geometry/control bounds, state admission, output deduplication, gains and hard counters; not algorithm superiority or repair efficacy",
+    "status": "passed",
+    "strict_explicit_provenance": true
+  },
+  "qualified": 427,
+  "resources": {
+    "ads_executions": 1667,
+    "cpu_s": 4300.320559540007,
+    "generation_attempts": 1817,
+    "generation_internal_physics_steps": 256429,
+    "overhead_cpu_s": 167.9211221939904,
+    "overhead_wall_s": 218.54523688784684,
+    "physics_steps": 928822,
+    "verification_executions": 4748,
+    "wall_s": 4292.412257696764
+  }
+}

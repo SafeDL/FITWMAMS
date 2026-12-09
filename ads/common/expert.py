@@ -7,6 +7,7 @@ import numpy as np
 
 from ads.common.environment import PolicyEnvironment
 from ads.common.safety import initial_safety
+from hierarchical_world_model.src.qualification import execution_qualification
 
 
 @dataclass(frozen=True)
@@ -42,24 +43,6 @@ def coarse_candidates(event):
     ]
     candidates += [Candidate(lane, 0, start, start) for start in (0, 0.4, 0.8, 1.2)]
     return list(dict.fromkeys(candidates))[:64]
-
-
-def select_teacher_instances(failures, neighbours, limit=32):
-    """Budget includes neighbour supervision; failed representatives have unique roots."""
-    selected, roots = [], set()
-    for instance, domain in failures:
-        if instance.root_sample_id in roots:
-            continue
-        roots.add(instance.root_sample_id)
-        selected.append((instance, domain))
-        if len(selected) >= limit:
-            break
-        neighbour = neighbours.get(instance.instance_hash)
-        if neighbour is not None:
-            selected.append(neighbour)
-        if len(selected) >= limit:
-            break
-    return selected
 
 
 def refine_candidates(candidates):
@@ -162,8 +145,7 @@ class TeacherExecution:
 def execute_candidate(instance, factory, candidate):
     env = TeacherEnvironment(instance, factory, candidate)
     env.reset()
-    collision, offroad, _ = initial_safety(instance.event)
-    terminated, truncated = collision or offroad, False
+    terminated, truncated = any(initial_safety(instance.event)), False
     info, reward_sum = {"stalled": False}, 0.0
     while not (terminated or truncated):
         _, reward, terminated, truncated, info = env.step(0)
@@ -171,9 +153,12 @@ def execute_candidate(instance, factory, candidate):
     states = np.asarray(env.physics_states)
     if not np.isfinite(states).all():
         raise FloatingPointError("expert produced non-finite world states")
+    qualification = execution_qualification(
+        instance.event, states, env.physics_diagnostics
+    )
     return TeacherExecution(
         candidate,
-        not terminated and not info["stalled"],
+        not terminated and not info["stalled"] and qualification["qualified"],
         reward_sum,
         float(states[-1, 0, 0] - states[0, 0, 0]),
         states,

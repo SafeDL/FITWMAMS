@@ -7,7 +7,9 @@ from itertools import combinations
 
 import numpy as np
 
-from .features import SLOT_NAMES, feature_index
+from hierarchical_world_model.src.scene_geometry import initial_state_separation
+
+from .features import SLOT_NAMES, feature_index, initial_states_from_c0
 
 
 def physical_validity_flags(
@@ -24,6 +26,8 @@ def physical_validity_flags(
     negative_gap = np.zeros(len(values), bool)
     semantic = np.zeros(len(values), bool)
     reasons: Counter[str] = Counter()
+    states = initial_states_from_c0(values, slots)
+    separation = initial_state_separation(states, dimensions)
     ego_vx = values[:, feature_index(None, "ego_vx_mps")]
     ego_vy = values[:, feature_index(None, "ego_vy_left_mps")]
     bad_ego = (ego_vx < -5) | (ego_vx > 70) | (np.abs(ego_vy) > 10)
@@ -45,9 +49,8 @@ def physical_validity_flags(
             | (name.startswith("right") & (dy >= 0))
         )
         length = 0.5 * (dimensions[:, 0, 0] + dimensions[:, index + 1, 0])
-        width = 0.5 * (dimensions[:, 0, 1] + dimensions[:, index + 1, 1])
         gap = active & (np.abs(dx) <= length)
-        box_overlap = gap & (np.abs(dy) <= width)
+        box_overlap = active & (separation[:, 0, index + 1] <= 0)
         invalid |= bad_motion | bad_semantic | box_overlap
         semantic |= bad_semantic
         negative_gap |= gap
@@ -55,23 +58,9 @@ def physical_validity_flags(
         reasons["slot_kinematics_out_of_range"] += int(bad_motion.sum())
         reasons["slot_semantic_invalid"] += int(bad_semantic.sum())
         reasons["vehicle_box_overlap"] += int(box_overlap.sum())
-    positions = np.stack(
-        [
-            values[
-                :, [feature_index(name, "rel_x_m"), feature_index(name, "rel_y_left_m")]
-            ]
-            for name in SLOT_NAMES
-        ],
-        axis=1,
-    )
     for left, right in combinations(range(len(SLOT_NAMES)), 2):
         pair_overlap = (
-            slots[:, left]
-            & slots[:, right]
-            & (
-                np.abs(positions[:, left] - positions[:, right])
-                <= 0.5 * (dimensions[:, left + 1] + dimensions[:, right + 1])
-            ).all(axis=-1)
+            slots[:, left] & slots[:, right] & (separation[:, left + 1, right + 1] <= 0)
         )
         invalid |= pair_overlap
         overlap |= pair_overlap

@@ -1,0 +1,86 @@
+{
+  "assets": {
+    "ads/carl/artifacts/official.pth": "b3d7c9f687743dd3a9b2377b177ada37dc4ae7c9a563a853c18b3158b8d2954d",
+    "ads/diffusion_planner/artifacts/args.json": "7e62b89a50953f133d55484777e54490f7f24e58feec1efcf696bcc7b91bdf10",
+    "ads/diffusion_planner/artifacts/model.pth": "7a441df91ebe1c912d8262010c40486da24f425f757e2b4228072e251ab67d45",
+    "results/evt/event_bank/events.csv": "15a823a085bd6987be90fa32f608f5dffcdd5b06b294b5c2ec3b1d68a91b6153",
+    "results/evt/evt_model.json": "fba21455a71703a225109d6a1d6ba5fa7630c88cc48c3f80948cc73b126f436c",
+    "results/evt/natural_segments.csv": "883bd001910827d29d9f1a042d325f8ce2869278301893c8de458e9fc6aac823"
+  },
+  "ast_normalization": "Same process_dataset import migration and CaRL observation return normalization as the frozen compatibility proof.",
+  "execution_files": {
+    "ads/carl/policy.py": {
+      "archive_sha256": "7f8ace641b8b99f607c58c044b3ff3ac5bb188cfb61eca6dafe84bae8115596d",
+      "normalized_ast_equal": true,
+      "sha256": "7f8ace641b8b99f607c58c044b3ff3ac5bb188cfb61eca6dafe84bae8115596d"
+    },
+    "ads/carl/witness.py": {
+      "archive_sha256": "96f0a66d2e870305af6a4fbb401ba8a89aa5d9e460e07c1eb0078eb1240e874b",
+      "normalized_ast_equal": true,
+      "sha256": "96f0a66d2e870305af6a4fbb401ba8a89aa5d9e460e07c1eb0078eb1240e874b"
+    },
+    "ads/common/control.py": {
+      "archive_sha256": "88eb130ac2d495e3e55a756ad56429bd2ce7c334f8825bb9f3760704e0c5bd82",
+      "normalized_ast_equal": true,
+      "sha256": "88eb130ac2d495e3e55a756ad56429bd2ce7c334f8825bb9f3760704e0c5bd82"
+    },
+    "ads/common/environment.py": {
+      "archive_sha256": "ba6448fad954de9501825ccb71ad1d59d652052cca914e2800fa598a43a213a3",
+      "normalized_ast_equal": true,
+      "sha256": "ba6448fad954de9501825ccb71ad1d59d652052cca914e2800fa598a43a213a3"
+    },
+    "ads/common/expert.py": {
+      "archive_sha256": "1737b9e184d6a84d7294a2cfa24519d64fa6e34c754d91a29366aeb2378a55c5",
+      "normalized_ast_equal": true,
+      "sha256": "1737b9e184d6a84d7294a2cfa24519d64fa6e34c754d91a29366aeb2378a55c5"
+    },
+    "ads/common/observations.py": {
+      "archive_sha256": "87cf926e0c0ead8e532e1f9d4f69b8ce2453a75fe42bbb288c946db4f709b571",
+      "normalized_ast_equal": true,
+      "sha256": "2fe62c87ca09910768c09f0cabab2d3278cd51139c5674ccac7fdac76484b200"
+    },
+    "ads/common/randomness.py": {
+      "archive_sha256": "cc8ba2fe62fa69b7e315ae30e30e96e2061a86b62bed67679ce242e82e25a5f3",
+      "normalized_ast_equal": true,
+      "sha256": "cc8ba2fe62fa69b7e315ae30e30e96e2061a86b62bed67679ce242e82e25a5f3"
+    },
+    "ads/common/safety.py": {
+      "archive_sha256": "a7a4b1afc0c0884875a0232c8f590647d00b3c8100b73baa16aabbe6e29c9ea2",
+      "normalized_ast_equal": true,
+      "sha256": "a7a4b1afc0c0884875a0232c8f590647d00b3c8100b73baa16aabbe6e29c9ea2"
+    },
+    "ads/common/world.py": {
+      "archive_sha256": "bf5bfe32f480e494e4e9770a8299464f1b51358076ac83e3df37fb9f31620b1c",
+      "normalized_ast_equal": true,
+      "sha256": "bf5bfe32f480e494e4e9770a8299464f1b51358076ac83e3df37fb9f31620b1c"
+    },
+    "hierarchical_world_model/src/core/dynamics.py": {
+      "archive_sha256": "652eb62fd1a31031f9643ea5b4f6a8d40c884bcad48078555beefa73c118a0ec",
+      "normalized_ast_equal": true,
+      "sha256": "652eb62fd1a31031f9643ea5b4f6a8d40c884bcad48078555beefa73c118a0ec"
+    },
+    "hierarchical_world_model/src/highway.py": {
+      "archive_sha256": "727707be96e2ba7f4635cd61c1143dbd38bdc7a2f012267899fcb6a401eb6648",
+      "normalized_ast_equal": true,
+      "sha256": "727707be96e2ba7f4635cd61c1143dbd38bdc7a2f012267899fcb6a401eb6648"
+    },
+    "hierarchical_world_model/src/reaction_controller.py": {
+      "archive_sha256": "49bd6bebf3208349fa24cc7b7399fa5e4fa7e8a02d2a88db28b5bc46cb99c97a",
+      "normalized_ast_equal": true,
+      "sha256": "49bd6bebf3208349fa24cc7b7399fa5e4fa7e8a02d2a88db28b5bc46cb99c97a"
+    },
+    "hierarchical_world_model/src/takeover.py": {
+      "archive_sha256": "9b5bfabee125c6f2544c801f6c61ccf0fea71a75612468c7e2b144f4524119c6",
+      "normalized_ast_equal": true,
+      "sha256": "9b5bfabee125c6f2544c801f6c61ccf0fea71a75612468c7e2b144f4524119c6"
+    },
+    "hierarchical_world_model/src/tracking.py": {
+      "archive_sha256": "cabd241385d3e48b7c1252da792d53892cf37313a5acc04d82832409c802afa9",
+      "normalized_ast_equal": true,
+      "sha256": "cabd241385d3e48b7c1252da792d53892cf37313a5acc04d82832409c802afa9"
+    }
+  },
+  "frozen_execution_comparison": "results/ads/carl_repair/three_source/diagnostics/world_compatibility.json",
+  "new_highd_rollouts": 0,
+  "risk_asset_comparison": "results/risk_construction/evt_protocol.json"
+}

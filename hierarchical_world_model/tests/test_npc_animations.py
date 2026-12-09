@@ -109,7 +109,7 @@ def test_gif_uses_executed_frames_and_declares_playback_time(tmp_path):
     assert result["playback_speed"] == 1
     assert result["fps"] == 25
     assert result["frame_count"] == 26
-    assert result["format_reference"] == "results/evt/playbacks/"
+    assert result["format_reference"] == "figures/evt/highD/playbacks/"
     assert {path.name for path in tmp_path.iterdir()} == {"traffic.gif"}
     assert "preview" not in result
     with Image.open(tmp_path / "traffic.gif") as movie:

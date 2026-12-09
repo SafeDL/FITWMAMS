@@ -5,7 +5,7 @@ import zlib
 
 import pytest
 
-from ads.nuplan import verify_data
+from ads.common.nuplan import verify_data
 
 
 def make_database(tmp_path, monkeypatch):

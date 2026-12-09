@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from tools.figure_paths import save_research_figure, research_figure_directory
+
 from pathlib import Path
 from typing import Any
 
@@ -10,7 +12,6 @@ from scipy.stats import ks_2samp, wasserstein_distance
 
 from tools.plot_style import (
     GENERATED_COLOR,
-    PAPER_FIGURE_DPI,
     REAL_COLOR,
     REFERENCE_COLOR,
     SAMPLED_COLOR,
@@ -317,7 +318,7 @@ def _quality(arrays, rows, sample, schema, seed):
 
 def _figures(output, arrays, rows, sample, report):
     plt = get_pyplot()
-    figures = ensure_dir(output / "figures")
+    figures = ensure_dir(research_figure_directory(output / "figures"))
     history = np.genfromtxt(
         output / "reports/training_history.csv", delimiter=",", names=True
     )
@@ -326,7 +327,7 @@ def _figures(output, arrays, rows, sample, report):
     axis.set(xlabel="Epoch", ylabel="Training NLL", title="All-tail Flow convergence")
     style_axes(axis)
     figure.tight_layout()
-    figure.savefig(figures / "training_diagnostics.png", dpi=PAPER_FIGURE_DPI)
+    save_research_figure(figure, figures / "training_diagnostics.png")
     plt.close(figure)
 
     cv = report["cross_validation"]
@@ -341,7 +342,7 @@ def _figures(output, arrays, rows, sample, report):
     axis.set(ylabel="5-fold held-out continuous NLL", title="Density comparison")
     style_axes(axis, grid=False)
     figure.tight_layout()
-    figure.savefig(figures / "cross_validation_nll.png", dpi=PAPER_FIGURE_DPI)
+    save_research_figure(figure, figures / "cross_validation_nll.png")
     plt.close(figure)
 
     comparison = report["method_comparison"]
@@ -372,7 +373,7 @@ def _figures(output, arrays, rows, sample, report):
         style_axes(axis, grid=False)
     figure.suptitle("Tail-distribution reconstruction")
     figure.tight_layout()
-    figure.savefig(figures / "method_comparison.png", dpi=PAPER_FIGURE_DPI)
+    save_research_figure(figure, figures / "method_comparison.png")
     plt.close(figure)
 
     real_mask = np.asarray(arrays["slot_mask"])[rows].mean(0)
@@ -386,7 +387,7 @@ def _figures(output, arrays, rows, sample, report):
     axis.legend(frameon=False)
     style_axes(axis, grid=False)
     figure.tight_layout()
-    figure.savefig(figures / "mask_occupancy.png", dpi=PAPER_FIGURE_DPI)
+    save_research_figure(figure, figures / "mask_occupancy.png")
     plt.close(figure)
 
     same_front = SLOT_NAMES.index("same_front")
@@ -462,7 +463,7 @@ def _figures(output, arrays, rows, sample, report):
     axes[0, 0].legend(frameon=False)
     figure.suptitle("Representative tail marginals")
     figure.tight_layout()
-    figure.savefig(figures / "marginal_diagnostics.png", dpi=PAPER_FIGURE_DPI)
+    save_research_figure(figure, figures / "marginal_diagnostics.png")
     plt.close(figure)
 
 
@@ -508,7 +509,7 @@ def evaluate_tail_flow(
         "folds": len(cross_validation["folds"]),
         "mean": cross_validation["mean"],
         "std": cross_validation["std"],
-        "report": "results/flow/reports/cross_validation.json",
+        "report": "results/normalizing_flow/highD/reports/cross_validation.json",
     }
     report = {
         "population": "evt_tail",

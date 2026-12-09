@@ -1,0 +1,38 @@
+{
+  "seed": 20260926,
+  "source": "native_nuplan_development",
+  "materials_sha256": "85b81161632c51925ba45e9358e095e7e51412378d67aed204bb67084cac68f8",
+  "training_updates": 0,
+  "world": "native_recorded_features",
+  "arms": {
+    "diffusion_planner": {
+      "release": {
+        "model.pth": "7a441df91ebe1c912d8262010c40486da24f425f757e2b4228072e251ab67d45",
+        "args.json": "7e62b89a50953f133d55484777e54490f7f24e58feec1efcf696bcc7b91bdf10"
+      },
+      "rows": 2979,
+      "sha256": "e451dd123b1164bb94191814e13b4a1c93ffd04c3f27759e5544c543505531bf",
+      "ade_m": 2.8856433074463057,
+      "fde_m": 6.328167980996071,
+      "ade_first_1_5_s_m": 0.5394731822045981
+    },
+    "flow_planner": {
+      "release": {
+        "source": "https://github.com/DiffusionAD/Flow-Planner",
+        "source_commit": "366df7654d7b7fa77f9d2577279da63127c6d2f8",
+        "source_license": "MIT",
+        "source_license_sha256": "2ffc0c8c141283936b1811d8b882f3c55831d98dbce0a449b3537d709885cf73",
+        "weights_url": "https://huggingface.co/ttwhy/flow-planner/resolve/b627934a8db3021892afd13f5278ba0149532efc/model.pth",
+        "weights_sha256": "9231b4c02968c9e42dd2881ad3e7dd4bd362796f7b2c0158e0458c4ab3bde88e",
+        "config_sha256": "2914c4f174e7fba8baf9ee7d42300c640a285f9d6fa13d36b78f0a3cbb9a03fe",
+        "weights_license": "MIT",
+        "dataset_defaults_sha256": "d37f278a82e0e1f35b099e7e564e85d9aa499d498c0881445fd9cbf344468c49"
+      },
+      "rows": 2979,
+      "sha256": "24e6059a1555b133e7d8018adb444c507ec865f1c6b5e5bcc0ce48403a142fb5",
+      "ade_m": 2.987412321044413,
+      "fde_m": 6.387599805085285,
+      "ade_first_1_5_s_m": 0.5838861259942566
+    }
+  }
+}

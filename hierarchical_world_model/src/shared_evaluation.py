@@ -5,28 +5,46 @@ from pathlib import Path
 import numpy as np
 import torch
 
+from tools.artifact_paths import resolve_artifact_path
+
 from .core.utils import load_json
 from .data import artifact_identity, ego_controls
 from .highway import HighwayEnvClosedLoopWorld
 from .randomness import WORLD_RANDOM_BLOCKS, WorldExogenousState
 from .stochastic_drivers.idm_population import MODEL_PATH
-from .stochastic_drivers.raw_data import DRIVER_DATA_DIR, LABEL_PROTOCOL
+from .stochastic_drivers.raw_data import (
+    DRIVER_DATA_DIR,
+    LABEL_PROTOCOL,
+    require_shared_recording_splits,
+)
 from .stochastic_drivers.response_data import PROTOCOL, RESPONSE_DATA_DIR
 
 ROOT = Path(__file__).resolve().parents[2]
-MOBIL_PATH = ROOT / "results/hierarchical_world_model/model_assets/mobil.json"
+MOBIL_PATH = ROOT / "results/hierarchical_world_model/highD/model_assets/mobil.json"
 
 
 def load_shared_components():
     """Load the frozen raw-highD Train/Val NPC population and policy."""
     population = dict(np.load(MODEL_PATH))
     fit = load_json(MOBIL_PATH)
-    raw_data = DRIVER_DATA_DIR
+    require_shared_recording_splits(fit["split_recordings"])
+    raw_data = DRIVER_DATA_DIR.resolve()
     driver_population = {
         name: population[name].tolist() for name in ("log_mean", "log_cov")
     }
+    raw_identity = {
+        **fit["raw_data_identity"],
+        "path": str(resolve_artifact_path(fit["raw_data_identity"]["path"]).resolve()),
+    }
+    response_identity = {
+        **fit["response_data_identity"],
+        "path": str(
+            resolve_artifact_path(fit["response_data_identity"]["path"]).resolve()
+        ),
+    }
     if (
-        Path(fit["driver_parameter_source"]).resolve() != MODEL_PATH.resolve()
+        resolve_artifact_path(fit["driver_parameter_source"]).resolve()
+        != MODEL_PATH.resolve()
         or fit["driver_population"] != driver_population
         or (
             fit["fit_split"],
@@ -34,13 +52,12 @@ def load_shared_components():
             fit["test_used_for_fit_or_selection"],
         )
         != ("train", "val", False)
-        or Path(fit["source"]).resolve() != raw_data
+        or resolve_artifact_path(fit["source"]).resolve() != raw_data
         or fit["data_protocol"] != "highd_raw_drivers"
         or fit["label_protocol"] != LABEL_PROTOCOL
-        or fit["raw_data_identity"] != artifact_identity(raw_data / "manifest.json")
+        or raw_identity != artifact_identity(raw_data / "manifest.json")
         or fit["response_protocol"] != PROTOCOL
-        or fit["response_data_identity"]
-        != artifact_identity(RESPONSE_DATA_DIR / "manifest.json")
+        or response_identity != artifact_identity(RESPONSE_DATA_DIR / "manifest.json")
     ):
         raise ValueError("IDM and MOBIL must share the raw-highD Train/Val calibration")
     return population, fit

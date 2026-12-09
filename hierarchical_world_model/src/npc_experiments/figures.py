@@ -1,5 +1,7 @@
 """Publication PNGs of conditional behavior and autonomous traffic execution."""
 
+from tools.figure_paths import save_research_figure, research_figure_directory
+
 from pathlib import Path
 
 import numpy as np
@@ -9,7 +11,6 @@ from matplotlib.patches import Patch
 
 from tools.plot_style import (
     GENERATED_COLOR,
-    PAPER_FIGURE_DPI,
     REAL_COLOR,
     get_pyplot,
     style_axes,
@@ -35,13 +36,14 @@ LINES = {
     "real": "-",
     "reference": "--",
 }
+FIGURE_SUBDIRECTORY = Path("supporting_diagnostics")
 FIGURE_FILES = (
-    "driver_parameters.png",
-    "conditional_behavior.png",
-    "traffic_distributions.png",
-    "lateral_consistency.png",
-    "distribution_stability.png",
-    "diagnostics.png",
+    "archived_npc_driver_parameters.png",
+    "archived_npc_conditional_behavior.png",
+    "archived_npc_traffic_distributions.png",
+    "archived_npc_lateral_consistency.png",
+    "archived_npc_distribution_stability.png",
+    "archived_npc_diagnostics.png",
 )
 
 
@@ -114,7 +116,7 @@ def canvas(
 
 def finish(plt, figure, destination, caption):
     figure.text(0.07, 0.022, caption, ha="left", fontsize=10, color="#586879")
-    figure.savefig(destination, dpi=PAPER_FIGURE_DPI)
+    destination = save_research_figure(figure, destination)
     plt.close(figure)
 
 
@@ -238,8 +240,8 @@ def plot_npc_results(output):
     output = Path(output)
     selected, models = stage_models(output)
     stages = tuple(models)
-    directory = output / "figures"
-    directory.mkdir(exist_ok=True)
+    directory = research_figure_directory(output.parent / "figures") / FIGURE_SUBDIRECTORY
+    directory.mkdir(parents=True, exist_ok=True)
     report = load_json(output / "autonomous_traffic/report.json")
     numeric = {}
     for section, folder in ROLLOUT_DIRECTORIES.items():
@@ -302,7 +304,7 @@ def plot_npc_results(output):
     finish(
         plt,
         figure,
-        directory / "traffic_distributions.png",
+        directory / "archived_npc_traffic_distributions.png",
         "Identical physical bins, derivative processing and vehicle-time weights. Overflow mass is retained.",
     )
 
@@ -350,7 +352,7 @@ def plot_npc_results(output):
     finish(
         plt,
         figure,
-        directory / "lateral_consistency.png",
+        directory / "archived_npc_lateral_consistency.png",
         "Completion and censoring use the common trajectory extractor. Repeats do not add observed human events.",
     )
     plt, figure, axes = panel("Persistent driver populations", real=False)
@@ -392,7 +394,7 @@ def plot_npc_results(output):
     finish(
         plt,
         figure,
-        directory / "driver_parameters.png",
+        directory / "archived_npc_driver_parameters.png",
         "One persistent style per vehicle; the correlated population is sampled with common base randomness.",
     )
 
@@ -449,7 +451,7 @@ def plot_npc_results(output):
     finish(
         plt,
         figure,
-        directory / "conditional_behavior.png",
+        directory / "archived_npc_conditional_behavior.png",
         "Observed state conditions are held fixed. The last row/column preserves absence of a visible neighbor.",
     )
 
@@ -473,7 +475,7 @@ def plot_npc_results(output):
     finish(
         plt,
         figure,
-        directory / "distribution_stability.png",
+        directory / "archived_npc_distribution_stability.png",
         "Ten-second matched windows; no state reset and no discarded warm-up segment.",
     )
 
@@ -530,6 +532,6 @@ def plot_npc_results(output):
     finish(
         plt,
         figure,
-        directory / "diagnostics.png",
+        directory / "archived_npc_diagnostics.png",
         "Non-closing TTC is retained in the overflow category. Acceleration and risk variables are auxiliary diagnostics.",
     )

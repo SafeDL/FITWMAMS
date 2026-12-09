@@ -1,0 +1,30 @@
+{
+  "active_cap_s": 6300,
+  "attempts_sha256": "cba066fa5217b689d38fcbf64941a0502b012c5972ed29363cd40b4fcc7eff28",
+  "audit": {
+    "attempts": 1773,
+    "new_simulator_or_policy_calls": 0,
+    "objective": 310.0,
+    "qualified_outputs": 310,
+    "resource_calls": 5934,
+    "scope": "saved input identity, execution geometry/control bounds, state admission, output deduplication, gains and hard counters; not algorithm superiority or repair efficacy",
+    "status": "passed",
+    "strict_explicit_provenance": true
+  },
+  "calls_sha256": "c3870b55b1dfe57e0b0853b7eb120c73d76c67082993b7d44c07339f65cf5689",
+  "completions_sha256": "8c04097417072140e5114252d05d40cd4eeb42ff05b286a21c146646f21672ae",
+  "resources": {
+    "ads_executions": 1667,
+    "cpu_s": 4908.981779231989,
+    "generation_attempts": 1773,
+    "generation_internal_physics_steps": 250320,
+    "overhead_cpu_s": 181.22862693900896,
+    "overhead_wall_s": 238.87356354889926,
+    "physics_steps": 858760,
+    "verification_executions": 2494,
+    "wall_s": 4896.74335406693
+  },
+  "status": "complete",
+  "stop_reason": "ads_executions",
+  "total_active_wall_s": 5170.911807170007
+}

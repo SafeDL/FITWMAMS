@@ -14,6 +14,7 @@ from ads.common.instances import GeneratedInstance, UsageLedger, file_hash
 from ads.common.reporting import write_json
 from ads.common.setup import REPO_ROOT, load_policy
 from ads.common.world import FrozenWorldFactory
+from hierarchical_world_model.src.qualification import execution_qualification
 from tools.evt import GPDTailModel
 
 
@@ -55,14 +56,28 @@ def execute(job):
             and file_hash(entry["trajectory"]) != entry["trajectory_sha256"]
         ):
             raise ValueError("Saved successful trajectory changed")
+        if save_trace and not entry.get("trajectory"):
+            raise ValueError(
+                "Requested complete execution trace is absent from cached evaluation"
+            )
         return {**entry, "cache_hit": True}
     result = _evaluator(instance)
     entry = {"policy_sha256": _policy_hash, "record": result.record, "cache_hit": False}
-    if save_trace and not result.failure and not result.record["stalled"]:
+    if save_trace:
         trace = target.with_suffix(".npz")
-        np.savez_compressed(trace, states=result.states, controls=result.controls)
+        diagnostics = {
+            "diagnostic_" + name: np.stack([row[name] for row in result.diagnostics])
+            for name in (result.diagnostics[0] if result.diagnostics else [])
+        }
+        np.savez_compressed(
+            trace, states=result.states, controls=result.controls, **diagnostics
+        )
         entry.update(
-            trajectory=str(trace.resolve()), trajectory_sha256=file_hash(trace)
+            trajectory=str(trace.resolve()),
+            trajectory_sha256=file_hash(trace),
+            traffic_qualification=execution_qualification(
+                instance.event, result.states, result.diagnostics
+            ),
         )
     write_json(target, entry)
     return entry
@@ -100,24 +115,4 @@ def evaluate_paths(
                         f"{directory.name}: {index}/{len(jobs)}, collisions {sum(e['record']['collision'] for e in entries)}",
                         flush=True,
                     )
-        write_json(
-            directory / "summary.json",
-            {
-                "policy_sha256": file_hash(policy_path),
-                "purpose": purpose,
-                "instances": len(entries),
-                "collision_count": sum(e["record"]["collision"] for e in entries),
-                "offroad_count": sum(e["record"]["offroad"] for e in entries),
-                "stalled_count": sum(e["record"]["stalled"] for e in entries),
-                "execution_s": sum(
-                    e["record"]["elapsed_s"] for e in entries if not e["cache_hit"]
-                ),
-                "new_executions": sum(not e["cache_hit"] for e in entries),
-                "cache_hits": sum(e["cache_hit"] for e in entries),
-                "mean_progress_m": float(
-                    np.mean([e["record"]["progress_m"] for e in entries])
-                ),
-                "records": [entry["record"] for entry in entries],
-            },
-        )
         return entries

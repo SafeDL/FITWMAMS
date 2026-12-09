@@ -24,7 +24,7 @@ from .residual import (
 )
 
 ROOT = Path(__file__).resolve().parents[3]
-MOBIL_PATH = ROOT / "results/hierarchical_world_model/model_assets/mobil.json"
+MOBIL_PATH = ROOT / "results/hierarchical_world_model/highD/model_assets/mobil.json"
 SEED = 20261012
 
 

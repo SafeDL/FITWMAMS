@@ -1,0 +1,167 @@
+{
+  "split": "test",
+  "runs": 576,
+  "recordings": 9,
+  "repeats_per_direction_version": 16,
+  "status_counts": {
+    "frozen": {
+      "complete": 288
+    },
+    "observed_maneuver_initialization": {
+      "complete": 288
+    }
+  },
+  "recording_equal_means": [
+    {
+      "version": "frozen",
+      "model_complete_per_1000_vehicle_km": 34.84085823192641,
+      "model_initial_continuation_per_1000_vehicle_km": 19.08136923358251,
+      "model_completed_per_1000_vehicle_km": 53.92222746550892,
+      "real_complete_per_1000_vehicle_km": 73.15264955746264,
+      "real_initial_continuation_per_1000_vehicle_km": 127.32272086089142,
+      "real_completed_per_1000_vehicle_km": 200.47537041835406,
+      "initial_continuation_rate_absolute_error": 108.24135162730893,
+      "completed_rate_absolute_error": 147.27942010348002,
+      "jsd_speed": 0.04660911388575193,
+      "jsd_headway": 0.03000584266996255,
+      "offroad_vehicle_time_fraction": 0.0012663350543722944,
+      "vehicle_km": 32.67055209909545
+    },
+    {
+      "version": "observed_maneuver_initialization",
+      "model_complete_per_1000_vehicle_km": 33.741428605829945,
+      "model_initial_continuation_per_1000_vehicle_km": 106.7997149702935,
+      "model_completed_per_1000_vehicle_km": 140.54114357612343,
+      "real_complete_per_1000_vehicle_km": 73.15264955746264,
+      "real_initial_continuation_per_1000_vehicle_km": 127.32272086089142,
+      "real_completed_per_1000_vehicle_km": 200.47537041835406,
+      "initial_continuation_rate_absolute_error": 35.914615158544514,
+      "completed_rate_absolute_error": 75.27928254830212,
+      "jsd_speed": 0.04708981945732689,
+      "jsd_headway": 0.02770230344420482,
+      "offroad_vehicle_time_fraction": 0.0012677753911300856,
+      "vehicle_km": 32.6869524788128
+    }
+  ],
+  "run_totals": [
+    {
+      "version": "frozen",
+      "collision": 4,
+      "entered": 31170,
+      "pending": 30,
+      "requested": 31200,
+      "offroad_vehicle_s": 369.40000000000003,
+      "vehicle_s": 331089.4,
+      "vehicle_km": 9409.11900453949
+    },
+    {
+      "version": "observed_maneuver_initialization",
+      "collision": 2,
+      "entered": 31172,
+      "pending": 28,
+      "requested": 31200,
+      "offroad_vehicle_s": 369.6,
+      "vehicle_s": 330862.0,
+      "vehicle_km": 9413.842313898087
+    }
+  ],
+  "paired_effects": {
+    "model_complete_per_1000_vehicle_km": {
+      "difference_new_minus_frozen": -1.099429626096469,
+      "ci95_recording_cluster": [
+        -3.540844214419989,
+        1.8096842514089653
+      ],
+      "recordings": 9
+    },
+    "model_initial_continuation_per_1000_vehicle_km": {
+      "difference_new_minus_frozen": 87.718345736711,
+      "ci95_recording_cluster": [
+        64.92134820427837,
+        114.25765747318323
+      ],
+      "recordings": 9
+    },
+    "model_completed_per_1000_vehicle_km": {
+      "difference_new_minus_frozen": 86.6189161106145,
+      "ci95_recording_cluster": [
+        61.966992573978445,
+        115.92398246610209
+      ],
+      "recordings": 9
+    },
+    "real_complete_per_1000_vehicle_km": {
+      "difference_new_minus_frozen": 0.0,
+      "ci95_recording_cluster": [
+        0.0,
+        0.0
+      ],
+      "recordings": 9
+    },
+    "real_initial_continuation_per_1000_vehicle_km": {
+      "difference_new_minus_frozen": 0.0,
+      "ci95_recording_cluster": [
+        0.0,
+        0.0
+      ],
+      "recordings": 9
+    },
+    "real_completed_per_1000_vehicle_km": {
+      "difference_new_minus_frozen": 0.0,
+      "ci95_recording_cluster": [
+        0.0,
+        0.0
+      ],
+      "recordings": 9
+    },
+    "initial_continuation_rate_absolute_error": {
+      "difference_new_minus_frozen": -72.32673646876441,
+      "ci95_recording_cluster": [
+        -92.3501006160159,
+        -54.291443622284476
+      ],
+      "recordings": 9
+    },
+    "completed_rate_absolute_error": {
+      "difference_new_minus_frozen": -72.0001375551779,
+      "ci95_recording_cluster": [
+        -91.52148833748791,
+        -52.24664334460908
+      ],
+      "recordings": 9
+    },
+    "jsd_speed": {
+      "difference_new_minus_frozen": 0.00048070557157496043,
+      "ci95_recording_cluster": [
+        -0.0008597908638671883,
+        0.001996694358788114
+      ],
+      "recordings": 9
+    },
+    "jsd_headway": {
+      "difference_new_minus_frozen": -0.0023035392257577236,
+      "ci95_recording_cluster": [
+        -0.003749222096868876,
+        -0.0010876518584138216
+      ],
+      "recordings": 9
+    },
+    "offroad_vehicle_time_fraction": {
+      "difference_new_minus_frozen": 1.440336757791428e-06,
+      "ci95_recording_cluster": [
+        -3.633579498289153e-06,
+        7.900617033181152e-06
+      ],
+      "recordings": 9
+    },
+    "vehicle_km": {
+      "difference_new_minus_frozen": 0.01640037971735077,
+      "ci95_recording_cluster": [
+        -0.008403697391814112,
+        0.05752502324664099
+      ],
+      "recordings": 9
+    }
+  },
+  "random_array_mismatches": []
+}

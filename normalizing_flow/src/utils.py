@@ -87,17 +87,12 @@ def select_device(name: str = "auto"):
 
 
 def add_local_nflows_to_path(repo_root: str | Path) -> Path:
-    """Make the bundled nflows reference implementation importable."""
+    """Expose the bundled spline library under its upstream import name."""
     import sys
 
-    nflows_root = (
-        Path(repo_root).resolve()
-        / "external_resources"
-        / "upstream_code"
-        / "nflows-master"
-    )
-    if not nflows_root.exists():
-        raise FileNotFoundError(f"Bundled nflows tree not found: {nflows_root}")
-    if str(nflows_root) not in sys.path:
-        sys.path.insert(0, str(nflows_root))
-    return nflows_root
+    flow_dir = Path(repo_root).resolve() / "normalizing_flow"
+    if not (flow_dir / "nflows/__init__.py").is_file():
+        raise FileNotFoundError(f"Bundled nflows package not found: {flow_dir / 'nflows'}")
+    if str(flow_dir) not in sys.path:
+        sys.path.insert(0, str(flow_dir))
+    return flow_dir

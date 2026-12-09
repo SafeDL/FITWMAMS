@@ -8,18 +8,23 @@ with future all-slot results.
 
 from __future__ import annotations
 
-import json
 from collections.abc import Iterable
-from pathlib import Path
 from typing import Any
 
 import numpy as np
 import torch
 
-from .schema import SLOT_NAMES, slot_index
+from normalizing_flow.src.features import SLOT_NAMES
 
 EVALUATION_SCOPE_SCHEMA = "highd_all_background"
 EXCLUDED_EVALUATION_SLOTS: tuple[str, ...] = ()
+
+
+def slot_index(name: str) -> int:
+    try:
+        return SLOT_NAMES.index(name)
+    except ValueError as exc:
+        raise KeyError(f"Unknown canonical background slot: {name!r}") from exc
 
 
 def evaluation_scope_contract() -> dict[str, Any]:
@@ -110,23 +115,3 @@ def require_evaluation_scope(config: dict[str, Any]) -> None:
         raise ValueError(
             "configuration evaluation scope does not match the full-population contract"
         )
-
-
-def require_scoped_evt_model(model_path: str | Path) -> dict[str, Any]:
-    """Require the EVT calibration beside ``model_path`` to use this scope."""
-    path = Path(model_path)
-    summary_path = path.with_name("evt_summary.json")
-    if not summary_path.is_file():
-        raise FileNotFoundError(
-            f"scoped EVT summary is required beside the model: {summary_path}"
-        )
-    with summary_path.open("r", encoding="utf-8") as handle:
-        summary = json.load(handle)
-    scope = summary.get("evaluation_scope")
-    if not isinstance(scope, dict) or (
-        tuple(scope.get("excluded_risk_slots", ())) != EXCLUDED_EVALUATION_SLOTS
-    ):
-        raise ValueError(
-            "EVT model was not calibrated on the full background population"
-        )
-    return summary

@@ -75,7 +75,7 @@ class DemonstrationCache:
             samples = []
             if report["qualified_demonstration"]:
                 with np.load(stem.with_suffix(".npz"), allow_pickle=False) as data:
-                    from ads.nuplan.teacher import demonstration
+                    from ads.common.nuplan.teacher import demonstration
 
                     samples = demonstration(instance, data["states"], self.algorithm)
         return samples, {

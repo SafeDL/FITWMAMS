@@ -1,0 +1,11 @@
+{
+  "new_traffic_runs": 0,
+  "highd_pairs": 329,
+  "controlled_pairs": 147,
+  "val_pairs": 40,
+  "val_forced_target_diagnostic_pairs": 12,
+  "timing": "input-state index k for action[k], not integrated endpoint; target-specific; signed differences; missing never zero",
+  "constraints": "fixed current-state geometry and observed ego motion; not human reaction onset or fault labels",
+  "detection": "own-mode delta .2mps2 or .01rad/s sustained3frames before either first contact",
+  "source": "8267408f1f29edb2ac918550c95d1218250f1aabbb2d751ea36ccf4323f1a6fe"
+}

@@ -1,0 +1,1692 @@
+{
+  "freeze": {
+    "path": "/home/hp/FITWMAMS/results/ads/diffusion_planner_repair/action_aligned/front_braking_preservation/independent/freeze.json",
+    "sha256": "f515088b924f59db19584feb5bb8ff2fb105376edf0e37b1158b48a6a8c0646c"
+  },
+  "known_dangerous_by_root": {
+    "conservative": {
+      "0e127240e4422ef0350bcd08d1ebd4c8937ba9227d25e55df6c1cd35b4b6f89c": {
+        "clean_repair": 5,
+        "collision_candidate": 0,
+        "collision_original": 5,
+        "pairs": 5
+      },
+      "1ec2d215655a96c4f4654c0f8b2649dc56075c7631476dd5409cbddc21f107d4": {
+        "clean_repair": 91,
+        "collision_candidate": 4,
+        "collision_original": 95,
+        "pairs": 95
+      },
+      "3225f8f5b45edd587bb18eb96f65fa492736786ae3c66d03674c48b0198a5189": {
+        "clean_repair": 8,
+        "collision_candidate": 0,
+        "collision_original": 8,
+        "pairs": 8
+      },
+      "7567a9a872923ab063184f0086760f6bc42a9f9b1652dd79b59ce78bdb622fe4": {
+        "clean_repair": 1,
+        "collision_candidate": 0,
+        "collision_original": 1,
+        "pairs": 1
+      },
+      "79b6f423f9c7d8b237d3b16f5343a9e44bdf103d06fffebc3b5a3143d9260a46": {
+        "clean_repair": 105,
+        "collision_candidate": 2,
+        "collision_original": 107,
+        "pairs": 107
+      },
+      "8417bfe66aa2c81f8286d199e47fc1eca8a6a16ce8a3bc8506e3ada91b0dc3b5": {
+        "clean_repair": 1,
+        "collision_candidate": 0,
+        "collision_original": 1,
+        "pairs": 1
+      },
+      "a5f0dc259d4b11523c20b8a870e89a4361bb24075a90248871e16f654df20ab0": {
+        "clean_repair": 3,
+        "collision_candidate": 0,
+        "collision_original": 3,
+        "pairs": 3
+      },
+      "a62a646defadfcc6b0e557cb6047518f2abb9caa68a54796a269b78349b408b8": {
+        "clean_repair": 1,
+        "collision_candidate": 0,
+        "collision_original": 1,
+        "pairs": 1
+      },
+      "ae7fd128b1d9602c4082557082d7f11fb0ba3097056af4a195b8b41f425bd58b": {
+        "clean_repair": 3,
+        "collision_candidate": 0,
+        "collision_original": 3,
+        "pairs": 3
+      }
+    },
+    "early": {
+      "07538df2cee57c4c56589f423776880efb446f37b047596a35eae782799305a5": {
+        "clean_repair": 25,
+        "collision_candidate": 0,
+        "collision_original": 25,
+        "offroad": 0
+      },
+      "1eadbc86660aa377fbcdb3ee24ff57240036f79b96f6c768eb1adc100314528a": {
+        "clean_repair": 1,
+        "collision_candidate": 0,
+        "collision_original": 1,
+        "offroad": 0
+      },
+      "859cc4253556c367ec4b35184d9927ad83048a7f79513d31ece9fb2eb8f0c93e": {
+        "clean_repair": 38,
+        "collision_candidate": 0,
+        "collision_original": 38,
+        "offroad": 0
+      },
+      "861d1f5e3d26be3e95b7c335499913cb708b3a8a60587252dc764eab1cdcb23e": {
+        "clean_repair": 27,
+        "collision_candidate": 0,
+        "collision_original": 27,
+        "offroad": 0
+      },
+      "9a12d0e266a4f005c3d1fa6b410b3152be89a276b87981fbea7d2ee2e392e96a": {
+        "clean_repair": 7,
+        "collision_candidate": 0,
+        "collision_original": 7,
+        "offroad": 0
+      },
+      "9edf3a2c9633ad634e39ea9c1a46e0f061951f5a694e54839633fc3f6e36e8a1": {
+        "clean_repair": 3,
+        "collision_candidate": 2,
+        "collision_original": 5,
+        "offroad": 0
+      },
+      "c470daf5d3561a391f471d29e22b74294cf9e6dcd69e039734a1ab15fec12b46": {
+        "clean_repair": 4,
+        "collision_candidate": 0,
+        "collision_original": 4,
+        "offroad": 0
+      },
+      "c6c46677f0cbcc0f58cf989e10b3a4abff9fe6ca392098d4b0b539d5317df16d": {
+        "clean_repair": 4,
+        "collision_candidate": 0,
+        "collision_original": 4,
+        "offroad": 0
+      }
+    },
+    "recent": {
+      "1488f9a4a6f10b561630e9c58c33ec9f8bf529f0b0a01d0ab1f5da2f3de5a6b0": {
+        "clean_repair": 1,
+        "collision_candidate": 1,
+        "collision_original": 2,
+        "offroad": 0
+      },
+      "84c6ffae1c340009461131fcec166324c988a126675ea18ba3ba8a711430d860": {
+        "clean_repair": 429,
+        "collision_candidate": 103,
+        "collision_original": 532,
+        "offroad": 0
+      },
+      "a288c2ca0fa9c8085c91ab4e5e1c52ec767ea97567e22f57d9086b60a718858c": {
+        "clean_repair": 1,
+        "collision_candidate": 1,
+        "collision_original": 2,
+        "offroad": 0
+      },
+      "c944340fd5625e525c3e813be5b01663664d0dacafa4acd297a540cc1c45a4c0": {
+        "clean_repair": 1,
+        "collision_candidate": 0,
+        "collision_original": 1,
+        "offroad": 0
+      }
+    }
+  },
+  "missing": {
+    "natural_generated": {
+      "conservative": [],
+      "early": [],
+      "official": [],
+      "recent": []
+    },
+    "tail_generated": {
+      "conservative": [],
+      "early": [],
+      "official": [],
+      "recent": []
+    }
+  },
+  "results": {
+    "conservative": {
+      "natural_generated": {
+        "official": {
+          "avoided_collision_but_offroad": 0,
+          "mean_progress_m": {
+            "conservative": 109.5648879283905,
+            "official": 96.33947964439392
+          },
+          "metrics": {
+            "avoidable_stop": {
+              "added": 0,
+              "added_rate": 0.0,
+              "after": 0,
+              "after_rate": 0.0,
+              "alpha": 0.05,
+              "before": 0,
+              "before_rate": 0.0,
+              "both_safe": 5000,
+              "confidence_interval": [
+                -0.0008760213959560444,
+                0.0008760213959560444
+              ],
+              "difference_after_minus_before": 0.0,
+              "mcnemar_exact_two_sided_p": 1.0,
+              "method": "paired_discordance_exact_binomial_bonferroni",
+              "n_instances": 5000,
+              "one_sided_upper": 0.0007375038011147727,
+              "persistent": 0,
+              "repair_rate": null,
+              "repaired": 0
+            },
+            "collision": {
+              "added": 17,
+              "added_rate": 0.0034623217922606924,
+              "after": 48,
+              "after_rate": 0.0096,
+              "alpha": 0.05,
+              "before": 90,
+              "before_rate": 0.018,
+              "both_safe": 4893,
+              "confidence_interval": [
+                -0.013880465174183756,
+                -0.0028842182938321435
+              ],
+              "difference_after_minus_before": -0.0084,
+              "mcnemar_exact_two_sided_p": 1.3968718113140028e-06,
+              "method": "paired_discordance_exact_binomial_bonferroni",
+              "n_instances": 5000,
+              "one_sided_upper": -0.003556342303097579,
+              "persistent": 31,
+              "repair_rate": 0.6555555555555556,
+              "repaired": 59
+            },
+            "collision_or_offroad": {
+              "added": 17,
+              "added_rate": 0.0034644385571632364,
+              "after": 48,
+              "after_rate": 0.0096,
+              "alpha": 0.05,
+              "before": 93,
+              "before_rate": 0.0186,
+              "both_safe": 4890,
+              "confidence_interval": [
+                -0.014564246811457678,
+                -0.0033988706854771646
+              ],
+              "difference_after_minus_before": -0.009,
+              "mcnemar_exact_two_sided_p": 3.5883588815862885e-07,
+              "method": "paired_discordance_exact_binomial_bonferroni",
+              "n_instances": 5000,
+              "one_sided_upper": -0.004081696871238117,
+              "persistent": 31,
+              "repair_rate": 0.6666666666666666,
+              "repaired": 62
+            },
+            "offroad": {
+              "added": 0,
+              "added_rate": 0.0,
+              "after": 0,
+              "after_rate": 0.0,
+              "alpha": 0.05,
+              "before": 3,
+              "before_rate": 0.0006,
+              "both_safe": 4997,
+              "confidence_interval": [
+                -0.0019465335624254437,
+                0.0007811871648701432
+              ],
+              "difference_after_minus_before": -0.0006,
+              "mcnemar_exact_two_sided_p": 0.25,
+              "method": "paired_discordance_exact_binomial_bonferroni",
+              "n_instances": 5000,
+              "one_sided_upper": 0.0006137522806587629,
+              "persistent": 0,
+              "repair_rate": 1.0,
+              "repaired": 3
+            },
+            "stalled": {
+              "added": 0,
+              "added_rate": 0.0,
+              "after": 0,
+              "after_rate": 0.0,
+              "alpha": 0.05,
+              "before": 0,
+              "before_rate": 0.0,
+              "both_safe": 5000,
+              "confidence_interval": [
+                -0.0008760213959560444,
+                0.0008760213959560444
+              ],
+              "difference_after_minus_before": 0.0,
+              "mcnemar_exact_two_sided_p": 1.0,
+              "method": "paired_discordance_exact_binomial_bonferroni",
+              "n_instances": 5000,
+              "one_sided_upper": 0.0007375038011147727,
+              "persistent": 0,
+              "repair_rate": null,
+              "repaired": 0
+            },
+            "sustained_low_speed": {
+              "added": 0,
+              "added_rate": 0.0,
+              "after": 0,
+              "after_rate": 0.0,
+              "alpha": 0.05,
+              "before": 0,
+              "before_rate": 0.0,
+              "both_safe": 5000,
+              "confidence_interval": [
+                -0.0008760213959560444,
+                0.0008760213959560444
+              ],
+              "difference_after_minus_before": 0.0,
+              "mcnemar_exact_two_sided_p": 1.0,
+              "method": "paired_discordance_exact_binomial_bonferroni",
+              "n_instances": 5000,
+              "one_sided_upper": 0.0007375038011147727,
+              "persistent": 0,
+              "repair_rate": null,
+              "repaired": 0
+            }
+          },
+          "missing_pairs": 0,
+          "valid_pairs": 5000,
+          "worst_case": {
+            "avoidable_stop": {
+              "added": 0,
+              "after": 0,
+              "after_rate": 0.0,
+              "alpha": 0.05,
+              "before": 0,
+              "before_rate": 0.0,
+              "confidence_interval": [
+                -0.0008760213959560444,
+                0.0008760213959560444
+              ],
+              "difference_after_minus_before": 0.0,
+              "mcnemar_exact_two_sided_p": 1.0,
+              "method": "paired_discordance_exact_binomial_bonferroni",
+              "n_instances": 5000,
+              "one_sided_upper": 0.0007375038011147727,
+              "repaired": 0
+            },
+            "collision": {
+              "added": 17,
+              "after": 48,
+              "after_rate": 0.0096,
+              "alpha": 0.05,
+              "before": 90,
+              "before_rate": 0.018,
+              "confidence_interval": [
+                -0.013880465174183756,
+                -0.0028842182938321435
+              ],
+              "difference_after_minus_before": -0.0084,
+              "mcnemar_exact_two_sided_p": 1.3968718113140028e-06,
+              "method": "paired_discordance_exact_binomial_bonferroni",
+              "n_instances": 5000,
+              "one_sided_upper": -0.003556342303097579,
+              "repaired": 59
+            },
+            "collision_or_offroad": {
+              "added": 17,
+              "after": 48,
+              "after_rate": 0.0096,
+              "alpha": 0.05,
+              "before": 93,
+              "before_rate": 0.0186,
+              "confidence_interval": [
+                -0.014564246811457678,
+                -0.0033988706854771646
+              ],
+              "difference_after_minus_before": -0.009,
+              "mcnemar_exact_two_sided_p": 3.5883588815862885e-07,
+              "method": "paired_discordance_exact_binomial_bonferroni",
+              "n_instances": 5000,
+              "one_sided_upper": -0.004081696871238117,
+              "repaired": 62
+            },
+            "offroad": {
+              "added": 0,
+              "after": 0,
+              "after_rate": 0.0,
+              "alpha": 0.05,
+              "before": 3,
+              "before_rate": 0.0006,
+              "confidence_interval": [
+                -0.0019465335624254437,
+                0.0007811871648701432
+              ],
+              "difference_after_minus_before": -0.0006,
+              "mcnemar_exact_two_sided_p": 0.25,
+              "method": "paired_discordance_exact_binomial_bonferroni",
+              "n_instances": 5000,
+              "one_sided_upper": 0.0006137522806587629,
+              "repaired": 3
+            },
+            "stalled": {
+              "added": 0,
+              "after": 0,
+              "after_rate": 0.0,
+              "alpha": 0.05,
+              "before": 0,
+              "before_rate": 0.0,
+              "confidence_interval": [
+                -0.0008760213959560444,
+                0.0008760213959560444
+              ],
+              "difference_after_minus_before": 0.0,
+              "mcnemar_exact_two_sided_p": 1.0,
+              "method": "paired_discordance_exact_binomial_bonferroni",
+              "n_instances": 5000,
+              "one_sided_upper": 0.0007375038011147727,
+              "repaired": 0
+            },
+            "sustained_low_speed": {
+              "added": 0,
+              "after": 0,
+              "after_rate": 0.0,
+              "alpha": 0.05,
+              "before": 0,
+              "before_rate": 0.0,
+              "confidence_interval": [
+                -0.0008760213959560444,
+                0.0008760213959560444
+              ],
+              "difference_after_minus_before": 0.0,
+              "mcnemar_exact_two_sided_p": 1.0,
+              "method": "paired_discordance_exact_binomial_bonferroni",
+              "n_instances": 5000,
+              "one_sided_upper": 0.0007375038011147727,
+              "repaired": 0
+            }
+          }
+        }
+      },
+      "tail_generated": {
+        "official": {
+          "avoided_collision_but_offroad": 0,
+          "mean_progress_m": {
+            "conservative": 123.64752152215243,
+            "official": 101.81809115506411
+          },
+          "metrics": {
+            "avoidable_stop": {
+              "added": 0,
+              "added_rate": 0.0,
+              "after": 0,
+              "after_rate": 0.0,
+              "alpha": 0.05,
+              "before": 0,
+              "before_rate": 0.0,
+              "both_safe": 5000,
+              "confidence_interval": [
+                -0.0008760213959560444,
+                0.0008760213959560444
+              ],
+              "difference_after_minus_before": 0.0,
+              "mcnemar_exact_two_sided_p": 1.0,
+              "method": "paired_discordance_exact_binomial_bonferroni",
+              "n_instances": 5000,
+              "one_sided_upper": 0.0007375038011147727,
+              "persistent": 0,
+              "repair_rate": null,
+              "repaired": 0
+            },
+            "collision": {
+              "added": 5,
+              "added_rate": 0.001026272577996716,
+              "after": 21,
+              "after_rate": 0.0042,
+              "alpha": 0.05,
+              "before": 128,
+              "before_rate": 0.0256,
+              "both_safe": 4867,
+              "confidence_interval": [
+                -0.0272877002238196,
+                -0.01541373205748311
+              ],
+              "difference_after_minus_before": -0.0214,
+              "mcnemar_exact_two_sided_p": 2.109260082461932e-27,
+              "method": "paired_discordance_exact_binomial_bonferroni",
+              "n_instances": 5000,
+              "one_sided_upper": -0.016146862503057906,
+              "persistent": 16,
+              "repair_rate": 0.875,
+              "repaired": 112
+            },
+            "collision_or_offroad": {
+              "added": 5,
+              "added_rate": 0.0010264832683227264,
+              "after": 22,
+              "after_rate": 0.0044,
+              "alpha": 0.05,
+              "before": 129,
+              "before_rate": 0.0258,
+              "both_safe": 4866,
+              "confidence_interval": [
+                -0.0272877002238196,
+                -0.01541373205748311
+              ],
+              "difference_after_minus_before": -0.0214,
+              "mcnemar_exact_two_sided_p": 2.109260082461932e-27,
+              "method": "paired_discordance_exact_binomial_bonferroni",
+              "n_instances": 5000,
+              "one_sided_upper": -0.016146862503057906,
+              "persistent": 17,
+              "repair_rate": 0.8682170542635659,
+              "repaired": 112
+            },
+            "offroad": {
+              "added": 0,
+              "added_rate": 0.0,
+              "after": 1,
+              "after_rate": 0.0002,
+              "alpha": 0.05,
+              "before": 1,
+              "before_rate": 0.0002,
+              "both_safe": 4999,
+              "confidence_interval": [
+                -0.0008760213959560444,
+                0.0008760213959560444
+              ],
+              "difference_after_minus_before": 0.0,
+              "mcnemar_exact_two_sided_p": 1.0,
+              "method": "paired_discordance_exact_binomial_bonferroni",
+              "n_instances": 5000,
+              "one_sided_upper": 0.0007375038011147727,
+              "persistent": 1,
+              "repair_rate": 0.0,
+              "repaired": 0
+            },
+            "stalled": {
+              "added": 0,
+              "added_rate": 0.0,
+              "after": 0,
+              "after_rate": 0.0,
+              "alpha": 0.05,
+              "before": 0,
+              "before_rate": 0.0,
+              "both_safe": 5000,
+              "confidence_interval": [
+                -0.0008760213959560444,
+                0.0008760213959560444
+              ],
+              "difference_after_minus_before": 0.0,
+              "mcnemar_exact_two_sided_p": 1.0,
+              "method": "paired_discordance_exact_binomial_bonferroni",
+              "n_instances": 5000,
+              "one_sided_upper": 0.0007375038011147727,
+              "persistent": 0,
+              "repair_rate": null,
+              "repaired": 0
+            },
+            "sustained_low_speed": {
+              "added": 0,
+              "added_rate": 0.0,
+              "after": 0,
+              "after_rate": 0.0,
+              "alpha": 0.05,
+              "before": 0,
+              "before_rate": 0.0,
+              "both_safe": 5000,
+              "confidence_interval": [
+                -0.0008760213959560444,
+                0.0008760213959560444
+              ],
+              "difference_after_minus_before": 0.0,
+              "mcnemar_exact_two_sided_p": 1.0,
+              "method": "paired_discordance_exact_binomial_bonferroni",
+              "n_instances": 5000,
+              "one_sided_upper": 0.0007375038011147727,
+              "persistent": 0,
+              "repair_rate": null,
+              "repaired": 0
+            }
+          },
+          "missing_pairs": 0,
+          "valid_pairs": 5000,
+          "worst_case": {
+            "avoidable_stop": {
+              "added": 0,
+              "after": 0,
+              "after_rate": 0.0,
+              "alpha": 0.05,
+              "before": 0,
+              "before_rate": 0.0,
+              "confidence_interval": [
+                -0.0008760213959560444,
+                0.0008760213959560444
+              ],
+              "difference_after_minus_before": 0.0,
+              "mcnemar_exact_two_sided_p": 1.0,
+              "method": "paired_discordance_exact_binomial_bonferroni",
+              "n_instances": 5000,
+              "one_sided_upper": 0.0007375038011147727,
+              "repaired": 0
+            },
+            "collision": {
+              "added": 5,
+              "after": 21,
+              "after_rate": 0.0042,
+              "alpha": 0.05,
+              "before": 128,
+              "before_rate": 0.0256,
+              "confidence_interval": [
+                -0.0272877002238196,
+                -0.01541373205748311
+              ],
+              "difference_after_minus_before": -0.0214,
+              "mcnemar_exact_two_sided_p": 2.109260082461932e-27,
+              "method": "paired_discordance_exact_binomial_bonferroni",
+              "n_instances": 5000,
+              "one_sided_upper": -0.016146862503057906,
+              "repaired": 112
+            },
+            "collision_or_offroad": {
+              "added": 5,
+              "after": 22,
+              "after_rate": 0.0044,
+              "alpha": 0.05,
+              "before": 129,
+              "before_rate": 0.0258,
+              "confidence_interval": [
+                -0.0272877002238196,
+                -0.01541373205748311
+              ],
+              "difference_after_minus_before": -0.0214,
+              "mcnemar_exact_two_sided_p": 2.109260082461932e-27,
+              "method": "paired_discordance_exact_binomial_bonferroni",
+              "n_instances": 5000,
+              "one_sided_upper": -0.016146862503057906,
+              "repaired": 112
+            },
+            "offroad": {
+              "added": 0,
+              "after": 1,
+              "after_rate": 0.0002,
+              "alpha": 0.05,
+              "before": 1,
+              "before_rate": 0.0002,
+              "confidence_interval": [
+                -0.0008760213959560444,
+                0.0008760213959560444
+              ],
+              "difference_after_minus_before": 0.0,
+              "mcnemar_exact_two_sided_p": 1.0,
+              "method": "paired_discordance_exact_binomial_bonferroni",
+              "n_instances": 5000,
+              "one_sided_upper": 0.0007375038011147727,
+              "repaired": 0
+            },
+            "stalled": {
+              "added": 0,
+              "after": 0,
+              "after_rate": 0.0,
+              "alpha": 0.05,
+              "before": 0,
+              "before_rate": 0.0,
+              "confidence_interval": [
+                -0.0008760213959560444,
+                0.0008760213959560444
+              ],
+              "difference_after_minus_before": 0.0,
+              "mcnemar_exact_two_sided_p": 1.0,
+              "method": "paired_discordance_exact_binomial_bonferroni",
+              "n_instances": 5000,
+              "one_sided_upper": 0.0007375038011147727,
+              "repaired": 0
+            },
+            "sustained_low_speed": {
+              "added": 0,
+              "after": 0,
+              "after_rate": 0.0,
+              "alpha": 0.05,
+              "before": 0,
+              "before_rate": 0.0,
+              "confidence_interval": [
+                -0.0008760213959560444,
+                0.0008760213959560444
+              ],
+              "difference_after_minus_before": 0.0,
+              "mcnemar_exact_two_sided_p": 1.0,
+              "method": "paired_discordance_exact_binomial_bonferroni",
+              "n_instances": 5000,
+              "one_sided_upper": 0.0007375038011147727,
+              "repaired": 0
+            }
+          }
+        }
+      }
+    },
+    "early": {
+      "natural_generated": {
+        "official": {
+          "avoided_collision_but_offroad": 0,
+          "mean_progress_m": {
+            "early": 109.95258839168548,
+            "official": 96.33947964439392
+          },
+          "metrics": {
+            "avoidable_stop": {
+              "added": 0,
+              "added_rate": 0.0,
+              "after": 0,
+              "after_rate": 0.0,
+              "alpha": 0.05,
+              "before": 0,
+              "before_rate": 0.0,
+              "both_safe": 5000,
+              "confidence_interval": [
+                -0.0008760213959560444,
+                0.0008760213959560444
+              ],
+              "difference_after_minus_before": 0.0,
+              "mcnemar_exact_two_sided_p": 1.0,
+              "method": "paired_discordance_exact_binomial_bonferroni",
+              "n_instances": 5000,
+              "one_sided_upper": 0.0007375038011147727,
+              "persistent": 0,
+              "repair_rate": null,
+              "repaired": 0
+            },
+            "collision": {
+              "added": 17,
+              "added_rate": 0.0034623217922606924,
+              "after": 52,
+              "after_rate": 0.0104,
+              "alpha": 0.05,
+              "before": 90,
+              "before_rate": 0.018,
+              "both_safe": 4893,
+              "confidence_interval": [
+                -0.012965275619113743,
+                -0.0022015778434098833
+              ],
+              "difference_after_minus_before": -0.0076,
+              "mcnemar_exact_two_sided_p": 8.14003082672391e-06,
+              "method": "paired_discordance_exact_binomial_bonferroni",
+              "n_instances": 5000,
+              "one_sided_upper": -0.0028589914355028404,
+              "persistent": 35,
+              "repair_rate": 0.6111111111111112,
+              "repaired": 55
+            },
+            "collision_or_offroad": {
+              "added": 17,
+              "added_rate": 0.0034644385571632364,
+              "after": 55,
+              "after_rate": 0.011,
+              "alpha": 0.05,
+              "before": 93,
+              "before_rate": 0.0186,
+              "both_safe": 4890,
+              "confidence_interval": [
+                -0.012965275619113743,
+                -0.0022015778434098833
+              ],
+              "difference_after_minus_before": -0.0076,
+              "mcnemar_exact_two_sided_p": 8.14003082672391e-06,
+              "method": "paired_discordance_exact_binomial_bonferroni",
+              "n_instances": 5000,
+              "one_sided_upper": -0.0028589914355028404,
+              "persistent": 38,
+              "repair_rate": 0.5913978494623656,
+              "repaired": 55
+            },
+            "offroad": {
+              "added": 0,
+              "added_rate": 0.0,
+              "after": 3,
+              "after_rate": 0.0006,
+              "alpha": 0.05,
+              "before": 3,
+              "before_rate": 0.0006,
+              "both_safe": 4997,
+              "confidence_interval": [
+                -0.0008760213959560444,
+                0.0008760213959560444
+              ],
+              "difference_after_minus_before": 0.0,
+              "mcnemar_exact_two_sided_p": 1.0,
+              "method": "paired_discordance_exact_binomial_bonferroni",
+              "n_instances": 5000,
+              "one_sided_upper": 0.0007375038011147727,
+              "persistent": 3,
+              "repair_rate": 0.0,
+              "repaired": 0
+            },
+            "stalled": {
+              "added": 0,
+              "added_rate": 0.0,
+              "after": 0,
+              "after_rate": 0.0,
+              "alpha": 0.05,
+              "before": 0,
+              "before_rate": 0.0,
+              "both_safe": 5000,
+              "confidence_interval": [
+                -0.0008760213959560444,
+                0.0008760213959560444
+              ],
+              "difference_after_minus_before": 0.0,
+              "mcnemar_exact_two_sided_p": 1.0,
+              "method": "paired_discordance_exact_binomial_bonferroni",
+              "n_instances": 5000,
+              "one_sided_upper": 0.0007375038011147727,
+              "persistent": 0,
+              "repair_rate": null,
+              "repaired": 0
+            },
+            "sustained_low_speed": {
+              "added": 0,
+              "added_rate": 0.0,
+              "after": 0,
+              "after_rate": 0.0,
+              "alpha": 0.05,
+              "before": 0,
+              "before_rate": 0.0,
+              "both_safe": 5000,
+              "confidence_interval": [
+                -0.0008760213959560444,
+                0.0008760213959560444
+              ],
+              "difference_after_minus_before": 0.0,
+              "mcnemar_exact_two_sided_p": 1.0,
+              "method": "paired_discordance_exact_binomial_bonferroni",
+              "n_instances": 5000,
+              "one_sided_upper": 0.0007375038011147727,
+              "persistent": 0,
+              "repair_rate": null,
+              "repaired": 0
+            }
+          },
+          "missing_pairs": 0,
+          "valid_pairs": 5000,
+          "worst_case": {
+            "avoidable_stop": {
+              "added": 0,
+              "after": 0,
+              "after_rate": 0.0,
+              "alpha": 0.05,
+              "before": 0,
+              "before_rate": 0.0,
+              "confidence_interval": [
+                -0.0008760213959560444,
+                0.0008760213959560444
+              ],
+              "difference_after_minus_before": 0.0,
+              "mcnemar_exact_two_sided_p": 1.0,
+              "method": "paired_discordance_exact_binomial_bonferroni",
+              "n_instances": 5000,
+              "one_sided_upper": 0.0007375038011147727,
+              "repaired": 0
+            },
+            "collision": {
+              "added": 17,
+              "after": 52,
+              "after_rate": 0.0104,
+              "alpha": 0.05,
+              "before": 90,
+              "before_rate": 0.018,
+              "confidence_interval": [
+                -0.012965275619113743,
+                -0.0022015778434098833
+              ],
+              "difference_after_minus_before": -0.0076,
+              "mcnemar_exact_two_sided_p": 8.14003082672391e-06,
+              "method": "paired_discordance_exact_binomial_bonferroni",
+              "n_instances": 5000,
+              "one_sided_upper": -0.0028589914355028404,
+              "repaired": 55
+            },
+            "collision_or_offroad": {
+              "added": 17,
+              "after": 55,
+              "after_rate": 0.011,
+              "alpha": 0.05,
+              "before": 93,
+              "before_rate": 0.0186,
+              "confidence_interval": [
+                -0.012965275619113743,
+                -0.0022015778434098833
+              ],
+              "difference_after_minus_before": -0.0076,
+              "mcnemar_exact_two_sided_p": 8.14003082672391e-06,
+              "method": "paired_discordance_exact_binomial_bonferroni",
+              "n_instances": 5000,
+              "one_sided_upper": -0.0028589914355028404,
+              "repaired": 55
+            },
+            "offroad": {
+              "added": 0,
+              "after": 3,
+              "after_rate": 0.0006,
+              "alpha": 0.05,
+              "before": 3,
+              "before_rate": 0.0006,
+              "confidence_interval": [
+                -0.0008760213959560444,
+                0.0008760213959560444
+              ],
+              "difference_after_minus_before": 0.0,
+              "mcnemar_exact_two_sided_p": 1.0,
+              "method": "paired_discordance_exact_binomial_bonferroni",
+              "n_instances": 5000,
+              "one_sided_upper": 0.0007375038011147727,
+              "repaired": 0
+            },
+            "stalled": {
+              "added": 0,
+              "after": 0,
+              "after_rate": 0.0,
+              "alpha": 0.05,
+              "before": 0,
+              "before_rate": 0.0,
+              "confidence_interval": [
+                -0.0008760213959560444,
+                0.0008760213959560444
+              ],
+              "difference_after_minus_before": 0.0,
+              "mcnemar_exact_two_sided_p": 1.0,
+              "method": "paired_discordance_exact_binomial_bonferroni",
+              "n_instances": 5000,
+              "one_sided_upper": 0.0007375038011147727,
+              "repaired": 0
+            },
+            "sustained_low_speed": {
+              "added": 0,
+              "after": 0,
+              "after_rate": 0.0,
+              "alpha": 0.05,
+              "before": 0,
+              "before_rate": 0.0,
+              "confidence_interval": [
+                -0.0008760213959560444,
+                0.0008760213959560444
+              ],
+              "difference_after_minus_before": 0.0,
+              "mcnemar_exact_two_sided_p": 1.0,
+              "method": "paired_discordance_exact_binomial_bonferroni",
+              "n_instances": 5000,
+              "one_sided_upper": 0.0007375038011147727,
+              "repaired": 0
+            }
+          }
+        }
+      },
+      "tail_generated": {
+        "official": {
+          "avoided_collision_but_offroad": 0,
+          "mean_progress_m": {
+            "early": 125.59950520573854,
+            "official": 101.81809115506411
+          },
+          "metrics": {
+            "avoidable_stop": {
+              "added": 0,
+              "added_rate": 0.0,
+              "after": 0,
+              "after_rate": 0.0,
+              "alpha": 0.05,
+              "before": 0,
+              "before_rate": 0.0,
+              "both_safe": 5000,
+              "confidence_interval": [
+                -0.0008760213959560444,
+                0.0008760213959560444
+              ],
+              "difference_after_minus_before": 0.0,
+              "mcnemar_exact_two_sided_p": 1.0,
+              "method": "paired_discordance_exact_binomial_bonferroni",
+              "n_instances": 5000,
+              "one_sided_upper": 0.0007375038011147727,
+              "persistent": 0,
+              "repair_rate": null,
+              "repaired": 0
+            },
+            "collision": {
+              "added": 6,
+              "added_rate": 0.0012315270935960591,
+              "after": 19,
+              "after_rate": 0.0038,
+              "alpha": 0.05,
+              "before": 128,
+              "before_rate": 0.0256,
+              "both_safe": 4866,
+              "confidence_interval": [
+                -0.02784336194923265,
+                -0.01566353824846973
+              ],
+              "difference_after_minus_before": -0.0218,
+              "mcnemar_exact_two_sided_p": 3.047563595444677e-27,
+              "method": "paired_discordance_exact_binomial_bonferroni",
+              "n_instances": 5000,
+              "one_sided_upper": -0.01641525466152823,
+              "persistent": 13,
+              "repair_rate": 0.8984375,
+              "repaired": 115
+            },
+            "collision_or_offroad": {
+              "added": 6,
+              "added_rate": 0.0012317799219872716,
+              "after": 20,
+              "after_rate": 0.004,
+              "alpha": 0.05,
+              "before": 129,
+              "before_rate": 0.0258,
+              "both_safe": 4865,
+              "confidence_interval": [
+                -0.02784336194923265,
+                -0.01566353824846973
+              ],
+              "difference_after_minus_before": -0.0218,
+              "mcnemar_exact_two_sided_p": 3.047563595444677e-27,
+              "method": "paired_discordance_exact_binomial_bonferroni",
+              "n_instances": 5000,
+              "one_sided_upper": -0.01641525466152823,
+              "persistent": 14,
+              "repair_rate": 0.8914728682170543,
+              "repaired": 115
+            },
+            "offroad": {
+              "added": 0,
+              "added_rate": 0.0,
+              "after": 1,
+              "after_rate": 0.0002,
+              "alpha": 0.05,
+              "before": 1,
+              "before_rate": 0.0002,
+              "both_safe": 4999,
+              "confidence_interval": [
+                -0.0008760213959560444,
+                0.0008760213959560444
+              ],
+              "difference_after_minus_before": 0.0,
+              "mcnemar_exact_two_sided_p": 1.0,
+              "method": "paired_discordance_exact_binomial_bonferroni",
+              "n_instances": 5000,
+              "one_sided_upper": 0.0007375038011147727,
+              "persistent": 1,
+              "repair_rate": 0.0,
+              "repaired": 0
+            },
+            "stalled": {
+              "added": 0,
+              "added_rate": 0.0,
+              "after": 0,
+              "after_rate": 0.0,
+              "alpha": 0.05,
+              "before": 0,
+              "before_rate": 0.0,
+              "both_safe": 5000,
+              "confidence_interval": [
+                -0.0008760213959560444,
+                0.0008760213959560444
+              ],
+              "difference_after_minus_before": 0.0,
+              "mcnemar_exact_two_sided_p": 1.0,
+              "method": "paired_discordance_exact_binomial_bonferroni",
+              "n_instances": 5000,
+              "one_sided_upper": 0.0007375038011147727,
+              "persistent": 0,
+              "repair_rate": null,
+              "repaired": 0
+            },
+            "sustained_low_speed": {
+              "added": 0,
+              "added_rate": 0.0,
+              "after": 0,
+              "after_rate": 0.0,
+              "alpha": 0.05,
+              "before": 0,
+              "before_rate": 0.0,
+              "both_safe": 5000,
+              "confidence_interval": [
+                -0.0008760213959560444,
+                0.0008760213959560444
+              ],
+              "difference_after_minus_before": 0.0,
+              "mcnemar_exact_two_sided_p": 1.0,
+              "method": "paired_discordance_exact_binomial_bonferroni",
+              "n_instances": 5000,
+              "one_sided_upper": 0.0007375038011147727,
+              "persistent": 0,
+              "repair_rate": null,
+              "repaired": 0
+            }
+          },
+          "missing_pairs": 0,
+          "valid_pairs": 5000,
+          "worst_case": {
+            "avoidable_stop": {
+              "added": 0,
+              "after": 0,
+              "after_rate": 0.0,
+              "alpha": 0.05,
+              "before": 0,
+              "before_rate": 0.0,
+              "confidence_interval": [
+                -0.0008760213959560444,
+                0.0008760213959560444
+              ],
+              "difference_after_minus_before": 0.0,
+              "mcnemar_exact_two_sided_p": 1.0,
+              "method": "paired_discordance_exact_binomial_bonferroni",
+              "n_instances": 5000,
+              "one_sided_upper": 0.0007375038011147727,
+              "repaired": 0
+            },
+            "collision": {
+              "added": 6,
+              "after": 19,
+              "after_rate": 0.0038,
+              "alpha": 0.05,
+              "before": 128,
+              "before_rate": 0.0256,
+              "confidence_interval": [
+                -0.02784336194923265,
+                -0.01566353824846973
+              ],
+              "difference_after_minus_before": -0.0218,
+              "mcnemar_exact_two_sided_p": 3.047563595444677e-27,
+              "method": "paired_discordance_exact_binomial_bonferroni",
+              "n_instances": 5000,
+              "one_sided_upper": -0.01641525466152823,
+              "repaired": 115
+            },
+            "collision_or_offroad": {
+              "added": 6,
+              "after": 20,
+              "after_rate": 0.004,
+              "alpha": 0.05,
+              "before": 129,
+              "before_rate": 0.0258,
+              "confidence_interval": [
+                -0.02784336194923265,
+                -0.01566353824846973
+              ],
+              "difference_after_minus_before": -0.0218,
+              "mcnemar_exact_two_sided_p": 3.047563595444677e-27,
+              "method": "paired_discordance_exact_binomial_bonferroni",
+              "n_instances": 5000,
+              "one_sided_upper": -0.01641525466152823,
+              "repaired": 115
+            },
+            "offroad": {
+              "added": 0,
+              "after": 1,
+              "after_rate": 0.0002,
+              "alpha": 0.05,
+              "before": 1,
+              "before_rate": 0.0002,
+              "confidence_interval": [
+                -0.0008760213959560444,
+                0.0008760213959560444
+              ],
+              "difference_after_minus_before": 0.0,
+              "mcnemar_exact_two_sided_p": 1.0,
+              "method": "paired_discordance_exact_binomial_bonferroni",
+              "n_instances": 5000,
+              "one_sided_upper": 0.0007375038011147727,
+              "repaired": 0
+            },
+            "stalled": {
+              "added": 0,
+              "after": 0,
+              "after_rate": 0.0,
+              "alpha": 0.05,
+              "before": 0,
+              "before_rate": 0.0,
+              "confidence_interval": [
+                -0.0008760213959560444,
+                0.0008760213959560444
+              ],
+              "difference_after_minus_before": 0.0,
+              "mcnemar_exact_two_sided_p": 1.0,
+              "method": "paired_discordance_exact_binomial_bonferroni",
+              "n_instances": 5000,
+              "one_sided_upper": 0.0007375038011147727,
+              "repaired": 0
+            },
+            "sustained_low_speed": {
+              "added": 0,
+              "after": 0,
+              "after_rate": 0.0,
+              "alpha": 0.05,
+              "before": 0,
+              "before_rate": 0.0,
+              "confidence_interval": [
+                -0.0008760213959560444,
+                0.0008760213959560444
+              ],
+              "difference_after_minus_before": 0.0,
+              "mcnemar_exact_two_sided_p": 1.0,
+              "method": "paired_discordance_exact_binomial_bonferroni",
+              "n_instances": 5000,
+              "one_sided_upper": 0.0007375038011147727,
+              "repaired": 0
+            }
+          }
+        }
+      }
+    },
+    "recent": {
+      "natural_generated": {
+        "official": {
+          "avoided_collision_but_offroad": 0,
+          "mean_progress_m": {
+            "official": 96.33947964439392,
+            "recent": 106.68833629760742
+          },
+          "metrics": {
+            "avoidable_stop": {
+              "added": 0,
+              "added_rate": 0.0,
+              "after": 0,
+              "after_rate": 0.0,
+              "alpha": 0.05,
+              "before": 0,
+              "before_rate": 0.0,
+              "both_safe": 5000,
+              "confidence_interval": [
+                -0.0008760213959560444,
+                0.0008760213959560444
+              ],
+              "difference_after_minus_before": 0.0,
+              "mcnemar_exact_two_sided_p": 1.0,
+              "method": "paired_discordance_exact_binomial_bonferroni",
+              "n_instances": 5000,
+              "one_sided_upper": 0.0007375038011147727,
+              "persistent": 0,
+              "repair_rate": null,
+              "repaired": 0
+            },
+            "collision": {
+              "added": 15,
+              "added_rate": 0.003054989816700611,
+              "after": 50,
+              "after_rate": 0.01,
+              "alpha": 0.05,
+              "before": 90,
+              "before_rate": 0.018,
+              "both_safe": 4895,
+              "confidence_interval": [
+                -0.013253278899007867,
+                -0.002709948199943614
+              ],
+              "difference_after_minus_before": -0.008,
+              "mcnemar_exact_two_sided_p": 1.652519847797991e-06,
+              "method": "paired_discordance_exact_binomial_bonferroni",
+              "n_instances": 5000,
+              "one_sided_upper": -0.003353933378620432,
+              "persistent": 35,
+              "repair_rate": 0.6111111111111112,
+              "repaired": 55
+            },
+            "collision_or_offroad": {
+              "added": 15,
+              "added_rate": 0.0030568575504381496,
+              "after": 53,
+              "after_rate": 0.0106,
+              "alpha": 0.05,
+              "before": 93,
+              "before_rate": 0.0186,
+              "both_safe": 4892,
+              "confidence_interval": [
+                -0.013253278899007867,
+                -0.002709948199943614
+              ],
+              "difference_after_minus_before": -0.008,
+              "mcnemar_exact_two_sided_p": 1.652519847797991e-06,
+              "method": "paired_discordance_exact_binomial_bonferroni",
+              "n_instances": 5000,
+              "one_sided_upper": -0.003353933378620432,
+              "persistent": 38,
+              "repair_rate": 0.5913978494623656,
+              "repaired": 55
+            },
+            "offroad": {
+              "added": 0,
+              "added_rate": 0.0,
+              "after": 3,
+              "after_rate": 0.0006,
+              "alpha": 0.05,
+              "before": 3,
+              "before_rate": 0.0006,
+              "both_safe": 4997,
+              "confidence_interval": [
+                -0.0008760213959560444,
+                0.0008760213959560444
+              ],
+              "difference_after_minus_before": 0.0,
+              "mcnemar_exact_two_sided_p": 1.0,
+              "method": "paired_discordance_exact_binomial_bonferroni",
+              "n_instances": 5000,
+              "one_sided_upper": 0.0007375038011147727,
+              "persistent": 3,
+              "repair_rate": 0.0,
+              "repaired": 0
+            },
+            "stalled": {
+              "added": 0,
+              "added_rate": 0.0,
+              "after": 0,
+              "after_rate": 0.0,
+              "alpha": 0.05,
+              "before": 0,
+              "before_rate": 0.0,
+              "both_safe": 5000,
+              "confidence_interval": [
+                -0.0008760213959560444,
+                0.0008760213959560444
+              ],
+              "difference_after_minus_before": 0.0,
+              "mcnemar_exact_two_sided_p": 1.0,
+              "method": "paired_discordance_exact_binomial_bonferroni",
+              "n_instances": 5000,
+              "one_sided_upper": 0.0007375038011147727,
+              "persistent": 0,
+              "repair_rate": null,
+              "repaired": 0
+            },
+            "sustained_low_speed": {
+              "added": 0,
+              "added_rate": 0.0,
+              "after": 0,
+              "after_rate": 0.0,
+              "alpha": 0.05,
+              "before": 0,
+              "before_rate": 0.0,
+              "both_safe": 5000,
+              "confidence_interval": [
+                -0.0008760213959560444,
+                0.0008760213959560444
+              ],
+              "difference_after_minus_before": 0.0,
+              "mcnemar_exact_two_sided_p": 1.0,
+              "method": "paired_discordance_exact_binomial_bonferroni",
+              "n_instances": 5000,
+              "one_sided_upper": 0.0007375038011147727,
+              "persistent": 0,
+              "repair_rate": null,
+              "repaired": 0
+            }
+          },
+          "missing_pairs": 0,
+          "valid_pairs": 5000,
+          "worst_case": {
+            "avoidable_stop": {
+              "added": 0,
+              "after": 0,
+              "after_rate": 0.0,
+              "alpha": 0.05,
+              "before": 0,
+              "before_rate": 0.0,
+              "confidence_interval": [
+                -0.0008760213959560444,
+                0.0008760213959560444
+              ],
+              "difference_after_minus_before": 0.0,
+              "mcnemar_exact_two_sided_p": 1.0,
+              "method": "paired_discordance_exact_binomial_bonferroni",
+              "n_instances": 5000,
+              "one_sided_upper": 0.0007375038011147727,
+              "repaired": 0
+            },
+            "collision": {
+              "added": 15,
+              "after": 50,
+              "after_rate": 0.01,
+              "alpha": 0.05,
+              "before": 90,
+              "before_rate": 0.018,
+              "confidence_interval": [
+                -0.013253278899007867,
+                -0.002709948199943614
+              ],
+              "difference_after_minus_before": -0.008,
+              "mcnemar_exact_two_sided_p": 1.652519847797991e-06,
+              "method": "paired_discordance_exact_binomial_bonferroni",
+              "n_instances": 5000,
+              "one_sided_upper": -0.003353933378620432,
+              "repaired": 55
+            },
+            "collision_or_offroad": {
+              "added": 15,
+              "after": 53,
+              "after_rate": 0.0106,
+              "alpha": 0.05,
+              "before": 93,
+              "before_rate": 0.0186,
+              "confidence_interval": [
+                -0.013253278899007867,
+                -0.002709948199943614
+              ],
+              "difference_after_minus_before": -0.008,
+              "mcnemar_exact_two_sided_p": 1.652519847797991e-06,
+              "method": "paired_discordance_exact_binomial_bonferroni",
+              "n_instances": 5000,
+              "one_sided_upper": -0.003353933378620432,
+              "repaired": 55
+            },
+            "offroad": {
+              "added": 0,
+              "after": 3,
+              "after_rate": 0.0006,
+              "alpha": 0.05,
+              "before": 3,
+              "before_rate": 0.0006,
+              "confidence_interval": [
+                -0.0008760213959560444,
+                0.0008760213959560444
+              ],
+              "difference_after_minus_before": 0.0,
+              "mcnemar_exact_two_sided_p": 1.0,
+              "method": "paired_discordance_exact_binomial_bonferroni",
+              "n_instances": 5000,
+              "one_sided_upper": 0.0007375038011147727,
+              "repaired": 0
+            },
+            "stalled": {
+              "added": 0,
+              "after": 0,
+              "after_rate": 0.0,
+              "alpha": 0.05,
+              "before": 0,
+              "before_rate": 0.0,
+              "confidence_interval": [
+                -0.0008760213959560444,
+                0.0008760213959560444
+              ],
+              "difference_after_minus_before": 0.0,
+              "mcnemar_exact_two_sided_p": 1.0,
+              "method": "paired_discordance_exact_binomial_bonferroni",
+              "n_instances": 5000,
+              "one_sided_upper": 0.0007375038011147727,
+              "repaired": 0
+            },
+            "sustained_low_speed": {
+              "added": 0,
+              "after": 0,
+              "after_rate": 0.0,
+              "alpha": 0.05,
+              "before": 0,
+              "before_rate": 0.0,
+              "confidence_interval": [
+                -0.0008760213959560444,
+                0.0008760213959560444
+              ],
+              "difference_after_minus_before": 0.0,
+              "mcnemar_exact_two_sided_p": 1.0,
+              "method": "paired_discordance_exact_binomial_bonferroni",
+              "n_instances": 5000,
+              "one_sided_upper": 0.0007375038011147727,
+              "repaired": 0
+            }
+          }
+        }
+      },
+      "tail_generated": {
+        "official": {
+          "avoided_collision_but_offroad": 0,
+          "mean_progress_m": {
+            "official": 101.81809115506411,
+            "recent": 120.12691305238009
+          },
+          "metrics": {
+            "avoidable_stop": {
+              "added": 0,
+              "added_rate": 0.0,
+              "after": 0,
+              "after_rate": 0.0,
+              "alpha": 0.05,
+              "before": 0,
+              "before_rate": 0.0,
+              "both_safe": 5000,
+              "confidence_interval": [
+                -0.0008760213959560444,
+                0.0008760213959560444
+              ],
+              "difference_after_minus_before": 0.0,
+              "mcnemar_exact_two_sided_p": 1.0,
+              "method": "paired_discordance_exact_binomial_bonferroni",
+              "n_instances": 5000,
+              "one_sided_upper": 0.0007375038011147727,
+              "persistent": 0,
+              "repair_rate": null,
+              "repaired": 0
+            },
+            "collision": {
+              "added": 4,
+              "added_rate": 0.0008210180623973727,
+              "after": 20,
+              "after_rate": 0.004,
+              "alpha": 0.05,
+              "before": 128,
+              "before_rate": 0.0256,
+              "both_safe": 4868,
+              "confidence_interval": [
+                -0.027382429080060486,
+                -0.015710608751165932
+              ],
+              "difference_after_minus_before": -0.0216,
+              "mcnemar_exact_two_sided_p": 1.786418468110741e-28,
+              "method": "paired_discordance_exact_binomial_bonferroni",
+              "n_instances": 5000,
+              "one_sided_upper": -0.016431933531292322,
+              "persistent": 16,
+              "repair_rate": 0.875,
+              "repaired": 112
+            },
+            "collision_or_offroad": {
+              "added": 4,
+              "added_rate": 0.000821186614658181,
+              "after": 21,
+              "after_rate": 0.0042,
+              "alpha": 0.05,
+              "before": 129,
+              "before_rate": 0.0258,
+              "both_safe": 4867,
+              "confidence_interval": [
+                -0.027382429080060486,
+                -0.015710608751165932
+              ],
+              "difference_after_minus_before": -0.0216,
+              "mcnemar_exact_two_sided_p": 1.786418468110741e-28,
+              "method": "paired_discordance_exact_binomial_bonferroni",
+              "n_instances": 5000,
+              "one_sided_upper": -0.016431933531292322,
+              "persistent": 17,
+              "repair_rate": 0.8682170542635659,
+              "repaired": 112
+            },
+            "offroad": {
+              "added": 0,
+              "added_rate": 0.0,
+              "after": 1,
+              "after_rate": 0.0002,
+              "alpha": 0.05,
+              "before": 1,
+              "before_rate": 0.0002,
+              "both_safe": 4999,
+              "confidence_interval": [
+                -0.0008760213959560444,
+                0.0008760213959560444
+              ],
+              "difference_after_minus_before": 0.0,
+              "mcnemar_exact_two_sided_p": 1.0,
+              "method": "paired_discordance_exact_binomial_bonferroni",
+              "n_instances": 5000,
+              "one_sided_upper": 0.0007375038011147727,
+              "persistent": 1,
+              "repair_rate": 0.0,
+              "repaired": 0
+            },
+            "stalled": {
+              "added": 0,
+              "added_rate": 0.0,
+              "after": 0,
+              "after_rate": 0.0,
+              "alpha": 0.05,
+              "before": 0,
+              "before_rate": 0.0,
+              "both_safe": 5000,
+              "confidence_interval": [
+                -0.0008760213959560444,
+                0.0008760213959560444
+              ],
+              "difference_after_minus_before": 0.0,
+              "mcnemar_exact_two_sided_p": 1.0,
+              "method": "paired_discordance_exact_binomial_bonferroni",
+              "n_instances": 5000,
+              "one_sided_upper": 0.0007375038011147727,
+              "persistent": 0,
+              "repair_rate": null,
+              "repaired": 0
+            },
+            "sustained_low_speed": {
+              "added": 0,
+              "added_rate": 0.0,
+              "after": 0,
+              "after_rate": 0.0,
+              "alpha": 0.05,
+              "before": 0,
+              "before_rate": 0.0,
+              "both_safe": 5000,
+              "confidence_interval": [
+                -0.0008760213959560444,
+                0.0008760213959560444
+              ],
+              "difference_after_minus_before": 0.0,
+              "mcnemar_exact_two_sided_p": 1.0,
+              "method": "paired_discordance_exact_binomial_bonferroni",
+              "n_instances": 5000,
+              "one_sided_upper": 0.0007375038011147727,
+              "persistent": 0,
+              "repair_rate": null,
+              "repaired": 0
+            }
+          },
+          "missing_pairs": 0,
+          "valid_pairs": 5000,
+          "worst_case": {
+            "avoidable_stop": {
+              "added": 0,
+              "after": 0,
+              "after_rate": 0.0,
+              "alpha": 0.05,
+              "before": 0,
+              "before_rate": 0.0,
+              "confidence_interval": [
+                -0.0008760213959560444,
+                0.0008760213959560444
+              ],
+              "difference_after_minus_before": 0.0,
+              "mcnemar_exact_two_sided_p": 1.0,
+              "method": "paired_discordance_exact_binomial_bonferroni",
+              "n_instances": 5000,
+              "one_sided_upper": 0.0007375038011147727,
+              "repaired": 0
+            },
+            "collision": {
+              "added": 4,
+              "after": 20,
+              "after_rate": 0.004,
+              "alpha": 0.05,
+              "before": 128,
+              "before_rate": 0.0256,
+              "confidence_interval": [
+                -0.027382429080060486,
+                -0.015710608751165932
+              ],
+              "difference_after_minus_before": -0.0216,
+              "mcnemar_exact_two_sided_p": 1.786418468110741e-28,
+              "method": "paired_discordance_exact_binomial_bonferroni",
+              "n_instances": 5000,
+              "one_sided_upper": -0.016431933531292322,
+              "repaired": 112
+            },
+            "collision_or_offroad": {
+              "added": 4,
+              "after": 21,
+              "after_rate": 0.0042,
+              "alpha": 0.05,
+              "before": 129,
+              "before_rate": 0.0258,
+              "confidence_interval": [
+                -0.027382429080060486,
+                -0.015710608751165932
+              ],
+              "difference_after_minus_before": -0.0216,
+              "mcnemar_exact_two_sided_p": 1.786418468110741e-28,
+              "method": "paired_discordance_exact_binomial_bonferroni",
+              "n_instances": 5000,
+              "one_sided_upper": -0.016431933531292322,
+              "repaired": 112
+            },
+            "offroad": {
+              "added": 0,
+              "after": 1,
+              "after_rate": 0.0002,
+              "alpha": 0.05,
+              "before": 1,
+              "before_rate": 0.0002,
+              "confidence_interval": [
+                -0.0008760213959560444,
+                0.0008760213959560444
+              ],
+              "difference_after_minus_before": 0.0,
+              "mcnemar_exact_two_sided_p": 1.0,
+              "method": "paired_discordance_exact_binomial_bonferroni",
+              "n_instances": 5000,
+              "one_sided_upper": 0.0007375038011147727,
+              "repaired": 0
+            },
+            "stalled": {
+              "added": 0,
+              "after": 0,
+              "after_rate": 0.0,
+              "alpha": 0.05,
+              "before": 0,
+              "before_rate": 0.0,
+              "confidence_interval": [
+                -0.0008760213959560444,
+                0.0008760213959560444
+              ],
+              "difference_after_minus_before": 0.0,
+              "mcnemar_exact_two_sided_p": 1.0,
+              "method": "paired_discordance_exact_binomial_bonferroni",
+              "n_instances": 5000,
+              "one_sided_upper": 0.0007375038011147727,
+              "repaired": 0
+            },
+            "sustained_low_speed": {
+              "added": 0,
+              "after": 0,
+              "after_rate": 0.0,
+              "alpha": 0.05,
+              "before": 0,
+              "before_rate": 0.0,
+              "confidence_interval": [
+                -0.0008760213959560444,
+                0.0008760213959560444
+              ],
+              "difference_after_minus_before": 0.0,
+              "mcnemar_exact_two_sided_p": 1.0,
+              "method": "paired_discordance_exact_binomial_bonferroni",
+              "n_instances": 5000,
+              "one_sided_upper": 0.0007375038011147727,
+              "repaired": 0
+            }
+          }
+        }
+      }
+    }
+  }
+}

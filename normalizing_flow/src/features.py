@@ -8,7 +8,7 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
-from process_highD.src.natural_segments import (
+from process_dataset.src.natural_segments import (
     SLOT_NAMES,
     _lateral_sign,
 )
@@ -70,6 +70,19 @@ def feature_index(slot_name: str | None, feature: str) -> int:
     if slot_name is None:
         return EGO_FEATURES.index(feature)
     return slot_feature_index(slot_name, feature)
+
+
+def initial_states_from_c0(c0: np.ndarray, slot_mask: np.ndarray) -> np.ndarray:
+    """Decode physical C0 for both geometry checks and traffic execution."""
+    values = np.asarray(c0, np.float32)
+    slots = np.asarray(slot_mask, bool)
+    states = np.zeros((*values.shape[:-1], 7, 6), np.float32)
+    states[..., 0, 2:4] = values[..., :2]
+    background = values[..., 2:].reshape(*values.shape[:-1], 6, 4)
+    states[..., 1:, :2] = background[..., :2]
+    states[..., 1:, 2:4] = values[..., None, :2] + background[..., 2:]
+    states[..., 1:, :] *= slots[..., None]
+    return states
 
 
 def slot_state_slice(slot_idx: int) -> slice:

@@ -1,0 +1,22 @@
+{
+  "runs": 54,
+  "events": 27,
+  "groups": [
+    {
+      "reference": "diffusion",
+      "events": 27,
+      "completed": 17,
+      "ade_m": 0.07415731527187207,
+      "fde_m": 0.005405706017174655,
+      "collisions": 0
+    },
+    {
+      "reference": "log",
+      "events": 27,
+      "completed": 27,
+      "ade_m": 0.03306400534455423,
+      "fde_m": 0.009738717555861783,
+      "collisions": 0
+    }
+  ]
+}

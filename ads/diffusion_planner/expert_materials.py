@@ -2,7 +2,6 @@
 
 import json
 import multiprocessing
-import shutil
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
@@ -17,7 +16,8 @@ from ads.common.setup import REPO_ROOT
 from ads.common.world import FrozenWorldFactory
 from ads.diffusion_planner.label_tracking import check as check_labels
 
-CONFIG = REPO_ROOT / "ads/configs/safety_enhanced.yaml"
+CONFIG = REPO_ROOT / "ads/configs/highd.yaml"
+OUTPUT = REPO_ROOT / "results/ads/highD/training_inputs/baseline_corrections"
 EXPERT_EXECUTION_BUDGET = 128
 
 
@@ -43,9 +43,8 @@ class CountingFactory:
 
 
 def initialize(settings):
-    global _settings, _output, _factory, _ledger
-    _settings = settings
-    _output = REPO_ROOT / settings["output_dir"]
+    global _output, _factory, _ledger
+    _output = OUTPUT
     torch.set_num_threads(settings["runtime"]["torch_threads"])
     _factory = CountingFactory(
         FrozenWorldFactory(
@@ -65,9 +64,7 @@ def execute(job):
     from ads.common import expert
     from ads.common.instances import json_hash
 
-    candidate_budget = min(
-        _settings["repair"]["expert_candidates"], EXPERT_EXECUTION_BUDGET - 1
-    )
+    candidate_budget = EXPERT_EXECUTION_BUDGET - 1
     teacher = {
         "schema": "shared_highway_expert_v2",
         "budget": candidate_budget,
@@ -98,27 +95,9 @@ def execute(job):
         ):
             raise ValueError("Completed expert tracking evidence changed")
         return {**row, "resumed": True}
-    # Copy matching immutable cache records; never add outputs to the historical run.
-    historical = REPO_ROOT / _settings["historical_run"] / "experts/cache"
     cache_root = _output / "experts/cache"
     cache_root.mkdir(parents=True, exist_ok=True)
     key = json_hash({"instance": identity, "teacher": teacher})
-    reused = False
-    if (
-        not (cache_root / (key + ".json")).exists()
-        and (historical / (key + ".json")).exists()
-    ):
-        metadata = json.loads((historical / (key + ".json")).read_text())
-        if (
-            metadata["teacher_config"] != teacher
-            or file_hash(historical / (key + ".npz")) != metadata["trajectory_sha256"]
-        ):
-            raise ValueError(
-                "Historical expert cache does not match its declared identity"
-            )
-        for suffix in (".npz", ".json"):
-            shutil.copy2(historical / (key + suffix), cache_root / (key + suffix))
-        reused = True
     cache = DemonstrationCache(
         cache_root,
         _factory,
@@ -159,7 +138,6 @@ def execute(job):
         "instance_path": str(Path(path).resolve()),
         "trajectory_path": str((cache_root / (key + ".npz")).resolve()),
         "new_physics_steps": _factory.steps - before,
-        "historical_cache_reuse": reused,
         "resumed": False,
     }
     write_json(destination, row)
@@ -167,8 +145,15 @@ def execute(job):
 
 
 def prepare(settings):
-    output = REPO_ROOT / settings["output_dir"]
-    source = json.loads((output / "sources.json").read_text())
+    output = OUTPUT
+    source_path = output / "sources.json"
+    report_path = output / "experts/report.json"
+    if report_path.is_file():
+        report = json.loads(report_path.read_text())
+        if report["sources_sha256"] != file_hash(source_path):
+            raise ValueError("Saved expert evidence uses different search inputs")
+        return report
+    source = json.loads(source_path.read_text())
     identities = sorted(
         {
             identity

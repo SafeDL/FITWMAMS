@@ -24,10 +24,9 @@ from hierarchical_world_model.src.core.sequential_dataset import (
 from normalizing_flow.src.constraints import KNOT_FEATURE_NAMES
 from normalizing_flow.src.data import load_scenario_dataset
 from normalizing_flow.src.features import (
-    SLOT_NAMES,
     build_feature_schema,
-    feature_index,
     feature_valid_from_slot_mask,
+    initial_states_from_c0,
 )
 from normalizing_flow.src.transforms import transform_features_for_model
 
@@ -59,6 +58,10 @@ class DataBundle:
 def _resolve(value: str | Path, base: Path) -> Path:
     path = Path(value)
     return path if path.is_absolute() else (base / path).resolve()
+
+
+def output_directory(config: dict[str, Any], config_dir: Path) -> Path:
+    return _resolve(config["paths"]["output_dir"], config_dir)
 
 
 def load_data_bundle(config: dict[str, Any], config_dir: Path) -> DataBundle:
@@ -156,34 +159,6 @@ def normalize_c0_features(
     return normalized[0]
 
 
-def c0_states_from_physical_features(
-    c0: np.ndarray,
-    slot_mask: np.ndarray,
-) -> np.ndarray:
-    """Restore initial states; acceleration is produced by the controllers."""
-    values = np.asarray(c0, np.float32).reshape(C0_FEATURE_DIM)
-    slots = np.asarray(slot_mask, bool).reshape(BACKGROUND_AGENTS)
-    states = np.zeros((STATE_AGENTS, 6), np.float32)
-    states[0, 2:4] = values[
-        [
-            feature_index(None, "ego_vx_mps"),
-            feature_index(None, "ego_vy_left_mps"),
-        ]
-    ]
-    for slot, name in enumerate(SLOT_NAMES):
-        if not slots[slot]:
-            continue
-        states[slot + 1] = (
-            values[feature_index(name, "rel_x_m")],
-            values[feature_index(name, "rel_y_left_m")],
-            states[0, 2] + values[feature_index(name, "rel_vx_mps")],
-            states[0, 3] + values[feature_index(name, "rel_vy_left_mps")],
-            0.0,
-            0.0,
-        )
-    return states
-
-
 def prepare_external_condition(
     c0: np.ndarray,
     slot_mask: np.ndarray,
@@ -214,7 +189,7 @@ def prepare_external_condition(
     std = np.asarray(diffusion_contract["trajectory_constraint"]["std"], np.float32)
     constraint_normalized = (constraint - mean) / std
     constraint_normalized[~slots] = 0.0
-    c0_states = c0_states_from_physical_features(values, slots)
+    c0_states = initial_states_from_c0(values, slots)
     target_mask = (
         np.broadcast_to(slots[None, :, None], (HORIZON_STEPS, BACKGROUND_AGENTS, 2))
         .reshape(HORIZON_STEPS, -1)

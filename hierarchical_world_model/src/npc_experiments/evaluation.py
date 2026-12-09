@@ -5,6 +5,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from tools.figure_paths import research_figure_directory
+
 from ..core.utils import (
     load_json,
     save_json,
@@ -1155,7 +1157,7 @@ def conditional_process_evaluation(output, settings):
 def verify_npc_results(output, settings):
     """Recompute current NPC statistics and check complete physical-run coverage."""
     from ..stochastic_drivers.raw_data import BEHAVIOR_PROTOCOL
-    from .figures import FIGURE_FILES
+    from .figures import FIGURE_FILES, FIGURE_SUBDIRECTORY
 
     output = Path(output)
     raw = load_json(DRIVER_DATA_DIR / "manifest.json")
@@ -1166,6 +1168,9 @@ def verify_npc_results(output, settings):
     runs = pd.read_csv(output / "autonomous_traffic/runs.csv")
     cohorts = load_cohorts()
     population = models[selected_stage][1]
+    figure_directory = (
+        research_figure_directory(output.parent / "figures") / FIGURE_SUBDIRECTORY
+    )
     checks = {
         "sixty_recordings": sum(map(len, raw["split_recordings"].values())) == 60,
         "recording_isolation": all(
@@ -1186,8 +1191,8 @@ def verify_npc_results(output, settings):
             set(group) == {selected_stage} and "process" in group[selected_stage]
             for group in conditional["splits"].values()
         ),
-        "no_symbolic_links": not any(path.is_symlink() for path in output.rglob("*")),
-        "flat_figures": {path.name for path in (output / "figures").iterdir()}
+        "no_symbolic_links": not any(path.is_symlink() for path in output.rglob("*") if "figures" not in path.relative_to(output).parts),
+        "component_figure_files": {path.name for path in figure_directory.iterdir()}
         == set(FIGURE_FILES),
         "two_csv_tables": {path.name for path in (output / "tables").iterdir()}
         == {"conditional_metrics.csv", "closed_loop_metrics.csv"},

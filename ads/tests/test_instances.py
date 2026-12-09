@@ -4,13 +4,13 @@ import numpy as np
 import pytest
 from conftest import SmallSampler
 
+from ads.common.environment import PolicyEnvironment
 from ads.common.instances import (
     GeneratedInstance,
     GeneratedSource,
     InstanceStore,
     UsageLedger,
 )
-from ads.common.repair import RepairEnvironment
 
 
 def test_complete_roundtrip_and_tamper_detection(instance, tmp_path):
@@ -49,9 +49,7 @@ def test_test_usage_rejected_by_identity_and_root(instance, tmp_path, world_fact
     with pytest.raises(ValueError, match="final-test"):
         ledger.register(independent, "repair")
     with pytest.raises(ValueError, match="final-test"):
-        RepairEnvironment(
-            "carl", {"normal": [(independent, "normal")]}, world_factory, round_index=0
-        )
+        PolicyEnvironment("carl", [independent], world_factory, purpose="repair")
 
 
 def test_store_deduplicates_complete_content(instance, tmp_path):
@@ -64,3 +62,26 @@ def test_store_deduplicates_complete_content(instance, tmp_path):
     store.add(instance)
     assert len(store) == 1
     assert store[0].instance_hash == instance.instance_hash
+
+
+def test_new_generation_refills_rejected_draws_and_preserves_draw_order():
+    class OutsideRoadSampler(SmallSampler):
+        def compose_exogenous(self, omega):
+            sampled = super().compose_exogenous(omega)
+            bad = omega.c0_base_latent[:, 0] > 0
+            sampled.initial_states[bad, 1, 1] = 8
+            return sampled
+
+    source = GeneratedSource(OutsideRoadSampler(), {}, master_seed=5, purpose="search")
+    batch = source.sample(12)
+    assert len(batch) == 12
+    assert len(source.rejections) > 0
+    assert source.index == 12 + len(source.rejections)
+    assert all(value.event.initial_states[1, 1] == 0 for value in batch)
+    independent = GeneratedSource(
+        OutsideRoadSampler(), {}, master_seed=5, purpose="search"
+    )
+    sequential = [independent.sample(1)[0] for _ in range(12)]
+    assert [value.instance_hash for value in batch] == [
+        value.instance_hash for value in sequential
+    ]

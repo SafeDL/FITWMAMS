@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from tools.figure_paths import save_research_figure
+
 import copy
 import logging
 from pathlib import Path
@@ -20,7 +22,6 @@ from hierarchical_world_model.src.core.utils import (
 from normalizing_flow.src.constraints import derived_modes
 from tools.plot_style import (
     GENERATED_COLOR,
-    PAPER_FIGURE_DPI,
     PAPER_PANEL_LABELSIZE,
     REAL_COLOR,
     get_pyplot,
@@ -28,6 +29,7 @@ from tools.plot_style import (
 )
 
 from .data import (
+    output_directory,
     BackgroundTrajectoryDataset,
     fit_constraint_statistics,
     load_data_bundle,
@@ -41,11 +43,12 @@ LOGGER = logging.getLogger(__name__)
 CHECKPOINT_SCHEMA = "highd_background_trajectory_diffusion"
 
 
-def save_training_curves(history: list[dict[str, float]], path: Path) -> None:
-    """Save the compact diagnostics needed to judge convergence."""
+def plot_training_curves(history: list[dict[str, float]]):
+    """Plot the four frozen highD training losses."""
     plt = get_pyplot()
     epochs = [row["epoch"] for row in history]
     figure, axes = plt.subplots(1, 4, figsize=(13.2, 3.5))
+    figure.subplots_adjust(left=.066, right=.983, bottom=.20, top=.75, wspace=.32)
     panels = (
         ("loss", "Total loss"),
         ("denoising_mse", "Denoising objective"),
@@ -77,10 +80,16 @@ def save_training_curves(history: list[dict[str, float]], path: Path) -> None:
             fontweight="bold",
         )
     axes[0].set_ylabel("Loss")
-    axes[0].legend(frameon=False)
-    figure.tight_layout()
-    figure.savefig(path, dpi=PAPER_FIGURE_DPI)
-    plt.close(figure)
+    figure.legend(*axes[0].get_legend_handles_labels(), loc="upper center", ncols=2,
+                  bbox_to_anchor=(.53, .98), frameon=False)
+    return figure, axes
+
+
+def save_training_curves(history: list[dict[str, float]], path: Path) -> None:
+    """Save the compact diagnostics needed to judge convergence."""
+    figure, _ = plot_training_curves(history)
+    save_research_figure(figure, path)
+    get_pyplot().close(figure)
 
 
 def _model_config(
@@ -115,7 +124,7 @@ def _model_config(
 def prepare_training_data(
     config: dict[str, Any], config_dir: Path
 ) -> tuple[Any, dict[str, Any]]:
-    output = ensure_dir(config["paths"]["output_dir"])
+    output = ensure_dir(output_directory(config, config_dir))
     contract_path = output / "dataset_contract.json"
     bundle = load_data_bundle(config, config_dir)
     train_rows = split_rows(bundle.arrays, "train")
@@ -346,7 +355,7 @@ def train_background_diffusion(
     resume: Path | None = None,
 ) -> dict[str, Any]:
     training = config["training"]
-    output = ensure_dir(config["paths"]["output_dir"])
+    output = ensure_dir(output_directory(config, config_dir))
     checkpoint_dir = output / "checkpoints"
     last_path = checkpoint_dir / "last_training_state.pt"
     best_path = checkpoint_dir / "best_background_diffusion.pt"

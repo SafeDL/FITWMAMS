@@ -3,10 +3,11 @@
 from types import SimpleNamespace
 
 import numpy as np
+import pytest
 import torch
 
 from ads.diffusion_planner.constraints import constrain_step, project_displacement
-from ads.diffusion_planner.repair import valid_counts
+from ads.diffusion_planner.repair import gradients_at, valid_counts
 from ads.diffusion_planner.sampling import BalancedSampler
 
 
@@ -129,7 +130,7 @@ def test_opposite_constraints_keep_representable_tangential_updates():
 
 
 def test_variable_horizon_gradient_accumulation_matches_full_source(monkeypatch):
-    from ads.nuplan import losses
+    from ads.common.nuplan import losses
 
     weight = torch.nn.Parameter(torch.tensor(0.7))
     samples = []
@@ -249,3 +250,64 @@ def test_full_data_budget_exceeds_old_cap_and_transfers_empty_quota():
         "critical": 9000,
         "other_correction": 0,
     }
+
+
+def test_ema_reference_quadratic_counterexample():
+    parameter = torch.nn.Parameter(torch.tensor([1.0, 1.0], dtype=torch.float64))
+    ema = torch.tensor([0.0, 0.5], dtype=torch.float64)
+
+    def native():
+        loss = 0.5 * (parameter - 2).square().sum()
+        loss.backward()
+        return loss.detach()
+
+    def keep():
+        loss = 0.5 * (100 * parameter[0].square() + parameter[1].square())
+        loss.backward()
+        return loss.detach()
+
+    student, _ = gradients_at([parameter], parameter.detach().clone(), [native, keep])
+    own_ema, values = gradients_at([parameter], ema, [native, keep])
+    assert values == [3.125, 0.125]
+    assert torch.equal(own_ema[0], torch.tensor([-2.0, -1.5], dtype=torch.float64))
+    assert torch.equal(own_ema[1], torch.tensor([0.0, 0.5], dtype=torch.float64))
+    proposal = 0.001 * (parameter.detach() - ema)
+    wrong, _ = project_displacement(proposal, student)
+    correct, _ = project_displacement(proposal, own_ema)
+    assert max(float(g @ wrong) for g in student) <= 1e-10
+    assert float(own_ema[1] @ wrong) > 1e-6
+    assert max(float(g @ correct) for g in own_ema) <= 1e-10
+    assert torch.equal(parameter.detach(), torch.ones(2, dtype=torch.float64))
+
+
+@pytest.mark.parametrize("raise_after_backward", [False, True])
+@pytest.mark.parametrize("device", ["cpu", "cuda"])
+def test_reference_evaluation_restores_values_gradients_and_rng(
+    raise_after_backward, device
+):
+    if device == "cuda" and not torch.cuda.is_available():
+        pytest.skip("CUDA unavailable")
+    parameter = torch.nn.Parameter(torch.tensor([3.0, 4.0], device=device))
+    parameter.grad = torch.tensor([7.0, 8.0], device=device)
+    original_gradient = parameter.grad
+    rng_before = torch.get_rng_state().clone()
+    cuda_before = torch.cuda.get_rng_state() if device == "cuda" else None
+
+    def objective():
+        loss = (parameter * torch.randn_like(parameter)).sum()
+        loss.backward()
+        if raise_after_backward:
+            raise RuntimeError("deliberate objective failure")
+        return loss.detach()
+
+    if raise_after_backward:
+        with pytest.raises(RuntimeError, match="deliberate objective failure"):
+            gradients_at([parameter], torch.zeros(2, device=device), [objective])
+    else:
+        gradients_at([parameter], torch.zeros(2, device=device), [objective])
+    assert torch.equal(parameter.detach(), torch.tensor([3.0, 4.0], device=device))
+    assert parameter.grad is original_gradient
+    assert torch.equal(parameter.grad, torch.tensor([7.0, 8.0], device=device))
+    assert torch.equal(torch.get_rng_state(), rng_before)
+    if cuda_before is not None:
+        assert torch.equal(torch.cuda.get_rng_state(), cuda_before)

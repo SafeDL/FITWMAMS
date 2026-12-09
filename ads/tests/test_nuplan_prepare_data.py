@@ -7,7 +7,7 @@ import zipfile
 import pytest
 import yaml
 
-from ads.nuplan import prepare_data
+from ads.common.nuplan import prepare_data
 
 
 @pytest.mark.parametrize("budget_gib", [4, 8])
@@ -36,6 +36,7 @@ def test_source_pool_respects_budget_and_separates_sessions(
     splitter = tmp_path / (
         "third_party/nuplan-devkit/nuplan/planning/script/config/common/splitter/nuplan.yaml"
     )
+    monkeypatch.setattr(prepare_data, "SPLITTER", splitter)
     splitter.parent.mkdir(parents=True)
     splitter.write_text(
         yaml.safe_dump(

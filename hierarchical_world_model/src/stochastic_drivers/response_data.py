@@ -10,15 +10,21 @@ import numpy as np
 import pandas as pd
 import torch
 
-from process_highD.src.io_utils import load_config, resolve_data_path
-from process_highD.src.lane_utils import parse_lane_markings
-from process_highD.src.preprocess import prepare_recording
+from process_dataset.src.io_utils import load_config, resolve_data_path
+from process_dataset.src.lane_utils import parse_lane_markings
+from process_dataset.src.preprocess import prepare_recording
 
 from ..core.utils import file_sha256, save_json
 from ..motion import observed_acceleration
 from ..scene_geometry import rectangle_separation
 from .driver_policy import anticipated_entry_features, physical_leader_observation
-from .raw_data import DRIVER_DATA_DIR, ROOT, canonical_lateral, recording_splits
+from .raw_data import (
+    DRIVER_DATA_DIR,
+    ROOT,
+    canonical_lateral,
+    recording_splits,
+    require_shared_recording_splits,
+)
 
 RESPONSE_DATA_DIR = DRIVER_DATA_DIR / "interaction_response"
 PROTOCOL = "positive_body_gap_and_observed_lateral_trend"
@@ -101,7 +107,7 @@ def observation_rows(recording, geometry):
 
 def extract_response(recording_id, split, output):
     torch.set_num_threads(1)
-    cfg_path = ROOT / "process_highD/config.yaml"
+    cfg_path = ROOT / "process_dataset/highD/config.yaml"
     cfg = load_config(cfg_path)
     recording = prepare_recording(
         resolve_data_path(cfg["paths"]["raw_dir"], cfg_path), recording_id, cfg
@@ -272,7 +278,7 @@ def observation_signature():
             if isinstance(node, ast.FunctionDef) and node.name in names:
                 definitions[node.name] = ast.dump(node, include_attributes=False)
     definitions["preprocessing_config"] = file_sha256(
-        ROOT / "process_highD/config.yaml"
+        ROOT / "process_dataset/highD/config.yaml"
     )
     return hashlib.sha256(json.dumps(definitions, sort_keys=True).encode()).hexdigest()
 
@@ -287,6 +293,7 @@ def prepare_response_data(workers=8):
     manifest = output / "manifest.json"
     if manifest.exists():
         stored = json.loads(manifest.read_text())
+        require_shared_recording_splits(stored["split_recordings"])
         if stored["definition_sha256"] != observation_signature():
             raise ValueError(
                 "Physical response cache source changed; rebuild its generated cache explicitly"
@@ -333,6 +340,7 @@ def _extract(job):
 def load_response(output=RESPONSE_DATA_DIR, splits=("train", "val", "test")):
     output = Path(output)
     manifest = json.loads((output / "manifest.json").read_text())
+    require_shared_recording_splits(manifest["split_recordings"])
     if manifest["protocol"] != PROTOCOL or not manifest["complete"]:
         raise ValueError(
             "Physical response data are incomplete or have a different observation protocol"

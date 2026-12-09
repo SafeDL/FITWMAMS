@@ -22,9 +22,9 @@ def lane_choice_features(
     )
     front_index = relation.adjacent_front_index[:, 1:]
     rear_index = relation.adjacent_rear_index[:, 1:]
-    expanded_states = states[:, None].expand(-1, 6, -1, -1)
-    expanded_speed = speed[:, None].expand(-1, 6, -1)
-    expanded_lengths = lengths[:, None].expand(-1, 6, -1)
+    expanded_states = states[:, None].expand(-1, own.shape[1], -1, -1)
+    expanded_speed = speed[:, None].expand(-1, own.shape[1], -1)
+    expanded_lengths = lengths[:, None].expand(-1, own.shape[1], -1)
     front = torch.gather(
         expanded_states, 2, front_index.clamp_min(0)[..., None].expand(-1, -1, -1, 6)
     )

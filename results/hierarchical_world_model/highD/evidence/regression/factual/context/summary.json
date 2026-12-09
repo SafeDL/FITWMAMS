@@ -1,0 +1,22 @@
+{
+  "groups": [
+    {
+      "window_type": "long_log",
+      "source_qualified_events": 215,
+      "critical_nearest_present": 22,
+      "strict_context_events": 0,
+      "strict_recordings": 0,
+      "strict_topology_counts": {}
+    },
+    {
+      "window_type": "short",
+      "source_qualified_events": 27,
+      "critical_nearest_present": 3,
+      "strict_context_events": 0,
+      "strict_recordings": 0,
+      "strict_topology_counts": {}
+    }
+  ],
+  "split": "test",
+  "parameters_changed_after_Test": false
+}

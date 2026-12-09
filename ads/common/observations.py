@@ -28,6 +28,14 @@ class CausalScene:
         return float(np.arctan2(self.states[0, 3], self.states[0, 2]))
 
 
+class CaRLObservation(dict):
+    """Native actor tensors with the current scene available to deployment rules."""
+
+    def __init__(self, features, scene):
+        super().__init__(features)
+        self.scene = scene
+
+
 def to_local(points, ego):
     heading = np.arctan2(ego[3], ego[2])
     rotation = np.asarray(
@@ -114,11 +122,11 @@ def carl_observation(scene: CausalScene):
     value = np.asarray(
         (remaining, max(0, 1 - scene.progress_fraction), comfort, ttc), np.float32
     )
-    return {
+    return CaRLObservation({
         "bev_semantics": bev,
         "measurements": measurements,
         "value_measurements": value,
-    }
+    }, scene)
 
 
 def carl_constraints(scene: CausalScene):

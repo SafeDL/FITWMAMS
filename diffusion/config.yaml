@@ -1,7 +1,7 @@
 paths:
-  output_dir: /home/hp/FITWMAMS/results/diffusion
-  sequence_cache_dir: /home/hp/FITWMAMS/results/highd_shared_training_data/highd_sequence_cache
-  source_schema: /home/hp/FITWMAMS/results/highd_shared_training_data/scenario_conditions/dataset_schema.json
+  output_dir: ../results/diffusion/highD
+  sequence_cache_dir: /home/hp/FITWMAMS/natural_dataset/highD/prepared
+  source_schema: /home/hp/FITWMAMS/natural_dataset/highD/prepared/scenario_conditions/dataset_schema.json
 
 dataset:
   target_representation: single_smoothed_pchip_position_residual

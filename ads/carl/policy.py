@@ -6,8 +6,8 @@ import numpy as np
 import torch
 from gymnasium import spaces
 
-from ads.carl.vendor.config import GlobalConfig
-from ads.carl.vendor.model import PPOPolicy
+from ads.carl.upstream.config import GlobalConfig
+from ads.carl.upstream.model import PPOPolicy
 from ads.common.randomness import PolicyRandomContext
 
 
@@ -24,11 +24,9 @@ def observation_space():
 class CaRLPolicy:
     algorithm = "carl"
 
-    def __init__(self, network, *, device="cpu", optimizer_state=None):
+    def __init__(self, network, *, device="cpu"):
         self.device = torch.device(device)
         self.network = network.to(self.device)
-        self.optimizer_state = optimizer_state
-        self.repair_state = None
         self.reset(PolicyRandomContext(self.algorithm))
 
     def reset(self, context):
@@ -36,28 +34,19 @@ class CaRLPolicy:
 
     @classmethod
     def load(cls, path, *, device="cpu"):
-        payload = torch.load(path, map_location="cpu", weights_only=False)
+        state = torch.load(path, map_location="cpu", weights_only=True)
         config = GlobalConfig()
-        if isinstance(payload, dict) and payload.get("schema") == "ads_carl_v1":
-            config.__dict__.update(payload["config"])
-            state = payload["state_dict"]
-            optimizer = payload["optimizer"]
-        else:
-            state, optimizer = payload, None
         network = PPOPolicy(
             observation_space(),
             spaces.Box(-1, 1, (2,), dtype=np.float32),
             config=config,
         )
         network.load_state_dict(state, strict=True)
-        policy = cls(network, device=device, optimizer_state=optimizer)
-        if isinstance(payload, dict) and payload.get("schema") == "ads_carl_v1":
-            policy.repair_state = payload.get("repair")
-        return policy
+        return cls(network, device=device)
 
-    def tensors(self, observation, *, batched=False):
+    def tensors(self, observation):
         return {
-            k: torch.as_tensor(v if batched else v[None], device=self.device)
+            k: torch.as_tensor(v[None], device=self.device)
             for k, v in observation.items()
         }
 
@@ -70,20 +59,6 @@ class CaRLPolicy:
             )[0]
         self.decision += 1
         return action[0].cpu().numpy(), None
-
-    def save(self, path):
-        path = Path(path)
-        path.parent.mkdir(parents=True, exist_ok=True)
-        torch.save(
-            {
-                "schema": "ads_carl_v1",
-                "state_dict": self.network.state_dict(),
-                "config": self.network.config.__dict__,
-                "optimizer": self.optimizer_state,
-                "repair": self.repair_state,
-            },
-            path,
-        )
 
     def export_native(self, path):
         """Save the raw state_dict accepted by the official nuPlan PPOPlanner."""

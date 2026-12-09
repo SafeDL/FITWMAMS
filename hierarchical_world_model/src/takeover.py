@@ -423,3 +423,27 @@ class TakeoverController(NPCPolicy):
             realized_leader_index=leader,
             **diagnostics,
         )
+
+
+class AlwaysAutonomous(TakeoverController):
+    """Same calibrated NPC and plant; all actors autonomous from time zero.
+
+    No future reference or reference maneuver is read by this controller.
+    """
+
+    def _update_plan_maneuver(self, context):
+        lanes, present, widths = torch_map_lane_geometry(
+            context.map_polylines, context.map_polyline_valid
+        )
+        _, center, _, _ = torch_nearest_lane_geometry(
+            context.current[:, 1:, 1], lanes, present, widths
+        )
+        self.plan_source_y = center.clone()
+        self.plan_target_y = center.clone()
+        self.plan_started = torch.zeros_like(center, dtype=torch.bool)
+        self.plan_progress = torch.zeros_like(center)
+
+    def _admission(self, context):
+        valid = context.current_valid[:, 1:] & ~self.owned
+        zero = context.current.new_zeros(valid.shape)
+        return valid, zero, zero - 1, torch.full_like(valid, -1, dtype=torch.long)

@@ -12,14 +12,16 @@ from ads.common.instances import UsageLedger
 from ads.common.setup import load_policy
 from ads.diffusion_planner.repair import (
     TRAINABLE_PREFIXES,
+    UPDATE_RULE,
     configure_local_updates,
+    evaluate_losses,
     normalized_schedule,
     retention_loss,
     train,
     training_mode,
 )
-from ads.nuplan.assets import official_path
-from ads.nuplan.teacher import demonstration
+from ads.common.nuplan.assets import official_path
+from ads.common.nuplan.teacher import demonstration
 
 
 @pytest.fixture
@@ -46,6 +48,29 @@ def test_initial_optimizer_state_and_raw_match_official_deployment(policy):
     for name, value in policy.network.state_dict().items():
         assert torch.equal(value, policy.training_state[name])
         assert torch.equal(value, policy.ema_state[name])
+
+
+def test_native_keep_control_performs_real_updates_without_corrective_labels(
+    policy, instance
+):
+    sample = material(instance)
+    before = {n: p.clone() for n, p in policy.network.state_dict().items()}
+    report = train(
+        policy,
+        {"native": [sample], "keep": [sample]},
+        updates=1,
+        seed=20260926,
+        correction_weight=0,
+    )
+    assert report["gradient_updates"] == 1
+    assert report["batch_size"] == 96
+    assert report["category_samples"]["correction"] == 0
+    assert policy.repair_state["batch_quotas"]["correction"] == 0
+    assert "correction" not in policy.repair_state["samplers"]
+    changed = [
+        n for n, p in policy.training_state.items() if not torch.equal(p, before[n])
+    ]
+    assert changed and all(n.startswith(TRAINABLE_PREFIXES) for n in changed)
 
 
 def test_normalized_clock_resume_matches_uninterrupted_raw_and_ema(
@@ -75,35 +100,6 @@ def test_normalized_clock_resume_matches_uninterrupted_raw_and_ema(
         assert torch.equal(policy.training_state[name], resumed.training_state[name])
     assert policy.repair_state["samplers"] == resumed.repair_state["samplers"]
     assert resumed.repair_state["training_elapsed_s"] > 0
-
-
-def test_checkpoint_storage_preserves_official_bytes_and_config(
-    policy, tmp_path, monkeypatch
-):
-    from ads.common.instances import file_hash
-    from ads.diffusion_planner import checkpoints
-
-    official = official_path("diffusion_planner")
-    original_hash = file_hash(official)
-    monkeypatch.setattr(checkpoints, "MODEL_ROOT", tmp_path / "model_volume")
-    output = tmp_path / "run"
-    logical = output / "repairs/guided/candidates/phase_1/policy.pth"
-    checkpoints.save_checkpoint(policy, output, logical)
-    assert logical.is_symlink()
-    assert logical.resolve().is_relative_to(tmp_path / "model_volume")
-    assert logical.resolve() == (
-        tmp_path
-        / "model_volume/ads/diffusion_planner/run/checkpoints/guided/phase_1/policy.pth"
-    )
-    assert (logical.parent / "args.json").read_bytes() == logical.resolve().with_name(
-        "args.json"
-    ).read_bytes()
-    restored = load_policy("diffusion_planner", logical, device="cpu")
-    assert all(
-        torch.equal(value, restored.network.state_dict()[name])
-        for name, value in policy.network.state_dict().items()
-    )
-    assert file_hash(official) == original_hash
 
 
 def test_fixed_teacher_constraint_has_live_local_gradients(policy, instance):
@@ -141,9 +137,7 @@ def test_mixed_repair_preserves_frozen_state_and_restores_native_ema(
     policy, instance, tmp_path
 ):
     sample = material(instance)
-    banks = {
-        name: [deepcopy(sample)] for name in ("native", "keep", "normal", "new_failure")
-    }
+    banks = {name: [deepcopy(sample)] for name in ("native", "keep", "new_failure")}
     captured = []
 
     def save(model, update):
@@ -156,11 +150,9 @@ def test_mixed_repair_preserves_frozen_state_and_restores_native_ema(
     assert report["batch_size"] == 128
     assert report["category_samples"] == {"native": 128, "keep": 64, "correction": 64}
     assert report["cumulative_updates"] == 2
-    assert any(row["constraint"]["actual_step_norm"] > 0 for row in report["losses"])
-    assert all(
-        max(row["constraint"]["actual_normalized_dots"]) <= 1e-9
-        for row in report["losses"]
-    )
+    assert report['update_rule'] == UPDATE_RULE
+    assert any(not torch.equal(value, policy.training_state[name])
+               for name, value in policy.network.state_dict().items())
     restored = load_policy("diffusion_planner", tmp_path / "policy.pth", device="cpu")
     assert restored.repair_state == policy.repair_state
     for name, value in policy.network.state_dict().items():
@@ -177,12 +169,26 @@ def test_mixed_repair_preserves_frozen_state_and_restores_native_ema(
     for name, value in policy.network.state_dict().items():
         assert torch.equal(value, native.network.state_dict()[name])
     assert native.optimizer_state is None
-    from ads.diffusion_planner.native_export import export_verified
+    from ads.common.nuplan.export import export_verified
 
     verified = export_verified(
         tmp_path / "policy.pth", tmp_path / "official_loader/model.pth", sample
     )
     assert verified["weights_only_load"]
+    assert verified["output_max_abs_difference"] == 0
+
+
+def test_native_export_supplies_measured_speed(policy, instance, tmp_path):
+    from ads.common.nuplan.export import export_verified
+
+    policy.enable_measured_speed(4.0, 1.5)
+    with torch.no_grad():
+        policy.network.decoder.speed_projection.weight[:, 1].copy_(
+            torch.linspace(-1., 1., policy.args.hidden_dim)
+        )
+    source = tmp_path / "source.pth"
+    policy.export_native(source)
+    verified = export_verified(source, tmp_path / "export/model.pth", material(instance))
     assert verified["output_max_abs_difference"] == 0
 
 
@@ -192,12 +198,10 @@ def test_successful_execution_is_retained_without_native_future_supervision(
     from ads.diffusion_planner import repair
 
     sample = material(instance)
-    banks = {
-        name: [deepcopy(sample)] for name in ("native", "keep", "normal", "new_failure")
-    }
+    banks = {name: [deepcopy(sample)] for name in ("native", "keep", "new_failure")}
     for name, samples in banks.items():
         samples[0]["domain"] = name
-    banks["normal"][0]["label_source"] = "policy_success"
+    banks["keep"][0]["label_source"] = "policy_success"
     bias = policy.network.decoder.decoder.dit.final_layer.proj[-1].bias
     name = next(
         name for name, value in policy.network.named_parameters() if value is bias
@@ -230,17 +234,92 @@ def test_successful_execution_is_retained_without_native_future_supervision(
     monkeypatch.setattr(repair, "retention_loss", keep_loss)
     report = train(policy, banks, updates=1, seed=20260926)
     assert {s["domain"] for s in supervised} == {"native", "new_failure"}
-    assert {s["domain"] for s in retained} == {"native", "keep", "normal"}
+    assert {s["domain"] for s in retained} == {"native", "keep"}
     assert report["category_samples"]["native"] == 64
     assert report["exposure"]["keep"]["exposures"] == 32
     assert report["successful_reference"] == "official_initial_deployment"
+
+
+def test_student_and_ema_constraints_use_their_own_saved_precision_displacements(
+    policy, instance, monkeypatch
+):
+    from ads.diffusion_planner import repair
+    sample = material(instance)
+    banks = {name: [deepcopy(sample)] for name in ('native', 'keep', 'new_failure')}
+    initial = {n: v.clone() for n, v in policy.ema_state.items()}
+    references = []
+    original_gradients_at = repair.gradients_at
+
+    def checked_gradients(parameters, reference, objectives):
+        expected = torch.cat([initial[n].reshape(-1) for n, p in
+                              policy.network.named_parameters() if p.requires_grad])
+        assert torch.equal(reference, expected)
+        references.append(reference.clone())
+        return original_gradients_at(parameters, reference, objectives)
+
+    monkeypatch.setattr(repair, 'gradients_at', checked_gradients)
+    train(policy, banks, updates=1, seed=20260926, phase_updates=2)
+    initial = {n: v.clone() for n, v in policy.ema_state.items()}
+    train(policy, banks, updates=1, seed=20260926, phase_updates=2, phase_offset=1)
+    assert len(references) == 2
+    for row in policy.repair_state['losses']:
+        assert row['ema_gradient_reference'] == 'ema_before_update'
+        for name in ('student_constraint', 'ema_constraint'):
+            assert max(row[name]['actual_normalized_dots'], default=0) <= 1e-9
+
+
+def test_cannot_resume_projected_legacy_training(policy, instance):
+    sample = material(instance)
+    banks = {name: [deepcopy(sample)] for name in ('native', 'keep', 'new_failure')}
+    train(policy, banks, updates=1, seed=20260926)
+    policy.repair_state['schema'] = 'dp_capability_preserving_repair_full'
+    with pytest.raises(ValueError, match='update rule'):
+        train(policy, banks, updates=1, seed=20260926)
+
+
+def test_second_phase_preserves_optimizer_and_changes_only_declared_schedule(
+    policy, instance, monkeypatch
+):
+    from ads.diffusion_planner import repair
+    sample = material(instance)
+    banks = {name: [deepcopy(sample)] for name in ('native', 'keep', 'new_failure')}
+
+    def loss(student, samples, **kwargs):
+        return student.network.decoder.decoder.dit.final_layer.proj[-1].bias.square().mean()
+
+    monkeypatch.setattr(repair, 'diffusion_loss', loss)
+    monkeypatch.setattr(repair, 'retention_loss', lambda student, teacher, samples, **kw:
+                        loss(student, samples))
+    train(policy, banks, updates=2, seed=20260926, learning_rate=5e-6, ema_decay=.9995)
+    visits = policy.repair_state['samplers']['native']['visits'][0]
+    train(policy, banks, updates=1, seed=20260926, phase_index=2,
+          learning_rate=1e-5, ema_decay=.999, critical_visits=4)
+    assert policy.repair_state['gradient_updates'] == 3
+    assert policy.repair_state['phase_start'] == 2
+    assert policy.repair_state['samplers']['native']['visits'][0] == visits + 64
+    assert {int(v['step']) for v in policy.optimizer_state['state'].values()} == {3}
+    with pytest.raises(ValueError, match='at most two'):
+        train(policy, banks, updates=1, seed=20260926, phase_index=3)
+
+
+def test_fixed_validation_repeats_noise_and_preserves_training_rng(policy, instance):
+    sample = material(instance)
+    pools = {'native': [sample], 'native_teacher': [sample], 'keep': [sample], 'safe': [sample]}
+    rng = torch.get_rng_state().clone()
+    first = evaluate_losses(policy, policy, pools)
+    assert torch.equal(rng, torch.get_rng_state())
+    second = evaluate_losses(policy, policy, pools)
+    assert first == second
+    assert first['keep']['loss'] == 0
+    assert first['native_teacher']['loss'] == 0
+    assert first['safe']['valid_ego_neighbor_positions'][0] < 80
 
 
 def test_only_successful_material_does_not_trigger_a_repair(policy, instance):
     sample = material(instance)
     sample["label_source"] = "policy_success"
     original = deepcopy(policy.network.state_dict())
-    report = train(policy, {"normal": [sample]}, updates=1, seed=20260926)
+    report = train(policy, {"keep": [sample]}, updates=1, seed=20260926)
     assert report["gradient_updates"] == 0
     assert report["skipped"] == "no_qualified_demonstrations"
     assert all(
@@ -263,17 +342,6 @@ def test_validation_instances_cannot_become_learning_material(instance, tmp_path
         cache.get(validation)
 
 
-def test_pilot_and_formal_learning_streams_are_disjoint():
-    from ads.common.evaluation_sampling import source_stream
-
-    values = {
-        source_stream({"run_kind": kind}, "protocol", purpose, "shared_prior", 0)
-        for kind in ("pilot", "formal")
-        for purpose in ("search", "repair", "development")
-    }
-    assert len(values) == 6
-
-
 def test_expert_prefers_original_intent_over_higher_progress(instance):
     from ads.common.expert import Candidate, TeacherExecution, expert_rank
 
@@ -283,31 +351,6 @@ def test_expert_prefers_original_intent_over_higher_progress(instance):
     normal = TeacherExecution(Candidate(lane, 20), True, 1, 120, states, controls)
     faster = replace(normal, candidate=Candidate(lane, 24), reward=100, progress=144)
     assert expert_rank(normal, instance.event) > expert_rank(faster, instance.event)
-
-
-def test_highway_admission_checks_collision_and_task_retention():
-    from ads.common.admission import safe_task_change
-
-    before = [
-        {
-            "instance_hash": "a",
-            "safety_failure": False,
-            "collision": False,
-            "offroad": False,
-            "stalled": False,
-            "progress_m": 100.0,
-        }
-    ]
-    assert all(safe_task_change(before, before).values())
-    assert not safe_task_change(before, [{**before[0], "collision": True}])["collision"]
-    assert all(
-        safe_task_change(
-            before, [{**before[0], "progress_m": 75.0, "stalled": True}]
-        ).values()
-    )
-    group = [{**before[0], "instance_hash": str(i)} for i in range(100)]
-    stopped = [{**row, "stalled": True, "progress_m": 5.0} for row in group]
-    assert not safe_task_change(group, stopped)["no_widespread_stopping"]
 
 
 def test_world_history_window_preserves_full_policy_history(instance):

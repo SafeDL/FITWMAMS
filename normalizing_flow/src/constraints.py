@@ -6,7 +6,7 @@ from typing import Any
 
 import numpy as np
 
-from process_highD.src.natural_segments import SLOT_NAMES, _lateral_sign
+from process_dataset.src.natural_segments import SLOT_NAMES, _lateral_sign
 
 from .features import feature_index
 

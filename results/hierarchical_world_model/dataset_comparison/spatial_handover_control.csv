@@ -1,0 +1,4 @@
+dataset,added_handovers,eligible_trials,added_rate,source
+exiD,18,804,0.022388059701492536,results/hierarchical_world_model/exiD/world_evaluation/test_fixed/test_report.json
+rounD,0,1130,0.0,results/hierarchical_world_model/rounD/world_evaluation/causal_response_fixed/paired_interaction_audit.json
+inD,0,218,0.0,results/hierarchical_world_model/inD/world_evaluation/test_fixed/test_report.json

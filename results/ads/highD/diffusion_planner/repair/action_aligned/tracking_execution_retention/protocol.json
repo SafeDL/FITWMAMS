@@ -1,0 +1,139 @@
+{
+  "controller": {
+    "path": "/home/hp/FITWMAMS/ads/common/control.py",
+    "sha256": "88eb130ac2d495e3e55a756ad56429bd2ce7c334f8825bb9f3760704e0c5bd82"
+  },
+  "correction_weight": 0.25,
+  "deployment": "projected_student",
+  "development_failure": {
+    "path": "/home/hp/FITWMAMS/results/ads/diffusion_planner_repair/action_aligned/reached_state_retention/development_replay.json",
+    "sha256": "fbcee6933cadfa7e4ed28b8cdce2e7bf2b565aa0f2640acd68fbff19d6c20fff"
+  },
+  "development_inputs": {
+    "path": "/home/hp/FITWMAMS/results/ads/diffusion_planner_repair/action_aligned/student_replay_protocol.json",
+    "sha256": "af4b0846a7b2d50d344977b6876c45f621e93500bf72ef0d2e82458445ed46ba"
+  },
+  "development_yaw_mae_margin_rad_s": 0.02,
+  "device": "cuda",
+  "fixed_anchors": {
+    "path": "/home/hp/FITWMAMS/results/ads/diffusion_planner_repair/action_aligned/diagnostic_inputs.json",
+    "sha256": "a61987f51e571751e736ae2db04e9ba41e36dfbc5164f9f11de80f0420346bb3"
+  },
+  "front_braking_keep": {
+    "path": "/home/hp/FITWMAMS/results/ads/diffusion_planner_repair/action_aligned/tracker_supervision/protective_braking_keep.json",
+    "sha256": "d6b95cf45ab44b3640a13958d7fadc77a0782892905964aeaddc00f3f56952c1"
+  },
+  "front_regressions": {
+    "path": "/home/hp/FITWMAMS/results/ads/diffusion_planner_repair/action_aligned/tracker_supervision/front_collision_regressions.json",
+    "sha256": "24ab508fce4ecc86aaf90f820fcd732b1b35c350cefd647ce87752effc58167e"
+  },
+  "holdout": {
+    "path": "/home/hp/FITWMAMS/results/ads/diffusion_planner_repair/materials/dangerous_holdout.json",
+    "sha256": "90a681e09c5c010d8ee153cbc26668d240e60a8166ab5f8b3e189d4c03224482"
+  },
+  "keep_braking_per_step": 8,
+  "keep_other_per_step": 16,
+  "keep_reached_per_step": 8,
+  "native": {
+    "path": "/media/hp/DATA1/nuplan_workspace/data/nuplan-v1.1/retention/diffusion_planner/materials.json",
+    "sha256": "85b81161632c51925ba45e9358e095e7e51412378d67aed204bb67084cac68f8"
+  },
+  "normalization": {
+    "path": "/home/hp/FITWMAMS/results/ads/diffusion_planner_repair/materials/keep_speed.json",
+    "sha256": "c796f9dc25e0bcf69422a9a41bfd0a70e7ced0719bd5a303f5bcc512c736e2e1"
+  },
+  "official": {
+    "path": "/home/hp/FITWMAMS/ads/diffusion_planner/artifacts/model.pth",
+    "sha256": "7a441df91ebe1c912d8262010c40486da24f425f757e2b4228072e251ab67d45"
+  },
+  "previous_fit": {
+    "path": "/home/hp/FITWMAMS/results/ads/diffusion_planner_repair/action_aligned/reached_state_retention/protocol.json",
+    "sha256": "9c2c08523065457944619b11460fb4fc57719c029b8639b93f8b896a40c77559"
+  },
+  "prior_keep_exposure": {
+    "path": "/home/hp/FITWMAMS/results/ads/diffusion_planner_repair/action_aligned/tracker_supervision/protective_braking_exposure.json",
+    "sha256": "32991b891a64f68fe232b855a7eb1805760dc48aad5a444c32650155919dac15"
+  },
+  "quotas": {
+    "correction": 32,
+    "keep": 32,
+    "native": 64
+  },
+  "reached_training": {
+    "path": "/home/hp/FITWMAMS/results/ads/diffusion_planner_repair/action_aligned/tracking_execution_retention/training_labels.json",
+    "sha256": "e33f79e10858333e7c42692c320be5eaccc0a7561e4333811a8244307dd31966"
+  },
+  "reconstruction_audit": {
+    "path": "/home/hp/FITWMAMS/results/ads/diffusion_planner_repair/action_aligned/reached_state_retention/witness_tracking_action_audit.json",
+    "sha256": "2a117394aba12d359728d61b2d0912f03bb2ab5175d8b369da72801b0bfba636"
+  },
+  "rule": "dp_tracker_signals_reached_keep_projected_student_v1",
+  "schedule": {
+    "ema_decay": 0.999,
+    "learning_rate": 1e-05,
+    "physical_updates": 250,
+    "reference_ema_retention": 0.7787033741169899,
+    "reference_learning_rate_sum": 0.001267,
+    "reference_updates": 250
+  },
+  "seed": 20260926,
+  "sources": [
+    {
+      "path": "/home/hp/FITWMAMS/ads/diffusion_planner/constraints.py",
+      "sha256": "3cd32237826d7f0c32c6b96eb0a2ba3f8c161cd21d53922853450861882aa1a1"
+    },
+    {
+      "path": "/home/hp/FITWMAMS/ads/diffusion_planner/policy.py",
+      "sha256": "2a5634a9f6180e084864cb6f1156f55812c13aa6fbeab33404e115c17b73f29d"
+    },
+    {
+      "path": "/home/hp/FITWMAMS/ads/diffusion_planner/reached_states.py",
+      "sha256": "5af62167d60ea639a8b2e786608da9b5a0fee9bfa4ec80b5fc94cdacd4a8c9a5"
+    },
+    {
+      "path": "/home/hp/FITWMAMS/ads/diffusion_planner/reference_gradients.py",
+      "sha256": "0deeaad393d2e1c35b9210dad29584266e34435b8f4bc1fbff8d245276561d27"
+    },
+    {
+      "path": "/home/hp/FITWMAMS/ads/diffusion_planner/repair.py",
+      "sha256": "76c5a1eb90fb93ffc6644ee90ee298c20b8497f9abbce183d4130577c1bbe41a"
+    },
+    {
+      "path": "/home/hp/FITWMAMS/ads/diffusion_planner/repair_following_train.py",
+      "sha256": "f1e6f3ed34661f1d231616f6e209ab1b75d236c8b33c015d9fb4e8c214d14e49"
+    },
+    {
+      "path": "/home/hp/FITWMAMS/ads/diffusion_planner/repair_objective.py",
+      "sha256": "b88701ecdb5622513a285962c9bb1b0f875130fb6a70e093ad844b3b6dd01df6"
+    },
+    {
+      "path": "/home/hp/FITWMAMS/ads/diffusion_planner/repair_reached_train.py",
+      "sha256": "a9f1d80e5190ea25f685637f9c2231b0017f412f8a299dff812189442e00a9d5"
+    },
+    {
+      "path": "/home/hp/FITWMAMS/ads/diffusion_planner/repair_tracker_objective.py",
+      "sha256": "cec5e29156f951e120b72bc896dc183b79d6a41517a31cf5b452d680834ac80e"
+    },
+    {
+      "path": "/home/hp/FITWMAMS/ads/diffusion_planner/repair_tracker_train.py",
+      "sha256": "cd1f254416d80dfcad143adf8cb2cc29b322bcf3c68c6bfac0c42492f6543025"
+    },
+    {
+      "path": "/home/hp/FITWMAMS/ads/diffusion_planner/repair_tracking_labels.py",
+      "sha256": "03c56769f31d7d1b6b0fd9305794d2c50775ca8421e8ad531cacd7af296ab421"
+    },
+    {
+      "path": "/home/hp/FITWMAMS/ads/diffusion_planner/repair_tracking_train.py",
+      "sha256": "106d0f2c20967a3de5ae8e68da6b8a86e187a50d32ec5067359dc82d5d6c750e"
+    },
+    {
+      "path": "/home/hp/FITWMAMS/ads/diffusion_planner/three_source_repair.py",
+      "sha256": "1b1861d135ffe93167fc69dd788f099f84ab436d4942fb0126e562d08d784af7"
+    }
+  ],
+  "split": {
+    "path": "/home/hp/FITWMAMS/results/ads/diffusion_planner_repair/materials/split.json",
+    "sha256": "18dc63a3af222130e90c61b4987f0ebcbe66717e777f150c5934b1baa5152173"
+  },
+  "yaw_normalization_rad_s": 0.1
+}

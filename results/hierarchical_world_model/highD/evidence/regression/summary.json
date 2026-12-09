@@ -1,0 +1,33 @@
+{
+  "scope": "completed fixed-protocol evaluation; no post-Test selection",
+  "factual_groups": 20,
+  "response_groups": 35,
+  "formal_counts": {
+    "prior_two_stages": 7344,
+    "stage_three_fixed_rule": 650,
+    "stage_three_fixed_rule_replay": 56,
+    "stage_three_long_Train_Val": 13887,
+    "stage_three_long_replay": 50,
+    "stage_three_enriched_reference_tracker": 302,
+    "Test_road": 576,
+    "Test_new_short": 702,
+    "Test_long_log": 2795,
+    "Test_legacy_factual": 2275,
+    "Test_legacy_pressure_pairs": 1118,
+    "Test_natural_compatibility": 42,
+    "Test_qualified_pairs": 104,
+    "final_Test_replay": 146
+  },
+  "generator_new_candidate_adopted": false,
+  "default_assets_published": false,
+  "all_Test_source_context_strict_events": 0,
+  "plot_units": {
+    "ade": "m",
+    "fde": "m",
+    "time": "s",
+    "acceleration": "m/s2",
+    "yaw_rate": "rad/s",
+    "road_lane_changes": "per1000vehicle_km",
+    "JSD": "natural_log"
+  }
+}

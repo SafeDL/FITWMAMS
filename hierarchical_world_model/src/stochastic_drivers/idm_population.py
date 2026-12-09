@@ -10,7 +10,7 @@ LOWER = np.asarray([8.0, 0.3, 0.25, 0.2, 0.2])
 UPPER = np.asarray([60.0, 12.0, 4.0, 6.0, 8.0])
 MODEL_PATH = (
     Path(__file__).resolve().parents[3]
-    / "results/hierarchical_world_model/model_assets/idm_population.npz"
+    / "results/hierarchical_world_model/highD/model_assets/idm_population.npz"
 )
 
 

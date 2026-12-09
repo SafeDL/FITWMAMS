@@ -1,0 +1,208 @@
+{
+  "task": "interventions",
+  "records": 559,
+  "scene_rollouts": 1118,
+  "events": 43,
+  "groups": [
+    {
+      "group": "acceleration",
+      "mode": "frozen_autonomous",
+      "events": 9,
+      "runs": 27,
+      "responses": 27,
+      "collisions": 20
+    },
+    {
+      "group": "acceleration",
+      "mode": "frozen_full",
+      "events": 9,
+      "runs": 27,
+      "responses": 27,
+      "collisions": 21
+    },
+    {
+      "group": "acceleration",
+      "mode": "history_autonomous",
+      "events": 9,
+      "runs": 27,
+      "responses": 27,
+      "collisions": 20
+    },
+    {
+      "group": "acceleration",
+      "mode": "history_full",
+      "events": 9,
+      "runs": 27,
+      "responses": 27,
+      "collisions": 21
+    },
+    {
+      "group": "acceleration",
+      "mode": "tracker",
+      "events": 9,
+      "runs": 9,
+      "responses": 0,
+      "collisions": 7
+    },
+    {
+      "group": "braking",
+      "mode": "frozen_autonomous",
+      "events": 9,
+      "runs": 27,
+      "responses": 27,
+      "collisions": 0
+    },
+    {
+      "group": "braking",
+      "mode": "frozen_full",
+      "events": 9,
+      "runs": 27,
+      "responses": 15,
+      "collisions": 0
+    },
+    {
+      "group": "braking",
+      "mode": "history_autonomous",
+      "events": 9,
+      "runs": 27,
+      "responses": 27,
+      "collisions": 0
+    },
+    {
+      "group": "braking",
+      "mode": "history_full",
+      "events": 9,
+      "runs": 27,
+      "responses": 15,
+      "collisions": 0
+    },
+    {
+      "group": "braking",
+      "mode": "tracker",
+      "events": 9,
+      "runs": 9,
+      "responses": 0,
+      "collisions": 5
+    },
+    {
+      "group": "closing_cut_in",
+      "mode": "frozen_autonomous",
+      "events": 9,
+      "runs": 27,
+      "responses": 27,
+      "collisions": 0
+    },
+    {
+      "group": "closing_cut_in",
+      "mode": "frozen_full",
+      "events": 9,
+      "runs": 27,
+      "responses": 24,
+      "collisions": 0
+    },
+    {
+      "group": "closing_cut_in",
+      "mode": "history_autonomous",
+      "events": 9,
+      "runs": 27,
+      "responses": 27,
+      "collisions": 0
+    },
+    {
+      "group": "closing_cut_in",
+      "mode": "history_full",
+      "events": 9,
+      "runs": 27,
+      "responses": 24,
+      "collisions": 0
+    },
+    {
+      "group": "closing_cut_in",
+      "mode": "tracker",
+      "events": 9,
+      "runs": 9,
+      "responses": 0,
+      "collisions": 8
+    },
+    {
+      "group": "corridor_release",
+      "mode": "frozen_autonomous",
+      "events": 9,
+      "runs": 27,
+      "responses": 6,
+      "collisions": 20
+    },
+    {
+      "group": "corridor_release",
+      "mode": "frozen_full",
+      "events": 9,
+      "runs": 27,
+      "responses": 4,
+      "collisions": 20
+    },
+    {
+      "group": "corridor_release",
+      "mode": "history_autonomous",
+      "events": 9,
+      "runs": 27,
+      "responses": 6,
+      "collisions": 20
+    },
+    {
+      "group": "corridor_release",
+      "mode": "history_full",
+      "events": 9,
+      "runs": 27,
+      "responses": 4,
+      "collisions": 20
+    },
+    {
+      "group": "corridor_release",
+      "mode": "tracker",
+      "events": 9,
+      "runs": 9,
+      "responses": 0,
+      "collisions": 7
+    },
+    {
+      "group": "cut_in",
+      "mode": "frozen_autonomous",
+      "events": 7,
+      "runs": 21,
+      "responses": 9,
+      "collisions": 1
+    },
+    {
+      "group": "cut_in",
+      "mode": "frozen_full",
+      "events": 7,
+      "runs": 21,
+      "responses": 0,
+      "collisions": 0
+    },
+    {
+      "group": "cut_in",
+      "mode": "history_autonomous",
+      "events": 7,
+      "runs": 21,
+      "responses": 9,
+      "collisions": 1
+    },
+    {
+      "group": "cut_in",
+      "mode": "history_full",
+      "events": 7,
+      "runs": 21,
+      "responses": 0,
+      "collisions": 0
+    },
+    {
+      "group": "cut_in",
+      "mode": "tracker",
+      "events": 7,
+      "runs": 7,
+      "responses": 0,
+      "collisions": 0
+    }
+  ]
+}

@@ -76,3 +76,43 @@ def test_maneuver_anchor_uses_past_motion_and_changes_only_after_settling():
 def test_empty_event_distribution_is_not_silently_a_good_match():
     assert distance([0, 0], [0, 0]) == 0
     assert distance([0, 0], [1, 0]) == 1
+
+
+def extract(y, valid=None):
+    states = np.zeros((len(y), 1, 6))
+    states[:, 0, 0] = np.arange(len(y))
+    states[:, 0, 1] = y
+    valid = np.ones(states.shape[:-1], bool) if valid is None else valid[:, None]
+    return lane_events(states, valid, [-3.8, 0.0, 3.8], np.array([[4.8, 1.9]]))[0]
+
+
+def test_early_motion_uses_lane_before_actual_crossing():
+    y = np.r_[np.linspace(-0.45, 3.4, 110), np.full(40, 3.4)]
+    events = extract(y)
+    assert any(e["completed"] and e["direction"] == 1 for e in events)
+    assert not any(e["observed_start"] for e in events)
+
+
+def test_complete_observation_has_start_and_settling_margin():
+    y = np.r_[np.zeros(25), np.linspace(0, 3.8, 90), np.full(35, 3.8)]
+    assert any(e["observed_complete"] for e in extract(y))
+
+
+def test_crossing_without_settling_is_retained_as_censored():
+    y = np.linspace(-0.45, 3.4, 150)
+    events = extract(y)
+    assert any(e["cross_frame"] >= 0 for e in events)
+    assert not any(e["completed"] for e in events)
+    assert any(e["status"] == "end_censored" for e in events)
+
+
+def test_multiple_crossings_are_not_completed():
+    y = np.r_[np.full(20, -3.8), np.linspace(-3.8, 3.8, 100), np.full(30, 3.8)]
+    assert not any(e["completed"] for e in extract(y))
+
+
+def test_missing_source_tail_is_exit_censored():
+    y = np.linspace(0, 3.8, 150)
+    valid = np.arange(150) < 90
+    events = extract(y, valid)
+    assert any(e["status"] == "exit_censored" for e in events)

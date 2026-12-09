@@ -7,11 +7,13 @@ import tempfile
 from pathlib import Path
 from typing import Any
 
-REAL_COLOR = "#4C78A8"
-GENERATED_COLOR = "#F58518"
-SAMPLED_COLOR = "#54A24B"
+REAL_COLOR = "#4E749E"
+GENERATED_COLOR = "#CC7D47"
+SAMPLED_COLOR = "#638E6B"
 REFERENCE_COLOR = "#333333"
 PAPER_FIGURE_DPI = 300
+IEEE_DOUBLE_WIDTH = 7.2
+IEEE_SINGLE_WIDTH = 3.5
 PAPER_SERIF_FONTS = [
     "Times New Roman",
     "Times",
@@ -66,9 +68,62 @@ def get_pyplot() -> Any:
     return plt
 
 
-def style_axes(ax: Any, *, grid: bool = True) -> None:
+def _register_times_new_roman() -> None:
+    """Register genuine Times New Roman font files when available."""
+    from matplotlib import font_manager
+
+    font_dir = Path.home() / ".local/share/fonts/MicrosoftTimesNewRoman"
+    if font_dir.is_dir():
+        for path in font_dir.glob("*.TTF"):
+            font_manager.fontManager.addfont(str(path))
+        for path in font_dir.glob("*.ttf"):
+            font_manager.fontManager.addfont(str(path))
+
+
+def manuscript_pyplot() -> Any:
+    """Use the project palette with Times New Roman at IEEE manuscript size."""
+    plt = get_pyplot()
+    _register_times_new_roman()
+    plt.rcParams.update({
+        "font.family": "serif",
+        "font.serif": ["Times New Roman"],
+        "mathtext.fontset": "custom",
+        "mathtext.rm": "Times New Roman",
+        "mathtext.it": "Times New Roman:italic",
+        "mathtext.bf": "Times New Roman:bold",
+        "mathtext.sf": "Times New Roman",
+        "mathtext.tt": "Times New Roman",
+        "mathtext.cal": "Times New Roman",
+        "font.size": 8.5,
+        "axes.titlesize": 8.5,
+        "axes.labelsize": 8.5,
+        "xtick.labelsize": 8.0,
+        "ytick.labelsize": 8.0,
+        "legend.fontsize": 7.8,
+        "legend.frameon": False,
+        "axes.linewidth": 0.8,
+        "axes.edgecolor": REFERENCE_COLOR,
+        "axes.labelcolor": REFERENCE_COLOR,
+        "text.color": REFERENCE_COLOR,
+        "xtick.color": REFERENCE_COLOR,
+        "ytick.color": REFERENCE_COLOR,
+        "xtick.major.width": 0.65,
+        "ytick.major.width": 0.65,
+        "xtick.major.size": 3.0,
+        "ytick.major.size": 3.0,
+        "lines.linewidth": 1.4,
+        "axes.unicode_minus": False,
+        "pdf.fonttype": 42,
+        "svg.fonttype": "none",
+        "savefig.bbox": None,
+    })
+    return plt
+
+
+def style_axes(ax: Any, *, grid: bool = True, axis: str = "both") -> None:
     if grid:
-        ax.grid(True, color="#D9D9D9", linewidth=0.45, alpha=0.65)
+        ax.grid(True, axis=axis, color="#E6E6E6", linewidth=0.45, alpha=0.85)
+    ax.set_axisbelow(True)
     for side in ("top", "right"):
         ax.spines[side].set_visible(False)
-    ax.tick_params(direction="out", length=3.0, width=0.7)
+    ax.tick_params(direction="out", length=3.0, width=0.65, color=REFERENCE_COLOR)
