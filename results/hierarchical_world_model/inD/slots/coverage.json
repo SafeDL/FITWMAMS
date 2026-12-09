@@ -1,0 +1,21 @@
+{
+  "source_windows": 79989,
+  "source_tail_windows": 2734,
+  "tail_peak_retained": 750,
+  "tail_risk_and_peak_retained": 750,
+  "tail_retention_rate": 0.274323335771763,
+  "tail_focal_slot_reason": {
+    "retained": 750,
+    "focal_route_unreachable": 24,
+    "peak_omitted": 51,
+    "static_parked": 1909
+  },
+  "tail_peak_omission_reason": {
+    "focal_omitted": 1933,
+    "neighbor_route_unreachable": 48,
+    "static_parked": 3
+  },
+  "tail_vru_context_windows": 2224,
+  "vru_context_windows": 67722,
+  "test_recordings": 6
+}

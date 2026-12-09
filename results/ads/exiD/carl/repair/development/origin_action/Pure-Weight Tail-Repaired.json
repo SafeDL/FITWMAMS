@@ -1,0 +1,1033 @@
+{
+  "arm": "Pure-Weight Tail-Repaired",
+  "weights_sha256": "7c122b6922ce24c513b6cc946d7e7df9b884863ae1e80fdae6e06890055e70fc",
+  "cohort_sha256": "b130c7ad3d3be5ae730d6eceb2131954e42114518dbf4db9131d5549d11dd20f",
+  "windows": [
+    {
+      "instance_id": "exiD:recorded:03:389:5122",
+      "recording_id": 3,
+      "task": "curved_onramp",
+      "ade_1_5s_m": 0.31079443148141467,
+      "initial_longitudinal": -0.019773483276367188,
+      "initial_steering": -0.00232774019241333
+    },
+    {
+      "instance_id": "exiD:recorded:03:461:5780",
+      "recording_id": 3,
+      "task": "free_mainline",
+      "ade_1_5s_m": 0.039757728060230896,
+      "initial_longitudinal": -0.004191756248474121,
+      "initial_steering": 0.001851201057434082
+    },
+    {
+      "instance_id": "exiD:recorded:03:473:5918",
+      "recording_id": 3,
+      "task": "curved_onramp",
+      "ade_1_5s_m": 0.22476369187608103,
+      "initial_longitudinal": 0.07106459140777588,
+      "initial_steering": -0.019106686115264893
+    },
+    {
+      "instance_id": "exiD:recorded:03:548:7040",
+      "recording_id": 3,
+      "task": "merge",
+      "ade_1_5s_m": 0.11698086199115892,
+      "initial_longitudinal": 0.035108089447021484,
+      "initial_steering": -8.195638656616211e-05
+    },
+    {
+      "instance_id": "exiD:recorded:03:551:7058",
+      "recording_id": 3,
+      "task": "merge",
+      "ade_1_5s_m": 0.20026645900240364,
+      "initial_longitudinal": 0.00417017936706543,
+      "initial_steering": -0.0004610419273376465
+    },
+    {
+      "instance_id": "exiD:recorded:03:576:7467",
+      "recording_id": 3,
+      "task": "exit",
+      "ade_1_5s_m": 0.3418791716623982,
+      "initial_longitudinal": -0.002746760845184326,
+      "initial_steering": -0.0012888312339782715
+    },
+    {
+      "instance_id": "exiD:recorded:03:772:10159",
+      "recording_id": 3,
+      "task": "curved_onramp",
+      "ade_1_5s_m": 0.467528354831462,
+      "initial_longitudinal": 0.0236666202545166,
+      "initial_steering": 0.001269698143005371
+    },
+    {
+      "instance_id": "exiD:recorded:03:833:10779",
+      "recording_id": 3,
+      "task": "merge",
+      "ade_1_5s_m": 0.15495478016961706,
+      "initial_longitudinal": 0.046915411949157715,
+      "initial_steering": -0.0009538531303405762
+    },
+    {
+      "instance_id": "exiD:recorded:03:839:10873",
+      "recording_id": 3,
+      "task": "curved_onramp",
+      "ade_1_5s_m": 0.15589099975847154,
+      "initial_longitudinal": -0.01263439655303955,
+      "initial_steering": -0.00011819601058959961
+    },
+    {
+      "instance_id": "exiD:recorded:03:889:11742",
+      "recording_id": 3,
+      "task": "merge",
+      "ade_1_5s_m": 0.2723880593830673,
+      "initial_longitudinal": -0.00848841667175293,
+      "initial_steering": 0.0076645612716674805
+    },
+    {
+      "instance_id": "exiD:recorded:07:104:1252",
+      "recording_id": 7,
+      "task": "free_mainline",
+      "ade_1_5s_m": 0.1673102955149067,
+      "initial_longitudinal": -0.022063016891479492,
+      "initial_steering": 0.0004037618637084961
+    },
+    {
+      "instance_id": "exiD:recorded:10:50:337",
+      "recording_id": 10,
+      "task": "exit",
+      "ade_1_5s_m": 0.08936041462956736,
+      "initial_longitudinal": -0.025333642959594727,
+      "initial_steering": 0.0036553144454956055
+    },
+    {
+      "instance_id": "exiD:recorded:10:56:365",
+      "recording_id": 10,
+      "task": "exit",
+      "ade_1_5s_m": 0.20665050823240924,
+      "initial_longitudinal": 0.017492294311523438,
+      "initial_steering": -0.0035892724990844727
+    },
+    {
+      "instance_id": "exiD:recorded:10:106:973",
+      "recording_id": 10,
+      "task": "exit",
+      "ade_1_5s_m": 0.10655086560375633,
+      "initial_longitudinal": -0.015607297420501709,
+      "initial_steering": 0.0013681650161743164
+    },
+    {
+      "instance_id": "exiD:recorded:10:116:1349",
+      "recording_id": 10,
+      "task": "free_mainline",
+      "ade_1_5s_m": 0.061515952864955564,
+      "initial_longitudinal": 0.012866973876953125,
+      "initial_steering": -0.0022209882736206055
+    },
+    {
+      "instance_id": "exiD:recorded:10:120:1133",
+      "recording_id": 10,
+      "task": "exit",
+      "ade_1_5s_m": 0.010376664824709302,
+      "initial_longitudinal": 0.028539061546325684,
+      "initial_steering": 0.0023267269134521484
+    },
+    {
+      "instance_id": "exiD:recorded:10:125:1192",
+      "recording_id": 10,
+      "task": "exit",
+      "ade_1_5s_m": 0.2113444285213369,
+      "initial_longitudinal": -0.019322872161865234,
+      "initial_steering": -0.0023273825645446777
+    },
+    {
+      "instance_id": "exiD:recorded:10:210:2635",
+      "recording_id": 10,
+      "task": "free_mainline",
+      "ade_1_5s_m": 0.34590880144180913,
+      "initial_longitudinal": -0.014834344387054443,
+      "initial_steering": 0.0076525211334228516
+    },
+    {
+      "instance_id": "exiD:recorded:10:220:2773",
+      "recording_id": 10,
+      "task": "curved_onramp",
+      "ade_1_5s_m": 0.2520539083342629,
+      "initial_longitudinal": -0.02108621597290039,
+      "initial_steering": -0.003863394260406494
+    },
+    {
+      "instance_id": "exiD:recorded:10:256:3193",
+      "recording_id": 10,
+      "task": "free_mainline",
+      "ade_1_5s_m": 0.22538156742624416,
+      "initial_longitudinal": 0.01960742473602295,
+      "initial_steering": -0.0037316083908081055
+    },
+    {
+      "instance_id": "exiD:recorded:10:262:3136",
+      "recording_id": 10,
+      "task": "merge",
+      "ade_1_5s_m": 0.1981234251784888,
+      "initial_longitudinal": 0.022965550422668457,
+      "initial_steering": -0.0009898543357849121
+    },
+    {
+      "instance_id": "exiD:recorded:24:34:688",
+      "recording_id": 24,
+      "task": "exit",
+      "ade_1_5s_m": 0.16905602995353017,
+      "initial_longitudinal": 0.03083503246307373,
+      "initial_steering": 0.0021828413009643555
+    },
+    {
+      "instance_id": "exiD:recorded:24:43:665",
+      "recording_id": 24,
+      "task": "exit",
+      "ade_1_5s_m": 0.058894012274898974,
+      "initial_longitudinal": -0.01579880714416504,
+      "initial_steering": 0.00030922889709472656
+    },
+    {
+      "instance_id": "exiD:recorded:24:61:1005",
+      "recording_id": 24,
+      "task": "merge",
+      "ade_1_5s_m": 0.20905152107533814,
+      "initial_longitudinal": 0.0017852783203125,
+      "initial_steering": -0.0004654526710510254
+    },
+    {
+      "instance_id": "exiD:recorded:24:113:1546",
+      "recording_id": 24,
+      "task": "curved_onramp",
+      "ade_1_5s_m": 0.2003875296554418,
+      "initial_longitudinal": 0.006726264953613281,
+      "initial_steering": -0.006077766418457031
+    },
+    {
+      "instance_id": "exiD:recorded:24:156:2547",
+      "recording_id": 24,
+      "task": "curved_onramp",
+      "ade_1_5s_m": 0.09350719339732912,
+      "initial_longitudinal": 0.020702242851257324,
+      "initial_steering": -0.012909114360809326
+    },
+    {
+      "instance_id": "exiD:recorded:24:218:3581",
+      "recording_id": 24,
+      "task": "exit",
+      "ade_1_5s_m": 0.1664259433584912,
+      "initial_longitudinal": -0.00923699140548706,
+      "initial_steering": -0.0021952390670776367
+    },
+    {
+      "instance_id": "exiD:recorded:24:229:3759",
+      "recording_id": 24,
+      "task": "free_mainline",
+      "ade_1_5s_m": 0.05419878875294431,
+      "initial_longitudinal": 0.0019608736038208008,
+      "initial_steering": -0.00015085935592651367
+    },
+    {
+      "instance_id": "exiD:recorded:24:260:4397",
+      "recording_id": 24,
+      "task": "free_mainline",
+      "ade_1_5s_m": 0.12450294279415858,
+      "initial_longitudinal": 0.006727099418640137,
+      "initial_steering": 0.0019191503524780273
+    },
+    {
+      "instance_id": "exiD:recorded:24:267:4559",
+      "recording_id": 24,
+      "task": "free_mainline",
+      "ade_1_5s_m": 0.218067206473655,
+      "initial_longitudinal": 0.0011436939239501953,
+      "initial_steering": 0.006575107574462891
+    },
+    {
+      "instance_id": "exiD:recorded:24:294:5222",
+      "recording_id": 24,
+      "task": "curved_onramp",
+      "ade_1_5s_m": 0.31375338149924237,
+      "initial_longitudinal": 0.016225218772888184,
+      "initial_steering": -0.008547306060791016
+    },
+    {
+      "instance_id": "exiD:recorded:24:295:5513",
+      "recording_id": 24,
+      "task": "free_mainline",
+      "ade_1_5s_m": 0.10306076173145798,
+      "initial_longitudinal": -0.009833335876464844,
+      "initial_steering": -0.00218886137008667
+    },
+    {
+      "instance_id": "exiD:recorded:24:339:6563",
+      "recording_id": 24,
+      "task": "exit",
+      "ade_1_5s_m": 0.2604947804240414,
+      "initial_longitudinal": 0.0019826889038085938,
+      "initial_steering": -0.005696654319763184
+    },
+    {
+      "instance_id": "exiD:recorded:24:353:6720",
+      "recording_id": 24,
+      "task": "merge",
+      "ade_1_5s_m": 0.2879326187175593,
+      "initial_longitudinal": -0.0004756450653076172,
+      "initial_steering": 0.0011888742446899414
+    },
+    {
+      "instance_id": "exiD:recorded:24:355:6754",
+      "recording_id": 24,
+      "task": "merge",
+      "ade_1_5s_m": 0.15599050506412995,
+      "initial_longitudinal": 0.027473926544189453,
+      "initial_steering": -0.0043621063232421875
+    },
+    {
+      "instance_id": "exiD:recorded:28:70:946",
+      "recording_id": 28,
+      "task": "curved_onramp",
+      "ade_1_5s_m": 0.21692807921402443,
+      "initial_longitudinal": 0.017667293548583984,
+      "initial_steering": -0.0261538028717041
+    },
+    {
+      "instance_id": "exiD:recorded:31:12:0",
+      "recording_id": 31,
+      "task": "merge",
+      "ade_1_5s_m": 0.20995902849943057,
+      "initial_longitudinal": 0.025656461715698242,
+      "initial_steering": 0.004216313362121582
+    },
+    {
+      "instance_id": "exiD:recorded:31:61:887",
+      "recording_id": 31,
+      "task": "exit",
+      "ade_1_5s_m": 0.09847892198786959,
+      "initial_longitudinal": 0.016816258430480957,
+      "initial_steering": -7.236003875732422e-05
+    },
+    {
+      "instance_id": "exiD:recorded:31:73:1241",
+      "recording_id": 31,
+      "task": "exit",
+      "ade_1_5s_m": 0.12996514790952002,
+      "initial_longitudinal": 0.007819294929504395,
+      "initial_steering": 0.0004305839538574219
+    },
+    {
+      "instance_id": "exiD:recorded:31:100:1949",
+      "recording_id": 31,
+      "task": "merge",
+      "ade_1_5s_m": 0.1965171056517772,
+      "initial_longitudinal": 0.032330989837646484,
+      "initial_steering": -0.0028700828552246094
+    },
+    {
+      "instance_id": "exiD:recorded:31:116:2182",
+      "recording_id": 31,
+      "task": "free_mainline",
+      "ade_1_5s_m": 0.17682470366281763,
+      "initial_longitudinal": 0.005816340446472168,
+      "initial_steering": 0.0032372474670410156
+    },
+    {
+      "instance_id": "exiD:recorded:31:141:2626",
+      "recording_id": 31,
+      "task": "curved_onramp",
+      "ade_1_5s_m": 0.16142749135666315,
+      "initial_longitudinal": 0.03567647933959961,
+      "initial_steering": -0.019998610019683838
+    },
+    {
+      "instance_id": "exiD:recorded:47:158:4577",
+      "recording_id": 47,
+      "task": "free_mainline",
+      "ade_1_5s_m": 0.14446440084433118,
+      "initial_longitudinal": 0.01628899574279785,
+      "initial_steering": -0.0008096694946289062
+    },
+    {
+      "instance_id": "exiD:recorded:47:188:5432",
+      "recording_id": 47,
+      "task": "merge",
+      "ade_1_5s_m": 0.4609779478739603,
+      "initial_longitudinal": 0.026838302612304688,
+      "initial_steering": 4.100799560546875e-05
+    },
+    {
+      "instance_id": "exiD:recorded:47:259:7038",
+      "recording_id": 47,
+      "task": "curved_onramp",
+      "ade_1_5s_m": 0.41065055987383,
+      "initial_longitudinal": 0.09263229370117188,
+      "initial_steering": -0.025283336639404297
+    },
+    {
+      "instance_id": "exiD:recorded:47:391:11715",
+      "recording_id": 47,
+      "task": "exit",
+      "ade_1_5s_m": 0.07212489423630891,
+      "initial_longitudinal": 0.02396070957183838,
+      "initial_steering": -0.004769623279571533
+    },
+    {
+      "instance_id": "exiD:recorded:47:431:13176",
+      "recording_id": 47,
+      "task": "exit",
+      "ade_1_5s_m": 0.1958890296204781,
+      "initial_longitudinal": 0.02878248691558838,
+      "initial_steering": -0.003470480442047119
+    },
+    {
+      "instance_id": "exiD:recorded:48:37:1054",
+      "recording_id": 48,
+      "task": "merge",
+      "ade_1_5s_m": 0.43074189062279655,
+      "initial_longitudinal": -0.019874989986419678,
+      "initial_steering": -0.001236259937286377
+    },
+    {
+      "instance_id": "exiD:recorded:48:50:1223",
+      "recording_id": 48,
+      "task": "exit",
+      "ade_1_5s_m": 0.19781487861981092,
+      "initial_longitudinal": -0.008121728897094727,
+      "initial_steering": 0.0012047290802001953
+    },
+    {
+      "instance_id": "exiD:recorded:48:67:1676",
+      "recording_id": 48,
+      "task": "exit",
+      "ade_1_5s_m": 0.39265036354268196,
+      "initial_longitudinal": 0.007158160209655762,
+      "initial_steering": 0.0005899667739868164
+    },
+    {
+      "instance_id": "exiD:recorded:48:137:3937",
+      "recording_id": 48,
+      "task": "free_mainline",
+      "ade_1_5s_m": 0.24935135793330795,
+      "initial_longitudinal": 0.013397455215454102,
+      "initial_steering": 0.0024300813674926758
+    },
+    {
+      "instance_id": "exiD:recorded:48:139:4093",
+      "recording_id": 48,
+      "task": "curved_onramp",
+      "ade_1_5s_m": 0.669669409262736,
+      "initial_longitudinal": 0.07756996154785156,
+      "initial_steering": -0.01705193519592285
+    },
+    {
+      "instance_id": "exiD:recorded:48:169:4916",
+      "recording_id": 48,
+      "task": "merge",
+      "ade_1_5s_m": 0.1631711233696933,
+      "initial_longitudinal": 0.0028498172760009766,
+      "initial_steering": 0.001671433448791504
+    },
+    {
+      "instance_id": "exiD:recorded:48:228:6891",
+      "recording_id": 48,
+      "task": "merge",
+      "ade_1_5s_m": 0.08321456629121175,
+      "initial_longitudinal": -0.026499271392822266,
+      "initial_steering": 0.005855679512023926
+    },
+    {
+      "instance_id": "exiD:recorded:48:323:9149",
+      "recording_id": 48,
+      "task": "curved_onramp",
+      "ade_1_5s_m": 0.40015779723854145,
+      "initial_longitudinal": 0.08260571956634521,
+      "initial_steering": -0.02375805377960205
+    },
+    {
+      "instance_id": "exiD:recorded:48:398:11921",
+      "recording_id": 48,
+      "task": "free_mainline",
+      "ade_1_5s_m": 0.03892684730891604,
+      "initial_longitudinal": 0.011272430419921875,
+      "initial_steering": 0.0013118982315063477
+    },
+    {
+      "instance_id": "exiD:recorded:48:441:12611",
+      "recording_id": 48,
+      "task": "free_mainline",
+      "ade_1_5s_m": 0.14669682447984303,
+      "initial_longitudinal": 0.008822798728942871,
+      "initial_steering": -0.002054750919342041
+    },
+    {
+      "instance_id": "exiD:recorded:48:462:13286",
+      "recording_id": 48,
+      "task": "exit",
+      "ade_1_5s_m": 0.2542629074778196,
+      "initial_longitudinal": 0.014393329620361328,
+      "initial_steering": -7.539987564086914e-05
+    },
+    {
+      "instance_id": "exiD:recorded:48:493:14084",
+      "recording_id": 48,
+      "task": "merge",
+      "ade_1_5s_m": 0.4714501044028551,
+      "initial_longitudinal": 0.026409149169921875,
+      "initial_steering": 0.0022208690643310547
+    },
+    {
+      "instance_id": "exiD:recorded:48:535:15524",
+      "recording_id": 48,
+      "task": "curved_onramp",
+      "ade_1_5s_m": 0.6390951634951355,
+      "initial_longitudinal": 0.07651412487030029,
+      "initial_steering": -0.01794755458831787
+    },
+    {
+      "instance_id": "exiD:recorded:48:587:17320",
+      "recording_id": 48,
+      "task": "free_mainline",
+      "ade_1_5s_m": 0.03521364118978586,
+      "initial_longitudinal": 0.014136195182800293,
+      "initial_steering": -0.001275181770324707
+    },
+    {
+      "instance_id": "exiD:recorded:48:632:18329",
+      "recording_id": 48,
+      "task": "curved_onramp",
+      "ade_1_5s_m": 0.4032350987839113,
+      "initial_longitudinal": 0.07297122478485107,
+      "initial_steering": -0.021925926208496094
+    },
+    {
+      "instance_id": "exiD:recorded:54:21:341",
+      "recording_id": 54,
+      "task": "free_mainline",
+      "ade_1_5s_m": 0.42283784317492856,
+      "initial_longitudinal": 0.002740144729614258,
+      "initial_steering": -0.003643214702606201
+    },
+    {
+      "instance_id": "exiD:recorded:54:50:1389",
+      "recording_id": 54,
+      "task": "curved_onramp",
+      "ade_1_5s_m": 0.702207083826869,
+      "initial_longitudinal": -0.016707003116607666,
+      "initial_steering": 0.007496833801269531
+    },
+    {
+      "instance_id": "exiD:recorded:54:206:6195",
+      "recording_id": 54,
+      "task": "merge",
+      "ade_1_5s_m": 0.3902034027782377,
+      "initial_longitudinal": -0.017109453678131104,
+      "initial_steering": 0.000461578369140625
+    },
+    {
+      "instance_id": "exiD:recorded:54:257:7911",
+      "recording_id": 54,
+      "task": "exit",
+      "ade_1_5s_m": 0.017369337769974163,
+      "initial_longitudinal": -0.019252777099609375,
+      "initial_steering": 0.0051201581954956055
+    },
+    {
+      "instance_id": "exiD:recorded:54:353:11018",
+      "recording_id": 54,
+      "task": "exit",
+      "ade_1_5s_m": 0.25046324351434046,
+      "initial_longitudinal": 0.010595202445983887,
+      "initial_steering": -0.003938436508178711
+    },
+    {
+      "instance_id": "exiD:recorded:54:358:11301",
+      "recording_id": 54,
+      "task": "merge",
+      "ade_1_5s_m": 0.11357852632446873,
+      "initial_longitudinal": -0.03283083438873291,
+      "initial_steering": 0.0006629228591918945
+    },
+    {
+      "instance_id": "exiD:recorded:54:372:11507",
+      "recording_id": 54,
+      "task": "merge",
+      "ade_1_5s_m": 0.1969753784835822,
+      "initial_longitudinal": 0.0020132064819335938,
+      "initial_steering": -0.0035048723220825195
+    },
+    {
+      "instance_id": "exiD:recorded:54:380:11655",
+      "recording_id": 54,
+      "task": "curved_onramp",
+      "ade_1_5s_m": 0.23309267779624276,
+      "initial_longitudinal": 0.012884140014648438,
+      "initial_steering": 0.011449217796325684
+    },
+    {
+      "instance_id": "exiD:recorded:54:423:12987",
+      "recording_id": 54,
+      "task": "free_mainline",
+      "ade_1_5s_m": 0.07821263505304613,
+      "initial_longitudinal": 0.009638786315917969,
+      "initial_steering": 7.665157318115234e-05
+    },
+    {
+      "instance_id": "exiD:recorded:54:439:13645",
+      "recording_id": 54,
+      "task": "curved_onramp",
+      "ade_1_5s_m": 0.33954557625882187,
+      "initial_longitudinal": 0.09071648120880127,
+      "initial_steering": -0.02094477415084839
+    },
+    {
+      "instance_id": "exiD:recorded:54:476:14981",
+      "recording_id": 54,
+      "task": "merge",
+      "ade_1_5s_m": 0.2799558690189762,
+      "initial_longitudinal": 0.011437773704528809,
+      "initial_steering": 0.0019276142120361328
+    },
+    {
+      "instance_id": "exiD:recorded:54:480:15058",
+      "recording_id": 54,
+      "task": "free_mainline",
+      "ade_1_5s_m": 0.033241166378145046,
+      "initial_longitudinal": -0.03317844867706299,
+      "initial_steering": 0.0033321380615234375
+    },
+    {
+      "instance_id": "exiD:recorded:54:490:15296",
+      "recording_id": 54,
+      "task": "exit",
+      "ade_1_5s_m": 0.0866633043392748,
+      "initial_longitudinal": 0.013953089714050293,
+      "initial_steering": 0.002685070037841797
+    },
+    {
+      "instance_id": "exiD:recorded:54:628:21048",
+      "recording_id": 54,
+      "task": "curved_onramp",
+      "ade_1_5s_m": 0.8204585072824926,
+      "initial_longitudinal": 0.02342045307159424,
+      "initial_steering": 0.0019240379333496094
+    },
+    {
+      "instance_id": "exiD:recorded:54:664:22779",
+      "recording_id": 54,
+      "task": "free_mainline",
+      "ade_1_5s_m": 0.03231929508301837,
+      "initial_longitudinal": -0.019335448741912842,
+      "initial_steering": 0.00271761417388916
+    },
+    {
+      "instance_id": "exiD:recorded:54:786:27521",
+      "recording_id": 54,
+      "task": "exit",
+      "ade_1_5s_m": 0.2446804921904964,
+      "initial_longitudinal": 0.005237221717834473,
+      "initial_steering": 0.007595658302307129
+    },
+    {
+      "instance_id": "exiD:recorded:54:844:29311",
+      "recording_id": 54,
+      "task": "free_mainline",
+      "ade_1_5s_m": 0.28260836962443286,
+      "initial_longitudinal": 0.05535423755645752,
+      "initial_steering": -0.005848288536071777
+    },
+    {
+      "instance_id": "exiD:recorded:54:1003:34783",
+      "recording_id": 54,
+      "task": "exit",
+      "ade_1_5s_m": 0.046188287458586164,
+      "initial_longitudinal": 0.035463571548461914,
+      "initial_steering": -3.516674041748047e-05
+    },
+    {
+      "instance_id": "exiD:recorded:54:1191:41502",
+      "recording_id": 54,
+      "task": "merge",
+      "ade_1_5s_m": 0.1618910402858595,
+      "initial_longitudinal": -0.0062032341957092285,
+      "initial_steering": -0.0022805333137512207
+    },
+    {
+      "instance_id": "exiD:recorded:63:227:1839",
+      "recording_id": 63,
+      "task": "curved_onramp",
+      "ade_1_5s_m": 0.07395143289551621,
+      "initial_longitudinal": 0.03233647346496582,
+      "initial_steering": -0.007125139236450195
+    },
+    {
+      "instance_id": "exiD:recorded:63:337:2849",
+      "recording_id": 63,
+      "task": "curved_onramp",
+      "ade_1_5s_m": 0.23835994073947803,
+      "initial_longitudinal": 0.024457454681396484,
+      "initial_steering": 0.0007191896438598633
+    },
+    {
+      "instance_id": "exiD:recorded:63:441:3963",
+      "recording_id": 63,
+      "task": "merge",
+      "ade_1_5s_m": 0.15518004677781497,
+      "initial_longitudinal": -0.010980963706970215,
+      "initial_steering": -0.0037369728088378906
+    },
+    {
+      "instance_id": "exiD:recorded:63:508:4624",
+      "recording_id": 63,
+      "task": "merge",
+      "ade_1_5s_m": 0.24803770565416572,
+      "initial_longitudinal": 0.04069161415100098,
+      "initial_steering": 0.0006250143051147461
+    },
+    {
+      "instance_id": "exiD:recorded:63:662:5923",
+      "recording_id": 63,
+      "task": "curved_onramp",
+      "ade_1_5s_m": 0.30877990127820837,
+      "initial_longitudinal": 0.01845407485961914,
+      "initial_steering": -0.00170212984085083
+    },
+    {
+      "instance_id": "exiD:recorded:63:971:8758",
+      "recording_id": 63,
+      "task": "curved_onramp",
+      "ade_1_5s_m": 0.132845860882237,
+      "initial_longitudinal": 0.008226275444030762,
+      "initial_steering": -0.002208709716796875
+    },
+    {
+      "instance_id": "exiD:recorded:63:1018:9248",
+      "recording_id": 63,
+      "task": "curved_onramp",
+      "ade_1_5s_m": 0.1578638321976472,
+      "initial_longitudinal": 0.03501009941101074,
+      "initial_steering": 0.00022971630096435547
+    },
+    {
+      "instance_id": "exiD:recorded:63:1133:10380",
+      "recording_id": 63,
+      "task": "exit",
+      "ade_1_5s_m": 0.0489509284485859,
+      "initial_longitudinal": 0.017523884773254395,
+      "initial_steering": 0.0008450746536254883
+    },
+    {
+      "instance_id": "exiD:recorded:63:1136:10426",
+      "recording_id": 63,
+      "task": "exit",
+      "ade_1_5s_m": 0.04441055197863438,
+      "initial_longitudinal": 0.014402151107788086,
+      "initial_steering": 0.0008454322814941406
+    },
+    {
+      "instance_id": "exiD:recorded:63:1293:12264",
+      "recording_id": 63,
+      "task": "exit",
+      "ade_1_5s_m": 0.06934523825721213,
+      "initial_longitudinal": -0.04647797346115112,
+      "initial_steering": 0.0021404027938842773
+    },
+    {
+      "instance_id": "exiD:recorded:63:1379:13049",
+      "recording_id": 63,
+      "task": "free_mainline",
+      "ade_1_5s_m": 0.059456565796225776,
+      "initial_longitudinal": 0.01916646957397461,
+      "initial_steering": -0.0007973313331604004
+    },
+    {
+      "instance_id": "exiD:recorded:63:1401:13213",
+      "recording_id": 63,
+      "task": "free_mainline",
+      "ade_1_5s_m": 0.6496277782584786,
+      "initial_longitudinal": 0.0026378631591796875,
+      "initial_steering": 0.006411552429199219
+    },
+    {
+      "instance_id": "exiD:recorded:63:1546:14597",
+      "recording_id": 63,
+      "task": "exit",
+      "ade_1_5s_m": 0.14228820467370337,
+      "initial_longitudinal": -0.05069833993911743,
+      "initial_steering": -0.0005922913551330566
+    },
+    {
+      "instance_id": "exiD:recorded:63:1615:15105",
+      "recording_id": 63,
+      "task": "merge",
+      "ade_1_5s_m": 0.16611339814399181,
+      "initial_longitudinal": 0.032956600189208984,
+      "initial_steering": -0.004767775535583496
+    },
+    {
+      "instance_id": "exiD:recorded:63:1729:16107",
+      "recording_id": 63,
+      "task": "exit",
+      "ade_1_5s_m": 0.06773894745672991,
+      "initial_longitudinal": -0.011317014694213867,
+      "initial_steering": -0.0012552142143249512
+    },
+    {
+      "instance_id": "exiD:recorded:63:1781:16871",
+      "recording_id": 63,
+      "task": "free_mainline",
+      "ade_1_5s_m": 0.06346006474769376,
+      "initial_longitudinal": 0.0012077093124389648,
+      "initial_steering": 0.0002613067626953125
+    },
+    {
+      "instance_id": "exiD:recorded:64:102:792",
+      "recording_id": 64,
+      "task": "merge",
+      "ade_1_5s_m": 0.1830719587080802,
+      "initial_longitudinal": 0.013668417930603027,
+      "initial_steering": 0.00031197071075439453
+    },
+    {
+      "instance_id": "exiD:recorded:64:121:1156",
+      "recording_id": 64,
+      "task": "free_mainline",
+      "ade_1_5s_m": 0.09520528547642576,
+      "initial_longitudinal": 0.022919893264770508,
+      "initial_steering": 0.0019664764404296875
+    },
+    {
+      "instance_id": "exiD:recorded:74:137:3102",
+      "recording_id": 74,
+      "task": "free_mainline",
+      "ade_1_5s_m": 0.11738539034067545,
+      "initial_longitudinal": 0.006251811981201172,
+      "initial_steering": -0.0017619132995605469
+    },
+    {
+      "instance_id": "exiD:recorded:74:147:3451",
+      "recording_id": 74,
+      "task": "merge",
+      "ade_1_5s_m": 0.21263125581923106,
+      "initial_longitudinal": -0.004174649715423584,
+      "initial_steering": 0.0011214017868041992
+    },
+    {
+      "instance_id": "exiD:recorded:74:188:4201",
+      "recording_id": 74,
+      "task": "exit",
+      "ade_1_5s_m": 0.13076503179394383,
+      "initial_longitudinal": -0.0014788508415222168,
+      "initial_steering": -0.0021905899047851562
+    },
+    {
+      "instance_id": "exiD:recorded:74:347:8334",
+      "recording_id": 74,
+      "task": "exit",
+      "ade_1_5s_m": 0.5933887155366454,
+      "initial_longitudinal": -0.0284501314163208,
+      "initial_steering": 0.0017619132995605469
+    },
+    {
+      "instance_id": "exiD:recorded:74:367:8836",
+      "recording_id": 74,
+      "task": "curved_onramp",
+      "ade_1_5s_m": 0.3852358096202236,
+      "initial_longitudinal": 0.08066511154174805,
+      "initial_steering": -0.026633501052856445
+    },
+    {
+      "instance_id": "exiD:recorded:74:475:11370",
+      "recording_id": 74,
+      "task": "free_mainline",
+      "ade_1_5s_m": 0.19001415093155874,
+      "initial_longitudinal": -0.005899667739868164,
+      "initial_steering": -0.0012307167053222656
+    },
+    {
+      "instance_id": "exiD:recorded:74:520:12430",
+      "recording_id": 74,
+      "task": "free_mainline",
+      "ade_1_5s_m": 0.12895165979625905,
+      "initial_longitudinal": 0.015417218208312988,
+      "initial_steering": 0.004240751266479492
+    },
+    {
+      "instance_id": "exiD:recorded:74:601:14073",
+      "recording_id": 74,
+      "task": "exit",
+      "ade_1_5s_m": 0.053043886984435434,
+      "initial_longitudinal": -0.02530568838119507,
+      "initial_steering": -0.002460300922393799
+    },
+    {
+      "instance_id": "exiD:recorded:74:625:14536",
+      "recording_id": 74,
+      "task": "exit",
+      "ade_1_5s_m": 0.16346597520919762,
+      "initial_longitudinal": -0.012720882892608643,
+      "initial_steering": -0.0006889700889587402
+    },
+    {
+      "instance_id": "exiD:recorded:74:780:19256",
+      "recording_id": 74,
+      "task": "merge",
+      "ade_1_5s_m": 0.2664064858874238,
+      "initial_longitudinal": -0.010121583938598633,
+      "initial_steering": 0.0028749704360961914
+    },
+    {
+      "instance_id": "exiD:recorded:74:827:20369",
+      "recording_id": 74,
+      "task": "curved_onramp",
+      "ade_1_5s_m": 0.3162824306152424,
+      "initial_longitudinal": 0.04949831962585449,
+      "initial_steering": -0.0043607354164123535
+    },
+    {
+      "instance_id": "exiD:recorded:74:875:21408",
+      "recording_id": 74,
+      "task": "free_mainline",
+      "ade_1_5s_m": 0.08818504992798322,
+      "initial_longitudinal": 0.0019447803497314453,
+      "initial_steering": -0.0011462569236755371
+    },
+    {
+      "instance_id": "exiD:recorded:74:909:22580",
+      "recording_id": 74,
+      "task": "curved_onramp",
+      "ade_1_5s_m": 0.18311594074358542,
+      "initial_longitudinal": 0.02667701244354248,
+      "initial_steering": -0.0028249621391296387
+    },
+    {
+      "instance_id": "exiD:recorded:74:918:22957",
+      "recording_id": 74,
+      "task": "merge",
+      "ade_1_5s_m": 0.3278850048805283,
+      "initial_longitudinal": 0.01675105094909668,
+      "initial_steering": 0.0030013322830200195
+    },
+    {
+      "instance_id": "exiD:recorded:74:933:23221",
+      "recording_id": 74,
+      "task": "merge",
+      "ade_1_5s_m": 0.596016745381641,
+      "initial_longitudinal": 0.05210220813751221,
+      "initial_steering": -0.0034015774726867676
+    },
+    {
+      "instance_id": "exiD:recorded:74:1029:25740",
+      "recording_id": 74,
+      "task": "curved_onramp",
+      "ade_1_5s_m": 0.2663257478929747,
+      "initial_longitudinal": 0.07369613647460938,
+      "initial_steering": -0.023422956466674805
+    },
+    {
+      "instance_id": "exiD:recorded:74:1102:27311",
+      "recording_id": 74,
+      "task": "exit",
+      "ade_1_5s_m": 0.42636644423678793,
+      "initial_longitudinal": -0.03681790828704834,
+      "initial_steering": 0.004551291465759277
+    },
+    {
+      "instance_id": "exiD:recorded:81:201:4444",
+      "recording_id": 81,
+      "task": "curved_onramp",
+      "ade_1_5s_m": 0.38531889816678355,
+      "initial_longitudinal": 0.01580369472503662,
+      "initial_steering": 0.018400192260742188
+    },
+    {
+      "instance_id": "exiD:recorded:89:99:2092",
+      "recording_id": 89,
+      "task": "curved_onramp",
+      "ade_1_5s_m": 0.20767788913614846,
+      "initial_longitudinal": 0.024785757064819336,
+      "initial_steering": 0.00552821159362793
+    },
+    {
+      "instance_id": "exiD:recorded:89:114:2652",
+      "recording_id": 89,
+      "task": "free_mainline",
+      "ade_1_5s_m": 0.3406640848218707,
+      "initial_longitudinal": -0.011132955551147461,
+      "initial_steering": -0.0001971721649169922
+    },
+    {
+      "instance_id": "exiD:recorded:89:139:3395",
+      "recording_id": 89,
+      "task": "merge",
+      "ade_1_5s_m": 0.37071081925561333,
+      "initial_longitudinal": 0.02706778049468994,
+      "initial_steering": 0.0015746355056762695
+    },
+    {
+      "instance_id": "exiD:recorded:89:161:3566",
+      "recording_id": 89,
+      "task": "merge",
+      "ade_1_5s_m": 0.2586107748697323,
+      "initial_longitudinal": 0.02655923366546631,
+      "initial_steering": 0.002450108528137207
+    },
+    {
+      "instance_id": "exiD:recorded:89:167:3703",
+      "recording_id": 89,
+      "task": "free_mainline",
+      "ade_1_5s_m": 0.3196975418492039,
+      "initial_longitudinal": -0.0043378472328186035,
+      "initial_steering": 0.001611471176147461
+    },
+    {
+      "instance_id": "exiD:recorded:89:171:3926",
+      "recording_id": 89,
+      "task": "free_mainline",
+      "ade_1_5s_m": 0.22009397969488878,
+      "initial_longitudinal": 0.006820321083068848,
+      "initial_steering": 0.0006521940231323242
+    },
+    {
+      "instance_id": "exiD:recorded:89:194:4479",
+      "recording_id": 89,
+      "task": "free_mainline",
+      "ade_1_5s_m": 0.3230738975796161,
+      "initial_longitudinal": 0.0008862018585205078,
+      "initial_steering": -6.246566772460938e-05
+    },
+    {
+      "instance_id": "exiD:recorded:89:422:10262",
+      "recording_id": 89,
+      "task": "merge",
+      "ade_1_5s_m": 0.10208621963186,
+      "initial_longitudinal": 0.0001360177993774414,
+      "initial_steering": 0.003356337547302246
+    },
+    {
+      "instance_id": "exiD:recorded:89:503:12164",
+      "recording_id": 89,
+      "task": "merge",
+      "ade_1_5s_m": 0.4329925632926981,
+      "initial_longitudinal": 0.0024319887161254883,
+      "initial_steering": 0.0032917261123657227
+    },
+    {
+      "instance_id": "exiD:recorded:89:520:12467",
+      "recording_id": 89,
+      "task": "curved_onramp",
+      "ade_1_5s_m": 0.19455152917670668,
+      "initial_longitudinal": 0.011888623237609863,
+      "initial_steering": -0.004865765571594238
+    },
+    {
+      "instance_id": "exiD:recorded:89:525:12511",
+      "recording_id": 89,
+      "task": "curved_onramp",
+      "ade_1_5s_m": 0.07678933603401493,
+      "initial_longitudinal": 0.01481616497039795,
+      "initial_steering": 0.00018656253814697266
+    }
+  ],
+  "inference_calls_per_window": 1,
+  "source_sha256": "7088aab83ea9a4c0424ad0b5f65ed82776cc3b2df332b4a74b4743bbfd7a48b7"
+}

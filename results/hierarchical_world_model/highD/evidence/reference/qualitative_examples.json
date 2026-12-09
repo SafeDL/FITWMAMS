@@ -1,0 +1,33 @@
+{
+  "selection": "All four strictly fully observed source maneuvers",
+  "examples": [
+    {
+      "event_id": "lane_04_812_19080",
+      "row": 2960,
+      "final_lateral_error_m": -0.0045635998249053955,
+      "final_lateral_velocity_mps": -0.2380990982055664,
+      "logged_final_lateral_velocity_mps": -0.0
+    },
+    {
+      "event_id": "lane_11_144_1155",
+      "row": 7840,
+      "final_lateral_error_m": 0.0007941722869873047,
+      "final_lateral_velocity_mps": -0.007958722300827503,
+      "logged_final_lateral_velocity_mps": -0.03999999910593033
+    },
+    {
+      "event_id": "lane_42_769_7905",
+      "row": 66742,
+      "final_lateral_error_m": -0.03800392150878906,
+      "final_lateral_velocity_mps": 0.035735078155994415,
+      "logged_final_lateral_velocity_mps": 0.20000000298023224
+    },
+    {
+      "event_id": "lane_42_2375_26195",
+      "row": 68042,
+      "final_lateral_error_m": -0.0026250621303915977,
+      "final_lateral_velocity_mps": 0.014255967922508717,
+      "logged_final_lateral_velocity_mps": -0.1599999964237213
+    }
+  ]
+}

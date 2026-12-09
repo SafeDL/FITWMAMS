@@ -1,0 +1,17 @@
+event_id,actor,time_s,x_m,y_m,length_m,width_m,role
+nat_04_000417_009582_actor_2_braking_existing,0,1.0,0.0,0.0,8.79,2.32,ego
+nat_04_000417_009582_actor_2_braking_existing,1,1.0,59.457237,0.2591842,16.98,2.5,other
+nat_04_000417_009582_actor_2_braking_existing,2,1.0,-26.657396,0.20228101,5.46,2.12,target
+nat_04_000417_009582_actor_2_braking_existing,4,1.0,-23.65453,4.0404825,3.84,1.82,other
+nat_04_000417_009582_actor_2_braking_existing,5,1.0,11.882856,-3.5651176,4.35,2.02,other
+nat_04_000417_009582_actor_2_braking_existing,6,1.0,-17.822485,-4.0840516,5.66,2.32,other
+nat_04_000058_001259_actor_6_cut_in_existing,0,1.0,0.0,0.0,12.03,2.43,ego
+nat_04_000058_001259_actor_6_cut_in_existing,1,1.0,41.89644,-0.09870794,4.95,2.12,other
+nat_04_000058_001259_actor_6_cut_in_existing,5,1.0,23.257675,-3.8143618,16.88,2.5,other
+nat_04_000058_001259_actor_6_cut_in_existing,6,1.0,-34.585777,-3.823907,4.55,1.92,target
+nat_08_000305_005210_actor_4_cut_in_closing_cut_in,0,1.0,0.0,0.0,4.45,1.82,ego
+nat_08_000305_005210_actor_4_cut_in_closing_cut_in,1,1.0,23.598183,0.24865182,8.59,2.63,other
+nat_08_000305_005210_actor_4_cut_in_closing_cut_in,2,1.0,-141.68762,-0.06438366,6.06,2.32,other
+nat_08_000305_005210_actor_4_cut_in_closing_cut_in,4,1.0,-25.508919,3.6738422,4.45,1.92,target
+nat_08_000305_005210_actor_4_cut_in_closing_cut_in,5,1.0,10.911888,-3.6621394,17.18,2.5,other
+nat_08_000305_005210_actor_4_cut_in_closing_cut_in,6,1.0,-50.050247,-3.8122723,16.27,2.5,other

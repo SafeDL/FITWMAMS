@@ -1,0 +1,7 @@
+panel,candidate,reference,safe_reference_instances,safe_reference_median_delta_m
+tail_generated,carl_guided_tail,official,4907,-3.961227416992188
+tail_generated,carl_adaptive_expanded_tail,official,4907,-2.4903717041015625
+tail_generated,carl_adaptive_matched_tail,official,4907,-3.600326538085937
+natural_generated,carl_guided_tail,official,4947,-1.6020965576171875
+natural_generated,carl_adaptive_expanded_tail,official,4947,-0.5379791259765625
+natural_generated,carl_adaptive_matched_tail,official,4947,-0.972991943359375

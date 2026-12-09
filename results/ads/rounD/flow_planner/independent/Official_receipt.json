@@ -1,0 +1,8 @@
+{
+  "execution_sha256": "9b22f128994a03f4ca09c9af74fcb6408a8127f6bc6f9919192a638f5ebd308f",
+  "outcomes_sha256": {
+    "natural": "5adfe655918ad796b258aa48de9aa22e4205d27276dcd0707045bcf2d2d8b711",
+    "recorded": "ac1cf94d6aa6ef1bca3a9dfcfcf32a70a980f664e616ebe4ea293a84b15dabcc",
+    "tail": "5791c1af01a0ba91fd6335bc516b35391847b7596937871832b827d124baa030"
+  }
+}

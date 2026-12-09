@@ -1,0 +1,65 @@
+{
+  "dataset": "inD",
+  "role": "decoder selection",
+  "checkpoint_sha256": "a3e223b3738008ca3c9a327e717996ce0576d6e26158836d8959c5b0cbba03da",
+  "window_manifest_sha256": "6544d09862d7b045f13c29db0a89c6fe20c93d5af22a599aa931bae2d9b10553",
+  "val_recordings": [
+    6,
+    8,
+    15,
+    20,
+    28,
+    32
+  ],
+  "windows": 384,
+  "max_windows_per_recording": 64,
+  "seed": 20260926,
+  "residual_draws_per_window": 8,
+  "device": "cuda",
+  "pairs_sha256": "a034cffe05454f05f743472c06e970a97a6780dbb3eaf9ebde9210f63d870530",
+  "selected": {
+    "scale": 0.5,
+    "map_fallback": false,
+    "arm": "residual_zero_latent",
+    "windows": 384,
+    "recordings": 6,
+    "ade_m": 0.19039486164094782,
+    "fde_m": 0.11185452766305319,
+    "heading_mae_rad": 0.058335804070087226,
+    "tracking_window_on_road": 0.7239583333333334
+  },
+  "decoder": {
+    "control": {
+      "position_gain": 2.0,
+      "speed_gain": 3.5,
+      "lookahead_s": 0.3,
+      "accel_limit": 4.0,
+      "brake_limit": 7.0,
+      "steering_limit": 0.68,
+      "boundary_horizon_s": 0.58
+    },
+    "speed_limit": 26.163230895996094,
+    "scale": 0.5,
+    "mode": "residual_zero_latent",
+    "map_fallback": false
+  },
+  "scales": [
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "tracking": {
+    "control": {
+      "position_gain": 2.0,
+      "speed_gain": 3.5,
+      "lookahead_s": 0.3,
+      "accel_limit": 4.0,
+      "brake_limit": 7.0,
+      "steering_limit": 0.68,
+      "boundary_horizon_s": 0.58
+    },
+    "speed_limit": 26.163230895996094
+  },
+  "pchip_tracking_window_on_road": 0.7213541666666666
+}

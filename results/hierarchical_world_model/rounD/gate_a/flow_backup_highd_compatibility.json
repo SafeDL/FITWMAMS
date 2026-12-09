@@ -1,0 +1,75 @@
+{
+  "world_config_sha256": "9ecd08517e04a3a80db19ad075528a679c711d8d8411cd121b4a61c0410db50f",
+  "cases": [
+    {
+      "instance_id": "0009dcc2cabb320428f1ca1cfc53c49a1c23224ed7ffff873ddd32b5c90e5a25",
+      "reference_instance_sha256": "12aa55011f1caa1b289244874edf2f68666d9c0c12aaec9e22cfd559e147eb14",
+      "same_causal_input": true,
+      "same_forecast": true,
+      "highway_steps": 5
+    },
+    {
+      "instance_id": "00167cb8ef5c0b108d1cb30503a4a7e25e8a299f0fa79826c196eff0bb1acc48",
+      "reference_instance_sha256": "0f970857922ae535e50d23153f39c149f70fb7d658c4b4bdfc68240d8b02e65a",
+      "same_causal_input": true,
+      "same_forecast": true,
+      "highway_steps": 5
+    },
+    {
+      "instance_id": "001b0e9a2ec34f7163b7a133cb9c6405c29c13dc432ca75dada6ec93f7950c70",
+      "reference_instance_sha256": "05a10570df77c4e51e80ace42f03b11230bf27396003b20e1893018e900b7abb",
+      "same_causal_input": true,
+      "same_forecast": true,
+      "highway_steps": 5
+    },
+    {
+      "instance_id": "001ea0e786e0af983c44e10a9940ddc65557b154abdc3efbc99a11c8c26179a8",
+      "reference_instance_sha256": "fedfb6c329994217af8393fb545f946417f0e56960b2b5f55a05ec97a42a10fb",
+      "same_causal_input": true,
+      "same_forecast": true,
+      "highway_steps": 5
+    },
+    {
+      "instance_id": "00260a88e259a694405cd6e9ab3e1d70046eda571b6dc9cd3c85a5f682a17d16",
+      "reference_instance_sha256": "431521b2f29a34e9c51d00a7e2dbf400c507f6369e091e278325cb08715ed272",
+      "same_causal_input": true,
+      "same_forecast": true,
+      "highway_steps": 5
+    },
+    {
+      "instance_id": "0028b3f069bda8a200a9d3b0b439bb0a978e3da9a48837c94bf741bd091d85bb",
+      "reference_instance_sha256": "dddcec0f59e8295cf6dd8311e207b0febcd14cdf01d3f9942173704f4bdd1621",
+      "same_causal_input": true,
+      "same_forecast": true,
+      "highway_steps": 5
+    },
+    {
+      "instance_id": "00380abda46b6416f08c26543a8e676f68f67410ad80de2c2912fa2a3eaa90a7",
+      "reference_instance_sha256": "6a8326d8c1356ad4b7fa9e3f273a0abfcddd69f6ffd913067251146ad35645a5",
+      "same_causal_input": true,
+      "same_forecast": true,
+      "highway_steps": 5
+    },
+    {
+      "instance_id": "004dc5aec60217a72548f5aa1bf332537b3170dfe943ba1bf0c65d9f2ddc6545",
+      "reference_instance_sha256": "f7b1aafff69a993e4e42ad6c4164962aa57e6aa22545936d93765aabcba830f0",
+      "same_causal_input": true,
+      "same_forecast": true,
+      "highway_steps": 5
+    }
+  ],
+  "source": {
+    "source": "https://github.com/DiffusionAD/Flow-Planner",
+    "source_commit": "366df7654d7b7fa77f9d2577279da63127c6d2f8",
+    "source_license": "MIT",
+    "source_license_sha256": "2ffc0c8c141283936b1811d8b882f3c55831d98dbce0a449b3537d709885cf73",
+    "weights_url": "https://huggingface.co/ttwhy/flow-planner/resolve/b627934a8db3021892afd13f5278ba0149532efc/model.pth",
+    "weights_sha256": "9231b4c02968c9e42dd2881ad3e7dd4bd362796f7b2c0158e0458c4ab3bde88e",
+    "config_sha256": "2914c4f174e7fba8baf9ee7d42300c640a285f9d6fa13d36b78f0a3cbb9a03fe",
+    "weights_license": "MIT",
+    "dataset_defaults_sha256": "d37f278a82e0e1f35b099e7e564e85d9aa499d498c0881445fd9cbf344468c49"
+  },
+  "adapter_sha256": "81585b256ddf15ce5448f2b934ad66d0bfd66ff9058342f329b6f29a4c0fddd0",
+  "runtime": "2.6.0+cu124",
+  "road_conflict_forecast": null
+}

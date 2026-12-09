@@ -1,0 +1,60 @@
+{
+  "seed": 20260926,
+  "methods": [
+    "random",
+    "ttc",
+    "peak",
+    "envelope_evt"
+  ],
+  "target_events_per_method": 200,
+  "rollouts_per_event": 4,
+  "source_split": "test",
+  "recordings": [
+    4,
+    8,
+    10,
+    11,
+    17,
+    21,
+    22,
+    42,
+    49
+  ],
+  "evt_threshold_from_non_test_recordings": 0.5315836071968079,
+  "selection": {
+    "random": "Seeded event permutation; first representative per interaction group",
+    "ttc": "Ascending minimum front TTC over the same logged 150-frame window; event ID breaks ties",
+    "peak": "Descending peak_instant_risk; event ID breaks ties",
+    "envelope_evt": "R > independent-fit u; descending peak-plus-exposure event_risk"
+  },
+  "ttc": "Positive front bumper gap / closing speed >0.05 m/s; lateral footprint overlap; absent/nonclosing actors contribute infinity",
+  "deduplication": "One ranked representative per canonical interaction_group, before physical qualification; identical rule for all methods",
+  "physical_admission": "Unmodified source initial geometry; all four fixed Diffusion/nominal-tracking draws must pass the same frozen reference_qualification; no ADS outcome used",
+  "budget": "Scan each ordered list to the same accepted event budget; cap at200; reduce all methods to available qualified tail count before any ADS execution",
+  "conditioning": "Measured M,C0,K,D, source road and actual25-frame history; ego future omitted; Flow inference not used",
+  "randomness": "Four draws keyed by source event identity; overlapping selections reuse exactly the same generated inputs and ADS execution",
+  "outcome": "At least one ego collision or offroad in the four rollouts; all qualified executions retained, including failures and background incidents",
+  "interval": "95% recording cluster percentile bootstrap; independent unit recording, source event is nested; paired recording resampling for contrasts",
+  "policy": "/home/hp/FITWMAMS/ads/diffusion_planner/artifacts/model.pth",
+  "policy_sha256": "7a441df91ebe1c912d8262010c40486da24f425f757e2b4228072e251ab67d45",
+  "assets": {
+    "flow_checkpoint": "7fb8c5f03d1383a127cf8b08214e56d8702257fec57bc9b03ced7157e1a51586",
+    "diffusion_checkpoint": "7239fac05e6484746cb4a789d6e1eb55458a8cf8ca1a5a6dcea1d48a47ef388c",
+    "diffusion_contract": "baf194f3f21f2602d9fe0ea350932559b1fc69bef10d880cc345e06652e7e59c",
+    "world_config": "17d70606a7772eaa368204e29685be00e788c304868b53359f1c187e4c55d4e9",
+    "world_selection": "a223fbff88567d44f45efca1b6dac423954809c8f5c2dfb1a8b33cf2a0d9ab7f",
+    "driver_model": "2488e3d6dae615861dc5e15ec216437cbe68f1689ff856deeaaf3216f11ac75e",
+    "lane_model": "9305f29a2af57f2fa492e0dcc1e78f491ba24b2829aabb07619c2a2f5f6b6f7f",
+    "interaction_errors": "40d47392e7b8d5401570554a13f88c70332d214afc1b5c6262fa59e9b995335d",
+    "evt_model": "fba21455a71703a225109d6a1d6ba5fa7630c88cc48c3f80948cc73b126f436c",
+    "generation_contract": "fb4c187023be5c7241009c1588007ff2f29fdeddd5a131d9406361752926716a",
+    "world_implementation": "86ec8bc056a38c74725d5355da9ad43c3947498c214f76134a87c89e25544157",
+    "source_context_contract": "6664adb316754b82cf53408a2368877a58087731768bc23d7e362355514b4fc7"
+  },
+  "ddim_steps": 20,
+  "production_models_retrained": false,
+  "source_sha256": "afe073678c0443f7e596e6cdae45b0d82a1ed6ce6f588089e3800c4869165f7e",
+  "analysis_source_sha256": "730d3fb787aa2b0522f7ac0ef4c597ac6733cc6ab0d1264b87237a938d93f23f",
+  "evt_protocol_sha256": "36e1c2754618b990b6cbf4a519cedd8b41918b936550ac4b0366b82c0898efa3",
+  "sequence_manifest_sha256": "0fc9bdb2200b3db1eb1749967f6b05e05223525d037e4318c3af3f0eea0f6397"
+}

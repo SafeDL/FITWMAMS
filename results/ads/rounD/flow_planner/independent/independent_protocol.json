@@ -1,0 +1,41 @@
+{
+  "acceptance": {
+    "fixed_regression": "combined violations and collisions down vs Official",
+    "primary": "combined violations and collisions down vs both baselines in both strata",
+    "progress": "natural joint-safe progress point difference >= -0.5 m vs Official (development tolerance)",
+    "report_also": "two-sided exact bounds vs both baselines, offroad and directional regressions"
+  },
+  "arms": [
+    "Official",
+    "Natural-Keep-Only",
+    "Tail-Repaired"
+  ],
+  "block_size": 500,
+  "pairs_per_cohort": 5000,
+  "qualification_uses_ads": false,
+  "recorded_recordings": 4,
+  "recorded_scope": "fixed repeated regression, listed separately from the two fresh generated cohorts",
+  "recorded_windows": 2338,
+  "reserved_counts": {
+    "external": 50572,
+    "physical": 56513,
+    "root": 22988
+  },
+  "reserved_sha256": {
+    "external": "948c2e23010b2bbd88eb8141cd75462b8d12cdb2ffcbc6c7c3e0c14e42b2a164",
+    "physical": "a1be4ea217b3e55fbd2285266ee008eeb368b7190fda22ce509dc3bbb1451ccf",
+    "root": "6f62b06829542cff5f7e8e861f972f5878638c4f8a4f4e6a15c98aa27f2b2995"
+  },
+  "road_conflict_forecast": null,
+  "seed": 20260926,
+  "weights_sha256": {
+    "Natural-Keep-Only": "c2fc82df949418fcbb4542b272c21e208bd9f267c05dde02a111134c54fcd5ac",
+    "Official": "9231b4c02968c9e42dd2881ad3e7dd4bd362796f7b2c0158e0458c4ab3bde88e",
+    "Tail-Repaired": "34425d384ba533e78ed7cd4fc5bea7f554ede47c98db81803171fd13a8125938"
+  },
+  "world_freeze_sha256": {
+    "causal_response_frozen.json": "098040c6b837ff58e706e1d55126229a5e25ca35b1997706a01c9e740cbba8af",
+    "frozen.json": "1b371d102265e17c89bf21551d3b900f160895d3c84b16b3a11ad59c1ae95d79",
+    "interaction_frozen.json": "d175293554e674c40573feb04592055148626d03f7e21f3f33402538624ea670"
+  }
+}

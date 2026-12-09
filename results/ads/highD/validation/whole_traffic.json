@@ -1,0 +1,447 @@
+{
+  "confidence_interval": "IID paired discordance Clopper-Pearson bounds with Bonferroni coverage at least95%; secondary traffic outcomes are reported individually without a family-wide significance claim.",
+  "distributions": {
+    "natural_generated": {
+      "guided": {
+        "common_observed_window": {
+          "any_traffic_collision": {
+            "after": 109,
+            "after_only": 0,
+            "before": 109,
+            "before_only": 0,
+            "difference_after_minus_before": 0.0,
+            "difference_ci95": [
+              -0.0008760213959560444,
+              0.0008760213959560444
+            ],
+            "rate_after": 0.0218,
+            "rate_before": 0.0218
+          },
+          "any_traffic_offroad": {
+            "after": 0,
+            "after_only": 0,
+            "before": 0,
+            "before_only": 0,
+            "difference_after_minus_before": 0.0,
+            "difference_ci95": [
+              -0.0008760213959560444,
+              0.0008760213959560444
+            ],
+            "rate_after": 0.0,
+            "rate_before": 0.0
+          },
+          "background_crash_with_ego_uncrashed": {
+            "after": 0,
+            "after_only": 0,
+            "before": 0,
+            "before_only": 0,
+            "difference_after_minus_before": 0.0,
+            "difference_ci95": [
+              -0.0008760213959560444,
+              0.0008760213959560444
+            ],
+            "rate_after": 0.0,
+            "rate_before": 0.0
+          },
+          "background_offroad": {
+            "after": 0,
+            "after_only": 0,
+            "before": 0,
+            "before_only": 0,
+            "difference_after_minus_before": 0.0,
+            "difference_ci95": [
+              -0.0008760213959560444,
+              0.0008760213959560444
+            ],
+            "rate_after": 0.0,
+            "rate_before": 0.0
+          },
+          "background_pair_contact": {
+            "after": 0,
+            "after_only": 0,
+            "before": 0,
+            "before_only": 0,
+            "difference_after_minus_before": 0.0,
+            "difference_ci95": [
+              -0.0008760213959560444,
+              0.0008760213959560444
+            ],
+            "rate_after": 0.0,
+            "rate_before": 0.0
+          },
+          "ego_collision": {
+            "after": 109,
+            "after_only": 0,
+            "before": 109,
+            "before_only": 0,
+            "difference_after_minus_before": 0.0,
+            "difference_ci95": [
+              -0.0008760213959560444,
+              0.0008760213959560444
+            ],
+            "rate_after": 0.0218,
+            "rate_before": 0.0218
+          },
+          "ego_offroad": {
+            "after": 0,
+            "after_only": 0,
+            "before": 0,
+            "before_only": 0,
+            "difference_after_minus_before": 0.0,
+            "difference_ci95": [
+              -0.0008760213959560444,
+              0.0008760213959560444
+            ],
+            "rate_after": 0.0,
+            "rate_before": 0.0
+          }
+        },
+        "instances": 5000,
+        "mean_common_observed_s": 5.922576,
+        "mean_observed_s_after": 5.922576,
+        "mean_observed_s_before": 5.922576,
+        "whole_observed_window": {
+          "any_traffic_collision": {
+            "after": 109,
+            "after_only": 0,
+            "before": 109,
+            "before_only": 0,
+            "difference_after_minus_before": 0.0,
+            "difference_ci95": [
+              -0.0008760213959560444,
+              0.0008760213959560444
+            ],
+            "rate_after": 0.0218,
+            "rate_before": 0.0218
+          },
+          "any_traffic_offroad": {
+            "after": 0,
+            "after_only": 0,
+            "before": 0,
+            "before_only": 0,
+            "difference_after_minus_before": 0.0,
+            "difference_ci95": [
+              -0.0008760213959560444,
+              0.0008760213959560444
+            ],
+            "rate_after": 0.0,
+            "rate_before": 0.0
+          },
+          "background_crash_with_ego_uncrashed": {
+            "after": 0,
+            "after_only": 0,
+            "before": 0,
+            "before_only": 0,
+            "difference_after_minus_before": 0.0,
+            "difference_ci95": [
+              -0.0008760213959560444,
+              0.0008760213959560444
+            ],
+            "rate_after": 0.0,
+            "rate_before": 0.0
+          },
+          "background_offroad": {
+            "after": 0,
+            "after_only": 0,
+            "before": 0,
+            "before_only": 0,
+            "difference_after_minus_before": 0.0,
+            "difference_ci95": [
+              -0.0008760213959560444,
+              0.0008760213959560444
+            ],
+            "rate_after": 0.0,
+            "rate_before": 0.0
+          },
+          "background_pair_contact": {
+            "after": 0,
+            "after_only": 0,
+            "before": 0,
+            "before_only": 0,
+            "difference_after_minus_before": 0.0,
+            "difference_ci95": [
+              -0.0008760213959560444,
+              0.0008760213959560444
+            ],
+            "rate_after": 0.0,
+            "rate_before": 0.0
+          },
+          "ego_collision": {
+            "after": 109,
+            "after_only": 0,
+            "before": 109,
+            "before_only": 0,
+            "difference_after_minus_before": 0.0,
+            "difference_ci95": [
+              -0.0008760213959560444,
+              0.0008760213959560444
+            ],
+            "rate_after": 0.0218,
+            "rate_before": 0.0218
+          },
+          "ego_offroad": {
+            "after": 0,
+            "after_only": 0,
+            "before": 0,
+            "before_only": 0,
+            "difference_after_minus_before": 0.0,
+            "difference_ci95": [
+              -0.0008760213959560444,
+              0.0008760213959560444
+            ],
+            "rate_after": 0.0,
+            "rate_before": 0.0
+          }
+        }
+      }
+    },
+    "tail_generated": {
+      "guided": {
+        "common_observed_window": {
+          "any_traffic_collision": {
+            "after": 136,
+            "after_only": 0,
+            "before": 136,
+            "before_only": 0,
+            "difference_after_minus_before": 0.0,
+            "difference_ci95": [
+              -0.0008760213959560444,
+              0.0008760213959560444
+            ],
+            "rate_after": 0.0272,
+            "rate_before": 0.0272
+          },
+          "any_traffic_offroad": {
+            "after": 2,
+            "after_only": 0,
+            "before": 2,
+            "before_only": 0,
+            "difference_after_minus_before": 0.0,
+            "difference_ci95": [
+              -0.0008760213959560444,
+              0.0008760213959560444
+            ],
+            "rate_after": 0.0004,
+            "rate_before": 0.0004
+          },
+          "background_crash_with_ego_uncrashed": {
+            "after": 0,
+            "after_only": 0,
+            "before": 0,
+            "before_only": 0,
+            "difference_after_minus_before": 0.0,
+            "difference_ci95": [
+              -0.0008760213959560444,
+              0.0008760213959560444
+            ],
+            "rate_after": 0.0,
+            "rate_before": 0.0
+          },
+          "background_offroad": {
+            "after": 0,
+            "after_only": 0,
+            "before": 0,
+            "before_only": 0,
+            "difference_after_minus_before": 0.0,
+            "difference_ci95": [
+              -0.0008760213959560444,
+              0.0008760213959560444
+            ],
+            "rate_after": 0.0,
+            "rate_before": 0.0
+          },
+          "background_pair_contact": {
+            "after": 0,
+            "after_only": 0,
+            "before": 0,
+            "before_only": 0,
+            "difference_after_minus_before": 0.0,
+            "difference_ci95": [
+              -0.0008760213959560444,
+              0.0008760213959560444
+            ],
+            "rate_after": 0.0,
+            "rate_before": 0.0
+          },
+          "ego_collision": {
+            "after": 136,
+            "after_only": 0,
+            "before": 136,
+            "before_only": 0,
+            "difference_after_minus_before": 0.0,
+            "difference_ci95": [
+              -0.0008760213959560444,
+              0.0008760213959560444
+            ],
+            "rate_after": 0.0272,
+            "rate_before": 0.0272
+          },
+          "ego_offroad": {
+            "after": 2,
+            "after_only": 0,
+            "before": 2,
+            "before_only": 0,
+            "difference_after_minus_before": 0.0,
+            "difference_ci95": [
+              -0.0008760213959560444,
+              0.0008760213959560444
+            ],
+            "rate_after": 0.0004,
+            "rate_before": 0.0004
+          }
+        },
+        "instances": 5000,
+        "mean_common_observed_s": 5.875264,
+        "mean_observed_s_after": 5.875264,
+        "mean_observed_s_before": 5.875264,
+        "whole_observed_window": {
+          "any_traffic_collision": {
+            "after": 136,
+            "after_only": 0,
+            "before": 136,
+            "before_only": 0,
+            "difference_after_minus_before": 0.0,
+            "difference_ci95": [
+              -0.0008760213959560444,
+              0.0008760213959560444
+            ],
+            "rate_after": 0.0272,
+            "rate_before": 0.0272
+          },
+          "any_traffic_offroad": {
+            "after": 2,
+            "after_only": 0,
+            "before": 2,
+            "before_only": 0,
+            "difference_after_minus_before": 0.0,
+            "difference_ci95": [
+              -0.0008760213959560444,
+              0.0008760213959560444
+            ],
+            "rate_after": 0.0004,
+            "rate_before": 0.0004
+          },
+          "background_crash_with_ego_uncrashed": {
+            "after": 0,
+            "after_only": 0,
+            "before": 0,
+            "before_only": 0,
+            "difference_after_minus_before": 0.0,
+            "difference_ci95": [
+              -0.0008760213959560444,
+              0.0008760213959560444
+            ],
+            "rate_after": 0.0,
+            "rate_before": 0.0
+          },
+          "background_offroad": {
+            "after": 0,
+            "after_only": 0,
+            "before": 0,
+            "before_only": 0,
+            "difference_after_minus_before": 0.0,
+            "difference_ci95": [
+              -0.0008760213959560444,
+              0.0008760213959560444
+            ],
+            "rate_after": 0.0,
+            "rate_before": 0.0
+          },
+          "background_pair_contact": {
+            "after": 0,
+            "after_only": 0,
+            "before": 0,
+            "before_only": 0,
+            "difference_after_minus_before": 0.0,
+            "difference_ci95": [
+              -0.0008760213959560444,
+              0.0008760213959560444
+            ],
+            "rate_after": 0.0,
+            "rate_before": 0.0
+          },
+          "ego_collision": {
+            "after": 136,
+            "after_only": 0,
+            "before": 136,
+            "before_only": 0,
+            "difference_after_minus_before": 0.0,
+            "difference_ci95": [
+              -0.0008760213959560444,
+              0.0008760213959560444
+            ],
+            "rate_after": 0.0272,
+            "rate_before": 0.0272
+          },
+          "ego_offroad": {
+            "after": 2,
+            "after_only": 0,
+            "before": 2,
+            "before_only": 0,
+            "difference_after_minus_before": 0.0,
+            "difference_ci95": [
+              -0.0008760213959560444,
+              0.0008760213959560444
+            ],
+            "rate_after": 0.0004,
+            "rate_before": 0.0004
+          }
+        }
+      }
+    }
+  },
+  "event_definition": "Backend-reported crashes, instantaneous collision pairs and road departures. Background pair contacts exclude the ego; background crash flags while ego remains uncrashed also cover scheduled impacts with no simultaneous pair contact. These channels do not assign responsibility.",
+  "final_results_sha256": "ba6e297b5a0cd64b2c2bbeafe02e61b74929f768ac9d28828f8ec934cdb09b34",
+  "freeze_sha256": "474935b4261292eb88a5975395f56783953f173cc418b7506f4c5401a9a144c9",
+  "instances": 10000,
+  "ledger_checks": {
+    "controls/search/usage.sqlite": {
+      "earlier_roots": 5000,
+      "final_root_overlap": 0
+    },
+    "search/usage.sqlite": {
+      "earlier_roots": 1024,
+      "final_root_overlap": 0
+    },
+    "usage.sqlite": {
+      "earlier_roots": 20909,
+      "final_root_overlap": 0
+    }
+  },
+  "new_world_executions": 0,
+  "qualified_generation": {
+    "natural_generated": {
+      "accepted_input_manifest_sha256": "7bb66b92e149e2ba507fb3fc32a104239912d50fd283a4a48081fd83de1c9448",
+      "all_draw_indices_accounted_exactly_once": true,
+      "attempted_prior_draws": 5480,
+      "generation_ledger_sha256": "29092088d670f232bb88e3a23ffad24f29dfbfb2e2551bf560ab682d75372bf9",
+      "qualified_inputs": 5000,
+      "rejected_draws": 480,
+      "rejection_reason_counts_nonexclusive": {
+        "nominal_tracking_npc_overlap": 48,
+        "nominal_tracking_offroad": 8,
+        "reference_acceleration": 4,
+        "reference_offroad": 419,
+        "vehicle footprint cannot fit the generated road": 1
+      }
+    },
+    "tail_generated": {
+      "accepted_input_manifest_sha256": "89285a1354c6c92ff66bf90bdd9f49ce3b2a9942eb3601b711975282632ad54b",
+      "all_draw_indices_accounted_exactly_once": true,
+      "attempted_prior_draws": 6333,
+      "generation_ledger_sha256": "dbb6a5040e0f9f8642116936e3525ad22975ba3b832bfb8801b3be942a723248",
+      "qualified_inputs": 5000,
+      "rejected_draws": 1333,
+      "rejection_reason_counts_nonexclusive": {
+        "nominal_tracking_npc_overlap": 210,
+        "nominal_tracking_offroad": 22,
+        "reference_acceleration": 3,
+        "reference_offroad": 1101
+      }
+    }
+  },
+  "scope": "All frozen paired final generated inputs and complete recorded traffic diagnostics.",
+  "source_sha256": "4216e69f4b28fcbc262dd11793081183c8beabfe58a43e8021636d94f26047db",
+  "state_control_diagnostic_traces_verified": 20000,
+  "window_interpretation": "Whole observed windows may differ because ego failures terminate execution. Common windows end at the earlier termination of each pair; neither view reconstructs unobserved futures or assigns responsibility."
+}

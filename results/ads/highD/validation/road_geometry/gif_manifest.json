@@ -1,0 +1,154 @@
+{
+  "cpu_core_hours": 0.013732789049166666,
+  "files": [
+    {
+      "frames": 11,
+      "id": "rear",
+      "initial_flags_after": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "initial_flags_before": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "new_ego_collision": true,
+      "new_trace_sha256": "d37d3b971388ca948e12470434abd7b7aa38a5ffeed3d7e6b292e59f8eaeb9dc",
+      "original_trace_sha256": "87ad4f3d9c803c20cf9fee562fbf07fd4811a11082a8ff8185c6002ae3d1c16a",
+      "path": "/home/hp/FITWMAMS/figures/ads/native_transfer/validity_retest/visuals/rear.gif",
+      "sha256": "8f6e314a4bc7678d4926f53ec4c1153fe32975f7ea82deb31e1053aa5324fbeb"
+    },
+    {
+      "frames": 75,
+      "id": "initial_npc",
+      "initial_flags_after": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "initial_flags_before": [
+        false,
+        false,
+        true,
+        false
+      ],
+      "new_ego_collision": true,
+      "new_trace_sha256": "f76cfbec20b9f5b00d4f9a2a6f36b5847bab252bd15ab54b4ad2cbe81886c34b",
+      "original_trace_sha256": "be1f13062c0f6cd32ee1452097b09d18b2e4f673c183758ac4beb22522903601",
+      "path": "/home/hp/FITWMAMS/figures/ads/native_transfer/validity_retest/visuals/initial_npc.gif",
+      "sha256": "42a70b995d75791e5ef494b9808efaed7f4555cf32dd76b97cd87e6e805804e6"
+    },
+    {
+      "frames": 75,
+      "id": "initial_npc_other",
+      "initial_flags_after": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "initial_flags_before": [
+        false,
+        false,
+        true,
+        false
+      ],
+      "new_ego_collision": true,
+      "new_trace_sha256": "9fc92484d6e84f7394a892045709f8281555c84c1c109b7b41963f95a42125ec",
+      "original_trace_sha256": "c5db7b85b5617f6ac87798691337918e1d2cd9025574371ce5d2280b4a0a29b4",
+      "path": "/home/hp/FITWMAMS/figures/ads/native_transfer/validity_retest/visuals/initial_npc_other.gif",
+      "sha256": "5e8f7f7c2d59fc366bc2ccab52ecb6b245e25ed0f2eb796bd3b2f4f2b286a078"
+    },
+    {
+      "frames": 44,
+      "id": "lateral",
+      "initial_flags_after": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "initial_flags_before": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "new_ego_collision": true,
+      "new_trace_sha256": "e2d169f5090cb0b4b70dc9c6fc33d2ec0a674183374cfc38d67ddea8773895df",
+      "original_trace_sha256": "65bf35094a2ea4eeedcb604c2b0702eee86160c920d37e0bac725e1d8cb08e2c",
+      "path": "/home/hp/FITWMAMS/figures/ads/native_transfer/validity_retest/visuals/lateral.gif",
+      "sha256": "365a5949a507d509adb84a4c6185283717b0c7127cded4c4f0f88a1e06b17abf"
+    },
+    {
+      "frames": 36,
+      "id": "side_chain",
+      "initial_flags_after": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "initial_flags_before": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "new_ego_collision": true,
+      "new_trace_sha256": "a088fe3609a94a8486e25d3d2702dd6b290c4c26d6026809c7d6b1e2a7d34014",
+      "original_trace_sha256": "ad90801688bce79d78c48252aeb17d0e2dbacb84847a8cbbd87f4b04b7e54b17",
+      "path": "/home/hp/FITWMAMS/figures/ads/native_transfer/validity_retest/visuals/side_chain.gif",
+      "sha256": "23542766403dcd1402b55999716a6d1e87c42ed6c5fe07d4bb8d6d4a23153e8a"
+    },
+    {
+      "frames": 18,
+      "id": "road_largest",
+      "initial_flags_after": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "initial_flags_before": [
+        false,
+        false,
+        false,
+        true
+      ],
+      "new_ego_collision": true,
+      "new_trace_sha256": "30d16075ce2d0231ebdd48b54a8ddeb9426b90f3472ea5b4259db8b2dd296aa0",
+      "original_trace_sha256": "5c5384796e1abfebe3554b6ce64b25561c64a79786f9f7c146a98ba41c19d2bf",
+      "path": "/home/hp/FITWMAMS/figures/ads/native_transfer/validity_retest/visuals/road_largest.gif",
+      "sha256": "ebe64b0f1da654628afc6eeb86739ef964741b206a319a3c530cebf01d3f7325"
+    },
+    {
+      "frames": 75,
+      "id": "road_smallest",
+      "initial_flags_after": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "initial_flags_before": [
+        false,
+        false,
+        false,
+        true
+      ],
+      "new_ego_collision": true,
+      "new_trace_sha256": "b3f04bf2f01033329ef4f5374c25ecde0bfff5032d67434655ba8039201c9bd7",
+      "original_trace_sha256": "6e8ccb0fa6b055338cc63e7d882d6827efbf7fad8bfb7e1e4d3224e1760b069a",
+      "path": "/home/hp/FITWMAMS/figures/ads/native_transfer/validity_retest/visuals/road_smallest.gif",
+      "sha256": "8bc7a257e73873614721200ff6acedda0056a04683ba2fe461158e249d3703c4"
+    }
+  ],
+  "gif_only": true,
+  "new_simulations": 0
+}

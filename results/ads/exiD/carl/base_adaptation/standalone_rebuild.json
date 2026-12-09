@@ -1,0 +1,26 @@
+{
+  "train_cohort_sha256": "c2d801090ccfdaee50c6decc18a51bd6385197b323c76821812340a6c7b89f97",
+  "val_cohort_sha256": "67fdff4d14c05ae5e47d442de3694ddd27fad2bb132279304354e480fd5b048f",
+  "recipe_sha256": "f006f605b00f042f1a8bdd4a5b67f7436b2b5e2a20ac1aea94815c83de8e4203",
+  "examples_sha256": "de47e4865b943a232978e870d7644cc7a6ddd042dc9c57be037226a707da4ee8",
+  "loss_sha256": "7619c8f444f8b9974f3c6a106d7b5bfbdb9de1fd3dee392b995e895e08e03ed0",
+  "checkpoint_sha256": {
+    "600": "6a9b0a1e00d50c0648465ef4dbe593bffc6436e31464c3e13f79b8a1114d8565",
+    "900": "9eece9f06194f0621bb3e0f98d3c259c857874f6ff153dd8d9879d4eddf2aeec",
+    "1200": "16c5f47aa1b9aa520ff911b1456b4a055ec89c5785581f9ba006f45d3325432a"
+  },
+  "unique_train_windows": 5600,
+  "training_examples": 13440,
+  "archived_tree_opens": 0,
+  "excluded_trial_names": [
+    "carl_repair",
+    "carl_ramp_repair",
+    "flow_highspeed_repair",
+    "pluto_highspeed_repair",
+    "diffusion_highspeed_repair",
+    "planscope_highspeed_repair",
+    "policy_repair_native_tracker"
+  ],
+  "observation": "Linux strace of open/openat/openat2 in the fresh Train rebuild and every descendant process.",
+  "receipt_sha256": "0df96b524a213de8a403d333484cf0e9e1b83a3aafc3cd0f1ebfda30a7931f99"
+}

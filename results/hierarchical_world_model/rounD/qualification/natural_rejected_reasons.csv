@@ -1,0 +1,6 @@
+reason,attempts,fraction_of_raw_attempts
+background_collision_envelope,221,0.42337164750957856
+background_tracking_overlap,219,0.41954022988505746
+background_tracking_offroad,86,0.16475095785440613
+initial_projection,32,0.06130268199233716
+ego_first_window_no_feasible_probe,13,0.02490421455938697

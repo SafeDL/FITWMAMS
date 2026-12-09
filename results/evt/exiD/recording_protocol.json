@@ -1,0 +1,385 @@
+{
+  "seed": 20260926,
+  "frame_rate_hz": 25,
+  "samples_per_window": 150,
+  "stride_frames": 125,
+  "context_radius_m": 60.0,
+  "raw_directory": "/home/hp/FITWMAMS/natural_dataset/exiD",
+  "recordings": {
+    "0": {
+      "site": 0,
+      "split": "train_val"
+    },
+    "1": {
+      "site": 0,
+      "split": "train_val"
+    },
+    "2": {
+      "site": 0,
+      "split": "train_val"
+    },
+    "3": {
+      "site": 0,
+      "split": "train_val"
+    },
+    "4": {
+      "site": 0,
+      "split": "train_val"
+    },
+    "5": {
+      "site": 0,
+      "split": "test"
+    },
+    "6": {
+      "site": 0,
+      "split": "train_val"
+    },
+    "7": {
+      "site": 0,
+      "split": "train_val"
+    },
+    "8": {
+      "site": 0,
+      "split": "train_val"
+    },
+    "9": {
+      "site": 0,
+      "split": "train_val"
+    },
+    "10": {
+      "site": 0,
+      "split": "train_val"
+    },
+    "11": {
+      "site": 0,
+      "split": "train_val"
+    },
+    "12": {
+      "site": 0,
+      "split": "train_val"
+    },
+    "13": {
+      "site": 0,
+      "split": "train_val"
+    },
+    "14": {
+      "site": 0,
+      "split": "test"
+    },
+    "15": {
+      "site": 0,
+      "split": "train_val"
+    },
+    "16": {
+      "site": 0,
+      "split": "test"
+    },
+    "17": {
+      "site": 0,
+      "split": "train_val"
+    },
+    "18": {
+      "site": 0,
+      "split": "train_val"
+    },
+    "19": {
+      "site": 1,
+      "split": "train_val"
+    },
+    "20": {
+      "site": 1,
+      "split": "train_val"
+    },
+    "21": {
+      "site": 1,
+      "split": "train_val"
+    },
+    "22": {
+      "site": 1,
+      "split": "train_val"
+    },
+    "23": {
+      "site": 1,
+      "split": "train_val"
+    },
+    "24": {
+      "site": 1,
+      "split": "train_val"
+    },
+    "25": {
+      "site": 1,
+      "split": "train_val"
+    },
+    "26": {
+      "site": 1,
+      "split": "train_val"
+    },
+    "27": {
+      "site": 1,
+      "split": "train_val"
+    },
+    "28": {
+      "site": 1,
+      "split": "train_val"
+    },
+    "29": {
+      "site": 1,
+      "split": "train_val"
+    },
+    "30": {
+      "site": 1,
+      "split": "test"
+    },
+    "31": {
+      "site": 1,
+      "split": "train_val"
+    },
+    "32": {
+      "site": 1,
+      "split": "train_val"
+    },
+    "33": {
+      "site": 1,
+      "split": "train_val"
+    },
+    "34": {
+      "site": 1,
+      "split": "test"
+    },
+    "35": {
+      "site": 1,
+      "split": "test"
+    },
+    "36": {
+      "site": 1,
+      "split": "train_val"
+    },
+    "37": {
+      "site": 1,
+      "split": "train_val"
+    },
+    "38": {
+      "site": 1,
+      "split": "train_val"
+    },
+    "39": {
+      "site": 2,
+      "split": "train_val"
+    },
+    "40": {
+      "site": 2,
+      "split": "test"
+    },
+    "41": {
+      "site": 2,
+      "split": "train_val"
+    },
+    "42": {
+      "site": 2,
+      "split": "train_val"
+    },
+    "43": {
+      "site": 2,
+      "split": "train_val"
+    },
+    "44": {
+      "site": 2,
+      "split": "train_val"
+    },
+    "45": {
+      "site": 2,
+      "split": "train_val"
+    },
+    "46": {
+      "site": 2,
+      "split": "test"
+    },
+    "47": {
+      "site": 2,
+      "split": "train_val"
+    },
+    "48": {
+      "site": 2,
+      "split": "train_val"
+    },
+    "49": {
+      "site": 2,
+      "split": "train_val"
+    },
+    "50": {
+      "site": 2,
+      "split": "train_val"
+    },
+    "51": {
+      "site": 2,
+      "split": "train_val"
+    },
+    "52": {
+      "site": 2,
+      "split": "train_val"
+    },
+    "53": {
+      "site": 3,
+      "split": "train_val"
+    },
+    "54": {
+      "site": 3,
+      "split": "train_val"
+    },
+    "55": {
+      "site": 3,
+      "split": "test"
+    },
+    "56": {
+      "site": 3,
+      "split": "train_val"
+    },
+    "57": {
+      "site": 3,
+      "split": "train_val"
+    },
+    "58": {
+      "site": 3,
+      "split": "train_val"
+    },
+    "59": {
+      "site": 3,
+      "split": "train_val"
+    },
+    "60": {
+      "site": 3,
+      "split": "train_val"
+    },
+    "61": {
+      "site": 4,
+      "split": "test"
+    },
+    "62": {
+      "site": 4,
+      "split": "train_val"
+    },
+    "63": {
+      "site": 4,
+      "split": "train_val"
+    },
+    "64": {
+      "site": 4,
+      "split": "train_val"
+    },
+    "65": {
+      "site": 4,
+      "split": "train_val"
+    },
+    "66": {
+      "site": 4,
+      "split": "train_val"
+    },
+    "67": {
+      "site": 4,
+      "split": "train_val"
+    },
+    "68": {
+      "site": 4,
+      "split": "train_val"
+    },
+    "69": {
+      "site": 4,
+      "split": "train_val"
+    },
+    "70": {
+      "site": 4,
+      "split": "train_val"
+    },
+    "71": {
+      "site": 4,
+      "split": "train_val"
+    },
+    "72": {
+      "site": 4,
+      "split": "test"
+    },
+    "73": {
+      "site": 5,
+      "split": "train_val"
+    },
+    "74": {
+      "site": 5,
+      "split": "train_val"
+    },
+    "75": {
+      "site": 5,
+      "split": "test"
+    },
+    "76": {
+      "site": 5,
+      "split": "train_val"
+    },
+    "77": {
+      "site": 5,
+      "split": "train_val"
+    },
+    "78": {
+      "site": 6,
+      "split": "train_val"
+    },
+    "79": {
+      "site": 6,
+      "split": "train_val"
+    },
+    "80": {
+      "site": 6,
+      "split": "train_val"
+    },
+    "81": {
+      "site": 6,
+      "split": "train_val"
+    },
+    "82": {
+      "site": 6,
+      "split": "train_val"
+    },
+    "83": {
+      "site": 6,
+      "split": "test"
+    },
+    "84": {
+      "site": 6,
+      "split": "test"
+    },
+    "85": {
+      "site": 6,
+      "split": "train_val"
+    },
+    "86": {
+      "site": 6,
+      "split": "train_val"
+    },
+    "87": {
+      "site": 6,
+      "split": "train_val"
+    },
+    "88": {
+      "site": 6,
+      "split": "train_val"
+    },
+    "89": {
+      "site": 6,
+      "split": "train_val"
+    },
+    "90": {
+      "site": 6,
+      "split": "train_val"
+    },
+    "91": {
+      "site": 6,
+      "split": "train_val"
+    },
+    "92": {
+      "site": 6,
+      "split": "test"
+    }
+  },
+  "context": "all co-observed motor vehicles entering the radius during the window; missing samples contribute zero",
+  "interaction": "observed pair at peak SEI, using relative heading and published lane-change flag when available",
+  "carriageway_context": "exclude opposite-heading pairs only when both annotated one-way lanelets are on distinct Lanelet2 carriageways"
+}

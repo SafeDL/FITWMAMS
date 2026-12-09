@@ -1,0 +1,18 @@
+{
+  "short": {
+    "runs": 32,
+    "maximum_state_error": 0.0,
+    "maximum_action_error": 0.0,
+    "all_fields_bitwise_equal": true,
+    "outcome_agreement": 1.0
+  },
+  "long": {
+    "runs": 1,
+    "maximum_state_error": 0.0,
+    "maximum_action_error": 0.0,
+    "all_fields_bitwise_equal": true,
+    "all_random_arrays_equal": true,
+    "outcome_agreement": 1.0
+  },
+  "scope": "Fresh initialization, same CPU/software/order; not cross-platform or snapshot restoration."
+}

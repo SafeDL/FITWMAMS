@@ -1,0 +1,17 @@
+{
+  "base_freeze_sha256": "d175293554e674c40573feb04592055148626d03f7e21f3f33402538624ea670",
+  "code_sha256": "33bb9784f0f5dbca9d9f33159a0c23051a8951deaa322484709fca712525cea1",
+  "recordings": [
+    3,
+    12,
+    13
+  ],
+  "seed": 20260926,
+  "selected": null,
+  "stage": "Val diagnostic; frozen Test results are retained independently.",
+  "variants": {
+    "direct_contact": "Allow nominal added oriented contact alongside paired mechanism-specific support.",
+    "role_support": "Require at least one paired error trajectory for the specific following or merging mechanism."
+  },
+  "windows": 1873
+}

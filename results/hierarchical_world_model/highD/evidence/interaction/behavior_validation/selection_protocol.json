@@ -1,0 +1,104 @@
+{
+  "seed": 20261113,
+  "rules": {
+    "history_frames": 25,
+    "minimum_future_frames": 26,
+    "leader_acceleration_threshold_mps2": 0.3,
+    "leader_acceleration_sustain_frames": 3,
+    "lateral_speed_threshold_mps": 0.15,
+    "own_departure_m": 0.25,
+    "own_history_displacement_m": 0.1,
+    "free_front_visibility_m": 120,
+    "dynamic_episode_separation_frames": 75,
+    "selection": "dynamic classes first; seeded cross-class priority; urgency round-robin; one vehicle per cohort",
+    "action_label": "highD supplied Cartesian acceleration projected at current velocity; no added smoothing",
+    "valid_speed_mps": [
+      5,
+      60
+    ],
+    "horizons_s": [
+      1,
+      3,
+      5.96
+    ],
+    "neighbors": "all same-direction vehicles observed anywhere in the event window; no seven-actor cap"
+  },
+  "splits": {
+    "train": [
+      2,
+      5,
+      6,
+      7,
+      9,
+      12,
+      13,
+      14,
+      15,
+      16,
+      18,
+      19,
+      23,
+      24,
+      25,
+      26,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      43,
+      44,
+      45,
+      46,
+      48,
+      51,
+      53,
+      54,
+      55,
+      57,
+      58,
+      59,
+      60
+    ],
+    "val": [
+      1,
+      3,
+      20,
+      27,
+      41,
+      47,
+      50,
+      52,
+      56
+    ],
+    "test": [
+      4,
+      8,
+      10,
+      11,
+      17,
+      21,
+      22,
+      42,
+      49
+    ]
+  },
+  "train_thw_terciles_s": [
+    1.1455716292063394,
+    2.044132630030314
+  ],
+  "train_closing_terciles_mps": [
+    -0.5395317077636719,
+    0.5399799346923828
+  ],
+  "cohort_sha256": "c93d84994f29b1535876c8e66b8e4ca316507a50180301fc9fd294408b573ef2",
+  "source_future_is_labels_only": true
+}

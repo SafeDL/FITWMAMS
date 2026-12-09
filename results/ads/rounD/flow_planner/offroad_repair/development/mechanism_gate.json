@@ -1,0 +1,67 @@
+{
+  "cases": {
+    "natural": 512,
+    "tail": 512
+  },
+  "current_offroad": {
+    "natural": 10,
+    "tail": 28
+  },
+  "diagnostic_scope": "development, generated roots; conditional on current offroad",
+  "inputs": {
+    "admission_audit.json": "d69e35d7e62dfd67c3f2db7796c6b360bfa95dd9abdf60309b613a656c33314d",
+    "allocation.json": "47c599e49f5dcbe808430350c63323fdaa472a0c108ebec7a67df7749ba6394a",
+    "attribution.csv": "3f5d36108c218c3e476c23942c43c53063e76664c3f016f500f11f97af248a16",
+    "failures.json": "2a98d3efb5dd413e9ba96d4754a5cef7f25bc2396d2ef72ccccae33110c5218a",
+    "official_comparison.json": "491067818caf0d80b188fc9aced6c173ae4217a9b54ec035686057074eb3355c",
+    "same_prefix_outcomes.csv": "da5f1ed058ab22787dfa5d39b0a5918ad97d42f0110264c888ca7e2e72587956"
+  },
+  "mechanisms": {
+    "map_end_or_marginal_geometry": {
+      "official_endpoints": {
+        "offroad": 7,
+        "safe": 1
+      },
+      "passes": false,
+      "roots": 8,
+      "verified_official_safe": 0,
+      "verified_suffixes": 0,
+      "verified_terminal_lanes": []
+    },
+    "planning_intrusion": {
+      "official_endpoints": {
+        "collision": 4,
+        "offroad": 4,
+        "safe": 8
+      },
+      "passes": true,
+      "roots": 16,
+      "verified_official_safe": 7,
+      "verified_suffixes": 12,
+      "verified_terminal_lanes": [
+        3799,
+        3813,
+        3833,
+        3861
+      ]
+    },
+    "tracking_mismatch": {
+      "official_endpoints": {
+        "collision": 2,
+        "offroad": 10,
+        "safe": 2
+      },
+      "passes": false,
+      "roots": 14,
+      "verified_official_safe": 1,
+      "verified_suffixes": 7,
+      "verified_terminal_lanes": [
+        3798,
+        3799,
+        3813,
+        3869,
+        3900
+      ]
+    }
+  }
+}

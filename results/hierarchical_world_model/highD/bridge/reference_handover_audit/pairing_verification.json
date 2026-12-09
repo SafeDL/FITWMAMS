@@ -1,0 +1,64 @@
+{
+  "pre_stimulus_pairs": 175,
+  "exact_pre_stimulus_pairs": 168,
+  "duplicate_null_pairs": 7,
+  "exact_duplicate_null_pairs": 0,
+  "maximum_pre_stimulus_state_difference": 5.960464477539063e-08,
+  "maximum_pre_stimulus_action_difference": 2.9802322387695312e-08,
+  "maximum_duplicate_null_state_difference": 7.271766662597656e-06,
+  "unowned_actor_frames": 97716,
+  "exact_tracking_unowned_actor_frames": 97716,
+  "complete_randomness_pairing": true,
+  "identical_pre_stimulus_ego_controls": true,
+  "comparison_with_historical_traces": {
+    "tracker_20261015": {
+      "cases": 32,
+      "exact_matches": {
+        "states": 32,
+        "actions": 32,
+        "crashed": 32,
+        "offroad": 28
+      },
+      "changed_state_cases": [],
+      "maximum_state_difference": 0.0
+    },
+    "takeover_20261015": {
+      "cases": 32,
+      "exact_matches": {
+        "states": 31,
+        "actions": 31,
+        "crashed": 32,
+        "offroad": 28
+      },
+      "changed_state_cases": [
+        21
+      ],
+      "maximum_state_difference": 1.1920928955078125e-07
+    },
+    "takeover_20261016": {
+      "cases": 32,
+      "exact_matches": {
+        "states": 31,
+        "actions": 31,
+        "crashed": 32,
+        "offroad": 28
+      },
+      "changed_state_cases": [
+        15
+      ],
+      "maximum_state_difference": 5.960464477539063e-08
+    },
+    "takeover_20261017": {
+      "cases": 32,
+      "exact_matches": {
+        "states": 32,
+        "actions": 32,
+        "crashed": 32,
+        "offroad": 28
+      },
+      "changed_state_cases": [],
+      "maximum_state_difference": 0.0
+    }
+  },
+  "interpretation": "Duplicate rows at different batch positions have sub-1e-5 floating-point differences despite identical inputs. Fresh replay of the identical full batch is bitwise exact. Historical outcome/state agreement and changed offroad checks are reported separately; population reports remain version-specific."
+}

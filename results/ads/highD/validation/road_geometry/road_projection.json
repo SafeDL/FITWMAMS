@@ -1,0 +1,20 @@
+{
+  "flow": {
+    "attempted_scenes": 2964,
+    "changed_returned_scenes": 174,
+    "invalid_returned": 0,
+    "max_position_change_m": 1.341902732849121,
+    "p95_max_position_change_m": 0.059107637405396055,
+    "rejected_rows": [
+      2292
+    ],
+    "rejected_unrepresentable": 1,
+    "returned_scenes": 2963
+  },
+  "is_prior_draw": false,
+  "old_335_103_pool_unchanged": true,
+  "source_cases": 335,
+  "source_changed_scenes": 29,
+  "source_invalid_after": 0,
+  "source_max_position_change_m": 1.4063715934753418
+}

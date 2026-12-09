@@ -1,0 +1,25 @@
+file,line,callee,treatment
+hierarchical_world_model/tests/test_npc_lateral.py,33,lane_events,boundary and policy tests
+hierarchical_world_model/tests/test_npc_lateral.py,54,lane_events,boundary and policy tests
+hierarchical_world_model/tests/test_maneuver_completion_labels.py,13,lane_events,boundary and policy tests
+hierarchical_world_model/scripts/evaluate_reference_guided_traffic.py,301,lane_events,historical evaluation source retained; affected factual and road executions rescored; no simulation
+hierarchical_world_model/scripts/evaluate_reference_guided_traffic.py,158,lane_events,historical evaluation source retained; affected factual and road executions rescored; no simulation
+hierarchical_world_model/scripts/evaluate_reference_guided_traffic.py,888,lane_events,historical evaluation source retained; affected factual and road executions rescored; no simulation
+hierarchical_world_model/scripts/evaluate_reference_guided_traffic.py,614,lane_events,historical evaluation source retained; affected factual and road executions rescored; no simulation
+hierarchical_world_model/scripts/plot_contextual_traffic_response.py,48,lane_events,294 precontact controlled labels checked unchanged
+hierarchical_world_model/scripts/run_traffic_evolution_repair.py,170,lane_events,historical evaluation source retained; affected factual and road executions rescored; no simulation
+hierarchical_world_model/scripts/plot_current_traffic_evidence.py,1214,lane_events,corrected saved road labels; three figures regenerated
+hierarchical_world_model/src/maneuver_completion_audit.py,245,lane_events,current metric audit
+hierarchical_world_model/src/stochastic_drivers/raw_data.py,448,lane_events,frozen training annotation caches retained; no current-model refit
+hierarchical_world_model/src/npc_experiments/animations.py,274,lane_events,future replay annotation uses new evaluator; historical GIF identity retained
+hierarchical_world_model/src/npc_experiments/road_evaluation.py,105,lane_events,historical evaluation source retained; affected factual and road executions rescored; no simulation
+hierarchical_world_model/src/npc_experiments/lateral.py,414,lane_events,historical evaluation source retained; affected factual and road executions rescored; no simulation
+hierarchical_world_model/src/npc_experiments/lateral.py,476,lane_events,historical evaluation source retained; affected factual and road executions rescored; no simulation
+tools/evaluate_repaired_lane_execution.py,130,target_outcome,historical evaluation source retained; affected factual and road executions rescored; no simulation
+tools/evaluate_long_logged_maneuvers.py,119,target_outcome,historical evaluation source retained; affected factual and road executions rescored; no simulation
+tools/evaluate_response_opportunities.py,297,lane_events,historical evaluation source retained; affected factual and road executions rescored; no simulation
+tools/diagnose_reference_guided_traffic.py,89,lane_events,historical evaluation source retained; affected factual and road executions rescored; no simulation
+tools/run_locked_legacy_test_regression.py,330,lane_events,boundary and policy tests
+tools/evaluate_lane_reference_diagnostics.py,136,lane_events,historical evaluation source retained; affected factual and road executions rescored; no simulation
+tools/evaluate_lane_reference_diagnostics.py,230,target_outcome,historical evaluation source retained; affected factual and road executions rescored; no simulation
+tools/evaluate_lane_reference_diagnostics.py,233,target_outcome,historical evaluation source retained; affected factual and road executions rescored; no simulation

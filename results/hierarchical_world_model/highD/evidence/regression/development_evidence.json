@@ -1,0 +1,685 @@
+{
+  "status": "Completed development evidence; selected summaries retained for the current scientific account. Superseded trial trees and archive packages deleted; no full-trial restoration promise.",
+  "records": {
+    "enriched_reference_protocol": {
+      "version": "real_train_maneuver_enrichment_v1",
+      "source": "Original natural Train plus 253 source-centered real Train NPC windows",
+      "epochs": 5,
+      "natural_draws_per_epoch": "all original Train, exactly once",
+      "extra_event_fraction": 0.2,
+      "event_sampling": "with replacement, uniform physical events, fixed seed",
+      "seed": 20261112,
+      "batch_size": 64,
+      "learning_rate": 3e-05,
+      "weight_decay": 0.0001,
+      "ema_decay": 0.999,
+      "grad_clip": 1.0,
+      "x0_clip_abs": 38.5204963684082,
+      "normalization": "Original Train statistics unchanged",
+      "loss_and_architecture": "unchanged",
+      "checkpoint_selection": "final epoch EMA only; no epoch or threshold scan",
+      "validation_seed": 12345,
+      "train_targets": "Real NPC observations; no generated teacher, Val or Test targets",
+      "development_gates": {
+        "val_natural_denoising_loss_ratio_max": 1.1,
+        "val_source_complete_execution": "must improve completed physical-event count beyond 44/49; strict labels alone insufficient",
+        "val_factual_mean_ade_increase_max_m": 0.01,
+        "val_collision_count_increase_max": 0,
+        "further_adoption": "Full factual/intervention regression and tracking-error support review before any final Test use"
+      },
+      "default_assets": "never overwritten"
+    },
+    "enriched_reference_training": {
+      "epochs": 5,
+      "training_history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.053457518069160465,
+          "training_draws": 90964
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.053240832128605406,
+          "training_draws": 90964
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.0530142592056766,
+          "training_draws": 90964
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.05290814269550148,
+          "training_draws": 90964
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.05262720951681312,
+          "training_draws": 90964
+        }
+      ],
+      "baseline_val": {
+        "loss": 0.04734764807636133,
+        "denoising_mse": 0.02637667808195819,
+        "x0_l1": 0.19411256332308266,
+        "smooth": 0.02321490755396979,
+        "long_horizon": 0.0002913389470884183,
+        "trajectory_position": 0.00013057400178474328,
+        "trajectory_velocity": 0.001595570886855654
+      },
+      "candidate_val": {
+        "loss": 0.04736832475123532,
+        "denoising_mse": 0.026394135165202486,
+        "x0_l1": 0.19421428198728904,
+        "smooth": 0.02315910321931182,
+        "long_horizon": 0.0002877281557523312,
+        "trajectory_position": 0.00013041921987917747,
+        "trajectory_velocity": 0.001576049866392492
+      },
+      "natural_val_loss_ratio": 1.0004366990909588,
+      "natural_val_loss_gate_pass": true,
+      "selected_for_default_model": false,
+      "frozen_assets": {
+        "assets": 10,
+        "evaluation_inputs": 26,
+        "unchanged": true
+      }
+    },
+    "enriched_reference_history": [
+      {
+        "epoch": 1,
+        "train_loss": 0.053457518069160465,
+        "training_draws": 90964
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.053240832128605406,
+        "training_draws": 90964
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.0530142592056766,
+        "training_draws": 90964
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.05290814269550148,
+        "training_draws": 90964
+      },
+      {
+        "epoch": 5,
+        "train_loss": 0.05262720951681312,
+        "training_draws": 90964
+      }
+    ],
+    "enriched_reference_train_evaluation": {
+      "split": "train",
+      "events": 253,
+      "recordings": 42,
+      "baseline": {
+        "ade_m": 0.07553458517130181,
+        "fde_m": 0.005537803835150819,
+        "target_ade_m": 0.10600054992929746,
+        "completed": 0.7509881422924901,
+        "strict_complete": 0.17391304347826086,
+        "collision": 0.0,
+        "offroad": 0.03557312252964427
+      },
+      "candidate": {
+        "ade_m": 0.07625839779735083,
+        "fde_m": 0.005419253046337235,
+        "target_ade_m": 0.10328593096243063,
+        "completed": 0.766798418972332,
+        "strict_complete": 0.2134387351778656,
+        "collision": 0.0,
+        "offroad": 0.03557312252964427
+      },
+      "baseline_completed_count": 190,
+      "candidate_completed_count": 194,
+      "development_gates": {
+        "natural_validation_loss_retained": true,
+        "val_completion_improved": true,
+        "completion_not_decreased": true,
+        "mean_ade_within_0_01m": true,
+        "collision_count_not_increased": true,
+        "offroad_count_not_increased": true
+      },
+      "development_gates_all_pass": true,
+      "interpretation": "Real-Train enriched candidate, actual generated references and physical executions; original normalization retained. All supervision is observed Train NPC motion, not generated truth."
+    },
+    "enriched_reference_val_evaluation": {
+      "split": "val",
+      "events": 49,
+      "recordings": 9,
+      "baseline": {
+        "ade_m": 0.07960007043213257,
+        "fde_m": 0.005830162285579972,
+        "target_ade_m": 0.1016198874888371,
+        "completed": 0.8979591836734694,
+        "strict_complete": 0.16326530612244897,
+        "collision": 0.0,
+        "offroad": 0.04081632653061224
+      },
+      "candidate": {
+        "ade_m": 0.08020606051598277,
+        "fde_m": 0.005746255925742491,
+        "target_ade_m": 0.10008770774821846,
+        "completed": 0.8979591836734694,
+        "strict_complete": 0.2653061224489796,
+        "collision": 0.0,
+        "offroad": 0.04081632653061224
+      },
+      "baseline_completed_count": 44,
+      "candidate_completed_count": 44,
+      "development_gates": {
+        "natural_validation_loss_retained": true,
+        "val_completion_improved": false,
+        "completion_not_decreased": true,
+        "mean_ade_within_0_01m": true,
+        "collision_count_not_increased": true,
+        "offroad_count_not_increased": true
+      },
+      "development_gates_all_pass": false,
+      "interpretation": "Real-Train enriched candidate, actual generated references and physical executions; original normalization retained. All supervision is observed Train NPC motion, not generated truth."
+    },
+    "interrupted_long_execution": {
+      "status": "aborted_evaluation_metadata_error",
+      "error": "tracker handover-count default had batch dimension1, indexed by scene i>0; physics unchanged",
+      "saved_npz_files": 1890,
+      "saved_json_records": 1384,
+      "incomplete_zip_files": [],
+      "completed_batch_integrations_with_saved_artifact": 773,
+      "completed_scene_integrations_at_least": 2800,
+      "additional_uncommitted_scene_integrations_upper_bound": 48,
+      "upper_bound_basis": "12 workers, at most4 scenes per active job; no per-job lifecycle marker in failed version",
+      "analysis_use": "all output excluded from formal event summaries; preserved as interrupted evaluator attempt",
+      "replacement": "long_logged_maneuver_execution_v2, complete rerun with per-job lifecycle records"
+    },
+    "legacy_source_verification": {
+      "pass": true,
+      "cases": 225,
+      "task_counts": {
+        "factual": 175,
+        "interventions": 43,
+        "compatibility": 7
+      },
+      "indirect_helpers_unchanged_declarations": {
+        "tools/build_response_opportunity_cohort.py": [
+          "cached_arrays",
+          "CACHE",
+          "ARRAY_KEYS",
+          "SLOTS"
+        ],
+        "hierarchical_world_model/scripts/evaluate_bridge_interventions.py": [
+          "controls_for_case"
+        ]
+      },
+      "source_build_launch_archive_boundary": "The original source-build input list did not explicitly list two indirect helpers. Their exact versions were archived in the subsequent execution launches. This supplement does not amend the historical launch identity.",
+      "independent_check": "All225 materialized sources match immutable cached state/validity/map/dimensions, physical identities and original references; all43 prescribed controls are recomputed exactly. No new traffic runs.",
+      "historical_outputs_changed": false
+    },
+    "maneuver_process_diagnostic": {
+      "checks": [
+        {
+          "cohort": "02_1",
+          "version": "frozen",
+          "compared_actor_frames": 20614,
+          "bitwise_equal_actor_frames": 20614,
+          "maximum_precontact_action_error": 0.0,
+          "new_traffic_scene_rollouts": 0
+        },
+        {
+          "cohort": "02_2",
+          "version": "frozen",
+          "compared_actor_frames": 14139,
+          "bitwise_equal_actor_frames": 14139,
+          "maximum_precontact_action_error": 0.0,
+          "new_traffic_scene_rollouts": 0
+        },
+        {
+          "cohort": "02_1",
+          "version": "observed_maneuver_initialization_v1",
+          "compared_actor_frames": 20711,
+          "bitwise_equal_actor_frames": 20711,
+          "maximum_precontact_action_error": 0.0,
+          "new_traffic_scene_rollouts": 0
+        },
+        {
+          "cohort": "02_2",
+          "version": "observed_maneuver_initialization_v1",
+          "compared_actor_frames": 14062,
+          "bitwise_equal_actor_frames": 14062,
+          "maximum_precontact_action_error": 0.0,
+          "new_traffic_scene_rollouts": 0
+        }
+      ],
+      "recordings": 1,
+      "directions": 2,
+      "policy_reconstructions": 4,
+      "new_scene_rollouts": 0,
+      "interpretation": "Fixed Train mechanism diagnostic, not a rate estimate for all roads. Pipeline stages overlap; controller settling and offline stable completion differ. Path waiting/replanning are explicit, and disappearance is not labelled cancellation."
+    },
+    "development_summary": {
+      "train": {
+        "roads": {
+          "split": "train",
+          "runs": 168,
+          "recordings": 42,
+          "repeats_per_direction_version": 1,
+          "status_counts": {
+            "frozen": {
+              "complete": 84
+            },
+            "observed_maneuver_initialization_v1": {
+              "complete": 84
+            }
+          },
+          "recording_equal_means": [
+            {
+              "version": "frozen",
+              "model_complete_per_1000_vehicle_km": 36.7401206757994,
+              "model_initial_continuation_per_1000_vehicle_km": 24.08015909180446,
+              "model_completed_per_1000_vehicle_km": 60.820279767603864,
+              "real_complete_per_1000_vehicle_km": 81.94568579780588,
+              "real_initial_continuation_per_1000_vehicle_km": 108.97836277874323,
+              "real_completed_per_1000_vehicle_km": 190.92404857654913,
+              "initial_continuation_rate_absolute_error": 85.44024404902073,
+              "completed_rate_absolute_error": 139.7948667652104,
+              "jsd_speed": 0.07314642909957163,
+              "jsd_headway": 0.04012305110910218,
+              "offroad_vehicle_time_fraction": 0.0009825564219941207,
+              "vehicle_km": 35.10657493481206
+            },
+            {
+              "version": "observed_maneuver_initialization_v1",
+              "model_complete_per_1000_vehicle_km": 38.40735710125182,
+              "model_initial_continuation_per_1000_vehicle_km": 97.81750463103671,
+              "model_completed_per_1000_vehicle_km": 136.22486173228853,
+              "real_complete_per_1000_vehicle_km": 81.94568579780588,
+              "real_initial_continuation_per_1000_vehicle_km": 108.97836277874323,
+              "real_completed_per_1000_vehicle_km": 190.92404857654913,
+              "initial_continuation_rate_absolute_error": 42.86753191310451,
+              "completed_rate_absolute_error": 88.52834711409639,
+              "jsd_speed": 0.06712043379803194,
+              "jsd_headway": 0.03597361483795245,
+              "offroad_vehicle_time_fraction": 0.0010076002689360338,
+              "vehicle_km": 35.44848068340393
+            }
+          ],
+          "run_totals": [
+            {
+              "version": "frozen",
+              "collision": 6,
+              "entered": 9971,
+              "pending": 378,
+              "requested": 10349,
+              "offroad_vehicle_s": 96.0,
+              "vehicle_s": 127917.59999999999,
+              "vehicle_km": 2948.952294524213
+            },
+            {
+              "version": "observed_maneuver_initialization_v1",
+              "collision": 5,
+              "entered": 10028,
+              "pending": 321,
+              "requested": 10349,
+              "offroad_vehicle_s": 96.6,
+              "vehicle_s": 123474.59999999999,
+              "vehicle_km": 2977.67237740593
+            }
+          ],
+          "paired_effects": {
+            "model_complete_per_1000_vehicle_km": {
+              "difference_new_minus_frozen": 1.667236425452416,
+              "ci95_recording_cluster": [
+                -0.8816430776393054,
+                4.124759638138452
+              ],
+              "recordings": 42
+            },
+            "model_initial_continuation_per_1000_vehicle_km": {
+              "difference_new_minus_frozen": 73.73734553923225,
+              "ci95_recording_cluster": [
+                62.67123548930329,
+                85.60713862050785
+              ],
+              "recordings": 42
+            },
+            "model_completed_per_1000_vehicle_km": {
+              "difference_new_minus_frozen": 75.40458196468465,
+              "ci95_recording_cluster": [
+                64.09966945878395,
+                87.76401848211246
+              ],
+              "recordings": 42
+            },
+            "real_complete_per_1000_vehicle_km": {
+              "difference_new_minus_frozen": 0.0,
+              "ci95_recording_cluster": [
+                0.0,
+                0.0
+              ],
+              "recordings": 42
+            },
+            "real_initial_continuation_per_1000_vehicle_km": {
+              "difference_new_minus_frozen": 0.0,
+              "ci95_recording_cluster": [
+                0.0,
+                0.0
+              ],
+              "recordings": 42
+            },
+            "real_completed_per_1000_vehicle_km": {
+              "difference_new_minus_frozen": 0.0,
+              "ci95_recording_cluster": [
+                0.0,
+                0.0
+              ],
+              "recordings": 42
+            },
+            "initial_continuation_rate_absolute_error": {
+              "difference_new_minus_frozen": -42.57271213591623,
+              "ci95_recording_cluster": [
+                -53.574939191617695,
+                -31.21805112109673
+              ],
+              "recordings": 42
+            },
+            "completed_rate_absolute_error": {
+              "difference_new_minus_frozen": -51.26651965111399,
+              "ci95_recording_cluster": [
+                -63.20042170920408,
+                -39.27142051024799
+              ],
+              "recordings": 42
+            },
+            "jsd_speed": {
+              "difference_new_minus_frozen": -0.006025995301539676,
+              "ci95_recording_cluster": [
+                -0.01729300733452199,
+                0.0014963847710549865
+              ],
+              "recordings": 42
+            },
+            "jsd_headway": {
+              "difference_new_minus_frozen": -0.0041494362711497245,
+              "ci95_recording_cluster": [
+                -0.00788953658510582,
+                -0.0013398610095343556
+              ],
+              "recordings": 42
+            },
+            "offroad_vehicle_time_fraction": {
+              "difference_new_minus_frozen": 2.504384694191314e-05,
+              "ci95_recording_cluster": [
+                -6.090017345227732e-07,
+                7.138283899546037e-05
+              ],
+              "recordings": 42
+            },
+            "vehicle_km": {
+              "difference_new_minus_frozen": 0.3419057485918689,
+              "ci95_recording_cluster": [
+                0.0014221170874788242,
+                0.8423998049267477
+              ],
+              "recordings": 42
+            }
+          },
+          "random_array_mismatches": []
+        },
+        "reference_motion": [
+          {
+            "reference": "diffusion",
+            "events": 253,
+            "reference_completed": 185,
+            "reference_strict_complete": 30,
+            "execution_completed": 190,
+            "reference_complete_execution_incomplete": 4,
+            "reference_incomplete_execution_incomplete": 59,
+            "reference_terminal_abs_vy_median_mps": 0.05119232879370983,
+            "reference_terminal_abs_vy_q90_mps": 0.13740377840964324,
+            "reference_last_12_settled_frames_median": 9.0,
+            "reference_end_censored_events": 60
+          },
+          {
+            "reference": "log",
+            "events": 253,
+            "reference_completed": 249,
+            "reference_strict_complete": 241,
+            "execution_completed": 250,
+            "reference_complete_execution_incomplete": 0,
+            "reference_incomplete_execution_incomplete": 3,
+            "reference_terminal_abs_vy_median_mps": 0.052781309542979014,
+            "reference_terminal_abs_vy_q90_mps": 0.13024348236877076,
+            "reference_last_12_settled_frames_median": 12.0,
+            "reference_end_censored_events": 14
+          }
+        ]
+      },
+      "val": {
+        "roads": {
+          "split": "val",
+          "runs": 72,
+          "recordings": 9,
+          "repeats_per_direction_version": 2,
+          "status_counts": {
+            "frozen": {
+              "complete": 36
+            },
+            "observed_maneuver_initialization_v1": {
+              "complete": 36
+            }
+          },
+          "recording_equal_means": [
+            {
+              "version": "frozen",
+              "model_complete_per_1000_vehicle_km": 35.42071843676208,
+              "model_initial_continuation_per_1000_vehicle_km": 26.94629503573212,
+              "model_completed_per_1000_vehicle_km": 62.3670134724942,
+              "real_complete_per_1000_vehicle_km": 83.11174061007537,
+              "real_initial_continuation_per_1000_vehicle_km": 112.37916401894645,
+              "real_completed_per_1000_vehicle_km": 195.49090462902183,
+              "initial_continuation_rate_absolute_error": 85.44986722371802,
+              "completed_rate_absolute_error": 135.05129171829256,
+              "jsd_speed": 0.04055555586258728,
+              "jsd_headway": 0.029007453216284094,
+              "offroad_vehicle_time_fraction": 0.0008238490907436076,
+              "vehicle_km": 34.03483950954014
+            },
+            {
+              "version": "observed_maneuver_initialization_v1",
+              "model_complete_per_1000_vehicle_km": 31.866928699701678,
+              "model_initial_continuation_per_1000_vehicle_km": 97.06338495297759,
+              "model_completed_per_1000_vehicle_km": 128.93031365267927,
+              "real_complete_per_1000_vehicle_km": 83.11174061007537,
+              "real_initial_continuation_per_1000_vehicle_km": 112.37916401894645,
+              "real_completed_per_1000_vehicle_km": 195.49090462902183,
+              "initial_continuation_rate_absolute_error": 34.874019612478804,
+              "completed_rate_absolute_error": 76.2796526748631,
+              "jsd_speed": 0.0406337393985286,
+              "jsd_headway": 0.026485081535352475,
+              "offroad_vehicle_time_fraction": 0.0008253432265517569,
+              "vehicle_km": 34.03150176824994
+            }
+          ],
+          "run_totals": [
+            {
+              "version": "frozen",
+              "collision": 0,
+              "entered": 4074,
+              "pending": 0,
+              "requested": 4074,
+              "offroad_vehicle_s": 28.0,
+              "vehicle_s": 43276.6,
+              "vehicle_km": 1225.254222343445
+            },
+            {
+              "version": "observed_maneuver_initialization_v1",
+              "collision": 0,
+              "entered": 4074,
+              "pending": 0,
+              "requested": 4074,
+              "offroad_vehicle_s": 28.0,
+              "vehicle_s": 43204.8,
+              "vehicle_km": 1225.1340636569978
+            }
+          ],
+          "paired_effects": {
+            "model_complete_per_1000_vehicle_km": {
+              "difference_new_minus_frozen": -3.5537897370603995,
+              "ci95_recording_cluster": [
+                -8.437773002329758,
+                0.7409727497554334
+              ],
+              "recordings": 9
+            },
+            "model_initial_continuation_per_1000_vehicle_km": {
+              "difference_new_minus_frozen": 70.11708991724545,
+              "ci95_recording_cluster": [
+                43.80483122752843,
+                100.19681169551556
+              ],
+              "recordings": 9
+            },
+            "model_completed_per_1000_vehicle_km": {
+              "difference_new_minus_frozen": 66.56330018018505,
+              "ci95_recording_cluster": [
+                41.998127195287005,
+                93.80668482974144
+              ],
+              "recordings": 9
+            },
+            "real_complete_per_1000_vehicle_km": {
+              "difference_new_minus_frozen": 0.0,
+              "ci95_recording_cluster": [
+                0.0,
+                0.0
+              ],
+              "recordings": 9
+            },
+            "real_initial_continuation_per_1000_vehicle_km": {
+              "difference_new_minus_frozen": 0.0,
+              "ci95_recording_cluster": [
+                0.0,
+                0.0
+              ],
+              "recordings": 9
+            },
+            "real_completed_per_1000_vehicle_km": {
+              "difference_new_minus_frozen": 0.0,
+              "ci95_recording_cluster": [
+                0.0,
+                0.0
+              ],
+              "recordings": 9
+            },
+            "initial_continuation_rate_absolute_error": {
+              "difference_new_minus_frozen": -50.57584761123921,
+              "ci95_recording_cluster": [
+                -86.28279031775983,
+                -11.858968715623286
+              ],
+              "recordings": 9
+            },
+            "completed_rate_absolute_error": {
+              "difference_new_minus_frozen": -58.77163904342946,
+              "ci95_recording_cluster": [
+                -85.60750459226004,
+                -37.08313579070108
+              ],
+              "recordings": 9
+            },
+            "jsd_speed": {
+              "difference_new_minus_frozen": 7.81835359413137e-05,
+              "ci95_recording_cluster": [
+                -0.0009320971519476957,
+                0.0008560163278734906
+              ],
+              "recordings": 9
+            },
+            "jsd_headway": {
+              "difference_new_minus_frozen": -0.0025223716809316173,
+              "ci95_recording_cluster": [
+                -0.004059996111030798,
+                -0.0011324470536000556
+              ],
+              "recordings": 9
+            },
+            "offroad_vehicle_time_fraction": {
+              "difference_new_minus_frozen": 1.494135808149222e-06,
+              "ci95_recording_cluster": [
+                3.1965462018561145e-07,
+                2.8928515160566603e-06
+              ],
+              "recordings": 9
+            },
+            "vehicle_km": {
+              "difference_new_minus_frozen": -0.003337741290198753,
+              "ci95_recording_cluster": [
+                -0.007488679318429842,
+                0.0008800496278873017
+              ],
+              "recordings": 9
+            }
+          },
+          "random_array_mismatches": [],
+          "development_gates": {
+            "continuation_absolute_error_decreases": true,
+            "total_absolute_error_not_increased": true,
+            "speed_jsd_within_tolerance": true,
+            "headway_jsd_within_tolerance": true,
+            "collision_run_count_not_increased": true,
+            "offroad_absolute_change_within_tolerance": true,
+            "offroad_relative_change_within_tolerance": true,
+            "entered_count_not_decreased": true,
+            "pending_count_not_increased": true
+          },
+          "road_gates_all_pass": true,
+          "final_system_candidate_selected": false,
+          "selection_protocol_sha256": "470a5a5517859869c72ad0ebdf3693c105c6c63099912143c8fd4cafe09ca7d1"
+        },
+        "reference_motion": [
+          {
+            "reference": "diffusion",
+            "events": 49,
+            "reference_completed": 42,
+            "reference_strict_complete": 6,
+            "execution_completed": 44,
+            "reference_complete_execution_incomplete": 0,
+            "reference_incomplete_execution_incomplete": 5,
+            "reference_terminal_abs_vy_median_mps": 0.033594623924428385,
+            "reference_terminal_abs_vy_q90_mps": 0.1530791494036375,
+            "reference_last_12_settled_frames_median": 9.0,
+            "reference_end_censored_events": 7
+          },
+          {
+            "reference": "log",
+            "events": 49,
+            "reference_completed": 48,
+            "reference_strict_complete": 45,
+            "execution_completed": 48,
+            "reference_complete_execution_incomplete": 0,
+            "reference_incomplete_execution_incomplete": 1,
+            "reference_terminal_abs_vy_median_mps": 0.04352907779368816,
+            "reference_terminal_abs_vy_q90_mps": 0.13524012401141583,
+            "reference_last_12_settled_frames_median": 12.0,
+            "reference_end_censored_events": 4
+          }
+        ]
+      }
+    }
+  },
+  "candidate_training_source": {
+    "tools/train_maneuver_enriched_reference.py": "\"\"\"One real-Train maneuver enrichment candidate; published assets stay immutable.\"\"\"\n\nfrom __future__ import annotations\nimport copy\nimport json\nimport sys\nfrom dataclasses import replace\nfrom pathlib import Path\nimport numpy as np\nimport pandas as pd\nimport torch\nfrom torch.utils.data import ConcatDataset, DataLoader, Dataset, Subset\n\nROOT = Path(__file__).resolve().parents[1]\nsys.path.insert(0, str(ROOT))\nfrom diffusion.src.data import (\n    BackgroundTrajectoryDataset,\n    load_data_bundle,\n    split_rows,\n    trajectory_residual_target,\n)\nfrom diffusion.src.train import (\n    CHECKPOINT_SCHEMA,\n    _fixed_validation,\n    _update_ema,\n    load_checkpoint,\n)\nfrom hierarchical_world_model.scripts.run_traffic_evolution_repair import (\n    OUT,\n    guard,\n    save,\n    sha,\n    verify_assets,\n)\nfrom hierarchical_world_model.src.core.utils import load_yaml, set_seed\nfrom hierarchical_world_model.src.factual_reference_evaluation import (\n    prepare_source_condition,\n)\nfrom tools.build_response_opportunity_cohort import CACHE\n\nVERSION = \"real_train_maneuver_enrichment_v1\"\nEPOCHS = 5\nSEED = 20261112\n\n\ndef real_source_target(source, schema, contract):\n    prepared = prepare_source_condition(source, schema, contract)\n    residual = trajectory_residual_target(\n        source[\"agent_states\"][25:, 1:, :2], prepared[\"trajectory_reference\"]\n    )\n    mask = prepared[\"target_mask\"].reshape(residual.shape)\n    mean = np.asarray(contract[\"position_residual\"][\"mean\"], np.float32)\n    std = np.asarray(contract[\"position_residual\"][\"std\"], np.float32)\n    return {\n        \"condition\": torch.from_numpy(prepared[\"condition\"].copy()),\n        \"target\": torch.from_numpy(\n            (((residual - mean) / std) * mask).reshape(149, 12).copy()\n        ),\n        \"target_mask\": torch.from_numpy(prepared[\"target_mask\"].copy()),\n    }\n\n\nclass NaturalTargets(Dataset):\n    def __init__(self, dataset):\n        self.dataset = dataset\n\n    def __len__(self):\n        return len(self.dataset)\n\n    def __getitem__(self, index):\n        row = self.dataset[index]\n        return {k: row[k] for k in (\"condition\", \"target\", \"target_mask\")}\n\n\nclass EventTargets(Dataset):\n    def __init__(self, sources, schema, contract):\n        self.values = [real_source_target(s, schema, contract) for s in sources]\n\n    def __len__(self):\n        return len(self.values)\n\n    def __getitem__(self, index):\n        return self.values[index]\n\n\ndef read_source(path):\n    with np.load(path) as z:\n        return {k: z[k] for k in z.files}\n\n\ndef atomic_checkpoint(path, value):\n    pending = path.with_suffix(path.suffix + \".pending\")\n    torch.save(value, pending)\n    pending.replace(path)\n\n\ndef main():\n    torch.set_num_threads(1)\n    set_seed(SEED)\n    torch.set_float32_matmul_precision(\"high\")\n    output = OUT / VERSION / \"training\"\n    original = ROOT / \"results/diffusion/checkpoints/best_background_diffusion.pt\"\n    source_dir = OUT / \"source_centered_lane_windows_v1/train\"\n    inventory = pd.read_csv(source_dir / \"event_inventory.csv\")\n    rows = inventory[\n        inventory.reason.eq(\"accepted\") & inventory.window_type.eq(\"short\")\n    ].sort_values(\"event_id\")\n    assert (\n        set(rows.split) == {\"train\"}\n        and not rows.event_id.duplicated().any()\n        and len(rows) == 253\n    )\n    support_path = OUT / \"train_diffusion_residual_support_v1/support.json\"\n    bound = float(\n        json.loads(support_path.read_text())[\"empirical_support_clip_normalized\"]\n    )\n    protocol = {\n        \"version\": VERSION,\n        \"source\": \"Original natural Train plus 253 source-centered real Train NPC windows\",\n        \"epochs\": EPOCHS,\n        \"natural_draws_per_epoch\": \"all original Train, exactly once\",\n        \"extra_event_fraction\": 0.2,\n        \"event_sampling\": \"with replacement, uniform physical events, fixed seed\",\n        \"seed\": SEED,\n        \"batch_size\": 64,\n        \"learning_rate\": 3e-5,\n        \"weight_decay\": 1e-4,\n        \"ema_decay\": 0.999,\n        \"grad_clip\": 1.0,\n        \"x0_clip_abs\": bound,\n        \"normalization\": \"Original Train statistics unchanged\",\n        \"loss_and_architecture\": \"unchanged\",\n        \"checkpoint_selection\": \"final epoch EMA only; no epoch or threshold scan\",\n        \"validation_seed\": 12345,\n        \"train_targets\": \"Real NPC observations; no generated teacher, Val or Test targets\",\n        \"development_gates\": {\n            \"val_natural_denoising_loss_ratio_max\": 1.10,\n            \"val_source_complete_execution\": \"must improve completed physical-event count beyond 44/49; strict labels alone insufficient\",\n            \"val_factual_mean_ade_increase_max_m\": 0.01,\n            \"val_collision_count_increase_max\": 0,\n            \"further_adoption\": \"Full factual/intervention regression and tracking-error support review before any final Test use\",\n        },\n        \"default_assets\": \"never overwritten\",\n    }\n    inputs = [\n        Path(__file__),\n        original,\n        ROOT / \"diffusion/config.yaml\",\n        source_dir / \"event_inventory.csv\",\n        support_path,\n        OUT / \"original_diffusion_maneuver_coverage_train_v1/summary.json\",\n        ROOT / \"results/diffusion/dataset_contract.json\",\n        ROOT\n        / \"results/highd_shared_training_data/scenario_conditions/dataset_schema.json\",\n        ROOT / \"results/highd_shared_training_data/scenario_conditions/dataset.npz\",\n    ] + sorted(CACHE.glob(\"*.npy\"))\n    inputs += [source_dir / \"short\" / (r.event_id + \".npz\") for r in rows.itertuples()]\n    guard(output, protocol, inputs=inputs)\n    save(output / \"candidate_protocol.json\", protocol)\n    bundle = load_data_bundle(\n        load_yaml(ROOT / \"diffusion/config.yaml\"), ROOT / \"diffusion\"\n    )\n    device = torch.device(\"cuda\")\n    model, payload = load_checkpoint(original, device=device)\n    contract = payload[\"dataset_contract\"]\n    train_rows, val_rows = split_rows(bundle.arrays, \"train\"), split_rows(\n        bundle.arrays, \"val\"\n    )\n    assert np.all(bundle.arrays[\"split_index\"][train_rows] == 0)\n    assert np.all(bundle.arrays[\"split_index\"][val_rows] == 1)\n    natural = NaturalTargets(BackgroundTrajectoryDataset(bundle, train_rows, contract))\n    validation = NaturalTargets(BackgroundTrajectoryDataset(bundle, val_rows, contract))\n    events = EventTargets(\n        [\n            read_source(source_dir / \"short\" / (r.event_id + \".npz\"))\n            for r in rows.itertuples()\n        ],\n        bundle.flow_schema,\n        contract,\n    )\n    max_condition, max_target = 0.0, 0.0\n    for i in range(32):\n        original_row = int(train_rows[i])\n        source = {\n            k: np.asarray(bundle.arrays[k][original_row])\n            for k in (\"agent_states\", \"agent_valid\")\n        }\n        a, b = natural[i], real_source_target(source, bundle.flow_schema, contract)\n        max_condition = max(\n            max_condition, float((a[\"condition\"] - b[\"condition\"]).abs().max())\n        )\n        max_target = max(max_target, float((a[\"target\"] - b[\"target\"]).abs().max()))\n        assert torch.equal(a[\"target_mask\"], b[\"target_mask\"])\n    assert max_condition <= 1e-4 and max_target <= 1e-4, (max_condition, max_target)\n    save(\n        output / \"data_contract_check.json\",\n        {\n            \"original_rows_checked\": 32,\n            \"maximum_condition_difference\": max_condition,\n            \"maximum_target_difference\": max_target,\n            \"event_ids\": rows.event_id.tolist(),\n            \"event_recordings\": sorted(map(int, rows.recording.unique())),\n        },\n    )\n    loader = DataLoader(\n        validation, batch_size=64, shuffle=False, num_workers=4, pin_memory=True\n    )\n    baseline_path = output / \"baseline_validation.json\"\n    if baseline_path.exists():\n        baseline = json.loads(baseline_path.read_text())\n    else:\n        baseline = _fixed_validation(model, loader, device, 12345)\n        save(baseline_path, baseline)\n    model.config = replace(model.config, x0_clip_abs=bound)\n    ema = copy.deepcopy(model).requires_grad_(False).eval()\n    optimizer = torch.optim.AdamW(model.parameters(), lr=3e-5, weight_decay=1e-4)\n    extra = round(len(natural) * 0.2 / 0.8)\n    plans = {}\n    for epoch in range(1, EPOCHS + 1):\n        rng = np.random.default_rng(SEED + epoch)\n        plan = np.r_[\n            np.arange(len(natural)),\n            len(natural) + rng.integers(len(events), size=extra),\n        ]\n        plans[f\"epoch_{epoch:02d}\"] = rng.permutation(plan)\n    np.savez_compressed(output / \"epoch_draw_indices.npz\", **plans)\n    save(\n        output / \"sampling_manifest.json\",\n        {\n            \"original_natural_scenes\": len(natural),\n            \"real_centered_events\": len(events),\n            \"event_draws_per_epoch\": extra,\n            \"total_draws_per_epoch\": len(natural) + extra,\n            \"event_fraction\": extra / (len(natural) + extra),\n            \"val_scenes\": len(validation),\n            \"new_independent_train_recordings\": 0,\n        },\n    )\n    start, history = 0, []\n    previous = sorted(output.glob(\"epoch_*_training_state.pt\"))\n    if previous:\n        saved = torch.load(previous[-1], map_location=device, weights_only=False)\n        model.load_state_dict(saved[\"model_state\"])\n        ema.load_state_dict(saved[\"ema_model_state\"])\n        optimizer.load_state_dict(saved[\"optimizer_state\"])\n        torch.set_rng_state(saved[\"torch_rng_state\"].cpu())\n        torch.cuda.set_rng_state_all([s.cpu() for s in saved[\"cuda_rng_states\"]])\n        start, history = saved[\"epoch\"], saved[\"history\"]\n    combined = ConcatDataset((natural, events))\n    for epoch in range(start + 1, EPOCHS + 1):\n        training_loader = DataLoader(\n            Subset(combined, plans[f\"epoch_{epoch:02d}\"]),\n            batch_size=64,\n            shuffle=False,\n            num_workers=4,\n            pin_memory=True,\n        )\n        model.train()\n        total, count = 0.0, 0\n        for step, batch in enumerate(training_loader, 1):\n            batch = {k: v.to(device, non_blocking=True) for k, v in batch.items()}\n            losses = model.loss(\n                batch[\"target\"], batch[\"condition\"], batch[\"target_mask\"]\n            )\n            optimizer.zero_grad(set_to_none=True)\n            losses[\"loss\"].backward()\n            torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)\n            optimizer.step()\n            _update_ema(ema, model, 0.999)\n            total += float(losses[\"loss\"].detach()) * len(batch[\"target\"])\n            count += len(batch[\"target\"])\n            if step % 100 == 0:\n                print(\n                    json.dumps(\n                        {\n                            \"epoch\": epoch,\n                            \"step\": step,\n                            \"draws\": count,\n                            \"mean_loss\": total / count,\n                        }\n                    ),\n                    flush=True,\n                )\n        history.append(\n            {\"epoch\": epoch, \"train_loss\": total / count, \"training_draws\": count}\n        )\n        state = {\n            \"checkpoint_schema\": CHECKPOINT_SCHEMA,\n            \"epoch\": epoch,\n            \"model_config\": model.config.to_dict(),\n            \"model_state\": model.state_dict(),\n            \"ema_model_state\": ema.state_dict(),\n            \"optimizer_state\": optimizer.state_dict(),\n            \"dataset_contract\": contract,\n            \"torch_rng_state\": torch.get_rng_state(),\n            \"cuda_rng_states\": torch.cuda.get_rng_state_all(),\n            \"history\": history,\n        }\n        atomic_checkpoint(output / f\"epoch_{epoch:02d}_training_state.pt\", state)\n        save(output / \"training_history.json\", history)\n        print(\"completed_epoch\", epoch, flush=True)\n    candidate = _fixed_validation(ema, loader, device, 12345)\n    ratio = candidate[\"loss\"] / baseline[\"loss\"]\n    atomic_checkpoint(\n        output / \"candidate_diffusion.pt\",\n        {\n            \"checkpoint_schema\": CHECKPOINT_SCHEMA,\n            \"epoch\": EPOCHS,\n            \"model_config\": ema.config.to_dict(),\n            \"model_state\": ema.state_dict(),\n            \"dataset_contract\": contract,\n            \"best_validation_loss\": candidate[\"loss\"],\n            \"repair_protocol\": protocol,\n            \"source_checkpoint_sha256\": sha(original),\n        },\n    )\n    save(\n        output / \"summary.json\",\n        {\n            \"epochs\": EPOCHS,\n            \"training_history\": history,\n            \"baseline_val\": baseline,\n            \"candidate_val\": candidate,\n            \"natural_val_loss_ratio\": ratio,\n            \"natural_val_loss_gate_pass\": ratio <= 1.10,\n            \"selected_for_default_model\": False,\n            \"frozen_assets\": verify_assets(),\n        },\n    )\n    save(\n        output / \"output_manifest.json\",\n        {\n            str(p.relative_to(output)): sha(p)\n            for p in output.rglob(\"*\")\n            if p.is_file() and p.name != \"output_manifest.json\"\n        },\n    )\n    print(\n        json.dumps(\n            {\n                \"natural_val_loss_ratio\": ratio,\n                \"gate_pass\": ratio <= 1.10,\n                \"checkpoint\": str(output / \"candidate_diffusion.pt\"),\n            }\n        ),\n        flush=True,\n    )\n\n\nif __name__ == \"__main__\":\n    main()\n"
+  },
+  "retained_candidate_model_and_learning_states": {
+    "/media/hp/DATA/nuplan_workspace/FITWMAMS_models/hierarchical_world_model/maneuver_enriched_reference/candidate_diffusion.pt": "6ae73b565665d983e04ce69758e1c87f42824893a3f4100ae0421851100add48",
+    "/media/hp/DATA/nuplan_workspace/FITWMAMS_models/hierarchical_world_model/maneuver_enriched_reference/epoch_01_training_state.pt": "42d59c1de66e76e2048392e1526c1bb21177988fb7e0911a405d040c1060001a",
+    "/media/hp/DATA/nuplan_workspace/FITWMAMS_models/hierarchical_world_model/maneuver_enriched_reference/epoch_02_training_state.pt": "be4bb5f01cc4341f1c3b4a774e6f5e8aa170210f62d6c05f9a7c9ada6034a28b",
+    "/media/hp/DATA/nuplan_workspace/FITWMAMS_models/hierarchical_world_model/maneuver_enriched_reference/epoch_03_training_state.pt": "067557fcd0da027e5ab101f733e24d3b896e676208c410d352178298860dabbf",
+    "/media/hp/DATA/nuplan_workspace/FITWMAMS_models/hierarchical_world_model/maneuver_enriched_reference/epoch_04_training_state.pt": "c1ab6a1de1a071ebe8cbb239c5016e98dbe160ab173299f0dc5633140f227368",
+    "/media/hp/DATA/nuplan_workspace/FITWMAMS_models/hierarchical_world_model/maneuver_enriched_reference/epoch_05_training_state.pt": "08c48416bdf5195a7df5fe5a4991cbd4e0efe2ace3d02a02e5d3eddba4c89da5"
+  },
+  "note": "Historical paths inside original summary fields are execution identifiers, not live navigation or required file availability."
+}

@@ -1,0 +1,9 @@
+{
+  "before_file_sha256": "819dfdcaf8a270e77c83e16edaa9e5f4fbfb964d569abb85ab26c2c7324179e7",
+  "unchanged_rule_functions": {
+    "source_candidates": "4695f5eb9de20daab85f1e58b4760c7579fafc558302356dcdd55b3c5a1a2a66",
+    "qualify_one": "ebd3feee49b5cef58d246eb33b44b0bef77a4598e9b51f4bb0468823df8fe637"
+  },
+  "change": "Add test=2 to source partition dispatch only; all geometry, visibility, controls, ranking and thresholds unchanged",
+  "policy_changes": false
+}

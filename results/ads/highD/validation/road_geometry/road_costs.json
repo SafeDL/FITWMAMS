@@ -1,0 +1,10 @@
+{
+  "cpu_core_hours": 0.0011632822555555555,
+  "gpu_hours_upper_bound": 0.0011770269838881277,
+  "new_source_calls": 2,
+  "nuplan_calls": 0,
+  "source_calls_remaining": 73,
+  "source_calls_total": 183,
+  "training_updates": 0,
+  "wall_seconds": 4.237293911006418
+}

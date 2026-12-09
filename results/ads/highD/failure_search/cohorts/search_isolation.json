@@ -1,0 +1,23 @@
+{
+  "all_materialized_search_attempts": {
+    "carl/repeat_0/allocated": 1667,
+    "carl/repeat_0/uniform": 1667,
+    "carl/repeat_1/allocated": 1667,
+    "carl/repeat_1/uniform": 1667,
+    "carl/repeat_2/allocated": 1666,
+    "carl/repeat_2/uniform": 1666,
+    "diffusion_planner/repeat_0/allocated": 1667,
+    "diffusion_planner/repeat_0/uniform": 1667,
+    "diffusion_planner/repeat_1/allocated": 1667,
+    "diffusion_planner/repeat_1/uniform": 1667,
+    "diffusion_planner/repeat_2/allocated": 1666,
+    "diffusion_planner/repeat_2/uniform": 1666
+  },
+  "disjoint_by": [
+    "instance_id",
+    "parent_id",
+    "root",
+    "complete_exogenous_state"
+  ],
+  "status": "passed"
+}

@@ -1,0 +1,13 @@
+{
+  "counts": {
+    "following": 230,
+    "ego_merge_exit_or_lane_change": 219,
+    "unknown_or_omitted": 171,
+    "free_flow": 147,
+    "neighbor_cut_in": 74,
+    "corridor_release": 55
+  },
+  "paired_sha256": "4ba188e884d9f57de54696d56713e3fc71cf35d294855f449d03665cbe4c7bde",
+  "maneuvers_sha256": "a8f610c182649b6777a1e95dffe9e1fb39820a3a5cdcf87150e0937504b1b400",
+  "strata_sha256": "f56aafbe45cff3f6f0ccf739ee498f94ffb92bce3732921a6c44ae721f388e9e"
+}

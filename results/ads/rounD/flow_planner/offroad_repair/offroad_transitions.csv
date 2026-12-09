@@ -1,0 +1,13 @@
+cohort,transition,denominator,pairs,earlier_official_end,equal_end_frame,earlier_repaired_end,official_compound,repaired_compound
+tail,safe_to_offroad,5000,49,0,1,48,0,0
+tail,collision_to_offroad,5000,16,1,0,15,0,0
+tail,offroad_to_safe,5000,38,38,0,0,0,0
+tail,persistent_offroad,5000,156,82,33,41,0,0
+natural,safe_to_offroad,5000,38,0,1,37,0,0
+natural,collision_to_offroad,5000,9,1,0,8,0,0
+natural,offroad_to_safe,5000,22,22,0,0,0,0
+natural,persistent_offroad,5000,80,37,13,30,0,0
+recorded,safe_to_offroad,2338,22,0,0,22,0,0
+recorded,collision_to_offroad,2338,9,6,0,3,0,0
+recorded,offroad_to_safe,2338,15,15,0,0,0,0
+recorded,persistent_offroad,2338,27,14,2,11,0,0

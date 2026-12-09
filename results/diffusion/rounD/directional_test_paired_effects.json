@@ -1,0 +1,29 @@
+{
+  "candidate": "longitudinal_and_soft_lateral",
+  "freeze_sha256": "bcd0d95ce440d7a5371cc2a76494df1fb0875ce48b0be381d873463a6f9bfb83",
+  "paired_ade_m": {
+    "descriptive_recording_cl95": [
+      -0.0021457335167321336,
+      -0.0003454053837922705
+    ],
+    "weighted_difference": -0.0012542742104702195
+  },
+  "paired_tracking": {
+    "descriptive_recording_cl95": [
+      -0.004422169811320755,
+      0.00873015873015873
+    ],
+    "difference": 0.0015852885225111635,
+    "improved": 59,
+    "worsened": 54
+  },
+  "paired_windows": 3154,
+  "pairs_sha256": "3d763b57abad8d3b46f298d1ddbfd4b4918ada39bf3c4fb4c70a85e045dbe3c9",
+  "reference": "pchip",
+  "test_recordings": [
+    2,
+    5,
+    8,
+    21
+  ]
+}

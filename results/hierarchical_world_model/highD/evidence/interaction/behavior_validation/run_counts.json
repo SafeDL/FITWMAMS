@@ -1,0 +1,14 @@
+{
+  "test_events": 270,
+  "val_interface_events": 12,
+  "test_sequences": 17820,
+  "test_rollouts": 8910,
+  "val_sequences": 792,
+  "val_rollouts": 396,
+  "reused_highd_pairs": 329,
+  "reused_controlled_pairs": 147,
+  "reused_val_pairs": 40,
+  "new_B_runs": 0,
+  "models_trained": 0,
+  "thresholds_adjusted": false
+}

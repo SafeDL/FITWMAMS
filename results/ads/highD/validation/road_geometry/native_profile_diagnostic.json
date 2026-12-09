@@ -1,0 +1,468 @@
+{
+  "scope": "Offline control diagnostic only; official nuPlan pose-profile estimator and default longitudinal LQR gains, using stored raw planning outputs. This is not a closed-loop native controller comparison or a change to the ADS policy.",
+  "records": [
+    {
+      "id": "rear",
+      "case": 379,
+      "mode": "cold",
+      "speed": 31.824302673339844,
+      "first_future_xy": [
+        1.3050956726074219,
+        -0.05992268770933151
+      ],
+      "first_plan_speed": 13.065018056653136,
+      "first_control": [
+        -8.0,
+        -0.02855638787150383
+      ],
+      "mean_0_5s_plan_speed": 12.50739082236025,
+      "native_1s_reference_velocity": 12.443621707525175,
+      "native_longitudinal_lqr_command": -17.618800878013335,
+      "native_command_under_source_acceleration_limits": -8.0
+    },
+    {
+      "id": "rear",
+      "case": 379,
+      "mode": "kinematic_diagnostic",
+      "speed": 31.824302673339844,
+      "first_future_xy": [
+        1.4927406311035156,
+        -0.13796387612819672
+      ],
+      "first_plan_speed": 14.991117693156834,
+      "first_control": [
+        -8.0,
+        -0.03559429198503494
+      ],
+      "mean_0_5s_plan_speed": 14.256224388477497,
+      "native_1s_reference_velocity": 13.810270199012212,
+      "native_longitudinal_lqr_command": -16.376393158479665,
+      "native_command_under_source_acceleration_limits": -8.0
+    },
+    {
+      "id": "risk_actor",
+      "case": 473,
+      "mode": "cold",
+      "speed": 33.227291107177734,
+      "first_future_xy": [
+        1.3174762725830078,
+        -0.05814675986766815
+      ],
+      "first_plan_speed": 13.187801772725447,
+      "first_control": [
+        -8.0,
+        -0.022734442725777626
+      ],
+      "mean_0_5s_plan_speed": 12.487421945659253,
+      "native_1s_reference_velocity": 12.37330599997525,
+      "native_longitudinal_lqr_command": -18.958168279274982,
+      "native_command_under_source_acceleration_limits": -8.0
+    },
+    {
+      "id": "risk_actor",
+      "case": 473,
+      "mode": "kinematic_diagnostic",
+      "speed": 33.227291107177734,
+      "first_future_xy": [
+        1.4560909271240234,
+        -0.13064341247081757
+      ],
+      "first_plan_speed": 14.622253417326682,
+      "first_control": [
+        -8.0,
+        -0.03816433623433113
+      ],
+      "mean_0_5s_plan_speed": 14.121838265264662,
+      "native_1s_reference_velocity": 13.72945367514969,
+      "native_longitudinal_lqr_command": -17.725306756389127,
+      "native_command_under_source_acceleration_limits": -8.0
+    },
+    {
+      "id": "lateral",
+      "case": 1591,
+      "mode": "cold",
+      "speed": 29.965621948242188,
+      "first_future_xy": [
+        0.5292024612426758,
+        -0.18462242186069489
+      ],
+      "first_plan_speed": 5.734239323712918,
+      "first_control": [
+        -8.0,
+        -0.14928306639194489
+      ],
+      "mean_0_5s_plan_speed": 10.276183297537958,
+      "native_1s_reference_velocity": 11.026453385426791,
+      "native_longitudinal_lqr_command": -17.217425966195815,
+      "native_command_under_source_acceleration_limits": -8.0
+    },
+    {
+      "id": "lateral",
+      "case": 1591,
+      "mode": "kinematic_diagnostic",
+      "speed": 29.965621948242188,
+      "first_future_xy": [
+        0.6661138534545898,
+        -0.09682348370552063
+      ],
+      "first_plan_speed": 6.78986240477837,
+      "first_control": [
+        -8.0,
+        -0.08525179326534271
+      ],
+      "mean_0_5s_plan_speed": 11.764498328052452,
+      "native_1s_reference_velocity": 12.170537224029289,
+      "native_longitudinal_lqr_command": -16.177349749284453,
+      "native_command_under_source_acceleration_limits": -8.0
+    },
+    {
+      "id": "side_chain",
+      "case": 293,
+      "mode": "cold",
+      "speed": 30.098682403564453,
+      "first_future_xy": [
+        1.3091201782226562,
+        -0.06669775396585464
+      ],
+      "first_plan_speed": 13.108910155143851,
+      "first_control": [
+        -8.0,
+        -0.060223452746868134
+      ],
+      "mean_0_5s_plan_speed": 12.403766039676345,
+      "native_1s_reference_velocity": 12.24189450596764,
+      "native_longitudinal_lqr_command": -16.23344354326983,
+      "native_command_under_source_acceleration_limits": -8.0
+    },
+    {
+      "id": "side_chain",
+      "case": 293,
+      "mode": "kinematic_diagnostic",
+      "speed": 30.098682403564453,
+      "first_future_xy": [
+        1.477621078491211,
+        -0.14305707812309265
+      ],
+      "first_plan_speed": 14.849745684351202,
+      "first_control": [
+        -8.0,
+        -0.0781712681055069
+      ],
+      "mean_0_5s_plan_speed": 14.16095045059284,
+      "native_1s_reference_velocity": 13.691675678428203,
+      "native_longitudinal_lqr_command": -14.915460659214771,
+      "native_command_under_source_acceleration_limits": -8.0
+    },
+    {
+      "id": "rear_chain",
+      "case": 3133,
+      "mode": "cold",
+      "speed": 33.14091491699219,
+      "first_future_xy": [
+        1.3022384643554688,
+        -0.05464618653059006
+      ],
+      "first_plan_speed": 13.03427309848798,
+      "first_control": [
+        -8.0,
+        -0.025233520194888115
+      ],
+      "mean_0_5s_plan_speed": 12.235791257011966,
+      "native_1s_reference_velocity": 12.196334543363738,
+      "native_longitudinal_lqr_command": -19.040527612389496,
+      "native_command_under_source_acceleration_limits": -8.0
+    },
+    {
+      "id": "rear_chain",
+      "case": 3133,
+      "mode": "kinematic_diagnostic",
+      "speed": 33.14091491699219,
+      "first_future_xy": [
+        1.4527883529663086,
+        -0.1301136463880539
+      ],
+      "first_plan_speed": 14.588059763933327,
+      "first_control": [
+        -8.0,
+        -0.03377971425652504
+      ],
+      "mean_0_5s_plan_speed": 13.995165367025649,
+      "native_1s_reference_velocity": 13.592807324592492,
+      "native_longitudinal_lqr_command": -17.77100690218154,
+      "native_command_under_source_acceleration_limits": -8.0
+    },
+    {
+      "id": "pair_missing",
+      "case": 62,
+      "mode": "cold",
+      "speed": 27.735157012939453,
+      "first_future_xy": [
+        1.221364974975586,
+        -0.07861679792404175
+      ],
+      "first_plan_speed": 12.239007329955157,
+      "first_control": [
+        -8.0,
+        -0.04514601081609726
+      ],
+      "mean_0_5s_plan_speed": 11.818583947421297,
+      "native_1s_reference_velocity": 11.773109676984545,
+      "native_longitudinal_lqr_command": -14.51095212359537,
+      "native_command_under_source_acceleration_limits": -8.0
+    },
+    {
+      "id": "pair_missing",
+      "case": 62,
+      "mode": "kinematic_diagnostic",
+      "speed": 27.735157012939453,
+      "first_future_xy": [
+        1.5225505828857422,
+        -0.1686166524887085
+      ],
+      "first_plan_speed": 15.320112185687096,
+      "first_control": [
+        -8.0,
+        -0.06474000215530396
+      ],
+      "mean_0_5s_plan_speed": 14.714243118547728,
+      "native_1s_reference_velocity": 14.280930910655439,
+      "native_longitudinal_lqr_command": -12.231114638440012,
+      "native_command_under_source_acceleration_limits": -8.0
+    },
+    {
+      "id": "early_safe",
+      "case": 3965,
+      "mode": "cold",
+      "speed": 24.94059181213379,
+      "first_future_xy": [
+        1.1544170379638672,
+        -0.07709814608097076
+      ],
+      "first_plan_speed": 11.569673114732213,
+      "first_control": [
+        -8.0,
+        -0.06950763612985611
+      ],
+      "mean_0_5s_plan_speed": 11.428818611505141,
+      "native_1s_reference_velocity": 11.390922191330189,
+      "native_longitudinal_lqr_command": -12.317881473457819,
+      "native_command_under_source_acceleration_limits": -8.0
+    },
+    {
+      "id": "early_safe",
+      "case": 3965,
+      "mode": "kinematic_diagnostic",
+      "speed": 24.94059181213379,
+      "first_future_xy": [
+        1.4731225967407227,
+        -0.16391834616661072
+      ],
+      "first_plan_speed": 14.825197519569109,
+      "first_control": [
+        -8.0,
+        -0.0857369676232338
+      ],
+      "mean_0_5s_plan_speed": 14.205585354624262,
+      "native_1s_reference_velocity": 13.723893122906492,
+      "native_longitudinal_lqr_command": -10.196998808388452,
+      "native_command_under_source_acceleration_limits": -8.0
+    },
+    {
+      "id": "early_unresolved",
+      "case": 3438,
+      "mode": "cold",
+      "speed": 30.963838577270508,
+      "first_future_xy": [
+        1.2587518692016602,
+        -0.07102413475513458
+      ],
+      "first_plan_speed": 12.6087299649039,
+      "first_control": [
+        -8.0,
+        -0.05513466149568558
+      ],
+      "mean_0_5s_plan_speed": 11.971284607743142,
+      "native_1s_reference_velocity": 11.781982406378605,
+      "native_longitudinal_lqr_command": -17.438051064447187,
+      "native_command_under_source_acceleration_limits": -8.0
+    },
+    {
+      "id": "early_unresolved",
+      "case": 3438,
+      "mode": "kinematic_diagnostic",
+      "speed": 30.963838577270508,
+      "first_future_xy": [
+        1.4478521347045898,
+        -0.14161086082458496
+      ],
+      "first_plan_speed": 14.553670929868698,
+      "first_control": [
+        -8.0,
+        -0.08499787002801895
+      ],
+      "mean_0_5s_plan_speed": 13.919095628476715,
+      "native_1s_reference_velocity": 13.451040756127107,
+      "native_longitudinal_lqr_command": -15.920725291948546,
+      "native_command_under_source_acceleration_limits": -8.0
+    },
+    {
+      "id": "front_unresolved",
+      "case": 4894,
+      "mode": "cold",
+      "speed": 31.619844436645508,
+      "first_future_xy": [
+        1.3375434875488281,
+        -0.08254608511924744
+      ],
+      "first_plan_speed": 13.404060062128714,
+      "first_control": [
+        -8.0,
+        -0.07316147536039352
+      ],
+      "mean_0_5s_plan_speed": 13.314390782506763,
+      "native_1s_reference_velocity": 13.194364708322036,
+      "native_longitudinal_lqr_command": -16.750436116657703,
+      "native_command_under_source_acceleration_limits": -8.0
+    },
+    {
+      "id": "front_unresolved",
+      "case": 4894,
+      "mode": "kinematic_diagnostic",
+      "speed": 31.619844436645508,
+      "first_future_xy": [
+        1.4594917297363281,
+        -0.12150955200195312
+      ],
+      "first_plan_speed": 14.648599858906945,
+      "first_control": [
+        -8.0,
+        -0.050111837685108185
+      ],
+      "mean_0_5s_plan_speed": 14.823974454332415,
+      "native_1s_reference_velocity": 14.53664527052398,
+      "native_longitudinal_lqr_command": -15.530181060110479,
+      "native_command_under_source_acceleration_limits": -8.0
+    },
+    {
+      "id": "lateral_unresolved",
+      "case": 4799,
+      "mode": "cold",
+      "speed": 29.14191246032715,
+      "first_future_xy": [
+        0.34957218170166016,
+        -0.2869521677494049
+      ],
+      "first_plan_speed": 4.664517865033659,
+      "first_control": [
+        -8.0,
+        -0.15168197453022003
+      ],
+      "mean_0_5s_plan_speed": 9.448073982283422,
+      "native_1s_reference_velocity": 10.305738253627245,
+      "native_longitudinal_lqr_command": -17.123794733363546,
+      "native_command_under_source_acceleration_limits": -8.0
+    },
+    {
+      "id": "lateral_unresolved",
+      "case": 4799,
+      "mode": "kinematic_diagnostic",
+      "speed": 29.14191246032715,
+      "first_future_xy": [
+        0.5004501342773438,
+        -0.24684442579746246
+      ],
+      "first_plan_speed": 5.730992679413601,
+      "first_control": [
+        -8.0,
+        -0.17465786635875702
+      ],
+      "mean_0_5s_plan_speed": 10.491624650326486,
+      "native_1s_reference_velocity": 11.034827054692883,
+      "native_longitudinal_lqr_command": -16.460986732394787,
+      "native_command_under_source_acceleration_limits": -8.0
+    },
+    {
+      "id": "initial_npc",
+      "case": 4895,
+      "mode": "cold",
+      "speed": 23.3454647064209,
+      "first_future_xy": [
+        1.2402896881103516,
+        -0.057095952332019806
+      ],
+      "first_plan_speed": 12.414924153336875,
+      "first_control": [
+        -8.0,
+        -0.027667490765452385
+      ],
+      "mean_0_5s_plan_speed": 12.138104105099409,
+      "native_1s_reference_velocity": 12.072248109031873,
+      "native_longitudinal_lqr_command": -10.248378724899114,
+      "native_command_under_source_acceleration_limits": -8.0
+    },
+    {
+      "id": "initial_npc",
+      "case": 4895,
+      "mode": "kinematic_diagnostic",
+      "speed": 23.3454647064209,
+      "first_future_xy": [
+        1.5422735214233398,
+        -0.15139637887477875
+      ],
+      "first_plan_speed": 15.49430277903927,
+      "first_control": [
+        -8.0,
+        -0.04960505664348602
+      ],
+      "mean_0_5s_plan_speed": 14.532704685180718,
+      "native_1s_reference_velocity": 14.029296532684018,
+      "native_longitudinal_lqr_command": -8.469243794306255,
+      "native_command_under_source_acceleration_limits": -8.0
+    },
+    {
+      "id": "high_speed",
+      "case": 4950,
+      "mode": "cold",
+      "speed": 48.81813049316406,
+      "first_future_xy": [
+        1.2732610702514648,
+        -0.07927888631820679
+      ],
+      "first_plan_speed": 12.758856496216259,
+      "first_control": [
+        -8.0,
+        -0.052625179290771484
+      ],
+      "mean_0_5s_plan_speed": 12.20963117713068,
+      "native_1s_reference_velocity": 11.98785674416667,
+      "native_longitudinal_lqr_command": -33.48206704454308,
+      "native_command_under_source_acceleration_limits": -8.0
+    },
+    {
+      "id": "high_speed",
+      "case": 4950,
+      "mode": "kinematic_diagnostic",
+      "speed": 48.81813049316406,
+      "first_future_xy": [
+        1.3815441131591797,
+        -0.13922443985939026
+      ],
+      "first_plan_speed": 13.888460331199353,
+      "first_control": [
+        -8.0,
+        -0.05167718976736069
+      ],
+      "mean_0_5s_plan_speed": 13.816471876226249,
+      "native_1s_reference_velocity": 13.435166760588276,
+      "native_longitudinal_lqr_command": -32.16633066597799,
+      "native_command_under_source_acceleration_limits": -8.0
+    }
+  ],
+  "max_brake_cases": 24,
+  "cases": 24,
+  "official_sources": {
+    "/media/hp/DATA/nuplan_workspace/third_party/nuplan-devkit/nuplan/planning/simulation/controller/tracker/lqr.py": "34c2ca40a6111824b6b3865520df145a860f71fda0b416108d7c62a0fa3fad5b",
+    "/media/hp/DATA/nuplan_workspace/third_party/nuplan-devkit/nuplan/planning/simulation/controller/tracker/tracker_utils.py": "a1e6d3a39201ee6bd6839a058293236e971a68e7f383ac6b3314104ac341b87a",
+    "/media/hp/DATA/nuplan_workspace/third_party/nuplan-devkit/nuplan/planning/script/config/simulation/ego_controller/tracker/lqr_tracker.yaml": "79d9baa95cf6b4046f0f230d5b4576c13d13b50a2871f2af5f1d2d5d45f6a14c"
+  }
+}

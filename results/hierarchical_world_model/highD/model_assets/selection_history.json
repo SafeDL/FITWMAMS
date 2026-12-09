@@ -1,0 +1,48 @@
+{
+  "purpose": "Selection decisions supporting the published NPC parameters and the policy-calibration reference. Original full search records were retired before this cleanup.",
+  "records": [
+    {
+      "path": "archive/hierarchical_world_model/npc_method_cleanup/holdout_study/search/selection.json",
+      "sha256": "d9a7f4278b507f4d4a0ed5805d6439e7343d0876114ff79a24fda2a016bb79f9",
+      "decision": {
+        "Test_used_for_selection": false,
+        "candidates_evaluated": 64,
+        "fit_split": "train",
+        "phase": "validation",
+        "publishable": true,
+        "representatives": {
+          "joint": "joint_2_04",
+          "local": "local",
+          "population": "population_2_06",
+          "reference": "reference"
+        },
+        "selected": "reference",
+        "selected_stage": "reference",
+        "selection_split": "val",
+        "status": "complete",
+        "unique_candidate_parameter_sets": 59
+      },
+      "reason": "superseded_parameter_search"
+    },
+    {
+      "path": "archive/hierarchical_world_model/npc_population_environment/previous_results/search/selection.json",
+      "sha256": "d7e1a115cdf5abd1064cbeac67d397a9e05270ce4963b86f4bc482d8510abb6b",
+      "decision": {
+        "Test_used_for_selection": false,
+        "candidates_evaluated": 48,
+        "fit_split": "train",
+        "representatives": {
+          "calibrated": "calibrated",
+          "joint": "joint_0_01",
+          "local": "local",
+          "longitudinal_only": "initial_03"
+        },
+        "selected": "joint_0_01",
+        "selection_split": "val",
+        "status": "complete",
+        "stop_reason": "both configured 32-evaluation arm budgets completed"
+      },
+      "reason": "superseded_parameter_search"
+    }
+  ]
+}

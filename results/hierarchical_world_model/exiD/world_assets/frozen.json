@@ -1,0 +1,17 @@
+{
+  "dataset": "exiD",
+  "status": "pass",
+  "seed": 20260926,
+  "causal_response_sha256": "d5c645eb8d1b6154902c8ac8f2bac5d0009328271b6dd5ca553f2c90d9de21f5",
+  "test_report_sha256": "35b88da596cdc1a142093daf818a0d14c05ecdb8008470f3f3c84431eefd4786",
+  "test_report_path": "/home/hp/FITWMAMS/results/exiD/runs/traffic_world_v2/world_evaluation/test_fixed/test_report.json",
+  "qualification_sha256": {
+    "/home/hp/FITWMAMS/results/exiD/runs/traffic_world_v2/qualification/gate_a_qualification/tail.json": "d1180eed9fd3f450efe66243335a7f5c399fd201170e52934f6b6aa85f978e25",
+    "/home/hp/FITWMAMS/results/exiD/runs/traffic_world_v2/qualification/gate_a_qualification/natural.json": "9f47daa3bb5745aa609345da5bb6c5ef5163d0b15faed97e9fb8ba6112a4ce08"
+  },
+  "source_sha256": {
+    "curved_evaluation.py": "4832721abc7933c070d0cd2f2809d1772ed644037e9c9fc87473be655f182600",
+    "curved_world.py": "fa5a64d13a26a4054218b7b861025aeb1e35ac51066e23d8c3fb3c9f484c308b",
+    "curved_support.py": "3e8825a6dd1893fb209dc821ecd7f02567770e630424cec103e9a3da09d3c89e"
+  }
+}

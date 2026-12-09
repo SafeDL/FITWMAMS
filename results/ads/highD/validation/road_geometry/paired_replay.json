@@ -1,0 +1,342 @@
+[
+  {
+    "id": "rear_original_policy",
+    "geometry_changed": false,
+    "original_collision": true,
+    "new_collision": true,
+    "comparison": {
+      "states": {
+        "same_shape": true,
+        "max_absolute_error": 0.0
+      },
+      "controls": {
+        "same_shape": true,
+        "max_absolute_error": 0.0
+      }
+    },
+    "npc_offroad_during_execution": false
+  },
+  {
+    "id": "risk_actor_original_policy",
+    "geometry_changed": false,
+    "original_collision": true,
+    "new_collision": true,
+    "comparison": {
+      "states": {
+        "same_shape": true,
+        "max_absolute_error": 0.0
+      },
+      "controls": {
+        "same_shape": true,
+        "max_absolute_error": 0.0
+      }
+    },
+    "npc_offroad_during_execution": false
+  },
+  {
+    "id": "lateral_original_policy",
+    "geometry_changed": false,
+    "original_collision": true,
+    "new_collision": true,
+    "comparison": {
+      "states": {
+        "same_shape": true,
+        "max_absolute_error": 0.0
+      },
+      "controls": {
+        "same_shape": true,
+        "max_absolute_error": 0.0
+      }
+    },
+    "npc_offroad_during_execution": true
+  },
+  {
+    "id": "side_chain_original_policy",
+    "geometry_changed": false,
+    "original_collision": true,
+    "new_collision": true,
+    "comparison": {
+      "states": {
+        "same_shape": true,
+        "max_absolute_error": 0.0
+      },
+      "controls": {
+        "same_shape": true,
+        "max_absolute_error": 0.0
+      }
+    },
+    "npc_offroad_during_execution": false
+  },
+  {
+    "id": "rear_chain_original_policy",
+    "geometry_changed": false,
+    "original_collision": true,
+    "new_collision": true,
+    "comparison": {
+      "states": {
+        "same_shape": true,
+        "max_absolute_error": 0.0
+      },
+      "controls": {
+        "same_shape": true,
+        "max_absolute_error": 0.0
+      }
+    },
+    "npc_offroad_during_execution": true
+  },
+  {
+    "id": "pair_missing_original_policy",
+    "geometry_changed": false,
+    "original_collision": true,
+    "new_collision": true,
+    "comparison": {
+      "states": {
+        "same_shape": true,
+        "max_absolute_error": 0.0
+      },
+      "controls": {
+        "same_shape": true,
+        "max_absolute_error": 0.0
+      }
+    },
+    "npc_offroad_during_execution": false
+  },
+  {
+    "id": "early_safe_original_policy",
+    "geometry_changed": false,
+    "original_collision": true,
+    "new_collision": true,
+    "comparison": {
+      "states": {
+        "same_shape": true,
+        "max_absolute_error": 0.0
+      },
+      "controls": {
+        "same_shape": true,
+        "max_absolute_error": 0.0
+      }
+    },
+    "npc_offroad_during_execution": false
+  },
+  {
+    "id": "early_unresolved_original_policy",
+    "geometry_changed": false,
+    "original_collision": true,
+    "new_collision": true,
+    "comparison": {
+      "states": {
+        "same_shape": true,
+        "max_absolute_error": 0.0
+      },
+      "controls": {
+        "same_shape": true,
+        "max_absolute_error": 0.0
+      }
+    },
+    "npc_offroad_during_execution": false
+  },
+  {
+    "id": "front_unresolved_original_policy",
+    "geometry_changed": false,
+    "original_collision": true,
+    "new_collision": true,
+    "comparison": {
+      "states": {
+        "same_shape": true,
+        "max_absolute_error": 0.0
+      },
+      "controls": {
+        "same_shape": true,
+        "max_absolute_error": 0.0
+      }
+    },
+    "npc_offroad_during_execution": false
+  },
+  {
+    "id": "lateral_unresolved_original_policy",
+    "geometry_changed": false,
+    "original_collision": true,
+    "new_collision": true,
+    "comparison": {
+      "states": {
+        "same_shape": true,
+        "max_absolute_error": 0.0
+      },
+      "controls": {
+        "same_shape": true,
+        "max_absolute_error": 0.0
+      }
+    },
+    "npc_offroad_during_execution": false
+  },
+  {
+    "id": "initial_npc_original_policy",
+    "geometry_changed": true,
+    "original_collision": true,
+    "new_collision": true,
+    "comparison": {
+      "states": {
+        "same_shape": true,
+        "max_absolute_error": 0.0193328857421875
+      },
+      "controls": {
+        "same_shape": true,
+        "max_absolute_error": 0.00043272972106933594
+      }
+    },
+    "npc_offroad_during_execution": false
+  },
+  {
+    "id": "high_speed_original_policy",
+    "geometry_changed": false,
+    "original_collision": true,
+    "new_collision": true,
+    "comparison": {
+      "states": {
+        "same_shape": true,
+        "max_absolute_error": 0.0
+      },
+      "controls": {
+        "same_shape": true,
+        "max_absolute_error": 0.0
+      }
+    },
+    "npc_offroad_during_execution": false
+  },
+  {
+    "id": "initial_npc_other_original_policy",
+    "geometry_changed": true,
+    "original_collision": true,
+    "new_collision": true,
+    "comparison": {
+      "states": {
+        "same_shape": true,
+        "max_absolute_error": 0.0228271484375
+      },
+      "controls": {
+        "same_shape": true,
+        "max_absolute_error": 0.00052681565284729
+      }
+    },
+    "npc_offroad_during_execution": false
+  },
+  {
+    "id": "ordinary_1_original_policy",
+    "geometry_changed": false,
+    "original_collision": false,
+    "new_collision": false,
+    "comparison": {
+      "states": {
+        "same_shape": true,
+        "max_absolute_error": 0.0
+      },
+      "controls": {
+        "same_shape": true,
+        "max_absolute_error": 0.0
+      }
+    },
+    "npc_offroad_during_execution": false
+  },
+  {
+    "id": "ordinary_101_original_policy",
+    "geometry_changed": false,
+    "original_collision": false,
+    "new_collision": false,
+    "comparison": {
+      "states": {
+        "same_shape": true,
+        "max_absolute_error": 0.0
+      },
+      "controls": {
+        "same_shape": true,
+        "max_absolute_error": 0.0
+      }
+    },
+    "npc_offroad_during_execution": false
+  },
+  {
+    "id": "ordinary_201_original_policy",
+    "geometry_changed": false,
+    "original_collision": false,
+    "new_collision": false,
+    "comparison": {
+      "states": {
+        "same_shape": true,
+        "max_absolute_error": 0.0
+      },
+      "controls": {
+        "same_shape": true,
+        "max_absolute_error": 0.0
+      }
+    },
+    "npc_offroad_during_execution": true
+  },
+  {
+    "id": "ordinary_301_original_policy",
+    "geometry_changed": false,
+    "original_collision": false,
+    "new_collision": false,
+    "comparison": {
+      "states": {
+        "same_shape": true,
+        "max_absolute_error": 0.0
+      },
+      "controls": {
+        "same_shape": true,
+        "max_absolute_error": 0.0
+      }
+    },
+    "npc_offroad_during_execution": false
+  },
+  {
+    "id": "ordinary_401_original_policy",
+    "geometry_changed": false,
+    "original_collision": false,
+    "new_collision": false,
+    "comparison": {
+      "states": {
+        "same_shape": true,
+        "max_absolute_error": 0.0
+      },
+      "controls": {
+        "same_shape": true,
+        "max_absolute_error": 0.0
+      }
+    },
+    "npc_offroad_during_execution": false
+  },
+  {
+    "id": "ordinary_501_original_policy",
+    "geometry_changed": false,
+    "original_collision": false,
+    "new_collision": false,
+    "comparison": {
+      "states": {
+        "same_shape": true,
+        "max_absolute_error": 0.0
+      },
+      "controls": {
+        "same_shape": true,
+        "max_absolute_error": 0.0
+      }
+    },
+    "npc_offroad_during_execution": false
+  },
+  {
+    "id": "ordinary_601_original_policy",
+    "geometry_changed": false,
+    "original_collision": false,
+    "new_collision": false,
+    "comparison": {
+      "states": {
+        "same_shape": true,
+        "max_absolute_error": 0.0
+      },
+      "controls": {
+        "same_shape": true,
+        "max_absolute_error": 0.0
+      }
+    },
+    "npc_offroad_during_execution": false
+  }
+]

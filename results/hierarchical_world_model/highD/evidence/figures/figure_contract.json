@@ -1,0 +1,260 @@
+{
+  "date": "2026-11-12",
+  "backend": "python",
+  "scope": "Read-only visualization; no new simulation, training, model selection, or numeric evidence overwrite.",
+  "export": {
+    "final": "PNG only",
+    "dpi": 300,
+    "width_inches": 7.2,
+    "font": "Genuine Times New Roman; risk_construction_validation 8–8.5 pt axes, 7.5 pt legends, 10 pt bare panel letters",
+    "qa": "Temporary PDF for rendered geometry and glyph audits; only PNG files in figures/.",
+    "palette": {
+      "observed": "#4C78A8",
+      "model": "#F58518",
+      "neutral": "#777777"
+    }
+  },
+  "statistics": {
+    "bootstrap": 2000,
+    "cluster": "highD recording",
+    "short": "Mean within physical event and technical repeats, then event-equal.",
+    "long": "Average technical repeats and both directions, then recording-equal.",
+    "test_role": "Development-following regression, not blind test.",
+    "intervals": "95% recording-cluster percentile intervals, no intervals with <3 recordings.",
+    "trajectory_examples": "Seed 20261015; source/event-ID first within prespecified category. Diagnostic failure selections explicitly labelled."
+  },
+  "baselines": {
+    "tracker": "Always track reference, one run per specification",
+    "history_full": "Selected history-initialized full model, three technical repeats",
+    "history_autonomous": "Always autonomous with same initialization, three repeats",
+    "frozen": "Original policy, same selected generator and randomness"
+  },
+  "figures": [
+    {
+      "stem": "long_horizon_natural_traffic",
+      "claim": "历史机动承接主要改善延续完成率，不能据此宣称自主发起和速度漂移均改善。",
+      "panel_roles": [
+        "换道率分解",
+        "配对率差及区间",
+        "速度JSD时间曲线",
+        "时距JSD时间曲线"
+      ],
+      "archetype": "quantitative grid"
+    },
+    {
+      "stem": "long_horizon_traffic_distributions",
+      "claim": "全时窗速度及时距密度为长期自主交通的直接分布参照，保留溢出质量。",
+      "panel_roles": [
+        "记录等权速度密度与区间",
+        "记录等权时距密度与区间"
+      ],
+      "archetype": "quantitative grid"
+    },
+    {
+      "stem": "factual_and_maneuver_preservation",
+      "claim": "参考跟踪保持位置；结点条件扩散的低末端误差仍不能保证完整机动。",
+      "panel_roles": [
+        "未来状态ADE及三基线",
+        "源完整子集完成率",
+        "同事件横向位置及参考",
+        "同事件横向速度"
+      ],
+      "archetype": "quantitative grid"
+    },
+    {
+      "stem": "paired_braking_and_cut_in_trajectories",
+      "claim": "相同参考与外生实现下，选择性交接从实际状态响应制动及接近切入。",
+      "panel_roles": [
+        "Three scenario-matched gap panels",
+        "Three scenario-matched action panels"
+      ],
+      "archetype": "2x3 paired trace grid"
+    },
+    {
+      "stem": "intervention_response_and_safety",
+      "claim": "制动和接近切入的响应优势与弱切入、加速、释放的不利结果同时保留。",
+      "panel_roles": [
+        "事件等权响应率",
+        "全场景碰撞率",
+        "已响应时延",
+        "实际动作类型"
+      ],
+      "archetype": "quantitative grid"
+    },
+    {
+      "stem": "acceleration_and_corridor_release",
+      "claim": "新机会组的加速响应成立；释放增量主要是减弱制动，并存在未响应。",
+      "panel_roles": [
+        "实际间距增长/释放过程",
+        "实际与自然加速度",
+        "所有规格的分母和边界"
+      ],
+      "archetype": "quantitative grid"
+    },
+    {
+      "stem": "real_data_maneuver_training",
+      "claim": "真实Train增加完整机动监督覆盖，但这次固定训练候选没有提高Val主完成数。",
+      "panel_roles": [
+        "原训练覆盖",
+        "训练损失过程",
+        "Val同事件完成比较",
+        "Val未来状态ADE配对差"
+      ],
+      "archetype": "quantitative grid"
+    },
+    {
+      "stem": "scene_topology_and_observation_coverage",
+      "claim": "当前源窗口覆盖不等于完整交互拓扑，四类真实分层比较仍缺证据。",
+      "panel_roles": [
+        "分区合格窗口数",
+        "Test源拓扑计数",
+        "最近邻与严格上下文",
+        "原175事件源截断分类"
+      ],
+      "archetype": "quantitative grid"
+    },
+    {
+      "stem": "handover_continuity_and_replay",
+      "claim": "交接按统一动力学积分，同布局固定随机重放及未交接控制一致。",
+      "panel_roles": [
+        "位置/速度积分残差",
+        "加速度/偏航率步变",
+        "重放与参考生成检查"
+      ],
+      "archetype": "quantitative grid"
+    },
+    {
+      "stem": "persistent_driver_population",
+      "claim": "当前冻结人群通过联合参数描述持久驾驶风格。",
+      "panel_roles": [
+        "五参数模型密度",
+        "对数参数相关矩阵"
+      ],
+      "archetype": "quantitative grid"
+    },
+    {
+      "stem": "npc_longitudinal_calibration",
+      "claim": "当前纵向修正由Train拟合、Val选择，短间距监督极稀疏。",
+      "panel_roles": [
+        "Val候选NLL",
+        "条件RMSE",
+        "条件偏差及样本量"
+      ],
+      "archetype": "quantitative grid"
+    },
+    {
+      "stem": "intervention_metric_road_scenes",
+      "claim": "Saved vehicle and road geometry identifies each paired interaction",
+      "panel_roles": [
+        "Braking",
+        "Weak cut-in",
+        "Closing cut-in"
+      ],
+      "archetype": "evidence grid"
+    },
+    {
+      "stem": "natural_traffic_marginal_distributions",
+      "claim": "Current Test six-feature marginal diagnostics",
+      "panel_roles": [
+        "Speed",
+        "Gap",
+        "Acceleration",
+        "Headway",
+        "Finite TTC",
+        "TTC overflow"
+      ],
+      "archetype": "evidence grid"
+    },
+    {
+      "stem": "car_following_interaction_density",
+      "claim": "Joint interaction structure and its residual",
+      "panel_roles": [
+        "Observed density",
+        "Current model density",
+        "Difference"
+      ],
+      "archetype": "evidence grid"
+    },
+    {
+      "stem": "natural_traffic_distribution_stability",
+      "claim": "Current Test time-dependent JSD without resets",
+      "panel_roles": [
+        "Speed",
+        "Gap",
+        "Acceleration",
+        "Headway"
+      ],
+      "archetype": "evidence grid"
+    },
+    {
+      "stem": "lane_change_execution_distributions",
+      "claim": "Observed-complete maneuver shape, distinct from occurrence",
+      "panel_roles": [
+        "Duration",
+        "Peak lateral speed",
+        "Peak lateral acceleration"
+      ],
+      "archetype": "evidence grid"
+    },
+    {
+      "stem": "recorded_state_conditional_behavior",
+      "claim": "Historical component snapshot; not current combined policy",
+      "panel_roles": [
+        "Free driving",
+        "Steady following",
+        "Approaching",
+        "Lower-y choice",
+        "Higher-y choice",
+        "Lane-start gap difference"
+      ],
+      "archetype": "evidence grid"
+    },
+    {
+      "stem": "natural_scene_factual_error_distributions",
+      "claim": "Population retention and legacy-event retention remain separate protocols",
+      "panel_roles": [
+        "10151 archived scenes",
+        "175 current legacy events"
+      ],
+      "archetype": "evidence grid"
+    },
+    {
+      "stem": "reference_applicability_selective_handover",
+      "claim": "Qualitative conceptual diagram only, no empirical geometry",
+      "panel_roles": [
+        "Reference knots",
+        "Interaction change",
+        "Selective handover"
+      ],
+      "archetype": "concept schematic"
+    }
+  ],
+  "integrity": [
+    "No synthetic ground truth.",
+    "No counterfactual ADE/FDE.",
+    "Legacy 175, new short 27, and long log 215 remain separate cohorts.",
+    "No four-topology performance ranking where strict context count is zero.",
+    "No unobserved-response delays filled with zero.",
+    "All fixed groups, crashes, no-response outcomes included.",
+    "Previous component results are historical and archived rather than relabelled current."
+  ],
+  "style_sources": [
+    "https://journals.ieeeauthorcenter.ieee.org/create-your-ieee-journal-article/create-graphics-for-your-article/resolution-and-size/",
+    "https://proceedingsoftheieee.ieee.org/resources/guidelines-for-figures-and-tables/"
+  ],
+  "adaptation": "Original Matplotlib layouts; existing project helpers retained for file location and 300 dpi. No external image or artwork reproduced.",
+  "revision": "Phase1 typography and evidence-figure restoration, user feedback 2026-11-12",
+  "artwork_text": "Axes, ticks, panel letters, legends and minimal experimental-condition identifiers only; no explanatory paragraphs, titles, footers, conclusion callouts or per-bar count annotations.",
+  "qa_user_overrides": {
+    "FONT-FAMILY": "The source validator only recognizes sans-serif families. The user explicitly requires Times New Roman and risk_construction_validation matching; genuine Times faces are SHA256-identified and all rendered PDF text runs are checked for Times New Roman. This user requirement overrides the validator font default.",
+    "RASTER-DPI": "User requires 300 dpi PNG, overriding the 600 dpi TIFF default."
+  },
+  "source_validation_scope": {
+    "single_file_static_scan_is_not_render_validation": true,
+    "font_policy": "Project requires genuine Times New Roman even though the generic source scanner does not whitelist it.",
+    "export_policy": "Project requires PNG/JPG; generic SVG/PDF/TIFF recommendations do not apply.",
+    "shared_renderer": "Caller-only scans do not inspect the imported renderer.",
+    "current_evidence": "Each figure_manifest.json entry contains its full alignment and rendered-font/text/collision results.",
+    "obsolete_source_scans_removed": true
+  }
+}

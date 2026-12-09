@@ -1,0 +1,9 @@
+{
+  "arm": "Official",
+  "outcomes_sha256": "4fff2b2312ae89d3a482ef20b37b582a1fe03c5c3f4c30d146cdf80cdb1cce43",
+  "panels_sha256": "f1b148e4f0fe7b2c15d3667853e05687549801e4761744eb310ea506d66326c1",
+  "road_conflict_forecast": null,
+  "seed": 1887663155,
+  "updates": 0,
+  "weights_sha256": "9231b4c02968c9e42dd2881ad3e7dd4bd362796f7b2c0158e0458c4ab3bde88e"
+}

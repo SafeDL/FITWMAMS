@@ -1,0 +1,425 @@
+{
+  "counts": {
+    "test": 6,
+    "train": 21,
+    "val": 6
+  },
+  "dataset": "inD",
+  "evt_recording_protocol_sha256": "b4344e9dd8057e9d82a63a9f70861e94b132d80d426efbc3b8f73b821ca2f04c",
+  "frame_rate_hz": 25,
+  "recordings": {
+    "0": {
+      "site": 4,
+      "split": "train",
+      "variant": "standard"
+    },
+    "1": {
+      "site": 4,
+      "split": "train",
+      "variant": "standard"
+    },
+    "10": {
+      "site": 1,
+      "split": "train",
+      "variant": "standard"
+    },
+    "11": {
+      "site": 1,
+      "split": "test",
+      "variant": "construction"
+    },
+    "12": {
+      "site": 1,
+      "split": "train",
+      "variant": "construction"
+    },
+    "13": {
+      "site": 1,
+      "split": "train",
+      "variant": "construction"
+    },
+    "14": {
+      "site": 1,
+      "split": "train",
+      "variant": "construction"
+    },
+    "15": {
+      "site": 1,
+      "split": "val",
+      "variant": "construction"
+    },
+    "16": {
+      "site": 1,
+      "split": "train",
+      "variant": "construction"
+    },
+    "17": {
+      "site": 1,
+      "split": "train",
+      "variant": "construction"
+    },
+    "18": {
+      "site": 2,
+      "split": "train",
+      "variant": "standard"
+    },
+    "19": {
+      "site": 2,
+      "split": "test",
+      "variant": "standard"
+    },
+    "2": {
+      "site": 4,
+      "split": "train",
+      "variant": "standard"
+    },
+    "20": {
+      "site": 2,
+      "split": "val",
+      "variant": "standard"
+    },
+    "21": {
+      "site": 2,
+      "split": "train",
+      "variant": "standard"
+    },
+    "22": {
+      "site": 2,
+      "split": "train",
+      "variant": "standard"
+    },
+    "23": {
+      "site": 2,
+      "split": "train",
+      "variant": "standard"
+    },
+    "24": {
+      "site": 2,
+      "split": "train",
+      "variant": "standard"
+    },
+    "25": {
+      "site": 2,
+      "split": "train",
+      "variant": "standard"
+    },
+    "26": {
+      "site": 2,
+      "split": "test",
+      "variant": "standard"
+    },
+    "27": {
+      "site": 2,
+      "split": "train",
+      "variant": "standard"
+    },
+    "28": {
+      "site": 2,
+      "split": "val",
+      "variant": "standard"
+    },
+    "29": {
+      "site": 2,
+      "split": "train",
+      "variant": "standard"
+    },
+    "3": {
+      "site": 4,
+      "split": "train",
+      "variant": "standard"
+    },
+    "30": {
+      "site": 3,
+      "split": "test",
+      "variant": "standard"
+    },
+    "31": {
+      "site": 3,
+      "split": "train",
+      "variant": "standard"
+    },
+    "32": {
+      "site": 3,
+      "split": "val",
+      "variant": "standard"
+    },
+    "4": {
+      "site": 4,
+      "split": "test",
+      "variant": "standard"
+    },
+    "5": {
+      "site": 4,
+      "split": "train",
+      "variant": "standard"
+    },
+    "6": {
+      "site": 4,
+      "split": "val",
+      "variant": "standard"
+    },
+    "7": {
+      "site": 1,
+      "split": "test",
+      "variant": "standard"
+    },
+    "8": {
+      "site": 1,
+      "split": "val",
+      "variant": "standard"
+    },
+    "9": {
+      "site": 1,
+      "split": "train",
+      "variant": "standard"
+    }
+  },
+  "revised_geometry": true,
+  "samples_per_window": 150,
+  "seed": 20260926,
+  "split_algorithm": "sorted recording IDs permuted per sorted site and map variant with numpy default_rng",
+  "strata": [
+    {
+      "map": {
+        "drivable_lanes": 78,
+        "excluded_lanelets_by_subtype": {},
+        "filled_internal_seam_areas_m2": [
+          0.6151699149595,
+          1.0248580159845013,
+          1.4809630430125018
+        ],
+        "lane_speed_limits_mps": [
+          13.88888888888889
+        ],
+        "lateral_edges": 24,
+        "longitudinal_edges": 79,
+        "mapped_exit_lanelets": [
+          1723,
+          1732,
+          1829,
+          1896
+        ],
+        "origin_utm32n": [
+          293487.1224,
+          5629711.58163
+        ],
+        "path": "/home/hp/FITWMAMS/natural_dataset/inD/maps/lanelets/01_bendplatz_constuction/location1_construction.osm",
+        "right_of_way_pairs": 18,
+        "right_of_way_rules": 8,
+        "sha256": "e6cb0b8218bebbe5953cb1338afd96c63b18fa15f5010e44645623d39d5ce4fe",
+        "site_speed_limit_mps": 13.88889,
+        "unrestricted_lane_count": 0
+      },
+      "site": 1,
+      "test": [
+        11
+      ],
+      "train": [
+        12,
+        13,
+        14,
+        16,
+        17
+      ],
+      "val": [
+        15
+      ],
+      "variant": "construction"
+    },
+    {
+      "map": {
+        "drivable_lanes": 73,
+        "excluded_lanelets_by_subtype": {},
+        "filled_internal_seam_areas_m2": [
+          0.6147813881965007,
+          1.2835657195810035,
+          1.384589468305998
+        ],
+        "lane_speed_limits_mps": [
+          13.88888888888889
+        ],
+        "lateral_edges": 24,
+        "longitudinal_edges": 75,
+        "mapped_exit_lanelets": [
+          1723,
+          1732,
+          1829,
+          1896
+        ],
+        "origin_utm32n": [
+          293487.1224,
+          5629711.58163
+        ],
+        "path": "/home/hp/FITWMAMS/natural_dataset/inD/maps/lanelets/01_bendplatz/location1.osm",
+        "right_of_way_pairs": 18,
+        "right_of_way_rules": 8,
+        "sha256": "c21ba3273e32efeb26afa3db67db9a6053707bb2738bf45190b4988dcf8dbf3c",
+        "site_speed_limit_mps": 13.88889,
+        "unrestricted_lane_count": 0
+      },
+      "site": 1,
+      "test": [
+        7
+      ],
+      "train": [
+        9,
+        10
+      ],
+      "val": [
+        8
+      ],
+      "variant": "standard"
+    },
+    {
+      "map": {
+        "drivable_lanes": 103,
+        "excluded_lanelets_by_subtype": {
+          "bicycle_lane": 3,
+          "crosswalk": 4,
+          "walkway": 38
+        },
+        "filled_internal_seam_areas_m2": [
+          0.7281739619805001
+        ],
+        "lane_speed_limits_mps": [
+          8.333333333333334
+        ],
+        "lateral_edges": 0,
+        "longitudinal_edges": 106,
+        "mapped_exit_lanelets": [
+          1102,
+          1150,
+          1167,
+          1176
+        ],
+        "origin_utm32n": [
+          295620.9575,
+          5628102.04258
+        ],
+        "path": "/home/hp/FITWMAMS/natural_dataset/inD/maps/lanelets/02_frankenburg/location2.osm",
+        "right_of_way_pairs": 14,
+        "right_of_way_rules": 10,
+        "sha256": "4e5b8c1145572d9759aa3ef41426475554b0ca87d1fd8f6bd37237862c462a44",
+        "site_speed_limit_mps": 13.88889,
+        "unrestricted_lane_count": 0
+      },
+      "site": 2,
+      "test": [
+        19,
+        26
+      ],
+      "train": [
+        18,
+        21,
+        22,
+        23,
+        24,
+        25,
+        27,
+        29
+      ],
+      "val": [
+        20,
+        28
+      ],
+      "variant": "standard"
+    },
+    {
+      "map": {
+        "drivable_lanes": 64,
+        "excluded_lanelets_by_subtype": {
+          "bicycle_lane": 33,
+          "crosswalk": 4,
+          "play_street": 8,
+          "walkway": 18
+        },
+        "filled_internal_seam_areas_m2": [
+          0.8991731452595012
+        ],
+        "lane_speed_limits_mps": [
+          13.88888888888889
+        ],
+        "lateral_edges": 6,
+        "longitudinal_edges": 62,
+        "mapped_exit_lanelets": [
+          1037,
+          1063,
+          1077
+        ],
+        "origin_utm32n": [
+          300127.0853,
+          5629091.0587
+        ],
+        "path": "/home/hp/FITWMAMS/natural_dataset/inD/maps/lanelets/03_heckstrasse/location3.osm",
+        "right_of_way_pairs": 9,
+        "right_of_way_rules": 5,
+        "sha256": "9e247e704d6024832a3e401d6774071e97bf0ac002a4c1fe95bc9833bb5c792d",
+        "site_speed_limit_mps": 13.88889,
+        "unrestricted_lane_count": 0
+      },
+      "site": 3,
+      "test": [
+        30
+      ],
+      "train": [
+        31
+      ],
+      "val": [
+        32
+      ],
+      "variant": "standard"
+    },
+    {
+      "map": {
+        "drivable_lanes": 106,
+        "excluded_lanelets_by_subtype": {
+          "bus_lane": 13,
+          "crosswalk": 10,
+          "unspecified": 4,
+          "walkway": 18
+        },
+        "filled_internal_seam_areas_m2": [
+          7.828609980276013e-07
+        ],
+        "lane_speed_limits_mps": [
+          13.88888888888889
+        ],
+        "lateral_edges": 106,
+        "longitudinal_edges": 100,
+        "mapped_exit_lanelets": [
+          1052,
+          1055,
+          1056,
+          1082,
+          1083,
+          1174
+        ],
+        "origin_utm32n": [
+          297631.3187,
+          5629917.34465
+        ],
+        "path": "/home/hp/FITWMAMS/natural_dataset/inD/maps/lanelets/04_aseag/location4.osm",
+        "right_of_way_pairs": 8,
+        "right_of_way_rules": 3,
+        "sha256": "16dcaffd0cf6e3b50eff8c23af303f445a0b43db1474bf25f0440f54d8585973",
+        "site_speed_limit_mps": 13.88889,
+        "unrestricted_lane_count": 0
+      },
+      "site": 4,
+      "test": [
+        4
+      ],
+      "train": [
+        0,
+        1,
+        2,
+        3,
+        5
+      ],
+      "val": [
+        6
+      ],
+      "variant": "standard"
+    }
+  ]
+}

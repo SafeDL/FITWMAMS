@@ -1,0 +1,20 @@
+{
+  "admission_sha256": "ad4980cef7405c1bf40a11b1e7c9363a9ea38d8776e8abc6e48d6d0f277e75e1",
+  "cost_allocation": "Terminal proposals use physical-step cost and root concentration.",
+  "credits_per_arm": 450000,
+  "methods": [
+    "uniform_subset",
+    "adaptive_basic",
+    "equal_cost_adaptive"
+  ],
+  "physics_dt_s": 0.04,
+  "repetitions": [
+    6,
+    7,
+    8
+  ],
+  "road_conflict_forecast": null,
+  "roots": 80,
+  "seed": 20260926,
+  "witness_gate_sha256": "bf0187e4c72ac4998a73a1d863b5b42cd42bbc6c54a0fd06ad77f182db63b7fc"
+}

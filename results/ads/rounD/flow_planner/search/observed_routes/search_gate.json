@@ -1,0 +1,46 @@
+{
+  "arm_receipts_sha256": {
+    "adaptive_basic_6_summary.json": "7836323bcb5375b1ccaa9baad38fc353d574c434f51b7f79be73fc0858efc378",
+    "adaptive_basic_7_summary.json": "56b9f41dd3e4492667bd95d559154581adde0d99fbe6fdbde71f645e3e81bc49",
+    "adaptive_basic_8_summary.json": "9e2ab9a50c235b1cde39a2ed1c1f975636a48e5f47269df2a0fbd3300d0f0b5b",
+    "equal_cost_adaptive_6_summary.json": "7ad50cb9b8e658fdea0751c595525efdc909b26f283618396c7667ca0f82caf9",
+    "equal_cost_adaptive_7_summary.json": "3c19725a1bc7400d64542a5dce611103f838f78acfef5bdf4e470ea5214e734e",
+    "equal_cost_adaptive_8_summary.json": "96f537f2d23b06fbc4e2626a4add8408d58bc1ad9b6b020488c4dd37c820796d",
+    "uniform_subset_6_summary.json": "adc266892de1fe1a1b1d9d6349394687ecd1ba3c61c4641145d59459cbe65fd4",
+    "uniform_subset_7_summary.json": "22bf967d9fff2344ab2a2594dd06b0027208f3a77e14c619f7e631f87017e36a",
+    "uniform_subset_8_summary.json": "66264fcb8b3f2b26715ea40629826e53642143a7227f88dde8217fc814dc8863"
+  },
+  "collision_mean_differences": {
+    "cover_0.25m": 47.0,
+    "cover_0.5m": 45.33333333333334,
+    "cover_1m": 41.999999999999986,
+    "cover_2m": 32.33333333333333,
+    "cover_4m": 23.333333333333336,
+    "deduplicated_outputs": 48.33333333333334,
+    "known_contexts": 1.0,
+    "maximum_root_fraction": -0.1518035844515202,
+    "roots": 18.666666666666668
+  },
+  "criteria": {
+    "at_least_200_pooled_collision_witnesses": true,
+    "at_least_25_pooled_collision_roots": true,
+    "both_responses_from_multiple_independent_roots": true,
+    "higher_mean_collision_coverage_across_five_radii": true,
+    "max_root_share_le_30_pct_in_all_paired_runs": true,
+    "more_distinct_collision_outputs": true,
+    "more_independent_collision_roots": true,
+    "more_known_collision_contexts": true
+  },
+  "evidence_sha256": {
+    "equal_cost_summary.csv": "85f83ed047a6f0669362209413a644a369cc8bf4b7eaf1f88a073e82d97b2a5f",
+    "paired_repetition_means.csv": "998166bb807fe4fd4fde459089eeeb25b4c6448ce05d553696f3478ff0f56db7",
+    "pooled_collision_response_mix.csv": "d58431f81414c126f886ac8648e4b2618fce9effe4113e7c5508b63427fac4ac",
+    "pooled_collision_witnesses.csv": "be8eb81b3cee0e13a324f44921292f0e5a8d0671d4ac234d8f226efd31f0b530",
+    "pooled_deduplicated_summary.csv": "968284596ce02e48de2c0ebe98c8337e62c8e7bca8e362d4613ab87900d6fb55"
+  },
+  "pooled_distinct_collision_roots": 102,
+  "pooled_distinct_collision_witnesses": 868,
+  "root_concentration_max": 0.10034602076124567,
+  "search_protocol_sha256": "e136fcfdc20223f5ca61d920b8068ae5ecc33ad3d91ebc71362b7cc1eabb63e9",
+  "status": "pass"
+}

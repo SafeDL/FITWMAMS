@@ -1,0 +1,405 @@
+{
+  "historical_decision_replays": [
+    {
+      "physical_key": "7ab0858bdd716b84785ba99745ea8c9b6f1d4b75e54775a4f4782918536a74ed",
+      "qualification_steps": "149",
+      "reason": "background_offroad",
+      "reference_identity": "v3-observed-root-000000",
+      "root_id": "",
+      "selected": "False",
+      "source": "published_search"
+    },
+    {
+      "physical_key": "15ca4f9f428cba81a9caa880c50998b822a17000cd603bca8e4a9ffec4a0b149",
+      "qualification_steps": "149",
+      "reason": "background_offroad;background_collision;background_predicted_impact",
+      "reference_identity": "v3-observed-root-000001",
+      "root_id": "",
+      "selected": "False",
+      "source": "published_search"
+    },
+    {
+      "physical_key": "deaf19b74cb1b305471c351b5e129f4e18697a3a70ac24c1eaa0f8e1f07aa891",
+      "qualification_steps": "149",
+      "reason": "ego_first_window_no_feasible_probe;certified_nominal_short_contact",
+      "reference_identity": "v3-observed-root-000002",
+      "root_id": "",
+      "selected": "False",
+      "source": "published_search"
+    },
+    {
+      "physical_key": "8d0b550739361e145b298f849c595a8c1ca5dc15bb5deefbd063717f4eff3667",
+      "qualification_steps": "149",
+      "reason": "background_offroad;background_collision;background_predicted_impact",
+      "reference_identity": "v3-observed-root-000003",
+      "root_id": "",
+      "selected": "False",
+      "source": "published_search"
+    },
+    {
+      "physical_key": "8b8b59f8519936666e91a00a8e306ad2e90db1e8523d82b2d2518d0196acfb18",
+      "qualification_steps": "149",
+      "reason": "",
+      "reference_identity": "v3-observed-root-000004",
+      "root_id": "c387ea1e2ac9a0fb4778fbb11a3b935246ba32161ab09f1c6ab9eb71c7375e0d",
+      "selected": "True",
+      "source": "published_search"
+    },
+    {
+      "physical_key": "6bee17a5f047fb30315666c6bba449dab34b9a0b7e7cb822548110ed32a810de",
+      "qualification_steps": "149",
+      "reason": "background_offroad",
+      "reference_identity": "v3-observed-root-000005",
+      "root_id": "",
+      "selected": "False",
+      "source": "published_search"
+    },
+    {
+      "physical_key": "0e82e4efd23a13d04db186b11a7e567771a014f1b094d4a89a1d53d5a39fcd22",
+      "qualification_steps": "149",
+      "reason": "background_offroad",
+      "reference_identity": "v3-observed-root-000006",
+      "root_id": "",
+      "selected": "False",
+      "source": "published_search"
+    },
+    {
+      "physical_key": "97b82740bb1879348216b1d84b4a0c6982b41c995cffbdf4806d6992d48cdba7",
+      "qualification_steps": "149",
+      "reason": "",
+      "reference_identity": "v3-observed-root-000007",
+      "root_id": "ad0e2cb36909307d84e01c9e558fbada19ba022bb4a8c7a67d768330a4549236",
+      "selected": "True",
+      "source": "published_search"
+    },
+    {
+      "physical_key": "6f61108ecc7d2c8572bef259b8a04507397804fba4aa83d9d8d28c95b72464a3",
+      "qualification_steps": "149",
+      "reason": "background_offroad",
+      "reference_identity": "v3-observed-root-000008",
+      "root_id": "",
+      "selected": "False",
+      "source": "published_search"
+    },
+    {
+      "physical_key": "91a61a6108c58bb0e57bd7aa0091fcdddbef7e48073c3e69904fe73db18ea505",
+      "qualification_steps": "149",
+      "reason": "background_offroad",
+      "reference_identity": "v3-observed-root-000009",
+      "root_id": "",
+      "selected": "False",
+      "source": "published_search"
+    },
+    {
+      "physical_key": "b63bb9f78155514bbcb641ab902db24b2f7932bb6e9ece7db0456561f6798a13",
+      "qualification_steps": "149",
+      "reason": "background_offroad",
+      "reference_identity": "v3-observed-root-000010",
+      "root_id": "",
+      "selected": "False",
+      "source": "published_search"
+    },
+    {
+      "physical_key": "",
+      "qualification_steps": "0",
+      "reason": "projection_or_reserved",
+      "reference_identity": "v3-observed-root-000011",
+      "root_id": "",
+      "selected": "False",
+      "source": "published_search"
+    },
+    {
+      "physical_key": "7421791a919b2dbccdb2749e783d94ad209fa467f978f33c31d0c5c8b5f8ea4f",
+      "qualification_steps": "149",
+      "reason": "background_collision;background_predicted_impact",
+      "reference_identity": "v3-observed-root-000012",
+      "root_id": "",
+      "selected": "False",
+      "source": "published_search"
+    },
+    {
+      "physical_key": "ccb239cb98cfa00018cbbd9b0cd98a97c194c29c40128d726df736bb30dbadb6",
+      "qualification_steps": "149",
+      "reason": "background_offroad",
+      "reference_identity": "v3-observed-root-000013",
+      "root_id": "",
+      "selected": "False",
+      "source": "published_search"
+    },
+    {
+      "physical_key": "adb31e8b58566b70d4a231cf99011f3ad724214a786ab49d4e94826997547449",
+      "qualification_steps": "149",
+      "reason": "background_collision;background_predicted_impact",
+      "reference_identity": "v3-observed-root-000014",
+      "root_id": "",
+      "selected": "False",
+      "source": "published_search"
+    },
+    {
+      "physical_key": "34610a7dd27e2dd94a3a2d6bb7914667a02d59c9ee62086db7766cd97c6ba63a",
+      "qualification_steps": "149",
+      "reason": "background_offroad;background_collision;background_predicted_impact",
+      "reference_identity": "v3-observed-root-000015",
+      "root_id": "",
+      "selected": "False",
+      "source": "published_search"
+    },
+    {
+      "physical_key": "e19329fada3a1a109c6f5bce2b8ed748e888de8331ac16432fba87d95c008a31",
+      "qualification_steps": "149",
+      "reason": "background_offroad;background_collision;background_predicted_impact",
+      "reference_identity": "v3-observed-root-000016",
+      "root_id": "",
+      "selected": "False",
+      "source": "published_search"
+    },
+    {
+      "physical_key": "d568b731d12401804f59321d1b72d1c0bfe52b4ee9141c2b3477a11b059028cf",
+      "qualification_steps": "149",
+      "reason": "background_offroad;background_collision;background_predicted_impact",
+      "reference_identity": "v3-observed-root-000017",
+      "root_id": "",
+      "selected": "False",
+      "source": "published_search"
+    },
+    {
+      "physical_key": "37feb72e7c55fc200a110d9cfb5f1044551a61261482d2b0201a6e5b20fc096e",
+      "qualification_steps": "149",
+      "reason": "background_offroad",
+      "reference_identity": "v3-observed-root-000018",
+      "root_id": "",
+      "selected": "False",
+      "source": "published_search"
+    },
+    {
+      "physical_key": "975012d193effae04d1d766118c58c566b3759e8acb81bdbb53aa9676187847f",
+      "qualification_steps": "149",
+      "reason": "background_offroad",
+      "reference_identity": "v3-observed-root-000019",
+      "root_id": "",
+      "selected": "False",
+      "source": "published_search"
+    },
+    {
+      "physical_key": "10773ce1e04dacbf3234e6397d47b68e56f2c3c925bbbb199718a60f5f7ae779",
+      "qualification_steps": "149",
+      "reason": "background_collision;background_predicted_impact",
+      "reference_identity": "v3-observed-root-000020",
+      "root_id": "",
+      "selected": "False",
+      "source": "published_search"
+    },
+    {
+      "physical_key": "ccf7df170d401cf5f6a253bdc5f7bb8d476c503ab25e1d5134f181c39b670a1e",
+      "qualification_steps": "149",
+      "reason": "background_offroad;background_collision;background_predicted_impact",
+      "reference_identity": "v3-observed-root-000021",
+      "root_id": "",
+      "selected": "False",
+      "source": "published_search"
+    },
+    {
+      "physical_key": "dae04d7d6620c78dcbb4391c23e89b0750258895102b10fcc3449ec689f53ef8",
+      "qualification_steps": "149",
+      "reason": "background_collision;background_predicted_impact",
+      "reference_identity": "v3-observed-root-000022",
+      "root_id": "",
+      "selected": "False",
+      "source": "published_search"
+    },
+    {
+      "physical_key": "6d74160107cda32e922e38f8f05e08fc10fc6c8bfb4e260f9216be68c48d4986",
+      "qualification_steps": "149",
+      "reason": "background_offroad",
+      "reference_identity": "v3-observed-root-000023",
+      "root_id": "",
+      "selected": "False",
+      "source": "published_search"
+    },
+    {
+      "physical_key": "43c7f30f7918613a79300d53c676c2c716708467e4993222901a944eacfae441",
+      "qualification_steps": 149,
+      "reason": "",
+      "reference_identity": "v3-observed-stage35_tail_0000-0000009",
+      "selected": "True",
+      "source": "published_final_tail"
+    },
+    {
+      "physical_key": "1e9bc61a236f71404c050041791feab514a6c95a07c1dcd0cf3eba939192d01f",
+      "qualification_steps": 149,
+      "reason": "",
+      "reference_identity": "v3-observed-stage35_tail_0500-0000001",
+      "selected": "True",
+      "source": "published_final_tail"
+    },
+    {
+      "physical_key": "a6314f853c4a084e0d7658b6af9419db910cea23585ea3781b99942842d55023",
+      "qualification_steps": 149,
+      "reason": "",
+      "reference_identity": "v3-observed-stage35_tail_1000-0000004",
+      "selected": "True",
+      "source": "published_final_tail"
+    },
+    {
+      "physical_key": "4f13550f49cff9e16d24431f5eca41f7800752f9cb0fa4cbe69158aa29865cbf",
+      "qualification_steps": 149,
+      "reason": "",
+      "reference_identity": "v3-observed-stage35_tail_1500-0000001",
+      "selected": "True",
+      "source": "published_final_tail"
+    },
+    {
+      "physical_key": "7235c5f694100d97c0f2ed9bad9310b498acb4a4335e5ea28c6f005e94021575",
+      "qualification_steps": 149,
+      "reason": "",
+      "reference_identity": "v3-observed-stage35_tail_2000-0000000",
+      "selected": "True",
+      "source": "published_final_tail"
+    },
+    {
+      "physical_key": "b2835b1296b172d7037de65a79fa243bb812218c83583fa470297c4c4068442f",
+      "qualification_steps": 149,
+      "reason": "",
+      "reference_identity": "v3-observed-stage35_tail_2500-0000008",
+      "selected": "True",
+      "source": "published_final_tail"
+    },
+    {
+      "physical_key": "e65f910939cef97e163f74ac54c3bbe6def5324096344aa48d8be99781ad4bed",
+      "qualification_steps": 149,
+      "reason": "",
+      "reference_identity": "v3-observed-stage35_tail_3000-0000000",
+      "selected": "True",
+      "source": "published_final_tail"
+    },
+    {
+      "physical_key": "1cafdc2edecfa5bd52e1830e37ce2f4f13151c4308b52f087d2b10cf9038d34d",
+      "qualification_steps": 149,
+      "reason": "",
+      "reference_identity": "v3-observed-stage35_tail_3500-0000003",
+      "selected": "True",
+      "source": "published_final_tail"
+    },
+    {
+      "physical_key": "c494b0318fb3694b9060fa673bbb69963f39841a60223213d99b683452a97aaa",
+      "qualification_steps": 149,
+      "reason": "",
+      "reference_identity": "v3-observed-stage35_tail_4000-0000005",
+      "selected": "True",
+      "source": "published_final_tail"
+    },
+    {
+      "physical_key": "e41595bac67d559d9d03b41290964d0f45f72b22702c899a9107ac7c13fa4ebd",
+      "qualification_steps": 149,
+      "reason": "",
+      "reference_identity": "v3-observed-stage35_tail_4500-0000000",
+      "selected": "True",
+      "source": "published_final_tail"
+    },
+    {
+      "physical_key": "cecc9665828451f0ac4e2230a4f63689c01ae182e7bdc3dd5e1aaf8e6b62752f",
+      "qualification_steps": 149,
+      "reason": "",
+      "reference_identity": "v3-observed-stage35_natural_0000-0000000",
+      "selected": "True",
+      "source": "published_final_natural"
+    },
+    {
+      "physical_key": "7c0463df16d9be13fc46c820e250ec45bbcdedefe6d70a280da7c71dc8879314",
+      "qualification_steps": 149,
+      "reason": "",
+      "reference_identity": "v3-observed-stage35_natural_0500-0000000",
+      "selected": "True",
+      "source": "published_final_natural"
+    },
+    {
+      "physical_key": "84a05c4cc76d153d5ff51f256df3e490e5cefe2844ac8fc37def16548e8fd5a2",
+      "qualification_steps": 149,
+      "reason": "",
+      "reference_identity": "v3-observed-stage35_natural_1000-0000002",
+      "selected": "True",
+      "source": "published_final_natural"
+    },
+    {
+      "physical_key": "cec369c76e592967cffb4b253588e22c6daab1c5c3a76b5173675faca4d4b9c4",
+      "qualification_steps": 149,
+      "reason": "",
+      "reference_identity": "v3-observed-stage35_natural_1500-0000021",
+      "selected": "True",
+      "source": "published_final_natural"
+    },
+    {
+      "physical_key": "caac56a7d0a14b1a871f54cdfcea22a9839860ae74811355876c5ca29c071523",
+      "qualification_steps": 149,
+      "reason": "",
+      "reference_identity": "v3-observed-stage35_natural_2000-0000002",
+      "selected": "True",
+      "source": "published_final_natural"
+    },
+    {
+      "physical_key": "2f4cb319fe26950b1169c3b3cb78fa2c051393526e32c6f76943b9d25169717c",
+      "qualification_steps": 149,
+      "reason": "",
+      "reference_identity": "v3-observed-stage35_natural_2500-0000013",
+      "selected": "True",
+      "source": "published_final_natural"
+    },
+    {
+      "physical_key": "4bc891c9e33c4d18fbc7edaaf0a49f2b278d66dccf4338ef9eef703e0d1bda61",
+      "qualification_steps": 149,
+      "reason": "",
+      "reference_identity": "v3-observed-stage35_natural_3000-0000000",
+      "selected": "True",
+      "source": "published_final_natural"
+    },
+    {
+      "physical_key": "376e81d1edbe4cd1302f44013e57a71c239e86c5ef216ad5d5ff613d2adb9f9f",
+      "qualification_steps": 149,
+      "reason": "",
+      "reference_identity": "v3-observed-stage35_natural_3500-0000002",
+      "selected": "True",
+      "source": "published_final_natural"
+    },
+    {
+      "physical_key": "828eaf721e57e2c2d14811cbb0ae421c89f3d4a9feebe944fe18191095fd5ad9",
+      "qualification_steps": 149,
+      "reason": "",
+      "reference_identity": "v3-observed-stage35_natural_4000-0000004",
+      "selected": "True",
+      "source": "published_final_natural"
+    },
+    {
+      "physical_key": "9b8ea4a2c40fa2757df3e8c652938114f6860f0d03552bd45fe38620dc4273a5",
+      "qualification_steps": 149,
+      "reason": "",
+      "reference_identity": "v3-observed-stage35_natural_4500-0000000",
+      "selected": "True",
+      "source": "published_final_natural"
+    }
+  ],
+  "separation": {
+    "allocation": {
+      "development/natural": {
+        "admitted": 512,
+        "attempts": 2256,
+        "physical_steps": 313794
+      },
+      "development/tail": {
+        "admitted": 512,
+        "attempts": 2976,
+        "physical_steps": 408409
+      }
+    },
+    "historical_reserved": {
+      "external": 94670,
+      "physical": 95151,
+      "root": 32988
+    },
+    "new_distinct": {
+      "external": 5232,
+      "physical": 5232,
+      "root": 5232
+    },
+    "repeated_candidates": []
+  }
+}

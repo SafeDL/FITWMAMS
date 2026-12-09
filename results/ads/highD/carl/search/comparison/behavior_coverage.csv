@@ -1,0 +1,7 @@
+repetition,method,qualified,recognized,unrecognized,basic_family_count,family_count_including_compound,distinct_recognized_cells,basic_families
+0,allocated,558,542,16,3,4,26,ego_lane_change_conflict | lateral_corridor_restriction | rear_approach_and_ego_deceleration
+0,uniform,351,351,0,3,4,13,ego_lane_change_conflict | lateral_corridor_restriction | rear_approach_and_ego_deceleration
+1,allocated,315,311,4,3,4,9,ego_lane_change_conflict | lateral_corridor_restriction | rear_approach_and_ego_deceleration
+1,uniform,212,209,3,3,4,6,ego_lane_change_conflict | lateral_corridor_restriction | rear_approach_and_ego_deceleration
+2,allocated,471,471,0,3,4,9,ego_lane_change_conflict | lateral_corridor_restriction | rear_approach_and_ego_deceleration
+2,uniform,332,332,0,3,4,29,ego_lane_change_conflict | lateral_corridor_restriction | rear_approach_and_ego_deceleration

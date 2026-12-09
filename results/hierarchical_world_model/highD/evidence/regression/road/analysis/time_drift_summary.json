@@ -1,0 +1,18 @@
+{
+  "jsd_speed": {
+    "difference_new_minus_frozen": 0.003056373451497544,
+    "ci95_recording_cluster": [
+      3.403573451860585e-05,
+      0.006609981339876141
+    ],
+    "recordings": 9
+  },
+  "jsd_headway": {
+    "difference_new_minus_frozen": 0.0035168824744260074,
+    "ci95_recording_cluster": [
+      -0.011567462675719724,
+      0.01936032682324112
+    ],
+    "recordings": 9
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "phase": "source_validity_repair_and_retest",
+  "new_source_calls": 32,
+  "source_interface_cumulative": 16,
+  "source_formal_cumulative": 167,
+  "source_calls_cumulative": 183,
+  "source_calls_remaining": 73,
+  "source_total_limit": 256,
+  "new_nuplan_calls": 0,
+  "new_training_updates": 0,
+  "new_expert_search_calls": 0,
+  "first_decision_diagnostic_inferences": 24,
+  "closed_loop_wall_seconds": 36.393558578012744,
+  "metered_gpu_hours_upper_bound": 0.010672958516111573,
+  "all_new_work_gpu_hours_upper_bound": 0.03,
+  "all_new_work_cpu_core_hours_upper_bound": 0.1,
+  "cpu_core_hours_cumulative_upper_bound": 0.4727755138763913,
+  "gpu_hours_cumulative_upper_bound": 0.07950857026722467,
+  "scope": "Upper allowances include all offline/preflight attempts, planning diagnostics, 32 closed loops, GIF rendering, all regression and follow-up tests and reporting. Measured component costs are subsets, not additive charges. No additional search study.",
+  "storage_bytes_at_finalization": 26030368
+}

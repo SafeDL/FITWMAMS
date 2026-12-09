@@ -1,0 +1,6 @@
+parameter,draws,lower,upper,lower_bound_draws,upper_bound_draws
+Desired speed,10000,8.0,60.0,0,125
+Standstill gap,10000,0.3,12.0,0,0
+Desired time headway,10000,0.25,4.0,3007,0
+Acceleration parameter,10000,0.2,6.0,0,0
+Braking parameter,10000,0.2,8.0,0,0

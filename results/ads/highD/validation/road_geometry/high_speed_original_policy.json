@@ -1,0 +1,31 @@
+{
+  "before_collision": true,
+  "bucket": "source_conditions",
+  "cpu_core_hours": 0.00030322659861111193,
+  "ego_collision": true,
+  "ego_safe_full_horizon": false,
+  "evaluation_index": 4950,
+  "explicit_pair_slots": [
+    2
+  ],
+  "first_acceleration": -8.0,
+  "first_ego_crash_frame": 78,
+  "first_ego_crash_s": 3.12,
+  "first_npc_pair_s": null,
+  "full_horizon": false,
+  "id": "high_speed_original_policy",
+  "initial_position_change_m": 0.0,
+  "instance": "/media/hp/DATA/nuplan_workspace/exp/danger_knowledge/validity_retest/instances/high_speed.npz",
+  "instance_hash": "dea07e97295009f88e59585c995a4665f78c3af8f0ec8fd6e5464896c2f272b4",
+  "kind": "original_policy",
+  "npc_collision": false,
+  "npc_pair_before_ego": false,
+  "offroad": false,
+  "original_instance_hash": "5d904194c0a62a3d3ad23fad71746aa9a1da30d1e703819418ff967183d6e595",
+  "physics_steps": 78,
+  "progress_m": 113.4268569946289,
+  "status": "completed",
+  "trace": "/media/hp/DATA/nuplan_workspace/exp/danger_knowledge/validity_retest/high_speed_original_policy.npz",
+  "trace_sha256": "a6d9d7ce9489727949697e36cfff0adf364ba7d2419f7240632ea2cb614e9fab",
+  "wall_seconds": 1.090143873996567
+}

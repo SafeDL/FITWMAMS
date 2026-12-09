@@ -1,0 +1,278 @@
+[
+  {
+    "event_id": "lane_22_168_3794",
+    "window_type": "long_log",
+    "recording": 22,
+    "split": "test",
+    "source_target_topology": "rear",
+    "anchor_topology_complete": true,
+    "critical_nearest_actors_present_over_horizon": true,
+    "visibility_known_over_horizon": false,
+    "four_topology_strict_eligible": false,
+    "missing_actor_ids": [],
+    "critical_actor_ids": [
+      168,
+      169,
+      171
+    ],
+    "missing_actor_state_frames": 0,
+    "abnormal_nearest_state_frames": 0,
+    "unknown_visibility_state_frames": 49,
+    "state_frames": 206
+  },
+  {
+    "event_id": "lane_22_272_5362",
+    "window_type": "long_log",
+    "recording": 22,
+    "split": "test",
+    "source_target_topology": "front+rear",
+    "anchor_topology_complete": false,
+    "critical_nearest_actors_present_over_horizon": false,
+    "visibility_known_over_horizon": false,
+    "four_topology_strict_eligible": false,
+    "missing_actor_ids": [
+      267,
+      269
+    ],
+    "critical_actor_ids": [
+      267,
+      269,
+      271,
+      272,
+      273
+    ],
+    "missing_actor_state_frames": 157,
+    "abnormal_nearest_state_frames": 0,
+    "unknown_visibility_state_frames": 52,
+    "state_frames": 208
+  },
+  {
+    "event_id": "lane_22_29_662",
+    "window_type": "long_log",
+    "recording": 22,
+    "split": "test",
+    "source_target_topology": "front+rear",
+    "anchor_topology_complete": false,
+    "critical_nearest_actors_present_over_horizon": true,
+    "visibility_known_over_horizon": false,
+    "four_topology_strict_eligible": false,
+    "missing_actor_ids": [],
+    "critical_actor_ids": [
+      27,
+      29,
+      31,
+      32
+    ],
+    "missing_actor_state_frames": 0,
+    "abnormal_nearest_state_frames": 0,
+    "unknown_visibility_state_frames": 48,
+    "state_frames": 198
+  },
+  {
+    "event_id": "lane_22_313_6126",
+    "window_type": "long_log",
+    "recording": 22,
+    "split": "test",
+    "source_target_topology": "unknown_visibility",
+    "anchor_topology_complete": false,
+    "critical_nearest_actors_present_over_horizon": false,
+    "visibility_known_over_horizon": false,
+    "four_topology_strict_eligible": false,
+    "missing_actor_ids": [
+      309,
+      314
+    ],
+    "critical_actor_ids": [
+      308,
+      309,
+      310,
+      312,
+      314
+    ],
+    "missing_actor_state_frames": 193,
+    "abnormal_nearest_state_frames": 0,
+    "unknown_visibility_state_frames": 39,
+    "state_frames": 193
+  },
+  {
+    "event_id": "lane_22_338_6557",
+    "window_type": "long_log",
+    "recording": 22,
+    "split": "test",
+    "source_target_topology": "front+rear",
+    "anchor_topology_complete": false,
+    "critical_nearest_actors_present_over_horizon": false,
+    "visibility_known_over_horizon": false,
+    "four_topology_strict_eligible": false,
+    "missing_actor_ids": [
+      323,
+      332,
+      333
+    ],
+    "critical_actor_ids": [
+      323,
+      332,
+      333,
+      338,
+      343
+    ],
+    "missing_actor_state_frames": 199,
+    "abnormal_nearest_state_frames": 0,
+    "unknown_visibility_state_frames": 38,
+    "state_frames": 211
+  },
+  {
+    "event_id": "lane_22_484_9698",
+    "window_type": "long_log",
+    "recording": 22,
+    "split": "test",
+    "source_target_topology": "front+rear",
+    "anchor_topology_complete": false,
+    "critical_nearest_actors_present_over_horizon": false,
+    "visibility_known_over_horizon": false,
+    "four_topology_strict_eligible": false,
+    "missing_actor_ids": [
+      473,
+      480
+    ],
+    "critical_actor_ids": [
+      473,
+      480,
+      483,
+      484,
+      486
+    ],
+    "missing_actor_state_frames": 147,
+    "abnormal_nearest_state_frames": 0,
+    "unknown_visibility_state_frames": 82,
+    "state_frames": 215
+  },
+  {
+    "event_id": "lane_22_530_10424",
+    "window_type": "long_log",
+    "recording": 22,
+    "split": "test",
+    "source_target_topology": "front+rear",
+    "anchor_topology_complete": true,
+    "critical_nearest_actors_present_over_horizon": false,
+    "visibility_known_over_horizon": true,
+    "four_topology_strict_eligible": false,
+    "missing_actor_ids": [
+      533
+    ],
+    "critical_actor_ids": [
+      528,
+      529,
+      531,
+      533,
+      534
+    ],
+    "missing_actor_state_frames": 188,
+    "abnormal_nearest_state_frames": 0,
+    "unknown_visibility_state_frames": 0,
+    "state_frames": 188
+  },
+  {
+    "event_id": "lane_22_604_12003",
+    "window_type": "long_log",
+    "recording": 22,
+    "split": "test",
+    "source_target_topology": "front+rear",
+    "anchor_topology_complete": false,
+    "critical_nearest_actors_present_over_horizon": false,
+    "visibility_known_over_horizon": false,
+    "four_topology_strict_eligible": false,
+    "missing_actor_ids": [
+      602,
+      603
+    ],
+    "critical_actor_ids": [
+      602,
+      603,
+      604,
+      605,
+      606
+    ],
+    "missing_actor_state_frames": 238,
+    "abnormal_nearest_state_frames": 0,
+    "unknown_visibility_state_frames": 54,
+    "state_frames": 243
+  },
+  {
+    "event_id": "lane_22_651_12796",
+    "window_type": "long_log",
+    "recording": 22,
+    "split": "test",
+    "source_target_topology": "rear",
+    "anchor_topology_complete": true,
+    "critical_nearest_actors_present_over_horizon": false,
+    "visibility_known_over_horizon": false,
+    "four_topology_strict_eligible": false,
+    "missing_actor_ids": [
+      649
+    ],
+    "critical_actor_ids": [
+      649,
+      651,
+      652,
+      653,
+      657
+    ],
+    "missing_actor_state_frames": 184,
+    "abnormal_nearest_state_frames": 0,
+    "unknown_visibility_state_frames": 80,
+    "state_frames": 186
+  },
+  {
+    "event_id": "lane_22_653_12778",
+    "window_type": "long_log",
+    "recording": 22,
+    "split": "test",
+    "source_target_topology": "front+rear",
+    "anchor_topology_complete": true,
+    "critical_nearest_actors_present_over_horizon": false,
+    "visibility_known_over_horizon": false,
+    "four_topology_strict_eligible": false,
+    "missing_actor_ids": [
+      649,
+      652
+    ],
+    "critical_actor_ids": [
+      649,
+      651,
+      652,
+      653,
+      655,
+      657
+    ],
+    "missing_actor_state_frames": 231,
+    "abnormal_nearest_state_frames": 0,
+    "unknown_visibility_state_frames": 16,
+    "state_frames": 231
+  },
+  {
+    "event_id": "lane_22_91_1785",
+    "window_type": "long_log",
+    "recording": 22,
+    "split": "test",
+    "source_target_topology": "front+rear",
+    "anchor_topology_complete": true,
+    "critical_nearest_actors_present_over_horizon": false,
+    "visibility_known_over_horizon": false,
+    "four_topology_strict_eligible": false,
+    "missing_actor_ids": [
+      94
+    ],
+    "critical_actor_ids": [
+      87,
+      88,
+      89,
+      93,
+      94
+    ],
+    "missing_actor_state_frames": 141,
+    "abnormal_nearest_state_frames": 0,
+    "unknown_visibility_state_frames": 38,
+    "state_frames": 182
+  }
+]

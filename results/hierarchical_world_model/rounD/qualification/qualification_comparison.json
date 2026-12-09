@@ -1,0 +1,60 @@
+{
+  "after": "first qualified staged candidates in the same stream; replayed end to end on a fresh HighwayEnv road",
+  "background_gate_met": true,
+  "before": "first projected staged candidates; per-actor map-only reference adjustment; no focal contact alignment or admission by background outcome",
+  "diagnostic_cases_per_population": 256,
+  "early_probe": "100 fixed actions, real Euler bicycle update, 5-frame gate and 10-frame diagnostic. The all-command collision certificate is a lower bound conditional on nominal background execution; a failed probe alone does not prove inevitability.",
+  "flow_weight_sha256": {
+    "natural": "25f729ed8a1a1d04f7815d10c7b76a3809cf4a09a8c46b0523ca4d2088918473",
+    "tail": "f7f1e6698b60ef61095d362ca7e167ad94fe562e9c7b2d0622c53c31656d5c92"
+  },
+  "frozen_control_manifest_sha256": "3d455150e080603e02584c2bdce43ce017eb62676a3c6c39a4a8659d831a529f",
+  "frozen_residual_sha256": "5232cf7eb2e88d6fe8a0171a5297a17d5d4df45352a3010c45dd98b7e0df18e4",
+  "results": {
+    "natural": {
+      "after": {
+        "early_certified_unavoidable_collision": 0.0,
+        "early_no_collision_free_probe": 0.01953125,
+        "mean_serial_total_s_per_accepted": 0.8277378826713857,
+        "mean_wall_s_per_accepted": 0.07096242166795719,
+        "panel": 256,
+        "world_valid_prefix": 1.0
+      },
+      "before": {
+        "early_certified_unavoidable_collision": 0.0078125,
+        "early_no_collision_free_probe": 0.03125,
+        "mean_serial_generation_and_reference_s": 0.26816320162386376,
+        "panel": 256,
+        "world_valid_prefix": 0.578125
+      },
+      "collection_wall_s": 18.16637994699704,
+      "physical_steps_after_replay": 38144,
+      "physical_steps_all_attempts": 73010,
+      "raw_acceptance_rate": 0.4942528735632184,
+      "raw_attempts": 522
+    },
+    "tail": {
+      "after": {
+        "early_certified_unavoidable_collision": 0.0,
+        "early_no_collision_free_probe": 0.00390625,
+        "mean_serial_total_s_per_accepted": 1.274213713149095,
+        "mean_wall_s_per_accepted": 0.1222706564687428,
+        "panel": 256,
+        "world_valid_prefix": 1.0
+      },
+      "before": {
+        "early_certified_unavoidable_collision": 0.00390625,
+        "early_no_collision_free_probe": 0.06640625,
+        "mean_serial_generation_and_reference_s": 0.33806294841314816,
+        "panel": 256,
+        "world_valid_prefix": 0.359375
+      },
+      "collection_wall_s": 31.301288055998157,
+      "physical_steps_after_replay": 38144,
+      "physical_steps_all_attempts": 98191,
+      "raw_acceptance_rate": 0.3603851444291609,
+      "raw_attempts": 727
+    }
+  },
+  "seed": 20260926
+}

@@ -1,0 +1,20 @@
+v2.1
+* Added motorcycles
+* Bugfixes in OpenDRIVE and Lanelet
+* Added perspectiv correction of vehicle bounding boxes resulting in more realistic width and length of vehicles
+v2.0
+* Lanelet maps for all locations included: See folder maps/lanelet2/ in the dataset folder. Updated structure in the maps/ folder.
+* Updated additional columns in tracks.csv. Changed column names, added new columns and updated calculations of some columns based on the new Lanelet2 maps. Please have a look at the format page (https://www.exid-dataset.com/format) for more details.
+* Fixed a bug in recording 0: Width, length in tracksMeta.csv and tracks.csv were not consistent.
+v1.2
+* Fixed background images of location 0
+* Removed deprecated columns "section" and "simpleLaneId" from tracks.csv
+* Harmonized precision of "distToLeftLaneMarking" and "distToRightLaneMarking" values in tracks.csv
+* Removed dataset-tools folder. Code can be found at https://github.com/ika-rwth-aachen/drone-dataset-tools.
+* Added link to format description: https://www.exid-dataset.com/format.
+* Added license file.
+v1.1
+* maps/0_1_cologne_fortiib_butzweiler: Split into two seperate maps with seperate origins maps/0_cologne_butzweiler maps/1_cologne_fortiib.
+* maps/6_merzenich_rather: Slight adjustement to included road section.
+v1.0
+* Original version

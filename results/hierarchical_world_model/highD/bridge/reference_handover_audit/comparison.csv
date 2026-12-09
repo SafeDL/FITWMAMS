@@ -1,0 +1,13 @@
+arm,condition,events,runs,ADE_m,FDE_m,speed_JSD_nats,headway_JSD_nats,collision_runs,responses,response_delay_median_s,minimum_target_longitudinal_gap_m
+tracker,natural,24,24,0.03982928139157593,0.0019870697821412855,9.88627290294418e-05,0.0001428905849973432,0,,,
+tracker,existing/braking,9,9,,,,,5,0,,-0.0018672943115234375
+tracker,existing/cut_in,7,7,,,,,0,0,,12.007242202758789
+tracker,closing_cut_in/cut_in,9,9,,,,,8,0,,-0.0038733482360839844
+takeover,natural,24,72,0.03982928139157593,0.0019870697821412855,9.88627290294303e-05,0.00014289058499734734,0,,,
+takeover,existing/braking,9,27,,,,,0,15,1.44,3.1300880908966064
+takeover,existing/cut_in,7,21,,,,,0,0,,12.007242202758789
+takeover,closing_cut_in/cut_in,9,27,,,,,0,24,1.78,0.5732297897338867
+autonomous,natural,24,72,1.480538960132334,4.107192421952884,0.008040896989467161,0.008696638591057605,1,,,
+autonomous,existing/braking,9,27,,,,,0,27,0.04,4.602014541625977
+autonomous,existing/cut_in,7,21,,,,,1,9,1.12,11.381497383117676
+autonomous,closing_cut_in/cut_in,9,27,,,,,0,27,0.92,6.106525421142578

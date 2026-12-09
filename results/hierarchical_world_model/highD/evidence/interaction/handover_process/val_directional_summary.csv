@@ -1,0 +1,9 @@
+group,mode,runs,directional_responses,collisions
+acceleration,history_autonomous,6,6,0
+acceleration,history_full,6,6,0
+acceleration,stimulus_target_autonomous,6,6,0
+acceleration,tracker,2,0,0
+corridor_release,history_autonomous,6,2,0
+corridor_release,history_full,6,0,0
+corridor_release,stimulus_target_autonomous,6,5,0
+corridor_release,tracker,2,0,0

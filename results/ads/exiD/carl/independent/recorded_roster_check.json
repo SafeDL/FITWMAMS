@@ -1,0 +1,29 @@
+{
+  "recordings": 15,
+  "raw_windows": 23741,
+  "executable_windows": 23703,
+  "unavailable_slots": 38,
+  "per_recording": {
+    "5": 1772,
+    "14": 1703,
+    "16": 490,
+    "30": 593,
+    "34": 1522,
+    "35": 1688,
+    "40": 2298,
+    "46": 2727,
+    "55": 1179,
+    "61": 1708,
+    "72": 711,
+    "75": 3504,
+    "83": 129,
+    "84": 1593,
+    "92": 2086
+  },
+  "roster_sha256": "eda98ce47cc2fc43cec1729cabee9f7109c7ad2db7b4e5b0b1cef37ff5e6f58a",
+  "source_window_metadata_sha256": "5ef6093bdadff0c6751128a4969e959f3e06e4cd94160324d448a04027c4b657",
+  "combined_exclusion_sha256": "8c641be44e34b714d5890171261cc4e0004f8565381539062acb474a4ac7048a",
+  "overlap_history_roots": 0,
+  "overlap_history_streams": 0,
+  "evidence": "Metadata-only checks and identity matching before any ADS evaluation on the Test recordings."
+}

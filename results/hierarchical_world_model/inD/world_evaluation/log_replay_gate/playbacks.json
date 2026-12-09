@@ -1,0 +1,14 @@
+{
+  "repaired_seam": {
+    "window_id": "11:181:13704",
+    "frames": 150,
+    "gif": "figures/inD/runs/traffic_world_v2/world_evaluation/log_replay_gate/repaired_seam.gif",
+    "csv": "results/inD/runs/traffic_world_v2/world_evaluation/log_replay_gate/repaired_seam.csv"
+  },
+  "remaining_departure": {
+    "window_id": "19:79:4682",
+    "frames": 150,
+    "gif": "figures/inD/runs/traffic_world_v2/world_evaluation/log_replay_gate/remaining_departure.gif",
+    "csv": "results/inD/runs/traffic_world_v2/world_evaluation/log_replay_gate/remaining_departure.csv"
+  }
+}

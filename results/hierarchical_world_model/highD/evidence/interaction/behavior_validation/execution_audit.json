@@ -1,0 +1,20 @@
+{
+  "status": "pass",
+  "assets_unchanged": true,
+  "recorded_execution_sources_verified": true,
+  "val_events": 12,
+  "test_events": 270,
+  "scoring_and_rollout_first_actions_bitwise_equal": 9306,
+  "finite_executed_target_frames": 1279245,
+  "highway_road_steps": 1279245,
+  "precontact_max_position_integration_residual_m": 3.0517578125e-05,
+  "precontact_max_velocity_integration_residual_mps": 7.62939453125e-06,
+  "runtime": {
+    "python": "3.10.20",
+    "numpy": "1.26.4",
+    "pandas": "2.3.3",
+    "torch": "2.6.0+cu124",
+    "Road_import": "HighwayEnv/highway_env/road/road.py",
+    "Vehicle_import": "HighwayEnv/highway_env/vehicle/kinematics.py"
+  }
+}

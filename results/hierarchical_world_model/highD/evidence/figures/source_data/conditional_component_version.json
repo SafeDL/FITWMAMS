@@ -1,0 +1,7 @@
+{
+  "role": "historical component snapshot, not current combined policy",
+  "phase": "evaluation",
+  "selected_stage": "reference",
+  "parameters_sha256": "63919dea6910d1852ba067bd815d0d9a25c814b26de1568cc19ffaf858cb88b0",
+  "calibration_not_recomputed": true
+}

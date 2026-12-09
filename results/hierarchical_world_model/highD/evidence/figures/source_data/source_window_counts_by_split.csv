@@ -1,0 +1,7 @@
+split,window_type,events
+train,short,253
+val,short,49
+test,short,27
+train,long_log,1961
+val,long_log,314
+test,long_log,215

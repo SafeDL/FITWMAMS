@@ -1,0 +1,114 @@
+{
+  "dataset": "inD",
+  "test_recordings": [
+    4,
+    7,
+    11,
+    19,
+    26,
+    30
+  ],
+  "factual_windows": 1813,
+  "controlled_trial_rows": 4170,
+  "factual_sha256": "de597944578afe4986f0c6952d09f8dc20b05133953d9003d6b00cf7a387275b",
+  "controlled_sha256": "8ac8ca0dbe3e3aab17dfdc48c3b57a132b71b3bd6d592ee457e3f0aa75e8a04d",
+  "factual_only_ade_fde": true,
+  "scripted_stimuli_only": true,
+  "factual_by_mode": {
+    "always_autonomous": {
+      "reference_ade_m": 2.5545492009655684,
+      "background_ade_m": 2.552063541672961,
+      "background_fde_m": 6.491682673181098,
+      "background_offroad": 944,
+      "handovers": 5672,
+      "actor_windows": 5672
+    },
+    "always_reference": {
+      "reference_ade_m": 0.5504683098225633,
+      "background_ade_m": 0.5665477651862524,
+      "background_fde_m": 1.002845243624249,
+      "background_offroad": 1083,
+      "handovers": 0,
+      "actor_windows": 5672
+    },
+    "log_replay": {
+      "reference_ade_m": 0.22670391015931204,
+      "background_ade_m": 0.0,
+      "background_fde_m": 0.0,
+      "background_offroad": 1558,
+      "handovers": 0,
+      "actor_windows": 5672
+    },
+    "selective_handover": {
+      "reference_ade_m": 0.5824423486149769,
+      "background_ade_m": 0.5984705230012638,
+      "background_fde_m": 1.0977579773187551,
+      "background_offroad": 1082,
+      "handovers": 248,
+      "actor_windows": 5672
+    }
+  },
+  "controlled_selection_windows": 1390,
+  "controlled_by_stimulus": {
+    "early_yield": {
+      "all_target_cases": 323,
+      "executable_stimulus_cases": 193,
+      "handover_count": 80,
+      "handover_rate": 0.41450777202072536,
+      "added_handover_rate": 0.41450777202072536,
+      "paired_reference_legal_and_handover": 78,
+      "paired_legal_target_continuity": 0.9871794871794872,
+      "paired_legal_through_contact": 1.0
+    },
+    "spatial_negative": {
+      "all_target_cases": 579,
+      "executable_stimulus_cases": 218,
+      "handover_count": 0,
+      "handover_rate": 0.0,
+      "added_handover_rate": 0.0,
+      "paired_reference_legal_and_handover": 0,
+      "paired_legal_target_continuity": null,
+      "paired_legal_through_contact": null
+    },
+    "unprotected_entry": {
+      "all_target_cases": 488,
+      "executable_stimulus_cases": 260,
+      "handover_count": 153,
+      "handover_rate": 0.5884615384615385,
+      "added_handover_rate": 0.5884615384615385,
+      "paired_reference_legal_and_handover": 149,
+      "paired_legal_target_continuity": 0.9932885906040269,
+      "paired_legal_through_contact": 1.0
+    }
+  },
+  "checks": {
+    "all_stimuli_present": true,
+    "supported_legal_handover": true,
+    "spatial_control_separation": true,
+    "factual_selective_retention": true
+  },
+  "passed": true,
+  "causal_response_sha256": "9e3a6fb57cddca3874a8989ecb601af479e453d8e5f1f6a317b1158e8e926b03",
+  "corridor_control_by_mode": {
+    "always_autonomous": {
+      "corridor_control_steps": 646776,
+      "corridor_control_changes": 47319,
+      "change_fraction": 0.07316134179375858
+    },
+    "always_reference": {
+      "corridor_control_steps": 0,
+      "corridor_control_changes": 0,
+      "change_fraction": null
+    },
+    "log_replay": {
+      "corridor_control_steps": 0,
+      "corridor_control_changes": 0,
+      "change_fraction": null
+    },
+    "selective_handover": {
+      "corridor_control_steps": 15918,
+      "corridor_control_changes": 1348,
+      "change_fraction": 0.0846840055283327
+    }
+  }
+}

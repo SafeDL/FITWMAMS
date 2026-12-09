@@ -1,0 +1,161 @@
+{
+  "movies": [
+    {
+      "case": 1,
+      "collision": false,
+      "dimensions": [
+        1440,
+        696
+      ],
+      "duration_ms": 6000,
+      "file": "figures/hierarchical_world_model/highD/bridge/intervention_playbacks/ego_braking.gif",
+      "first_target_handover_s": 3.84,
+      "focus_actor": 1,
+      "fps": 25,
+      "frames": 150,
+      "kind": "braking",
+      "playback_speed": 1,
+      "row": 2713,
+      "seed": 20261015,
+      "trace_keys": {
+        "selective_handover": "1_takeover_20261015/",
+        "tracking": "1_tracker_20261015/"
+      }
+    },
+    {
+      "case": 2,
+      "collision": false,
+      "dimensions": [
+        1440,
+        696
+      ],
+      "duration_ms": 6000,
+      "file": "figures/hierarchical_world_model/highD/bridge/intervention_playbacks/ego_acceleration.gif",
+      "first_target_handover_s": 2.04,
+      "focus_actor": 1,
+      "fps": 25,
+      "frames": 150,
+      "kind": "acceleration",
+      "playback_speed": 1,
+      "row": 2713,
+      "seed": 20261015,
+      "trace_keys": {
+        "selective_handover": "2_takeover_20261015/",
+        "tracking": "2_tracker_20261015/"
+      }
+    },
+    {
+      "case": 5,
+      "collision": false,
+      "dimensions": [
+        1440,
+        696
+      ],
+      "duration_ms": 6000,
+      "file": "figures/hierarchical_world_model/highD/bridge/intervention_playbacks/ego_cut_in.gif",
+      "first_target_handover_s": null,
+      "focus_actor": 5,
+      "fps": 25,
+      "frames": 150,
+      "kind": "cut_in",
+      "playback_speed": 1,
+      "row": 2510,
+      "seed": 20261015,
+      "trace_keys": {
+        "selective_handover": "5_takeover_20261015/",
+        "tracking": "5_tracker_20261015/"
+      }
+    },
+    {
+      "case": 3,
+      "collision": true,
+      "dimensions": [
+        1440,
+        696
+      ],
+      "duration_ms": 6000,
+      "file": "figures/hierarchical_world_model/highD/bridge/intervention_playbacks/corridor_release.gif",
+      "first_target_handover_s": 2.2800000000000002,
+      "focus_actor": 1,
+      "fps": 25,
+      "frames": 150,
+      "kind": "corridor_release",
+      "playback_speed": 1,
+      "row": 2713,
+      "seed": 20261015,
+      "trace_keys": {
+        "selective_handover": "3_takeover_20261015/",
+        "tracking": "3_tracker_20261015/"
+      }
+    },
+    {
+      "case": 50,
+      "collision": false,
+      "dimensions": [
+        1440,
+        696
+      ],
+      "duration_ms": 6000,
+      "file": "figures/hierarchical_world_model/highD/bridge/intervention_playbacks/free_flow.gif",
+      "first_target_handover_s": null,
+      "focus_actor": 1,
+      "fps": 25,
+      "frames": 150,
+      "kind": "free_flow",
+      "playback_speed": 1,
+      "row": 24319,
+      "seed": 20261015,
+      "trace_keys": {
+        "selective_handover": "50_takeover_20261015/",
+        "tracking": "50_tracker_20261015/"
+      }
+    },
+    {
+      "case": 0,
+      "collision": false,
+      "dimensions": [
+        1440,
+        696
+      ],
+      "duration_ms": 6000,
+      "file": "figures/hierarchical_world_model/highD/bridge/intervention_playbacks/no_intervention.gif",
+      "first_target_handover_s": null,
+      "focus_actor": 1,
+      "fps": 25,
+      "frames": 150,
+      "kind": "null",
+      "playback_speed": 1,
+      "row": 2713,
+      "seed": 20261015,
+      "trace_keys": {
+        "selective_handover": "0_takeover_20261015/",
+        "tracking": "0_tracker_20261015/"
+      }
+    },
+    {
+      "case": 3,
+      "collision": true,
+      "dimensions": [
+        1440,
+        696
+      ],
+      "duration_ms": 6000,
+      "file": "figures/hierarchical_world_model/highD/bridge/intervention_playbacks/lateral_conflict.gif",
+      "first_target_handover_s": 1.2,
+      "focus_actor": 5,
+      "fps": 25,
+      "frames": 150,
+      "kind": "lateral_conflict",
+      "playback_speed": 1,
+      "row": 2713,
+      "seed": 20261015,
+      "trace_keys": {
+        "selective_handover": "3_takeover_20261015/",
+        "tracking": "3_tracker_20261015/"
+      }
+    }
+  ],
+  "scope": "Scripted interventions on the highD Test recordings",
+  "selection": "First case with a target handover in each kind, otherwise first assigned case. Lateral conflict shows the first other-lane conflict admission in a corridor-release case. All cases and three seeds remain in the experiment report.",
+  "trace_archive": "results/hierarchical_world_model/highD/bridge/intervention_traces.npz"
+}

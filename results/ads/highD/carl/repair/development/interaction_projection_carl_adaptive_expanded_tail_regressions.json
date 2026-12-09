@@ -1,0 +1,9 @@
+{
+  "candidate": {
+    "path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/carl_repair/three_source/training/final/interaction_projection/carl_adaptive_expanded_tail/deployment.json",
+    "sha256": "7b1b79beb414da7cfec21b336e7bb72e65076226e41618f15346b609fb8b346e"
+  },
+  "examples": [],
+  "new_reached_following_braking_regressions": 0,
+  "tag": "interaction_projection_carl_adaptive_expanded_tail"
+}

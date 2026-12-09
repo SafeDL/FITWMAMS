@@ -1,0 +1,13 @@
+source,reference,n,recording_id,collision_both,collision_eliminated,collision_added,collision_neither,offroad_both,offroad_eliminated,offroad_added,offroad_neither,violation_both,violation_eliminated,violation_added,violation_neither,common_safe,common_safe_progress_delta_m
+recorded,Base,201,4,8,0,0,193,85,6,1,109,93,6,0,102,71,-0.29338271601744276
+recorded,Base,112,7,9,2,0,101,16,8,0,88,25,10,0,77,69,-0.26324163530555916
+recorded,Base,231,11,16,0,0,215,86,9,1,135,102,9,1,119,79,-0.3391950491929047
+recorded,Base,279,19,31,0,2,246,42,2,2,233,73,2,4,200,152,-0.12753797069144115
+recorded,Base,574,26,43,2,0,529,176,3,1,394,219,5,1,349,208,-0.11210134534171813
+recorded,Base,416,30,37,0,1,378,210,11,1,194,247,11,2,156,36,-0.14256508657951233
+recorded,Natural-Keep-Only,201,4,8,0,0,193,85,2,1,113,93,2,0,106,74,-0.21371099485424286
+recorded,Natural-Keep-Only,112,7,9,2,0,101,16,7,0,89,25,9,0,78,70,-0.23908012404258322
+recorded,Natural-Keep-Only,231,11,15,0,1,215,86,7,1,137,101,7,2,121,81,-0.37572539527904997
+recorded,Natural-Keep-Only,279,19,31,0,2,246,43,2,1,233,74,2,3,200,152,-0.1650394351131583
+recorded,Natural-Keep-Only,574,26,43,2,0,529,175,3,2,394,218,5,2,349,208,-0.15719552905519013
+recorded,Natural-Keep-Only,416,30,37,0,1,378,207,7,4,198,244,7,5,160,38,-0.02394432869231271

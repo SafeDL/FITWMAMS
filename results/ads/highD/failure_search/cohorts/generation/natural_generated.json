@@ -1,0 +1,4875 @@
+{
+  "assets": {
+    "diffusion_checkpoint": "7239fac05e6484746cb4a789d6e1eb55458a8cf8ca1a5a6dcea1d48a47ef388c",
+    "diffusion_contract": "baf194f3f21f2602d9fe0ea350932559b1fc69bef10d880cc345e06652e7e59c",
+    "driver_model": "2488e3d6dae615861dc5e15ec216437cbe68f1689ff856deeaaf3216f11ac75e",
+    "evt_model": "fba21455a71703a225109d6a1d6ba5fa7630c88cc48c3f80948cc73b126f436c",
+    "flow_checkpoint": "8715af1f5c358c3a2e8782897cecdb568ce2f5ba121712465307794254096664",
+    "generation_contract": "a79295eef85ad6b11b85669793fd724861467b4ccab8d5226b2ee3044a85aff1",
+    "interaction_errors": "40d47392e7b8d5401570554a13f88c70332d214afc1b5c6262fa59e9b995335d",
+    "lane_model": "9305f29a2af57f2fa492e0dcc1e78f491ba24b2829aabb07619c2a2f5f6b6f7f",
+    "world_config": "17d70606a7772eaa368204e29685be00e788c304868b53359f1c187e4c55d4e9",
+    "world_implementation": "84aa3879a8aa7c33b1f7414a18d6c1db4ec4c7e5a09462b093afe2c4b6c09a7e",
+    "world_selection": "46e29fc765a86d503dd2b07991358051cf371e34a7985ad2a4d96a9e9b0726c6"
+  },
+  "elapsed_s_total": 235.56669298998895,
+  "instances": 5000,
+  "new_instances_total": 5000,
+  "next_draw_index": 5485,
+  "qualified_target": 5000,
+  "rejected_draws": 485,
+  "rejections": [
+    {
+      "exogenous_sha256": "040c80826d8ab7ff8a942a595a4df56f539ef5392f66ebd146a27e5859971e9b",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3,
+      "reasons": [
+        "nominal_tracking_npc_overlap"
+      ],
+      "root_sample_id": "fa2db98d1d3735e156ca7483925c36af3c0869103fdb8f01d6867e21051bf2ea"
+    },
+    {
+      "exogenous_sha256": "c982cee121c031739cb49df5388cff22135eb4896bfe061f4cc603a6619c49e9",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 7,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "916ee03e1cc56d6a5eed8b627b79eb061f15338bba697667e3c4973180dddf54"
+    },
+    {
+      "exogenous_sha256": "67c2b3e19eb0623a28ae0076372e56e317b807e561e6c29789971caf036d4125",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 9,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "faebf9f6f8b501863cc039cde4ff4e7be4c955918561b3fd184a58cc71503531"
+    },
+    {
+      "exogenous_sha256": "b9b97c7ba61ecb5dd1ca29337c13d10f49fbf897b8a8b277feb8ed0ac26c1e26",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 26,
+      "reasons": [
+        "nominal_tracking_offroad"
+      ],
+      "root_sample_id": "3c181c928c5784523e1dddb8eb7c696330ddef2ba531a4ecb7fa7bf255bdc605"
+    },
+    {
+      "exogenous_sha256": "96b7f4855869706617c6c4a73c50bd11d965539831ebe11db5b1afa4df3bada9",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 45,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "a1771712e45b1345dc78b82fab7b9d95df9b6f68d3f942052cf4ea9279632dde"
+    },
+    {
+      "exogenous_sha256": "e1b248f076a82dbfcb88e9d2eb3d3cab05a2be61b01ccdb2976e6e10e05f9383",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 56,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "0b855a000ff75e6eddc21daf390e6c33cf027b23eaa04fc7205f2633dc245996"
+    },
+    {
+      "exogenous_sha256": "119d56439d406eaf0a436f43c77adbef7c34a37f4e8ccbe23740a0751bb2e424",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 74,
+      "reasons": [
+        "nominal_tracking_npc_overlap"
+      ],
+      "root_sample_id": "c227e2a72938a3520ad7b73b533cfa1ddad67dfd6192f67f2157d1974b8dac5e"
+    },
+    {
+      "exogenous_sha256": "3f861331192f859c5c229f7f1e0272ccd4e8435e770416cc593d215c92067763",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 81,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "c0450c2bca56fc2e5308589bd073c849ecd374bce54e5d7b070e39205bb320ed"
+    },
+    {
+      "exogenous_sha256": "32f31e14a5b59c835c205b88335e9dd0d9f960e6ba251a2f1652d1c191c2a71a",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 91,
+      "reasons": [
+        "nominal_tracking_npc_overlap"
+      ],
+      "root_sample_id": "4077a96f61aef57365143375c78dbb1ff60a631f13c8a1438ccdd88cb291d27f"
+    },
+    {
+      "exogenous_sha256": "56109baf8a44f3dc3e617f5e6273d26fed701bd3db2ea5996091b8659c075d11",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 92,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "f49633557373f835c4ea66a3654605211e3f523fff2bba6e28d63a0a26cdb01a"
+    },
+    {
+      "exogenous_sha256": "b2b495b98069c7f8e9331bd66db35b8f825c4c6e7ad3d751d0a640620006c3c5",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 106,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "e17629bb1f5cc7f2795893263a8c063959e5b752dffd92e73513be36e2fc27da"
+    },
+    {
+      "exogenous_sha256": "c6c6298caa5718cd4dbbe90f321bd82c15b1ed746684706d41bc8f050de5bd87",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 108,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "6653aaeea379964671d5af5c9ef6c38c43e8efd2c1a25442a2db7208fe2eaa32"
+    },
+    {
+      "exogenous_sha256": "e8f369b6d1c949bbb19c208677504f7f9dfb3bba56a77842132face3549ed08b",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 139,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "e146d16db7454fa8dbee56275cc6a17905332791f5cf14dcf4a60d265bf16954"
+    },
+    {
+      "exogenous_sha256": "99548b3d84e1106b4b8c471bfc8f835dcadb8658fe30b138ff7618413857c1f0",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 165,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "060df202c501340f7e3015b998c7654898c0687e4805054da12d1abba96c9119"
+    },
+    {
+      "exogenous_sha256": "8c4c6091a2560f609ff8db7c3cc6b9fb5120923b69e8469b2e776ce6c0261a5d",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 171,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "f820677b64efbd4a15d5ce4034dbcf614a38858a5f2b490800b4268b7df77450"
+    },
+    {
+      "exogenous_sha256": "76e927cac247e677c9fa27984d3e47ff467971f12653c5eb13a5076e71db1eba",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 176,
+      "reasons": [
+        "nominal_tracking_npc_overlap"
+      ],
+      "root_sample_id": "2e22ecfcca94aa96a6327a28d18f56a09eff83e1087bd8f6baba332db2a68a88"
+    },
+    {
+      "exogenous_sha256": "652ad45a989b4db2a428ebea185a22b8404c9ca0706612e2b24f88e4a8e44651",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 179,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "54ce7c2c5005babfcecd472d2cbcad9070b02f7b61168d7f231a5c765cbba069"
+    },
+    {
+      "exogenous_sha256": "df0ef6d0cc49c7885c97cc3eec4d8f72645fec2692106eb11921e3ad3126d00b",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 180,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "ebfe57d338d98b4da7dda54be37b55299b542d535a66b751103387258996f8ff"
+    },
+    {
+      "exogenous_sha256": "3ff57445939c0dd13750f37a68c45bda687172d48d829b78d48966283cb3de5f",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 203,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "b91eb3f607cfb62946c50e07409df2c60eeaada0ea0358ef207958e97b240dac"
+    },
+    {
+      "exogenous_sha256": "cdda0e66508b55f62c1edb36ee65a5ad6826d099fe2b0234bba1e4a2d5bf9e5d",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 212,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "da7d8c423990a7da8cfe6febaab10b19a009eedf8bb544afad7f5097cbecc1fb"
+    },
+    {
+      "exogenous_sha256": "db81251905c2afc490413fe3e16324bac119372bb8e059a6e0f61f7729c944be",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 227,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "0dd50a82b4328335ee9a8e18672b55bd71b80a4c9ff047d863f81d51710af472"
+    },
+    {
+      "exogenous_sha256": "55213fa534b331b28f4881443577c56727d498813c4d690b9a8802a12390582b",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 228,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "c476d608ad3371885be7e9870a2bb10d92443363f1797d89045465c0f9ec8f93"
+    },
+    {
+      "exogenous_sha256": "5a10c725a100114a06c2afa5910d5a5cd965514909f7557cf0f7715c67312d9c",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 244,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "47c6379d17077098101e873ce0373775aad51a011513d69411eea215d843bd51"
+    },
+    {
+      "exogenous_sha256": "9f9889e6730a3cd79af20b8850f7145c72d14118a15f4d69e8544630f2f09306",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 292,
+      "reasons": [
+        "nominal_tracking_offroad"
+      ],
+      "root_sample_id": "840f194a02295c91513179f8160f9f06e8d3655bf71685fd099943b455c88a5e"
+    },
+    {
+      "exogenous_sha256": "7358ee305947c3dfd2572b6218bd83300675acbdf7792b9627f7a06073203efa",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 303,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "6f0ddcfa21bd621a3716a6946621819c8264b3eeb65cc6bfca9187fb66bcd936"
+    },
+    {
+      "exogenous_sha256": "4062cd4c79641e6ddc30ab2eb2389857c24a9d64778b5c3803bf07a052f0a402",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 319,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "54d99aefefe50e663633c9900c0383d3bc6f2c2e3c23a4ded2c86e71fe093a42"
+    },
+    {
+      "exogenous_sha256": "48dc66e602f4bb6f6b2fc1b43d868c89fae927a7ffa6b4988d11074b9829d83e",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 332,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "8afd0d78bc592ac59387dfa5872d07385bf14287c1b97099ba57082d83f1e304"
+    },
+    {
+      "exogenous_sha256": "aeb4ee91f2f9027a429e4c56e16784cc1b01de988c66f38300f04f91d1818b0b",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 344,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "359822cc4b15814a1ddc57282e95126676fb0df7a53aad258309783083b478cc"
+    },
+    {
+      "exogenous_sha256": "2cade2fbd3a938f85d79ef265a3d47ab33006baa59a73fe40ebad02313d1138d",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 370,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "138932773fe1bad4b87d5dfc7dc73e4387cd180284add5304a767d14adf38088"
+    },
+    {
+      "exogenous_sha256": "d589945d95446e67c1d32d0bddcae7581b25a2fd6e24859404e180ecfcab7439",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 382,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "1ef818477012303c9eedd208817388a9ba3628d95082c67d2236b82d6a43f390"
+    },
+    {
+      "exogenous_sha256": "96a113839972395160f3e2391aa67e53ed3b406b9ad14deddfd72cf63e3907e9",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 410,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "b46cb9be00b9902f76ac2a28d53139685efcfb9eaa91cfb99530f87938d7ec42"
+    },
+    {
+      "exogenous_sha256": "ae0bc7d1f9b1ac0dce3ba40fd7ef5166a065a5757989c905549c041c3f9d2d01",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 421,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "44c5b023c2b0e29f4d67948be0d5236fd98c8305582194dfe941c2e40fc30c90"
+    },
+    {
+      "exogenous_sha256": "565235416bc85c36ca8b4d4a716dd18b7961282e52e484cf91de31a86c16bfec",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 431,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "2f73421f178ac95fd85fbc12a46e7fef15238a9217865c8784267c07723f3385"
+    },
+    {
+      "exogenous_sha256": "7ec50f851df55d15c59d108505f8a275a37cc37821b5da7e742c91a778431386",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 457,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "225a061a752f83cc947256ae7594e9f499d773a413e00833036b1606a93859e1"
+    },
+    {
+      "exogenous_sha256": "df77065f8c6c505e28c37bf7db7ec872aeb7e61cd2114ad87cb4c3b536cee1d7",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 465,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "c8bf85a84263bf131f6d53a838c58e722463253de3d56562b7bc4e1c2bd4033b"
+    },
+    {
+      "exogenous_sha256": "840f511683d74e900383857f89a191bb124271f54c3757849f827e79f44190db",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 472,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "9768ff947d636241e12d379c6fe6ba7c37104aad0aee3e3adba6837668f67c12"
+    },
+    {
+      "exogenous_sha256": "0651c6d925ea93b373f0aecef8d4731187f2e5084235f25e97c594b1fdf734f7",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 480,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "0ebfa74037de3775f04070ec6fc2533b8489593ccc123e73592a600e1fd2bf6b"
+    },
+    {
+      "exogenous_sha256": "d24376cd70efe20f22b6cd857e246cbfdebfecf069ff6965da6f580414ac4471",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 485,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "614c62f0bc1d8f211c929311a12e754fca125df88b49d071f5bd4a07203787cf"
+    },
+    {
+      "exogenous_sha256": "6a5631c5a87736f359d65a0ad8819ebc6ed1bb24185a39f340131f32987c5990",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 493,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "16dcf7fbf74b90f64991eca5fd5707f7657d27d62366f06cab503cc64ea22ad8"
+    },
+    {
+      "exogenous_sha256": "9c8ee359dea96be2f80a7a5f3ed0d18f6838fd7701db5204dfcde643b4dd09f7",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 499,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "4bb2c8852ce2d0c151675da975c5ff8dabfd47333bc9eb5fccd3b33e043ed3ac"
+    },
+    {
+      "exogenous_sha256": "44c9b7654a92b6e099835379c831a21985e5759e94293454fa58131c2942ffa2",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 507,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "cad86521a201c52668a58e7c22366bc738a3680cbde315772518a6182e218164"
+    },
+    {
+      "exogenous_sha256": "99d649c39c4360a6071520400a687905c8253e3eebbf047455683170d6b018cb",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 509,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "2cff2683bf63048093eaa172eef50cbfe98e426650982af6b43a6d77c0a654ba"
+    },
+    {
+      "exogenous_sha256": "e06f12602e43425d8e16572d3ad764ce260b081c785fee607010a6643f45fd8d",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 517,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "4095b50185d72938bfa0f81e72071d4c5f353a68e5762161e2f7837798ea197d"
+    },
+    {
+      "exogenous_sha256": "c0aaec3f37f473a3c4051aa8f72f531fc4002c4a773ea38f33128a8b479cc135",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 549,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "5e9569241591b32c5241d528dfd39a6c1cfa7db4c36e949737c6d9967882a78e"
+    },
+    {
+      "exogenous_sha256": "bb454471dd58e4faa14253913d84d463c555287d7f7afdd8b82f8d8c407d27cc",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 557,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "827038feb83a505a8fae379c5550ae9b5a7944646a4f9839d802908bd0972f69"
+    },
+    {
+      "exogenous_sha256": "f1e9baf9d61ed12a7d4cf8bc024f4fd8abbe5a4f440141e78b114b269e428d16",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 575,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "efd0dfd5666ecbf6baac95f01cb8b8d9bd718e0168ab1e4c0f01077341996a77"
+    },
+    {
+      "exogenous_sha256": "20d6c1fc746d06d707fb832818458ab0c53d69770bba7a77c7ae455585743c08",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 597,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "8b7d9306b5f57743311f87cc32f2ded85166d50c47c5d54dca69edd71a53e601"
+    },
+    {
+      "exogenous_sha256": "c1e1a8bb1b9ab600a6768f0f07dad0fe7f856c690a52323d9c4644da4db5fc87",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 616,
+      "reasons": [
+        "nominal_tracking_npc_overlap"
+      ],
+      "root_sample_id": "c0b42593242b44a05e286ff74e83d3cf97025242f89a04c8992095130ffb06f8"
+    },
+    {
+      "exogenous_sha256": "789cd43379e018952ea740be3482860619d763a10093170ddb84b3d3e53c36fd",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 640,
+      "reasons": [
+        "nominal_tracking_npc_overlap"
+      ],
+      "root_sample_id": "ffaa659c2735553ee75ddf2586f9a87a2214e5a4cba1e98b34aa74e3bf15ad6c"
+    },
+    {
+      "exogenous_sha256": "fe47be8e6be05006da9a785b6315a838107672b4cc20a4b78cd23a95c26c1c1e",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 645,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "5a075135bc857c3ca361af98dd8b79b565775a98a75cffd5d581ffa4e8c75a0d"
+    },
+    {
+      "exogenous_sha256": "36cd1d87f4719fe844d7b7bb2ba7932b042c89f658dbf2b2841a4fa41f1632a2",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 650,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "f826bbd772f33ec26eeb9ef888b5751313d8383c5daa472fb7484b0d5bb27b35"
+    },
+    {
+      "exogenous_sha256": "0e88c53d7f530d1d4f61fd5e565ea7eda6c1f14b1b144a71e8778d72e6cf5452",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 656,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "6dc40d1782e87926df036af83cdfae7ca19d12a8b5106d54e9383abdfd3fde0b"
+    },
+    {
+      "exogenous_sha256": "98061530388b145ce3511ba7543d666e4d42a7d2559ec55260f57e732e59742c",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 667,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "d410feb5a2a6a8d97b8f065a699b04c4a8651196725e0d20f51bd0f06a871a7c"
+    },
+    {
+      "exogenous_sha256": "95ad9a79d99e13a860ec62eccef1f0201c8e5a63ccfcf701e6b8ac9824263842",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 668,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "d8f8068b997b6d65f9017ae4443148b23967b0577bd886d028a0fa27a4001ae6"
+    },
+    {
+      "exogenous_sha256": "1cd510e5bc7e32fdd8cc9230102b9ef9e361656d0e7a284fda66789e3984aff2",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 675,
+      "reasons": [
+        "nominal_tracking_npc_overlap"
+      ],
+      "root_sample_id": "b3a9b1967c398c503739074c4ea323e0547f59f364c189a468c2461f769b2f3b"
+    },
+    {
+      "exogenous_sha256": "269033d7612c5436cf9df74b10d182178770e6cdca39d7a1949eed354379e9f4",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 677,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "b0783ab18a012050914fec6e9b210fd1cc02a1cf562dc8edcd5f07b6c25f64b7"
+    },
+    {
+      "exogenous_sha256": "1ac94f554755e534e1514a344bdf10da22e6ea213981411b3f3d33c04b424225",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 682,
+      "reasons": [
+        "nominal_tracking_npc_overlap"
+      ],
+      "root_sample_id": "241d9625b14739ca365fdc74bcce5edca8147fc76269325abeca792ee7c192be"
+    },
+    {
+      "exogenous_sha256": "13af9e224bef75810780409438f3867573abdf9616d2eda8b54bee317a09ba5f",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 687,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "6aa96dae1392f03fa8d321569b4684788074754f9d74a0901e297f7d20543c6a"
+    },
+    {
+      "exogenous_sha256": "770cefad76820ace72260a4eb3007e7cf3f6f6e7b0bfab39997697ce195709eb",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 712,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "a3b8dba797a308ec16261fff7b7b0a19a2cd8585915193811a8a81cb73b193ad"
+    },
+    {
+      "exogenous_sha256": "37528a01e4f12b8c8f3b08b0e2e3a2aaf81745c122cef1930fa1cca02f2a9d8f",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 713,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "a2230420906a3d85db53df5e0144e374334915cc8e57fcb511db823aa641b4ce"
+    },
+    {
+      "exogenous_sha256": "f194c31b687f5ba8b98409c6a7484fbdaa17c3b84e3c810ac9bcde664750eec5",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 718,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "70ea3153a12f1692d60a256ec7728ad1770c16e26dc86b4b24bde1e420838f0c"
+    },
+    {
+      "exogenous_sha256": "c4afdf5aa27371e89a420c46040bdfd47986c31395631345203634dac634085b",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 750,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "0e0d31f2669ef019e254ea9784a86e4463ed902ed8d17c3acdc957dee94cac72"
+    },
+    {
+      "exogenous_sha256": "42c6117b6171db3f1675b089c35623a1c2248e3ef85961e7d6b3679aa19d0c72",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 758,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "562195259fc55ce80a7d0e655badf0b577571b40c9a6d136a5f260550a9a76dd"
+    },
+    {
+      "exogenous_sha256": "04aef62a48ef4de835b8f817ccaf26e446e9b4a7d666f636efb6d702b76e4984",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 771,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "8ac881dc22eff8bf4e6f8e1e7c6f51ce1391cdc679a1667f2833e670009329cc"
+    },
+    {
+      "exogenous_sha256": "f4c44024bd031efc56191662772be00f110aef49a76051082442b73abd11340f",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 773,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "262ad0a3ecfe11d667507eea3ad5e80e8b24d3d29e5a3b69b5865f0b0293a795"
+    },
+    {
+      "exogenous_sha256": "d010c1c7b91e5e96d6f481391c83ef6350825b2838af9671041acc065632e468",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 775,
+      "reasons": [
+        "nominal_tracking_npc_overlap"
+      ],
+      "root_sample_id": "d536c21dcb5241761fcb113b2ed1f365c51966835332ca8fa99689985034394a"
+    },
+    {
+      "exogenous_sha256": "aa2492938db42ad7aa0ee317e9487e7f01f78c05b1df9d6e0ecba8dca0077fa8",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 784,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "f779cebe660fd2cdcf52be1281b746b14ab1bdd9ea53f2e422a3b3b75faad3f5"
+    },
+    {
+      "exogenous_sha256": "a21b2adf06ac8f767dff4bf69c91c7c96ca5a1457cb7eade91c7c4822b7b1cd7",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 793,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "8f1ec181283277dc2eb57c1997e28b5adfd2d7436275293cf1efd6680ff21d9c"
+    },
+    {
+      "exogenous_sha256": "7aedd3f1dc21068fc1df4f1ad64d4f997f32a6585f80753848395b2f0fec93a4",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 817,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "a1349af0519bb81df209509869d668441207b2b069ecd10a9789160c9d0e9fad"
+    },
+    {
+      "exogenous_sha256": "4c5870c0d901769feeffbeb551e4748426ede7d90184d9d413c2af97083c4171",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 852,
+      "reasons": [
+        "nominal_tracking_npc_overlap"
+      ],
+      "root_sample_id": "f196edfaab0b925a74007ef1477e0cc235630e1de2d1cd06cbf782b590165c70"
+    },
+    {
+      "exogenous_sha256": "90f0d773eae61350a1b2476b704139272c25b699b9d0b0533a2fbb0b01ed98c6",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 859,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "fdbea38c0be75d3655b1a99fb7235d1d1c69c4147559a13e12c005f3085ea206"
+    },
+    {
+      "exogenous_sha256": "29317962706eebf595f68caebdb7fb9160ff96773320d87cee968c335128d4b2",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 860,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "0a5d7f5ce9418ec9dcff7e81e0e49089a3d3610d8043e8743c4c70584f5f907d"
+    },
+    {
+      "exogenous_sha256": "8d6801e945b90ef4431b1f1b09f937e6362cde456472edc0dbba839dfd678586",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 863,
+      "reasons": [
+        "nominal_tracking_npc_overlap"
+      ],
+      "root_sample_id": "bf8ffca16df0b476bd342a7c71b9b0a7cb7bfd6bd570e5fe990b46f77f2f55cb"
+    },
+    {
+      "exogenous_sha256": "a402d6ba12ce4ca9c9d7a8010db4aa54af1d280ff534ead4c1130dc7b73da1b2",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 887,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "5fef7ea210dd19dbfd029621f338fafdd29985b4027c64943931aa979ea44cff"
+    },
+    {
+      "exogenous_sha256": "1fd98b88805684d60041ee263bdff89623d912f385b1353eedf4c07fb657e606",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 929,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "3a131e29f37da588cca5eb1f7756a7543b78795692fcd8eebe25c99b4321db89"
+    },
+    {
+      "exogenous_sha256": "eb336a14aa1a5fecf873b2f39d4ac35d0f44e4d92b1334d41502184594de2415",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 931,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "2ab624c0562401372cbf928bbbec71bdc9917690969d4e7fe211ca27dabf0112"
+    },
+    {
+      "exogenous_sha256": "1b1b1d02406cad30bf21db857dad9b1239f74a3ba70730c04613b46d45f24477",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 939,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "e801aa85c73b4a56b7d62c0305159f76fa5dd3e9fa09cc10d93b3e2b72e27ba1"
+    },
+    {
+      "exogenous_sha256": "df8a39fe8d3a16fe9d33a8cdd2a81e9f29276ad0c8abaef96b0310f45e23c6e9",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 944,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "ab771ac05b26d6b15a611c9d599af727480ff62a3045d27b6729606ba8ca0f65"
+    },
+    {
+      "exogenous_sha256": "1282fa8dc35ef5f1bfd4a1d331a0b90ba71dfc9ffc4e822e6ee2ad979d0df620",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 978,
+      "reasons": [
+        "nominal_tracking_npc_overlap"
+      ],
+      "root_sample_id": "10ca819526f98814432dfe4e66cd40e9b284c5b41768f8bbc9c37d05125109ea"
+    },
+    {
+      "exogenous_sha256": "d6c32863e0a73cac76433167cc66139076fdbc9ddc292380e56814c79315207f",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 983,
+      "reasons": [
+        "nominal_tracking_npc_overlap"
+      ],
+      "root_sample_id": "8b0b4dce45d3cf9c67b080a8c678058f632984b797d67502b0f58fb689858952"
+    },
+    {
+      "exogenous_sha256": "818b651ec9588bf6bc001bccd07e4c3fc657cd8373ced2c04cacebf5db975d50",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 987,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "570eca89b4e26d974888b70f7dfe072ca8926a746a5c58d5a0b85a64e681bfa5"
+    },
+    {
+      "exogenous_sha256": "a4c87a4c629e3a94cc7e557454d2c472f2d4391ea235716b5c1dffa6dfba52e6",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 1005,
+      "reasons": [
+        "nominal_tracking_npc_overlap"
+      ],
+      "root_sample_id": "e806dcae76b11be2e277a9b382eca5666d7658c2b3c6bbe081c080a461800d19"
+    },
+    {
+      "exogenous_sha256": "1511ce388bc3da78b4d51a67cb9cce215b36a2af0a9443110e77c78580e79afd",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 1007,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "98493eb70af998fbec72630885b43d0a9e54ad61eee5c8232d045bcf6b4ab4e2"
+    },
+    {
+      "exogenous_sha256": "dcec09dc53046523210e7dae74d4fc09e4594a6023ad0e08ee3ed71615aa1f17",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 1010,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "358238800dc9d7cb357da3a3389c7234a8abf437329e8393e704ad078e6fb4fd"
+    },
+    {
+      "exogenous_sha256": "14b7c441e5ce259ae2b5600c8f27c34a3695f1592c40b7b90c57c6da1a5b3628",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 1023,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "c4c31c82db5980a2f731358ab5ab328b4a37e14de5cebfc45891f7ec23263fc1"
+    },
+    {
+      "exogenous_sha256": "1e63f2e786c90d379f8ef04e68d34dfd8d5588a8936ef3270d5c57b031089e20",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 1032,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "0695c3727dd1b4ff6d294b9f59aed6a43d0b2478058fdd517f8370d57503ac29"
+    },
+    {
+      "exogenous_sha256": "af5128f394aa526d3445e204d78b86e7497173be4257a549119c644bd2da6a50",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 1050,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "0bfd39b134575c4a35c49d33f0feeae8be81c353e657160a8948406cd7814be7"
+    },
+    {
+      "exogenous_sha256": "62b859e5dff43efec03d7905df63c938b06caa2534298e45c2d0911a40f087f7",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 1056,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "fd68feedb49775f793cb8b215ecd3f69d12173f86ac3934e6e2fa50e8ffb7661"
+    },
+    {
+      "exogenous_sha256": "e56eabaf0f219450a2cf2d6449b21b8a9079df062db4c6545cffc4f570a38aba",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 1068,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "f401086781a23b7a5e8905acf225c33cdad2a89ce62d68231f5edd526dbe64d0"
+    },
+    {
+      "exogenous_sha256": "e0d63ba2b32e87b64c7a6db55959c2ba1df55b5e50fff74a2d180f925708d7c6",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 1117,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "3e5c62a1ab815a846463b6ae215e0dc87b312c9dbc19dba8cdc8a42a942bb397"
+    },
+    {
+      "exogenous_sha256": "979d61f58348a0e39b69ac3da8e18783127e8b064c5b77528d91938b70a283dd",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 1121,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "6737eae179f428c5cdc99c7271e903cda274601de7a5439d73a8a4efb92bf5b6"
+    },
+    {
+      "exogenous_sha256": "d35ce111cd21f8a13bcc1ecc70b947e55162158879bc005a60e73a9a619771fd",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 1126,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "0eb04fa6e0c44585951bea98bb69e3cd75417de9ed3a4aa617bb1a34139d205a"
+    },
+    {
+      "exogenous_sha256": "b11d8d89a134dcfac88c4b2d61aa7b974478bd10a368e7d6cbb7d4cf1827c8c2",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 1158,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "7d39654453c4c5357e51755842f8f363148843034446b8483eed63b615f6d903"
+    },
+    {
+      "exogenous_sha256": "040a7dfd0e9a047f179f89df5a99b483bb1995389d9f2b576502ae4e5502305c",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 1168,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "0f9dce973796366c2a9e633738cc9e8d3c0cef7ec8ecb2869a46a5fc720b0695"
+    },
+    {
+      "exogenous_sha256": "cc06d12d6db590b9187b08f67efbe10dee83257a29e903a9dee380df6d039a7a",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 1170,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "d1d2e53e681884a32ba126e666071a466b5bedb2030c1965cd71c26962d9a9f0"
+    },
+    {
+      "exogenous_sha256": "83d6d204fb400bc0d6350e0141e9ad45272b94f9c97f9be12d719ca92f1e177a",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 1193,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "8b1b1cff0b5c17b18db415543af99283562925c19fc0b22e176f5795fbf40187"
+    },
+    {
+      "exogenous_sha256": "5fd35582c0836286444240db45abb9acb8266e6afcaae46e751165e0833cb2bf",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 1197,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "f9a99abc3c6200e2cdf5dcc1ac163ed1cf36d82946dba25c79281227f18ff6a6"
+    },
+    {
+      "exogenous_sha256": "efaa8dfa3d930aa8aad4fd5073741657873cc3170aa74cdcf1ad3c4fadf1507d",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 1232,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "3c52c7759ecb18231df1af933248f6e412b404f8a1aa18e321e246a8d0bdd220"
+    },
+    {
+      "exogenous_sha256": "91b40f53ecac7d9efecd7ffd844322f3498c8c86d34283b68cd10df79ed4eec8",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 1244,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "2501ffcccf639ae3abfe4eecea90889d73d59649a7a4a5b873d5b9fe6465273a"
+    },
+    {
+      "exogenous_sha256": "bcd0e53e8b29ffe264cbc2a683e7378604bbca4ee0f9eb54cdc21a66015b2210",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 1245,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "ff5acf3eab219a593df61cd18cde7905cdecd6769e5a85dec15162acfb5f3d9a"
+    },
+    {
+      "exogenous_sha256": "12f11c38ff570be92ddd26440fc71e4c1c3fdb4e0dc635869ee6f22e3d329086",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 1261,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "e3d8e46b0a46a46aaf60d6a3b878f3b29f8aa706ec84493a258f640cce2e7b17"
+    },
+    {
+      "exogenous_sha256": "cc8a262db5c0f1ea61d5bcbefd8e9e957fd82afcac69abca0e4b4a30332d2c4c",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 1294,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "eeae8148016cf48c623e24e0733561fe37957770980f04a3751753c38f4c0729"
+    },
+    {
+      "exogenous_sha256": "6f2f46e9d01ecfcf7824841f4d540450557dd5702e6d3455fa0d85e53590e685",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 1297,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "78fa001f965fb9fd9f9fd6678bdfa942220d5d20a2484936d4fd03e5067c9f06"
+    },
+    {
+      "exogenous_sha256": "3217dd50a8280cf2f2a41f9a5d7fc07b2cfd2f8076bc351232148d8069830930",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 1302,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "e9b4dc83ac6d1f6668eeb0dfb8b92f7107c85ee1257418052ea25576885f5076"
+    },
+    {
+      "exogenous_sha256": "de6b6c87467e54fa798023fef191a64ddc2881e73d9d97233698566428964804",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 1352,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "76c6bb7151891dd5c2bd5cb5e276227f10f9130d510582e1000f6e86fa91dfae"
+    },
+    {
+      "exogenous_sha256": "c8ddc356fa65e5173294e027797c7cdafbc389011727bcfb997d9058e8341a44",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 1372,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "87b574ac1247ee16c6a91947653be528928a17d0911206c1e86103b2c2b6e13c"
+    },
+    {
+      "exogenous_sha256": "3dce0734a3e7bd108a84b9e13a8dbef70d3d17818f2b1c88b9b4b77b2e389008",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 1412,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "f28c0985571865430b07ae81de08064afa607b75fa1f3dd7a78b6c8a57b7305f"
+    },
+    {
+      "exogenous_sha256": "153c39e6b1eb6a83413927495e80c49ef349c226c6bf8aa4d113c521415710ed",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 1418,
+      "reasons": [
+        "nominal_tracking_npc_overlap"
+      ],
+      "root_sample_id": "815f9c2c03681dcb847757d445f565a3a7e0a4168c93315ebe7ee2980ae3723b"
+    },
+    {
+      "exogenous_sha256": "00ec1642ba3ed21c7e255870bee4b69d98acec2be19fbed1458b31c61b99d04c",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 1439,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "cf07a563702922f301957d22380fae62c8eec845bb1c55564c791a4bbee17d9e"
+    },
+    {
+      "exogenous_sha256": "8241ea3ad6e34ee7f6e7654ca28606cdb0bf8de1a2128f548268e33b9649af4b",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 1440,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "cb86158f2fbdc1a1cfa7d926aea76ba1a879e63ad09bb55abb63d942f18b7bf4"
+    },
+    {
+      "exogenous_sha256": "9777b09ff9c8c21a2f441c9cea3785a3fbe4bcc21e265f640ef0b0d4f8a263c7",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 1442,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "22fab42a91bb53b455e4e4b28a49d938034c4d6fa5d9dac37a455fdb3a7d3e7a"
+    },
+    {
+      "exogenous_sha256": "92c6abe8485aa757ab495c48497da78d5acc9256a52786821c1f0b06784dc0f2",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 1445,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "0bbf585b9d2b2cfb259b76d4d35dae7d3c05b37dd9dcbc78b403d75815e46132"
+    },
+    {
+      "exogenous_sha256": "c8aeec4aaa1cdebe48cd339d471cbe0352bc672dffab0394104f82a18731748e",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 1463,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "81d27678c258d69f42b58ae0275e921fa6aa9014dcb7d4821b1abc61346ad805"
+    },
+    {
+      "exogenous_sha256": "8f379c1bf11e7ccf56f82a55824e78a628a09c19e5d5e6ff8fa6258382c71489",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 1464,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "7519222842bc69eef5b7ca041cb814ab95ef970a33baf6e44c5cada039090872"
+    },
+    {
+      "exogenous_sha256": "6bf75d3638567d2ff73be237e7046f5d27e5f19fd97e79ab8a8e89a9cda3cd87",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 1481,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "f8803d68f306748a359a50ba0e26574e96eb47ae9a7ed4c327f6a3722a82e8ed"
+    },
+    {
+      "exogenous_sha256": "2834f685e6a9b49804575df8f1fe6d70e4d75535037276cd90619c62df0fc6e3",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 1516,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "3b60f4170ea8aabbdbbb253361c8dc5e4ca1fda156023a84a9c4a77d6a9c1d9a"
+    },
+    {
+      "exogenous_sha256": "cd62da20fb52201c2e23baa54f2d922ba9a0c539e813a063ce881a233f145114",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 1556,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "c726009aa9ca9e4f43331c9936d45718c3c8bbd7174e9608e9dbe60a6a8d922c"
+    },
+    {
+      "exogenous_sha256": "d96b8502794d07f330be3cd1f77ed035324d2a6fb12d7c23b0934d22cae71888",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 1615,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "4a3cfc7803ad18382ae7587140d6186a6b3d0236fb89ea709fb6154570fae855"
+    },
+    {
+      "exogenous_sha256": "eed1b1157f656aade68294b6589a8311eb052b6b79a6b8bb912decde79a38e69",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 1620,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "a96d14d3b1473dc8ced38d65e3ad50af60ca5e96834c1db786fb3a06ebe6de17"
+    },
+    {
+      "exogenous_sha256": "d7a1648bba674e4e943886f7d2617a6d72d8b88b0e626491222cb4d8d3250bc0",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 1630,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "97c69abefb6e700831b334794c79c6075623e03168d5910ae7110e913a56a126"
+    },
+    {
+      "exogenous_sha256": "71a983c6aff76f4ab577086299de14664b8e6dc6a8c5bd9f0c8e4dc8b2d93f16",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 1631,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "2ab85b5e633016b86151cb95bbab79db845350a93d773aa38cebf62c3e95bfa5"
+    },
+    {
+      "exogenous_sha256": "3b0c2ee6cf2972656785a01aa3bee81e925ae9f1ad1dda8189e95007774e9731",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 1633,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "8819b710a14cae3b06e8d84450eb3a67eb2ddcce0df80abf4f6297b378273f14"
+    },
+    {
+      "exogenous_sha256": "73a7295786ed6c6b66c608493dc0675195bcc025a4392ea43604fb25d74a9167",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 1636,
+      "reasons": [
+        "nominal_tracking_npc_overlap"
+      ],
+      "root_sample_id": "d36a30df54e4819a7ab13322bff03016034dd5104442983a50fa3ceb5a6fc3be"
+    },
+    {
+      "exogenous_sha256": "1fa733b0ca3fe89b078cfb65959a02d0b1fe1afef75c3f11214429949153e20c",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 1683,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "0cb01f20a11eb93f6bb23995bfd242b26b32ead46ee3c9922178b40a2a817019"
+    },
+    {
+      "exogenous_sha256": "c40efbfb745d6e1336014ca92c0689734f710152aa78fad1a939638e5088deed",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 1696,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "9df445373f7ba27af8c3dfac0cad7ff976f1665dacaa7b93597405772590af16"
+    },
+    {
+      "exogenous_sha256": "b65cd6c243f3f70d349f514fea098429efd73747ab468379cda3c0d0467eb32f",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 1712,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "2b40a5a8e4223fb84799d8919178b9df4c7fada351c06d279b944d6361ad32cc"
+    },
+    {
+      "exogenous_sha256": "a831f8e6784c900c41674717d37c9f9422691b3feeede170c84dbce525063250",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 1725,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "eedd6e510b30f5f94a245db5133b8677e8301b26f187f163ef445afa57f00e14"
+    },
+    {
+      "exogenous_sha256": "177e6983f41019fb58a8264b7c1d38d33a635c751be56d2d4b4f1790d981203c",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 1728,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "86aa3829dc7800a1c527e1ac5bb2699da7bf6bead5e27eb5cd3499174990961f"
+    },
+    {
+      "exogenous_sha256": "946435330afda96f91739dc0d75fa9a3cbe0bbb5a48b87bbf5f364fe4d213424",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 1751,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "d1d4466b6b9c735b11e83ea2b3f55fddcb0dda62c0a1235600da4877e8961922"
+    },
+    {
+      "exogenous_sha256": "f48e0afd7b627fbe841dc9accb4fecba66734bab58e7f7db3e38fa700c7930c2",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 1756,
+      "reasons": [
+        "nominal_tracking_npc_overlap"
+      ],
+      "root_sample_id": "74e43f0208b00eca1448ad33993d63e68f198eec0066286a1e046956c8c3d874"
+    },
+    {
+      "exogenous_sha256": "a000f057e038dfde35a01c72e9d6ced8c7706100e04138a93d65bbeb42b94819",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 1765,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "2c45bfc85b8ce8f79121c58fa35c15f1bba140d69a3a9f656056fe4035f45c44"
+    },
+    {
+      "exogenous_sha256": "6a9473b7a5f194ab40827f5af56b839a06b2b1c1344c240a96d421d7776894f4",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 1767,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "9c7e699252c643b13e1c5cd249e1623e6c8d2029b9059ae960a182e665d2b063"
+    },
+    {
+      "exogenous_sha256": "085068b88f9b2d3fb36e7e6fe176ecf90153047cfad890f2294dc1d1cc7f74ed",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 1768,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "cda4738baf2e012b035e8472dd932ff23d2906a5c74df269d01c7f8546a0775e"
+    },
+    {
+      "exogenous_sha256": "d1251ec1442e41499c3c56b84d01efad82108d0a03ed9d94848d7990cb846365",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 1776,
+      "reasons": [
+        "nominal_tracking_npc_overlap"
+      ],
+      "root_sample_id": "86f86043e3830e7a53b1e2bd8dcc798b993da8c6648eeddf20f84e9278f70cc1"
+    },
+    {
+      "exogenous_sha256": "51b96fe0d5fa9efc1609d1862a4823ed8a84c8afd3ff70eacd57df7d68cde297",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 1777,
+      "reasons": [
+        "nominal_tracking_npc_overlap"
+      ],
+      "root_sample_id": "9fcd471ed437e4be2a72f847df60422b9a5d84e2a9c499b072bfa0eea09e20a0"
+    },
+    {
+      "exogenous_sha256": "d350d0ad291cd47b0e6b391bb49ab1ecb755312c0cc1fc4d6a3278a1d876268e",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 1781,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "5a3fc092cb25c325c28f056160efacc34cfed2e6184ac8649293acdbfef4411f"
+    },
+    {
+      "exogenous_sha256": "17f9e69f503537d66c2b5d1453fdf26d6b76c92b123d29b74465396ed0a37dce",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 1792,
+      "reasons": [
+        "nominal_tracking_npc_overlap"
+      ],
+      "root_sample_id": "b301d744214f67cd9511b0d89d7177420dc61a5dddef7ac0fce55a21de7a24ec"
+    },
+    {
+      "exogenous_sha256": "4adc139607497505ba25b4f1d5529ef96567e7ff0005241fd1c9b89264c262c8",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 1803,
+      "reasons": [
+        "nominal_tracking_npc_overlap"
+      ],
+      "root_sample_id": "b78023d1b36ac7a28d2aaf8ad908cfd7dca37bff671e69868fb247e5a91df3c8"
+    },
+    {
+      "exogenous_sha256": "949cf0709180a3653097390bd4c86e8e623aea78067216edc1a7480ccda8c4d9",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 1804,
+      "reasons": [
+        "nominal_tracking_npc_overlap"
+      ],
+      "root_sample_id": "7c833a6b8fd41e6d58fc5867d1b268d341e91b06148ccf4cb60fb5799d0c7bc6"
+    },
+    {
+      "exogenous_sha256": "58f3c7bb013fd2bd45def877e6d602df3dcc09e26ee1babeaf66a4492b40d203",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 1805,
+      "reasons": [
+        "reference_yaw_rate"
+      ],
+      "root_sample_id": "793a77fd9b7d34734ba656d50ac7ac78109d832a360ee38fca4c224a40e20f9c"
+    },
+    {
+      "exogenous_sha256": "e8387f68433cd9cfad011615d8a890ffae4a25ad5a0cda8067ae18e4f411ba42",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 1827,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "6bd2a6b2345011edb0b3afaf6a65099f986936da84c30ca1a58be755e1e3736e"
+    },
+    {
+      "exogenous_sha256": "0d75f6cfb6b3542f7e03b5bbb0daab55b1c44e4eb65b025126c72fe0c18a3563",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 1847,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "7074e6734b42d3975334088cf437bf63542bbe06b5f115c2b0015ab668a2a5a6"
+    },
+    {
+      "exogenous_sha256": "cb449047f5516d65045c270c2574b74667e1bb4e937627dbb889a1e2369fc1f0",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 1850,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "9656b4645250ceadebf704cd6c7c6be7f5bd86f2b0a8ac5bba11697daf4d39b7"
+    },
+    {
+      "exogenous_sha256": "053e9ab025694740727a8e0339a6c1b87eaec2d94781706329e0f330dd721271",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 1873,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "5b6a695f83f2564395f4170eebeed623d800b8c34d2082e020a5008df6373d4a"
+    },
+    {
+      "exogenous_sha256": "0fc1c0e8d165fbf6d5c1874b270cae94b31efbf9c83c5b87f568c3b3bd2c9eaa",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 1891,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "7a42cfa116c90caec9bd01a97cd9feca439566173bfa908f5f864ca0151ebee5"
+    },
+    {
+      "exogenous_sha256": "eb011590dac675f441b4c62b2d93bf86a405aa3adac552de910072496b65c8b1",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 1922,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "79b1cd66aa44b3bd1a7616b889e0dd8fa16050ef4595eca3c77bc7e6feef18f4"
+    },
+    {
+      "exogenous_sha256": "642ddb6ef970f248509669b38313b005082870f01960ecaaf4733ef3616f2c95",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 1939,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "31f286d32187d9c5b0baed040328ce2e8910ae4a321aa32f9248b31feff48dd8"
+    },
+    {
+      "exogenous_sha256": "d62d004280023307eb5453501e21aeb3b8398bc02291213e0ed5d47ac324c50c",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 1946,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "9f667a5058aa16f5a60919b6763f691055aedb6efba9ee248458fbda36ed3df5"
+    },
+    {
+      "exogenous_sha256": "efc3ced7fa9edca2f1feba62b10520e49de08eb8bc037349066602ba67a18e33",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 1958,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "cbce15830e70823b0d6d0588164c6d879aa6569ad986b720004b4f6b78215737"
+    },
+    {
+      "exogenous_sha256": "58686a1c529505f1a54970e22d906041cc7369ab881edf41f69e5565ab3644f1",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 1961,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "dab4098fa5ff2b3eff49de3bc79d47222bdd80edaf9885b21725042ffa29fc87"
+    },
+    {
+      "exogenous_sha256": "f30316e50dd4f109c633b41a46a086e873fafe33f107c83c66182c0026ccd22e",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 1972,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "059bac4447c7aa65be368267f5552f2e25db94a228d6d7870b6e6ea86379427b"
+    },
+    {
+      "exogenous_sha256": "bab1a3a35a716a724924eab1c601d60bf57af520e165f19ac020c7b27315daa6",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 1979,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "201cd8903dad3d716e7582f34b317821ee993d07dcaaf33acf7aa4cdc03d6f1a"
+    },
+    {
+      "exogenous_sha256": "545b171f79a2afb480e3d08daf8b3c28f99cce8389c17ce7eb56c720e8b6b2df",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 1985,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "81ba9d2255eb00fc54c0bb556261fc4f26cbb0a85d510e21a62c65034736a16f"
+    },
+    {
+      "exogenous_sha256": "4620183b92d13765cfd13e630f7abf31bed513a00411f41722c43807c83d32de",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 1991,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "4e45d87e7c4834d693c1fce9d61c336adfd9ffc1500eb52491c263a1c746cdee"
+    },
+    {
+      "exogenous_sha256": "bac3641e85533bf893817b2c4c4650b6d66fc02ad4b390bb0ab3d3fbf671c2f2",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2025,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "dd93d395f6dd3cc58dd6927b42eec3f9dc6f431d0046f178b042ff810268510c"
+    },
+    {
+      "exogenous_sha256": "48cb1a97c53fe6a85165d6f74ad67c24f0484db6b7fa4be083cfac216b4fff9f",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2030,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "0100049f399a5203db20147917efdb66b9da9e8f7a662d9e8c50c1b51d119c1b"
+    },
+    {
+      "exogenous_sha256": "6650b004baef5889662e6143edbd37d027a7d44f4fe56d0f0a48ca4943b2546f",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2032,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "1e4e230a39702b3946f3d3180fe595d3f7a4299e05aa1720826f2ce44833bba2"
+    },
+    {
+      "exogenous_sha256": "ecb448c24f20d2d477fb57131b3275f53b6bd0528f45c00267be2fda399a333a",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2074,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "de06aee81280b447ff2df3a65f1f78e065baf31e23fb5cf9bd515c54845a437b"
+    },
+    {
+      "exogenous_sha256": "8bd571815c9ed516649890cc7aed80d0e85ffb06902f36737525f7f9612ce180",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2113,
+      "reasons": [
+        "nominal_tracking_npc_overlap"
+      ],
+      "root_sample_id": "298fd5686858790b964e126c07e6d6fba95b14b5d860be09cc50fb0740bc6693"
+    },
+    {
+      "exogenous_sha256": "3e920fc51adae66d112bbaceecbcf5de22a6d247350e0bff363c445261c7b8a9",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2126,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "83dd1d04f05f60dfe9620862e58c029cc73bc20beed6221fc8f6ea6b99741787"
+    },
+    {
+      "exogenous_sha256": "2b9a6f16faa3d81b3b81d5ef53462f1fb367586af2ec7d6ebafdc92bb7e560b5",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2130,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "c9ed95291bb44d072f94c38674bc5ccad051fead3f5c195542376489ad54e800"
+    },
+    {
+      "exogenous_sha256": "9c6dc1893d7838159d00cc617f382ff6864be4c8889212095323ca5686fba7ab",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2137,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "862141bff1f416bb351285f6db811006c45d150047833439d7659b3c4a19bddb"
+    },
+    {
+      "exogenous_sha256": "eaed6a1c64d51a1a84ef95fc931ecdb8f6ec1295586178be93d84dfc3cc195f6",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2139,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "34186076a0087a19ff05acde926d615c391b4b16d5f359bf605f2849241ffa33"
+    },
+    {
+      "exogenous_sha256": "88e53d5a16ddf20ac172461b86d3ff72c90efa513cd639f2df00a67bf5b512a9",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2148,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "61178847ad9599ad86f5dcc3a970addaafb1cf5f0be41d14fc518f37ebe11172"
+    },
+    {
+      "exogenous_sha256": "afbacaaa2412b0681928616c9ca14a76ac49dab2d06d2d9da7d6a20eb965fb00",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2162,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "7a5e19e2da6d3c20d752bbdff6c7aecdea2d7a78bd2717ae505e018ef6404016"
+    },
+    {
+      "exogenous_sha256": "4a9817eddd1a769300f52fbe3d90bc974c1ffa5159818ea183ca894242be9f3a",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2165,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "1be5a313d8775f6eb24481d449ed3a2b48ad2049bd9d481486774ce6d9c19190"
+    },
+    {
+      "exogenous_sha256": "4bb7479cd72838d35aa0f5d006974c5e2aa0a57a7cf506a1451a7d5cfe51043e",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2167,
+      "reasons": [
+        "nominal_tracking_npc_overlap"
+      ],
+      "root_sample_id": "18ba34720218f3c91ebcc576bd8e9befd67c641cd2332907f1d994e77a33cc6e"
+    },
+    {
+      "exogenous_sha256": "f016730dd588122055e91e134e814dae4349c13cdc2ce234831abb52921bfdb3",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2173,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "1ea302d750ed333e0d91d2ea3d915d04bee482bf149f333f4cc9a7e5b69a8362"
+    },
+    {
+      "exogenous_sha256": "59752470f91ecfeaf4f5e0decde1b5989ec31387dc4ccfcdd5c32010d1fa0920",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2175,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "5fa61b805b7fd94cf417ae2e349fcb5185de94cdc45a3a49d060fd1b5b69f451"
+    },
+    {
+      "exogenous_sha256": "5d51e66cd77e2b60ed200905f2b66d7c92f942383800f2ed9bb4a27173a23e4f",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2186,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "2f8273e2428482966ae357a4d041bde2baf074c817358ab860e0f3e4d510f20b"
+    },
+    {
+      "exogenous_sha256": "b3fe31cc2bd8974be872c3c524393ec30eb2f34e036d9a45e58ca92a021d3647",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2204,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "4435dc2e17353088b42e127382b8c8a60abaee5c4cb41a9d8b73dbcdb7fdc2d8"
+    },
+    {
+      "exogenous_sha256": "a9362290b2ceb384b7bac07e755401c28311bea4db224ea800e430211796b00d",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2210,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "729c9eda6bd1d70714508c39df501c5e8a7c6cd74361a0d0f19eb67cf3e37e91"
+    },
+    {
+      "exogenous_sha256": "e94a188d706624d0532f90b964456f0495d04700fb0a123abb3b9d17a35cf79b",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2230,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "6d01842af77e89ff03f645d456aa942eec68adddfb9cd3d62822adaffb98b7c4"
+    },
+    {
+      "exogenous_sha256": "d9979e3c0c205f882d08140069a4713c2ad38fb1d05f1a1cc1c928a176698c12",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2233,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "9d3f84d7e9131d8817f0546f6d54dd1ffdb9d9979b82c90c80a6ca43eb6135ef"
+    },
+    {
+      "exogenous_sha256": "adc0f2f132217f65ca33528190aa0fc113346575ce7666a369393d89e7a5e0d7",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2243,
+      "reasons": [
+        "nominal_tracking_npc_overlap"
+      ],
+      "root_sample_id": "cd742812af94bfc5f05b51a6fa0483f661efd5064bc86ba40ff60150ddda4e79"
+    },
+    {
+      "exogenous_sha256": "ceaea68f0fce8ce2205c74892469321a6f365aaac090bcfd084381390f7dca55",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2265,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "91b854c5cccf6cb19bf52101663bfbaff7dfa76d5df903e6b9e6331a5f896856"
+    },
+    {
+      "exogenous_sha256": "8bf1c1997a32f61b95490e61ab1dbd28e76c5e5257a53f91bdc49199ad88441e",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2266,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "4b302dc16494da1e219631d83b9c84dc6a9a56110e2991b3c9a23cf9a759d3b6"
+    },
+    {
+      "exogenous_sha256": "67e98c2557f2c469bfdedd5b65f17fb6bbe67d3ae0b1123bec22c5bb2999f9be",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2276,
+      "reasons": [
+        "reference_offroad",
+        "reference_yaw_rate"
+      ],
+      "root_sample_id": "e60ecf35161daf757f25d220e21d43c729364c23b6d87f83cb7ec0b2db16cb86"
+    },
+    {
+      "exogenous_sha256": "b04a7fec42544c0bcc789aa1411858106e01187c2c1649e82f33edbcefda321d",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2297,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "4916af40a1a28baab0802f8cb6d804bd84bc421f409d986f42574eea6ccd6989"
+    },
+    {
+      "exogenous_sha256": "cb552bf90deb74cc7ba82b35d5a27e926eec15f5e63b525a3775c1475b90a580",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2316,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "8c46116d78b997e8664bf80e2546566728dd68e86cf980cd05dab8ba92e2740c"
+    },
+    {
+      "exogenous_sha256": "e28bba2e2e29d4de2a7692dd76507a9e5ee48393ca6fad44219b3e3ff268749f",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2333,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "bfcdc59e68f63d5a86ff988ccb58cec8316a9ee7fb74256dfb8f49316239b4fe"
+    },
+    {
+      "exogenous_sha256": "e388173a96d2d693fd567c09c8fc417fc34388d1f0417167ae667958bd9ce8ad",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2349,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "992579d52ec43a878ed9bb75744dd7296dacee67a1c2c9e06b7d3158eb52730a"
+    },
+    {
+      "exogenous_sha256": "cc21284ed7930765826271dd9c17e60f3419dcf723b138f29a18bb07410f0ed4",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2368,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "6ee9a0a1ed8baee671dc37f18619e3dd151b595401aaf5daa744ffd1a9a811f5"
+    },
+    {
+      "exogenous_sha256": "4d6a35801bd13326dd2d5f0fc57d25cbc715948a2ef3298f07e7eca3da1d8aae",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2371,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "cc025cfbc3f7189e3d080abe4ea917633463a8a26674bf7bd46a1140a85fdc64"
+    },
+    {
+      "exogenous_sha256": "00315e8af228e7ae095da3abdb83b67bf80fcffb67a52deaad17564b19a6eed2",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2380,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "e0f9b311d3d95e97d7fffa304919c93a84aefcb3b3f441319c123d833215f910"
+    },
+    {
+      "exogenous_sha256": "894613d688ce0649e322dfcabf782b7d9698d049e07a30cee3ec22363840a7e2",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2391,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "fbfb2563fab538661ab3c0d7bed750e50bef4f22b5bc8bae267829060ef68133"
+    },
+    {
+      "exogenous_sha256": "2c7f7748eab3b6649f13289788f7ef00e486a15322570f08036ad81bfedf4cce",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2394,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "08c87ffa570251c3902d0c4b13ccfb378f72e9666adf94fff53648b11380e8b3"
+    },
+    {
+      "exogenous_sha256": "f7f2dfe6c0a6dfb3a849112c0758cbfb159db7c6121bb039393b2a56111cf761",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2399,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "a7bd3336cc2b7c84cfe1d8dcc103ab2b6ff8eaabc45fbd5b2766748509e42bb7"
+    },
+    {
+      "exogenous_sha256": "66d17d3020871e2fb3ae7a32bd34781f5c9ec8fc78c3274af51a787fd09f7725",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2400,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "6b6d50640e20d4e892c0ba4d170a189c60974065335afc310702c106aa479085"
+    },
+    {
+      "exogenous_sha256": "9539c1a497218485d08b788c35ed6c2463a5dd79c41c14d2731695674eb53e8c",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2416,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "c93902b10c60ca112945ba66800c4dcfb936a46de59f2b55f3e875a633ea3779"
+    },
+    {
+      "exogenous_sha256": "2f399ac4f320af8a7207dfd846b9bd8a25ac0247ab29300370a166d1d4004821",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2418,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "526d20f5ae6a108391b9921cfd47f18d5c8175c6860c9a6624555428b63e201c"
+    },
+    {
+      "exogenous_sha256": "c08b56b7ea2063c73eb07b7e7ada22fcd6fcbd5e10966849052046d8564e74b1",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2424,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "1c0f7a09a8f4912ecdfb194f37f2fb5aa25bd4f2efd6c4c3c16f1f1f1f0e126b"
+    },
+    {
+      "exogenous_sha256": "1235ef83a2b9442149e88d29305f3ebc6f37c0874af873a6be12158e82eed5be",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2429,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "f5579d1a708a2faaee4ecadc8dfafc14de78ade3cb687256b08caad1de3322cf"
+    },
+    {
+      "exogenous_sha256": "ed8af04833312f349878031be6c0699335e77008284aeec3651dda538597bb87",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2449,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "547ac6a317c28b7fcd2004eae013bdfcb15fe429afdba34b5c5deaf8fe79e056"
+    },
+    {
+      "exogenous_sha256": "90bb740a670a0f72142cc536ecefd53fe5e1a93a5099c0af8a080566ae0503cd",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2451,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "9e32b272f629be8e2ef1cb81c0aea8e9dad0a2a763374f55bd8344dba5bd372c"
+    },
+    {
+      "exogenous_sha256": "a04fff0ee6bb01db08b1588f8ed0eff4efc2b2d89c441ff0a1b767d28aa1a03e",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2454,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "5c4e637c78f77897be253cc584a4669c4e354ce7a965367fa60937e92f069650"
+    },
+    {
+      "exogenous_sha256": "e5e06f97c590e22751e463f78cfea0f020f9a9a850431d73ace41abdbc2c8c81",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2470,
+      "reasons": [
+        "nominal_tracking_npc_overlap"
+      ],
+      "root_sample_id": "7f532ea101dc7a45d7fe32e65b68655b2a7eaedfa21856a190f7ffcdc2ef3e14"
+    },
+    {
+      "exogenous_sha256": "cdb9b727cbb95c0f2d6809c6ae7dc8775fe9b4241266812e4ede8437c5acf71b",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2475,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "7229334ff4c111c75966d257c1726ea0af35e3014a11cbeda7a67b38b2242ffa"
+    },
+    {
+      "exogenous_sha256": "43668f6628e6356444146ad212dbe83810fd6052856101a9598698daff8cb31b",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2476,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "92ea65c0eefeb6e579842d08cba672632c47404faabdc900f8bd2955047d2bf9"
+    },
+    {
+      "exogenous_sha256": "91f3468815d701d7991c2b1a140baed450955b285bc8296960f909d66f94d99f",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2479,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "5baff454de2618d5909226c4f3ca05a1af62e6332c7d64727a1f9d541dd57a70"
+    },
+    {
+      "exogenous_sha256": "52387fe40c576545df2e3bf2edff0d27075d592acfbd45352866de311e82206a",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2492,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "ac3b4dd63dc6a781ba1f6ef9be43ef99e2b64b0a9bd355c3df2c630b8289f868"
+    },
+    {
+      "exogenous_sha256": "bb2996786fbf3d817540b60873870e26c2e465526de00881c2ac950ddec2de27",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2508,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "a8d8de4febca003a160ab87b19d413aed761f75907a08e666736fadbaa6b88bc"
+    },
+    {
+      "exogenous_sha256": "49d65813bbf3efdc732783f50af249a9c5ed59ecd602bd97e90dfc8ad6047969",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2521,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "97e8e91f05f7d5fb61da4d89e9e5ea711a6290c6f799a01c30ce1b6e0ec14626"
+    },
+    {
+      "exogenous_sha256": "f7d7d0e4036036fca571738d74a54c49d9e1360b074c285d398a40976a417695",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2537,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "86a27344574a97c3f71b28caca4c2f2ca34f0c16215d6e2184b36cd7b751bc1a"
+    },
+    {
+      "exogenous_sha256": "2ce7e146ae7e36be63782ed110bec1ec02e37f42b7af193b9edae61e4a4632a3",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2552,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "142a98052007266e95bb102cb05102bd88deafbee1d107c2a0c94fb01b11f59d"
+    },
+    {
+      "exogenous_sha256": "7f7f3c458ad4f2b6c7514b2ce257df94b6f1ba4d8ea605b25bf9f6aa375ec0a9",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2558,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "95180fce82cf0aa5a8694fc000d5ddf5eb1a00dca8face306207ea89a930ee40"
+    },
+    {
+      "exogenous_sha256": "59588bc1e903e4973a8e2603f1aea3203111533f3ff9fb71ad93f2bc941d45e9",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2561,
+      "reasons": [
+        "nominal_tracking_offroad"
+      ],
+      "root_sample_id": "903721c48a22696916a96650b0210be024bde41e3b0f8360985b5480ec87fb31"
+    },
+    {
+      "exogenous_sha256": "9e8ed1527d4b3b9a54b384942c159ad10e3f5bf2aa53fd9bb9c5387e8bbbfc64",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2567,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "8eb3ca8af9e9d71dbf1b68ab15ad61788e21545f3e9bd1512db014dbc6367bfd"
+    },
+    {
+      "exogenous_sha256": "4aa604fa71ea0dc88b5568cf39fa31484638e7449df116597a2987d7bb99e234",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2568,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "cf323a5e88bf84b2e7d819a2db45e6364c990d4e8e082df54675b9f108212375"
+    },
+    {
+      "exogenous_sha256": "188fdbb699aa2c2883245948c13fe4ce913cbba09ba5d15bf67cedef6578191f",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2575,
+      "reasons": [
+        "nominal_tracking_npc_overlap"
+      ],
+      "root_sample_id": "47821b291e73c08ef2b2fd34e5e91f42bcbfe4df5a8c270dbb87f633cca1f02d"
+    },
+    {
+      "exogenous_sha256": "682edad6e44d7a27b343c108dc70ca75772d034caf9f37a21d6f209a0345471c",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2584,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "1d719ecb18d78b3106e52bcd7394caf50e88b0822c3bc680417b4e3de80eb514"
+    },
+    {
+      "exogenous_sha256": "111e80d89edc686bf8db4938b1843063ff18462e951d6959f9d6416214a8b049",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2591,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "f9986ce1eabe982f2c899b8bcb2118605ddbeaa2ec52b51031342c081fc306c1"
+    },
+    {
+      "exogenous_sha256": "195cd7902cf6d37367b7941f9771606bae7bd349076edfdccc2c59d5eab81165",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2594,
+      "reasons": [
+        "nominal_tracking_npc_overlap"
+      ],
+      "root_sample_id": "0ef32186f9047356e9bac9b10bb6232f309544be027f04bc08effac47be300e0"
+    },
+    {
+      "exogenous_sha256": "7cf96605dfe95e6f4ff54cd8b58c037a4c41f7afda97cc85e7f71f21f2969352",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2596,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "b799d0b6e986f536bbb540f2bf4f87bb0ca8265fadd63cbb5c538d0bca661be3"
+    },
+    {
+      "exogenous_sha256": "6342e6112ffac0adcd762222e1ed47d7ff6154b97408dbac4323fd0cedfc576e",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2609,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "352520a9ba296f14614d688f88a95e6ffb53c7e75f9cb879e0465688c1eeccdd"
+    },
+    {
+      "exogenous_sha256": "caab92a9fe5ff65b32528b9bab46573d5d1659fc74a9ec245fbff2b8cda56045",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2611,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "c8f56d5850a6fe8fb27aa1d2081962dfe6cb397a9618433314244aaa4ac42bb7"
+    },
+    {
+      "exogenous_sha256": "528b42631174623fc9665718aff9e54b7071cf9885869c49ee3694bc62569ac1",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2625,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "9aea1b95b6bb0e9b79b24dff5be6c1e8987b7acb3d10c74be20d17675701d8e3"
+    },
+    {
+      "exogenous_sha256": "abfec4629b2b27d6e8b468e1842fd56f9aa276bf7c4c34ce3e32e7dbd6136aa2",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2628,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "d39997e2acc8434c656414b0b2424e226439c4a56aef550bbef75207d9e7d548"
+    },
+    {
+      "exogenous_sha256": "12173fff2025752fbd971717ba1a02eb57905388c45d1b9ec9cc1244275eb51f",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2631,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "feb43118452ade93c394095c0432ab04a9d66fefa097c3818a9d42c9c3f30077"
+    },
+    {
+      "exogenous_sha256": "da26a9b8df7663483c6ac60900b5e696ba19332073ea0cf2ec5648a5650ed283",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2638,
+      "reasons": [
+        "nominal_tracking_npc_overlap"
+      ],
+      "root_sample_id": "d350ca0e94ddfdea364b4e170263419b65ec4032cf70a2b2fe33e427c5dc92e5"
+    },
+    {
+      "exogenous_sha256": "580af484dbe7fa8e0defca0ed0e5ee22ff65ed0164d64013a61d10eba20c7f63",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2639,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "0ba6d66b478846bfb77bc9fa8185a585810e7ce42614a7facdb26a1d2a69aaa2"
+    },
+    {
+      "exogenous_sha256": "d13bfbc7b676ff97846ffcc62e67e1cae4f26036f7a9d6709093f1e5234080e4",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2656,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "49582ba995cea0696303b36e913b4b74e597b02909d887544eb4aee98ea44990"
+    },
+    {
+      "exogenous_sha256": "eeed7cfc4229836b619bd14490b8f4d4c104dfcf8126f33d46788b82e38c782b",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2689,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "e554c7851dafdd828d28932d38890a6f23fc7f826f942efbb8762b578950f398"
+    },
+    {
+      "exogenous_sha256": "ea8ba2dd2b8ad7cdddd4fc3b91ec53d264e2eeb2eb516abdfcd31201252d8f4f",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2699,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "1b9227bd098cab84253ad54d93fe1ab97ebb4aecd541fdc1d9696775a8d778a1"
+    },
+    {
+      "exogenous_sha256": "c3d7428060341b3cfca465c730b628919800c95b68932f69de8fb9d3312c0c58",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2708,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "04511d583b5e9539fb4e57c46e08e72927b01682ede87eddf9e08c91142e1ff7"
+    },
+    {
+      "exogenous_sha256": "9e4edc087811b9098746a2d85e68f6c12627a938f0fca80ba26214ee261ed832",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2713,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "b48f0219cab27f43e055eba1df69884e5ae7b85e6042969177b25f61a79a874b"
+    },
+    {
+      "exogenous_sha256": "4754d9ffe3330e57fe860bd4ec5b9f6bf7f296cdb632e7ffb0c4c553ff700b02",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2735,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "d0bd72d98d97a670a18d41b38314f3a911e357da5ebb969d8a433b8539c7e4d0"
+    },
+    {
+      "exogenous_sha256": "bab8596940eb3efd494eba772f803c0f67825cf6a083de3845f494ebdba85ce6",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2738,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "a94cefc90faec46a1be246536cce864c2dd9b407b1ebc7cd448cd00bcef44994"
+    },
+    {
+      "exogenous_sha256": "3915919c6bc85dc91d9002ff2715e8646857a4bc512ba5ac78f75c2d102e19e6",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2740,
+      "reasons": [
+        "nominal_tracking_npc_overlap"
+      ],
+      "root_sample_id": "0525f16a2ef3f412b250540713ca7225087ac0e0d77166f4af0924d4784bf9b5"
+    },
+    {
+      "exogenous_sha256": "1d8d89432400ab98dce726b6c691f757596a3117f99cceeef6e40e1fa7585115",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2775,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "f35a893382d46ce9685ede82b4615837434ed2a5143e4b89e156a4c0dd736da2"
+    },
+    {
+      "exogenous_sha256": "5c59e8b06f30f9f526ce51fc1fa01ba808e0f48ec8973b178b7a9f066855240d",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2777,
+      "reasons": [
+        "nominal_tracking_npc_overlap"
+      ],
+      "root_sample_id": "ff6dc32f86db950fa4ce7281a93954a9601270761993ab5afe31677c670d22e9"
+    },
+    {
+      "exogenous_sha256": "5da7aa643af18fe8a33e23a1826467a9ef4749281e68cab69f18acb4111c2ae5",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2784,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "4856b23ae70ee3a25d65144d8871aebb5f5a2f9400e83dc604fc3bc4f676b9ce"
+    },
+    {
+      "exogenous_sha256": "4eda42f7f92087fbd6e1e6923a9c80aae209e9ccecc4f6facebf12fb2c108f5f",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2795,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "9bfed0292031a40cc3e6835bb7fa3afb342fae49ba70c343d101050866e51efe"
+    },
+    {
+      "exogenous_sha256": "0da1fdfdfe872d70ebabf4bd7156ec18ad0267fd38b760e46b6026e17695b458",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2811,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "d828e9dae60da6d8f3b5ffac03c8ed39b0c060dcb2ea85f6b20042a97b9b1eef"
+    },
+    {
+      "exogenous_sha256": "a4b26937b5c00abd2fa03591801d6b007a375e0053d7853d40b28d6b17a934c5",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2815,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "ca6568cf349b3a55410e54f89ddec06270d8da9aa52cf52b0cf514860c413b2b"
+    },
+    {
+      "exogenous_sha256": "85ebce58055e259fe2e7870bd2d8d0957a85097c4c2328780d86e361121c3919",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2834,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "d81093945a0744919c3e34bb4859c0ecff895bfbc4b6d6de49474fc85e24c2eb"
+    },
+    {
+      "exogenous_sha256": "7835833ce4374e26de6d548547965713ea607478ba75259694849c8ac8b4e46c",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2843,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "d282e65562df7ae2f783e0d448a939c5694efb28c5d069d68915a6c6fa535c26"
+    },
+    {
+      "exogenous_sha256": "309311d7a6e40d649cfe76eb996a09d8c36fa2e23479afe690af8e27d124ebb2",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2850,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "7010dc9776d85242cd8daa6a54fe975752f4d70f4fca79cd97bbbda865df8bf3"
+    },
+    {
+      "exogenous_sha256": "7e84b43057065e8c54e22267a7377ae5d2a97e32621d961c976a1b944074cf48",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2869,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "a4aa8fe1ed997490a4c302bfca3f29c6b5bcd3c2f84002d9e1622feece403e75"
+    },
+    {
+      "exogenous_sha256": "c18147d11095ecabe0abeeb91ae8336bccc5a27d1e0d72fa734b480090abed6b",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2877,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "70d7f6a373061a3db5555e46b922ff60ee79cf49248631312d090e3975362487"
+    },
+    {
+      "exogenous_sha256": "caacae885741750bcd16a78d0261a67e83e5515f2b73f0eb3a1e192ec1352412",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2895,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "56cbc49088b4e1d59541559f84988990f8bd222fafc028d5ca68ed4d3af922be"
+    },
+    {
+      "exogenous_sha256": "4e2b1577c034c28dc075cd2cc5866f375f209eb5060929b61615f096babc494e",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2900,
+      "reasons": [
+        "nominal_tracking_npc_overlap"
+      ],
+      "root_sample_id": "94cfb051903b27f656abeb3544532038f9170a552b4c3dd286744e054180ae90"
+    },
+    {
+      "exogenous_sha256": "4905c9480c672e1b920607ad9b5d5c45180c68ff82326619a7f6056e7da0c860",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2920,
+      "reasons": [
+        "nominal_tracking_npc_overlap"
+      ],
+      "root_sample_id": "842431fcdd8129585f9b5468ea1a72d07f4afa0fb422e7b5e75b58575b2ccc2a"
+    },
+    {
+      "exogenous_sha256": "87e2c21f0f8e1c7548c9267290490c6b9b284f9ae88ad9e64c8a4417de0dd045",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2925,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "c1363711103bc87fa1991d343a97989c4f060f3dc0ebea0691959c0096fdf5e1"
+    },
+    {
+      "exogenous_sha256": "d8796e48b9e3867b93965458de90062457496dcaf78b83332abd73f81ad800cb",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2936,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "f991d752843264e9082c98dabf42a5e0f71c73f459af426a35eaed1495758a0c"
+    },
+    {
+      "exogenous_sha256": "872325a3072d530098647fd342c110e702718e4d175f832f79eb41b7c332b5f9",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2953,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "2e347dcc34be33d40e58e2c5faf555fbdb4b56d2b766f8811ed4f777b18551f2"
+    },
+    {
+      "exogenous_sha256": "45b96f8ab9417b6fbc4b20f4e8c3c376a5c304779fdb3bf175f60af22fc2ba80",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2955,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "fdb7d3e8be1e5758fb8c03ba518d5e3f73a4c8ae90917b97bdef7cbdf17681a6"
+    },
+    {
+      "exogenous_sha256": "33909f82a9a5a18b07d43267846ff99932f063c6c02663a853ee9ac3d169d4b0",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 2981,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "47c0ffa513ad4d7eee8ae8b3b90c5046426f2732abd5612c4c5c386028b46373"
+    },
+    {
+      "exogenous_sha256": "6273165001495c3a96c49101a3d06300ddc6b9d93fe5ec8a90acde039ef2e348",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3029,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "e3e093c1163e4a50dcf68f2716b5893987dc7a26b6e0b8e83b80f447b80d02a9"
+    },
+    {
+      "exogenous_sha256": "6b19e25ff8c23fbc14193cc8afa98211c59684c38865f1bac5d236169d03dfdb",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3051,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "75e574ea5246baebb63172832c96c32106bd645cdd833fe63968fec2d9d0fa97"
+    },
+    {
+      "exogenous_sha256": "f0284c6532355b7de5179c3ea9d241f9fa3fd27d6f4b57a7a17f9e2859007170",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3052,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "10f3e2bae1d12868aa88eb7d6835d4a7da79b422e450f992377d47eb78b224c2"
+    },
+    {
+      "exogenous_sha256": "66ab70cc370a97177942d5a3a3621cbcb0687d62f2f527b3bc03d8a4e56599b1",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3060,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "51428e2b00ea06a6e8e6b0a1820f2804765206414a9d8211896474f22e4fd140"
+    },
+    {
+      "exogenous_sha256": "aa18714cf735e4b9a2341e54a2692058516be1ef2644cbeb6e130f8139b5d1b0",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3063,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "6feb392f444746cc8509092060644276a321dfc116054f10ce485bb3fabf5dee"
+    },
+    {
+      "exogenous_sha256": "5ffe2e0e88f7fd6dfdebcb32246cd1144f0fd699e092de55ceadb54574497f60",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3080,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "b24a205a0be3f80596029adeb62a730119a099ae19bd94dd13b58a4532c84110"
+    },
+    {
+      "exogenous_sha256": "dda4368ec363f7676a96802a78bfd6cc131ff968a8244bfff67da6115eb68289",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3084,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "2f963c3360dba6ca60fab9b66e315c9c0ceedf0decd5ab851c5f3a43f1b61f56"
+    },
+    {
+      "exogenous_sha256": "3e77b8569fdbf88afd70956fdf7f6752c58ba466445a18a9afab3fa40b57335b",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3092,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "47049e175536648aebd36c7c5d7f34f4960c8ac4abcd10be387aead7ff8cd777"
+    },
+    {
+      "exogenous_sha256": "b601f3d2c1cb65e57487b62a75849141f034d1f23e8cb4f05ffa66f4d54477e3",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3105,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "7e428a6ac5a3925e4b8c51dbd6d5caec273252b16984797687e6cdbde409651f"
+    },
+    {
+      "exogenous_sha256": "a8beeb38870acaca7f8b388122e31b498153fc124aa44ef4b879d6eec08ec1e6",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3106,
+      "reasons": [
+        "nominal_tracking_npc_overlap"
+      ],
+      "root_sample_id": "13b83ff63d4f0cb22fd09a819ffa3ca2449b73121f93343983577bab77608275"
+    },
+    {
+      "exogenous_sha256": "22c4f25a711d8ac92fbac229e135f28f4003662209777ef6a792c6f5c470ca7e",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3144,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "a7e8fba4fc7195cf4af84dffb1ed6029f0451a9b6a8f6cec203518e5290ce1be"
+    },
+    {
+      "exogenous_sha256": "37411de8b7c2680e9dbe99916ca637cb1f3a74589ef863b7580ba87da13cace7",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3153,
+      "reasons": [
+        "nominal_tracking_npc_overlap"
+      ],
+      "root_sample_id": "c8e261c4a92a8dbdfac71c82f5f7706440d591b43e66586976ed480938794e42"
+    },
+    {
+      "exogenous_sha256": "f958fccdf1e60ee7b57e4e805773638537a022a8080f2f9f9977a69f58c8c654",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3157,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "47320d4c4b1fc3c3ae4d4d0614a6f68d4feba1c51f0a45ed69c0eb1f2a81b1a6"
+    },
+    {
+      "exogenous_sha256": "c46e455a868dbee97c7a1a581c5382f56089557907f83a435d8a486c9b58c1e6",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3164,
+      "reasons": [
+        "nominal_tracking_npc_overlap"
+      ],
+      "root_sample_id": "441db2b0daeb72bdc7bf927489c786eec8db0fdb32247c1559596331b5c140f2"
+    },
+    {
+      "exogenous_sha256": "c81b79f41062b3acd37c41106abc5c6bd7a5b27d6991216988096e1dad41b198",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3171,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "11c723d48521de1eb6640ca69fc4ba437be93fca0de5542b887c44e8ec6af3cf"
+    },
+    {
+      "exogenous_sha256": "ffd73c459ed086f289cb5bcb011a3c42a87573235bd5feb35400d8e9318c3dc7",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3174,
+      "reasons": [
+        "reference_acceleration"
+      ],
+      "root_sample_id": "eb3fe9db8f1fbb40eff6f2c39d2c09c33d1267330df30c59f0143f2c2e960c39"
+    },
+    {
+      "exogenous_sha256": "180bfe10cc12777cfa368f0bb7c3203a195be800e67b3a9172482960ad2f1e78",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3179,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "c9e9b9efe720972dcbbace5b0439695feadadc3da722c77a11ded0c2b99d5468"
+    },
+    {
+      "exogenous_sha256": "8684816123087b5f38bc66132fbe983ee4e6e8dd22ad5dfecb5f744f657c6ef6",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3207,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "33089efdb9ee618c219215e3f0764c481e1635167945c4a5ad0c9ae7095f26f1"
+    },
+    {
+      "exogenous_sha256": "dd1a50b7ebd7633d0d2ec6635686d85e44cb5765ce8bb03ee6834f877290a35a",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3214,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "c323b0bbbf51d6b070e7a206d6209052724391557aaf5cb7374307f27a29da16"
+    },
+    {
+      "exogenous_sha256": "1cd81331d41c16b404e79ec9b2e56da3cffced6ed2f93753a11810355f6c934b",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3217,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "51e957decd093b3788d5b1f4985ade6c7a779c47a610f2664d31d4136ba8915e"
+    },
+    {
+      "exogenous_sha256": "385871be83c867e5c2adccec8a8fb6291a89b937f9be96fa0759e8873f7206e3",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3232,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "ffbd30179708553f28e37d216b5990114ffd68c5d9a970c48c2999239942bcb1"
+    },
+    {
+      "exogenous_sha256": "d0239534ed272f21ca47a464a3dc4e3c9c43417deb3efc29d21595ba23dc3bc6",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3235,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "952b99e462b0ad602983bc5be23a439d83f713e62c0460d1313813c470c9aeec"
+    },
+    {
+      "exogenous_sha256": "800f918261bf1fabf7978b4625257ddcf08c8cbb2b3384f2c0f178e2b977adc6",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3236,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "1f3fb09c2c41277c5f537da14956f0a5ffbda9492d2f69387f48b6dbc02ca817"
+    },
+    {
+      "exogenous_sha256": "4cc9689cf6975234c9765e43a08141e6643ab539c1dea4ac6714b699abc38ca5",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3238,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "e8b4f4e753a10487ebfa78121262708f7b7d877a126830c345ecc0e11e6dc044"
+    },
+    {
+      "exogenous_sha256": "e435f894821081f495794fd4b980c9a269957f1e68bcd1c709ffd571d6f49b23",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3244,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "81828fdf56a90a13815322d12d3e50778b247c99a2d07b9f9005aed66cc2e4af"
+    },
+    {
+      "exogenous_sha256": "ace6be3f9ca74577b7959e11d0d38c483d11b933a4fbf9a4b9a542eb8bb0186c",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3258,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "ed3bf290378b8db44790fc4b6a8cdc196b92bf22bbada8857c1040f57858941b"
+    },
+    {
+      "exogenous_sha256": "4659b153a884f65354001b32b5fac29c30af5ee0eefe493acd054d1beb3756c0",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3261,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "ad366b5d11fa77197c5296491ed0752316dad389b788167f3197f50ee4a77437"
+    },
+    {
+      "exogenous_sha256": "d2028e463d4d31560cf8b08671002f2a0270d381cb555839758beb50edc5124c",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3270,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "18716a612e9c3deff7189956566f6772ba439874f20dd0ec9588909d7b1d4713"
+    },
+    {
+      "exogenous_sha256": "ba316dc9ebbbb2ca566f325eeddb8e1cbebe0260a6ee884cd6fddb0e9a665d44",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3275,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "093e47af88ff09ace74275e89faf4768d710878cb526654b8cda0ed77b763678"
+    },
+    {
+      "exogenous_sha256": "bfa94abe23375d4b8d38603febd16f88b0cb1faba0a84b0d37f36c95b91eb406",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3276,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "d0df73fde4fb9c2606ba2f4248b347317f695a2f472820cae3bfee833542c03e"
+    },
+    {
+      "exogenous_sha256": "c42d8de62b0b1b75dfb74851ff438a671e054c986c0339760f7661f13ffb1577",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3284,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "87973b3ab88d99e0854f4696191cf1f039bfb947515500be7bca9ecae7e6b96c"
+    },
+    {
+      "exogenous_sha256": "3c14971782f43a782364f7690633ee3f12f8305cede806682aee72edea60821f",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3300,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "beb62c9732f8024e61b6156674757f6db1b3007776d4e086a337922948727178"
+    },
+    {
+      "exogenous_sha256": "062ddaf6910b0c3260c4c22ad2385384196ab89a180b6cbaa5f29b3cc1f4c3f4",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3321,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "9c37b5032fa8010b9929eda56df151a70c56c55d3107d4d6d77770d2456a8da4"
+    },
+    {
+      "exogenous_sha256": "d21ccbf0109d2de48c60322583311a3829fe8e75b5e222ff178b299bb95220ea",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3333,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "f660381698ba885ed62b712a81d2b78c166de6fb2416f4a0e233d7e6e6c6c060"
+    },
+    {
+      "exogenous_sha256": "d23768d46ca0a2718500282a9ade9175075b0ba4415bc4cf040a48308d6c787d",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3348,
+      "reasons": [
+        "nominal_tracking_npc_overlap"
+      ],
+      "root_sample_id": "4ae0abe70fabb9d21e233772f3f360329f357ccc40cae7cfbbd761293ab88b51"
+    },
+    {
+      "exogenous_sha256": "a54eebed1cba4f9a824c05f6355acfbf9c9891e24107c947324a17a8a2f33a6c",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3349,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "aa8f3544a36665dcef2b729757849e7c6bc8ee8089a899a55b539c04d310f0d6"
+    },
+    {
+      "exogenous_sha256": "10c97dc673a651e6e33c0a8ca72bb164b54f12a6bae6568b3e267efdd6e62cff",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3353,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "42ad50ca2ea915f3548568b21d70dcdbe122f6c45cc2561187ab8525f12b7bcf"
+    },
+    {
+      "exogenous_sha256": "a68be5bfb07267f68afe93ca841b23f7260626943aeb2f4f3ae019657e5787fd",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3362,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "7e800df33a7f07ae32d39a6ec545f3b03a10e8c82342a75aff191d1538661383"
+    },
+    {
+      "exogenous_sha256": "1b83f23845f21aee3af4be54c3d07d4271b9549801b6677832f390073040685a",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3374,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "0e350945b2908160be978a0c2d36e43a8eb734f21ada088658b40f9d26a0bbd6"
+    },
+    {
+      "exogenous_sha256": "f68cbb4fc981472589566e981bcf52b388fa2e321d1597a0aacc86714164bfe6",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3375,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "5c14237bea57056f06345906341e4c26a7ea9b1b49fa2d17787427ac24ea0e40"
+    },
+    {
+      "exogenous_sha256": "bfe0c1f07672d96f6fc8a0c62c09d3decb64d22122507a27a6c0bf75e4575ada",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3381,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "a08eb04feebabcc6d9055c8fed37b16046ab26234fa5148559fa85492b517808"
+    },
+    {
+      "exogenous_sha256": "8eae00d439d8b4f546ef032b962b7d714d0f256d0cbc6287df322e8f1eba9f3d",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3396,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "a7305f5fe11d96ff3a71ef3e1e0be3738cfd84aa251c39086f49d96a8d332815"
+    },
+    {
+      "exogenous_sha256": "b9843fd341226eb9b923ffe969e0e1718eeaed4d40af19ca1aabc045bcd74d91",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3408,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "c179cd607e22d14ba6759478cadf260fb1b29c68618a4c66e8208025c5a02691"
+    },
+    {
+      "exogenous_sha256": "dd62ad7240b32964a4cb67099278c3048062371c3ced1e7ba7f80fb361e19587",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3409,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "d464f98e06a4ab311b76119cb41bdfe4bf2e542f41ae7154deb3c0543d8bcd9e"
+    },
+    {
+      "exogenous_sha256": "10d06c156c338285cafcd5bd2d57f59573b9623be1fb6a8068af3d82b40ba082",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3419,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "779fd31bf83fe98c098650dd0f39d4405d8eff02dcc1424494c679e9c44b8c59"
+    },
+    {
+      "exogenous_sha256": "a51331ec195ee4c5b4946a84676f8fa999dde16420aca9daabac3d4fe8aa4255",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3427,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "a05317737b662a0b677ca5cabcc866ba810e58c834f320b0b39232c79f26d0e7"
+    },
+    {
+      "exogenous_sha256": "884be6c8aa5a5c24811ae8b15773316d9a4fb2ea2c625087c2ce69b2d3db6a17",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3432,
+      "reasons": [
+        "reference_acceleration"
+      ],
+      "root_sample_id": "8f44e6ca064fc94bbfb172967dbc642c41a5306f45bc11550bbb47647dc23692"
+    },
+    {
+      "exogenous_sha256": "0cbe3f8a5e5fbbfcc467ca05de29e6961f73eb23e230bec36d95c52c97165444",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3436,
+      "reasons": [
+        "nominal_tracking_npc_overlap"
+      ],
+      "root_sample_id": "9f95a10c242bd1f48dcc1ecd8f2a904c15f754e75157e85642aa0b7f5266b100"
+    },
+    {
+      "exogenous_sha256": "83fd4c4aa0c0ca9d82915beaf28d9e98bfd0fd462a4b77f7cebc1bc11366bc95",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3451,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "19014234ee77219e49fcd4214c4ff5d025dff6ba7dae90978bf4bdae514d1c57"
+    },
+    {
+      "exogenous_sha256": "042386c4aabac406796cacbddca0d62ba7a24d597f4b350c58db8c022e4521a1",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3459,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "31170186f919dceb9607116c34541546f7dadc0c976c9db67f07e8e771791d2f"
+    },
+    {
+      "exogenous_sha256": "19c8679449dea3ac496510903ed659f23d7fad92ba3c0a4a12bdc7cd393f00ae",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3471,
+      "reasons": [
+        "nominal_tracking_npc_overlap"
+      ],
+      "root_sample_id": "9f641e3e42c17346650ef39076489f4d78d2c32fb0e13c39c0e14252cb87d888"
+    },
+    {
+      "exogenous_sha256": "ea639cac6be3a58fb3dbb3bafefe135446ccf1029a13e6a16ade742b97843b0f",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3474,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "74f6f5c06d4a05435b1277e3aad0140046ee95397b907bd63fdd572bebbf8221"
+    },
+    {
+      "exogenous_sha256": "b01926b7de8bb127adf103c7afecf936f334d6a872d4cd3abad91ac5cb34d818",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3476,
+      "reasons": [
+        "nominal_tracking_npc_overlap"
+      ],
+      "root_sample_id": "5d0a9787b7c4ed9917ed3774bf1d658f03634607726e4c8b76c24cca588761a4"
+    },
+    {
+      "exogenous_sha256": "304713a74471454670e12f8cb8505a368f4a5d6d4938997ef254e283d9ac14f6",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3479,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "dc5f458e8eba991f8ee630f08b6533f00f644d603b2716f49b6b5fa078a58d19"
+    },
+    {
+      "exogenous_sha256": "c3ef23b709323445dd0b765bacc35e6f7b7ab812bcb5c8d91bb94096a1fb77ae",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3488,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "f3ef8d8f0647ff3c1cb3b9dde1506614bf20d67b1d28c2fb9f90f62a438d086c"
+    },
+    {
+      "exogenous_sha256": "dad4157894cfbe4277b5706d57e2b442c402b8f77b835d805e60fbf5ada8e6d0",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3492,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "06e5cae044ad94c00a849cb2039656fa388759a6a403d5e86f47e8be9aac3b0b"
+    },
+    {
+      "exogenous_sha256": "c6d64a9b7496a18919b45be80258b00f8f11d70b33b99078f774df3abc5b1dc5",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3528,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "12d5b435641dc1cc590bb0b2833a34f03139e1d39c9d7dcb855510898936371d"
+    },
+    {
+      "exogenous_sha256": "b27cb3d3e9af53b3725c2d78546ba5bc9c0e8864ae774ae560bd8e026be440ec",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3530,
+      "reasons": [
+        "nominal_tracking_npc_overlap"
+      ],
+      "root_sample_id": "a50f32a4a03af5df067f5abc8fa4f9864313648dd73c2dcc83c2553f18422e81"
+    },
+    {
+      "exogenous_sha256": "0b22ad1cc456a37b8c72f3b6761a2ae6ffd2fecad05296a15b3942fdeafaac1a",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3565,
+      "reasons": [
+        "nominal_tracking_npc_overlap"
+      ],
+      "root_sample_id": "82775fa344ae10580d4f42eda33cc5e653864af337a1b0c3059687d45eaefcfb"
+    },
+    {
+      "exogenous_sha256": "892d16895cbd0abfdf3c773e45761507f9fe711eee3424ae5544e58411abcda5",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3566,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "23c9ddc2905b535360b853a86378a15adca78826046ba908119afa37d4e61b7d"
+    },
+    {
+      "exogenous_sha256": "de72c3f5d84150e7821a3eb9d0590e7060ca5eeb65ae6003cebb9ca83f3a1b4b",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3574,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "493a2a3a584c06d525463c1a380e96cd29e4dbbe3bc811d55d72b30dc9edea51"
+    },
+    {
+      "exogenous_sha256": "cfe69429d931cdbe29f0ba669dbced487becdade24a0314080dd4391df774a29",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3613,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "5968900bbf9b2b983cc89d8fdd05d450fb05d6695359c3f4b950319c815c9791"
+    },
+    {
+      "exogenous_sha256": "54ccee8cd1485028b8b9db2e8946afe8ceaee296d5a15ca4fb7fdf1843f770af",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3615,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "9404d46050ca00e764e589f56e4e9e54967987e81cd89d08810ead35b0f2d0b0"
+    },
+    {
+      "exogenous_sha256": "b956d29e7249083856f3463272eb2a955c89b43047a07728de5cfc91f4455300",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3620,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "0a3d4c2f3502d99770af5bcb21c2e2e911e341904b1eed97d1569ea29379f588"
+    },
+    {
+      "exogenous_sha256": "da42372d85a3a87df9f0477ee4c16efbb15ee58169dd00dc710c705e6536f4c2",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3631,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "a4f5cef34f90d310982c302205a01dda42cfeb4dacb95d5e40f5d32d816ee17a"
+    },
+    {
+      "exogenous_sha256": "fed775e4e29a64e3351c220b8468ba03b3d55109bff9179004f159b9fb3bc1e7",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3648,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "2712f5d5ce688dfed259009d5ba9c04c54c418a8ce15852d91c21d1505c9e849"
+    },
+    {
+      "exogenous_sha256": "a5f43de02b7f05c69f32f590e5972aa17a09e7b948b69c9b238b9b717e0d95ec",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3654,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "1cb4763349ff91c0e456d91346305434cfc8bf9b0d1b7ad626f095d331fdb300"
+    },
+    {
+      "exogenous_sha256": "6239ba4ee7f42cb7816562f31ac52cd6535e56acc66b4620064b2ba76e0bcd4c",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3669,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "e78b3e54dfb44c1d94b587ab99ae9b7490a4307a0e02f49bcf6eafe6c0861ce8"
+    },
+    {
+      "exogenous_sha256": "50b4da30013a83f0b3e77d4bf9f454bb9338fbff5b14b726553289449b94d28f",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3674,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "1bb4e36e845df00109a2413013ff00fa6fbd40b26b29bd99bc544b607739cabf"
+    },
+    {
+      "exogenous_sha256": "3768cc16ddd282579a260887f95a16b307603c4a88c7f85bbc4ca253b788ef28",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3695,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "8f9283bbb983c13b65a34c268145a6fd1a3291e866f6df5bfd8cd01fa9cb732c"
+    },
+    {
+      "exogenous_sha256": "61e694a781ced966630a29bedd72bda47c7f908315b4c6fc05894279700e7b6e",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3704,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "68c5ac4bd14d1daf8509b3e71cb0e8e7f6ef6910edb94d1d632c07d058bbab57"
+    },
+    {
+      "exogenous_sha256": "050e70eec44d7a1adf3a88f41a56b970966f4d18f32a4d67f1ba66d37142688d",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3766,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "d8937e125eb92e9d693ffba979c210d22cccdbb722589c85f6b00cb8921be11f"
+    },
+    {
+      "exogenous_sha256": "ca0d8bcbf731b0ce9ee655c7b25d606dc760ff3dbf8cf8ea9599bee0106e1dc0",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3777,
+      "reasons": [
+        "vehicle footprint cannot fit the generated road"
+      ],
+      "root_sample_id": "9b76e9487a88cf96504cbd6cc7d13e93895023fcbc3e436f42774c4b11bfc2fb"
+    },
+    {
+      "exogenous_sha256": "779b9c4d7a3259c9d8d6b036e0677a2c82fa0ce667a18c95e34b0c3bf85dbdbb",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3783,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "36e5166d0ae7f3e7e193888f8da954a60fd0e9bb352125e56bf830942367bcdc"
+    },
+    {
+      "exogenous_sha256": "5457f8486960fa85545d875444f0799782519ab247fd9b0712d44061d2a31788",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3788,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "6fa035b4c15e5cd26ce945f718eb269147c266a921a9b8e640a9d00646db31d1"
+    },
+    {
+      "exogenous_sha256": "00d95f4e89e1b2cc509d85862ff50146cefeebf48abbbb69f3e96cf25c231ec4",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3794,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "d410fbda80a16e3053bff6428cb780b467511f5b3461747f7e715c45eb49676c"
+    },
+    {
+      "exogenous_sha256": "771951219d4e5123e135d6318947c96363be6f07dda3a704532ebdf02075a7b1",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3797,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "e95d1acf1eea792d6bfc79745e5a4eb9eb1cca9781e9a5e7ba53a3403693f55a"
+    },
+    {
+      "exogenous_sha256": "e75c9de557e75a0f4be6e53cabea4d31c53de50a2bd2880f360557956623c8cb",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3804,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "7ad36688ca5c6bb03f928c7292af41485b070663c2a4bfb501ea0d8747de8a5a"
+    },
+    {
+      "exogenous_sha256": "73e3e9658971d7e94ea28881f62d4a1c56c3824d94825b949090b1e3869fc2fa",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3820,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "71c0f039a4622be3acfeaab706673194ebff8e68070dbfc626776764c195d08f"
+    },
+    {
+      "exogenous_sha256": "e05d0be7be6cffbbeb5e6416ac63ae153205484c2e2773780682298dc3bd1744",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3838,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "2493e3363bc9743190cd41eeaa571dd6ebd74610d6c94e0c4c1351202e3c01f1"
+    },
+    {
+      "exogenous_sha256": "0ffbe9a340a05f411d113e0de13bb9844ccb02256a1906bd28f5ede37d9d25b8",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3849,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "9dfa2523ba99c6596108847c30d8f42066ab9a01f2b636a28b4ce8d0ff12821f"
+    },
+    {
+      "exogenous_sha256": "6300f6e088bc0ba0c5207f30fe1ac88a72bc86cf0a40a6f034ea91d8253d8505",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3850,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "3336b2cdde2847bd2d15d5c209e82980d6d9b5337c08d215c66e606f6af5acfc"
+    },
+    {
+      "exogenous_sha256": "35f7d55086244435740ad1f73948254b09e94ed06955719820e8045df8cad928",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3860,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "62155bbae9c1cc5370ea3ba203085483424b10743cc07713ab48aafb9ef5cbfa"
+    },
+    {
+      "exogenous_sha256": "da2ab3f25d4e1e8df9df5be100fee2e369eba651f3457c8786d0c28e9a1e89e9",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3864,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "15171389b432eab0c364b3a64d6960f260066442af1c3ca6ce3a40a9f5ed31f2"
+    },
+    {
+      "exogenous_sha256": "7f008c8f27e0f3945204bd5e012a64cdd47f97e09827332fff6e04bf3eace31f",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3885,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "8c6d6058c6dc1b7f749e2cd957c60b13a8bfbe894d0c8e63d185454e993535da"
+    },
+    {
+      "exogenous_sha256": "888d26adf121042dc769ba8f712cfc830a97327536956b7943838fdee457ecaa",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3894,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "e48a84c3c56e5c577d794c08c23e72433b5e7d10ec684942ef51406f347a49e3"
+    },
+    {
+      "exogenous_sha256": "bee62e30910dd4c3cf2a55823face684c74eb31693d22a1f8d6270bd069d6a90",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3895,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "92e6e96cc8f75d46b57b2999635be1d716a72d6fc1e9fa59ba32ec3c8f815bf3"
+    },
+    {
+      "exogenous_sha256": "e626a5a105efb7182a5026eb21d2f83f1e1082fc983b1a0a89585dfd99142092",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3910,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "cd5a399313563ef3f33861b3c4cff1f11788d449f7302735e49c213277b04259"
+    },
+    {
+      "exogenous_sha256": "167fd7d3cfb3c9a27227a2836f0a611f5738ce64398541b5a001872ee0cfd894",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3911,
+      "reasons": [
+        "nominal_tracking_offroad"
+      ],
+      "root_sample_id": "1bef5e84ae9da9ea8c9dfe477dd825a9265afda7703bab085b89a4af9bd71be8"
+    },
+    {
+      "exogenous_sha256": "87204b1125df4624bd84dc24d5a2095aa79f95e1e291bb368513d170fe7cc76a",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3924,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "9ce9299364b92c1221e3e5174038ef286eca56fbba7a8104f2509e2892609792"
+    },
+    {
+      "exogenous_sha256": "d4939d3fff33d980b944ae615fbd092fb8d36e40cfc88f188efda675bb9bfa9d",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3936,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "79bb6e8cdf4d0659bbb743f5234eb75ad6d067ef14cc8f27efd82839dfc93b00"
+    },
+    {
+      "exogenous_sha256": "694c0cd535c1db071b8a695e023998ab59ff4cd6da28590352f09037cd892f23",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3957,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "092b4dfb71dfeb5819c98196dd7a1ea283962089760ac05e3d50f429e39713fc"
+    },
+    {
+      "exogenous_sha256": "af6a9edb7d5e1b78fa4943a85d5bf533a982b7b8041d72ab6153bfbf2e56d8dc",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3963,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "7024e73be86f11bcfd19e991c1dbd00e95a7bd610847ea70cff6eb075a1cf87e"
+    },
+    {
+      "exogenous_sha256": "6c024c66bb7093a119a651c1725231bc36ad45280683900bb58f079a64b5c312",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3979,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "3322946a074cd568c098f66168acf02fb195e0defd560d05adf2036ad47e5c43"
+    },
+    {
+      "exogenous_sha256": "a11db2d970509c125d1d6dc2e09c32d50b84f17745f722f05142fd75040bbc80",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3980,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "f31c8fa707bda337478894eb5ff50b5e90a2064829bed379f9e9bef31304c2f8"
+    },
+    {
+      "exogenous_sha256": "249879a1e0dde2c43d9d0395d2c350e760011b83912db469afc0f3f94c01b066",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 3997,
+      "reasons": [
+        "nominal_tracking_npc_overlap"
+      ],
+      "root_sample_id": "8611fc6aeffeec03dcb7f0ff41ec6bcd5d6e43c4148d7545e07cc91073a66cba"
+    },
+    {
+      "exogenous_sha256": "5309467d373e8d5b6655ca880a5bcc2e040453a9493778a80e8672c4aaed65f6",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4000,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "64f09d613feb3d1085d7393a18c43baf4f5bb2bdff1486390272e71547860640"
+    },
+    {
+      "exogenous_sha256": "a1c8ac52f53ae072e836d5018e1bf4cfb3417b3cc2674b6e9efe03a3213ede27",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4007,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "d32d4e045698ed4674fc0d6c0c436dc01c81053657625232549ee783db610e1d"
+    },
+    {
+      "exogenous_sha256": "9261b8d7e432a594974ee44836a8ac0778141d9070270625570c843807fc061f",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4008,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "6a55879a78db80308fd23e3553a8fe9ed363ca3b069d0ddbeac22e0d892597c7"
+    },
+    {
+      "exogenous_sha256": "4e653603940b48242e4ac1478cdab1a298ddcad1a1181b6674bdd3b04095c71a",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4011,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "2a4efcd8f586c3ad97de256aaa9fe198836e4ae180e0fa49fd8138c4aee444f3"
+    },
+    {
+      "exogenous_sha256": "f061a5fb94cfb342ea3c94a7164471a85178cfafc51b9b6c2d5661cc77b2522e",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4012,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "c4ce59af0ba66c171d9a4ecf5e36b426ad10b637877e3da7c4054ea9abb724cf"
+    },
+    {
+      "exogenous_sha256": "c2680ba027c3e738ae9a99b2f6361b3c62884ffbba3d8b6e4c4f24d2779316ce",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4048,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "d4091b515bcb313a9377974fe81570f4fc56acf9e19c96af1f96b5c433bca0ce"
+    },
+    {
+      "exogenous_sha256": "26396ad9938943d444dae2fbb8dc4f8324da535c13423a374c78837ec8c03248",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4068,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "4206255e2ad66f6a730013aae6ed4a0a59a16c71273c2ce44c26a173ae482105"
+    },
+    {
+      "exogenous_sha256": "2470cf01bf714dcb47448f34dbe0a45c2319c3976c35abe4e54b4cc3820b327a",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4081,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "5283a989895b68bb7d581660c1d2e010ba7eb63f7aa78c0a824342bb1ed349f8"
+    },
+    {
+      "exogenous_sha256": "abda59df65b54d537e5b253f4ce4f5332c3b30c700b696f37605ed09f8a671cf",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4082,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "60a5a72ece5a725fd8391463c0b6b09dea8951a31d648584cd805dfde76ab5a2"
+    },
+    {
+      "exogenous_sha256": "df90857ffadd1af2dfb4b20cebc4e2de6b48f5a648badb3b1079c8ba8bbc623e",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4083,
+      "reasons": [
+        "nominal_tracking_npc_overlap"
+      ],
+      "root_sample_id": "364db3f4e2a46070b7e9ad4ded39a4f19981ef4429fdc153f1ca556e48fc9ca8"
+    },
+    {
+      "exogenous_sha256": "0c73d3c21ab48db2c8e2fe47cd8aad61bbec18c0dd8e2cd8990ed17a33afb2f1",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4091,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "08a83658ca0a415f5c2e6ceae927469347c55e861ad400e88d242f6b65a0b927"
+    },
+    {
+      "exogenous_sha256": "0614c12077573b9c1cf887029dc6cfb7f7c4f5ba674a7cb7e388932e5a940d94",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4097,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "ab0cd93c54a95fd0e91f118f2ed6a01b6e1fa53e55b850b0866af17f174d5653"
+    },
+    {
+      "exogenous_sha256": "2ed617e67618d720a96e18b8df8d10ef175ffd53d1f3221381145d9527c4f7db",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4098,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "3636dc3a3dd5a74bcda612c829ad639ecf0d1036dc8ea3153dd8ede68ecaf9f7"
+    },
+    {
+      "exogenous_sha256": "7b85d6e6ed8a648e7280aa7a4852c30a726825efacc319aa8b3573b1b743c6ee",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4104,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "5e93f5d2aac816f26b674b010ed8aed1748dabd40f3d2950daca0d8680291b82"
+    },
+    {
+      "exogenous_sha256": "08b5318fa7b17802ba132ce005bbbc00038dc672339237c62b57edabaaa17f4f",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4106,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "aff4b5ce8ce621af611ae32eecbc0bf9d1431119d8c379112e3d709e072f069e"
+    },
+    {
+      "exogenous_sha256": "e2d2bd775f6301d2d1c360b534fb92fdff5da91c2d981c0b6382b756597075d9",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4128,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "d4cd5651fa5666edcd45251c9bc72aa546b5fb52ace39ee90ce1fff29df44a7f"
+    },
+    {
+      "exogenous_sha256": "027a9d8c679330dce1f96c22ffe068c86061d6b1130588d798a8a16c080bd875",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4133,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "54b8397b8253f07710f62ed24f40234a23fc50794a90c9799bf10284dc2d31b8"
+    },
+    {
+      "exogenous_sha256": "f73cfe94784d51efb21503ad71222d352f73fda88fe3a3fb31e65ac6d51a3ced",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4154,
+      "reasons": [
+        "nominal_tracking_npc_overlap"
+      ],
+      "root_sample_id": "2f3d6c2b448e29987368ac4bf516cb9dde64ba5fb00ded4eb33effdc81cd982f"
+    },
+    {
+      "exogenous_sha256": "0c58ffb59228c829b085da4466faab0a68045beea29812a8b422544176780e2d",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4176,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "3ae7df4fdfa32e073c31c81ef40cb9bb354fa2aa1f6154a6739e95402eca6b8b"
+    },
+    {
+      "exogenous_sha256": "4e70331aa639d6d7e8d8d714ba153845c4aa9036a9a4c3b5bf693638842a1ee8",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4186,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "29b3c66074f1d02ca004d6b289d7e96298344b15a7e36415550ba8aae3e43b9d"
+    },
+    {
+      "exogenous_sha256": "e8171e5d422f4d04c2fa48eadb7eaa515b12270f93a9c1a23ff7327c9497a176",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4192,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "9bcaa7095f86d11df6faa21793f3e1209413eb9c35afbbe35c6225533e277f83"
+    },
+    {
+      "exogenous_sha256": "ce91f27160e59d9fd37ac54ed07749e0979879e377b92d1999987e108415a9fe",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4206,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "07bf638ed935b8f53f4b56386359a382b410539fd0bb0ed60ab199708e25df68"
+    },
+    {
+      "exogenous_sha256": "4c8dc347d81b24e2cea5c2a2840e88b6584421aa3b54c0785befe1a38494b976",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4208,
+      "reasons": [
+        "nominal_tracking_offroad"
+      ],
+      "root_sample_id": "a37a1ec5877d4e06f26ff6ba22ed77afe5fcf9805053caa41b117cb43e0b3717"
+    },
+    {
+      "exogenous_sha256": "5b397d18ec536c611a0e05127e4d6d95f2244a66992da538fb1a5e502a53c367",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4239,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "83468a3aaeb7f1c84991fbb3599fd189809d2bad59834c8549f65453fc58a4d0"
+    },
+    {
+      "exogenous_sha256": "bcc9921a97fdf6c8606aad2750b756806f7b97d13fd85c7c6e5c9b76023008e4",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4247,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "5e6c87919ff585bf0368038b6026fcbf7e1c545df6a463a7820fe5e5b0defc8b"
+    },
+    {
+      "exogenous_sha256": "fe0c1da6d0985d11180e12309111120d15ee4ec4cd0096209a1d0ff973eaec86",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4248,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "894b9bee7f3e867d6c85ed0cdb5478bbc7c2c3afab5e2bea9dc8000fb57f53e2"
+    },
+    {
+      "exogenous_sha256": "2f8b92970a5cd2597356db27aad2ed6bd2f93f48df5d6bf81c71926d5b686f49",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4272,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "a02165207e07b3d70f51902cc9a6fee1e29fa9b146d8863e5157a522bce81793"
+    },
+    {
+      "exogenous_sha256": "65b5f703dbc9e80544181182f6c9fa03fb54b746cad2bece34fd1e06984d706b",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4308,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "2e1d6de5717e105911dafb2806661722da0c3813c4e71d57f826e26abf922fc7"
+    },
+    {
+      "exogenous_sha256": "66e6e9ca0dd92c32686fbf4ce1a3c736e116c3cd5518947e995dd79c54cd0ba9",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4339,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "d132b41e3a173d777128e68ed3b1c8da0a4bfd5b928492a1be94fabc0c598fe1"
+    },
+    {
+      "exogenous_sha256": "ccdf4e5e5ad3c9d87d263843ed9eb6ebadb2736548186ec8d171c3222b299161",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4341,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "6071e633c34ad57db911d176b6b8c28229031670b0989c69bd341788fe3431b8"
+    },
+    {
+      "exogenous_sha256": "55d18cae6e83346673c0bef5e81e3c872043e75205b2d3aa9cb9f50d459ac47a",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4372,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "b7621f2746064c5b7560730cac42a8b2118db3edb1969bce457c486480b597d2"
+    },
+    {
+      "exogenous_sha256": "aec334990176d15fb321c27a25c154e295d2ba5582febd991a2c6cf70a9c25dd",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4392,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "867b97c89e74bdbc11906020c45022dba0ffafc978464a7a6e2f2c6cd01c2287"
+    },
+    {
+      "exogenous_sha256": "034b4988d4df223dc3808e87eb00cffcb0a3440d30e15a7be5b78f85697d42ca",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4395,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "52058da3cf3f66614a00ae14337c4d82517252a26e1304e54fae9c3438f436e6"
+    },
+    {
+      "exogenous_sha256": "5525a6a7424eccd4f56b101692c7d6b44a926bb29a91138021c54b533a233261",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4411,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "8e03b729e91075940599b2bd3c09f5c90d7bd5f44c0d3df543887e668b9b70f7"
+    },
+    {
+      "exogenous_sha256": "95c03a1faad7496a6c653fa339a3f163771e99c1120ae89c72fe685a29ea6354",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4412,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "0a696b27827b9367fd9aec225855e450ad1c726b3b6bdcd2d413a7e3a92905ee"
+    },
+    {
+      "exogenous_sha256": "276a1a63a68b533e0e10b3673e36b95ae5c4742ee07223e611d422f2225b8e90",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4417,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "6f8b9fcf752d76a3acd1c7da2110128304bdf1847f1fe02d4e255e12a311e701"
+    },
+    {
+      "exogenous_sha256": "cc1a594c1f7b458765bc9286b557631dd98395a981d77486769d4ac91da95d3b",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4423,
+      "reasons": [
+        "nominal_tracking_offroad"
+      ],
+      "root_sample_id": "05023527608f1f66b480173dfc7a38f98315256b184c5ddc22d40ecc7f0654aa"
+    },
+    {
+      "exogenous_sha256": "238b47ac6df102ab047dd501cf3d19473dc89ab538dfc5114568e26748790d9d",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4434,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "e4cccfc786b54ef5c51a2f75cd9547c00e7d73f37fe2474ca7e06b2ff344a991"
+    },
+    {
+      "exogenous_sha256": "0fffcb5eda4ba783dd9a4c9dc2266e5b1230e6cde486c9b1359501a961a1819a",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4457,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "1dfe8b18e3473f0910a8b3182eafe71ca150c054e7c1e7ee6a742d3ab5c9d61c"
+    },
+    {
+      "exogenous_sha256": "300d51b0271af17ac8cd282e09b6f4ca6ef0e7056acf0f47563d4f35fb9beff5",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4461,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "b2c9d5cacc743bf600594fc65ae2044151cd343f1f0b3140c688c05f631e697c"
+    },
+    {
+      "exogenous_sha256": "d2fec5fb2ca30ddecf6ab10516b7ee236e87d4be1c7e80383c5eb08df1a99504",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4463,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "9bb0d10b881ac0171d8ae08a12005cbe2f4b00b0008c8ef48abdb70efe95c91c"
+    },
+    {
+      "exogenous_sha256": "b74296e20ba2ca4807396ee94b6b9867154b4beb848e00898184153a44418f21",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4472,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "f9a393252319753b1bd68cb10ea5de2d80ea0b3187fad445197efc3502b14006"
+    },
+    {
+      "exogenous_sha256": "0cf52c47f7ecca13978dc19834198fe48b24ea80a3887f41f35d63338896dcd5",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4503,
+      "reasons": [
+        "vehicle footprint cannot fit the generated road"
+      ],
+      "root_sample_id": "9b654a0e1b5ac15b3e75552c0a115ca28bf4546117edaa86f3b7a99b99939c32"
+    },
+    {
+      "exogenous_sha256": "99d4f3b8367f1d506ba9e0d445dba4899d868ec0071613c09fe64cb79863d1d1",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4511,
+      "reasons": [
+        "nominal_tracking_npc_overlap"
+      ],
+      "root_sample_id": "d0f5a69052c95b1f2da9346f417bf21033a6cbbc43a24768c239ec292d6af46a"
+    },
+    {
+      "exogenous_sha256": "9bb2907686d353f28dd9337384b8950dd2dddfcaff7a2daaf531f7bb1ac9758b",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4515,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "b4a2b56456df7f97e7f67f2bbc3a4419e8d6d1f43af0490f2fdf321ca2fd10f3"
+    },
+    {
+      "exogenous_sha256": "745b5616694a1773e45dec9491a5ff8cf4967e6b20e78a4fa739bf835b1682d1",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4517,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "ff3b2e423b43d722420ddf891fb1dc75579f055c35e7e8658523e60b22618d67"
+    },
+    {
+      "exogenous_sha256": "9ccf21d713938a9ec271312e7a060979d8bf80bd68fe0db3e5316a23a8c3fbb9",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4523,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "0c9c107bcae8a278d0524e210eb1b2dfbe95e4cf1270408f3c92926d94e2bae8"
+    },
+    {
+      "exogenous_sha256": "ee09e61f6416e29bfe33632f33db0e4886d6dc9544b49d7543331084b99e02a0",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4525,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "a1ba7b0eebdc6bcfbdf48c2f7b7a071a8a16e0d990f0d70f41ae87d0c5180e8d"
+    },
+    {
+      "exogenous_sha256": "cd191fdfb482db709953249cedcb41c3841afd263d7d034b1d615378832cd112",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4535,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "509414b3e3362888e3571419c0ab4cf1b9e75dab8a527008a8e54d089250705f"
+    },
+    {
+      "exogenous_sha256": "69e93a56e6bc6bf2099ec6a36ee4c2e560aa6926957e246aa9f9045a07c92354",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4539,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "b6e2a7d1455dd9133d4d0fc7aa9dc9e671676a96e0e6ca86ac6646573e43fb34"
+    },
+    {
+      "exogenous_sha256": "fe1c9cfe71ea260ebf69cee8afdbc2c22200868a47eb13699da41b44ce4baaca",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4554,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "d35e7e2b8c4cccbdd082c4e550fcd90678c747f0bc2fc8e2739fdbdcba381852"
+    },
+    {
+      "exogenous_sha256": "3e88d9d1b62ea2365215cf236525dc584e3c1264d96e311b36f73556856eeb46",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4566,
+      "reasons": [
+        "nominal_tracking_offroad"
+      ],
+      "root_sample_id": "1550938f750072d6f6da4f32eb735e413f1a82d04500b33a3fefbe664bb51386"
+    },
+    {
+      "exogenous_sha256": "c394cec11a2d5bbd79a5fef8d08cbe449c68082293ccdcac542385c709bc2628",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4569,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "e5650f1054e1a719905f57444d0650d0d47918d0171d4cf66c46f7c7844c433f"
+    },
+    {
+      "exogenous_sha256": "4c41003ea11f1cc52f8f2968650b7e3fb6289d9a1611bd6e299f415ccb448d6a",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4580,
+      "reasons": [
+        "reference_offroad",
+        "reference_yaw_rate"
+      ],
+      "root_sample_id": "ef680f2ad74e1afe3235113b4bbd4b73012d65c9c0565f2623413d6161393e46"
+    },
+    {
+      "exogenous_sha256": "c7b0db493a1aca2117e8cb7fef62e0d13a1887266d2cfe79aa33faab3365d6a1",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4583,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "760e48498dbe4fd76315f83c40859be30556ec9da03a06e3b196ecf030017823"
+    },
+    {
+      "exogenous_sha256": "3ffb778149abb942fd44cf72e1db45e998aaddb3b64b7b2072ae8b410b34fe31",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4586,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "d78e0843d9522df4c4a2151dfcb18c7a36227a5e83079bcf697c8536f3163fe2"
+    },
+    {
+      "exogenous_sha256": "5232d3b50637663560cf9137da38710c01515d6d8bea9c80cf517f3c7f9293a8",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4588,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "22ad510c788210de5ef213203ea03463617a8b4e550ac864f65d09b1975df698"
+    },
+    {
+      "exogenous_sha256": "9b1930ae39189f01691a32cdf82d0e82efc465bb5afb787bab4829a6dfe49301",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4599,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "5f0cf2eefba13b0801b29fccc18b4d8838ce8f01b495f9e814cec94117f50203"
+    },
+    {
+      "exogenous_sha256": "c221b957e0fa20ab9099e892d02886c00a27cf8a2fb67d6467c8b8f5aa1b5aa6",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4603,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "e4d6daaba11d61ef7b99f56629c9a46085524feac76c2784ae0b487f9022bdf8"
+    },
+    {
+      "exogenous_sha256": "d9db334692289c2302d5159710a0f487d1e3b14b3b31eed538e1a82b1f10b817",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4605,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "d769c31eb66ba3b9827f38f572deebd386f0d02a2c4364e574abc3344fa9687a"
+    },
+    {
+      "exogenous_sha256": "56d17f7841c4464e841ca63108ca5b992152789edda6cbb89532f3e9e72014dd",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4626,
+      "reasons": [
+        "vehicle footprint cannot fit the generated road"
+      ],
+      "root_sample_id": "3a61cda7de80022bf78861baa1ba49b6868a9d98618b506de03ced375a8e5469"
+    },
+    {
+      "exogenous_sha256": "d5dbb208457128c7ecd7f8fc38b8872d317df87151d2d526bf06f3e2798dbdaa",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4647,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "f7935a4f254fbaf415c64491201b95f350737d97a337f243c7b38bef0334d5cc"
+    },
+    {
+      "exogenous_sha256": "cf2af281cb06e7dd3fccef91b1168e3e1fcf06140bd95218621a4faca8c87991",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4653,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "bbe633db22d1d10a61d3d6e32634e0418bb1d0e27259288bfff525b5d2fb94e6"
+    },
+    {
+      "exogenous_sha256": "041c1b4d0541ccb5080983d802c1aa13e024eef713660dddbeff6b5abae28b2c",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4654,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "09dc7a01a265bc3c4fae02fab62322246eacaa33284588d98c7fb1319780672f"
+    },
+    {
+      "exogenous_sha256": "998ab7fd6370cc0caeea2b65e290ae5a58327b897ef9a4ca5b81f4c7a7548d97",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4656,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "4d2e552c919b700589c042e6b4934574b5d3ebe2a3b6f928e00d400ca89b0521"
+    },
+    {
+      "exogenous_sha256": "6e60729bb3ec2c4d1c1687c0aa947d814c4ecd5337bc46e1ddc4f7bf14bad875",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4661,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "a306e4bd5d0f7590b72b78988c960ae183a4f565aaebbd7a4af717cd0366ff24"
+    },
+    {
+      "exogenous_sha256": "4b160ec0644db3a4b41e50f66d2569a9049decc5f86efb118048dc423336aa6d",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4669,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "409a1a7e294612aee0bed2432055ecd367575bb25638fcada0a37e95a80bc87d"
+    },
+    {
+      "exogenous_sha256": "9bbc1451eea2e1a6ffef5c09b882e16a2dbd23a0e4b922507752a4ebbf80e987",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4678,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "8bffe3cd72c7564c3f6121bec2b2a15aca6114e1c3923898f9d12c1b064cd38b"
+    },
+    {
+      "exogenous_sha256": "f417082e1b4744fc56186ac7190bc13b6a4a59cc673f28f769c936d096e4fbf4",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4679,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "e1217bd2cf99da873c8ebc713ce78121cb45a87df990e49091f02dfd221c0639"
+    },
+    {
+      "exogenous_sha256": "25294eb84bda1b44b4a9a7d04ee57cd6a0c280706ad854fb53d1a807e7be6ffe",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4684,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "28a18beb68c0547301c326ceaaf057a1e83c58aa7235ab9c565759fb29713f2e"
+    },
+    {
+      "exogenous_sha256": "5c40f931ec604b42694af00bc77078ffd2597c8d46f9e16260a164336e749819",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4689,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "874b000f39ca1cd6d7a61f79cce9bc51def5822b89754e95c64559c5aeffb6a1"
+    },
+    {
+      "exogenous_sha256": "fc9e8306e7f6b313fa5b5f4418fe6bcdcf8abc9c19a58b08ab93076032836e63",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4698,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "288a4ffa41e81f9d88d2963af4feaf4980ebbe5850386d2c65669d9dea1522f7"
+    },
+    {
+      "exogenous_sha256": "c4817bf7cfa6a2ce55031879634163321705cb201bad0ec51b8775b14c9e6857",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4705,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "254e14b41244c9ba9f6b46cd553c0ba8858433c3092f50173acb31783918b093"
+    },
+    {
+      "exogenous_sha256": "4cbb98442cf8ff01471013b74b79ba764face398b692ceecf4efcd8c3f67fd27",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4719,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "eb1fe23116cd75e0e1645312f870a333cf48c298e38708e079a0f7e1636d7943"
+    },
+    {
+      "exogenous_sha256": "f3dd45ec4cc66e766665315ee54cfdc9be78a0e2eb8fc81165f2b6c90a82505b",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4724,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "62c06a9f4fdfccb5eafd37157c79446e5ba935289ef0ecd866231a983b4b12e8"
+    },
+    {
+      "exogenous_sha256": "24f0fc737d2839ebb42dd4c23790489d9b25bab3f6b3ba5ed1263a2e8e85b44f",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4726,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "4d5267487de51146364b661ce83bd1155ae1f2f440fe52cf221c5346bca67204"
+    },
+    {
+      "exogenous_sha256": "152b8ecf8e509577624628355b600777d9b9d745c96052f66cf253cdb2f23f17",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4727,
+      "reasons": [
+        "reference_acceleration"
+      ],
+      "root_sample_id": "6898d09dffe0e4224294d2999aa0e0983e30e22581cfe6142b21e7c469747928"
+    },
+    {
+      "exogenous_sha256": "0974749744438cf8b85db3abd2df04ac8860c683f80904680b5bbacb94e0b182",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4732,
+      "reasons": [
+        "nominal_tracking_npc_overlap"
+      ],
+      "root_sample_id": "728172258027b4dd835fa82de04cfc9ee07319a01126d16f49af85588a8b8e69"
+    },
+    {
+      "exogenous_sha256": "bd9dbdde691a45d8aeaee1daf92ff3b3cd953418941344fbe6f7224902b958cc",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4751,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "ca2b720dcd06e6914cad43807e028f305cc0aa5253839e60606d60fa968f3420"
+    },
+    {
+      "exogenous_sha256": "0c8bd4bd86c239273d2902a50e4f71ce64ea5f70922303c2b932282a00a2e64a",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4754,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "72e0fb31e5f0e7507f95f04459786e86bdd0092d8f7d7019024ac36141b21b32"
+    },
+    {
+      "exogenous_sha256": "8de9f6ca7347153c245eb874325e6cd43eb75593e465d4bc8cdc7605953c336d",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4771,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "edad7f70641536589b12a050c386d910350abf292ae206de308377e4126ad072"
+    },
+    {
+      "exogenous_sha256": "40a2048ad7b6d196d09d70d764e12c15a56536b9ed881d4e6f068244a25715a2",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4775,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "77690f9b8b645bec29c1287f22431db1472bf4b08e6b0036f6871ff761d7eb7f"
+    },
+    {
+      "exogenous_sha256": "766cca26c418242acfd010f0b3e12d6bff1c368a1bef51e0e2bd1ec23d6d9820",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4779,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "daeda5cf3646feaf9bb1619871cab940b95968445348e3c7e58ee8e90ee35add"
+    },
+    {
+      "exogenous_sha256": "4885d40f6096d80d6022091518040803c480695ba889ccfa4c155311c453a92b",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4781,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "d62cd9f8b84796cc749592fcb26486a042929dfbcd5afaf6fdf29dcb5c2a519b"
+    },
+    {
+      "exogenous_sha256": "782eadaad658d686fd017c7396e6338b597e2be3e480f89e9380dc71798fcaae",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4786,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "cdd55e6cb8515b6465910bf3d998afbb17b9709e4f7527a81e2a001833b8c64d"
+    },
+    {
+      "exogenous_sha256": "a0e01c44c420bc5423811656315c858e06dee4b512756c352ab194ae474189d5",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4793,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "30b8adeb774a01c4ebdbae5ee4c90c79157ca1938cfc9a429ab79918bd0d28de"
+    },
+    {
+      "exogenous_sha256": "72d81da6a79eddee93001004ae8b2db8e97e16d0f7af36a31460986a2d1a9e50",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4802,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "f382a1d457838d8b5bd48e4fee21754dbafecccda4eb34ad2fa39a5ef166f362"
+    },
+    {
+      "exogenous_sha256": "b65681bcb223faa06c765cff161bfaaeec487708109480b11ff9e394faa9627c",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4823,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "571fff4cd3b1485867bc75d8778a018e422eea922bf05fec6c7625e4f89b1efb"
+    },
+    {
+      "exogenous_sha256": "3c3f4cc76702f0718c3086b326eaa4d3636ef551669d6d2c196447cbf336031f",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4827,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "557327cd94018faabf8795fdf439a9136de7e261f31fbf114a6d575636a3277a"
+    },
+    {
+      "exogenous_sha256": "95be9fe6c60f778bbaf88ba4213a119d7a1cd5c9000d703a9121af20087314e7",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4828,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "25aabadf07e314b26fc781a7b79fc92c2ce0eb1a5223189107b52ae9f6c11b30"
+    },
+    {
+      "exogenous_sha256": "06f99ed8f8e49cee9e1aeca5012cf40611b1d4528608b072372ccbf9272e7969",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4867,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "3a9c6490997bb5d43fcbefb1d3b57faeeb744685dafe160ab62aa5bfa885ee85"
+    },
+    {
+      "exogenous_sha256": "8fe3a80a6f010a418ca8335a16af3e901b9438aa4274747c57184a1163f63ce2",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4930,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "bdb84f884a8790b15802d615562045ac9ae9ed1a591199627210766d189c123a"
+    },
+    {
+      "exogenous_sha256": "e7a3d6f161459ea90b1e06e3e8de6e5eb5e3927f2d1d5068017cba851d1df370",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4937,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "b194eaafe9223550d8746a2ac775d3d7cc8458f2071f2e418dbde405fa3a775c"
+    },
+    {
+      "exogenous_sha256": "7b31b8726bebcbafdea19f117a97de880cc3bca2bc767259fb0f5296f93c1d0a",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4953,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "2fe3ebbe16d86ef01efa1130d2fb8fbed3e45d2652d08bd79addacbc351896ff"
+    },
+    {
+      "exogenous_sha256": "298230b409b74c0afe2c4dbb87ad68935b1db8b0f11d81feee53805acd030ae1",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4956,
+      "reasons": [
+        "vehicle footprint cannot fit the generated road"
+      ],
+      "root_sample_id": "050e6fbd005f77b982b4bfc301ba56139e260be100600ac8af0cbc5788d739db"
+    },
+    {
+      "exogenous_sha256": "d1a6d51240ee7a31e02b3f98b999b8c0679084c058d75c12c3a2c539d19c999e",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4982,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "8896865a3c10bba22bfe0dd3bddfe830226f7c30c41731e171e53aeed05227e8"
+    },
+    {
+      "exogenous_sha256": "3256eb35e6fd01d5d0b012b80e72aded2475315d43916137744896bcfddc18c9",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4983,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "a48055afe6139c8fbaac15ac2a51e0a8f4907e150b90e71528c3781d2b5fdc55"
+    },
+    {
+      "exogenous_sha256": "ba4db89d4a402929b36223489a1d6281262c7a8b8f439407d8ebadef7e1cc59c",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 4994,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "5e90d46e41bc17b7295efb9d355ec5a9f3c866851e18b028286bb5793ecec022"
+    },
+    {
+      "exogenous_sha256": "cc51e45ddefc5e94035e927be946ffb2821640775ea01d8cfb412a3f9784a666",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 5005,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "7b2833d3bfa4f6527433ee14e8cc5630ebfdc87d0141ba46fd73bf0f9cd90ed2"
+    },
+    {
+      "exogenous_sha256": "f0adb2544b4d2a0b075bf1fd136dfb1ed19a898c5a8d8cb54a987040acba0ced",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 5033,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "613a5737ed88dafefa50946fa6ecb512cf0489540a37497fcea5cb43ac3f11b3"
+    },
+    {
+      "exogenous_sha256": "484c0031a5e97b07aec0660e8da632eb4280f66abfa6a4f2e0ed9d4726e4825f",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 5055,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "4a036a2e4400c2dd7f52aa344e5f66c8f27ca777d1c38a6fd2818e1ede24fd0f"
+    },
+    {
+      "exogenous_sha256": "206b7574e4488796e51292e152b1b44e8c940f9f055c664bfbe676b2e3b60b15",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 5058,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "08c9ed3639b6b1260d214f08f2d99820fff7c988477db0cff4111bfa88dd360f"
+    },
+    {
+      "exogenous_sha256": "885f8557e3191f662061dafdaa30ae27def39bab43faf9193aca970fdb86c3e4",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 5059,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "14468ce4e755d0edb613f87ea0140f86eff7defe2bc0ae44cf392e58da67e2db"
+    },
+    {
+      "exogenous_sha256": "c443a451287bcae381750111f6de1820a8c80f2f9b6bdca4c20c353f49655807",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 5066,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "f7f5b37a3a806ed60f416ae21e937e23fb2b46522325a0194c209c959ff3df48"
+    },
+    {
+      "exogenous_sha256": "658ac7361cd63d0ca8ad382961a768d79a5fbb7466ea4610056a3fa9c9d4c363",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 5093,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "de7b015767c206716bb820f948763bf2074aeaf508ed3001da94eca4a8828955"
+    },
+    {
+      "exogenous_sha256": "bbeec1b8ba48cccce16000b67b1d48c4bf8add7e10aa4326d0cb590f6989bb88",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 5110,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "0bb389ee91a1451b701ab565c9b03d3dbb4f6c8934d06875ef69214edc1bd015"
+    },
+    {
+      "exogenous_sha256": "cf8b97333529ca82ffbc8f59d39c57ce70b3febc8fb8b7d9d2ed0f0ddd7780b1",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 5116,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "ef0322a181cd5462bb680d9068f5e08f4fc17e7f12a1fe4eae8d5ced5bccc0f2"
+    },
+    {
+      "exogenous_sha256": "549842a59238cb89036a15465affe46a9e0d214424176be5152c8256f33e3259",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 5129,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "397d33ef0ae8a96a669d8f65b9e5c29d186784afdc20ad4da50f2dc75ef040c8"
+    },
+    {
+      "exogenous_sha256": "db5a66c37e91661fba4bfd38d213f0040e79a5d930c25ec9df8e7098c2b1ffbe",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 5132,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "0346712082e74864eeca25b1c4d226c8b003494730717cbfd4e003a0731f56a8"
+    },
+    {
+      "exogenous_sha256": "a6325a91077d26788495ee474a89d32e663de2cf879375d20648fff2d84656fa",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 5133,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "1e18d6c4fe5c1e52a3ed9dbfc5486c0a7485a0c75b0c60608f98ee1e567b44cb"
+    },
+    {
+      "exogenous_sha256": "ae6c2ee0f8a4d9f4a82e2ee4deaa94ef633fb649904b1d1f45a061fcf2804607",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 5134,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "1f4b88b848c5a50f116bf5d3d1019382eda4fe8ff2e22f5e4cb50b7bc2fee7d4"
+    },
+    {
+      "exogenous_sha256": "8a95142c11dd5e1fd1a575d5b891e82e8ebc10aee56e4e8fda75a53609d44531",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 5142,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "d28b31967290032509e6a3140aac84becec729fe88ae2d309673106bdb0971ad"
+    },
+    {
+      "exogenous_sha256": "cd61646f7bb8f53d988ddfaebf133591099acf8bfd5472b11c8f2b75bfd62539",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 5150,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "857781af2475ff80f8aab2c048c73237090997092988453e1caa9e6602980ed4"
+    },
+    {
+      "exogenous_sha256": "2e6af7b545116d7de4b6fb9e208559d5403bcf36004d4e8e4fbec828cab333d5",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 5168,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "e42f7e53ee1d42422c0e27e993fedefca2be3693afc3548e7b12f56d983577c7"
+    },
+    {
+      "exogenous_sha256": "36ac1e2a0276921c4dffa66ecdbd7747b34f0c8cb6d8ee23c9666ab7f95fa155",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 5169,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "e4b62e17592a8f07f74419c311fac70d5019d73f54d92c5019c524f00540a4f5"
+    },
+    {
+      "exogenous_sha256": "0075ddfbcc0909aef2e2dd5b69d80b11d161b0875a26108e6c6d7748beffdebe",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 5174,
+      "reasons": [
+        "nominal_tracking_npc_overlap"
+      ],
+      "root_sample_id": "f50b69162f26e952d234cb17ebcf5e7489fd0acd4aae0480d970196a90388d0b"
+    },
+    {
+      "exogenous_sha256": "e78f05df648fcdacfcc839d8f82d5cbe045e255f8293c32de7c9293da229b3d4",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 5175,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "8d8f7357bd12715faa8d76f4ba13f06d60b6c3dd35baa8d1183297477894af30"
+    },
+    {
+      "exogenous_sha256": "56992fe373699248621869ff3c4b0f9b72ff2921b30e07f842643c73174dbaf7",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 5182,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "b0646f2fed574d7b0735bfa9c25fbe011367d5f448d08d78d310a08636270d46"
+    },
+    {
+      "exogenous_sha256": "2b760e62468f133d44716370c2a49823427101db63bb70c52ab69d88e22c7bcd",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 5183,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "523125f77ae260ef066d476ec1e4b577a9ab8d2eae1302038e7c35eeed3ca760"
+    },
+    {
+      "exogenous_sha256": "46b8039c79f206c409a928087213a5f867d55aefe87f7509df258ad4078a3f9d",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 5198,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "5cc1a324a7b7d796b588456d37901630f68e3a7fdb9cfdab07556d49465b63bd"
+    },
+    {
+      "exogenous_sha256": "79d4a72a2b36232c9cb79da08137cfdcf0dbe821e4ff6497d2a1602317f0c5a6",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 5213,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "8a10acd5cad8acb3f8760dca55788b2c8c25ed17da5df1f4873331174a7eaf43"
+    },
+    {
+      "exogenous_sha256": "99f3d602215313b7dc8a2cfe0e97bc8c8e4fd3ed2bff1043f65131f29d42ddbf",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 5251,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "0b6e6d5669c5a01e7c0c161236f830ffe27a042208595250937fb27a2430700c"
+    },
+    {
+      "exogenous_sha256": "e7ee108ef9ace7cc2a18cff0d7f44cb6b4b15921b1877189fa61eb4118ae1b5b",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 5271,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "8d6fad156f6344b8e00615ce2c3e133b1b16e0696f3769cfef38e37eb2f1b6e4"
+    },
+    {
+      "exogenous_sha256": "ddcc08869303fc5ead516f19a71ff3a93740b25f524f6eeebf4e2b9cec5f307a",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 5273,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "c52050dd683f4d607379f607f93981860ae2d9560ccaeaee04d1e16a186b32d1"
+    },
+    {
+      "exogenous_sha256": "2d727b64fb20fb70054007110692f608eda26cdb5e9633c4b5438bc6ee9924f5",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 5275,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "e60fa317722ef5dd2425bc86f59795439be089e93e224b375cfab95116bd6eac"
+    },
+    {
+      "exogenous_sha256": "fe259cb03e46c3d21083cc767788536f4d2cf486044525fe9de9a973f9f869ae",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 5281,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "abf097908892a8cd492bc9727cbfcdaff7755f73b777c8b32ca3b72d40096cd8"
+    },
+    {
+      "exogenous_sha256": "0c5d0af72071ce743bc1f9af1ceedb1fd2be7796292f424e0d4b396ca1d349fa",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 5288,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "2863fa951819fe8ea5117be8185d0ba4693538e9f8c649ae1ecc108844ee72d5"
+    },
+    {
+      "exogenous_sha256": "27229ae37e46843cf7b206cd9f546f66f07c23f1ba8e589cbe6554b6db51a83e",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 5300,
+      "reasons": [
+        "nominal_tracking_npc_overlap"
+      ],
+      "root_sample_id": "414e3750373fc24c5de97bc792523b73fa775a936ad6cff14e8e43341eda8962"
+    },
+    {
+      "exogenous_sha256": "16094ced6de5087f368efea43a42798ea0fd413c06d8194a2f8fc9c671c825bf",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 5303,
+      "reasons": [
+        "nominal_tracking_npc_overlap"
+      ],
+      "root_sample_id": "c028dbb296e0b99b247e9b814791cfdb683c87e697bf245c7a1c2e08bd437962"
+    },
+    {
+      "exogenous_sha256": "174945ddd67249a8401c6fe7cf1889bd9e4e8f1e5feb366818f7ece469a96f33",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 5314,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "740c14c64181f967583c2550d805c4bccbb247f7f1efdc32708a93ee0f833287"
+    },
+    {
+      "exogenous_sha256": "2f38659761da40e0117144e87802c994ad51010abf586d13934394e42fa4e71a",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 5317,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "b50da849f22307444dcef4f75e4d68238541b3fe84240e5c54a124c2564740db"
+    },
+    {
+      "exogenous_sha256": "2cb40407629183840d04f013b0ecf6d4cacaa1731dea52ef4b01acb44afc3a57",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 5327,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "89a80676c382bfee6cb5a1ae3df9213ef3ed07e4b32e06663c3bfed901a2b984"
+    },
+    {
+      "exogenous_sha256": "af2568ead0c68e0e0b731a7a5125f93a110d415c253409593f0ce1327ec54887",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 5353,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "e9a342930e1827e8e1c4c3b1a0678819f2d7339319e7faeb84aa9af5199b28f4"
+    },
+    {
+      "exogenous_sha256": "543df2c229020ace13b06b5cfaea123126a27080895746c08139902d4efb29bb",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 5354,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "8d4935f9a2a30591a90509ecf9c06926bd9935415dbdcad13fd860fe29b642f2"
+    },
+    {
+      "exogenous_sha256": "f0a44ef0ff9b215c4f5214f7b0712feba6a16373e73bf4cc561e9e9521302fdc",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 5374,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "e91a902e5416d849f4c82f0e597bb10756b64bdf2bad13e36f97f3b10ee31192"
+    },
+    {
+      "exogenous_sha256": "6d3b32844f1879bcef5a66b69a67f9227810b166850898d4189d50a389174491",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 5441,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "26333dce9fc3665ce393ae057bb6164fc5b1b70986b6ecb413c39a6954702c22"
+    },
+    {
+      "exogenous_sha256": "e04aa082f5050c49416332058c758aa1e9971ecb34eb405075b4143f8e458beb",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 5447,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "4a3b418df9424a46f767f937577f3f6ba95b2ac29e7e4c9e5066651892d5c274"
+    },
+    {
+      "exogenous_sha256": "a551959ee208ea6bb659e556bb194e76de5c3d757115cbcd2e45297be2dc85b6",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 5450,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "2caf0ea94840260a026c9b3dc3154f820cde5baf57deaf58769b9c31370b10fb"
+    },
+    {
+      "exogenous_sha256": "7c9c589f31324d4617dd817364c24a4c0bde4075b6ce913c823e8545220093cb",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 5466,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "703b6e4b65534c1ebd8039a38c845f7ffc0338e4d2fbef19a4f50a09f9da3558"
+    },
+    {
+      "exogenous_sha256": "fe69a5c31a72903b0744639d465cb084589dfb992670fa33f419bc69000171da",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 5481,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "09e1638c28dbfda49b93ba9d5522f8b738ed67a17015a853766a1391b4e65bcd"
+    },
+    {
+      "exogenous_sha256": "0de217350637f12c015286df5c005cab0074fc255735f103e44b5c1ef8d3df28",
+      "mutation_block": null,
+      "parent_id": null,
+      "prior_draw_index": 5483,
+      "reasons": [
+        "reference_offroad"
+      ],
+      "root_sample_id": "ae26b51cb5da7f21b1e57d98259f7a7579fc1c8c758289d36285bbddf7122d83"
+    }
+  ]
+}

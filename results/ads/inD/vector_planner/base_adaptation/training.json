@@ -1,0 +1,36 @@
+{
+  "sha256": "c2416ec286012f3f96e77ad0f07af17f1df0e0e2d11bd4fb89a7d7dbcbbb959a",
+  "strict_reload": true,
+  "seed": 20260926,
+  "updates": 9000,
+  "batch": 72,
+  "parameters": 1048579,
+  "perturbed_fraction": 0.6371126543209876,
+  "train_windows": 2600,
+  "train_anchors": 15600,
+  "loss_sha256": "75e14a8c915a7d3001d507c6988005670ea66fca626fb309db09c97f47aa6ab2",
+  "protocol_sha256": "ad6988688f8dc70ac5bb07228cab8de2cc73c4fdcb5e5ea2b2a74abe103a3b1c",
+  "examples_sha256": "027fd74be3336ed8c745e2e10aeceae5aa2a59e35707556a0a2e4069269f2733",
+  "weights_origin": "predeclared original single-layer Base; restored for complete physical revalidation",
+  "original_training_sha256": "9902873d834275bab0704749039562a76d67b9118cd4642276fe2da38132057f",
+  "original_fitting_protocol_sha256": "da348ad62f5af6854713a19c634a928f37ca61c0a02c5e7297e7e791b4fdbb21",
+  "original_input_receipt_sha256": "a886b97fca41bad6e7a1d3ae5dd618a32cdfd52de4d39477db84c9de556c31c7",
+  "repeat_fitting": {
+    "candidate_sha256": "8837551d293b8aff53a7d4ce249a32b9bfab75a4c0a31e082180bd473206f4dd",
+    "loss_sha256": "84f8a0008798915467b95e681a52cb9777f3679e81b74f9dc15a2b14bcfb0e59",
+    "protocol_sha256": "ad6988688f8dc70ac5bb07228cab8de2cc73c4fdcb5e5ea2b2a74abe103a3b1c",
+    "same_weights_and_loss_across_two_runs": true,
+    "val": {
+      "violation": 24,
+      "offroad": 19,
+      "collision": 5,
+      "official_fallbacks": 0
+    },
+    "frozen_development_tail": {
+      "windows": 320,
+      "violation": 134,
+      "collision": 67,
+      "offroad": 67
+    }
+  }
+}

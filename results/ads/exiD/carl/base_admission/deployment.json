@@ -1,0 +1,104 @@
+{
+  "native_direct_actions": true,
+  "physics_hz": 25,
+  "policy_hz": 10,
+  "deployment": {
+    "source_commit": "2677d1477193ecb5eb41ad8d7e4eda78057fd8a9",
+    "checkpoint": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/exiD/carl_highway_repair/base_adaptation/base.pth",
+    "checkpoint_sha256": "16c5f47aa1b9aa520ff911b1456b4a055ec89c5785581f9ba006f45d3325432a",
+    "official_checkpoint_sha256": "b3d7c9f687743dd3a9b2377b177ada37dc4ae7c9a563a853c18b3158b8d2954d",
+    "actor": "deterministic official beta mode",
+    "bev_shape": [
+      9,
+      256,
+      256
+    ],
+    "bev_frames": 1,
+    "ego_measurements": 10,
+    "previous_action": true,
+    "critic_measurements": 4,
+    "front_back_left_right_m": [
+      78.0,
+      50.0,
+      64.0,
+      64.0
+    ],
+    "pixels_per_m": 2.0,
+    "action_period_s": 0.1,
+    "accel_scale_mps2": [
+      -3.2,
+      2.4
+    ],
+    "steering_scale_rad": 0.83775804096,
+    "steering_semantics": "target angle mapped to rate at decision",
+    "nominal_ego_height_m": 1.6,
+    "map_speed": "lane tag, then recording posted limit, otherwise official unknown value"
+  },
+  "attestation": {
+    "free_mainline": {
+      "max_actor_difference": 0.0,
+      "max_command_difference": 0.0,
+      "active_raster_pixels": [
+        17518,
+        2125,
+        3256,
+        0,
+        0,
+        2136,
+        121,
+        0,
+        84
+      ],
+      "visible_slots": 2
+    },
+    "merge": {
+      "max_actor_difference": 0.0,
+      "max_command_difference": 0.0,
+      "active_raster_pixels": [
+        18260,
+        1752,
+        3337,
+        0,
+        0,
+        2050,
+        36,
+        0,
+        60
+      ],
+      "visible_slots": 1
+    },
+    "curved_onramp": {
+      "max_actor_difference": 0.0,
+      "max_command_difference": 0.0,
+      "active_raster_pixels": [
+        16358,
+        3787,
+        2907,
+        0,
+        0,
+        2050,
+        262,
+        0,
+        40
+      ],
+      "visible_slots": 5
+    },
+    "exit": {
+      "max_actor_difference": 0.0,
+      "max_command_difference": 0.0,
+      "active_raster_pixels": [
+        13477,
+        2991,
+        2334,
+        0,
+        0,
+        1831,
+        89,
+        0,
+        40
+      ],
+      "visible_slots": 2
+    }
+  },
+  "world_sha256": "49904a0561ebd22ecce55da316851f9bf1fd2a8fb420c2f6367cf2855ebcb5d0"
+}

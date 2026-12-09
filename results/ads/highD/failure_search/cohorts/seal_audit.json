@@ -1,0 +1,22 @@
+{
+  "development_reference_instances": {
+    "natural_generated": 1024,
+    "tail_generated": 1024
+  },
+  "disjoint_keys": [
+    "instance_id",
+    "root",
+    "exogenous_sha256"
+  ],
+  "final_files_verified_by_domain": {
+    "natural_generated": 5000,
+    "tail_generated": 5000
+  },
+  "historical_reference_instances": {
+    "natural_generated": 5000,
+    "tail_generated": 5000
+  },
+  "new_strategy_executions": 0,
+  "seal_sha256": "2456b95ef5f586c982ac8d6dc7b067a134d7aee72ed1cbcae2a4f8ee7908f8f1",
+  "status": "passed"
+}

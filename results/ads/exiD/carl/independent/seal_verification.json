@@ -1,0 +1,51 @@
+{
+  "sealed_panel_sha256": "ca4d3afb9e24a0f31c1025f44576e0c39813d0a16f6f81f575d896772fcc8d80",
+  "reference_archive_sha256": "071afec25f68b966dab73033ce393b170912f8beba1c1dffaa0b28de704a70df",
+  "registered_weight_sha256": {
+    "Base": "16c5f47aa1b9aa520ff911b1456b4a055ec89c5785581f9ba006f45d3325432a",
+    "Natural-Keep-Only": "d296890cf2e6fd8850d8d44e3d2040071b6acc9d78d32a717d1875ce2d538df9",
+    "Pure-Weight Tail-Repaired": "7c122b6922ce24c513b6cc946d7e7df9b884863ae1e80fdae6e06890055e70fc"
+  },
+  "combined_history_pairs": 30940,
+  "preseal_policy_executions": 0,
+  "generated_identities": 10000,
+  "overlap_history_or_between_layers": 0,
+  "layers": {
+    "tail": {
+      "pairs": 5000,
+      "topology_counts": {
+        "0": 173,
+        "1": 283,
+        "2": 1021,
+        "3": 793,
+        "4": 929,
+        "5": 1623,
+        "6": 178
+      },
+      "reference_shape": [
+        5000,
+        9,
+        150,
+        6
+      ]
+    },
+    "natural": {
+      "pairs": 5000,
+      "topology_counts": {
+        "0": 683,
+        "1": 999,
+        "2": 660,
+        "3": 491,
+        "4": 1224,
+        "5": 382,
+        "6": 561
+      },
+      "reference_shape": [
+        5000,
+        9,
+        150,
+        6
+      ]
+    }
+  }
+}

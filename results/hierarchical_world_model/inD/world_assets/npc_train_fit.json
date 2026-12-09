@@ -1,0 +1,60 @@
+{
+  "dataset": "inD",
+  "source_sha256": "dfd6f1e7f84721078f8851ea6e09e8f21f584940330d0943ab6c6e292122bcbb",
+  "checkpoint_sha256": "a7dcc84863d48e7d403be0d5a2568b50811e4042e9425c0aea80d5027f7419f4",
+  "train_recordings": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    9,
+    10,
+    12,
+    13,
+    14,
+    16,
+    17,
+    18,
+    21,
+    22,
+    23,
+    24,
+    25,
+    27,
+    29,
+    31
+  ],
+  "train_windows": 7748,
+  "seed": 20260926,
+  "forecast_frames": [
+    0,
+    5,
+    10,
+    15,
+    20,
+    25,
+    30,
+    35,
+    38
+  ],
+  "error_observations": 4370,
+  "whole_trajectory_draws": 16,
+  "interaction_distance_m": 32.0,
+  "fit": [
+    {
+      "vehicle_group": 0,
+      "idm_observations": 63543,
+      "gap_observations": 14995,
+      "idm_mae_mps2": 0.6623246551569207,
+      "gap_balanced_error": 0.37612376170427697
+    },
+    {
+      "vehicle_group": 1,
+      "idm_observations": 3106,
+      "gap_observations": 383,
+      "idm_mae_mps2": 0.623332100564648,
+      "gap_balanced_error": 0.3596469104665826
+    }
+  ]
+}

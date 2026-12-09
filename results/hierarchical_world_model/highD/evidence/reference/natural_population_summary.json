@@ -1,0 +1,40 @@
+{
+  "summary": {
+    "takeover": {
+      "represented_scenes": 10151,
+      "represented_runs": 30453,
+      "events_with_NPCs": 9841,
+      "ADE_event_equal": {
+        "mean": 0.04314314025622898,
+        "CI95": [
+          0.04137998126135055,
+          0.04453658659049139
+        ],
+        "observations": 9841,
+        "recordings": 9
+      },
+      "collision_runs": 0,
+      "offroad_runs": 1356,
+      "admitted_events": 7
+    },
+    "tracker": {
+      "represented_scenes": 10151,
+      "represented_runs": 10151,
+      "events_with_NPCs": 9841,
+      "ADE_event_equal": {
+        "mean": 0.04303855649222583,
+        "CI95": [
+          0.04129924411594598,
+          0.044380451320053686
+        ],
+        "observations": 9841,
+        "recordings": 9
+      },
+      "collision_runs": 0,
+      "offroad_runs": 452,
+      "admitted_events": 0
+    }
+  },
+  "source_sha256": "5680d6f253abef0f4cdbae0afa5f0b49772074155344f811e6b92608ba3e2391",
+  "scope": "Reused historical full Test plus 98-scene regression; 10,053 unchanged scenes reused in original composite report. Original geometry retained; not newly rerun."
+}

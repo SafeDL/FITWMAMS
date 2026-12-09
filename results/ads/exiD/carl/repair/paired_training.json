@@ -1,0 +1,77 @@
+{
+  "model": "carl",
+  "seed": 20260926,
+  "arms": [
+    "Base",
+    "Natural-Keep-Only",
+    "Pure-Weight Tail-Repaired"
+  ],
+  "updates": 250,
+  "base_sha256": "16c5f47aa1b9aa520ff911b1456b4a055ec89c5785581f9ba006f45d3325432a",
+  "material_sha256": "67754278bd7dcbc912d9b3da236ab621fdf0d292dfdb436bde216b1922cf603a",
+  "keep_stream": "42effe63a6fb7f6b62039dbf7ef1d1a6c8bdbc04324fc90d8044d40799a6fc40",
+  "correction_stream": "e19d4f66a9d017efe264b424fcec86a2b5c89722d56f35caaafdededa334c0a5",
+  "native_manifest_sha256": "d60b3d7a2386ce733d55ef479e1fd857bc94920572ea2c9a902ccbd539417401",
+  "native_replay_windows": 256,
+  "trainable": [
+    "features_extractor.cnn.18.weight",
+    "features_extractor.cnn.18.bias",
+    "features_extractor.cnn.19.weight",
+    "features_extractor.cnn.19.bias",
+    "features_extractor.linear.0.weight",
+    "features_extractor.linear.0.bias",
+    "features_extractor.linear.1.weight",
+    "features_extractor.linear.1.bias",
+    "features_extractor.linear.3.weight",
+    "features_extractor.linear.3.bias",
+    "features_extractor.linear.4.weight",
+    "features_extractor.linear.4.bias",
+    "features_extractor.state_linear.0.weight",
+    "features_extractor.state_linear.0.bias",
+    "features_extractor.state_linear.1.weight",
+    "features_extractor.state_linear.1.bias",
+    "features_extractor.state_linear.3.weight",
+    "features_extractor.state_linear.3.bias",
+    "features_extractor.state_linear.4.weight",
+    "features_extractor.state_linear.4.bias",
+    "policy_head.0.weight",
+    "policy_head.0.bias",
+    "policy_head.1.weight",
+    "policy_head.1.bias",
+    "policy_head.3.weight",
+    "policy_head.3.bias",
+    "policy_head.4.weight",
+    "policy_head.4.bias",
+    "dist_mu.0.weight",
+    "dist_mu.0.bias",
+    "dist_sigma.0.weight",
+    "dist_sigma.0.bias"
+  ],
+  "lr": [
+    1e-05,
+    1e-06
+  ],
+  "repair_weight": 0.25,
+  "direction_weight": 0.15,
+  "targeted_revision": null,
+  "focused_class_multiplier": 1.0,
+  "teacher_kl": 0.01,
+  "retention_gradients": [
+    "native nuPlan",
+    "recorded and generated exiD"
+  ],
+  "val_monitor_ids": [
+    "exiD:recorded:03:461:5780",
+    "exiD:recorded:03:548:7040",
+    "exiD:recorded:03:576:7467",
+    "exiD:recorded:03:389:5122"
+  ],
+  "inference_shield": false,
+  "objective": "Five executed 25 Hz steps; lower verified cost at shared onset plus visible directional preference.",
+  "source_sha256": {
+    "highway_training.py": "beff1f2707c365e5d69ad6529851a6ca61f3153e68ed0db31df5dc1e044ec965",
+    "base_adaptation.py": "089c74468f9da376f6e908b48bc2571682dfa3c8573b8f3994eb810c9e2aca98",
+    "_contextlib.py": "cf7aa5b08f44974ba8c1d08cd71ef70ffd13d1c48a4931576eb235306bfa46b5",
+    "repair_objective.py": "30631564caaa2947640123d2dec9921f8d07de2957988d0fc5b0e662bfa0a392"
+  }
+}

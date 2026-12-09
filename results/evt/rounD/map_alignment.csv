@@ -1,0 +1,23 @@
+recording_id,split,motor_tracks_with_rotated_boxes,matched_full_tracks,track_frames,center_on_road_frames,whole_box_on_road_frames,windows,motor_classes
+4,train,703,700,246949,246949,230028,862,bus car trailer truck van
+6,train,758,757,262666,260493,243281,906,bus car trailer truck van
+7,train,778,773,294387,288787,261881,995,bus car trailer truck van
+9,train,709,708,265707,247129,228098,952,bus car trailer truck van
+10,train,691,687,266576,243818,222866,966,bus car trailer truck van
+11,train,547,544,195200,182755,163357,639,bus car trailer truck van
+14,train,564,563,255213,206794,178304,740,bus car trailer truck van
+15,train,237,237,87949,81513,73563,294,bus car trailer truck van
+16,train,304,302,109139,99780,91194,351,bus car trailer truck van
+17,train,676,675,276406,260445,238575,1033,bus car trailer truck van
+18,train,693,691,272424,252148,230441,988,bus car trailer truck van
+19,train,492,491,181303,169102,156832,650,bus car trailer truck van
+20,train,766,762,307822,283248,258115,1091,bus car trailer truck van
+22,train,628,628,227494,209710,191709,767,bus car trailer truck van
+23,train,456,453,159861,147832,134015,537,bus car trailer truck van
+3,val,721,719,267190,257316,240466,908,bus car trailer truck van
+12,val,514,514,204980,171274,154239,626,bus car trailer truck van
+13,val,296,294,155982,103984,94625,387,bus car trailer truck van
+2,test,404,401,169956,156365,146211,566,bus car trailer truck van
+5,test,666,661,232510,232510,216936,815,bus car trailer truck van
+8,test,610,610,229384,229384,211577,828,bus car trailer truck van
+21,test,712,711,273638,252808,230200,960,bus car trailer truck van

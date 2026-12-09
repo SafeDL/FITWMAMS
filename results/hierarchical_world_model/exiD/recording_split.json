@@ -1,0 +1,854 @@
+{
+  "counts": {
+    "test": 15,
+    "train": 64,
+    "val": 14
+  },
+  "dataset": "exiD",
+  "evt_recording_protocol_sha256": "e59b230361c293db769bd197d70d98e699597f2e79506cf713a0c7e0d49a449c",
+  "frame_rate_hz": 25,
+  "recordings": {
+    "0": {
+      "site": 0,
+      "split": "train",
+      "variant": "standard"
+    },
+    "1": {
+      "site": 0,
+      "split": "train",
+      "variant": "standard"
+    },
+    "10": {
+      "site": 0,
+      "split": "val",
+      "variant": "standard"
+    },
+    "11": {
+      "site": 0,
+      "split": "train",
+      "variant": "standard"
+    },
+    "12": {
+      "site": 0,
+      "split": "train",
+      "variant": "standard"
+    },
+    "13": {
+      "site": 0,
+      "split": "train",
+      "variant": "standard"
+    },
+    "14": {
+      "site": 0,
+      "split": "test",
+      "variant": "standard"
+    },
+    "15": {
+      "site": 0,
+      "split": "train",
+      "variant": "standard"
+    },
+    "16": {
+      "site": 0,
+      "split": "test",
+      "variant": "standard"
+    },
+    "17": {
+      "site": 0,
+      "split": "train",
+      "variant": "standard"
+    },
+    "18": {
+      "site": 0,
+      "split": "train",
+      "variant": "standard"
+    },
+    "19": {
+      "site": 1,
+      "split": "train",
+      "variant": "standard"
+    },
+    "2": {
+      "site": 0,
+      "split": "train",
+      "variant": "standard"
+    },
+    "20": {
+      "site": 1,
+      "split": "train",
+      "variant": "standard"
+    },
+    "21": {
+      "site": 1,
+      "split": "train",
+      "variant": "standard"
+    },
+    "22": {
+      "site": 1,
+      "split": "train",
+      "variant": "standard"
+    },
+    "23": {
+      "site": 1,
+      "split": "train",
+      "variant": "standard"
+    },
+    "24": {
+      "site": 1,
+      "split": "val",
+      "variant": "standard"
+    },
+    "25": {
+      "site": 1,
+      "split": "train",
+      "variant": "standard"
+    },
+    "26": {
+      "site": 1,
+      "split": "train",
+      "variant": "standard"
+    },
+    "27": {
+      "site": 1,
+      "split": "train",
+      "variant": "standard"
+    },
+    "28": {
+      "site": 1,
+      "split": "val",
+      "variant": "standard"
+    },
+    "29": {
+      "site": 1,
+      "split": "train",
+      "variant": "standard"
+    },
+    "3": {
+      "site": 0,
+      "split": "val",
+      "variant": "standard"
+    },
+    "30": {
+      "site": 1,
+      "split": "test",
+      "variant": "standard"
+    },
+    "31": {
+      "site": 1,
+      "split": "val",
+      "variant": "standard"
+    },
+    "32": {
+      "site": 1,
+      "split": "train",
+      "variant": "standard"
+    },
+    "33": {
+      "site": 1,
+      "split": "train",
+      "variant": "standard"
+    },
+    "34": {
+      "site": 1,
+      "split": "test",
+      "variant": "standard"
+    },
+    "35": {
+      "site": 1,
+      "split": "test",
+      "variant": "standard"
+    },
+    "36": {
+      "site": 1,
+      "split": "train",
+      "variant": "standard"
+    },
+    "37": {
+      "site": 1,
+      "split": "train",
+      "variant": "standard"
+    },
+    "38": {
+      "site": 1,
+      "split": "train",
+      "variant": "standard"
+    },
+    "39": {
+      "site": 2,
+      "split": "train",
+      "variant": "standard"
+    },
+    "4": {
+      "site": 0,
+      "split": "train",
+      "variant": "standard"
+    },
+    "40": {
+      "site": 2,
+      "split": "test",
+      "variant": "standard"
+    },
+    "41": {
+      "site": 2,
+      "split": "train",
+      "variant": "standard"
+    },
+    "42": {
+      "site": 2,
+      "split": "train",
+      "variant": "standard"
+    },
+    "43": {
+      "site": 2,
+      "split": "train",
+      "variant": "standard"
+    },
+    "44": {
+      "site": 2,
+      "split": "train",
+      "variant": "standard"
+    },
+    "45": {
+      "site": 2,
+      "split": "train",
+      "variant": "standard"
+    },
+    "46": {
+      "site": 2,
+      "split": "test",
+      "variant": "standard"
+    },
+    "47": {
+      "site": 2,
+      "split": "val",
+      "variant": "standard"
+    },
+    "48": {
+      "site": 2,
+      "split": "val",
+      "variant": "standard"
+    },
+    "49": {
+      "site": 2,
+      "split": "train",
+      "variant": "standard"
+    },
+    "5": {
+      "site": 0,
+      "split": "test",
+      "variant": "standard"
+    },
+    "50": {
+      "site": 2,
+      "split": "train",
+      "variant": "standard"
+    },
+    "51": {
+      "site": 2,
+      "split": "train",
+      "variant": "standard"
+    },
+    "52": {
+      "site": 2,
+      "split": "train",
+      "variant": "standard"
+    },
+    "53": {
+      "site": 3,
+      "split": "train",
+      "variant": "standard"
+    },
+    "54": {
+      "site": 3,
+      "split": "val",
+      "variant": "standard"
+    },
+    "55": {
+      "site": 3,
+      "split": "test",
+      "variant": "standard"
+    },
+    "56": {
+      "site": 3,
+      "split": "train",
+      "variant": "standard"
+    },
+    "57": {
+      "site": 3,
+      "split": "train",
+      "variant": "standard"
+    },
+    "58": {
+      "site": 3,
+      "split": "train",
+      "variant": "standard"
+    },
+    "59": {
+      "site": 3,
+      "split": "train",
+      "variant": "standard"
+    },
+    "6": {
+      "site": 0,
+      "split": "train",
+      "variant": "standard"
+    },
+    "60": {
+      "site": 3,
+      "split": "train",
+      "variant": "standard"
+    },
+    "61": {
+      "site": 4,
+      "split": "test",
+      "variant": "standard"
+    },
+    "62": {
+      "site": 4,
+      "split": "train",
+      "variant": "standard"
+    },
+    "63": {
+      "site": 4,
+      "split": "val",
+      "variant": "standard"
+    },
+    "64": {
+      "site": 4,
+      "split": "val",
+      "variant": "standard"
+    },
+    "65": {
+      "site": 4,
+      "split": "train",
+      "variant": "standard"
+    },
+    "66": {
+      "site": 4,
+      "split": "train",
+      "variant": "standard"
+    },
+    "67": {
+      "site": 4,
+      "split": "train",
+      "variant": "standard"
+    },
+    "68": {
+      "site": 4,
+      "split": "train",
+      "variant": "standard"
+    },
+    "69": {
+      "site": 4,
+      "split": "train",
+      "variant": "standard"
+    },
+    "7": {
+      "site": 0,
+      "split": "val",
+      "variant": "standard"
+    },
+    "70": {
+      "site": 4,
+      "split": "train",
+      "variant": "standard"
+    },
+    "71": {
+      "site": 4,
+      "split": "train",
+      "variant": "standard"
+    },
+    "72": {
+      "site": 4,
+      "split": "test",
+      "variant": "standard"
+    },
+    "73": {
+      "site": 5,
+      "split": "train",
+      "variant": "standard"
+    },
+    "74": {
+      "site": 5,
+      "split": "val",
+      "variant": "standard"
+    },
+    "75": {
+      "site": 5,
+      "split": "test",
+      "variant": "standard"
+    },
+    "76": {
+      "site": 5,
+      "split": "train",
+      "variant": "standard"
+    },
+    "77": {
+      "site": 5,
+      "split": "train",
+      "variant": "standard"
+    },
+    "78": {
+      "site": 6,
+      "split": "train",
+      "variant": "standard"
+    },
+    "79": {
+      "site": 6,
+      "split": "train",
+      "variant": "standard"
+    },
+    "8": {
+      "site": 0,
+      "split": "train",
+      "variant": "standard"
+    },
+    "80": {
+      "site": 6,
+      "split": "train",
+      "variant": "standard"
+    },
+    "81": {
+      "site": 6,
+      "split": "val",
+      "variant": "standard"
+    },
+    "82": {
+      "site": 6,
+      "split": "train",
+      "variant": "standard"
+    },
+    "83": {
+      "site": 6,
+      "split": "test",
+      "variant": "standard"
+    },
+    "84": {
+      "site": 6,
+      "split": "test",
+      "variant": "standard"
+    },
+    "85": {
+      "site": 6,
+      "split": "train",
+      "variant": "standard"
+    },
+    "86": {
+      "site": 6,
+      "split": "train",
+      "variant": "standard"
+    },
+    "87": {
+      "site": 6,
+      "split": "train",
+      "variant": "standard"
+    },
+    "88": {
+      "site": 6,
+      "split": "train",
+      "variant": "standard"
+    },
+    "89": {
+      "site": 6,
+      "split": "val",
+      "variant": "standard"
+    },
+    "9": {
+      "site": 0,
+      "split": "train",
+      "variant": "standard"
+    },
+    "90": {
+      "site": 6,
+      "split": "train",
+      "variant": "standard"
+    },
+    "91": {
+      "site": 6,
+      "split": "train",
+      "variant": "standard"
+    },
+    "92": {
+      "site": 6,
+      "split": "test",
+      "variant": "standard"
+    }
+  },
+  "revised_geometry": true,
+  "samples_per_window": 150,
+  "seed": 20260926,
+  "split_algorithm": "sorted recording IDs permuted per sorted site and map variant with numpy default_rng",
+  "strata": [
+    {
+      "map": {
+        "drivable_lanes": 105,
+        "excluded_lanelets_by_subtype": {
+          "emergency_lane": 39
+        },
+        "filled_internal_seam_areas_m2": [
+          1.6981854957798248e-06
+        ],
+        "lane_speed_limits_mps": [
+          27.77777777777778
+        ],
+        "lateral_edges": 116,
+        "longitudinal_edges": 96,
+        "mapped_exit_lanelets": [
+          1675,
+          1676,
+          1698,
+          1699,
+          1713,
+          1718
+        ],
+        "origin_utm32n": [
+          352146.6,
+          5651141.9
+        ],
+        "path": "/home/hp/FITWMAMS/natural_dataset/exiD/maps/lanelet2/0_cologne_butzweiler/location0.osm",
+        "right_of_way_pairs": 0,
+        "right_of_way_rules": 0,
+        "sha256": "a258512c40b75d8843c65c8a78a43f8015cf40901de7597059e6695c3f1da042",
+        "site_speed_limit_mps": 27.7778,
+        "unrestricted_lane_count": 33
+      },
+      "site": 0,
+      "test": [
+        5,
+        14,
+        16
+      ],
+      "train": [
+        0,
+        1,
+        2,
+        4,
+        6,
+        8,
+        9,
+        11,
+        12,
+        13,
+        15,
+        17,
+        18
+      ],
+      "val": [
+        3,
+        7,
+        10
+      ],
+      "variant": "standard"
+    },
+    {
+      "map": {
+        "drivable_lanes": 60,
+        "excluded_lanelets_by_subtype": {
+          "emergency_lane": 36
+        },
+        "filled_internal_seam_areas_m2": [],
+        "lane_speed_limits_mps": [
+          27.77777777777778
+        ],
+        "lateral_edges": 34,
+        "longitudinal_edges": 51,
+        "mapped_exit_lanelets": [
+          1983,
+          1985,
+          1987,
+          1988,
+          1989,
+          2000,
+          2005,
+          2078,
+          2080
+        ],
+        "origin_utm32n": [
+          351816.7,
+          5651523.4
+        ],
+        "path": "/home/hp/FITWMAMS/natural_dataset/exiD/maps/lanelet2/1_cologne_fortiib/location1.osm",
+        "right_of_way_pairs": 0,
+        "right_of_way_rules": 0,
+        "sha256": "2ff64e7a898c3b9e69a457a36b9403d01db7c2f87a6c0396d1d8d8977452ce53",
+        "site_speed_limit_mps": 27.7778,
+        "unrestricted_lane_count": 54
+      },
+      "site": 1,
+      "test": [
+        30,
+        34,
+        35
+      ],
+      "train": [
+        19,
+        20,
+        21,
+        22,
+        23,
+        25,
+        26,
+        27,
+        29,
+        32,
+        33,
+        36,
+        37,
+        38
+      ],
+      "val": [
+        24,
+        28,
+        31
+      ],
+      "variant": "standard"
+    },
+    {
+      "map": {
+        "drivable_lanes": 37,
+        "excluded_lanelets_by_subtype": {
+          "emergency_lane": 13
+        },
+        "filled_internal_seam_areas_m2": [],
+        "lane_speed_limits_mps": [],
+        "lateral_edges": 38,
+        "longitudinal_edges": 31,
+        "mapped_exit_lanelets": [
+          1484,
+          1508,
+          1509,
+          1517,
+          1518
+        ],
+        "origin_utm32n": [
+          298089.6,
+          5626462.9
+        ],
+        "path": "/home/hp/FITWMAMS/natural_dataset/exiD/maps/lanelet2/2_aachen_brand/location2.osm",
+        "right_of_way_pairs": 0,
+        "right_of_way_rules": 0,
+        "sha256": "310cbac74b49194348b8e93151d802148563e36219c7b44d71465a0ee2fb97e6",
+        "site_speed_limit_mps": null,
+        "unrestricted_lane_count": 37
+      },
+      "site": 2,
+      "test": [
+        40,
+        46
+      ],
+      "train": [
+        39,
+        41,
+        42,
+        43,
+        44,
+        45,
+        49,
+        50,
+        51,
+        52
+      ],
+      "val": [
+        47,
+        48
+      ],
+      "variant": "standard"
+    },
+    {
+      "map": {
+        "drivable_lanes": 46,
+        "excluded_lanelets_by_subtype": {
+          "emergency_lane": 19
+        },
+        "filled_internal_seam_areas_m2": [],
+        "lane_speed_limits_mps": [],
+        "lateral_edges": 46,
+        "longitudinal_edges": 40,
+        "mapped_exit_lanelets": [
+          1421,
+          1422,
+          1448,
+          1449,
+          1451
+        ],
+        "origin_utm32n": [
+          334905.3,
+          5645453.9
+        ],
+        "path": "/home/hp/FITWMAMS/natural_dataset/exiD/maps/lanelet2/3_bergheim_roemer/location3.osm",
+        "right_of_way_pairs": 0,
+        "right_of_way_rules": 0,
+        "sha256": "f798a74e309af312d9e2081b7877612381f870f203298a397e2a5ef3344f318b",
+        "site_speed_limit_mps": null,
+        "unrestricted_lane_count": 46
+      },
+      "site": 3,
+      "test": [
+        55
+      ],
+      "train": [
+        53,
+        56,
+        57,
+        58,
+        59,
+        60
+      ],
+      "val": [
+        54
+      ],
+      "variant": "standard"
+    },
+    {
+      "map": {
+        "drivable_lanes": 60,
+        "excluded_lanelets_by_subtype": {
+          "emergency_lane": 19
+        },
+        "filled_internal_seam_areas_m2": [],
+        "lane_speed_limits_mps": [
+          22.22222222222222,
+          33.333333333333336
+        ],
+        "lateral_edges": 68,
+        "longitudinal_edges": 51,
+        "mapped_exit_lanelets": [
+          1457,
+          1458,
+          1459,
+          1460,
+          1495,
+          1496,
+          1497,
+          1577
+        ],
+        "origin_utm32n": [
+          353013.5,
+          5640508.6
+        ],
+        "path": "/home/hp/FITWMAMS/natural_dataset/exiD/maps/lanelet2/4_cologne_klettenberg/location4.osm",
+        "right_of_way_pairs": 0,
+        "right_of_way_rules": 0,
+        "sha256": "8f569577c440ea079780130e197582966c3d3b2c68938a70b3f205a3567960ef",
+        "site_speed_limit_mps": 33.3333,
+        "unrestricted_lane_count": 10
+      },
+      "site": 4,
+      "test": [
+        61,
+        72
+      ],
+      "train": [
+        62,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71
+      ],
+      "val": [
+        63,
+        64
+      ],
+      "variant": "standard"
+    },
+    {
+      "map": {
+        "drivable_lanes": 37,
+        "excluded_lanelets_by_subtype": {
+          "emergency_lane": 7
+        },
+        "filled_internal_seam_areas_m2": [],
+        "lane_speed_limits_mps": [],
+        "lateral_edges": 44,
+        "longitudinal_edges": 30,
+        "mapped_exit_lanelets": [
+          1417,
+          1418,
+          1430,
+          1431,
+          1432
+        ],
+        "origin_utm32n": [
+          293790.2,
+          5632271.9
+        ],
+        "path": "/home/hp/FITWMAMS/natural_dataset/exiD/maps/lanelet2/5_aachen_laurensberg/location5.osm",
+        "right_of_way_pairs": 0,
+        "right_of_way_rules": 0,
+        "sha256": "70c459d26fe301aa3c7a75ca59a6f39423bae064208526a160216a771f555515",
+        "site_speed_limit_mps": null,
+        "unrestricted_lane_count": 37
+      },
+      "site": 5,
+      "test": [
+        75
+      ],
+      "train": [
+        73,
+        76,
+        77
+      ],
+      "val": [
+        74
+      ],
+      "variant": "standard"
+    },
+    {
+      "map": {
+        "drivable_lanes": 34,
+        "excluded_lanelets_by_subtype": {
+          "emergency_lane": 9
+        },
+        "filled_internal_seam_areas_m2": [],
+        "lane_speed_limits_mps": [],
+        "lateral_edges": 46,
+        "longitudinal_edges": 26,
+        "mapped_exit_lanelets": [
+          1443,
+          1444,
+          1445,
+          1446,
+          1470,
+          1471,
+          1472
+        ],
+        "origin_utm32n": [
+          325298.1,
+          5635819.6
+        ],
+        "path": "/home/hp/FITWMAMS/natural_dataset/exiD/maps/lanelet2/6_merzenich_rather/location6.osm",
+        "right_of_way_pairs": 0,
+        "right_of_way_rules": 0,
+        "sha256": "abd646180a74a3837f2d15103a48851c6b156932cfec187dbe118b8a0213dfe1",
+        "site_speed_limit_mps": null,
+        "unrestricted_lane_count": 34
+      },
+      "site": 6,
+      "test": [
+        83,
+        84,
+        92
+      ],
+      "train": [
+        78,
+        79,
+        80,
+        82,
+        85,
+        86,
+        87,
+        88,
+        90,
+        91
+      ],
+      "val": [
+        81,
+        89
+      ],
+      "variant": "standard"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "ads_executions": 1093,
+  "attempts": 1189,
+  "charged_prefix_s": 3488.205740491998,
+  "formal_pair_complete": false,
+  "new_simulator_or_policy_calls": 0,
+  "objective": 501.0,
+  "physical_steps": 591226,
+  "qualified_outputs": 501,
+  "resource_calls": 4259,
+  "scope": "saved input identity, execution geometry/control bounds, state admission, output deduplication, gains and hard counters; not algorithm superiority or repair efficacy",
+  "status": "passed",
+  "strict_explicit_provenance": true
+}

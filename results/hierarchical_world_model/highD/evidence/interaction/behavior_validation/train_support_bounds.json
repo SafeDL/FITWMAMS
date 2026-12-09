@@ -1,0 +1,45 @@
+{
+  "feature_quantiles": [
+    0,
+    0.005,
+    0.995,
+    1
+  ],
+  "bounds": {
+    "speed_mps": [
+      5.000010013580322,
+      5.990033149719238,
+      42.121408653259586,
+      59.95021438598633
+    ],
+    "gap_m": [
+      0.00444793701171875,
+      7.2149347305297855,
+      145.7403405761719,
+      149.99964904785156
+    ],
+    "closing_mps": [
+      -25.151578903198242,
+      -9.429567413330078,
+      8.579874496459965,
+      23.20062828063965
+    ],
+    "progress": [
+      0.0,
+      5.075305482313112e-16,
+      0.9726368188858032,
+      1.0
+    ],
+    "lateral_speed_mps": [
+      0.0,
+      0.0,
+      1.0,
+      2.609999895095825
+    ]
+  },
+  "scope": "marginal observed ranges; not joint density, human counterfactual support, or an exclusion rule",
+  "unavailable_in_train_response_cache": [
+    "neighbor topology",
+    "contiguous history length"
+  ]
+}

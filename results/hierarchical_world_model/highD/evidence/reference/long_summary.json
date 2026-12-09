@@ -1,0 +1,193 @@
+{
+  "runs": 288,
+  "expected_runs": 288,
+  "complete_runs": 288,
+  "collisions": 4,
+  "road_steps": 864000,
+  "rollout_elapsed_seconds_sum": 7446.595742087462,
+  "summary": {
+    "acceleration": {
+      "mean": 0.07215456329626631,
+      "CI95": [
+        0.059855951354996294,
+        0.08480075106632202
+      ],
+      "observations": 9,
+      "recordings": 9,
+      "feature": "acceleration",
+      "window_start_s": -10
+    },
+    "gap": {
+      "mean": 0.03215819637115732,
+      "CI95": [
+        0.0260122075127063,
+        0.03807552453408877
+      ],
+      "observations": 9,
+      "recordings": 9,
+      "feature": "gap",
+      "window_start_s": -10
+    },
+    "headway": {
+      "mean": 0.03000584266996259,
+      "CI95": [
+        0.023133555629308588,
+        0.037358221595714766
+      ],
+      "observations": 9,
+      "recordings": 9,
+      "feature": "headway",
+      "window_start_s": -10
+    },
+    "speed": {
+      "mean": 0.04660911388575198,
+      "CI95": [
+        0.03992948096032286,
+        0.05177747872031856
+      ],
+      "observations": 9,
+      "recordings": 9,
+      "feature": "speed",
+      "window_start_s": -10
+    },
+    "ttc": {
+      "mean": 0.013844620023262802,
+      "CI95": [
+        0.011159757001125365,
+        0.01654194692660035
+      ],
+      "observations": 9,
+      "recordings": 9,
+      "feature": "ttc",
+      "window_start_s": -10
+    },
+    "vehicle_s": {
+      "mean": 1149.6159722222224,
+      "CI95": [
+        870.8011979166668,
+        1528.7299479166659
+      ],
+      "observations": 9,
+      "recordings": 9
+    },
+    "vehicle_km": {
+      "mean": 32.67055209909545,
+      "CI95": [
+        25.780811447600527,
+        41.56763358273788
+      ],
+      "observations": 9,
+      "recordings": 9
+    },
+    "contact_vehicle_s": {
+      "mean": 0.03611111111111112,
+      "CI95": [
+        0.0,
+        0.10833333333333335
+      ],
+      "observations": 9,
+      "recordings": 9
+    },
+    "offroad_vehicle_s": {
+      "mean": 1.282638888888889,
+      "CI95": [
+        0.4540451388888889,
+        2.1716840277777765
+      ],
+      "observations": 9,
+      "recordings": 9
+    },
+    "mean_entry_wait_s": {
+      "mean": 0.021427155739851902,
+      "CI95": [
+        0.01485216983968518,
+        0.028552800897929543
+      ],
+      "observations": 9,
+      "recordings": 9
+    },
+    "queued_vehicle_s": {
+      "mean": 2.342638888888889,
+      "CI95": [
+        1.615875,
+        3.2277152777777776
+      ],
+      "observations": 9,
+      "recordings": 9
+    },
+    "pending": {
+      "mean": 0.10416666666666667,
+      "CI95": [
+        0.0,
+        0.2222222222222222
+      ],
+      "observations": 9,
+      "recordings": 9
+    },
+    "model_lane_changes_per_1000_vehicle_km": {
+      "mean": 53.92222746550892,
+      "CI95": [
+        38.744728036175665,
+        69.96383658592266
+      ],
+      "observations": 9,
+      "recordings": 9
+    },
+    "real_lane_changes_per_1000_vehicle_km": {
+      "mean": 200.47537041835406,
+      "CI95": [
+        167.03663974061848,
+        234.09209865040745
+      ],
+      "observations": 9,
+      "recordings": 9
+    }
+  },
+  "drift_last30_minus_first30": {
+    "acceleration": {
+      "mean": -0.0104073763123366,
+      "CI95": [
+        -0.025817620092444957,
+        0.002846629341185375
+      ],
+      "observations": 9,
+      "recordings": 9
+    },
+    "gap": {
+      "mean": -0.0023705145330132705,
+      "CI95": [
+        -0.02444491814674438,
+        0.01975496583125074
+      ],
+      "observations": 9,
+      "recordings": 9
+    },
+    "headway": {
+      "mean": -0.023126690299184943,
+      "CI95": [
+        -0.04863672116447481,
+        0.0026128546227734144
+      ],
+      "observations": 9,
+      "recordings": 9
+    },
+    "speed": {
+      "mean": -0.016850936723227766,
+      "CI95": [
+        -0.04910508532562485,
+        0.0113951535251341
+      ],
+      "observations": 9,
+      "recordings": 9
+    },
+    "ttc": {
+      "mean": -0.008314175892564767,
+      "CI95": [
+        -0.026545954218733354,
+        0.006769498687345485
+      ],
+      "observations": 9,
+      "recordings": 9
+    }
+  }
+}

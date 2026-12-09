@@ -1,0 +1,7 @@
+dataset,recording_id,slot_windows,remaining_lanelet_windows,fully_covered_by_opendrive_driving_lanes,covered_by_combined_maps_to_1cm2,combined_max_residual_below_0p05m2,opendrive_excluded_overlap_gt_0p25m2,opendrive_and_lanelet_residual_gt_1m2
+inD,4,201,50,1,1,2,42,35
+inD,7,112,7,1,1,2,4,3
+inD,11,231,78,4,4,5,72,69
+inD,19,279,52,1,1,17,11,1
+inD,26,574,186,8,9,38,115,66
+inD,30,416,191,60,62,84,78,19

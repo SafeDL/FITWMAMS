@@ -1,0 +1,54 @@
+{
+  "scene_sha256": "ca4d3afb9e24a0f31c1025f44576e0c39813d0a16f6f81f575d896772fcc8d80",
+  "reference_sha256": "071afec25f68b966dab73033ce393b170912f8beba1c1dffaa0b28de704a70df",
+  "seed": 981941895,
+  "heavy_share_calibration_sha256": "0c3687655c3e94ab9dc0de28f0115c0018ac13457f79654769ea25a67fc0a176",
+  "maneuver_calibration_sha256": null,
+  "requested_topology_and_risk_cell_draws_are_independent": true,
+  "cohorts": {
+    "tail": {
+      "topology_prior": [
+        0.03562468640240843,
+        0.05519317611640743,
+        0.20572002007024587,
+        0.16156547917711991,
+        0.17962870045158053,
+        0.3271450075263422,
+        0.035122930255895635
+      ],
+      "source_tail_given_topology": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "draws": 105280,
+      "largest_draws_per_admitted_instance": 542
+    },
+    "natural": {
+      "topology_prior": [
+        0.12976271490640962,
+        0.2027056333709739,
+        0.12681628166107045,
+        0.09722481883922496,
+        0.25159099916991345,
+        0.08003978432706904,
+        0.11185976772533858
+      ],
+      "source_tail_given_topology": [
+        0.0031120331950207467,
+        0.0038367889028259427,
+        0.017336950112041515,
+        0.022459810783785863,
+        0.009689980085010255,
+        0.045968420069139496,
+        0.0041449391629897045
+      ],
+      "draws": 20972,
+      "largest_draws_per_admitted_instance": 42
+    }
+  }
+}

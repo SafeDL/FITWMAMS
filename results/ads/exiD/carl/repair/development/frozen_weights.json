@@ -1,0 +1,246 @@
+{
+  "dataset": "exiD",
+  "weights": {
+    "Base": "16c5f47aa1b9aa520ff911b1456b4a055ec89c5785581f9ba006f45d3325432a",
+    "Natural-Keep-Only": "d296890cf2e6fd8850d8d44e3d2040071b6acc9d78d32a717d1875ce2d538df9",
+    "Pure-Weight Tail-Repaired": "7c122b6922ce24c513b6cc946d7e7df9b884863ae1e80fdae6e06890055e70fc"
+  },
+  "rationale": "\u5f00\u53d1\u957f\u5c3e\u7efc\u5408\u8fdd\u89c4\u76f8\u5bf9 Base \u7531 162 \u964d\u81f3 135\uff08\u6d88\u9664 30\u3001\u65b0\u589e 3\uff09\uff0c\u78b0\u649e\u7531 83 \u964d\u81f3 78\uff08\u6d88\u9664 6\u3001\u65b0\u589e 1\uff09\uff1b\u5e38\u89c4\u7efc\u5408\u8fdd\u89c4\u7531 37 \u964d\u81f3 34\uff08\u6d88\u9664 8\u3001\u65b0\u589e 5\uff09\uff0c\u78b0\u649e\u7531 11 \u964d\u81f3 10\uff08\u6d88\u9664 3\u3001\u65b0\u589e 2\uff09\u3002\u957f\u5c3e\u540c\u9884\u7b97\u4fdd\u6301\u81c2\u4e3a 160 \u9879\u7efc\u5408\u8fdd\u89c4\u300181 \u9879\u78b0\u649e\uff0c\u5c3e\u4fee\u5206\u522b\u964d\u81f3 135\u300178\uff1b\u76f8\u5bf9\u4fdd\u6301\u81c2\u6d88\u9664\u591a\u4e8e\u65b0\u589e\u3002\u5e38\u89c4\u5171\u540c\u5b89\u5168\u7a97\u76f8\u5bf9 Base \u8fdb\u5ea6\u589e\u52a0 0.39 m\u3001\u5747\u901f\u589e\u52a0 0.067 m/s\uff1b\u72ec\u7acb\u7559\u51fa Val \u7684 1.5 s \u5355\u8d77\u70b9 ADE \u589e\u52a0 0.0072 m\u3002\u957f\u5c3e\u51c0\u6539\u5584\u4ee5\u8d8a\u754c\u51cf\u5c11 22 \u9879\u4e3a\u4e3b\uff0c\u524d\u5411\u78b0\u649e\u51cf\u5c11 4 \u9879\u3001\u4fa7\u5411\u51cf\u5c11 1 \u9879\u3001\u540e\u5411\u6301\u5e73\uff1b0.8 s \u5185\u63a5\u89e6\u4e24\u5c42\u5747\u540c\u5bf9\u4fdd\u7559\u3002\u78b0\u649e\u4e0e\u5e38\u89c4\u6548\u679c\u5728\u5f00\u53d1\u6837\u672c\u4e0a\u4ecd\u6709\u4e0d\u786e\u5b9a\u6027\uff0c\u6309\u5b9e\u6d4b\u914d\u5bf9\u6548\u5e94\u89c4\u5212\u72ec\u7acb\u9762\u677f\u3002",
+  "pairs_per_layer": 5000,
+  "power": {
+    "selected_pairs_per_layer": null,
+    "required_power": 0.85,
+    "candidates": [
+      {
+        "n": 3000,
+        "endpoints": {
+          "tail/Base/violation": {
+            "method": "exact_multinomial_power_for_paired_discordance_bonferroni_upper",
+            "development_pairs": 448,
+            "development_eliminated": 30,
+            "development_added": 3,
+            "development_discordant_rate": 0.07366071428571429,
+            "development_reduction": 0.060267857142857144,
+            "shrinkage_factor": 0.7,
+            "discounted_reduction": 0.042187499999999996,
+            "target_pairs": 3000,
+            "alpha": 0.05,
+            "interval": "two_sided",
+            "power": 0.9999999960185461
+          },
+          "tail/Base/collision": {
+            "method": "exact_multinomial_power_for_paired_discordance_bonferroni_upper",
+            "development_pairs": 448,
+            "development_eliminated": 6,
+            "development_added": 1,
+            "development_discordant_rate": 0.015625,
+            "development_reduction": 0.011160714285714286,
+            "shrinkage_factor": 0.7,
+            "discounted_reduction": 0.0078125,
+            "target_pairs": 3000,
+            "alpha": 0.05,
+            "interval": "two_sided",
+            "power": 0.5787046199920267
+          },
+          "tail/Natural-Keep-Only/violation": {
+            "method": "exact_multinomial_power_for_paired_discordance_bonferroni_upper",
+            "development_pairs": 448,
+            "development_eliminated": 29,
+            "development_added": 4,
+            "development_discordant_rate": 0.07366071428571429,
+            "development_reduction": 0.05580357142857143,
+            "shrinkage_factor": 0.7,
+            "discounted_reduction": 0.0390625,
+            "target_pairs": 3000,
+            "alpha": 0.05,
+            "interval": "two_sided",
+            "power": 0.9999997642197733
+          },
+          "tail/Natural-Keep-Only/collision": {
+            "method": "exact_multinomial_power_for_paired_discordance_bonferroni_upper",
+            "development_pairs": 448,
+            "development_eliminated": 7,
+            "development_added": 4,
+            "development_discordant_rate": 0.024553571428571428,
+            "development_reduction": 0.006696428571428571,
+            "shrinkage_factor": 0.7,
+            "discounted_reduction": 0.0046875,
+            "target_pairs": 3000,
+            "alpha": 0.05,
+            "interval": "two_sided",
+            "power": 0.05161190247952784
+          },
+          "natural/Base/violation": {
+            "method": "exact_multinomial_power_for_paired_discordance_bonferroni_upper",
+            "development_pairs": 448,
+            "development_eliminated": 8,
+            "development_added": 5,
+            "development_discordant_rate": 0.029017857142857144,
+            "development_reduction": 0.006696428571428571,
+            "shrinkage_factor": 0.7,
+            "discounted_reduction": 0.0046875,
+            "target_pairs": 3000,
+            "alpha": 0.05,
+            "interval": "two_sided",
+            "power": 0.04005966433463961
+          }
+        }
+      },
+      {
+        "n": 4000,
+        "endpoints": {
+          "tail/Base/violation": {
+            "method": "exact_multinomial_power_for_paired_discordance_bonferroni_upper",
+            "development_pairs": 448,
+            "development_eliminated": 30,
+            "development_added": 3,
+            "development_discordant_rate": 0.07366071428571429,
+            "development_reduction": 0.060267857142857144,
+            "shrinkage_factor": 0.7,
+            "discounted_reduction": 0.042187499999999996,
+            "target_pairs": 4000,
+            "alpha": 0.05,
+            "interval": "two_sided",
+            "power": 0.9999999999996281
+          },
+          "tail/Base/collision": {
+            "method": "exact_multinomial_power_for_paired_discordance_bonferroni_upper",
+            "development_pairs": 448,
+            "development_eliminated": 6,
+            "development_added": 1,
+            "development_discordant_rate": 0.015625,
+            "development_reduction": 0.011160714285714286,
+            "shrinkage_factor": 0.7,
+            "discounted_reduction": 0.0078125,
+            "target_pairs": 4000,
+            "alpha": 0.05,
+            "interval": "two_sided",
+            "power": 0.7872511521904016
+          },
+          "tail/Natural-Keep-Only/violation": {
+            "method": "exact_multinomial_power_for_paired_discordance_bonferroni_upper",
+            "development_pairs": 448,
+            "development_eliminated": 29,
+            "development_added": 4,
+            "development_discordant_rate": 0.07366071428571429,
+            "development_reduction": 0.05580357142857143,
+            "shrinkage_factor": 0.7,
+            "discounted_reduction": 0.0390625,
+            "target_pairs": 4000,
+            "alpha": 0.05,
+            "interval": "two_sided",
+            "power": 0.999999999872813
+          },
+          "tail/Natural-Keep-Only/collision": {
+            "method": "exact_multinomial_power_for_paired_discordance_bonferroni_upper",
+            "development_pairs": 448,
+            "development_eliminated": 7,
+            "development_added": 4,
+            "development_discordant_rate": 0.024553571428571428,
+            "development_reduction": 0.006696428571428571,
+            "shrinkage_factor": 0.7,
+            "discounted_reduction": 0.0046875,
+            "target_pairs": 4000,
+            "alpha": 0.05,
+            "interval": "two_sided",
+            "power": 0.08694420955288448
+          },
+          "natural/Base/violation": {
+            "method": "exact_multinomial_power_for_paired_discordance_bonferroni_upper",
+            "development_pairs": 448,
+            "development_eliminated": 8,
+            "development_added": 5,
+            "development_discordant_rate": 0.029017857142857144,
+            "development_reduction": 0.006696428571428571,
+            "shrinkage_factor": 0.7,
+            "discounted_reduction": 0.0046875,
+            "target_pairs": 4000,
+            "alpha": 0.05,
+            "interval": "two_sided",
+            "power": 0.06613300836194366
+          }
+        }
+      },
+      {
+        "n": 5000,
+        "endpoints": {
+          "tail/Base/violation": {
+            "method": "exact_multinomial_power_for_paired_discordance_bonferroni_upper",
+            "development_pairs": 448,
+            "development_eliminated": 30,
+            "development_added": 3,
+            "development_discordant_rate": 0.07366071428571429,
+            "development_reduction": 0.060267857142857144,
+            "shrinkage_factor": 0.7,
+            "discounted_reduction": 0.042187499999999996,
+            "target_pairs": 5000,
+            "alpha": 0.05,
+            "interval": "two_sided",
+            "power": 0.9999999999999997
+          },
+          "tail/Base/collision": {
+            "method": "exact_multinomial_power_for_paired_discordance_bonferroni_upper",
+            "development_pairs": 448,
+            "development_eliminated": 6,
+            "development_added": 1,
+            "development_discordant_rate": 0.015625,
+            "development_reduction": 0.011160714285714286,
+            "shrinkage_factor": 0.7,
+            "discounted_reduction": 0.0078125,
+            "target_pairs": 5000,
+            "alpha": 0.05,
+            "interval": "two_sided",
+            "power": 0.9027086670008635
+          },
+          "tail/Natural-Keep-Only/violation": {
+            "method": "exact_multinomial_power_for_paired_discordance_bonferroni_upper",
+            "development_pairs": 448,
+            "development_eliminated": 29,
+            "development_added": 4,
+            "development_discordant_rate": 0.07366071428571429,
+            "development_reduction": 0.05580357142857143,
+            "shrinkage_factor": 0.7,
+            "discounted_reduction": 0.0390625,
+            "target_pairs": 5000,
+            "alpha": 0.05,
+            "interval": "two_sided",
+            "power": 0.9999999999999554
+          },
+          "tail/Natural-Keep-Only/collision": {
+            "method": "exact_multinomial_power_for_paired_discordance_bonferroni_upper",
+            "development_pairs": 448,
+            "development_eliminated": 7,
+            "development_added": 4,
+            "development_discordant_rate": 0.024553571428571428,
+            "development_reduction": 0.006696428571428571,
+            "shrinkage_factor": 0.7,
+            "discounted_reduction": 0.0046875,
+            "target_pairs": 5000,
+            "alpha": 0.05,
+            "interval": "two_sided",
+            "power": 0.1303612180310882
+          },
+          "natural/Base/violation": {
+            "method": "exact_multinomial_power_for_paired_discordance_bonferroni_upper",
+            "development_pairs": 448,
+            "development_eliminated": 8,
+            "development_added": 5,
+            "development_discordant_rate": 0.029017857142857144,
+            "development_reduction": 0.006696428571428571,
+            "shrinkage_factor": 0.7,
+            "discounted_reduction": 0.0046875,
+            "target_pairs": 5000,
+            "alpha": 0.05,
+            "interval": "two_sided",
+            "power": 0.09955506775142682
+          }
+        }
+      }
+    ]
+  },
+  "protocol": {
+    "world_sha256": "49904a0561ebd22ecce55da316851f9bf1fd2a8fb420c2f6367cf2855ebcb5d0"
+  },
+  "paired_sha256": "4ba188e884d9f57de54696d56713e3fc71cf35d294855f449d03665cbe4c7bde",
+  "retention_sha256": "8d21de2235c7b3250a1a7635744b01f4bd25f0021bd793c0d2eac33902fd2ab0"
+}

@@ -1,0 +1,20 @@
+{
+  "actual_outcome": "planning_intrusion",
+  "actual_source": "tail",
+  "actual_topology": "entry",
+  "case": 1,
+  "csv": "results/rounD/runs/policy_repair/offroad_repair/tail_planning_intrusion.csv",
+  "csv_sha256": "ba3aeb7278382deb7dc88a0cf884d30f2dbed61352701844031337187655ef14",
+  "ego_plan_alignment_csv": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_round/policy_repair/offroad_repair/historical_frames/tail/18df57c4ee66a17f6284362eceece957fe18b4760cf13adcfe6ae88611a5c37c.csv.gz",
+  "fallback_level": 0,
+  "frames_in_gif": 52,
+  "gif": "figures/rounD/runs/policy_repair/offroad_repair/tail_planning_intrusion.gif",
+  "gif_sha256": "05ca447c0ff1359fb097775ba0c3698e9f37f77cab585510c9e3171bb0c64728",
+  "instance_id": "18df57c4ee66a17f6284362eceece957fe18b4760cf13adcfe6ae88611a5c37c",
+  "official_terminal": "Completed",
+  "repaired_terminal": "Off-road",
+  "requested_endpoint": "offroad",
+  "requested_outcome": "planning_intrusion",
+  "requested_source": "tail",
+  "requested_topology": "entry"
+}

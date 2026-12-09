@@ -1,0 +1,8 @@
+site_id,variant,recording_id,seam_count,seam_area_m2,unexpected_geometry_delta_m2,outer_bounds_unchanged,exclusions_unchanged,exit_count,required_exit_registered
+0,standard,0,1,1.6981854957798248e-06,0.0,True,True,6,True
+1,standard,19,0,0.0,0.0,True,True,9,True
+2,standard,39,0,0.0,0.0,True,True,5,True
+3,standard,53,0,0.0,0.0,True,True,5,True
+4,standard,62,0,0.0,0.0,True,True,8,True
+5,standard,73,0,0.0,0.0,True,True,5,True
+6,standard,78,0,0.0,0.0,True,True,7,True

@@ -1,0 +1,17 @@
+ads,panel,arm,collision,offroad_only,collision_or_offroad
+diffusion_planner,tail_generated,official,128,1,129
+diffusion_planner,natural_generated,official,90,3,93
+diffusion_planner,tail_generated,baseline_subset,19,1,20
+diffusion_planner,natural_generated,baseline_subset,52,3,55
+diffusion_planner,tail_generated,full_budget_adaptive,21,1,22
+diffusion_planner,natural_generated,full_budget_adaptive,48,0,48
+diffusion_planner,tail_generated,equal_cost_adaptive,20,1,21
+diffusion_planner,natural_generated,equal_cost_adaptive,50,3,53
+carl,tail_generated,official,35,57,92
+carl,natural_generated,official,18,35,53
+carl,tail_generated,baseline_subset,18,10,28
+carl,natural_generated,baseline_subset,10,10,20
+carl,tail_generated,full_budget_adaptive,24,45,69
+carl,natural_generated,full_budget_adaptive,10,26,36
+carl,tail_generated,equal_cost_adaptive,19,27,46
+carl,natural_generated,equal_cost_adaptive,9,12,21

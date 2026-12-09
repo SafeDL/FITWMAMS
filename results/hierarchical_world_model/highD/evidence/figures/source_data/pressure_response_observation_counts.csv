@@ -1,0 +1,16 @@
+group,category,fraction,pairs,all_pairs,events
+braking,Detected,0.5555555555555556,15,27,9
+cut_in,Detected,0.0,0,21,7
+closing_cut_in,Detected,0.8888888888888888,24,27,9
+acceleration,Detected,1.0,27,27,9
+corridor_release,Detected,0.2222222222222222,6,27,9
+braking,No change observed,0.4444444444444444,12,27,9
+cut_in,No change observed,1.0,21,21,7
+closing_cut_in,No change observed,0.1111111111111111,3,27,9
+acceleration,No change observed,0.0,0,27,9
+corridor_release,No change observed,0.1111111111111111,3,27,9
+braking,Contact-limited,0.0,0,27,9
+cut_in,Contact-limited,0.0,0,21,7
+closing_cut_in,Contact-limited,0.0,0,27,9
+acceleration,Contact-limited,0.0,0,27,9
+corridor_release,Contact-limited,0.6666666666666665,18,27,9

@@ -1,0 +1,14 @@
+{
+  "script_sha256": "33b338fcc2d9ee21621c267b4be6c5d5e5548bff3bb05af39ff2b79c99f44dfb",
+  "numerical_postprocessing": "Duplicate natural row/seed counted once; response excludes contact and requires three consecutive precontact frames.",
+  "trace_sha256": {
+    "tracker_20261015.npz": "07789db766d3a6e1f8e81bd70a64a2cab50e7fe3fa1e29550f202055039cd2e0",
+    "takeover_20261015.npz": "6d5c80fba225500dee0f7e3b807c22c56c11338ca683c63d97df25e7ab6af984",
+    "takeover_20261016.npz": "d84b4afea37e16d748e421787e2bbdc2d7acae207d46a9d36449fd4ec79f9fc5",
+    "takeover_20261017.npz": "f32885ecb5c604c156c8427c099165141508427b5089a820eb2bc89876072629",
+    "autonomous_20261015.npz": "23ef3f05e6bd0f1c08918f46e6d2183d75067348914082400d8a0f26363c609d",
+    "autonomous_20261016.npz": "b396cb0d676bda4157e502431447b37fccacf5f9820e553def9e1fe8524c813c",
+    "autonomous_20261017.npz": "00f11fa3e09e4c7f8aff206e4d97da23bbc34d2d28f1903e95cbdf44bb4a47b0"
+  },
+  "original_execution_protocol_sha256": "01df3f59aaef82c2a6f4c199024e6c6acbae1c168cb896dcf57b89c2e91aca30"
+}

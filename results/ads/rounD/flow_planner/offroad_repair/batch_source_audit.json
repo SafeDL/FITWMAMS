@@ -1,0 +1,51 @@
+{
+  "batches_sha256": "4ab8116ece9b5d04e7e38e6910a6c0fa5d908e4c4ca0970b77ccb4b889e6ea07",
+  "distinct_instances": 762,
+  "generated_positions_by_role_and_source": {
+    "correction": {
+      "natural": 656,
+      "tail": 944
+    },
+    "critical": {
+      "natural": 600
+    },
+    "free_flow": {
+      "natural": 1200
+    },
+    "offroad": {
+      "natural": 123,
+      "tail": 277
+    },
+    "retention": {
+      "natural": 300,
+      "tail": 300
+    }
+  },
+  "historical_panel_git_blob": "023d0c7e5d55b0d9fd969a91f70d519e74a6b631",
+  "historical_panel_sha256": "94da2abe789a8fce445f175f239e30b08ec204abf5c4bd694001bdf72647550b",
+  "historical_training_identities_sha256": "f7de5fabf1fdac8f87b40f95cc995ca38cb794ed99dfe61900cee4aa2aa0c773",
+  "materials_sha256": "fd180b876076d4086d8cfbcbbf6665d3922d820969a31c219bb19fa9cd55642e",
+  "native": {
+    "distinct_scenes": 1148,
+    "held_windows": 2979,
+    "session_log_token_overlap": 0,
+    "source": "nuPlan/train_replay",
+    "used_training_units": {
+      "log": 430,
+      "session": 430,
+      "token": 1148
+    }
+  },
+  "native_manifest_sha256": "85b81161632c51925ba45e9358e095e7e51412378d67aed204bb67084cac68f8",
+  "native_positions": 1200,
+  "raw_round_observation_positions": 0,
+  "root_physical_external_overlaps": {
+    "external": 0,
+    "physical": 0,
+    "root": 0
+  },
+  "shared_replacements": 0,
+  "stored_rows": 2567,
+  "unverifiable_positions": 0,
+  "updates": 200
+}

@@ -1,0 +1,61 @@
+{
+  "fixed_released_prior_samples": {
+    "attempted": 2964,
+    "valid_after_projection": 2963,
+    "invalid_returned": 0,
+    "rejected": 1,
+    "valid_return_fraction_per_attempt": 0.9996626180836707,
+    "scope": "Deterministic initial-state repair audit of released draws; not a new generation experiment"
+  },
+  "fit": {
+    "target_tail_events": 2964,
+    "c0_mean_ks": 0.0596486880952707,
+    "knot_mean_ks": 0.09621642499676157,
+    "scope": "Goodness of fit to the all-tail training population, not recording holdout"
+  },
+  "released_population_ranking_audit": {
+    "events": 96055,
+    "selected_events": 2964,
+    "POT_tail_equals_same_risk_top_k": true,
+    "peak_and_exposure_top_k_intersection": 2655,
+    "peak_and_exposure_replaced_events": 309
+  },
+  "qualified_generation": {
+    "natural_generated": {
+      "accepted_input_manifest_sha256": "7bb66b92e149e2ba507fb3fc32a104239912d50fd283a4a48081fd83de1c9448",
+      "all_draw_indices_accounted_exactly_once": true,
+      "attempted_prior_draws": 5480,
+      "generation_ledger_sha256": "29092088d670f232bb88e3a23ffad24f29dfbfb2e2551bf560ab682d75372bf9",
+      "qualified_inputs": 5000,
+      "rejected_draws": 480,
+      "rejection_reason_counts_nonexclusive": {
+        "nominal_tracking_npc_overlap": 48,
+        "nominal_tracking_offroad": 8,
+        "reference_acceleration": 4,
+        "reference_offroad": 419,
+        "vehicle footprint cannot fit the generated road": 1
+      }
+    },
+    "tail_generated": {
+      "accepted_input_manifest_sha256": "89285a1354c6c92ff66bf90bdd9f49ce3b2a9942eb3601b711975282632ad54b",
+      "all_draw_indices_accounted_exactly_once": true,
+      "attempted_prior_draws": 6333,
+      "generation_ledger_sha256": "dbb6a5040e0f9f8642116936e3525ad22975ba3b832bfb8801b3be942a723248",
+      "qualified_inputs": 5000,
+      "rejected_draws": 1333,
+      "rejection_reason_counts_nonexclusive": {
+        "nominal_tracking_npc_overlap": 210,
+        "nominal_tracking_offroad": 22,
+        "reference_acceleration": 3,
+        "reference_offroad": 1101
+      }
+    }
+  },
+  "source_files": [
+    "results/ads/highD/validation/whole_traffic.json",
+    "results/ads/highD/validation/road_geometry/road_projection.json",
+    "results/normalizing_flow/highD/reports/evaluation_summary.json",
+    "results/evt/highD/evt_summary.json",
+    "results/evt/highD/natural_segments.csv"
+  ]
+}

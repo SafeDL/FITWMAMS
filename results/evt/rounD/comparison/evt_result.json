@@ -1,0 +1,31 @@
+{
+  "status": "fail",
+  "failed_primary_contrasts": [
+    {
+      "scope": "population",
+      "maneuver": "all",
+      "control": "distance",
+      "endpoint": "sustained_close",
+      "hit_difference": -582
+    },
+    {
+      "scope": "heldout",
+      "maneuver": "all",
+      "control": "distance",
+      "endpoint": "sustained_close",
+      "hit_difference": -107
+    },
+    {
+      "scope": "heldout",
+      "maneuver": "entry",
+      "control": "peak",
+      "endpoint": "oblique_close",
+      "hit_difference": -1
+    }
+  ],
+  "calibration_mae_pp": 0.28978226569895865,
+  "source_tail": 1663,
+  "retained_tail": 1321,
+  "lost_tail": 342,
+  "tail_retention_rate": 0.7943475646422129
+}

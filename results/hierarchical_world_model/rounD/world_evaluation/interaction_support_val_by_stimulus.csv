@@ -1,0 +1,13 @@
+arm,stimulus,windows,collisions,handovers
+always_reference,circulating_brake,530,33,0
+always_reference,entry_acceleration,258,12,0
+always_reference,spatial_negative,619,11,0
+direct_contact,circulating_brake,530,2,339
+direct_contact,entry_acceleration,258,15,15
+direct_contact,spatial_negative,619,9,6
+paired_response,circulating_brake,530,1,407
+paired_response,entry_acceleration,258,15,17
+paired_response,spatial_negative,619,12,32
+role_support,circulating_brake,530,8,239
+role_support,entry_acceleration,258,15,13
+role_support,spatial_negative,619,10,6

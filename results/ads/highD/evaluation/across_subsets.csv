@@ -1,0 +1,13 @@
+ads,panel,reference,metric,n,subsets,lower_count_subsets,upper_below_zero_subsets,largest_one_sided95_upper_pp,reference_events,eliminated_by_all,added_by_all
+diffusion_planner,tail_generated,official,collision_or_offroad,5000,3,3,3,-1.61468625,129,107,1
+diffusion_planner,tail_generated,official,collision,5000,3,3,3,-1.61468625,128,107,1
+diffusion_planner,tail_generated,official,offroad,5000,3,0,0,0.07375038011,1,0,0
+diffusion_planner,natural_generated,official,collision_or_offroad,5000,3,3,3,-0.2858991436,93,44,6
+diffusion_planner,natural_generated,official,collision,5000,3,3,3,-0.2858991436,90,44,6
+diffusion_planner,natural_generated,official,offroad,5000,3,1,0,0.07375038011,3,0,0
+carl,tail_generated,official,collision_or_offroad,5000,3,3,2,0.01511042006,92,35,1
+carl,tail_generated,official,collision,5000,3,3,2,0.09692346811,35,14,1
+carl,tail_generated,official,offroad,5000,3,3,2,0.1467122066,57,23,1
+carl,natural_generated,official,collision_or_offroad,5000,3,3,3,-0.01954046897,53,20,1
+carl,natural_generated,official,collision,5000,3,3,1,0.02904247942,18,6,0
+carl,natural_generated,official,offroad,5000,3,3,2,0.09300319359,35,14,1

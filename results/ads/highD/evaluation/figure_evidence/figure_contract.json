@@ -1,0 +1,439 @@
+{
+  "purpose": "Method Chain 3 static 300 dpi publication figures from frozen search and independent repair evidence.",
+  "pdf_generated": false,
+  "new_training_or_world_executions": 0,
+  "export_contract": "300 dpi PNG only; genuine Times New Roman, blue-orange academic palette, external captions and source tables.",
+  "plotting_source": "ads/comparison/highD/plot_search_and_repair.py",
+  "fonts": {
+    "regular": {
+      "family": "Times New Roman",
+      "sha256": "4e98adeff8ccc8ef4e3ece8d4547e288ff85fdc9c7ca711a4599c234874bbe86"
+    },
+    "bold": {
+      "family": "Times New Roman",
+      "sha256": "4357b63cef20c01661a53c5dae70ffd20cb4765503aaed6d38b17a57c5a90bff"
+    },
+    "italic": {
+      "family": "Times New Roman",
+      "sha256": "c25ae529b4cecdbca148b6ccb862ee0abad770af8b1fd29c8dba619d1b8da78a"
+    }
+  },
+  "inputs_sha256": {
+    "results/ads/highD/diffusion_planner/search/comparison/report.json": "aead5b795b5e529d93eed1ddfd3b62d20128a02db8c435186bc1e25f3a11cea7",
+    "results/ads/highD/carl/search/comparison/report.json": "478eca86bae668863dac43a8e090d510132258825cd2f7ff8e9d3b91ec94717f",
+    "results/ads/highD/diffusion_planner/search/comparison/trajectory_geometry.json": "9ede55b575e6ea8c719c39b38a0c6fa3204a84a811a4f67f2955f4461b6fc263",
+    "results/ads/highD/carl/search/comparison/trajectory_geometry.json": "a1be0db55e92d5961da9960149a73f8ff769fd4c60470a32a73037851a209495",
+    "results/ads/highD/carl/repair/cost_matched_search/carl/comparison/behavior_coverage.csv": "3a1a1fddc1083aecdad2f723c0a29f58a7797329d7e2d8bb32a53b3cbcf16f72",
+    "results/ads/highD/evaluation/paired_effects.csv": "99ee7f2021ad96ead64531284df400320f9b7bd53a5544d69a88c5dc25fb1631"
+  },
+  "figures": {
+    "equal_cost_failure_search": {
+      "path": "figures/ads/highD/equal_cost_failure_search.png",
+      "sha256": "1c0097c3fa329ca3881cd0d38d7c999c3df30629ffbdce645dbf088498321b1a",
+      "width_inches": 7.2,
+      "height_inches": 4.35,
+      "pixels": [
+        2160,
+        1305
+      ],
+      "dpi": 300,
+      "audits": {
+        "text": 0,
+        "collisions": 0
+      },
+      "alignment_verdict": "PASS",
+      "quality": {
+        "alignment": {
+          "schema_version": 1,
+          "applicable": true,
+          "auditable": true,
+          "verdict": "PASS",
+          "backend": "python-matplotlib",
+          "summary": {
+            "fail": 0,
+            "warn": 0,
+            "comparisons": 4,
+            "exemptions": 0
+          },
+          "tolerances": {
+            "alignment_pt": 1.5,
+            "gutter_pt": 1.5
+          },
+          "layout": {
+            "schema_version": 1,
+            "backend": "python-matplotlib",
+            "figure": {
+              "width_pt": 518.4,
+              "height_pt": 313.2
+            },
+            "panels": [
+              {
+                "id": "a",
+                "bbox_pt": [
+                  49.248,
+                  183.85818749999999,
+                  239.328,
+                  275.616
+                ],
+                "grid_id": "matplotlib-grid-1",
+                "row_start": 0,
+                "row_stop": 1,
+                "col_start": 0,
+                "col_stop": 1,
+                "panel_label": "a",
+                "panel_label_anchor_pt": [
+                  20.247999999999994,
+                  281.61600000000004
+                ]
+              },
+              {
+                "id": "b",
+                "bbox_pt": [
+                  315.36,
+                  183.85818749999999,
+                  505.44,
+                  275.616
+                ],
+                "grid_id": "matplotlib-grid-1",
+                "row_start": 0,
+                "row_stop": 1,
+                "col_start": 1,
+                "col_stop": 2,
+                "panel_label": "b",
+                "panel_label_anchor_pt": [
+                  286.36000000000007,
+                  281.61600000000004
+                ]
+              },
+              {
+                "id": "c",
+                "bbox_pt": [
+                  49.248,
+                  40.716,
+                  239.328,
+                  132.4738125
+                ],
+                "grid_id": "matplotlib-grid-1",
+                "row_start": 1,
+                "row_stop": 2,
+                "col_start": 0,
+                "col_stop": 1,
+                "panel_label": "c",
+                "panel_label_anchor_pt": [
+                  20.247999999999994,
+                  138.47381249999998
+                ]
+              },
+              {
+                "id": "d",
+                "bbox_pt": [
+                  315.36,
+                  40.716,
+                  505.44,
+                  132.4738125
+                ],
+                "grid_id": "matplotlib-grid-1",
+                "row_start": 1,
+                "row_stop": 2,
+                "col_start": 1,
+                "col_stop": 2,
+                "panel_label": "d",
+                "panel_label_anchor_pt": [
+                  286.36000000000007,
+                  138.47381249999998
+                ]
+              }
+            ],
+            "row_groups": [
+              {
+                "id": "inferred-row-1",
+                "panels": [
+                  "a",
+                  "b"
+                ]
+              },
+              {
+                "id": "inferred-row-2",
+                "panels": [
+                  "c",
+                  "d"
+                ]
+              }
+            ],
+            "column_groups": [
+              {
+                "id": "inferred-column-1",
+                "panels": [
+                  "a",
+                  "c"
+                ]
+              },
+              {
+                "id": "inferred-column-2",
+                "panels": [
+                  "b",
+                  "d"
+                ]
+              }
+            ],
+            "boundary_groups": [],
+            "exemptions": []
+          },
+          "findings": []
+        },
+        "render": {
+          "fonts": {
+            "families": [
+              "TimesNewRomanPS-BoldMT",
+              "TimesNewRomanPSMT"
+            ],
+            "all_times_new_roman": true
+          },
+          "text": {
+            "pdf": "/tmp/figure_geometry_1f80q3n1/geometry.pdf",
+            "auditable": true,
+            "minimum_required_pt": 5.0,
+            "minimum_found_pt": 7.5,
+            "text_run_count": 17,
+            "below_minimum_count": 0,
+            "below_minimum": [],
+            "warnings": []
+          },
+          "collisions": {
+            "pdf": "/tmp/figure_geometry_1f80q3n1/geometry.pdf",
+            "auditable": true,
+            "verdict": "PASS",
+            "page_count": 1,
+            "visible_text_box_count": 53,
+            "text_trace_count": 53,
+            "stroke_path_count": 85,
+            "filled_region_count": 80,
+            "image_region_count": 0,
+            "summary": {
+              "fail": 0,
+              "warn": 0,
+              "contained_fill_overlays": 0,
+              "contained_image_overlays": 0
+            },
+            "thresholds": {
+              "text_inset_pt": 0.6,
+              "min_overlap_ratio": 0.05,
+              "clipping_tolerance_pt": 0.5
+            },
+            "findings": []
+          },
+          "return_codes": {
+            "text": 0,
+            "collisions": 0
+          }
+        }
+      }
+    },
+    "independent_safety_repair": {
+      "path": "figures/ads/highD/independent_safety_repair.png",
+      "sha256": "db7490ef705004f34f3df1f37e3e3b4cf5d39bec877c4218cd55de62c3c3d962",
+      "width_inches": 7.2,
+      "height_inches": 4.65,
+      "pixels": [
+        2160,
+        1395
+      ],
+      "dpi": 300,
+      "audits": {
+        "text": 0,
+        "collisions": 0
+      },
+      "alignment_verdict": "PASS",
+      "quality": {
+        "alignment": {
+          "schema_version": 1,
+          "applicable": true,
+          "auditable": true,
+          "verdict": "PASS",
+          "backend": "python-matplotlib",
+          "summary": {
+            "fail": 0,
+            "warn": 0,
+            "comparisons": 4,
+            "exemptions": 0
+          },
+          "tolerances": {
+            "alignment_pt": 1.5,
+            "gutter_pt": 1.5
+          },
+          "layout": {
+            "schema_version": 1,
+            "backend": "python-matplotlib",
+            "figure": {
+              "width_pt": 518.4,
+              "height_pt": 334.8
+            },
+            "panels": [
+              {
+                "id": "a",
+                "bbox_pt": [
+                  59.616,
+                  186.70331249999998,
+                  242.33075409836064,
+                  279.558
+                ],
+                "grid_id": "matplotlib-grid-1",
+                "row_start": 0,
+                "row_stop": 1,
+                "col_start": 0,
+                "col_stop": 1,
+                "panel_label": "a",
+                "panel_label_anchor_pt": [
+                  30.616,
+                  285.558
+                ]
+              },
+              {
+                "id": "b",
+                "bbox_pt": [
+                  322.72524590163937,
+                  186.70331249999998,
+                  505.44,
+                  279.558
+                ],
+                "grid_id": "matplotlib-grid-1",
+                "row_start": 0,
+                "row_stop": 1,
+                "col_start": 1,
+                "col_stop": 2,
+                "panel_label": "b",
+                "panel_label_anchor_pt": [
+                  293.72524590163937,
+                  285.558
+                ]
+              },
+              {
+                "id": "c",
+                "bbox_pt": [
+                  59.616,
+                  41.85,
+                  242.33075409836064,
+                  134.70468749999998
+                ],
+                "grid_id": "matplotlib-grid-1",
+                "row_start": 1,
+                "row_stop": 2,
+                "col_start": 0,
+                "col_stop": 1,
+                "panel_label": "c",
+                "panel_label_anchor_pt": [
+                  30.616,
+                  140.70468749999998
+                ]
+              },
+              {
+                "id": "d",
+                "bbox_pt": [
+                  322.72524590163937,
+                  41.85,
+                  505.44,
+                  134.70468749999998
+                ],
+                "grid_id": "matplotlib-grid-1",
+                "row_start": 1,
+                "row_stop": 2,
+                "col_start": 1,
+                "col_stop": 2,
+                "panel_label": "d",
+                "panel_label_anchor_pt": [
+                  293.72524590163937,
+                  140.70468749999998
+                ]
+              }
+            ],
+            "row_groups": [
+              {
+                "id": "inferred-row-1",
+                "panels": [
+                  "a",
+                  "b"
+                ]
+              },
+              {
+                "id": "inferred-row-2",
+                "panels": [
+                  "c",
+                  "d"
+                ]
+              }
+            ],
+            "column_groups": [
+              {
+                "id": "inferred-column-1",
+                "panels": [
+                  "a",
+                  "c"
+                ]
+              },
+              {
+                "id": "inferred-column-2",
+                "panels": [
+                  "b",
+                  "d"
+                ]
+              }
+            ],
+            "boundary_groups": [],
+            "exemptions": []
+          },
+          "findings": []
+        },
+        "render": {
+          "fonts": {
+            "families": [
+              "TimesNewRomanPS-BoldMT",
+              "TimesNewRomanPSMT"
+            ],
+            "all_times_new_roman": true
+          },
+          "text": {
+            "pdf": "/tmp/figure_geometry_8qmeevyh/geometry.pdf",
+            "auditable": true,
+            "minimum_required_pt": 5.0,
+            "minimum_found_pt": 7.5,
+            "text_run_count": 15,
+            "below_minimum_count": 0,
+            "below_minimum": [],
+            "warnings": []
+          },
+          "collisions": {
+            "pdf": "/tmp/figure_geometry_8qmeevyh/geometry.pdf",
+            "auditable": true,
+            "verdict": "PASS",
+            "page_count": 1,
+            "visible_text_box_count": 55,
+            "text_trace_count": 55,
+            "stroke_path_count": 78,
+            "filled_region_count": 102,
+            "image_region_count": 0,
+            "summary": {
+              "fail": 0,
+              "warn": 0,
+              "contained_fill_overlays": 0,
+              "contained_image_overlays": 0
+            },
+            "thresholds": {
+              "text_inset_pt": 0.6,
+              "min_overlap_ratio": 0.05,
+              "clipping_tolerance_pt": 0.5
+            },
+            "findings": []
+          },
+          "return_codes": {
+            "text": 0,
+            "collisions": 0
+          }
+        }
+      }
+    }
+  },
+  "captions": {
+    "equal_cost_failure_search": "Equal-cost dangerous scenario discovery and trajectory coverage across heterogeneous ADS policies. (a,b) Deduplicated qualified failure counts at the common complete-activity cost endpoint across three paired technical repetitions and their mean for Diffusion Planner (484.33 to 704.67, +45.49%) and CaRL (298.33 to 448.00, +50.17%). (c) Pre-contact trajectory geometric coverage representatives across five distance radii (0.25 to 4.0 m) for Diffusion Planner; markers denote repetition means and vertical bars span the three technical repetitions (adaptive exceeds uniform in all 15 comparisons; 1.0 m mean 134.00 to 244.33, +82.34%). (d) Maximum single-root output concentration in CaRL equal-cost search after introducing terminal unfailed-root exploration slots and root-cell logarithmic saturation decay, reducing single-root lock-in from 47.63%/100.00%/95.27% (mean 80.97%) to 25.59%/22.37%/30.24% (mean 26.07%) while increasing rule-recognized behavior-context combinations by +84.51% (23.67 to 43.67).",
+    "independent_safety_repair": "Independent closed-loop safety repair and routine retention across two heterogeneous ADS architectures and three mutually disjoint training subsets (80,000 paired simulations in total; N = 5,000 sealed long-tail instances and N = 5,000 sealed routine instances per ADS). (a,b) Instance counts of ego collision (solid bars) and non-collision off-road violation (light upper segments) for Official versus the three disjoint subset models (S1: baseline_subset, S2: full_budget_adaptive, S3: equal_cost_adaptive) in Diffusion Planner and CaRL. All six repaired models reduce both total violations and collisions on both independent panels relative to Official. (c,d) Paired rate differences (repaired minus official, percentage points) for combined violations (collision or off-road) and collisions in long-tail (orange) and routine (blue) windows. Exact marginal binomial Bonferroni two-sided 95% intervals are reported in the source table."
+  }
+}

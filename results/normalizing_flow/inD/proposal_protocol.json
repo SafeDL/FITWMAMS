@@ -1,0 +1,32 @@
+{
+  "dataset": "inD",
+  "seed": 20260926,
+  "proposals_per_population": 2048,
+  "device": "cuda",
+  "source_manifest_sha256": "1041ab415b5ad4133a20346dcaeda352347626e86ede34c4a04c25318fd84b96",
+  "populations": {
+    "tail": {
+      "checkpoint_sha256": "7556f30cc2128372aac001793734e04bc5ce82798e4cd50c5bcae31f9423908a",
+      "source_windows": 750,
+      "source_legal_windows": 705,
+      "legal_draws": 1540,
+      "fixed_c0_anchors": 20
+    },
+    "natural": {
+      "checkpoint_sha256": "f8401f9df3351cef41f6e0e8b326d028136d0fd2fcb7e5094b5ea6c2529215b5",
+      "source_windows": 10089,
+      "source_legal_windows": 9923,
+      "legal_draws": 1785,
+      "fixed_c0_anchors": 20
+    }
+  },
+  "allocation": "multinomial using the fitting population's map-stratum shares",
+  "conditioning": "population and map stratum",
+  "comparison": "projected legal C0 and soft-plan K, before Diffusion or physics screening",
+  "risk": "represented source risk on observed slots and PCHIP soft-plan risk on drawn slots",
+  "fixed_c0": {
+    "anchors_per_stratum": 4,
+    "draws_per_anchor": 32,
+    "spread": "pairwise RMS of the Frenet soft plans with the same projected C0, routes, activity and size"
+  }
+}

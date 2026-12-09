@@ -1,0 +1,248 @@
+{
+  "dataset": "inD",
+  "control": {
+    "position_gain": 2.0,
+    "speed_gain": 3.5,
+    "lookahead_s": 0.3,
+    "accel_limit": 4.0,
+    "brake_limit": 7.0,
+    "steering_limit": 0.68,
+    "boundary_horizon_s": 0.58
+  },
+  "strata": {
+    "tail": [
+      {
+        "topology": 0,
+        "observed_counts": [
+          21,
+          12,
+          13
+        ],
+        "pilot_counts": [
+          14,
+          28,
+          22
+        ],
+        "target_probability": [
+          0.4608038201352964,
+          0.26007617531692345,
+          0.27912000454778013
+        ],
+        "acceptance": [
+          1.0,
+          0.287149220200761,
+          0.3903555665213697
+        ]
+      },
+      {
+        "topology": 1,
+        "observed_counts": [
+          20,
+          7,
+          9
+        ],
+        "pilot_counts": [
+          20,
+          23,
+          21
+        ],
+        "target_probability": [
+          0.5533176201699879,
+          0.19855724591100637,
+          0.24812513391900579
+        ],
+        "acceptance": [
+          1.0,
+          0.31303812869223235,
+          0.4275743648704225
+        ]
+      },
+      {
+        "topology": 2,
+        "observed_counts": [
+          6,
+          1,
+          1
+        ],
+        "pilot_counts": [
+          24,
+          24,
+          16
+        ],
+        "target_probability": [
+          0.6890351987845024,
+          0.15852114459356798,
+          0.1524436566219296
+        ],
+        "acceptance": [
+          1.0,
+          0.23006247703050348,
+          0.3285111311572172
+        ]
+      },
+      {
+        "topology": 3,
+        "observed_counts": [
+          10,
+          7,
+          1
+        ],
+        "pilot_counts": [
+          20,
+          26,
+          18
+        ],
+        "target_probability": [
+          0.5513993898395013,
+          0.36874917097758325,
+          0.07985143918291551
+        ],
+        "acceptance": [
+          1.0,
+          0.5173360687360714,
+          0.1604717539285737
+        ]
+      },
+      {
+        "topology": 4,
+        "observed_counts": [
+          37,
+          17,
+          16
+        ],
+        "pilot_counts": [
+          29,
+          22,
+          13
+        ],
+        "target_probability": [
+          0.5284847559812264,
+          0.24306483000725,
+          0.22845041401152366
+        ],
+        "acceptance": [
+          1.0,
+          0.603016446048937,
+          0.9445995453937692
+        ]
+      }
+    ],
+    "natural": [
+      {
+        "topology": 0,
+        "observed_counts": [
+          83,
+          24
+        ],
+        "pilot_counts": [
+          56,
+          8
+        ],
+        "target_probability": [
+          0.776992010364932,
+          0.22300798963506802
+        ],
+        "acceptance": [
+          0.5241632980079391,
+          1.0
+        ]
+      },
+      {
+        "topology": 1,
+        "observed_counts": [
+          87,
+          25
+        ],
+        "pilot_counts": [
+          55,
+          9
+        ],
+        "target_probability": [
+          0.7779923577403697,
+          0.22200764225963027
+        ],
+        "acceptance": [
+          0.5998435985410913,
+          1.0
+        ]
+      },
+      {
+        "topology": 2,
+        "observed_counts": [
+          94,
+          18
+        ],
+        "pilot_counts": [
+          61,
+          3
+        ],
+        "target_probability": [
+          0.8388619229577611,
+          0.16113807704223895
+        ],
+        "acceptance": [
+          0.2962683328044587,
+          1.0
+        ]
+      },
+      {
+        "topology": 3,
+        "observed_counts": [
+          15,
+          1
+        ],
+        "pilot_counts": [
+          60,
+          4
+        ],
+        "target_probability": [
+          0.9194274284285536,
+          0.08057257157144643
+        ],
+        "acceptance": [
+          0.8487648186498601,
+          1.0
+        ]
+      },
+      {
+        "topology": 4,
+        "observed_counts": [
+          67,
+          6
+        ],
+        "pilot_counts": [
+          57,
+          7
+        ],
+        "target_probability": [
+          0.9140673834229279,
+          0.08593261657707214
+        ],
+        "acceptance": [
+          1.0,
+          0.7207529106046877
+        ]
+      }
+    ]
+  },
+  "input_sha256": {
+    "results/inD/runs/traffic_world_v2/qualification/background_pilot/observed_background_support.csv": "e0bde4c2019d60e697d48c012a6da39de640103aee451acf80c8c65e5efdb67e",
+    "results/inD/runs/traffic_world_v2/qualification/vehicle_mix_pilot/tail.json": "f20586b90771589b3dee5b580e0421cdcc8c5aa966ba60bf28cfb4b9b09ae87b",
+    "results/inD/runs/traffic_world_v2/qualification/vehicle_mix_pilot/tail_instances.json": "4609031ba9a74b3c60a2d162157846dd75c2259412336e0fa86766184d0693c2",
+    "results/inD/runs/traffic_world_v2/qualification/vehicle_mix_pilot/tail_references.npz": "27c830126bd7cd5df828c3ac281b28d40dfb366b8ad7f2559d2eec0840ad7791",
+    "results/inD/runs/traffic_world_v2/qualification/vehicle_mix_pilot/natural.json": "fe66d2647fa2770d8fe4164762ae1a9f61a349f948bffcdc3f7899356443839e",
+    "results/inD/runs/traffic_world_v2/qualification/vehicle_mix_pilot/natural_instances.json": "5fd2ee5ddf44b95243e2167027a5072ce72609cc3908137f5d933677d9c1e182",
+    "results/inD/runs/traffic_world_v2/qualification/vehicle_mix_pilot/natural_references.npz": "75932e374f2e5ee22a9828b21ba470b6375df87a490a6b514c5bd9e3ef9547b2"
+  },
+  "categories": {
+    "tail": [
+      "other",
+      "starts_from_stop",
+      "slows_to_stop"
+    ],
+    "natural": [
+      "other",
+      "left_turn"
+    ]
+  }
+}

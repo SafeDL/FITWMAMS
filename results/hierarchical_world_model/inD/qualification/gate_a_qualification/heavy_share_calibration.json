@@ -1,0 +1,71 @@
+{
+  "dataset": "inD",
+  "strata": [
+    {
+      "topology": 0,
+      "observed_windows": 46,
+      "pilot_windows": 64,
+      "observed_heavy_share": 0.010351966873706,
+      "target_heavy_share": 0.010745542197617407,
+      "pilot_heavy_share": 0.00390625,
+      "slope": 4.160392212432868,
+      "max_log_weight": 1.040098053108217
+    },
+    {
+      "topology": 1,
+      "observed_windows": 36,
+      "pilot_windows": 64,
+      "observed_heavy_share": 0.009523809523809523,
+      "target_heavy_share": 0.0100820060089723,
+      "pilot_heavy_share": 0.00390625,
+      "slope": 3.894359219254841,
+      "max_log_weight": 0.9735898048137103
+    },
+    {
+      "topology": 2,
+      "observed_windows": 8,
+      "pilot_windows": 64,
+      "observed_heavy_share": 0.025,
+      "target_heavy_share": 0.0227582810447979,
+      "pilot_heavy_share": 0.024739583333333332,
+      "slope": -0.20835526131848833,
+      "max_log_weight": 0.0
+    },
+    {
+      "topology": 3,
+      "observed_windows": 18,
+      "pilot_windows": 64,
+      "observed_heavy_share": 0.006172839506172839,
+      "target_heavy_share": 0.007688200123994666,
+      "pilot_heavy_share": 0.03567708333333333,
+      "slope": -3.9363692884203476,
+      "max_log_weight": 0.0
+    },
+    {
+      "topology": 4,
+      "observed_windows": 70,
+      "pilot_windows": 64,
+      "observed_heavy_share": 0.026524943310657596,
+      "target_heavy_share": 0.02612448114025765,
+      "pilot_heavy_share": 0.04739583333333333,
+      "slope": -1.8330145305711956,
+      "max_log_weight": 0.0
+    }
+  ],
+  "source_equivalent_n": 3,
+  "control": {
+    "position_gain": 2.0,
+    "speed_gain": 3.5,
+    "lookahead_s": 0.3,
+    "accel_limit": 4.0,
+    "brake_limit": 7.0,
+    "steering_limit": 0.68,
+    "boundary_horizon_s": 0.58
+  },
+  "input_sha256": {
+    "observed_background_support.csv": "e0bde4c2019d60e697d48c012a6da39de640103aee451acf80c8c65e5efdb67e",
+    "observed_background_support.json": "237624851fcc69d848c11667c5fa01d5e8e88e209ccc45c96fbd503bae24fd83",
+    "tail_instances.json": "c96521221971b5cb6ae2dfe01eec7ee1be5419250681b05cef73603f84316e94",
+    "tail.json": "fb5ddf59320b97df11af7f7292368494eae3f4e950b623488839d86a97797d36"
+  }
+}

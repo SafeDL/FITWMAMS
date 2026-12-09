@@ -1,0 +1,82 @@
+{
+  "dataset": "exiD",
+  "model": "carl",
+  "seed": 20260926,
+  "status": "base_frozen",
+  "selected_update": 1200,
+  "frozen_base_path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/exiD/carl_highway_repair/base_adaptation/base.pth",
+  "frozen_base_sha256": "16c5f47aa1b9aa520ff911b1456b4a055ec89c5785581f9ba006f45d3325432a",
+  "deployment_sha256": "0e95765e0be912c2f6d9c3323ad531c26fbe2c611c61c4c8cd3d329acda23b03",
+  "world_sha256": "49904a0561ebd22ecce55da316851f9bf1fd2a8fb420c2f6367cf2855ebcb5d0",
+  "val_sha256": "67fdff4d14c05ae5e47d442de3694ddd27fad2bb132279304354e480fd5b048f",
+  "by_task": {
+    "curved_onramp": {
+      "violation": 3,
+      "offroad": 3,
+      "collision": 0,
+      "official_fallbacks": 0
+    },
+    "exit": {
+      "violation": 3,
+      "offroad": 1,
+      "collision": 2,
+      "official_fallbacks": 0
+    },
+    "free_mainline": {
+      "violation": 3,
+      "offroad": 3,
+      "collision": 0,
+      "official_fallbacks": 0
+    },
+    "merge": {
+      "violation": 0,
+      "offroad": 0,
+      "collision": 0,
+      "official_fallbacks": 0
+    }
+  },
+  "counts": {
+    "violation": 9,
+    "offroad": 7,
+    "collision": 2,
+    "official_fallbacks": 0
+  },
+  "tables_sha256": {
+    "val_outcomes.csv": "5271c7f1000f3bfcb3c2e97a67d40cde050366409088c1a5a8ae18c5765ea91f",
+    "val_decisions.csv": "95256016ee0622ca7f48b2d8a05e80ab6fd78c900c06dfb0c31e3d2ff5275be9",
+    "val_frames.csv": "085ba1f068b448bee22fc2b7c9a0afcdef92a0f8d716a213472dfb4962dadbb6"
+  },
+  "eligible_free_windows": 29,
+  "median_eligible_free_speed_mps": 27.29260951734369,
+  "train_free_speed_p10_p90_mps": [
+    22.93717231750488,
+    35.48626937866211
+  ],
+  "median_all_free_speed_mps": 27.628269258143778,
+  "recording_geometry": [
+    {
+      "instance_id": "exiD:recorded:63:221:1652",
+      "recorded_frames": 150,
+      "on_road_frames": 150,
+      "minimum_recorded_clearance_m": 0.11604677425667442,
+      "minimum_sampled_centerline_radius_m": 29.535034945492228
+    },
+    {
+      "instance_id": "exiD:recorded:63:654:5864",
+      "recorded_frames": 150,
+      "on_road_frames": 150,
+      "minimum_recorded_clearance_m": 0.41047088498645284,
+      "minimum_sampled_centerline_radius_m": 29.53503494543567
+    },
+    {
+      "instance_id": "exiD:recorded:63:657:5901",
+      "recorded_frames": 150,
+      "on_road_frames": 150,
+      "minimum_recorded_clearance_m": 0.4427894656751731,
+      "minimum_sampled_centerline_radius_m": 29.53503494540003
+    }
+  ],
+  "recorded_geometry_sha256": "64f2a0cb0341f8635476e465b24d222b9b9be3062526d1711e3f69ab6637edb9",
+  "generated_panel_evaluations_for_selection": 0,
+  "test_policy_executions_for_selection": 0
+}

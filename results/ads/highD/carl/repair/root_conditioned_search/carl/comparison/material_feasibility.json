@@ -1,0 +1,29 @@
+{
+  "available_roots": 12,
+  "comparison": {
+    "path": "/home/hp/FITWMAMS/results/ads/carl_repair/three_source/root_conditioned_search/carl/comparison/report.json",
+    "sha256": "be594006514295bbb2511a20d6019746bb239c9de3a95e25bc424d0604f52d94"
+  },
+  "interpretation": "Final material eligibility is determined by qualification, linked isolation and samplable training anchors.",
+  "new_policy_or_simulator_calls": 0,
+  "outputs": {
+    "path": "/home/hp/FITWMAMS/results/ads/carl_repair/three_source/root_conditioned_search/carl/comparison/outputs.csv",
+    "sha256": "1c62fe4694638e9e3b8cc3c53bcb8a12538d89a15522c6c3443c99e25bfb1e3c"
+  },
+  "qualified_outputs": 1138,
+  "roots": [
+    "09c1fc274365c0a6a42c0e2f81f5b45fdfad05a4120179ac61bce94d41a73c6c",
+    "2cfd98a93b33b374b4a868039580a1b3d2bcf21abb664d36096ea3afc2cc983a",
+    "44eb62d2e1dd241218f5ccc19414443050238eac45aa6811c57eb30b6059981a",
+    "664d1e32f6cd11dc62d8914785fc3ee662895d500b73ed4c207cb6b916a3e4d3",
+    "6ae35f4d03a483beed4d7cfea15d12220d61e0a759e02849787b44aa50b53cec",
+    "6cd08e1322cde36d3e1fb0373e649cabc76498e4b32f6b82f4d62ba500c378c0",
+    "71a51cb01a350564547611e9bdeb79819d45f298b318da9a2cd8b428528668b6",
+    "790139f3e6d90d5c036dbe31527b6d1706b8c12deb27ee611d3f38c8c4bea265",
+    "8aceb7ecccd2fba167d3ebd5277593afaeb798c89f08de742404d06317bc24f7",
+    "8bf8af64bc0f050bfeeec25402b9e5f49fe63910a3e8e7408720c0f27e4dcf06",
+    "a62d183ad540dc46117ec59ee251850b9ca35e7a056bfbc82bfb398be428e2c3",
+    "cfbb6c0a01b456b4a2bd6b71bcdef47d95712dfbc1e29a78de392c207cab0873"
+  ],
+  "subset": "carl_adaptive_matched_tail"
+}

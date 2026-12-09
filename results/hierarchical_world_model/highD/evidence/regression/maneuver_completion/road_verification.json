@@ -1,0 +1,8 @@
+{
+  "status": "pass",
+  "runs": 576,
+  "new_road_integrations": 0,
+  "historical_rates_reproduced": true,
+  "raw_files_unchanged": true,
+  "source_sha256": "7814c83e33559a5f2f5de9eb24cb04e573afa61efade9832a1c2bbde1c6a10f1"
+}

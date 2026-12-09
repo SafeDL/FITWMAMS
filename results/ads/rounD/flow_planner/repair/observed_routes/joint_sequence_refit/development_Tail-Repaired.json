@@ -1,0 +1,9 @@
+{
+  "arm": "Tail-Repaired",
+  "outcomes_sha256": "1ac56bc08e67fd77a1b4885eae0ef3ed664a60b0740ea67d6611a56645b40555",
+  "panels_sha256": "f1b148e4f0fe7b2c15d3667853e05687549801e4761744eb310ea506d66326c1",
+  "road_conflict_forecast": null,
+  "seed": 1887663155,
+  "updates": 1000,
+  "weights_sha256": "34425d384ba533e78ed7cd4fc5bea7f554ede47c98db81803171fd13a8125938"
+}

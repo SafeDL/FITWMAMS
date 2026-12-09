@@ -1,0 +1,39 @@
+{
+  "control": {
+    "accel_limit": 4.0,
+    "boundary_horizon_s": 0.61,
+    "brake_limit": 7.0,
+    "lookahead_s": 0.56,
+    "position_gain": 2.0,
+    "speed_gain": 3.5,
+    "steering_limit": 0.68
+  },
+  "decoder": [
+    0.5,
+    true
+  ],
+  "decoder_name": "anchored_supported050",
+  "hashes": {
+    "diffusion/rounD/anchored_ablation.py": "4f23e435c3069e0924cc16dcbc883559583ab8ff4621045407fb74b01ea31919",
+    "hierarchical_world_model/rounD/fixed_interaction_evaluation.py": "5abed7b282b907837b40766ea6e331dabd891ee87cf4e22fe234b5ad899810dc",
+    "hierarchical_world_model/rounD/handover_calibration.py": "bd121d6da2ffb578b06df35cfd8d394bad65546e8d33f3ee3e5bd9e6171a9245",
+    "hierarchical_world_model/rounD/interaction_handover.py": "732287b2a1ef024a651f390f9834501d26ce833dd616bbd1f89dd2820f359c30",
+    "hierarchical_world_model/rounD/interaction_rule_evaluation.py": "f15e33d981eea347ae87d9fb6a4b3aefae4c14d374044a2f5d1d1475766dfa2d",
+    "results/rounD/runs/traffic_world/diffusion/anchored_test_freeze.json": "146a7c2b465e2bca7f0e7a02e4c0fbb15aca6a315d519aab51ef1747867a0ead",
+    "results/rounD/runs/traffic_world/execution/npc_calibration.npz": "943afc60870c508205660ffd7493b6a18a27a8daa8ec3659be9d83299597d95d",
+    "results/rounD/runs/traffic_world/execution/reference_diffusion.pt": "5232cf7eb2e88d6fe8a0171a5297a17d5d4df45352a3010c45dd98b7e0df18e4",
+    "results/rounD/runs/traffic_world/world_assets/frozen.json": "1b371d102265e17c89bf21551d3b900f160895d3c84b16b3a11ad59c1ae95d79",
+    "results/rounD/runs/traffic_world/world_evaluation/interaction_rule_val_candidates.csv": "58dcf6392d390148eb3a2a9eac1da11c1e31a6df1c88d1fca8bfaf549cb9e1cd",
+    "results/rounD/runs/traffic_world/world_evaluation/interaction_rule_val_protocol.json": "c79b1d83f4db289bd2e7037466fb4f71061f1411f5f9de9a8d95389341f2a105"
+  },
+  "interaction_rule": {
+    "response_comparison": true
+  },
+  "seed": 20260926,
+  "selected_on_val": "paired_response",
+  "test_use": "fixed regression on the original previously diagnosed Test recordings",
+  "thresholds": [
+    1.85,
+    2.5
+  ]
+}

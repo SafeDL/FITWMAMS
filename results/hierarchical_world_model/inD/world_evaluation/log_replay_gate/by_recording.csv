@@ -1,0 +1,7 @@
+recording_id,site_id,variant,windows,baseline_offroad,revised_offroad,completed_exits
+4,4,standard,201,55,50,0
+7,1,standard,112,23,7,0
+11,1,construction,231,144,78,0
+19,2,standard,279,52,52,0
+26,2,standard,574,186,186,0
+30,3,standard,416,200,191,0

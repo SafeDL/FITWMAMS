@@ -1,0 +1,147 @@
+layer,versus,dimensions,group,n,violation_both,violation_eliminated,violation_added,violation_neither,offroad_both,offroad_eliminated,offroad_added,offroad_neither,collision_both,collision_eliminated,collision_added,collision_neither
+tail,Base,maneuver,"('exit',)",14,5,2,0,7,1,1,0,12,4,1,0,9
+tail,Base,maneuver,"('interchange',)",7,2,0,0,5,1,0,1,5,1,0,0,6
+tail,Base,maneuver,"('merge',)",46,15,1,0,30,3,1,0,42,12,0,0,34
+tail,Base,maneuver,"('onramp',)",178,53,17,3,105,34,15,2,127,19,3,1,155
+tail,Base,maneuver,"('through',)",203,57,10,0,136,16,8,0,179,41,2,0,160
+tail,Base,neighbor_context,"('both',)",5,0,0,0,5,0,0,0,5,0,0,0,5
+tail,Base,neighbor_context,"('front_only',)",38,20,1,0,17,2,1,1,34,18,0,0,20
+tail,Base,neighbor_context,"('none',)",63,12,5,0,46,6,5,0,52,6,0,0,57
+tail,Base,neighbor_context,"('rear_only',)",29,9,1,0,19,5,1,0,23,4,0,0,25
+tail,Base,neighbor_context,"('unknown_or_omitted',)",313,91,23,3,196,42,18,2,251,49,6,1,257
+tail,Base,target_lane_context,"('both',)",4,0,0,0,4,0,0,0,4,0,0,0,4
+tail,Base,target_lane_context,"('front_only',)",26,15,1,0,10,1,1,1,23,14,0,0,12
+tail,Base,target_lane_context,"('none',)",49,11,4,0,34,6,4,0,39,5,0,0,44
+tail,Base,target_lane_context,"('rear_only',)",23,4,1,0,18,3,1,0,19,1,0,0,22
+tail,Base,target_lane_context,"('unknown_or_omitted',)",346,102,24,3,217,45,19,2,280,57,6,1,282
+tail,Base,maneuver+target_lane_context,"('exit', 'unknown_or_omitted')",14,5,2,0,7,1,1,0,12,4,1,0,9
+tail,Base,maneuver+target_lane_context,"('interchange', 'front_only')",1,1,0,0,0,0,0,1,0,1,0,0,0
+tail,Base,maneuver+target_lane_context,"('interchange', 'none')",1,0,0,0,1,0,0,0,1,0,0,0,1
+tail,Base,maneuver+target_lane_context,"('interchange', 'unknown_or_omitted')",5,1,0,0,4,1,0,0,4,0,0,0,5
+tail,Base,maneuver+target_lane_context,"('merge', 'none')",5,2,0,0,3,0,0,0,5,2,0,0,3
+tail,Base,maneuver+target_lane_context,"('merge', 'rear_only')",3,0,0,0,3,0,0,0,3,0,0,0,3
+tail,Base,maneuver+target_lane_context,"('merge', 'unknown_or_omitted')",38,13,1,0,24,3,1,0,34,10,0,0,28
+tail,Base,maneuver+target_lane_context,"('onramp', 'both')",1,0,0,0,1,0,0,0,1,0,0,0,1
+tail,Base,maneuver+target_lane_context,"('onramp', 'front_only')",7,3,1,0,3,0,1,0,6,3,0,0,4
+tail,Base,maneuver+target_lane_context,"('onramp', 'none')",18,4,2,0,12,4,2,0,12,0,0,0,18
+tail,Base,maneuver+target_lane_context,"('onramp', 'rear_only')",6,2,1,0,3,1,1,0,4,1,0,0,5
+tail,Base,maneuver+target_lane_context,"('onramp', 'unknown_or_omitted')",146,44,13,3,86,29,11,2,104,15,3,1,127
+tail,Base,maneuver+target_lane_context,"('through', 'both')",3,0,0,0,3,0,0,0,3,0,0,0,3
+tail,Base,maneuver+target_lane_context,"('through', 'front_only')",18,11,0,0,7,1,0,0,17,10,0,0,8
+tail,Base,maneuver+target_lane_context,"('through', 'none')",25,5,2,0,18,2,2,0,21,3,0,0,22
+tail,Base,maneuver+target_lane_context,"('through', 'rear_only')",14,2,0,0,12,2,0,0,12,0,0,0,14
+tail,Base,maneuver+target_lane_context,"('through', 'unknown_or_omitted')",143,39,8,0,96,11,6,0,126,28,2,0,113
+tail,Natural-Keep-Only,maneuver,"('exit',)",14,5,1,0,8,1,0,0,13,4,1,0,9
+tail,Natural-Keep-Only,maneuver,"('interchange',)",7,2,0,0,5,1,0,1,5,1,0,0,6
+tail,Natural-Keep-Only,maneuver,"('merge',)",46,13,1,2,30,3,1,0,42,10,0,2,34
+tail,Natural-Keep-Only,maneuver,"('onramp',)",178,54,19,2,103,35,17,1,125,18,3,2,155
+tail,Natural-Keep-Only,maneuver,"('through',)",203,57,8,0,138,16,5,0,182,41,3,0,159
+tail,Natural-Keep-Only,neighbor_context,"('both',)",5,0,0,0,5,0,0,0,5,0,0,0,5
+tail,Natural-Keep-Only,neighbor_context,"('front_only',)",38,20,3,0,15,2,2,1,33,18,1,0,19
+tail,Natural-Keep-Only,neighbor_context,"('none',)",63,12,4,0,47,6,4,0,53,6,0,0,57
+tail,Natural-Keep-Only,neighbor_context,"('rear_only',)",29,9,1,0,19,5,1,0,23,4,0,0,25
+tail,Natural-Keep-Only,neighbor_context,"('unknown_or_omitted',)",313,90,21,4,198,43,16,1,253,46,6,4,257
+tail,Natural-Keep-Only,target_lane_context,"('both',)",4,0,0,0,4,0,0,0,4,0,0,0,4
+tail,Natural-Keep-Only,target_lane_context,"('front_only',)",26,15,2,0,9,1,2,1,22,14,0,0,12
+tail,Natural-Keep-Only,target_lane_context,"('none',)",49,11,4,0,34,6,4,0,39,5,0,0,44
+tail,Natural-Keep-Only,target_lane_context,"('rear_only',)",23,4,1,0,18,3,1,0,19,1,0,0,22
+tail,Natural-Keep-Only,target_lane_context,"('unknown_or_omitted',)",346,101,22,4,219,46,16,1,283,54,7,4,281
+tail,Natural-Keep-Only,maneuver+target_lane_context,"('exit', 'unknown_or_omitted')",14,5,1,0,8,1,0,0,13,4,1,0,9
+tail,Natural-Keep-Only,maneuver+target_lane_context,"('interchange', 'front_only')",1,1,0,0,0,0,0,1,0,1,0,0,0
+tail,Natural-Keep-Only,maneuver+target_lane_context,"('interchange', 'none')",1,0,0,0,1,0,0,0,1,0,0,0,1
+tail,Natural-Keep-Only,maneuver+target_lane_context,"('interchange', 'unknown_or_omitted')",5,1,0,0,4,1,0,0,4,0,0,0,5
+tail,Natural-Keep-Only,maneuver+target_lane_context,"('merge', 'none')",5,2,0,0,3,0,0,0,5,2,0,0,3
+tail,Natural-Keep-Only,maneuver+target_lane_context,"('merge', 'rear_only')",3,0,0,0,3,0,0,0,3,0,0,0,3
+tail,Natural-Keep-Only,maneuver+target_lane_context,"('merge', 'unknown_or_omitted')",38,11,1,2,24,3,1,0,34,8,0,2,28
+tail,Natural-Keep-Only,maneuver+target_lane_context,"('onramp', 'both')",1,0,0,0,1,0,0,0,1,0,0,0,1
+tail,Natural-Keep-Only,maneuver+target_lane_context,"('onramp', 'front_only')",7,3,2,0,2,0,2,0,5,3,0,0,4
+tail,Natural-Keep-Only,maneuver+target_lane_context,"('onramp', 'none')",18,4,2,0,12,4,2,0,12,0,0,0,18
+tail,Natural-Keep-Only,maneuver+target_lane_context,"('onramp', 'rear_only')",6,2,1,0,3,1,1,0,4,1,0,0,5
+tail,Natural-Keep-Only,maneuver+target_lane_context,"('onramp', 'unknown_or_omitted')",146,45,14,2,85,30,12,1,103,14,3,2,127
+tail,Natural-Keep-Only,maneuver+target_lane_context,"('through', 'both')",3,0,0,0,3,0,0,0,3,0,0,0,3
+tail,Natural-Keep-Only,maneuver+target_lane_context,"('through', 'front_only')",18,11,0,0,7,1,0,0,17,10,0,0,8
+tail,Natural-Keep-Only,maneuver+target_lane_context,"('through', 'none')",25,5,2,0,18,2,2,0,21,3,0,0,22
+tail,Natural-Keep-Only,maneuver+target_lane_context,"('through', 'rear_only')",14,2,0,0,12,2,0,0,12,0,0,0,14
+tail,Natural-Keep-Only,maneuver+target_lane_context,"('through', 'unknown_or_omitted')",143,39,6,0,98,11,3,0,129,28,3,0,112
+natural,Base,maneuver,"('exit',)",25,1,1,2,21,1,0,1,23,0,1,1,23
+natural,Base,maneuver,"('interchange',)",17,2,0,1,14,2,0,0,15,0,0,1,16
+natural,Base,maneuver,"('merge',)",23,1,0,1,21,1,0,1,21,0,0,0,23
+natural,Base,maneuver,"('offramp',)",23,2,0,1,20,2,0,1,20,0,0,0,23
+natural,Base,maneuver,"('onramp',)",57,8,4,0,45,7,4,0,46,1,0,0,56
+natural,Base,maneuver,"('through',)",303,15,3,0,285,8,1,0,294,7,2,0,294
+natural,Base,neighbor_context,"('both',)",24,2,1,1,20,2,0,0,22,0,1,1,22
+natural,Base,neighbor_context,"('front_only',)",73,4,0,1,68,2,0,0,71,2,0,1,70
+natural,Base,neighbor_context,"('none',)",135,6,2,0,127,6,1,0,128,0,1,0,134
+natural,Base,neighbor_context,"('rear_only',)",43,1,0,2,40,1,0,2,40,0,0,0,43
+natural,Base,neighbor_context,"('unknown_or_omitted',)",173,16,5,1,151,10,4,1,158,6,1,0,166
+natural,Base,target_lane_context,"('both',)",20,1,0,1,18,1,0,0,19,0,0,1,19
+natural,Base,target_lane_context,"('front_only',)",62,2,0,0,60,1,0,0,61,1,0,0,61
+natural,Base,target_lane_context,"('none',)",123,7,3,0,113,6,1,0,116,1,2,0,120
+natural,Base,target_lane_context,"('rear_only',)",28,1,0,1,26,1,0,1,26,0,0,0,28
+natural,Base,target_lane_context,"('unknown_or_omitted',)",215,18,5,3,189,12,4,2,197,6,1,1,207
+natural,Base,maneuver+target_lane_context,"('exit', 'none')",3,1,1,0,1,1,0,0,2,0,1,0,2
+natural,Base,maneuver+target_lane_context,"('exit', 'unknown_or_omitted')",22,0,0,2,20,0,0,1,21,0,0,1,21
+natural,Base,maneuver+target_lane_context,"('interchange', 'both')",3,1,0,1,1,1,0,0,2,0,0,1,2
+natural,Base,maneuver+target_lane_context,"('interchange', 'front_only')",4,0,0,0,4,0,0,0,4,0,0,0,4
+natural,Base,maneuver+target_lane_context,"('interchange', 'none')",5,1,0,0,4,1,0,0,4,0,0,0,5
+natural,Base,maneuver+target_lane_context,"('interchange', 'rear_only')",1,0,0,0,1,0,0,0,1,0,0,0,1
+natural,Base,maneuver+target_lane_context,"('interchange', 'unknown_or_omitted')",4,0,0,0,4,0,0,0,4,0,0,0,4
+natural,Base,maneuver+target_lane_context,"('merge', 'front_only')",2,0,0,0,2,0,0,0,2,0,0,0,2
+natural,Base,maneuver+target_lane_context,"('merge', 'none')",2,0,0,0,2,0,0,0,2,0,0,0,2
+natural,Base,maneuver+target_lane_context,"('merge', 'unknown_or_omitted')",19,1,0,1,17,1,0,1,17,0,0,0,19
+natural,Base,maneuver+target_lane_context,"('offramp', 'both')",4,0,0,0,4,0,0,0,4,0,0,0,4
+natural,Base,maneuver+target_lane_context,"('offramp', 'front_only')",4,0,0,0,4,0,0,0,4,0,0,0,4
+natural,Base,maneuver+target_lane_context,"('offramp', 'none')",10,1,0,0,9,1,0,0,9,0,0,0,10
+natural,Base,maneuver+target_lane_context,"('offramp', 'rear_only')",4,1,0,1,2,1,0,1,2,0,0,0,4
+natural,Base,maneuver+target_lane_context,"('offramp', 'unknown_or_omitted')",1,0,0,0,1,0,0,0,1,0,0,0,1
+natural,Base,maneuver+target_lane_context,"('onramp', 'both')",4,0,0,0,4,0,0,0,4,0,0,0,4
+natural,Base,maneuver+target_lane_context,"('onramp', 'front_only')",2,0,0,0,2,0,0,0,2,0,0,0,2
+natural,Base,maneuver+target_lane_context,"('onramp', 'none')",12,0,1,0,11,0,1,0,11,0,0,0,12
+natural,Base,maneuver+target_lane_context,"('onramp', 'rear_only')",4,0,0,0,4,0,0,0,4,0,0,0,4
+natural,Base,maneuver+target_lane_context,"('onramp', 'unknown_or_omitted')",35,8,3,0,24,7,3,0,25,1,0,0,34
+natural,Base,maneuver+target_lane_context,"('through', 'both')",9,0,0,0,9,0,0,0,9,0,0,0,9
+natural,Base,maneuver+target_lane_context,"('through', 'front_only')",50,2,0,0,48,1,0,0,49,1,0,0,49
+natural,Base,maneuver+target_lane_context,"('through', 'none')",91,4,1,0,86,3,0,0,88,1,1,0,89
+natural,Base,maneuver+target_lane_context,"('through', 'rear_only')",19,0,0,0,19,0,0,0,19,0,0,0,19
+natural,Base,maneuver+target_lane_context,"('through', 'unknown_or_omitted')",134,9,2,0,123,4,1,0,129,5,1,0,128
+natural,Natural-Keep-Only,maneuver,"('exit',)",25,1,1,2,21,1,0,1,23,0,1,1,23
+natural,Natural-Keep-Only,maneuver,"('interchange',)",17,2,0,1,14,2,0,0,15,0,0,1,16
+natural,Natural-Keep-Only,maneuver,"('merge',)",23,1,0,1,21,1,0,1,21,0,0,0,23
+natural,Natural-Keep-Only,maneuver,"('offramp',)",23,2,0,1,20,2,0,1,20,0,0,0,23
+natural,Natural-Keep-Only,maneuver,"('onramp',)",57,8,4,0,45,7,4,0,46,1,0,0,56
+natural,Natural-Keep-Only,maneuver,"('through',)",303,15,5,0,283,8,3,0,292,7,2,0,294
+natural,Natural-Keep-Only,neighbor_context,"('both',)",24,2,2,1,19,2,0,0,22,0,2,1,21
+natural,Natural-Keep-Only,neighbor_context,"('front_only',)",73,4,1,1,67,2,1,0,70,2,0,1,70
+natural,Natural-Keep-Only,neighbor_context,"('none',)",135,6,2,0,127,6,1,0,128,0,1,0,134
+natural,Natural-Keep-Only,neighbor_context,"('rear_only',)",43,1,1,2,39,1,1,2,39,0,0,0,43
+natural,Natural-Keep-Only,neighbor_context,"('unknown_or_omitted',)",173,16,4,1,152,10,4,1,158,6,0,0,167
+natural,Natural-Keep-Only,target_lane_context,"('both',)",20,1,1,1,17,1,0,0,19,0,1,1,18
+natural,Natural-Keep-Only,target_lane_context,"('front_only',)",62,2,1,0,59,1,1,0,60,1,0,0,61
+natural,Natural-Keep-Only,target_lane_context,"('none',)",123,7,3,0,113,6,1,0,116,1,2,0,120
+natural,Natural-Keep-Only,target_lane_context,"('rear_only',)",28,1,1,1,25,1,1,1,25,0,0,0,28
+natural,Natural-Keep-Only,target_lane_context,"('unknown_or_omitted',)",215,18,4,3,190,12,4,2,197,6,0,1,208
+natural,Natural-Keep-Only,maneuver+target_lane_context,"('exit', 'none')",3,1,1,0,1,1,0,0,2,0,1,0,2
+natural,Natural-Keep-Only,maneuver+target_lane_context,"('exit', 'unknown_or_omitted')",22,0,0,2,20,0,0,1,21,0,0,1,21
+natural,Natural-Keep-Only,maneuver+target_lane_context,"('interchange', 'both')",3,1,0,1,1,1,0,0,2,0,0,1,2
+natural,Natural-Keep-Only,maneuver+target_lane_context,"('interchange', 'front_only')",4,0,0,0,4,0,0,0,4,0,0,0,4
+natural,Natural-Keep-Only,maneuver+target_lane_context,"('interchange', 'none')",5,1,0,0,4,1,0,0,4,0,0,0,5
+natural,Natural-Keep-Only,maneuver+target_lane_context,"('interchange', 'rear_only')",1,0,0,0,1,0,0,0,1,0,0,0,1
+natural,Natural-Keep-Only,maneuver+target_lane_context,"('interchange', 'unknown_or_omitted')",4,0,0,0,4,0,0,0,4,0,0,0,4
+natural,Natural-Keep-Only,maneuver+target_lane_context,"('merge', 'front_only')",2,0,0,0,2,0,0,0,2,0,0,0,2
+natural,Natural-Keep-Only,maneuver+target_lane_context,"('merge', 'none')",2,0,0,0,2,0,0,0,2,0,0,0,2
+natural,Natural-Keep-Only,maneuver+target_lane_context,"('merge', 'unknown_or_omitted')",19,1,0,1,17,1,0,1,17,0,0,0,19
+natural,Natural-Keep-Only,maneuver+target_lane_context,"('offramp', 'both')",4,0,0,0,4,0,0,0,4,0,0,0,4
+natural,Natural-Keep-Only,maneuver+target_lane_context,"('offramp', 'front_only')",4,0,0,0,4,0,0,0,4,0,0,0,4
+natural,Natural-Keep-Only,maneuver+target_lane_context,"('offramp', 'none')",10,1,0,0,9,1,0,0,9,0,0,0,10
+natural,Natural-Keep-Only,maneuver+target_lane_context,"('offramp', 'rear_only')",4,1,0,1,2,1,0,1,2,0,0,0,4
+natural,Natural-Keep-Only,maneuver+target_lane_context,"('offramp', 'unknown_or_omitted')",1,0,0,0,1,0,0,0,1,0,0,0,1
+natural,Natural-Keep-Only,maneuver+target_lane_context,"('onramp', 'both')",4,0,0,0,4,0,0,0,4,0,0,0,4
+natural,Natural-Keep-Only,maneuver+target_lane_context,"('onramp', 'front_only')",2,0,0,0,2,0,0,0,2,0,0,0,2
+natural,Natural-Keep-Only,maneuver+target_lane_context,"('onramp', 'none')",12,0,1,0,11,0,1,0,11,0,0,0,12
+natural,Natural-Keep-Only,maneuver+target_lane_context,"('onramp', 'rear_only')",4,0,0,0,4,0,0,0,4,0,0,0,4
+natural,Natural-Keep-Only,maneuver+target_lane_context,"('onramp', 'unknown_or_omitted')",35,8,3,0,24,7,3,0,25,1,0,0,34
+natural,Natural-Keep-Only,maneuver+target_lane_context,"('through', 'both')",9,0,1,0,8,0,0,0,9,0,1,0,8
+natural,Natural-Keep-Only,maneuver+target_lane_context,"('through', 'front_only')",50,2,1,0,47,1,1,0,48,1,0,0,49
+natural,Natural-Keep-Only,maneuver+target_lane_context,"('through', 'none')",91,4,1,0,86,3,0,0,88,1,1,0,89
+natural,Natural-Keep-Only,maneuver+target_lane_context,"('through', 'rear_only')",19,0,1,0,18,0,1,0,18,0,0,0,19
+natural,Natural-Keep-Only,maneuver+target_lane_context,"('through', 'unknown_or_omitted')",134,9,1,0,124,4,1,0,129,5,0,0,129

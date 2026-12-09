@@ -1,0 +1,23 @@
+{
+  "purpose": "Independent command-to-state archival integrity check, separate from discovery and policy execution",
+  "instance_id": "3b06679f7b1e2d3e3d0caa88d7b635df897eb1cf0620c61d693385bd0f084901",
+  "case_sha256": "4bb6d0fb84ce83467e790551c60a674c536d744395f97dc927eff3ac85324b3b",
+  "traces_sha256": "744bc100d40943bec7f2fe8fa20bed2a0117e083773f8d121fab469fe5661e8d",
+  "policy_executions": 0,
+  "physical_reconstruction_steps": {
+    "base": 37,
+    "clear": 149
+  },
+  "unchanged_trace_and_commands": true,
+  "base_contacts": [
+    [
+      0,
+      1
+    ]
+  ],
+  "clear_contacts": [],
+  "ego_offroad": {
+    "base": false,
+    "clear": false
+  }
+}

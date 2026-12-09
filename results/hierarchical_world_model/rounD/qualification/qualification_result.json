@@ -1,0 +1,33 @@
+{
+  "status": "pass",
+  "seed": 20260926,
+  "component_tests": 27,
+  "per_population": {
+    "tail": {
+      "raw_attempts": 727,
+      "qualified_replayed": 256,
+      "world_valid_prefix": 1.0,
+      "mean_KS": {
+        "three_stage": 0.05213448430741427,
+        "single_stage": 0.07068696622952103
+      },
+      "joint_sliced_wasserstein": {
+        "three_stage": 0.5909720281428021,
+        "single_stage": 0.6901719380822136
+      }
+    },
+    "natural": {
+      "raw_attempts": 522,
+      "qualified_replayed": 256,
+      "world_valid_prefix": 1.0,
+      "mean_KS": {
+        "three_stage": 0.02670105327350944,
+        "single_stage": 0.06553026596362325
+      },
+      "joint_sliced_wasserstein": {
+        "three_stage": 0.6919978096247963,
+        "single_stage": 0.694492482235607
+      }
+    }
+  }
+}

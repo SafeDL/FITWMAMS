@@ -1,0 +1,12 @@
+{
+  "paired_results_sha256": "0d8ae434be4b34811b329ff1c7d9faa35c7d05702bccef122b0fe5484d21173a",
+  "file_sha256": {
+    "endpoint_rates.csv": "2a3d241a67c77f53d84b421a2be548132ebb69f7c0defe082378d8d3d48494e5",
+    "early_contact_pairs.csv": "ad79d81b4e312c4141dc9cdc3e4c4b46b011b5c1d313890f7af30ca12cce7a2a",
+    "recording_paired_changes.csv": "6867e1f08d2db60c5b5df5da302be25894d840fe7555e8f8bf066377bfbd0e5b"
+  },
+  "rate_interval": "Two-sided 95% Clopper-Pearson.",
+  "paired_change": "See paired_results.json for conservative exact paired intervals and two-sided exact McNemar tests.",
+  "recording_unit": "Window rates describe the frozen recordings. Recording summaries use the median within-recording rate change, a binomial order-statistic interval and a two-sided sign test excluding ties.",
+  "contact_cutoff": "Any first contact at or before physics frame 20 (0.8 s). All windows remain in main rates."
+}

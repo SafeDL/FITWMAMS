@@ -1,0 +1,91 @@
+{
+  "dataset": "exiD",
+  "strata": [
+    {
+      "topology": 0,
+      "observed_windows": 38,
+      "pilot_windows": 64,
+      "observed_heavy_share": 0.022441520467836252,
+      "target_heavy_share": 0.03163102005074964,
+      "pilot_heavy_share": 0.04444444444444444,
+      "slope": -1.748242372876587,
+      "max_log_weight": 0.0
+    },
+    {
+      "topology": 1,
+      "observed_windows": 57,
+      "pilot_windows": 64,
+      "observed_heavy_share": 0.09197994987468672,
+      "target_heavy_share": 0.09478251978600169,
+      "pilot_heavy_share": 0.09296875,
+      "slope": 0.06108138757043843,
+      "max_log_weight": 0.04072092504695895
+    },
+    {
+      "topology": 2,
+      "observed_windows": 60,
+      "pilot_windows": 64,
+      "observed_heavy_share": 0.19804232804232802,
+      "target_heavy_share": 0.195660852807026,
+      "pilot_heavy_share": 0.14992559523809523,
+      "slope": 1.361601525906483,
+      "max_log_weight": 0.6808007629532415
+    },
+    {
+      "topology": 3,
+      "observed_windows": 38,
+      "pilot_windows": 64,
+      "observed_heavy_share": 0.22425856307435252,
+      "target_heavy_share": 0.21868096197874032,
+      "pilot_heavy_share": 0.21302083333333333,
+      "slope": 0.11015073335182231,
+      "max_log_weight": 0.0734338222345482
+    },
+    {
+      "topology": 4,
+      "observed_windows": 50,
+      "pilot_windows": 64,
+      "observed_heavy_share": 0.21160317460317457,
+      "target_heavy_share": 0.2080047693294658,
+      "pilot_heavy_share": 0.16493055555555555,
+      "slope": 1.5322835467682079,
+      "max_log_weight": 0.7661417733841039
+    },
+    {
+      "topology": 5,
+      "observed_windows": 83,
+      "pilot_windows": 64,
+      "observed_heavy_share": 0.08590074584050486,
+      "target_heavy_share": 0.08806809243098677,
+      "pilot_heavy_share": 0.12697172619047617,
+      "slope": -1.665821991417325,
+      "max_log_weight": 0.0
+    },
+    {
+      "topology": 6,
+      "observed_windows": 33,
+      "pilot_windows": 64,
+      "observed_heavy_share": 0.27070707070707073,
+      "target_heavy_share": 0.2604840938232303,
+      "pilot_heavy_share": 0.1609375,
+      "slope": 2.296300464564049,
+      "max_log_weight": 1.5308669763760325
+    }
+  ],
+  "source_equivalent_n": 3,
+  "control": {
+    "position_gain": 2.0,
+    "speed_gain": 3.5,
+    "lookahead_s": 0.3,
+    "accel_limit": 4.0,
+    "brake_limit": 7.0,
+    "steering_limit": 0.68,
+    "boundary_horizon_s": 0.75
+  },
+  "input_sha256": {
+    "observed_background_support.csv": "aa35d4f67c20871359b86544ab7ccab61873d4d2ef9367cca9f9519bd43d5080",
+    "observed_background_support.json": "b083a3b0c2ea9769208560861d137fa8bbe6e9050e1f3c2313677dfab36b0a27",
+    "tail_instances.json": "beaed27e62c9edac62656daf3131dcdfe11b47e36afac2c25e8ec1ba0f076208",
+    "tail.json": "2a2e41d7aeddd4f11d4b8c5981b7455dd0c6152b4240f4d3ed2cfa48f29ec174"
+  }
+}

@@ -1,0 +1,11 @@
+group,metric,mean,ci_low,ci_high,valid_pairs,valid_events,all_pairs
+braking,constraint_to_handover_s,1.9200000000000004,1.144,2.744,15,5,27
+cut_in,constraint_to_handover_s,,,,0,0,21
+closing_cut_in,constraint_to_handover_s,0.825,0.6950000000000001,0.9601249999999993,24,8,27
+acceleration,constraint_to_handover_s,1.0222222222222221,0.8444444444444446,1.2088888888888887,27,9,27
+corridor_release,constraint_to_handover_s,0.0,,,6,2,27
+braking,handover_to_action_s,0.0,0.0,0.0,15,5,27
+cut_in,handover_to_action_s,,,,0,0,21
+closing_cut_in,handover_to_action_s,0.0,0.0,0.0,24,8,27
+acceleration,handover_to_action_s,0.0,0.0,0.0,27,9,27
+corridor_release,handover_to_action_s,0.02,,,6,2,27

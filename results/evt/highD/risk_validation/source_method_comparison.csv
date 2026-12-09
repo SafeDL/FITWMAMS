@@ -1,0 +1,5 @@
+method,events,rollouts_per_event,failed_events,event_failure_fraction,event_failure_ci95_lower,event_failure_ci95_upper,cluster_interval_degenerate,collision_events,failure_rollouts,background_incident_rollouts,attempted_source_events,initial_legal_events,initial_legal_fraction,all_four_qualified_fraction,rejection_reasons_nonexclusive
+random,200,4,11,0.055,0.010149733438767444,0.09375,False,11,38,0,214,205,0.9579439252336449,0.9345794392523364,"{'source_initial_geometry': 9, 'reference_offroad': 5}"
+ttc,200,4,7,0.035,0.014387628653058416,0.05583756345177665,False,7,27,0,214,206,0.9626168224299065,0.9345794392523364,"{'source_initial_geometry': 8, 'reference_offroad': 6}"
+peak,200,4,12,0.06,0.026845637583892617,0.08629441624365482,False,12,46,0,211,203,0.9620853080568721,0.9478672985781991,"{'source_initial_geometry': 8, 'reference_offroad': 2, 'reference_acceleration': 1}"
+envelope_evt,200,4,11,0.055,0.01694915254237288,0.09205158555384275,False,11,42,0,207,202,0.9758454106280193,0.966183574879227,"{'source_initial_geometry': 5, 'reference_offroad': 2}"

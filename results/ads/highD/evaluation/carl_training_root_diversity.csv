@@ -1,0 +1,4 @@
+training_subset,cases,roots,maximum_root_share,inverse_simpson_roots
+baseline_subset,31,14,0.1612903226,11.30588235
+full_budget_adaptive,982,10,0.3014256619,6.194827387
+equal_cost_adaptive,575,10,0.2208695652,6.917854079

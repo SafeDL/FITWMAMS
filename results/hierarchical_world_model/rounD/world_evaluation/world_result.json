@@ -1,0 +1,92 @@
+{
+  "status": "pass",
+  "candidate": "all_roles_actor_effect + anchored_supported050",
+  "world_freeze_sha256": "098040c6b837ff58e706e1d55126229a5e25ca35b1997706a01c9e740cbba8af",
+  "paired_factual": {
+    "windows": 3154,
+    "reference_held": 14141,
+    "actors": 14211,
+    "ade_observed_m": {
+      "always_reference": 0.649583294388435,
+      "selective_handover": 0.6530892641217552,
+      "always_autonomous": 5.590067129671723
+    }
+  },
+  "paired_controlled_target_contact": {
+    "circulating_brake": {
+      "control_contacts": 63,
+      "descriptive_cl95": [
+        -0.054271356783919596,
+        -0.03431372549019608
+      ],
+      "difference": -0.04411764705882353,
+      "eliminated": 41,
+      "introduced": 2,
+      "selective_contacts": 24,
+      "windows": 884
+    },
+    "entry_acceleration": {
+      "control_contacts": 17,
+      "descriptive_cl95": [
+        -0.006928406466512702,
+        0.0
+      ],
+      "difference": -0.002105263157894737,
+      "eliminated": 1,
+      "introduced": 0,
+      "selective_contacts": 16,
+      "windows": 475
+    },
+    "spatial_negative": {
+      "control_contacts": 12,
+      "descriptive_cl95": [
+        0.0,
+        0.0
+      ],
+      "difference": 0.0,
+      "eliminated": 0,
+      "introduced": 0,
+      "selective_contacts": 12,
+      "windows": 1130
+    }
+  },
+  "spatial_added_handover": 0,
+  "negative_windows": 1130,
+  "tracking_and_reconstruction": {
+    "anchored050": {
+      "tracking_window_on_road": 0.8348129359543437,
+      "ade_m": 0.2902404452447654,
+      "fde_m": 0.1288601828857796,
+      "heading_mae_rad": 0.0793379746953804,
+      "curvature_mae_per_m": 0.03804556047858238
+    },
+    "anchored_supported050": {
+      "tracking_window_on_road": 0.862714013950539,
+      "ade_m": 0.2903764322746222,
+      "fde_m": 0.1288590963798085,
+      "heading_mae_rad": 0.07933401092168119,
+      "curvature_mae_per_m": 0.03803146556814696
+    },
+    "pchip": {
+      "tracking_window_on_road": 0.844007609384908,
+      "ade_m": 0.3014568026887813,
+      "fde_m": 0.12732297916324367,
+      "heading_mae_rad": 0.0791049269932367,
+      "curvature_mae_per_m": 0.03556047839972193
+    }
+  },
+  "scope": [
+    "The frozen residual decoder includes an NPC map-feasibility fallback. The independently isolated directional residual improves ADE and has an uncertain small on-road tracking gain.",
+    "Complete empirical error trajectories provide additional and earlier handover detections under braking. Target contact counts match the nominal-forecast ablation.",
+    "The four held-out recordings were previously used for diagnostics. These tests are fixed regression and describe the sampled recordings."
+  ],
+  "evidence_sha256": {
+    "world_evaluation/causal_response_fixed/paired_interaction_audit.json": "58aeb4b8a5b5060eebd0efcc2a9392d7c1c713313bf58fef2290a108fa191f0c",
+    "world_evaluation/causal_response_fixed/factual_summary.csv": "478db041610b31f51bd65b00b90f41420f27dd6a3e4dc1e98323170246d90dbe",
+    "world_evaluation/causal_response_val_protocol.json": "ede0b13ffe1c16c08c4269eae526c16fcfe06bcfadd0f3cde1bda1a18bf4173d",
+    "diffusion/anchored_test_summary.csv": "35e63ec6ca0ff3e9d80a89a4029cc08bd118b73c0a407b8a0a0a59fbfaf2a68c",
+    "diffusion/directional_test_paired_effects.json": "680cceb59721eff49dd9810183911d7c014fd951605d70b90f215e893fa6f88f",
+    "world_assets/causal_response_frozen.json": "098040c6b837ff58e706e1d55126229a5e25ca35b1997706a01c9e740cbba8af",
+    "world_evaluation/qualified_generated/sealed.json": "abd36bd0ce7225c463697788aafd8a0029dcc42078f45d839fbae04b07e3144d"
+  }
+}

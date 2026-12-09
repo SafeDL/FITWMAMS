@@ -1,0 +1,11 @@
+{
+  "status": "pass",
+  "runs": 19659,
+  "test_runs": 5772,
+  "new_road_integrations": 0,
+  "historical_reproduction_exact": true,
+  "raw_files_unchanged": true,
+  "assets_unchanged": true,
+  "source_sha256": "84dae32d099072434b27d957c8293fd6a813230304ad300c2cf634946efd771b",
+  "detector_sha256": "c8a185384c82117b86ff56aeb54ac3d7519e2a51e58939f7087763abeabbabe6"
+}

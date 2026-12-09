@@ -1,0 +1,30 @@
+{
+  "action_assembly": {
+    "action_poses": 20,
+    "actions": 7,
+    "dt_s": 0.1,
+    "future_poses": 80,
+    "method": "average",
+    "overlap_poses": 10
+  },
+  "all_recorded_closed_loop_mean_progress_m": 24.58592206213602,
+  "all_recorded_same_window_human_progress_m": 36.97051385205464,
+  "forecast": null,
+  "frame": 0,
+  "free_flow_1_5s_human_mean_mps": 7.640773469535944,
+  "free_flow_1_5s_planned_mean_mps": 4.77700782254815,
+  "gate_a_sha256": "87d2391cdc85988cb87f951da6110530b5525710db4970c07e4dacffe597272f",
+  "planning_kinematic": "waypoints",
+  "sources_sha256": {
+    "/home/hp/FITWMAMS/results/rounD/runs/traffic_world/gate_a/flow_full_native_lqr_outcomes.csv": "253489e6c6f1568a329bbb2d15baaef5a89e0fedb9305d10170a37ef1d074a02",
+    "/home/hp/FITWMAMS/results/rounD/runs/traffic_world/gate_a/panel.json": "15afa1f56c88b98011e0b9c90287e51c98d4c5f05f3749af1908fcbdbb0f702a",
+    "/media/hp/DATA1/nuplan_workspace/FITWMAMS_round/gate_a_assets/flow_planner/model_config.yaml": "2914c4f174e7fba8baf9ee7d42300c640a285f9d6fa13d36b78f0a3cbb9a03fe",
+    "/media/hp/DATA1/nuplan_workspace/third_party/FITWMAMS_flow_planner/flow_planner/data/data_process/data_processor.py": "199091d8c45c58b1d4841b2aa1e581cb78e09cd8808409970a838b51403dd031",
+    "/media/hp/DATA1/nuplan_workspace/third_party/FITWMAMS_flow_planner/flow_planner/data/data_process/map_process.py": "0e7c7afb7a41fee224623143caa4145f4cd690d5d2b5a7aa74928c4edea3fe33",
+    "/media/hp/DATA1/nuplan_workspace/third_party/FITWMAMS_flow_planner/flow_planner/model/flow_planner_model/flow_planner.py": "d53ed36579f467efd876c0951071c5916b82d600b5eaac9a4d1a742ad84f20d8",
+    "/media/hp/DATA1/nuplan_workspace/third_party/FITWMAMS_flow_planner/flow_planner/model/model_utils/input_preprocess.py": "9215f3a6705fcbd1f64926e8fae0c9e70a4cafce84cf2afa5791d6e86e105790",
+    "/media/hp/DATA1/nuplan_workspace/third_party/FITWMAMS_flow_planner/flow_planner/model/model_utils/traj_tool.py": "a56216e8de405f0d466785876da5ff073f8c1d1382df394d7b4a71c04801c520"
+  },
+  "training_updates": 0,
+  "windows": 49
+}

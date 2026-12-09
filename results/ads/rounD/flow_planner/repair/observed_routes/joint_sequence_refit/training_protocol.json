@@ -1,0 +1,36 @@
+{
+  "arms": [
+    "Official",
+    "Natural-Keep-Only",
+    "Tail-Repaired"
+  ],
+  "batches_sha256": "4ab8116ece9b5d04e7e38e6910a6c0fa5d908e4c4ca0970b77ccb4b889e6ea07",
+  "empty_source_group": "Retain the assigned correction samples when no verified joint sequence is available.",
+  "initial_updates": 800,
+  "initial_weights_sha256": "426ccb0c2412decb555447b349d6dacb4b40684a67b93424ca3cfdfce53839d5",
+  "joint_probability_kl": 0.4,
+  "joint_training_roots": {
+    "natural_brake": 7,
+    "tail_brake": 14,
+    "tail_pace": 2
+  },
+  "keep_per_update": [
+    6,
+    6,
+    6
+  ],
+  "native_manifest_sha256": "85b81161632c51925ba45e9358e095e7e51412378d67aed204bb67084cac68f8",
+  "repair_per_update": [
+    4,
+    4,
+    2
+  ],
+  "road_conflict_forecast": null,
+  "role": "budget-matched joint sequence transfer",
+  "seed": 20260926,
+  "selection": "verified two-decision sequences precede single-decision options at the same arrival, then highest matched progress",
+  "slots": "for each chosen root take one full sequence, keep both physical decisions together; preserve existing controls on remainders zero and one",
+  "updates": [
+    1000
+  ]
+}

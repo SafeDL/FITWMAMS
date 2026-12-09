@@ -1,0 +1,98 @@
+{
+  "acceptance": {
+    "comparators": [
+      "official",
+      "control"
+    ],
+    "dangerous_holdout": "each source at least one collision-free offroad-free full window",
+    "increment_tail_upper_95_strict_max": 0.0,
+    "independent_domains": 2,
+    "invalid": "nonfinite, invalid initial state, or premature end without recorded safety terminal",
+    "missing": "retry same input; common valid denominator and least favourable assignments",
+    "pairing": "same instance, root, external state, weights and policy stream",
+    "routine_union_upper_95_max": 0.002,
+    "tail_collision": "added < repaired",
+    "tail_offroad": "after <= before"
+  },
+  "arms": [
+    "early",
+    "conservative",
+    "recent",
+    "control"
+  ],
+  "dangerous": {
+    "path": "/home/hp/FITWMAMS/results/ads/diffusion_planner_repair/materials/dangerous_panels.json",
+    "sha256": "c02d22b022f6ca6395ea094ab3c9e2386bde8dad4101b6ac6d22d7c42a37e1a9"
+  },
+  "design": {
+    "path": "/home/hp/FITWMAMS/doc/diffusion_planner_repair_design.md",
+    "sha256": "659a22921d88ff2f1ebe2044a363bd442d9e0597d36e00b98296d8df467604aa"
+  },
+  "final": {
+    "path": "/home/hp/FITWMAMS/results/ads/diffusion_planner_repair/cohorts/sealed.json",
+    "sha256": "cd79d4cdd7f40615869eaf01ad35458774594185ba6b3fdfea5560c6c560a777"
+  },
+  "isolation": {
+    "path": "/home/hp/FITWMAMS/results/ads/diffusion_planner_repair/materials/isolation.json",
+    "sha256": "bcef391e4f6cf2c0c801360193bf2f356dbd0b7bc8752e068527dca3c99f0da7"
+  },
+  "native": {
+    "path": "/media/hp/DATA1/nuplan_workspace/data/nuplan-v1.1/retention/diffusion_planner/materials.json",
+    "sha256": "85b81161632c51925ba45e9358e095e7e51412378d67aed204bb67084cac68f8"
+  },
+  "normalization": {
+    "path": "/home/hp/FITWMAMS/results/ads/diffusion_planner_repair/materials/keep_speed.json",
+    "sha256": "c796f9dc25e0bcf69422a9a41bfd0a70e7ced0719bd5a303f5bcc512c736e2e1"
+  },
+  "official": {
+    "path": "/home/hp/FITWMAMS/ads/diffusion_planner/artifacts/model.pth",
+    "sha256": "7a441df91ebe1c912d8262010c40486da24f425f757e2b4228072e251ab67d45"
+  },
+  "quotas": {
+    "correction": 32,
+    "keep": 32,
+    "native": 64
+  },
+  "sampler": {
+    "action_stratified": 16,
+    "conventional": 16,
+    "near_term": 4
+  },
+  "schedule": {
+    "ema_decay": 0.9999878821971847,
+    "learning_rate": 1.215446239752783e-07,
+    "physical_updates": 20641,
+    "reference_ema_retention": 0.7787033741169899,
+    "reference_learning_rate_sum": 0.001267,
+    "reference_updates": 250
+  },
+  "seed": 20260926,
+  "sources": {
+    "constraints.py": "3cd32237826d7f0c32c6b96eb0a2ba3f8c161cd21d53922853450861882aa1a1",
+    "policy.py": "2a5634a9f6180e084864cb6f1156f55812c13aa6fbeab33404e115c17b73f29d",
+    "prepare_data.py": "c748aed26d1c82cb55360652a532d4f7da7e8af9dccc139628d0343d4e6b0dee",
+    "reference_gradients.py": "0deeaad393d2e1c35b9210dad29584266e34435b8f4bc1fbff8d245276561d27",
+    "repair.py": "d104e68b1a9a58ab891714b459795003d9bafe27e48a66f688551df6d601b7d5",
+    "repair_cohorts.py": "e474b11b9391ccb2bf6568527a6f796758ec8ee636028551bfacb8dbc8756d54",
+    "repair_keep.py": "f14c31c351fb8718f8bbb712c186c00c5f361c8ec1c72de5c6d5eb6177480d0f",
+    "repair_materials.py": "fdcdd2aef1a1a65cbdb371f46276c15c55f3b7f37f690aaf99e50c6f5dfcac7c",
+    "repair_objective.py": "b88701ecdb5622513a285962c9bb1b0f875130fb6a70e093ad844b3b6dd01df6",
+    "repair_qualification.py": "5a792681db1e574f3049d05d1aa2d2896532a53e3f7717344c7efd5d0aa03678",
+    "sampling.py": "e8a5d2a1d0396902ea99733a51e60ef770092c463dc885f466456b28bebcd376",
+    "speed_condition.py": "b9a662185c4226533300a6a04f80f8583317c045e66faa831878136aedd2f0c5",
+    "three_source_repair.py": "d7327909956dfceb5ccb6b90ea8313a4bc66b688b11b37286257d9c5c3d02535",
+    "vendor/diffusion_planner/data_process/data_processor.py": "734f07ff62176f9ed30c4922b33f97023846775dca8a6d2c4ff2b97ddd9b8247",
+    "vendor/diffusion_planner/model/diffusion_planner.py": "0ea6974083feeb79da63c5b4288b7777576300167f4ed719e8d6775b290e22c9",
+    "vendor/diffusion_planner/model/diffusion_utils/dpm_solver_pytorch.py": "2eb85547c0c2e1ca2f55a5a3c35a4f6ee7b27259e4387d3534d781d82820f3a5",
+    "vendor/diffusion_planner/model/diffusion_utils/sampling.py": "d2c33391a2bc434357b3349a3997a2efc82af17199328a5ffccc4dd03d8f8294"
+  },
+  "split": {
+    "path": "/home/hp/FITWMAMS/results/ads/diffusion_planner_repair/materials/split.json",
+    "sha256": "18dc63a3af222130e90c61b4987f0ebcbe66717e777f150c5934b1baa5152173"
+  },
+  "trainable": [
+    "decoder.decoder.dit.blocks.2.",
+    "decoder.decoder.dit.final_layer.",
+    "decoder.speed_projection."
+  ]
+}

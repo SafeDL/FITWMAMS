@@ -1,0 +1,385 @@
+arm,instance_id,recording_id,task,ade_1_5s_m
+Base,exiD:recorded:03:389:5122,3,curved_onramp,0.23818940307943903
+Base,exiD:recorded:03:461:5780,3,free_mainline,0.2595219489576903
+Base,exiD:recorded:03:473:5918,3,curved_onramp,0.1703391923142637
+Base,exiD:recorded:03:548:7040,3,merge,0.1679350791602602
+Base,exiD:recorded:03:551:7058,3,merge,0.43341828362016604
+Base,exiD:recorded:03:576:7467,3,exit,0.21888659299408916
+Base,exiD:recorded:03:772:10159,3,curved_onramp,0.273895303070411
+Base,exiD:recorded:03:833:10779,3,merge,0.3973360222290676
+Base,exiD:recorded:03:839:10873,3,curved_onramp,0.33617326769385836
+Base,exiD:recorded:03:889:11742,3,merge,0.8155992870284666
+Base,exiD:recorded:07:104:1252,7,free_mainline,0.2431890669494724
+Base,exiD:recorded:10:50:337,10,exit,0.3306771760324623
+Base,exiD:recorded:10:56:365,10,exit,0.33112424751978814
+Base,exiD:recorded:10:106:973,10,exit,0.059625713201447945
+Base,exiD:recorded:10:116:1349,10,free_mainline,0.02418076148958174
+Base,exiD:recorded:10:120:1133,10,exit,0.033047303994358755
+Base,exiD:recorded:10:125:1192,10,exit,0.10641535709814895
+Base,exiD:recorded:10:210:2635,10,free_mainline,0.9281930023238206
+Base,exiD:recorded:10:220:2773,10,curved_onramp,0.23542334225790498
+Base,exiD:recorded:10:256:3193,10,free_mainline,0.24215072481951522
+Base,exiD:recorded:10:262:3136,10,merge,0.2825594345103769
+Base,exiD:recorded:24:34:688,24,exit,0.35175552220678086
+Base,exiD:recorded:24:43:665,24,exit,0.09046656602987106
+Base,exiD:recorded:24:61:1005,24,merge,0.6005294923930788
+Base,exiD:recorded:24:113:1546,24,curved_onramp,0.2635006114625181
+Base,exiD:recorded:24:156:2547,24,curved_onramp,0.07505762259164192
+Base,exiD:recorded:24:218:3581,24,exit,0.4928612705619582
+Base,exiD:recorded:24:229:3759,24,free_mainline,0.3630199142823029
+Base,exiD:recorded:24:260:4397,24,free_mainline,0.3666098083062945
+Base,exiD:recorded:24:267:4559,24,free_mainline,0.5303083451451687
+Base,exiD:recorded:24:294:5222,24,curved_onramp,0.30538721220156356
+Base,exiD:recorded:24:295:5513,24,free_mainline,0.07810101139228011
+Base,exiD:recorded:24:339:6563,24,exit,0.6896575301887535
+Base,exiD:recorded:24:353:6720,24,merge,0.7928032034781458
+Base,exiD:recorded:24:355:6754,24,merge,0.048285646691944635
+Base,exiD:recorded:28:70:946,28,curved_onramp,0.38374871264214705
+Base,exiD:recorded:31:12:0,31,merge,0.19977454087533048
+Base,exiD:recorded:31:61:887,31,exit,0.13621620745820404
+Base,exiD:recorded:31:73:1241,31,exit,0.06776242849157278
+Base,exiD:recorded:31:100:1949,31,merge,0.31603063483984134
+Base,exiD:recorded:31:116:2182,31,free_mainline,0.41977437444756166
+Base,exiD:recorded:31:141:2626,31,curved_onramp,0.27340352429647646
+Base,exiD:recorded:47:158:4577,47,free_mainline,0.2972543235826654
+Base,exiD:recorded:47:188:5432,47,merge,0.36305760933400627
+Base,exiD:recorded:47:259:7038,47,curved_onramp,0.5091791346400835
+Base,exiD:recorded:47:391:11715,47,exit,0.227415030817501
+Base,exiD:recorded:47:431:13176,47,exit,0.2901248928366567
+Base,exiD:recorded:48:37:1054,48,merge,0.2974741426260007
+Base,exiD:recorded:48:50:1223,48,exit,0.43644680477667475
+Base,exiD:recorded:48:67:1676,48,exit,0.29590443043260917
+Base,exiD:recorded:48:137:3937,48,free_mainline,0.5915118593720364
+Base,exiD:recorded:48:139:4093,48,curved_onramp,0.9609805098567692
+Base,exiD:recorded:48:169:4916,48,merge,0.43491646867382616
+Base,exiD:recorded:48:228:6891,48,merge,0.31955273813485513
+Base,exiD:recorded:48:323:9149,48,curved_onramp,0.5493026093734484
+Base,exiD:recorded:48:398:11921,48,free_mainline,0.02573778306133634
+Base,exiD:recorded:48:441:12611,48,free_mainline,0.10352139537347532
+Base,exiD:recorded:48:462:13286,48,exit,0.752852723940393
+Base,exiD:recorded:48:493:14084,48,merge,0.3064148163111258
+Base,exiD:recorded:48:535:15524,48,curved_onramp,0.6625394535846549
+Base,exiD:recorded:48:587:17320,48,free_mainline,0.07425107297520625
+Base,exiD:recorded:48:632:18329,48,curved_onramp,0.7246638873734846
+Base,exiD:recorded:54:21:341,54,free_mainline,0.9740877371235747
+Base,exiD:recorded:54:50:1389,54,curved_onramp,0.8647488114285421
+Base,exiD:recorded:54:206:6195,54,merge,0.2810482284313109
+Base,exiD:recorded:54:257:7911,54,exit,0.017399559749614626
+Base,exiD:recorded:54:353:11018,54,exit,0.3184882944508327
+Base,exiD:recorded:54:358:11301,54,merge,0.15494651813871177
+Base,exiD:recorded:54:372:11507,54,merge,0.18946895822636656
+Base,exiD:recorded:54:380:11655,54,curved_onramp,0.4981897133646556
+Base,exiD:recorded:54:423:12987,54,free_mainline,0.14199898420913074
+Base,exiD:recorded:54:439:13645,54,curved_onramp,0.21440908140043735
+Base,exiD:recorded:54:476:14981,54,merge,0.5512100662374666
+Base,exiD:recorded:54:480:15058,54,free_mainline,0.08247738399168997
+Base,exiD:recorded:54:490:15296,54,exit,0.24674141486427728
+Base,exiD:recorded:54:628:21048,54,curved_onramp,0.6010443351073576
+Base,exiD:recorded:54:664:22779,54,free_mainline,0.08879422555085976
+Base,exiD:recorded:54:786:27521,54,exit,0.13052344770928287
+Base,exiD:recorded:54:844:29311,54,free_mainline,0.17825844802231872
+Base,exiD:recorded:54:1003:34783,54,exit,0.09961853601102193
+Base,exiD:recorded:54:1191:41502,54,merge,0.138567350369852
+Base,exiD:recorded:63:227:1839,63,curved_onramp,0.2568125609452731
+Base,exiD:recorded:63:337:2849,63,curved_onramp,0.1630231804584166
+Base,exiD:recorded:63:441:3963,63,merge,0.22913476582784728
+Base,exiD:recorded:63:508:4624,63,merge,0.17592105766303162
+Base,exiD:recorded:63:662:5923,63,curved_onramp,0.2511765045229705
+Base,exiD:recorded:63:971:8758,63,curved_onramp,0.3684156209711824
+Base,exiD:recorded:63:1018:9248,63,curved_onramp,0.26346395528881345
+Base,exiD:recorded:63:1133:10380,63,exit,0.03257840458726556
+Base,exiD:recorded:63:1136:10426,63,exit,0.06052086337868902
+Base,exiD:recorded:63:1293:12264,63,exit,0.0973481720391806
+Base,exiD:recorded:63:1379:13049,63,free_mainline,0.2505052932866453
+Base,exiD:recorded:63:1401:13213,63,free_mainline,0.6157723393773292
+Base,exiD:recorded:63:1546:14597,63,exit,0.16241988055274706
+Base,exiD:recorded:63:1615:15105,63,merge,0.27127652471199265
+Base,exiD:recorded:63:1729:16107,63,exit,0.11004624717916256
+Base,exiD:recorded:63:1781:16871,63,free_mainline,0.3325582471239604
+Base,exiD:recorded:64:102:792,64,merge,0.3306982626215451
+Base,exiD:recorded:64:121:1156,64,free_mainline,0.3643471141147136
+Base,exiD:recorded:74:137:3102,74,free_mainline,0.3220586139029803
+Base,exiD:recorded:74:147:3451,74,merge,0.14233233063028985
+Base,exiD:recorded:74:188:4201,74,exit,0.23833477966401487
+Base,exiD:recorded:74:347:8334,74,exit,0.5838121419455504
+Base,exiD:recorded:74:367:8836,74,curved_onramp,0.9825806867536905
+Base,exiD:recorded:74:475:11370,74,free_mainline,0.4208543986858128
+Base,exiD:recorded:74:520:12430,74,free_mainline,0.14315479510061707
+Base,exiD:recorded:74:601:14073,74,exit,0.12149680114073629
+Base,exiD:recorded:74:625:14536,74,exit,0.29536468990546055
+Base,exiD:recorded:74:780:19256,74,merge,0.14289317499708196
+Base,exiD:recorded:74:827:20369,74,curved_onramp,0.357890954492835
+Base,exiD:recorded:74:875:21408,74,free_mainline,0.37338136372067426
+Base,exiD:recorded:74:909:22580,74,curved_onramp,0.18256427581299187
+Base,exiD:recorded:74:918:22957,74,merge,0.6923588129268533
+Base,exiD:recorded:74:933:23221,74,merge,0.35929629381599487
+Base,exiD:recorded:74:1029:25740,74,curved_onramp,0.34334206950495033
+Base,exiD:recorded:74:1102:27311,74,exit,1.23428341175477
+Base,exiD:recorded:81:201:4444,81,curved_onramp,0.9120177734489313
+Base,exiD:recorded:89:99:2092,89,curved_onramp,0.4334901446131401
+Base,exiD:recorded:89:114:2652,89,free_mainline,0.7865909152483349
+Base,exiD:recorded:89:139:3395,89,merge,0.19500156749678643
+Base,exiD:recorded:89:161:3566,89,merge,0.22654237140689631
+Base,exiD:recorded:89:167:3703,89,free_mainline,0.49585180821377783
+Base,exiD:recorded:89:171:3926,89,free_mainline,0.7781154171364295
+Base,exiD:recorded:89:194:4479,89,free_mainline,0.6929022071950952
+Base,exiD:recorded:89:422:10262,89,merge,0.3302869497699523
+Base,exiD:recorded:89:503:12164,89,merge,0.23019769058410258
+Base,exiD:recorded:89:520:12467,89,curved_onramp,0.5512148361414941
+Base,exiD:recorded:89:525:12511,89,curved_onramp,0.1449505649630497
+Natural-Keep-Only,exiD:recorded:03:389:5122,3,curved_onramp,0.25769122096288816
+Natural-Keep-Only,exiD:recorded:03:461:5780,3,free_mainline,0.1991463442400784
+Natural-Keep-Only,exiD:recorded:03:473:5918,3,curved_onramp,0.17879096639399586
+Natural-Keep-Only,exiD:recorded:03:548:7040,3,merge,0.11300241993618539
+Natural-Keep-Only,exiD:recorded:03:551:7058,3,merge,0.3260150122776377
+Natural-Keep-Only,exiD:recorded:03:576:7467,3,exit,0.1981190924108952
+Natural-Keep-Only,exiD:recorded:03:772:10159,3,curved_onramp,0.27908555490500553
+Natural-Keep-Only,exiD:recorded:03:833:10779,3,merge,0.30160676608075093
+Natural-Keep-Only,exiD:recorded:03:839:10873,3,curved_onramp,0.3353036541242988
+Natural-Keep-Only,exiD:recorded:03:889:11742,3,merge,0.7091303007190087
+Natural-Keep-Only,exiD:recorded:07:104:1252,7,free_mainline,0.22098108757159404
+Natural-Keep-Only,exiD:recorded:10:50:337,10,exit,0.27409344656791357
+Natural-Keep-Only,exiD:recorded:10:56:365,10,exit,0.3905990761061312
+Natural-Keep-Only,exiD:recorded:10:106:973,10,exit,0.054513280752702356
+Natural-Keep-Only,exiD:recorded:10:116:1349,10,free_mainline,0.040871614464701535
+Natural-Keep-Only,exiD:recorded:10:120:1133,10,exit,0.05029666864262664
+Natural-Keep-Only,exiD:recorded:10:125:1192,10,exit,0.19407450679948898
+Natural-Keep-Only,exiD:recorded:10:210:2635,10,free_mainline,0.8789197127554373
+Natural-Keep-Only,exiD:recorded:10:220:2773,10,curved_onramp,0.28111756541016064
+Natural-Keep-Only,exiD:recorded:10:256:3193,10,free_mainline,0.3318448030185833
+Natural-Keep-Only,exiD:recorded:10:262:3136,10,merge,0.24348998971327931
+Natural-Keep-Only,exiD:recorded:24:34:688,24,exit,0.33494422241435934
+Natural-Keep-Only,exiD:recorded:24:43:665,24,exit,0.15330434531851153
+Natural-Keep-Only,exiD:recorded:24:61:1005,24,merge,0.558315054832393
+Natural-Keep-Only,exiD:recorded:24:113:1546,24,curved_onramp,0.2570860376795979
+Natural-Keep-Only,exiD:recorded:24:156:2547,24,curved_onramp,0.08491790632862986
+Natural-Keep-Only,exiD:recorded:24:218:3581,24,exit,0.4258418070100365
+Natural-Keep-Only,exiD:recorded:24:229:3759,24,free_mainline,0.28993771825599696
+Natural-Keep-Only,exiD:recorded:24:260:4397,24,free_mainline,0.3086576852121989
+Natural-Keep-Only,exiD:recorded:24:267:4559,24,free_mainline,0.5285446863153778
+Natural-Keep-Only,exiD:recorded:24:294:5222,24,curved_onramp,0.27761180735798147
+Natural-Keep-Only,exiD:recorded:24:295:5513,24,free_mainline,0.09056519607248784
+Natural-Keep-Only,exiD:recorded:24:339:6563,24,exit,0.7144138422695746
+Natural-Keep-Only,exiD:recorded:24:353:6720,24,merge,0.7379046166378473
+Natural-Keep-Only,exiD:recorded:24:355:6754,24,merge,0.05506904118286166
+Natural-Keep-Only,exiD:recorded:28:70:946,28,curved_onramp,0.37937722779807087
+Natural-Keep-Only,exiD:recorded:31:12:0,31,merge,0.16969861025819982
+Natural-Keep-Only,exiD:recorded:31:61:887,31,exit,0.11468187531429604
+Natural-Keep-Only,exiD:recorded:31:73:1241,31,exit,0.0658068318882846
+Natural-Keep-Only,exiD:recorded:31:100:1949,31,merge,0.28153332476926135
+Natural-Keep-Only,exiD:recorded:31:116:2182,31,free_mainline,0.3924253946913571
+Natural-Keep-Only,exiD:recorded:31:141:2626,31,curved_onramp,0.26856732319039794
+Natural-Keep-Only,exiD:recorded:47:158:4577,47,free_mainline,0.30630166226964867
+Natural-Keep-Only,exiD:recorded:47:188:5432,47,merge,0.3051905282432914
+Natural-Keep-Only,exiD:recorded:47:259:7038,47,curved_onramp,0.45869550708972534
+Natural-Keep-Only,exiD:recorded:47:391:11715,47,exit,0.1603050688129106
+Natural-Keep-Only,exiD:recorded:47:431:13176,47,exit,0.22835846114925157
+Natural-Keep-Only,exiD:recorded:48:37:1054,48,merge,0.2810085800314796
+Natural-Keep-Only,exiD:recorded:48:50:1223,48,exit,0.41269472683152053
+Natural-Keep-Only,exiD:recorded:48:67:1676,48,exit,0.29288325385192027
+Natural-Keep-Only,exiD:recorded:48:137:3937,48,free_mainline,0.5538563768437902
+Natural-Keep-Only,exiD:recorded:48:139:4093,48,curved_onramp,0.9704118603709215
+Natural-Keep-Only,exiD:recorded:48:169:4916,48,merge,0.35256832771065
+Natural-Keep-Only,exiD:recorded:48:228:6891,48,merge,0.2628133288478701
+Natural-Keep-Only,exiD:recorded:48:323:9149,48,curved_onramp,0.5366613570552733
+Natural-Keep-Only,exiD:recorded:48:398:11921,48,free_mainline,0.02956089015577911
+Natural-Keep-Only,exiD:recorded:48:441:12611,48,free_mainline,0.1136087063720254
+Natural-Keep-Only,exiD:recorded:48:462:13286,48,exit,0.735280197171836
+Natural-Keep-Only,exiD:recorded:48:493:14084,48,merge,0.2772517128306637
+Natural-Keep-Only,exiD:recorded:48:535:15524,48,curved_onramp,0.6504825401472285
+Natural-Keep-Only,exiD:recorded:48:587:17320,48,free_mainline,0.07747003976436108
+Natural-Keep-Only,exiD:recorded:48:632:18329,48,curved_onramp,0.7327283214380881
+Natural-Keep-Only,exiD:recorded:54:21:341,54,free_mainline,1.0280314077295702
+Natural-Keep-Only,exiD:recorded:54:50:1389,54,curved_onramp,0.8214732692489655
+Natural-Keep-Only,exiD:recorded:54:206:6195,54,merge,0.24430725674987888
+Natural-Keep-Only,exiD:recorded:54:257:7911,54,exit,0.06039064222771447
+Natural-Keep-Only,exiD:recorded:54:353:11018,54,exit,0.3900091949379218
+Natural-Keep-Only,exiD:recorded:54:358:11301,54,merge,0.08459433185155084
+Natural-Keep-Only,exiD:recorded:54:372:11507,54,merge,0.25143749029118934
+Natural-Keep-Only,exiD:recorded:54:380:11655,54,curved_onramp,0.48290902410317194
+Natural-Keep-Only,exiD:recorded:54:423:12987,54,free_mainline,0.14740729699419744
+Natural-Keep-Only,exiD:recorded:54:439:13645,54,curved_onramp,0.21429911903646418
+Natural-Keep-Only,exiD:recorded:54:476:14981,54,merge,0.45875649976106075
+Natural-Keep-Only,exiD:recorded:54:480:15058,54,free_mainline,0.08527381018762631
+Natural-Keep-Only,exiD:recorded:54:490:15296,54,exit,0.17209081029002693
+Natural-Keep-Only,exiD:recorded:54:628:21048,54,curved_onramp,0.5829954495005191
+Natural-Keep-Only,exiD:recorded:54:664:22779,54,free_mainline,0.09096440171666931
+Natural-Keep-Only,exiD:recorded:54:786:27521,54,exit,0.11606367626562322
+Natural-Keep-Only,exiD:recorded:54:844:29311,54,free_mainline,0.14944956784772664
+Natural-Keep-Only,exiD:recorded:54:1003:34783,54,exit,0.05554705471919541
+Natural-Keep-Only,exiD:recorded:54:1191:41502,54,merge,0.12742494208903862
+Natural-Keep-Only,exiD:recorded:63:227:1839,63,curved_onramp,0.2101819947308545
+Natural-Keep-Only,exiD:recorded:63:337:2849,63,curved_onramp,0.17677760843634896
+Natural-Keep-Only,exiD:recorded:63:441:3963,63,merge,0.15974543210646885
+Natural-Keep-Only,exiD:recorded:63:508:4624,63,merge,0.2042960741542607
+Natural-Keep-Only,exiD:recorded:63:662:5923,63,curved_onramp,0.30111414151923466
+Natural-Keep-Only,exiD:recorded:63:971:8758,63,curved_onramp,0.3850442473881668
+Natural-Keep-Only,exiD:recorded:63:1018:9248,63,curved_onramp,0.2470741553512759
+Natural-Keep-Only,exiD:recorded:63:1133:10380,63,exit,0.028237019340629475
+Natural-Keep-Only,exiD:recorded:63:1136:10426,63,exit,0.04226439212662842
+Natural-Keep-Only,exiD:recorded:63:1293:12264,63,exit,0.07861694303439437
+Natural-Keep-Only,exiD:recorded:63:1379:13049,63,free_mainline,0.2777039254090809
+Natural-Keep-Only,exiD:recorded:63:1401:13213,63,free_mainline,0.5599213926126254
+Natural-Keep-Only,exiD:recorded:63:1546:14597,63,exit,0.12859157482474376
+Natural-Keep-Only,exiD:recorded:63:1615:15105,63,merge,0.20725523509493798
+Natural-Keep-Only,exiD:recorded:63:1729:16107,63,exit,0.14406952655800626
+Natural-Keep-Only,exiD:recorded:63:1781:16871,63,free_mainline,0.2817423283738825
+Natural-Keep-Only,exiD:recorded:64:102:792,64,merge,0.2559598577736405
+Natural-Keep-Only,exiD:recorded:64:121:1156,64,free_mainline,0.3271010432544778
+Natural-Keep-Only,exiD:recorded:74:137:3102,74,free_mainline,0.3064241586613555
+Natural-Keep-Only,exiD:recorded:74:147:3451,74,merge,0.21878251296186818
+Natural-Keep-Only,exiD:recorded:74:188:4201,74,exit,0.15808961604717947
+Natural-Keep-Only,exiD:recorded:74:347:8334,74,exit,0.5079195418797172
+Natural-Keep-Only,exiD:recorded:74:367:8836,74,curved_onramp,0.9687420389487239
+Natural-Keep-Only,exiD:recorded:74:475:11370,74,free_mainline,0.4070672816164441
+Natural-Keep-Only,exiD:recorded:74:520:12430,74,free_mainline,0.1496137729846472
+Natural-Keep-Only,exiD:recorded:74:601:14073,74,exit,0.08819992612493828
+Natural-Keep-Only,exiD:recorded:74:625:14536,74,exit,0.2398862589409127
+Natural-Keep-Only,exiD:recorded:74:780:19256,74,merge,0.22202748053695323
+Natural-Keep-Only,exiD:recorded:74:827:20369,74,curved_onramp,0.2783315824726466
+Natural-Keep-Only,exiD:recorded:74:875:21408,74,free_mainline,0.36389113297606096
+Natural-Keep-Only,exiD:recorded:74:909:22580,74,curved_onramp,0.11387053655763436
+Natural-Keep-Only,exiD:recorded:74:918:22957,74,merge,0.6077346762123911
+Natural-Keep-Only,exiD:recorded:74:933:23221,74,merge,0.3634990397901189
+Natural-Keep-Only,exiD:recorded:74:1029:25740,74,curved_onramp,0.3213154162061164
+Natural-Keep-Only,exiD:recorded:74:1102:27311,74,exit,1.1343120364600656
+Natural-Keep-Only,exiD:recorded:81:201:4444,81,curved_onramp,0.8772742599906939
+Natural-Keep-Only,exiD:recorded:89:99:2092,89,curved_onramp,0.38038726990666055
+Natural-Keep-Only,exiD:recorded:89:114:2652,89,free_mainline,0.7390198483774416
+Natural-Keep-Only,exiD:recorded:89:139:3395,89,merge,0.25680626493512604
+Natural-Keep-Only,exiD:recorded:89:161:3566,89,merge,0.26230219505662067
+Natural-Keep-Only,exiD:recorded:89:167:3703,89,free_mainline,0.6132031504419567
+Natural-Keep-Only,exiD:recorded:89:171:3926,89,free_mainline,0.7641338496465074
+Natural-Keep-Only,exiD:recorded:89:194:4479,89,free_mainline,0.7018788611640048
+Natural-Keep-Only,exiD:recorded:89:422:10262,89,merge,0.39773274309218976
+Natural-Keep-Only,exiD:recorded:89:503:12164,89,merge,0.2649049955873915
+Natural-Keep-Only,exiD:recorded:89:520:12467,89,curved_onramp,0.5826027966093417
+Natural-Keep-Only,exiD:recorded:89:525:12511,89,curved_onramp,0.17888181071655387
+Pure-Weight Tail-Repaired,exiD:recorded:03:389:5122,3,curved_onramp,0.2666608992305217
+Pure-Weight Tail-Repaired,exiD:recorded:03:461:5780,3,free_mainline,0.07666077315465956
+Pure-Weight Tail-Repaired,exiD:recorded:03:473:5918,3,curved_onramp,0.5132962092436567
+Pure-Weight Tail-Repaired,exiD:recorded:03:548:7040,3,merge,0.03841157604255272
+Pure-Weight Tail-Repaired,exiD:recorded:03:551:7058,3,merge,0.21208295691768822
+Pure-Weight Tail-Repaired,exiD:recorded:03:576:7467,3,exit,0.17260560011139528
+Pure-Weight Tail-Repaired,exiD:recorded:03:772:10159,3,curved_onramp,0.2689984862275609
+Pure-Weight Tail-Repaired,exiD:recorded:03:833:10779,3,merge,0.14102754205087425
+Pure-Weight Tail-Repaired,exiD:recorded:03:839:10873,3,curved_onramp,0.3097940003115024
+Pure-Weight Tail-Repaired,exiD:recorded:03:889:11742,3,merge,0.6735197539989451
+Pure-Weight Tail-Repaired,exiD:recorded:07:104:1252,7,free_mainline,0.1899223724497198
+Pure-Weight Tail-Repaired,exiD:recorded:10:50:337,10,exit,0.2752675687983653
+Pure-Weight Tail-Repaired,exiD:recorded:10:56:365,10,exit,0.5069397102872752
+Pure-Weight Tail-Repaired,exiD:recorded:10:106:973,10,exit,0.050784879093339695
+Pure-Weight Tail-Repaired,exiD:recorded:10:116:1349,10,free_mainline,0.07356508859683805
+Pure-Weight Tail-Repaired,exiD:recorded:10:120:1133,10,exit,0.07807216525912665
+Pure-Weight Tail-Repaired,exiD:recorded:10:125:1192,10,exit,0.2177791401273108
+Pure-Weight Tail-Repaired,exiD:recorded:10:210:2635,10,free_mainline,0.8713478995811231
+Pure-Weight Tail-Repaired,exiD:recorded:10:220:2773,10,curved_onramp,0.2986504113838071
+Pure-Weight Tail-Repaired,exiD:recorded:10:256:3193,10,free_mainline,0.478942928090117
+Pure-Weight Tail-Repaired,exiD:recorded:10:262:3136,10,merge,0.20117295685111805
+Pure-Weight Tail-Repaired,exiD:recorded:24:34:688,24,exit,0.3596423711637119
+Pure-Weight Tail-Repaired,exiD:recorded:24:43:665,24,exit,0.12605821903161765
+Pure-Weight Tail-Repaired,exiD:recorded:24:61:1005,24,merge,0.5383027893224864
+Pure-Weight Tail-Repaired,exiD:recorded:24:113:1546,24,curved_onramp,0.3573347058269569
+Pure-Weight Tail-Repaired,exiD:recorded:24:156:2547,24,curved_onramp,0.1755088008926172
+Pure-Weight Tail-Repaired,exiD:recorded:24:218:3581,24,exit,0.44869620015742234
+Pure-Weight Tail-Repaired,exiD:recorded:24:229:3759,24,free_mainline,0.22113144079645183
+Pure-Weight Tail-Repaired,exiD:recorded:24:260:4397,24,free_mainline,0.29868944386336754
+Pure-Weight Tail-Repaired,exiD:recorded:24:267:4559,24,free_mainline,0.5443283208864377
+Pure-Weight Tail-Repaired,exiD:recorded:24:294:5222,24,curved_onramp,0.31589676312935483
+Pure-Weight Tail-Repaired,exiD:recorded:24:295:5513,24,free_mainline,0.04253475859138636
+Pure-Weight Tail-Repaired,exiD:recorded:24:339:6563,24,exit,0.7197325633210508
+Pure-Weight Tail-Repaired,exiD:recorded:24:353:6720,24,merge,0.7258663921530467
+Pure-Weight Tail-Repaired,exiD:recorded:24:355:6754,24,merge,0.09210203459713501
+Pure-Weight Tail-Repaired,exiD:recorded:28:70:946,28,curved_onramp,0.44085970680051817
+Pure-Weight Tail-Repaired,exiD:recorded:31:12:0,31,merge,0.18816519440991986
+Pure-Weight Tail-Repaired,exiD:recorded:31:61:887,31,exit,0.1085939651383452
+Pure-Weight Tail-Repaired,exiD:recorded:31:73:1241,31,exit,0.08431749571649026
+Pure-Weight Tail-Repaired,exiD:recorded:31:100:1949,31,merge,0.2786195999769711
+Pure-Weight Tail-Repaired,exiD:recorded:31:116:2182,31,free_mainline,0.4195463018444162
+Pure-Weight Tail-Repaired,exiD:recorded:31:141:2626,31,curved_onramp,0.3472418520744562
+Pure-Weight Tail-Repaired,exiD:recorded:47:158:4577,47,free_mainline,0.35977397829545726
+Pure-Weight Tail-Repaired,exiD:recorded:47:188:5432,47,merge,0.23034696558642795
+Pure-Weight Tail-Repaired,exiD:recorded:47:259:7038,47,curved_onramp,0.7066228736255468
+Pure-Weight Tail-Repaired,exiD:recorded:47:391:11715,47,exit,0.07805515579391226
+Pure-Weight Tail-Repaired,exiD:recorded:47:431:13176,47,exit,0.20699149389365304
+Pure-Weight Tail-Repaired,exiD:recorded:48:37:1054,48,merge,0.270273197077021
+Pure-Weight Tail-Repaired,exiD:recorded:48:50:1223,48,exit,0.460904719140774
+Pure-Weight Tail-Repaired,exiD:recorded:48:67:1676,48,exit,0.2638256893655738
+Pure-Weight Tail-Repaired,exiD:recorded:48:137:3937,48,free_mainline,0.5793627335135888
+Pure-Weight Tail-Repaired,exiD:recorded:48:139:4093,48,curved_onramp,1.438451143557393
+Pure-Weight Tail-Repaired,exiD:recorded:48:169:4916,48,merge,0.3125513822009908
+Pure-Weight Tail-Repaired,exiD:recorded:48:228:6891,48,merge,0.24040546471999819
+Pure-Weight Tail-Repaired,exiD:recorded:48:323:9149,48,curved_onramp,0.82246711594644
+Pure-Weight Tail-Repaired,exiD:recorded:48:398:11921,48,free_mainline,0.08354499911912384
+Pure-Weight Tail-Repaired,exiD:recorded:48:441:12611,48,free_mainline,0.1622527131684161
+Pure-Weight Tail-Repaired,exiD:recorded:48:462:13286,48,exit,0.71785472224891
+Pure-Weight Tail-Repaired,exiD:recorded:48:493:14084,48,merge,0.26709285405015637
+Pure-Weight Tail-Repaired,exiD:recorded:48:535:15524,48,curved_onramp,1.0767387427310162
+Pure-Weight Tail-Repaired,exiD:recorded:48:587:17320,48,free_mainline,0.061568499404444206
+Pure-Weight Tail-Repaired,exiD:recorded:48:632:18329,48,curved_onramp,1.1061956916018165
+Pure-Weight Tail-Repaired,exiD:recorded:54:21:341,54,free_mainline,1.1065005830418526
+Pure-Weight Tail-Repaired,exiD:recorded:54:50:1389,54,curved_onramp,0.8481616324873759
+Pure-Weight Tail-Repaired,exiD:recorded:54:206:6195,54,merge,0.22499929154715356
+Pure-Weight Tail-Repaired,exiD:recorded:54:257:7911,54,exit,0.0685349007285191
+Pure-Weight Tail-Repaired,exiD:recorded:54:353:11018,54,exit,0.4379382320568125
+Pure-Weight Tail-Repaired,exiD:recorded:54:358:11301,54,merge,0.06158604636483145
+Pure-Weight Tail-Repaired,exiD:recorded:54:372:11507,54,merge,0.321899260492959
+Pure-Weight Tail-Repaired,exiD:recorded:54:380:11655,54,curved_onramp,0.5080388100219677
+Pure-Weight Tail-Repaired,exiD:recorded:54:423:12987,54,free_mainline,0.13552579653190094
+Pure-Weight Tail-Repaired,exiD:recorded:54:439:13645,54,curved_onramp,0.5380582284351794
+Pure-Weight Tail-Repaired,exiD:recorded:54:476:14981,54,merge,0.34428743893541913
+Pure-Weight Tail-Repaired,exiD:recorded:54:480:15058,54,free_mainline,0.07665869875013075
+Pure-Weight Tail-Repaired,exiD:recorded:54:490:15296,54,exit,0.18726778463068963
+Pure-Weight Tail-Repaired,exiD:recorded:54:628:21048,54,curved_onramp,0.5582956732873612
+Pure-Weight Tail-Repaired,exiD:recorded:54:664:22779,54,free_mainline,0.09703775849451442
+Pure-Weight Tail-Repaired,exiD:recorded:54:786:27521,54,exit,0.11375558195292906
+Pure-Weight Tail-Repaired,exiD:recorded:54:844:29311,54,free_mainline,0.14206335789140867
+Pure-Weight Tail-Repaired,exiD:recorded:54:1003:34783,54,exit,0.05444390708330771
+Pure-Weight Tail-Repaired,exiD:recorded:54:1191:41502,54,merge,0.13067978255495652
+Pure-Weight Tail-Repaired,exiD:recorded:63:227:1839,63,curved_onramp,0.15302600574046743
+Pure-Weight Tail-Repaired,exiD:recorded:63:337:2849,63,curved_onramp,0.11698512376013902
+Pure-Weight Tail-Repaired,exiD:recorded:63:441:3963,63,merge,0.15162642766139361
+Pure-Weight Tail-Repaired,exiD:recorded:63:508:4624,63,merge,0.2244043179918681
+Pure-Weight Tail-Repaired,exiD:recorded:63:662:5923,63,curved_onramp,0.3215634355254077
+Pure-Weight Tail-Repaired,exiD:recorded:63:971:8758,63,curved_onramp,0.3394387037139651
+Pure-Weight Tail-Repaired,exiD:recorded:63:1018:9248,63,curved_onramp,0.2623173687909339
+Pure-Weight Tail-Repaired,exiD:recorded:63:1133:10380,63,exit,0.02626232320987473
+Pure-Weight Tail-Repaired,exiD:recorded:63:1136:10426,63,exit,0.03915451239650727
+Pure-Weight Tail-Repaired,exiD:recorded:63:1293:12264,63,exit,0.14997108508174828
+Pure-Weight Tail-Repaired,exiD:recorded:63:1379:13049,63,free_mainline,0.21794079169935568
+Pure-Weight Tail-Repaired,exiD:recorded:63:1401:13213,63,free_mainline,0.509207932538404
+Pure-Weight Tail-Repaired,exiD:recorded:63:1546:14597,63,exit,0.205454279150982
+Pure-Weight Tail-Repaired,exiD:recorded:63:1615:15105,63,merge,0.1943235221530707
+Pure-Weight Tail-Repaired,exiD:recorded:63:1729:16107,63,exit,0.1707237605116197
+Pure-Weight Tail-Repaired,exiD:recorded:63:1781:16871,63,free_mainline,0.24536892837475932
+Pure-Weight Tail-Repaired,exiD:recorded:64:102:792,64,merge,0.21717737077268087
+Pure-Weight Tail-Repaired,exiD:recorded:64:121:1156,64,free_mainline,0.2690148082223016
+Pure-Weight Tail-Repaired,exiD:recorded:74:137:3102,74,free_mainline,0.30150695174687286
+Pure-Weight Tail-Repaired,exiD:recorded:74:147:3451,74,merge,0.23670753335946335
+Pure-Weight Tail-Repaired,exiD:recorded:74:188:4201,74,exit,0.16060215141920037
+Pure-Weight Tail-Repaired,exiD:recorded:74:347:8334,74,exit,0.4810792657723534
+Pure-Weight Tail-Repaired,exiD:recorded:74:367:8836,74,curved_onramp,1.0803798140838554
+Pure-Weight Tail-Repaired,exiD:recorded:74:475:11370,74,free_mainline,0.3924275763898982
+Pure-Weight Tail-Repaired,exiD:recorded:74:520:12430,74,free_mainline,0.1609990554580539
+Pure-Weight Tail-Repaired,exiD:recorded:74:601:14073,74,exit,0.04841469911240169
+Pure-Weight Tail-Repaired,exiD:recorded:74:625:14536,74,exit,0.22740641285241212
+Pure-Weight Tail-Repaired,exiD:recorded:74:780:19256,74,merge,0.23675082637722375
+Pure-Weight Tail-Repaired,exiD:recorded:74:827:20369,74,curved_onramp,0.21846725432020178
+Pure-Weight Tail-Repaired,exiD:recorded:74:875:21408,74,free_mainline,0.33142927887653534
+Pure-Weight Tail-Repaired,exiD:recorded:74:909:22580,74,curved_onramp,0.09060101530343868
+Pure-Weight Tail-Repaired,exiD:recorded:74:918:22957,74,merge,0.5525609622177451
+Pure-Weight Tail-Repaired,exiD:recorded:74:933:23221,74,merge,0.37753730490984405
+Pure-Weight Tail-Repaired,exiD:recorded:74:1029:25740,74,curved_onramp,0.5154728433355253
+Pure-Weight Tail-Repaired,exiD:recorded:74:1102:27311,74,exit,1.168441929739466
+Pure-Weight Tail-Repaired,exiD:recorded:81:201:4444,81,curved_onramp,0.9064557852612063
+Pure-Weight Tail-Repaired,exiD:recorded:89:99:2092,89,curved_onramp,0.4201117876500981
+Pure-Weight Tail-Repaired,exiD:recorded:89:114:2652,89,free_mainline,0.6265878116719528
+Pure-Weight Tail-Repaired,exiD:recorded:89:139:3395,89,merge,0.37107104672204866
+Pure-Weight Tail-Repaired,exiD:recorded:89:161:3566,89,merge,0.22069634480229317
+Pure-Weight Tail-Repaired,exiD:recorded:89:167:3703,89,free_mainline,0.7439738421100929
+Pure-Weight Tail-Repaired,exiD:recorded:89:171:3926,89,free_mainline,0.7442450127355074
+Pure-Weight Tail-Repaired,exiD:recorded:89:194:4479,89,free_mainline,0.5913679262870736
+Pure-Weight Tail-Repaired,exiD:recorded:89:422:10262,89,merge,0.4584920610077976
+Pure-Weight Tail-Repaired,exiD:recorded:89:503:12164,89,merge,0.26442795560122234
+Pure-Weight Tail-Repaired,exiD:recorded:89:520:12467,89,curved_onramp,0.5727398481183401
+Pure-Weight Tail-Repaired,exiD:recorded:89:525:12511,89,curved_onramp,0.17482951648908593

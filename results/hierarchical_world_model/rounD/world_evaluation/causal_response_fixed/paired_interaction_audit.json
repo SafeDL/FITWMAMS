@@ -1,0 +1,154 @@
+{
+  "freeze_sha256": "098040c6b837ff58e706e1d55126229a5e25ca35b1997706a01c9e740cbba8af",
+  "negative_windows": 1130,
+  "source_sha256": {
+    "four_modes_controlled.csv": "4687fdf6128cf0cbd4ebe970b291fa03e94c1b087de00fe299761c1eccea52cd",
+    "four_modes_factual.csv": "314ab29b38943c00a5bedbb954de73288cb40c1d1228fa4e50c3017a7c29501a"
+  },
+  "spatial_added_handover": 0,
+  "spatial_added_without_visible_change": 0,
+  "stimuli": {
+    "circulating_brake": {
+      "ablation": {
+        "control_contacts": 24,
+        "descriptive_cl95": [
+          0.0,
+          0.0
+        ],
+        "difference": 0.0,
+        "eliminated": 0,
+        "introduced": 0,
+        "selective_contacts": 24,
+        "windows": 884
+      },
+      "clean_factual_support": {
+        "control_contacts": 32,
+        "descriptive_cl95": [
+          -0.054380664652567974,
+          -0.003875968992248062
+        ],
+        "difference": -0.03225806451612903,
+        "eliminated": 20,
+        "introduced": 1,
+        "selective_contacts": 13,
+        "windows": 589
+      },
+      "full": {
+        "control_contacts": 63,
+        "descriptive_cl95": [
+          -0.054271356783919596,
+          -0.03431372549019608
+        ],
+        "difference": -0.04411764705882353,
+        "eliminated": 41,
+        "introduced": 2,
+        "selective_contacts": 24,
+        "windows": 884
+      },
+      "handover": {
+        "common_handover": 492,
+        "full_earlier": 3,
+        "full_handover_without_nominal_change": 49,
+        "full_later": 0,
+        "nominal_handover": 493,
+        "post_stimulus_handover": 517,
+        "targets_with_unrelated_deferral": 73
+      }
+    },
+    "entry_acceleration": {
+      "ablation": {
+        "control_contacts": 16,
+        "descriptive_cl95": [
+          0.0,
+          0.0
+        ],
+        "difference": 0.0,
+        "eliminated": 0,
+        "introduced": 0,
+        "selective_contacts": 16,
+        "windows": 475
+      },
+      "clean_factual_support": {
+        "control_contacts": 6,
+        "descriptive_cl95": [
+          -0.008645533141210375,
+          0.0
+        ],
+        "difference": -0.002717391304347826,
+        "eliminated": 1,
+        "introduced": 0,
+        "selective_contacts": 5,
+        "windows": 368
+      },
+      "full": {
+        "control_contacts": 17,
+        "descriptive_cl95": [
+          -0.006928406466512702,
+          0.0
+        ],
+        "difference": -0.002105263157894737,
+        "eliminated": 1,
+        "introduced": 0,
+        "selective_contacts": 16,
+        "windows": 475
+      },
+      "handover": {
+        "common_handover": 1,
+        "full_earlier": 0,
+        "full_handover_without_nominal_change": 0,
+        "full_later": 0,
+        "nominal_handover": 1,
+        "post_stimulus_handover": 1,
+        "targets_with_unrelated_deferral": 15
+      }
+    },
+    "spatial_negative": {
+      "ablation": {
+        "control_contacts": 12,
+        "descriptive_cl95": [
+          0.0,
+          0.0
+        ],
+        "difference": 0.0,
+        "eliminated": 0,
+        "introduced": 0,
+        "selective_contacts": 12,
+        "windows": 1130
+      },
+      "clean_factual_support": {
+        "control_contacts": 7,
+        "descriptive_cl95": [
+          0.0,
+          0.0
+        ],
+        "difference": 0.0,
+        "eliminated": 0,
+        "introduced": 0,
+        "selective_contacts": 7,
+        "windows": 793
+      },
+      "full": {
+        "control_contacts": 12,
+        "descriptive_cl95": [
+          0.0,
+          0.0
+        ],
+        "difference": 0.0,
+        "eliminated": 0,
+        "introduced": 0,
+        "selective_contacts": 12,
+        "windows": 1130
+      },
+      "handover": {
+        "common_handover": 0,
+        "full_earlier": 0,
+        "full_handover_without_nominal_change": 0,
+        "full_later": 0,
+        "nominal_handover": 0,
+        "post_stimulus_handover": 0,
+        "targets_with_unrelated_deferral": 24
+      }
+    }
+  },
+  "verified_paired_prefix": true
+}

@@ -1,0 +1,42 @@
+{
+  "status": "passed",
+  "checks": {
+    "production_EVT_unchanged": true,
+    "ADS_weights_unchanged": true,
+    "independent_EVT_recordings": true,
+    "200_complete_recording_bootstraps": true,
+    "all_methods_equal_event_budget": true,
+    "source_events_heldout": true,
+    "one_source_per_interaction_group_per_method": true,
+    "selection_frozen_before_execution": true,
+    "source_generation_ran_frozen_code": true,
+    "unmodified_source_C0_K_dimensions_and_road": true,
+    "actual_past_only_no_ego_future": true,
+    "all_inputs_passed_common_physical_support": true,
+    "all_inputs_use_the_same_official_ADS": true,
+    "no_invalid_initialization_counted_as_ADS_failure": true,
+    "all_saved_traces_complete_finite_and_hash_verified": true,
+    "ego_outcomes_equal_backend_trace_flags": true,
+    "executions_start_at_measured_source_positions": true,
+    "four_unique_rollouts_for_every_source": true,
+    "shared_sources_reuse_executions": true,
+    "no_unreported_or_missing_ADS_executions": true,
+    "freeze_precedes_every_ADS_result": true,
+    "event_level_any_failure_recomputed_from_all_four_rollouts": true,
+    "heldout_calibration_counts_recomputed": true,
+    "all_requested_figures_are_root_PNGs": true,
+    "no_PDF_generated": true,
+    "rendered_panel_alignment_passed": true
+  },
+  "failed": [],
+  "source_events_per_method": 200,
+  "rollouts_per_event": 4,
+  "unique_source_events": 591,
+  "unique_ADS_executions": 2364,
+  "figure_sha256": {
+    "figures/evt/highD/risk_validation/evt_reliability.png": "ff79e82d9296f160b6d4a3396e1b37c257378b3578c4cf3d466557387113fe50",
+    "figures/evt/highD/risk_validation/joint_prior_reliability.png": "6cb56e6fc56c090dc212315856270756b56a38a146a9b796767fc21cc256c33c"
+  },
+  "audit_source_sha256": "3cbe3a5926ac12fc1d87a3c5c0e32972a66251e02d145d2f2de03cb7746bc8fa",
+  "new_world_executions": 0
+}

@@ -1,0 +1,11 @@
+{
+  "source": "8267408f1f29edb2ac918550c95d1218250f1aabbb2d751ea36ccf4323f1a6fe",
+  "events": 270,
+  "scored_runs": 17820,
+  "true_rollouts": 8910,
+  "censoring": "common precontact prefix of all 32 frozen samples, deterministic baseline and source; same physical leader required for gap",
+  "horizon_metrics": "endpoint at 1/3/5.96s, after actual target integration; observed action metrics time-then-event equal",
+  "RMSE": "sqrt(mean(event mean squared error of ensemble mean))",
+  "CRPS": "empirical all-pairs",
+  "bootstrap": "2000 recording clusters; paired same event/mask; no CI below3 recordings"
+}

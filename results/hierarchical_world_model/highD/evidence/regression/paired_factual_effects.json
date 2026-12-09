@@ -1,0 +1,482 @@
+[
+  {
+    "scope": "legacy_window",
+    "reference": "cached_diffusion_DDIM20_zero",
+    "candidate": "history_full",
+    "baseline": "frozen_full",
+    "metric": "ade_m",
+    "difference": 0.0,
+    "cluster_ci95": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "scope": "legacy_window",
+    "reference": "cached_diffusion_DDIM20_zero",
+    "candidate": "history_full",
+    "baseline": "frozen_full",
+    "metric": "fde_m",
+    "difference": 0.0,
+    "cluster_ci95": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "scope": "legacy_window",
+    "reference": "cached_diffusion_DDIM20_zero",
+    "candidate": "history_full",
+    "baseline": "frozen_full",
+    "metric": "target_ade_m",
+    "difference": 0.0,
+    "cluster_ci95": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "scope": "legacy_window",
+    "reference": "cached_diffusion_DDIM20_zero",
+    "candidate": "history_full",
+    "baseline": "frozen_full",
+    "metric": "collision",
+    "difference": 0.0,
+    "cluster_ci95": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "scope": "legacy_window",
+    "reference": "cached_diffusion_DDIM20_zero",
+    "candidate": "history_full",
+    "baseline": "frozen_full",
+    "metric": "offroad",
+    "difference": 0.0,
+    "cluster_ci95": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "scope": "legacy_window",
+    "reference": "cached_diffusion_DDIM20_zero",
+    "candidate": "history_autonomous",
+    "baseline": "frozen_autonomous",
+    "metric": "ade_m",
+    "difference": 0.0,
+    "cluster_ci95": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "scope": "legacy_window",
+    "reference": "cached_diffusion_DDIM20_zero",
+    "candidate": "history_autonomous",
+    "baseline": "frozen_autonomous",
+    "metric": "fde_m",
+    "difference": 0.0,
+    "cluster_ci95": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "scope": "legacy_window",
+    "reference": "cached_diffusion_DDIM20_zero",
+    "candidate": "history_autonomous",
+    "baseline": "frozen_autonomous",
+    "metric": "target_ade_m",
+    "difference": 0.0,
+    "cluster_ci95": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "scope": "legacy_window",
+    "reference": "cached_diffusion_DDIM20_zero",
+    "candidate": "history_autonomous",
+    "baseline": "frozen_autonomous",
+    "metric": "collision",
+    "difference": 0.0,
+    "cluster_ci95": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "scope": "legacy_window",
+    "reference": "cached_diffusion_DDIM20_zero",
+    "candidate": "history_autonomous",
+    "baseline": "frozen_autonomous",
+    "metric": "offroad",
+    "difference": 0.0,
+    "cluster_ci95": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "scope": "new_long_log",
+    "reference": "log",
+    "candidate": "history_full",
+    "baseline": "frozen_full",
+    "metric": "ade_m",
+    "difference": 0.0,
+    "cluster_ci95": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "scope": "new_long_log",
+    "reference": "log",
+    "candidate": "history_full",
+    "baseline": "frozen_full",
+    "metric": "fde_m",
+    "difference": 0.0,
+    "cluster_ci95": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "scope": "new_long_log",
+    "reference": "log",
+    "candidate": "history_full",
+    "baseline": "frozen_full",
+    "metric": "target_ade_m",
+    "difference": 0.0,
+    "cluster_ci95": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "scope": "new_long_log",
+    "reference": "log",
+    "candidate": "history_full",
+    "baseline": "frozen_full",
+    "metric": "collision",
+    "difference": 0.0,
+    "cluster_ci95": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "scope": "new_long_log",
+    "reference": "log",
+    "candidate": "history_full",
+    "baseline": "frozen_full",
+    "metric": "offroad",
+    "difference": 0.0,
+    "cluster_ci95": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "scope": "new_long_log",
+    "reference": "log",
+    "candidate": "history_autonomous",
+    "baseline": "frozen_autonomous",
+    "metric": "ade_m",
+    "difference": -0.1097329571614021,
+    "cluster_ci95": [
+      -0.3680149708026899,
+      0.0011383180527577723
+    ]
+  },
+  {
+    "scope": "new_long_log",
+    "reference": "log",
+    "candidate": "history_autonomous",
+    "baseline": "frozen_autonomous",
+    "metric": "fde_m",
+    "difference": -0.38691072759702233,
+    "cluster_ci95": [
+      -1.3250282940716547,
+      -0.0021134776918707095
+    ]
+  },
+  {
+    "scope": "new_long_log",
+    "reference": "log",
+    "candidate": "history_autonomous",
+    "baseline": "frozen_autonomous",
+    "metric": "target_ade_m",
+    "difference": -0.010447829843679726,
+    "cluster_ci95": [
+      -0.03355745212911255,
+      0.01213078679741996
+    ]
+  },
+  {
+    "scope": "new_long_log",
+    "reference": "log",
+    "candidate": "history_autonomous",
+    "baseline": "frozen_autonomous",
+    "metric": "collision",
+    "difference": -0.001550387596899225,
+    "cluster_ci95": [
+      -0.01515343793262575,
+      0.00796892430278884
+    ]
+  },
+  {
+    "scope": "new_long_log",
+    "reference": "log",
+    "candidate": "history_autonomous",
+    "baseline": "frozen_autonomous",
+    "metric": "offroad",
+    "difference": 0.0,
+    "cluster_ci95": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "scope": "new_short",
+    "reference": "diffusion",
+    "candidate": "history_full",
+    "baseline": "frozen_full",
+    "metric": "ade_m",
+    "difference": 0.0,
+    "cluster_ci95": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "scope": "new_short",
+    "reference": "diffusion",
+    "candidate": "history_full",
+    "baseline": "frozen_full",
+    "metric": "fde_m",
+    "difference": 0.0,
+    "cluster_ci95": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "scope": "new_short",
+    "reference": "diffusion",
+    "candidate": "history_full",
+    "baseline": "frozen_full",
+    "metric": "target_ade_m",
+    "difference": 0.0,
+    "cluster_ci95": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "scope": "new_short",
+    "reference": "diffusion",
+    "candidate": "history_full",
+    "baseline": "frozen_full",
+    "metric": "collision",
+    "difference": 0.0,
+    "cluster_ci95": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "scope": "new_short",
+    "reference": "diffusion",
+    "candidate": "history_full",
+    "baseline": "frozen_full",
+    "metric": "offroad",
+    "difference": 0.0,
+    "cluster_ci95": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "scope": "new_short",
+    "reference": "diffusion",
+    "candidate": "history_autonomous",
+    "baseline": "frozen_autonomous",
+    "metric": "ade_m",
+    "difference": -0.016583252273149923,
+    "cluster_ci95": [
+      -0.03312260307754909,
+      -0.0009950236255655638
+    ]
+  },
+  {
+    "scope": "new_short",
+    "reference": "diffusion",
+    "candidate": "history_autonomous",
+    "baseline": "frozen_autonomous",
+    "metric": "fde_m",
+    "difference": -0.07623361952510893,
+    "cluster_ci95": [
+      -0.17455693473694509,
+      -0.002492930943505954
+    ]
+  },
+  {
+    "scope": "new_short",
+    "reference": "diffusion",
+    "candidate": "history_autonomous",
+    "baseline": "frozen_autonomous",
+    "metric": "target_ade_m",
+    "difference": 0.0016584166418459818,
+    "cluster_ci95": [
+      -2.423045962096637e-06,
+      0.004714767194307899
+    ]
+  },
+  {
+    "scope": "new_short",
+    "reference": "diffusion",
+    "candidate": "history_autonomous",
+    "baseline": "frozen_autonomous",
+    "metric": "collision",
+    "difference": 0.0,
+    "cluster_ci95": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "scope": "new_short",
+    "reference": "diffusion",
+    "candidate": "history_autonomous",
+    "baseline": "frozen_autonomous",
+    "metric": "offroad",
+    "difference": 0.0,
+    "cluster_ci95": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "scope": "new_short",
+    "reference": "log",
+    "candidate": "history_full",
+    "baseline": "frozen_full",
+    "metric": "ade_m",
+    "difference": 0.0,
+    "cluster_ci95": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "scope": "new_short",
+    "reference": "log",
+    "candidate": "history_full",
+    "baseline": "frozen_full",
+    "metric": "fde_m",
+    "difference": 0.0,
+    "cluster_ci95": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "scope": "new_short",
+    "reference": "log",
+    "candidate": "history_full",
+    "baseline": "frozen_full",
+    "metric": "target_ade_m",
+    "difference": 0.0,
+    "cluster_ci95": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "scope": "new_short",
+    "reference": "log",
+    "candidate": "history_full",
+    "baseline": "frozen_full",
+    "metric": "collision",
+    "difference": 0.0,
+    "cluster_ci95": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "scope": "new_short",
+    "reference": "log",
+    "candidate": "history_full",
+    "baseline": "frozen_full",
+    "metric": "offroad",
+    "difference": 0.0,
+    "cluster_ci95": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "scope": "new_short",
+    "reference": "log",
+    "candidate": "history_autonomous",
+    "baseline": "frozen_autonomous",
+    "metric": "ade_m",
+    "difference": -0.016583252273149923,
+    "cluster_ci95": [
+      -0.03312260307754909,
+      -0.0009950236255655638
+    ]
+  },
+  {
+    "scope": "new_short",
+    "reference": "log",
+    "candidate": "history_autonomous",
+    "baseline": "frozen_autonomous",
+    "metric": "fde_m",
+    "difference": -0.07623361952510893,
+    "cluster_ci95": [
+      -0.17455693473694509,
+      -0.002492930943505954
+    ]
+  },
+  {
+    "scope": "new_short",
+    "reference": "log",
+    "candidate": "history_autonomous",
+    "baseline": "frozen_autonomous",
+    "metric": "target_ade_m",
+    "difference": 0.0016584166418459818,
+    "cluster_ci95": [
+      -2.423045962096637e-06,
+      0.004714767194307899
+    ]
+  },
+  {
+    "scope": "new_short",
+    "reference": "log",
+    "candidate": "history_autonomous",
+    "baseline": "frozen_autonomous",
+    "metric": "collision",
+    "difference": 0.0,
+    "cluster_ci95": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "scope": "new_short",
+    "reference": "log",
+    "candidate": "history_autonomous",
+    "baseline": "frozen_autonomous",
+    "metric": "offroad",
+    "difference": 0.0,
+    "cluster_ci95": [
+      0.0,
+      0.0
+    ]
+  }
+]

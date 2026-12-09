@@ -1,0 +1,35 @@
+{
+  "arms": [
+    "Official",
+    "Natural-Keep-Only",
+    "Tail-Repaired"
+  ],
+  "base_layers": [
+    "model_decoder.post_fusion.",
+    "model_decoder.final_layer.",
+    "model_decoder.dit.blocks.3."
+  ],
+  "condition_gain": 8.0,
+  "context_width": 34,
+  "expert_correction_per_update": [
+    4,
+    4
+  ],
+  "expert_rate": 0.0003,
+  "keep_per_update": [
+    6,
+    6,
+    6
+  ],
+  "road_conflict_forecast": null,
+  "role": "Budget-matched natural retention",
+  "router_labels": "neutral for retention; brake or pace for certified directional corrections",
+  "router_rate": 0.001,
+  "routing": "supervised expert assignment during correction training; learned soft routing at inference",
+  "seed": 20260926,
+  "shared_offroad_per_update": 2,
+  "shared_parameters_receive_directional_gradients": false,
+  "updates": [
+    1000
+  ]
+}

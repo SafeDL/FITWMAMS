@@ -1,0 +1,85 @@
+{
+  "batch_size": 24,
+  "generated_blas_threads": 1,
+  "manifest_sha256": "3e1f811ecfe5efd6777e0e1f7978e530a620a01870bf7429818c4d3f8b81b760",
+  "mode": "final_test",
+  "numeric_comparison": "array_equal over the entire physical prefix",
+  "original_batch_peers": "generated: live physics; recorded: original sealed peer prefixes with live focal physics",
+  "recorded_blas_threads": 32,
+  "recorded_history_in_exact_replay": "generated_history(scene)",
+  "recorded_manifest_description": "Fixed regression with observed pre-window history and the released weights",
+  "recorded_measured_history_control": {
+    "changed_first_command": 44,
+    "inputs": "The batch uses the same initial physical states, policy, decision streams, actuator and BLAS setting, and loads measured pre-window histories for all cases.",
+    "maximum_absolute_acceleration_difference_mps2": 1.32634943218955,
+    "maximum_absolute_steering_difference_rad": 0.002643041754361,
+    "tested_arm_rollouts": 44
+  },
+  "recorded_original_execution": {
+    "cohort_windows": 2338,
+    "directly_replayed_arms": [
+      "Official",
+      "Tail-Repaired"
+    ],
+    "directly_replayed_windows": 22,
+    "frozen_recorded_table_sha256": {
+      "Natural-Keep-Only": "197407a25dbb9361552c94cddad53689d298b10e8e744823ed17f34399e46dc1",
+      "Official": "ac1cf94d6aa6ef1bca3a9dfcfcf32a70a980f664e616ebe4ea293a84b15dabcc",
+      "Tail-Repaired": "4547a5f3c05b78a9e26d4a197c409a3e699bc4de6b9067cb7205f16c16776ec7"
+    },
+    "git_objects": {
+      "ads/rounD/enhancement_evaluate.py": {
+        "blob": "afbfc9bd3318d1ab00e7cc1cf7d43fbebb5d3acf",
+        "call_site": "run/recorded_v3: route B copies all three recorded tables",
+        "sha256": "cef2b44fcb9add5432e0bb7b62e8bb11f71689b73fcd817c84998f526706b080"
+      },
+      "ads/rounD/independent_evaluate.py": {
+        "blob": "b3bd7b78eca93afa26afefbb74a61a3f019faf4e",
+        "call_site": "run_batch passes loaded items to common.run_ads",
+        "sha256": "a528ae9a46b2cc3211b0a79b1780beb508ce3f6900bbda14ed052604f9c54bc4"
+      },
+      "ads/rounD/phase_e_initial.py": {
+        "blob": "a9b43148d8224ad6627b0de097aaa3ed00d0394f",
+        "call_site": "run_ads passes make_world as factory without a history argument",
+        "sha256": "476097af09527fb8a42976d69b359d4369553760194435ef7dc2be36d8d8cba9"
+      },
+      "execution_protocol.json": {
+        "blob": "84e517fe89ba9d6eb0481af17baa4d47321b7523",
+        "fields": "route, recorded_source, sources_sha256, weights_sha256",
+        "sha256": "e5acd40897e3cc0e3737bc7c3eebad7b14edfc966ea6ed98c5ce5dfbe0f73d32"
+      },
+      "independent_result.json": {
+        "blob": "f03a3fcd714b1f09ebc8e716edfca05076386861",
+        "fields": "pair_counts.recorded, execution_sha256, evidence_sha256, recorded_source, route",
+        "sha256": "29f49c12525a73c2f3011a027836ea026ffc787207ef2d2fdd7a99dafb5a43d1"
+      }
+    },
+    "reuse_applies_to": [
+      "Official",
+      "Natural-Keep-Only",
+      "Tail-Repaired"
+    ],
+    "selection": "B",
+    "source_protocol_description": "Stage 3.4 fixed regression for the identical frozen weights (reused)"
+  },
+  "seed": 20260926,
+  "source_execution_sha256": "9b22f128994a03f4ca09c9af74fcb6408a8127f6bc6f9919192a638f5ebd308f",
+  "verified_arm_rollouts": 218,
+  "verified_fields": [
+    "all_agents_state",
+    "all_agents_commands",
+    "presence",
+    "takeovers",
+    "occupancy_release",
+    "first_violation",
+    "terminal_frame",
+    "offroad",
+    "collision",
+    "background_collision",
+    "background_offroad",
+    "finite",
+    "deviated_frame",
+    "conflict_frame",
+    "world_valid_prefix"
+  ]
+}

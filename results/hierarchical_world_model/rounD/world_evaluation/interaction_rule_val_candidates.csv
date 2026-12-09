@@ -1,0 +1,6 @@
+arm,retained,actors,factual_retention,circulating_brake,entry_acceleration,spatial_negative,handovers,windows,negative_handover_rate,both_positive_stimuli_improve
+always_reference,1489,1489,1.0,0.0,0.0,0.0,0,120,0.0,False
+directed_roles,1479,1489,0.9932840832773674,-0.07920792079207921,0.09433962264150944,0.0,6,120,0.05,False
+original,1467,1489,0.9852249832102082,-0.06930693069306931,0.09433962264150944,0.0,8,120,0.06666666666666667,False
+paired_response,1480,1489,0.9939556749496307,-0.07920792079207921,0.0,0.0,6,120,0.05,False
+paired_response_earlier,1477,1489,0.9919408999328408,-0.07920792079207921,0.0,0.0,6,120,0.05,False

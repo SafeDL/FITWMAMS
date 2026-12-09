@@ -1,0 +1,28 @@
+{
+  "windows": 1813,
+  "sealed_offroad_windows": 564,
+  "raw_offroad_windows": 564,
+  "sealed_offroad_raw_legal_windows": 0,
+  "sealed_legal_raw_offroad_windows": 0,
+  "centroid_over_0p25m_outside_windows": 58,
+  "moving_windows": 1528,
+  "moving_center_over_0p25m_outside_windows": 4,
+  "same_annotated_dimensions_to_mm_windows": 1813,
+  "max_slot_raw_position_delta_m": 8.418264715215532e-06,
+  "max_slot_raw_dimension_delta_m": 8.190917952788368e-07,
+  "max_slot_raw_heading_delta_rad": 2.3841579643857358e-07,
+  "raw_initial_offroad_windows": 353,
+  "raw_offroad_windows_max_speed_under_0p5mps": 201,
+  "orthophoto_samples_in_image": true,
+  "outside_body_over_1m2_windows": 271,
+  "tagged_overlap_over_0p25m2_windows": {
+    "parking": 0,
+    "bus_lane": 24,
+    "walkway": 72,
+    "crosswalk": 35,
+    "bicycle_lane": 110,
+    "traffic_island": 0
+  },
+  "ego_corridor_sha256": "607d11706d891964453357e2af2939a940025ca8edfb9c700bba06a3bbe40845",
+  "table_sha256": "84d9f261c90ce84083556f828da9ba4ba072e1ce38a49ff8ae4a0a32b16201d9"
+}

@@ -1,0 +1,861 @@
+{
+  "purpose": "Establish tail-reference adequacy and sampleable multi-vehicle conditions using frozen results.",
+  "reference_adaptation": "Style and diagnostic organization only; no old event types, outputs or conclusions transferred.",
+  "pdf_generated": false,
+  "new_training_or_world_executions": 0,
+  "export_contract": "300 dpi PNG only; genuine Times New Roman, no titles or explanatory paragraphs.",
+  "plotting_source": "process_dataset/highD/plot_risk_construction.py",
+  "support_source": "process_dataset/src/risk_figure_data.py",
+  "style": {
+    "titles": false,
+    "explanatory_paragraphs": false,
+    "font": "Times New Roman",
+    "verified_font_faces": {
+      "regular": {
+        "family": "Times New Roman",
+        "sha256": "4e98adeff8ccc8ef4e3ece8d4547e288ff85fdc9c7ca711a4599c234874bbe86"
+      },
+      "bold": {
+        "family": "Times New Roman",
+        "sha256": "4357b63cef20c01661a53c5dae70ffd20cb4765503aaed6d38b17a57c5a90bff"
+      },
+      "italic": {
+        "family": "Times New Roman",
+        "sha256": "c25ae529b4cecdbca148b6ccb862ee0abad770af8b1fd29c8dba619d1b8da78a"
+      }
+    },
+    "colors": {
+      "observed": "#4C78A8",
+      "model": "#F58518",
+      "reference": "#333333"
+    },
+    "panel_labels": "Bold lowercase, a–f",
+    "statistics_detail": "External caption and source JSON",
+    "layout": "Compact two-row three-column grid; square prior cells align 2-D and 3-D axes",
+    "line_width_pt": 1.45,
+    "pca_marker_area_pt2": 4.5,
+    "pca_box_zoom": 1.0
+  },
+  "figures": [
+    {
+      "question": "Do the selected event tail and its fitted probability reference support tail-based condition construction?",
+      "archetype": "Compact six-panel diagnostic grid",
+      "panels": [
+        "Risk population and selected threshold, without repeated GPD overlay",
+        "Mean excess at every scanned threshold",
+        "Shape profile at every scanned threshold",
+        "Tail survival with recording-bootstrap band",
+        "Tail-event fraction in each of the 51 fit recordings",
+        "Full threshold-reselection uncertainty"
+      ],
+      "panel_roles": [
+        "Locate the selected tail within the event population",
+        "Check the mean-excess behavior used for tail modeling",
+        "Show parameter sensitivity to the candidate threshold",
+        "Check the fitted tail probabilities against observations",
+        "Describe source-recording heterogeneity at the fixed threshold",
+        "Quantify uncertainty in threshold reselection"
+      ],
+      "boundary": "This figure shows in-sample tail adequacy and threshold uncertainty. Independent calibration remains in the numerical report; threshold uncertainty is wide, with no stable-threshold or superiority claim.",
+      "removed_panels": "Previous g (held-out calibration) and h (return levels) omitted from the main image at user request. All numerical results and protocols retained.",
+      "redundancy_revision": "Survival is the sole distribution-fit panel. QQ was replaced by source-recording heterogeneity; the full-population histogram no longer repeats the GPD fit.",
+      "fit_events": 85904,
+      "tail_events": 2668,
+      "threshold_candidates": 342,
+      "recording_heterogeneity": {
+        "recordings_displayed": 51,
+        "events_displayed": 85904,
+        "tail_events_displayed": 2668,
+        "threshold": 0.5315836071968079,
+        "pooled_tail_fraction": 0.031057925125721735,
+        "source_data": "fit_recording_tail_fractions.csv",
+        "scope": "Descriptive fractions at one fixed threshold in the fit population; not held-out probability calibration or confidence intervals."
+      },
+      "bootstrap_replicates_displayed": 200,
+      "intervals": "Pointwise percentile 95%; whole recording resampling. Survival below a bootstrap draw's reselected threshold uses its empirical branch. Held-out calibration is reported separately in evt_validation.json and tail_calibration.csv.",
+      "survival_display": {
+        "log_axis_lower_limit": 1.6914712564432315e-06,
+        "all_empirical_and_fitted_points_in_view": true,
+        "ci_lower_min": 0.0,
+        "zero_bound_handling": "The bounded-tail bootstrap band reaches zero near the upper endpoint. Zero cannot appear on a log axis; complete interval values retained in tail_survival_band.csv."
+      },
+      "image": "figures/evt/highD/risk_validation/evt_reliability.png",
+      "sha256": "ff79e82d9296f160b6d4a3396e1b37c257378b3578c4cf3d466557387113fe50",
+      "quality": {
+        "alignment": {
+          "schema_version": 1,
+          "applicable": true,
+          "auditable": true,
+          "verdict": "PASS",
+          "backend": "python-matplotlib",
+          "summary": {
+            "fail": 0,
+            "warn": 0,
+            "comparisons": 7,
+            "exemptions": 0
+          },
+          "tolerances": {
+            "alignment_pt": 1.5,
+            "gutter_pt": 1.5
+          },
+          "layout": {
+            "schema_version": 1,
+            "backend": "python-matplotlib",
+            "figure": {
+              "width_pt": 518.4,
+              "height_pt": 284.40000000000003
+            },
+            "panels": [
+              {
+                "id": "a",
+                "bbox_pt": [
+                  44.064,
+                  170.96905785123968,
+                  174.70080000000002,
+                  267.336
+                ],
+                "grid_id": "matplotlib-grid-1",
+                "row_start": 0,
+                "row_stop": 1,
+                "col_start": 0,
+                "col_stop": 2,
+                "panel_label": "a",
+                "panel_label_anchor_pt": [
+                  10.064000000000002,
+                  272.33599999999996
+                ]
+              },
+              {
+                "id": "b",
+                "bbox_pt": [
+                  212.0256,
+                  170.96905785123968,
+                  342.6624,
+                  267.336
+                ],
+                "grid_id": "matplotlib-grid-1",
+                "row_start": 0,
+                "row_stop": 1,
+                "col_start": 2,
+                "col_stop": 4,
+                "panel_label": "b",
+                "panel_label_anchor_pt": [
+                  178.02560000000003,
+                  272.33599999999996
+                ]
+              },
+              {
+                "id": "c",
+                "bbox_pt": [
+                  379.9872,
+                  170.96905785123968,
+                  510.6239999999999,
+                  267.336
+                ],
+                "grid_id": "matplotlib-grid-1",
+                "row_start": 0,
+                "row_stop": 1,
+                "col_start": 4,
+                "col_stop": 6,
+                "panel_label": "c",
+                "panel_label_anchor_pt": [
+                  345.9872,
+                  272.33599999999996
+                ]
+              },
+              {
+                "id": "d",
+                "bbox_pt": [
+                  44.064,
+                  34.128,
+                  174.70080000000002,
+                  130.49494214876034
+                ],
+                "grid_id": "matplotlib-grid-1",
+                "row_start": 1,
+                "row_stop": 2,
+                "col_start": 0,
+                "col_stop": 2,
+                "panel_label": "d",
+                "panel_label_anchor_pt": [
+                  10.064000000000002,
+                  135.49494214876034
+                ]
+              },
+              {
+                "id": "e",
+                "bbox_pt": [
+                  212.0256,
+                  34.128,
+                  342.6624,
+                  130.49494214876034
+                ],
+                "grid_id": "matplotlib-grid-1",
+                "row_start": 1,
+                "row_stop": 2,
+                "col_start": 2,
+                "col_stop": 4,
+                "panel_label": "e",
+                "panel_label_anchor_pt": [
+                  178.02560000000003,
+                  135.49494214876034
+                ]
+              },
+              {
+                "id": "f",
+                "bbox_pt": [
+                  379.9872,
+                  34.128,
+                  510.6239999999999,
+                  130.49494214876034
+                ],
+                "grid_id": "matplotlib-grid-1",
+                "row_start": 1,
+                "row_stop": 2,
+                "col_start": 4,
+                "col_stop": 6,
+                "panel_label": "f",
+                "panel_label_anchor_pt": [
+                  345.9872,
+                  135.49494214876034
+                ]
+              }
+            ],
+            "row_groups": [
+              {
+                "id": "inferred-row-1",
+                "panels": [
+                  "a",
+                  "b",
+                  "c"
+                ]
+              },
+              {
+                "id": "inferred-row-2",
+                "panels": [
+                  "d",
+                  "e",
+                  "f"
+                ]
+              }
+            ],
+            "column_groups": [
+              {
+                "id": "inferred-column-1",
+                "panels": [
+                  "a",
+                  "d"
+                ]
+              },
+              {
+                "id": "inferred-column-2",
+                "panels": [
+                  "b",
+                  "e"
+                ]
+              },
+              {
+                "id": "inferred-column-3",
+                "panels": [
+                  "c",
+                  "f"
+                ]
+              }
+            ],
+            "boundary_groups": [],
+            "exemptions": []
+          },
+          "findings": []
+        },
+        "text": {
+          "backend": "Matplotlib Agg",
+          "export": "PNG only, per user instruction",
+          "pdf_generated": false,
+          "minimum_text_size_pt": 7.0,
+          "clipped_text": [],
+          "text_overlap_candidates": [],
+          "resolved_text_font_families": [
+            "Times New Roman"
+          ],
+          "rendered_math_glyph_font_families": [
+            "Times New Roman"
+          ],
+          "minimum_math_glyph_size_pt": 5.6,
+          "axes_titles": [],
+          "figure_title": false,
+          "explanatory_figure_text": []
+        }
+      },
+      "size_inches": [
+        7.2,
+        3.95
+      ],
+      "dpi": 300
+    },
+    {
+      "question": "How closely do the sampled initial states and sparse knots represent the observed tail-condition population?",
+      "archetype": "Two-row three-column diagnostic grid, with KS and two reference-fitted 3-D PCA projections on the lower row",
+      "panels": [
+        "NPC occupancy",
+        "Predefined front gap",
+        "Predefined front relative speed",
+        "All 26 initial and 36 knot KS distances",
+        "All initial states in reference-fitted 3-D PCA",
+        "All sparse knots in reference-fitted 3-D PCA"
+      ],
+      "fit_scope": "All-tail training-target fit, not recording generalization or full dependence preservation.",
+      "same_front_gap": {
+        "ks": 0.029472954230235784,
+        "real_n": 2884,
+        "generated_n": 2884,
+        "bins": [
+          5.403809070587158,
+          9.5408487478892,
+          13.677888425191243,
+          17.814928102493287,
+          21.95196777979533,
+          26.08900745709737,
+          30.226047134399415,
+          34.36308681170146,
+          38.5001264890035,
+          42.63716616630554,
+          46.77420584360758,
+          50.911245520909624,
+          55.04828519821167,
+          59.185324875513714,
+          63.322364552815756,
+          67.4594042301178,
+          71.59644390741984,
+          75.73348358472188,
+          79.87052326202392,
+          84.00756293932596,
+          88.144602616628,
+          92.28164229393005,
+          96.41868197123209,
+          100.55572164853413,
+          104.69276132583619,
+          108.82980100313823,
+          112.96684068044027,
+          117.10388035774231,
+          121.24092003504435,
+          125.3779597123464,
+          129.51499938964844
+        ],
+        "complete_support": true
+      },
+      "same_front_relative_speed": {
+        "ks": 0.03744798890429958,
+        "real_n": 2884,
+        "generated_n": 2884,
+        "bins": [
+          -17.020000457763672,
+          -16.229625574747722,
+          -15.439250691731772,
+          -14.64887580871582,
+          -13.85850092569987,
+          -13.06812604268392,
+          -12.277751159667968,
+          -11.487376276652018,
+          -10.697001393636068,
+          -9.906626510620118,
+          -9.116251627604168,
+          -8.325876744588216,
+          -7.535501861572266,
+          -6.745126978556316,
+          -5.954752095540364,
+          -5.164377212524414,
+          -4.374002329508464,
+          -3.583627446492514,
+          -2.793252563476564,
+          -2.002877680460612,
+          -1.212502797444662,
+          -0.4221279144287102,
+          0.3682469685872398,
+          1.1586218516031899,
+          1.94899673461914,
+          2.73937161763509,
+          3.52974650065104,
+          4.32012138366699,
+          5.110496266682944,
+          5.900871149698894,
+          6.691246032714844
+        ],
+        "complete_support": true
+      },
+      "feature_ks_counts": [
+        26,
+        36
+      ],
+      "feature_ks_summary": "Empirical cumulative fraction across all dimensions in each block.",
+      "pca": {
+        "initial_conditions": {
+          "feature_count": 26,
+          "real_n": 2964,
+          "generated_n": 2964,
+          "reference_valid_counts": [
+            2964,
+            2964,
+            2884,
+            2884,
+            2884,
+            2884,
+            960,
+            960,
+            960,
+            960,
+            753,
+            753,
+            753,
+            753,
+            315,
+            315,
+            315,
+            315,
+            2657,
+            2657,
+            2657,
+            2657,
+            890,
+            890,
+            890,
+            890
+          ],
+          "generated_valid_counts": [
+            2964,
+            2964,
+            2884,
+            2884,
+            2884,
+            2884,
+            970,
+            970,
+            970,
+            970,
+            747,
+            747,
+            747,
+            747,
+            328,
+            328,
+            328,
+            328,
+            2653,
+            2653,
+            2653,
+            2653,
+            897,
+            897,
+            897,
+            897
+          ],
+          "explained_variance_ratio": [
+            0.21875558122839453,
+            0.14493890459168224,
+            0.09170641894189638
+          ],
+          "retained_variance_ratio": 0.45540090476197315,
+          "real_projected_sd": [
+            1.7131110011562851,
+            1.3944354666467222,
+            1.109189629357855
+          ],
+          "generated_projected_sd": [
+            1.230929582327183,
+            1.2055277897096357,
+            1.0098051099622807
+          ],
+          "generated_to_real_projected_sd_ratio": [
+            0.7185346317292646,
+            0.8645274869611833,
+            0.9103989824957964
+          ],
+          "fit_population": "All 2964 observed highD tail conditions only",
+          "preprocessing": "Per-feature mean and population SD from valid real entries only; absent entries replaced by that real mean before the shared projection",
+          "projection": "One full-SVD PCA per feature block; both populations share reference centering, scaling and axes; no whitening",
+          "excluded_rows": 0,
+          "excluded_features": 0,
+          "population_row_definition": "Observed rows follow source dataset is_evt_tail==True in original order; generated rows follow the released sample file in original order",
+          "scope": "Descriptive low-dimensional target-fit comparison, not complete distribution equality or diffusion-plan validation",
+          "source_data": "initial_conditions_pca.csv",
+          "projection_parameters": "initial_conditions_pca.npz",
+          "view": {
+            "elevation": 22,
+            "azimuth": -58,
+            "projection": "orthographic"
+          },
+          "display_limits": [
+            [
+              -17.128317744173778,
+              13.289142963476044
+            ],
+            [
+              -9.271930581843913,
+              5.525306658829111
+            ],
+            [
+              -7.965829432415676,
+              5.5513038137939485
+            ]
+          ],
+          "all_projected_points_in_view": true,
+          "rendering": "All rows, equal alpha and size, interleaved populations in one depth-sorted scatter; no point selection or data-dependent camera search"
+        },
+        "motion_knots": {
+          "feature_count": 36,
+          "real_n": 2964,
+          "generated_n": 2964,
+          "reference_valid_counts": [
+            2884,
+            2884,
+            2884,
+            2884,
+            2884,
+            2884,
+            960,
+            960,
+            960,
+            960,
+            960,
+            960,
+            753,
+            753,
+            753,
+            753,
+            753,
+            753,
+            315,
+            315,
+            315,
+            315,
+            315,
+            315,
+            2657,
+            2657,
+            2657,
+            2657,
+            2657,
+            2657,
+            890,
+            890,
+            890,
+            890,
+            890,
+            890
+          ],
+          "generated_valid_counts": [
+            2884,
+            2884,
+            2884,
+            2884,
+            2884,
+            2884,
+            970,
+            970,
+            970,
+            970,
+            970,
+            970,
+            747,
+            747,
+            747,
+            747,
+            747,
+            747,
+            328,
+            328,
+            328,
+            328,
+            328,
+            328,
+            2653,
+            2653,
+            2653,
+            2653,
+            2653,
+            2653,
+            897,
+            897,
+            897,
+            897,
+            897,
+            897
+          ],
+          "explained_variance_ratio": [
+            0.2990064983520385,
+            0.16380232708314846,
+            0.12978639558748462
+          ],
+          "retained_variance_ratio": 0.5925952210226716,
+          "real_projected_sd": [
+            2.2627488431207547,
+            1.674773466339661,
+            1.490769928698862
+          ],
+          "generated_projected_sd": [
+            2.377425564316102,
+            1.1450781415836642,
+            0.9688423987852205
+          ],
+          "generated_to_real_projected_sd_ratio": [
+            1.0506802695067061,
+            0.6837212104191712,
+            0.6498939776916631
+          ],
+          "fit_population": "All 2964 observed highD tail conditions only",
+          "preprocessing": "Per-feature mean and population SD from valid real entries only; absent entries replaced by that real mean before the shared projection",
+          "projection": "One full-SVD PCA per feature block; both populations share reference centering, scaling and axes; no whitening",
+          "excluded_rows": 0,
+          "excluded_features": 0,
+          "population_row_definition": "Observed rows follow source dataset is_evt_tail==True in original order; generated rows follow the released sample file in original order",
+          "scope": "Descriptive low-dimensional target-fit comparison, not complete distribution equality or diffusion-plan validation",
+          "source_data": "motion_knots_pca.csv",
+          "projection_parameters": "motion_knots_pca.npz",
+          "view": {
+            "elevation": 22,
+            "azimuth": -58,
+            "projection": "orthographic"
+          },
+          "display_limits": [
+            [
+              -17.062606795054975,
+              11.318983454650361
+            ],
+            [
+              -15.398797676173574,
+              14.688249908210636
+            ],
+            [
+              -12.106057757070229,
+              16.287563059196557
+            ]
+          ],
+          "all_projected_points_in_view": true,
+          "rendering": "All rows, equal alpha and size, interleaved populations in one depth-sorted scatter; no point selection or data-dependent camera search"
+        }
+      },
+      "removed_panels": "Previous e/f (one-slot knot quantiles and acceptance bars) replaced; previous g/h representative layouts omitted. All pre-existing validity statistics and sample evidence retained.",
+      "diffusion_plan_scope": "The plotted objects are Flow C0 and sparse K conditions, not generated continuous diffusion plans.",
+      "image": "figures/evt/highD/risk_validation/joint_prior_reliability.png",
+      "sha256": "6cb56e6fc56c090dc212315856270756b56a38a146a9b796767fc21cc256c33c",
+      "quality": {
+        "alignment": {
+          "schema_version": 1,
+          "applicable": true,
+          "auditable": true,
+          "verdict": "PASS",
+          "backend": "python-matplotlib",
+          "summary": {
+            "fail": 0,
+            "warn": 0,
+            "comparisons": 7,
+            "exemptions": 0
+          },
+          "tolerances": {
+            "alignment_pt": 1.5,
+            "gutter_pt": 1.5
+          },
+          "layout": {
+            "schema_version": 1,
+            "backend": "python-matplotlib",
+            "figure": {
+              "width_pt": 518.4,
+              "height_pt": 309.59999999999997
+            },
+            "panels": [
+              {
+                "id": "a",
+                "bbox_pt": [
+                  44.064,
+                  182.9104615384615,
+                  153.7255384615385,
+                  292.57199999999995
+                ],
+                "grid_id": "matplotlib-grid-1",
+                "row_start": 0,
+                "row_stop": 1,
+                "col_start": 0,
+                "col_stop": 1,
+                "panel_label": "a",
+                "panel_label_anchor_pt": [
+                  10.064000000000002,
+                  297.572
+                ]
+              },
+              {
+                "id": "b",
+                "bbox_pt": [
+                  203.07323076923078,
+                  182.9104615384615,
+                  312.73476923076925,
+                  292.57199999999995
+                ],
+                "grid_id": "matplotlib-grid-1",
+                "row_start": 0,
+                "row_stop": 1,
+                "col_start": 1,
+                "col_stop": 2,
+                "panel_label": "b",
+                "panel_label_anchor_pt": [
+                  169.07323076923075,
+                  297.572
+                ]
+              },
+              {
+                "id": "c",
+                "bbox_pt": [
+                  362.08246153846153,
+                  182.9104615384615,
+                  471.74399999999997,
+                  292.57199999999995
+                ],
+                "grid_id": "matplotlib-grid-1",
+                "row_start": 0,
+                "row_stop": 1,
+                "col_start": 2,
+                "col_stop": 3,
+                "panel_label": "c",
+                "panel_label_anchor_pt": [
+                  328.08246153846153,
+                  297.572
+                ]
+              },
+              {
+                "id": "d",
+                "bbox_pt": [
+                  44.064,
+                  41.796000000000035,
+                  153.7255384615385,
+                  151.4575384615385
+                ],
+                "grid_id": "matplotlib-grid-1",
+                "row_start": 1,
+                "row_stop": 2,
+                "col_start": 0,
+                "col_stop": 1,
+                "panel_label": "d",
+                "panel_label_anchor_pt": [
+                  10.064000000000002,
+                  156.45753846153852
+                ]
+              },
+              {
+                "id": "e",
+                "bbox_pt": [
+                  203.07323076923078,
+                  41.79600000000004,
+                  312.73476923076925,
+                  151.4575384615385
+                ],
+                "grid_id": "matplotlib-grid-1",
+                "row_start": 1,
+                "row_stop": 2,
+                "col_start": 1,
+                "col_stop": 2,
+                "panel_label": "e",
+                "panel_label_anchor_pt": [
+                  169.07323076923075,
+                  156.45753846153852
+                ]
+              },
+              {
+                "id": "f",
+                "bbox_pt": [
+                  362.08246153846153,
+                  41.796000000000035,
+                  471.74399999999997,
+                  151.4575384615385
+                ],
+                "grid_id": "matplotlib-grid-1",
+                "row_start": 1,
+                "row_stop": 2,
+                "col_start": 2,
+                "col_stop": 3,
+                "panel_label": "f",
+                "panel_label_anchor_pt": [
+                  328.08246153846153,
+                  156.45753846153852
+                ]
+              }
+            ],
+            "row_groups": [
+              {
+                "id": "inferred-row-1",
+                "panels": [
+                  "a",
+                  "b",
+                  "c"
+                ]
+              },
+              {
+                "id": "inferred-row-2",
+                "panels": [
+                  "d",
+                  "e",
+                  "f"
+                ]
+              }
+            ],
+            "column_groups": [
+              {
+                "id": "inferred-column-1",
+                "panels": [
+                  "a",
+                  "d"
+                ]
+              },
+              {
+                "id": "inferred-column-2",
+                "panels": [
+                  "b",
+                  "e"
+                ]
+              },
+              {
+                "id": "inferred-column-3",
+                "panels": [
+                  "c",
+                  "f"
+                ]
+              }
+            ],
+            "boundary_groups": [],
+            "exemptions": []
+          },
+          "findings": []
+        },
+        "text": {
+          "backend": "Matplotlib Agg",
+          "export": "PNG only, per user instruction",
+          "pdf_generated": false,
+          "minimum_text_size_pt": 7.5,
+          "clipped_text": [],
+          "text_overlap_candidates": [],
+          "resolved_text_font_families": [
+            "Times New Roman"
+          ],
+          "rendered_math_glyph_font_families": [],
+          "minimum_math_glyph_size_pt": null,
+          "axes_titles": [],
+          "figure_title": false,
+          "explanatory_figure_text": []
+        }
+      },
+      "size_inches": [
+        7.2,
+        4.3
+      ],
+      "dpi": 300
+    }
+  ],
+  "visual_review": "Both final PNGs were inspected. Temporary print-render checks found no blocking collisions. Legend label and PCA pane-edge warnings were visually reviewed and the text is clear.",
+  "source_files": [
+    "results/evt/highD/risk_validation/evt_validation.json",
+    "results/evt/highD/risk_validation/evaluation_threshold_scan.csv",
+    "results/evt/highD/risk_validation/recording_bootstrap.csv",
+    "results/evt/highD/risk_validation/tail_calibration.csv",
+    "results/evt/highD/natural_segments.csv",
+    "results/normalizing_flow/highD/samples/generated_samples.npz",
+    "results/normalizing_flow/highD/reports/evaluation_summary.json",
+    "natural_dataset/highD/prepared/scenario_conditions/dataset.npz"
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "protocol_sha256": "adc7b174838ab894e07fc3afd835092b8395878620809d8acac86c421a3b0b80",
+  "index_sha256": "40beb116dcbb612bba6a6f68d076af6b8536b8b3744488da0ead4a855ee39592",
+  "anchors": 15600,
+  "train_windows": 2600,
+  "blocks": {
+    "00.npz": {
+      "features": "b2f7fc0c1975fa0df6e455b99fae8328b80851da09880b6834c458593f44624b",
+      "recovery": "00318c5773d205596c25c7403bf6289785bb94327ba2526c33a8d7a21f55c134"
+    },
+    "01.npz": {
+      "features": "d55de40f7fb1589861e883a5a11611f7607f36b52c29fb237807348771983fbf",
+      "recovery": "633f911ecb56e30184727bf63782daca11168d993d8406e3154ab58dc8e0c47f"
+    },
+    "02.npz": {
+      "features": "f58c309a3522ca15761c2d8f97e24b93d8907a726ea68427a77ad824030fbd03",
+      "recovery": "380ba45274fb7f38770a96bce2b4b6dee1fd556bc47e11bcccb2ae9d0804dd9f"
+    },
+    "03.npz": {
+      "features": "a90253192d007cf6bd84383696b324a1c4d647ccdebaf224dd110012d43847b2",
+      "recovery": "b9af2bd1a0a04db7b630dbea259368d6d7b7ffc678fdc67646b4f21148411a84"
+    },
+    "05.npz": {
+      "features": "007d61e154710cb7cf5a0a7e84b606b45ed26d55671dc3fe46f38aa43c6c0fa1",
+      "recovery": "2888622286f12b51a15bcb28c251e9e7fc9242e7b7111c39ffd3924d04d61c76"
+    },
+    "09.npz": {
+      "features": "7e03e374f6d85ab280988dd396132322ab2248339fbfe35e39cbbb07e2ae56a9",
+      "recovery": "c1df623b4d678078cc46c7d801fbf0371d38ab54867a83fa20b1a8aee36a41c5"
+    },
+    "10.npz": {
+      "features": "f8c8960247a095d5ef360daad50c60b56a219210def0b6017d45f8b31ae8d588",
+      "recovery": "b3c62c29570be679f71b162540e06c19f81193d08c2ceb4b5611b29f79870790"
+    },
+    "12.npz": {
+      "features": "93d50e18ba2f5d6bece901759d3ee52a2eda864abcc645e264a0bd618657e8b7",
+      "recovery": "4f3d7b21ba045d2d02d52f411d19e164b0d84f6845237819d8bf154dbf741616"
+    },
+    "13.npz": {
+      "features": "70dcef33890ddb6f44fcec546687d80767dfe679789ed19232ee5d4319748052",
+      "recovery": "66b339e3d20caf0166b4a3919912b2495c1ca18da5ffc5554724467a6cc0d452"
+    },
+    "14.npz": {
+      "features": "d7c0c6c7bac34c877064967d36a6335a573679a473509da5e00fa9f17154c980",
+      "recovery": "79f01bca65cbefd4985fff51cf8f654e708e8956d829ce839b25f89b432313c5"
+    },
+    "16.npz": {
+      "features": "4ea21bd0515a11ebae3148d0a5fe9b73f0f010b2e9321b96f99f5ed5585e875e",
+      "recovery": "5fead179c1c249e4858adf4f0085ca54922741a54bfef32f0d3779c0184eb5f3"
+    },
+    "17.npz": {
+      "features": "c783d1c2c3f5ad4792114942734834f764f5b5109ce70687072ba7e857963431",
+      "recovery": "c610ad7b1b00340d5a7f92433f039f15edd75756278478e4277d7da53605de16"
+    },
+    "18.npz": {
+      "features": "69fbe37439b5817ba27b484d94210510abbfc3defddb2fad197d65e344ad0692",
+      "recovery": "1dd23a809c939d0d5dd8d343201f64c151aa260b56b3ce6e7ff0d90d13e74c09"
+    },
+    "21.npz": {
+      "features": "376856e60a30473890af3d3f1a55634a504317f8383fc105244e6bba0f943004",
+      "recovery": "82f51f6c82dc970672c39e2513d95c5e7c1b1d65704d48b08204bd4fc2bb14a0"
+    },
+    "22.npz": {
+      "features": "d2659817094708963b5591256d9c59671b30bd1c1aa34ddb1f19bac0c2e6e26a",
+      "recovery": "95c518b9526bcd4154072809cfc655a75b2241cd84ecdfa0dd9498848a060fa1"
+    },
+    "23.npz": {
+      "features": "e7766420be54c48649edce14504fbe669c386abe917f843dc415bd3da490d42d",
+      "recovery": "1cd727ebd898a2e3a9f71fba9b8ea9db5699b3f911ba298f4ad3e5d06d6f1aa2"
+    },
+    "24.npz": {
+      "features": "bd3e916de3df2036b360fab96d290f612ccc576363717a965d5827d5f0b0846d",
+      "recovery": "00e6d3458278bf6f49d4593124ab1ecf09f71cee68c5ddc2b9d2a3a1112a1289"
+    },
+    "25.npz": {
+      "features": "e993fe9e9c23dbc6c2be092faa4ffe65f143b5ef6035d4dd4f4030c99eda4335",
+      "recovery": "a00fa83794130d4cbd8b7921352583a1cc40f95e691fc5f5011d30e4aef42d79"
+    },
+    "27.npz": {
+      "features": "e00c7b2c8a5361c924f627f56291a2c319532d5ed9a477c36b6c3c8e1e2d63d9",
+      "recovery": "b3e064c42de4ee961e5649a4c88e460508ec0a462005f84772054e50438486c4"
+    },
+    "29.npz": {
+      "features": "a5e63db52b786d9bf8ada744b961550666717ef8d15ffa56e2355695cc2a06a3",
+      "recovery": "be0d911401ff5515430c052001405a01188d76aaee573d74c5e91602c40d6699"
+    },
+    "31.npz": {
+      "features": "4d352668d8b00c6fdc14b7a4c93354b42e1672d7d78eacd79c61895c8a191191",
+      "recovery": "6ac9587329cdc20620ecfb674f4af5c28c6172a512516164e00803ce0860b441"
+    }
+  }
+}

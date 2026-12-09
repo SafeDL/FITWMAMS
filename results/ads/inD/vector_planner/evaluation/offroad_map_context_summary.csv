@@ -1,0 +1,10 @@
+arm,human_map_context,windows,offroad_cases,collision_cases
+Base,human_boundary_or_tagged_overlap,555,433,22
+Base,human_center_beyond_corridor,9,8,0
+Base,human_footprint_within_corridor,1249,213,126
+Natural-Keep-Only,human_boundary_or_tagged_overlap,555,428,22
+Natural-Keep-Only,human_center_beyond_corridor,9,8,0
+Natural-Keep-Only,human_footprint_within_corridor,1249,204,125
+Pure-Weight Tail-Repaired,human_boundary_or_tagged_overlap,555,428,21
+Pure-Weight Tail-Repaired,human_center_beyond_corridor,9,8,0
+Pure-Weight Tail-Repaired,human_footprint_within_corridor,1249,185,126

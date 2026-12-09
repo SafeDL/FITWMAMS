@@ -1,0 +1,9 @@
+{
+  "candidate": {
+    "path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/carl_repair/three_source/training/final/interaction_projection_relative_steering_retention/carl_adaptive_expanded_tail/deployment.json",
+    "sha256": "077fc0be92d2af6c91b5be891b13941086e796a56b10fc298f55dc769905f5c7"
+  },
+  "examples": [],
+  "new_reached_following_braking_regressions": 0,
+  "tag": "interaction_projection_relative_steering_retention_carl_adaptive_expanded_tail"
+}

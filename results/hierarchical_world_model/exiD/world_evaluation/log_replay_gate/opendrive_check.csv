@@ -1,0 +1,16 @@
+dataset,recording_id,slot_windows,remaining_lanelet_windows,fully_covered_by_opendrive_driving_lanes,covered_by_combined_maps_to_1cm2,combined_max_residual_below_0p05m2,opendrive_excluded_overlap_gt_0p25m2,opendrive_and_lanelet_residual_gt_1m2
+exiD,5,1772,66,29,32,40,20,12
+exiD,14,1703,87,36,36,39,40,20
+exiD,16,490,11,6,6,6,5,4
+exiD,30,593,39,14,15,20,17,5
+exiD,34,1522,89,23,23,28,45,25
+exiD,35,1688,100,27,27,35,49,27
+exiD,40,2298,251,19,21,37,207,156
+exiD,46,2727,284,18,27,42,211,162
+exiD,55,1179,271,61,65,75,174,136
+exiD,61,1708,181,11,11,23,141,97
+exiD,72,711,67,13,14,15,41,21
+exiD,75,3504,398,72,78,97,278,192
+exiD,83,129,15,0,0,1,13,10
+exiD,84,1593,215,12,13,32,158,121
+exiD,92,2086,249,16,16,26,196,138

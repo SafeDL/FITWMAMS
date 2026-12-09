@@ -1,0 +1,21 @@
+{
+  "arms": {
+    "anchored050": [
+      0.5,
+      false
+    ],
+    "anchored_supported050": [
+      0.5,
+      true
+    ],
+    "pchip": [
+      0.0,
+      false
+    ]
+  },
+  "control_sha256": "3d455150e080603e02584c2bdce43ce017eb62676a3c6c39a4a8659d831a529f",
+  "decision": "Prefer a pure anchored residual if it improves both endpoints on Val; evaluate map-supported and pure separately otherwise.",
+  "selected": "anchored_supported050",
+  "val_summary_sha256": "59f2d890aaa73c0165e9984d853e2cf63e161a559b08c573aa916af70332814d",
+  "weight_sha256": "5232cf7eb2e88d6fe8a0171a5297a17d5d4df45352a3010c45dd98b7e0df18e4"
+}

@@ -1,0 +1,48 @@
+{
+  "fonts": {
+    "families": [
+      "TimesNewRomanPS-BoldMT",
+      "TimesNewRomanPSMT"
+    ],
+    "all_times_new_roman": true
+  },
+  "text": {
+    "pdf": "/tmp/figure_geometry_ea6lore9/geometry.pdf",
+    "auditable": true,
+    "minimum_required_pt": 5.0,
+    "minimum_found_pt": 7.5,
+    "text_run_count": 12,
+    "below_minimum_count": 0,
+    "below_minimum": [],
+    "warnings": []
+  },
+  "collisions": {
+    "pdf": "/tmp/figure_geometry_ea6lore9/geometry.pdf",
+    "auditable": true,
+    "verdict": "PASS",
+    "page_count": 1,
+    "visible_text_box_count": 28,
+    "text_trace_count": 28,
+    "stroke_path_count": 21,
+    "filled_region_count": 39,
+    "image_region_count": 0,
+    "summary": {
+      "fail": 0,
+      "warn": 0,
+      "contained_fill_overlays": 0,
+      "contained_image_overlays": 0
+    },
+    "thresholds": {
+      "text_inset_pt": 0.6,
+      "min_overlap_ratio": 0.05,
+      "clipping_tolerance_pt": 0.5
+    },
+    "findings": []
+  },
+  "return_codes": {
+    "text": 0,
+    "collisions": 0
+  },
+  "paired_results_sha256": "0d8ae434be4b34811b329ff1c7d9faa35c7d05702bccef122b0fe5484d21173a",
+  "figure_sha256": "fa4530b8090611d2e079c7adc643884265e8c73a24d8ac9a5076cb12b87afac1"
+}

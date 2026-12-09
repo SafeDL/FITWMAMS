@@ -45,14 +45,12 @@ Thumbs.db
 *.docx
 ~$*.docx
 
-# Raw naturalistic driving datasets and vendor metadata (large, reproducible source data)
+# Raw naturalistic driving datasets (large, reproducible source data)
 natural_dataset/*/data/
 natural_dataset/*/maps/
-natural_dataset/*/*.txt
 natural_dataset/**/*.csv
 natural_dataset/**/*.osm
 natural_dataset/**/*.xodr
-natural_dataset/*/prepared/driver_behavior/interaction_response/recordings/
 *.mat
 
 # Generated binary arrays, databases, archives, checkpoints, and playback animations
@@ -80,6 +78,9 @@ natural_dataset/*/prepared/driver_behavior/interaction_response/recordings/
 *.mp4
 *.avi
 
+# Keep the compact runtime interaction-error bank tracked
+!results/hierarchical_world_model/highD/model_assets/interaction_errors.npz
+
 # Logs and transient experiment directories
 *.log
 logs/
@@ -92,50 +93,64 @@ tensorboard/
 ads/*/artifacts/*.tar.gz
 ads/*/artifacts/*.part
 
-# Experiment results stay local by default; keep index docs, manifests,
-# cross-dataset comparison summaries, compact aggregate reports, and the
-# compact runtime interaction-error bank visible to Git.
-/results/**
-!/results/**/
-!/results/storage_migration.json
-!/results/*/dataset_comparison/**
-!/results/hierarchical_world_model/highD/model_assets/interaction_errors.npz
-!/results/**/method_freeze.json
-!/results/**/freeze.json
-!/results/**/protocol.json
-!/results/**/summary.json
-!/results/**/summary.csv
-!/results/**/report.json
-!/results/**/acceptance.json
-!/results/**/metrics.json
-!/results/**/calibration.json
-!/results/**/calibration.csv
-!/results/**/paired_by_seed.csv
-!/results/**/paired_summary.json
-!/results/**/provenance.json
-!/results/**/source_manifest.json
+# Bulk per-instance, per-window, per-recording, per-attempt, and raw-material trees under results/
+/results/**/execution/
+/results/**/executions/
+/results/**/attempts/
+/results/**/windows/
+/results/**/traces/
+/results/**/scenes/
+/results/**/batches/
+/results/**/recordings/
+/results/**/shards/
+/results/**/runs/
+/results/**/instances/
+/results/**/observations/
+/results/**/materials/
+/results/**/keep/
+/results/**/training_inputs/
+/results/**/prior_exclusions/
+/results/**/mining/
+/results/**/control_inputs/
+/results/**/official/
+/results/**/raw/
+/results/**/frozen/
+/results/**/observed_maneuver_initialization/
+/results/**/topology_*/
+/results/**/uniform_*/
+/results/**/adaptive_*/
+/results/ads/inD/vector_planner/evaluation/*/*/*/[0-9][0-9][0-9][0-9][0-9].csv
 
-# Re-ignore bulk per-run, per-window, training-input, and machine-local subtrees
-# even when they contain summary filenames above.
-/results/**/execution/**
-/results/**/executions/**
-/results/**/attempts/**
-/results/**/windows/**
-/results/**/traces/**
-/results/**/scenes/**
-/results/**/batches/**
-/results/**/recordings/**
-/results/**/shards/**
-/results/**/runs/**
-/results/**/training_inputs/**
-/results/**/materials/**
-/results/**/keep/**
-/results/**/topology_*/**
-/results/**/uniform_*/**
-/results/**/adaptive_*/**
-/results/ads/nuplan/data_protocol/maps/**
+# Machine-local nuPlan symlinks (/media/hp/DATA1/...) and large retention corpus
+/results/ads/nuplan/data_protocol/maps/
 /results/ads/nuplan/data_protocol/nuplan-v1.1/splits
-/results/ads/nuplan/data_protocol/nuplan-v1.1/retention/**
+/results/ads/nuplan/data_protocol/nuplan-v1.1/retention/
 
-# Always keep Markdown documentation under results/ (including READMEs inside ignored subtrees)
-!/results/**/*.md
+# Large individual generated data dumps (>= 5 MiB) under results/
+/results/evt/highD/natural_segments.csv
+/results/evt/highD/event_bank/events.csv
+/results/hierarchical_world_model/*D/slots/windows.csv
+/results/hierarchical_world_model/exiD/world_evaluation/test_fixed/test_factual.csv
+/results/hierarchical_world_model/highD/evidence/reference/*_timeseries.csv
+/results/hierarchical_world_model/highD/evidence/regression/maneuver_completion/event_labels.csv
+/results/hierarchical_world_model/highD/evidence/regression/maneuver_completion/input_files.json
+/results/hierarchical_world_model/highD/evidence/regression/maneuver_completion/road_maneuver_events.csv
+/results/hierarchical_world_model/highD/evidence/figures/source_data/current_road_maneuver_events.csv
+/results/hierarchical_world_model/highD/evidence/interaction/behavior_validation/candidate_events.csv
+/results/hierarchical_world_model/highD/evidence/interaction/behavior_validation/action_distribution_events.csv
+/results/ads/*D/*/independent/sealed_panel*.json
+/results/ads/*D/*/independent/excluded_identities.json
+/results/ads/*D/*/independent/Base.csv
+/results/ads/*D/*/independent/Natural-Keep-Only.csv
+/results/ads/*D/*/independent/Pure-Weight Tail-Repaired.csv
+/results/ads/*D/*/independent/recorded_roster.csv
+/results/ads/highD/carl/repair/independent/executions.csv
+/results/ads/highD/carl/repair/independent/paired.csv
+/results/ads/highD/diffusion_planner/repair/paper_evidence/contexts.json
+/results/ads/exiD/carl/*/historical_exclusions.json
+/results/ads/inD/vector_planner/search/historical_executions.csv
+/results/ads/inD/vector_planner/search/exclusions.json
+/results/ads/inD/vector_planner/evaluation/panel.json
+/results/ads/inD/vector_planner/evaluation/2026*/Base.csv
+/results/ads/inD/vector_planner/evaluation/2026*/Natural-Keep-Only.csv
+/results/ads/inD/vector_planner/evaluation/2026*/Pure-Weight Tail-Repaired.csv

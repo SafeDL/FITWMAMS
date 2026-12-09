@@ -1,0 +1,8 @@
+{
+  "runs": 50,
+  "maximum_state_error": 0.0,
+  "maximum_action_error": 0.0,
+  "outcome_agreement": 1.0,
+  "all_trace_arrays_bitwise_equal": true,
+  "scope": "Fresh initialization from saved full exogenous arrays on the same CPU/software; not cross-platform determinism."
+}

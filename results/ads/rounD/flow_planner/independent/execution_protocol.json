@@ -1,0 +1,19 @@
+{
+  "allocation_sha256": "b3defd55c7d27c6bb930665bca8f5e0463cad775cd7d15e72a3168ffb6710bc1",
+  "arms": [
+    "Official",
+    "Natural-Keep-Only",
+    "Tail-Repaired"
+  ],
+  "batch_size": 24,
+  "mode": "final_test",
+  "panel_sha256": "b2d3e72c40b963de08045451e2d1b3c5a57aa3fc88834197f2870ca8e14909bc",
+  "recorded_source": "Fixed regression with observed pre-window history and the released weights",
+  "road_conflict_forecast": null,
+  "seed": 20260926,
+  "weights_sha256": {
+    "Natural-Keep-Only": "c2fc82df949418fcbb4542b272c21e208bd9f267c05dde02a111134c54fcd5ac",
+    "Official": "9231b4c02968c9e42dd2881ad3e7dd4bd362796f7b2c0158e0458c4ab3bde88e",
+    "Tail-Repaired": "34425d384ba533e78ed7cd4fc5bea7f554ede47c98db81803171fd13a8125938"
+  }
+}

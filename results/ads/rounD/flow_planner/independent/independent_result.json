@@ -1,0 +1,205 @@
+{
+  "acceptance_checks": {
+    "improves_both_strata_vs_both": true,
+    "natural_joint_safe_progress_holds": true,
+    "recorded_violation_and_collision_improve": true
+  },
+  "arms": [
+    "Official",
+    "Natural-Keep-Only",
+    "Tail-Repaired"
+  ],
+  "evidence_sha256": {
+    "Natural-Keep-Only_natural.csv": "8f703847c5057a3d84729a4b59ee5a65f38e1feb58f5fe0eb1c7ff74c92a52b4",
+    "Natural-Keep-Only_recorded.csv": "197407a25dbb9361552c94cddad53689d298b10e8e744823ed17f34399e46dc1",
+    "Natural-Keep-Only_tail.csv": "c804f2b80857df3721df6fdf32e27f32528334dafc3134cb6e48047181d5c888",
+    "Official_natural.csv": "5adfe655918ad796b258aa48de9aa22e4205d27276dcd0707045bcf2d2d8b711",
+    "Official_recorded.csv": "ac1cf94d6aa6ef1bca3a9dfcfcf32a70a980f664e616ebe4ea293a84b15dabcc",
+    "Official_tail.csv": "5791c1af01a0ba91fd6335bc516b35391847b7596937871832b827d124baa030",
+    "Tail-Repaired_natural.csv": "8ba1147a450590c8769a0a67a9bfd1f0699fd2895797163b9f5bf48efcad1a5b",
+    "Tail-Repaired_recorded.csv": "4547a5f3c05b78a9e26d4a197c409a3e699bc4de6b9067cb7205f16c16776ec7",
+    "Tail-Repaired_tail.csv": "e71f90c8efd22c0bf0869af7603bd4f401a57fea6f4a463030d692ac6949e190",
+    "admission_counts.csv": "045cbd838d08f10f52ab9d83ca0eb1595057e1d2f42ab55b79a894b659df025e",
+    "admission_rejections.csv": "3b281f2a8cde410391ca0628223132ab46e7f90d99179b54d5a5e5217252c193",
+    "generated.csv": "125e139eb083b35a9f41abd780448f2ccafc68a9919061ef93f7eba235930106",
+    "paired_transitions.csv": "76fd34a4d1df4fee9205cc306aeca7e3bcf584979b287a6eb3a72598ca695f69",
+    "recorded.csv": "cd03f3896882bf5f4ab57d08432d9487dcbc6ce4f84edf124578bce530c1eb2c",
+    "recorded_by_recording.csv": "033af303733a12bc0a03e30113b83233bed9205a58270958eea13f64e3bc7076",
+    "transition_matrix.csv": "db68a1f32131355c9d2eb0ee2d18fd5ee37ff9a8bf1455d9fdf4369ce0229bfd"
+  },
+  "execution_sha256": "9b22f128994a03f4ca09c9af74fcb6408a8127f6bc6f9919192a638f5ebd308f",
+  "figures": {
+    "generated_safety": {
+      "path": "figures/rounD/runs/policy_repair/generated_safety.png",
+      "rendering": {
+        "collisions": {
+          "auditable": true,
+          "filled_region_count": 97,
+          "findings": [],
+          "image_region_count": 0,
+          "page_count": 1,
+          "stroke_path_count": 131,
+          "summary": {
+            "contained_fill_overlays": 0,
+            "contained_image_overlays": 0,
+            "fail": 0,
+            "warn": 0
+          },
+          "text_trace_count": 26,
+          "thresholds": {
+            "clipping_tolerance_pt": 0.5,
+            "min_overlap_ratio": 0.05,
+            "text_inset_pt": 0.6
+          },
+          "verdict": "PASS",
+          "visible_text_box_count": 26
+        },
+        "fonts": {
+          "all_times_new_roman": true,
+          "families": [
+            "TimesNewRomanPS-BoldMT",
+            "TimesNewRomanPSMT"
+          ]
+        },
+        "return_codes": {
+          "collisions": 0,
+          "text": 0
+        },
+        "text": {
+          "auditable": true,
+          "below_minimum": [],
+          "below_minimum_count": 0,
+          "minimum_found_pt": 7.5,
+          "minimum_required_pt": 5.0,
+          "text_run_count": 6,
+          "warnings": []
+        }
+      },
+      "sha256": "584a8353d96d1cca91e31ce83ab6e5766830e6ee38d08f4f48ba0b3ec53d48d6"
+    },
+    "progress": {
+      "path": "figures/rounD/runs/policy_repair/progress.png",
+      "rendering": {
+        "collisions": {
+          "auditable": true,
+          "filled_region_count": 33,
+          "findings": [],
+          "image_region_count": 0,
+          "page_count": 1,
+          "stroke_path_count": 48,
+          "summary": {
+            "contained_fill_overlays": 0,
+            "contained_image_overlays": 0,
+            "fail": 0,
+            "warn": 0
+          },
+          "text_trace_count": 16,
+          "thresholds": {
+            "clipping_tolerance_pt": 0.5,
+            "min_overlap_ratio": 0.05,
+            "text_inset_pt": 0.6
+          },
+          "verdict": "PASS",
+          "visible_text_box_count": 16
+        },
+        "fonts": {
+          "all_times_new_roman": true,
+          "families": [
+            "TimesNewRomanPS-BoldMT",
+            "TimesNewRomanPSMT"
+          ]
+        },
+        "return_codes": {
+          "collisions": 0,
+          "text": 0
+        },
+        "text": {
+          "auditable": true,
+          "below_minimum": [],
+          "below_minimum_count": 0,
+          "minimum_found_pt": 7.5,
+          "minimum_required_pt": 5.0,
+          "text_run_count": 6,
+          "warnings": []
+        }
+      },
+      "sha256": "ca7e1d465c8a39498bbcf0d89d18eee6ac13760724689e5d9b094fed72e8888e"
+    },
+    "recorded_safety": {
+      "path": "figures/rounD/runs/policy_repair/recorded_safety.png",
+      "rendering": {
+        "collisions": {
+          "auditable": true,
+          "filled_region_count": 50,
+          "findings": [],
+          "image_region_count": 0,
+          "page_count": 1,
+          "stroke_path_count": 67,
+          "summary": {
+            "contained_fill_overlays": 0,
+            "contained_image_overlays": 0,
+            "fail": 0,
+            "warn": 0
+          },
+          "text_trace_count": 15,
+          "thresholds": {
+            "clipping_tolerance_pt": 0.5,
+            "min_overlap_ratio": 0.05,
+            "text_inset_pt": 0.6
+          },
+          "verdict": "PASS",
+          "visible_text_box_count": 15
+        },
+        "fonts": {
+          "all_times_new_roman": true,
+          "families": [
+            "TimesNewRomanPS-BoldMT",
+            "TimesNewRomanPSMT"
+          ]
+        },
+        "return_codes": {
+          "collisions": 0,
+          "text": 0
+        },
+        "text": {
+          "auditable": true,
+          "below_minimum": [],
+          "below_minimum_count": 0,
+          "minimum_found_pt": 7.5,
+          "minimum_required_pt": 5.0,
+          "text_run_count": 6,
+          "warnings": []
+        }
+      },
+      "sha256": "c9e5d9881a420317a39bb61d83839f0ce78a6f766e51124be642d6766497f8ac"
+    }
+  },
+  "pair_counts": {
+    "natural": 5000,
+    "recorded": 2338,
+    "tail": 5000
+  },
+  "playback": {
+    "categories_absent": [],
+    "categories_present": [
+      "forward_conflict_repaired",
+      "low_speed_rear_repaired",
+      "both_safe",
+      "persistent",
+      "added"
+    ],
+    "index_sha256": "9be7ae164dcbe212cc968337b50e5fdda64854a1abdf31853f3c74376d4c454c"
+  },
+  "recorded_source": "Fixed regression with observed pre-window history and the released weights",
+  "status": "pass",
+  "two_sided_upper_below_zero": {
+    "Natural-Keep-Only_natural_collision": true,
+    "Natural-Keep-Only_natural_violation": true,
+    "Natural-Keep-Only_tail_collision": true,
+    "Natural-Keep-Only_tail_violation": true,
+    "Official_natural_collision": true,
+    "Official_natural_violation": true,
+    "Official_tail_collision": true,
+    "Official_tail_violation": true
+  }
+}

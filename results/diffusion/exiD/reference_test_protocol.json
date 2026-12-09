@@ -1,0 +1,38 @@
+{
+  "dataset": "exiD",
+  "role": "recording-held-out factual regression",
+  "checkpoint_sha256": "18ba74fb5273dbd748e45f609fc9053a7a0d4c946d5ac423dddd2461be798f04",
+  "window_manifest_sha256": "5ef6093bdadff0c6751128a4969e959f3e06e4cd94160324d448a04027c4b657",
+  "test_recordings": [
+    5,
+    14,
+    16,
+    30,
+    34,
+    35,
+    40,
+    46,
+    55,
+    61,
+    72,
+    75,
+    83,
+    84,
+    92
+  ],
+  "windows": 960,
+  "max_windows_per_recording": 64,
+  "seed": 20260926,
+  "residual_draws_per_window": 8,
+  "device": "cuda",
+  "pairs_sha256": "ab398d6fe62f7dcffe98f6d1f18c1ec0065f9cd764c59f2d7d5ad67bbd7a59fb",
+  "decoder": {
+    "scale": 1.0
+  },
+  "arms": [
+    "pchip",
+    "residual_mean",
+    "residual_zero_latent",
+    "residual_single_draw"
+  ]
+}

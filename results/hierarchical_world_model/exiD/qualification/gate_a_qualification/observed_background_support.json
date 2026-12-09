@@ -1,0 +1,15 @@
+{
+  "dataset": "exiD",
+  "scope": "Train and Val observed windows",
+  "max_windows_per_map_and_cohort": 128,
+  "inputs_sha256": "2cd0d0111f9258b470026b1271dadee1fa9d482e222f5e82b4383e61eee7df6c",
+  "observed_windows": 1236,
+  "observed_background_valid": 863,
+  "seed": 20260926,
+  "observed_support_sha256": "4d103f13bb3bac8f2fbdff3d357e7a0bd2c12d264f14b07f8d1d21fbf64a7781",
+  "reused_observed_sha256": "aa35d4f67c20871359b86544ab7ccab61873d4d2ef9367cca9f9519bd43d5080",
+  "panel_receipt_sha256": {
+    "tail": "d1180eed9fd3f450efe66243335a7f5c399fd201170e52934f6b6aa85f978e25",
+    "natural": "9f47daa3bb5745aa609345da5bb6c5ef5163d0b15faed97e9fb8ba6112a4ce08"
+  }
+}

@@ -1,0 +1,17 @@
+group,mode,actual_action,runs
+acceleration,history_full,positive_acceleration,24
+acceleration,history_full,reduced_braking,0
+acceleration,history_full,mixed_sign,3
+acceleration,history_full,none,0
+acceleration,history_autonomous,positive_acceleration,20
+acceleration,history_autonomous,reduced_braking,3
+acceleration,history_autonomous,mixed_sign,4
+acceleration,history_autonomous,none,0
+corridor_release,history_full,positive_acceleration,1
+corridor_release,history_full,reduced_braking,1
+corridor_release,history_full,mixed_sign,2
+corridor_release,history_full,none,23
+corridor_release,history_autonomous,positive_acceleration,4
+corridor_release,history_autonomous,reduced_braking,2
+corridor_release,history_autonomous,mixed_sign,0
+corridor_release,history_autonomous,none,21

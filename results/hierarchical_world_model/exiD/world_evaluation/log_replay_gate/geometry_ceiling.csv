@@ -1,0 +1,16 @@
+recording_id,site_id,tested_windows,revised_gate_offroad_windows,remaining_after_all_holes_filled,remaining_after_all_holes_and_bus_lanes,remaining_after_all_holes_bus_lanes_and_outlet_credit,remaining_with_body_outside_area_over_0p25m2
+5,0,1772,66,66,66,18,16
+14,0,1703,87,87,87,3,2
+16,0,490,11,11,11,1,0
+30,1,593,39,39,39,37,29
+34,1,1522,89,89,89,88,61
+35,1,1688,100,100,100,96,73
+40,2,2298,251,251,251,149,130
+46,2,2727,284,284,284,145,123
+55,3,1179,271,271,271,128,108
+61,4,1708,181,181,181,142,121
+72,4,711,67,67,67,63,56
+75,5,3504,398,398,398,25,20
+83,6,129,15,15,15,5,5
+84,6,1593,215,215,215,81,68
+92,6,2086,249,249,249,93,81

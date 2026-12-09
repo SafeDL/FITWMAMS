@@ -1,0 +1,11 @@
+{
+  "center_alignment_rate": 0.9274507074624256,
+  "events_executable": 16650,
+  "events_omitted_context": 12019,
+  "events_tail": 1663,
+  "events_total": 16861,
+  "seed": 20260926,
+  "source_tail_retained": 1321,
+  "test_calibration_mean_absolute_error": 0.0028978226569895864,
+  "whole_box_alignment_rate": 0.849026328737768
+}

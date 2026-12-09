@@ -1,0 +1,52 @@
+{
+  "costs": {
+    "ads_steps": 43686,
+    "initial_root_admission_steps": 53342,
+    "qualification_steps": 105495,
+    "witness_steps": 247477
+  },
+  "diversity": [
+    {
+      "cover_0.25m": 223,
+      "cover_0.5m": 194,
+      "cover_1m": 153,
+      "cover_2m": 91,
+      "cover_4m": 53,
+      "deduplicated_outputs": 287,
+      "endpoint": "collision",
+      "known_contexts": 10,
+      "maximum_root_fraction": 0.13588850174216027,
+      "roots": 24
+    },
+    {
+      "cover_0.25m": 2,
+      "cover_0.5m": 2,
+      "cover_1m": 2,
+      "cover_2m": 1,
+      "cover_4m": 1,
+      "deduplicated_outputs": 5,
+      "endpoint": "pure_offroad",
+      "known_contexts": 1,
+      "maximum_root_fraction": 1.0,
+      "roots": 1
+    },
+    {
+      "cover_0.25m": 225,
+      "cover_0.5m": 196,
+      "cover_1m": 155,
+      "cover_2m": 92,
+      "cover_4m": 53,
+      "deduplicated_outputs": 292,
+      "endpoint": "all",
+      "known_contexts": 10,
+      "maximum_root_fraction": 0.13356164383561644,
+      "roots": 24
+    }
+  ],
+  "physical_steps": 450000,
+  "scope": {
+    "method": "adaptive_basic",
+    "protocol_sha256": "e136fcfdc20223f5ca61d920b8068ae5ecc33ad3d91ebc71362b7cc1eabb63e9",
+    "repetition": 7
+  }
+}

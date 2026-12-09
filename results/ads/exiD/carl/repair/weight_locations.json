@@ -1,0 +1,19 @@
+{
+  "verified_copies": [
+    {
+      "registered_external": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/exiD/carl_highway_repair/base_adaptation/base.pth",
+      "runtime_mirror": "/home/hp/FITWMAMS/results/storage_assets/exiD/carl_highway_repair/base_adaptation/base.pth",
+      "sha256": "16c5f47aa1b9aa520ff911b1456b4a055ec89c5785581f9ba006f45d3325432a"
+    },
+    {
+      "registered_external": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/exiD/carl_highway_repair/repair/Natural-Keep-Only/weights.pth",
+      "runtime_mirror": "/home/hp/FITWMAMS/results/storage_assets/exiD/carl_highway_repair/repair/Natural-Keep-Only/weights.pth",
+      "sha256": "d296890cf2e6fd8850d8d44e3d2040071b6acc9d78d32a717d1875ce2d538df9"
+    },
+    {
+      "registered_external": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/exiD/carl_highway_repair/repair/Pure-Weight Tail-Repaired/weights.pth",
+      "runtime_mirror": "/home/hp/FITWMAMS/results/storage_assets/exiD/carl_highway_repair/repair/Pure-Weight Tail-Repaired/weights.pth",
+      "sha256": "7c122b6922ce24c513b6cc946d7e7df9b884863ae1e80fdae6e06890055e70fc"
+    }
+  ]
+}

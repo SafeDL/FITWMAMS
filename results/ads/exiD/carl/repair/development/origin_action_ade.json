@@ -1,0 +1,21 @@
+{
+  "windows": 128,
+  "arms": {
+    "Base": "ee8cbea35b593b40895ddf51535522efb97ecdbef3184121b3bc05f1e11da904",
+    "Natural-Keep-Only": "480ef17252bf8a2f0506f0ea2e94b01aeeefd9d46963c49767be0b5a6441f02b",
+    "Pure-Weight Tail-Repaired": "fa690a7ffe523253370cb87ef1ad49eec56cd1b9776fcdabe331fe80bdbedaaf"
+  },
+  "mean_ade_m": {
+    "Base": 0.21884965225304942,
+    "Natural-Keep-Only": 0.21693487605860162,
+    "Pure-Weight Tail-Repaired": 0.22609278756899312
+  },
+  "paired_change_m": {
+    "Base": 0.0,
+    "Natural-Keep-Only": -0.0019147761944477595,
+    "Pure-Weight Tail-Repaired": 0.007243135315943798
+  },
+  "source_sha256": "c163fabc5cfd1cb9114c8b6c2a892c4bb988d849e999c7ead87f65fd63220951",
+  "cohort_sha256": "b130c7ad3d3be5ae730d6eceb2131954e42114518dbf4db9131d5549d11dd20f",
+  "method": "First normalized CaRL action held for 1.5 s. Actual HighwayEnv ego steps at 25 Hz; 15 observed centers scored at 10 Hz."
+}

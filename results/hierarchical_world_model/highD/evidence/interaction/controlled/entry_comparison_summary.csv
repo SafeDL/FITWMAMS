@@ -1,0 +1,17 @@
+,,target_owned_precontact,target_owned_precontact,action_response,action_response,braking_response,braking_response,acceleration_response,acceleration_response,steering_response,steering_response,collision,collision,response_delay_s,response_delay_s,first_target_takeover_s,first_target_takeover_s
+,,count,mean,count,mean,count,mean,count,mean,count,mean,count,mean,count,mean,count,mean
+layout,mode,,,,,,,,,,,,,,,,
+car_following,frozen_full,9,0.3333333333333333,9,0.3333333333333333,9,0.3333333333333333,9,0.0,9,0.0,9,0.0,3,1.32,3,2.32
+car_following,history_full,9,0.3333333333333333,9,0.3333333333333333,9,0.3333333333333333,9,0.0,9,0.0,9,0.0,3,1.32,3,2.32
+ego_cut_in,frozen_full,9,0.0,9,0.0,9,0.0,9,0.0,9,0.0,9,0.0,0,,0,
+ego_cut_in,history_full,9,0.0,9,0.0,9,0.0,9,0.0,9,0.0,9,0.0,0,,0,
+free_driving,frozen_full,9,0.0,9,0.0,9,0.0,9,0.0,9,0.0,9,0.0,0,,0,
+free_driving,history_full,9,0.0,9,0.0,9,0.0,9,0.0,9,0.0,9,0.0,0,,0,
+lane_change_both,frozen_full,9,0.3333333333333333,9,0.3333333333333333,9,0.3333333333333333,9,0.0,9,0.3333333333333333,9,0.0,3,1.36,3,2.36
+lane_change_both,history_full,9,0.3333333333333333,9,0.3333333333333333,9,0.3333333333333333,9,0.0,9,0.3333333333333333,9,0.0,3,1.36,3,2.36
+lane_change_front,frozen_full,9,0.3333333333333333,9,0.3333333333333333,9,0.3333333333333333,9,0.1111111111111111,9,0.3333333333333333,9,0.0,3,1.36,3,2.36
+lane_change_front,history_full,9,0.3333333333333333,9,0.3333333333333333,9,0.3333333333333333,9,0.1111111111111111,9,0.3333333333333333,9,0.0,3,1.36,3,2.36
+lane_change_none,frozen_full,9,0.0,9,0.0,9,0.0,9,0.0,9,0.0,9,0.0,0,,0,
+lane_change_none,history_full,9,0.0,9,0.0,9,0.0,9,0.0,9,0.0,9,0.0,0,,0,
+lane_change_rear,frozen_full,9,0.3333333333333333,9,0.3333333333333333,9,0.0,9,0.3333333333333333,9,0.3333333333333333,9,0.3333333333333333,3,1.36,3,2.36
+lane_change_rear,history_full,9,0.3333333333333333,9,0.3333333333333333,9,0.0,9,0.3333333333333333,9,0.3333333333333333,9,0.3333333333333333,3,1.36,3,2.36

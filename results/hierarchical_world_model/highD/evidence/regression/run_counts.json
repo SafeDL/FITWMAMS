@@ -1,0 +1,36 @@
+{
+  "completed_scene_rollouts": 30047,
+  "categories": {
+    "prior_two_stages": 7344,
+    "stage_three_fixed_rule": 650,
+    "stage_three_fixed_rule_replay": 56,
+    "stage_three_long_Train_Val": 13887,
+    "stage_three_long_replay": 50,
+    "stage_three_enriched_reference_tracker": 302,
+    "Test_road": 576,
+    "Test_new_short": 702,
+    "Test_long_log": 2795,
+    "Test_legacy_factual": 2275,
+    "Test_legacy_pressure_pairs": 1118,
+    "Test_natural_compatibility": 42,
+    "Test_qualified_pairs": 104,
+    "final_Test_replay": 146
+  },
+  "interrupted_attempt_separate": {
+    "status": "aborted_evaluation_metadata_error",
+    "error": "tracker handover-count default had batch dimension1, indexed by scene i>0; physics unchanged",
+    "saved_npz_files": 1890,
+    "saved_json_records": 1384,
+    "incomplete_zip_files": [],
+    "completed_batch_integrations_with_saved_artifact": 773,
+    "completed_scene_integrations_at_least": 2800,
+    "additional_uncommitted_scene_integrations_upper_bound": 48,
+    "upper_bound_basis": "12 workers, at most4 scenes per active job; no per-job lifecycle marker in failed version",
+    "analysis_use": "all output excluded from formal event summaries; preserved as interrupted evaluator attempt",
+    "replacement": "long_logged_maneuver_execution_v2, complete rerun with per-job lifecycle records"
+  },
+  "independent_n": "reported per cohort and recording, not summed across repeats or overlapping experiments",
+  "training_epochs": 5,
+  "training_draws_per_epoch": 90964,
+  "training_draws_are_not_new_independent_observations": true
+}

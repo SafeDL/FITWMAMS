@@ -1,0 +1,67 @@
+{
+  "algorithm": "flow_planner",
+  "background_clean_failures": {
+    "natural": {
+      "n": 73,
+      "strict_any_recoveries": 22,
+      "strict_reached_recoveries": 6
+    },
+    "recorded": {
+      "n": 421,
+      "strict_any_recoveries": 203,
+      "strict_reached_recoveries": 16
+    },
+    "tail": {
+      "n": 92,
+      "strict_any_recoveries": 14,
+      "strict_reached_recoveries": 5
+    }
+  },
+  "bounds": "Development diagnosis with fixed official weights on the qualified ring world and four recordings.",
+  "evidence_sha256": {
+    "baseline_summary.csv": "c148080ac93eaea57bb5f88fe798ceb45aebdf3f60c9650ff7df00515c00d50c",
+    "flow_backup_highd_compatibility.json": "402f6a4b59a202de839437a7f1f45e1076ea9ddcb6e6cb1acd4532327f93a370",
+    "flow_backup_nuplan_compatibility.json": "936d92251ca241d2e7663e8c2c9f61b29ef2ca2cdf8aa3d212c064f86ddd1f85",
+    "flow_backup_protocol.json": "cd112420194252c96ccec18f33ea11d52e3b14b45e03de8ecda50b40d2bbb4cd",
+    "flow_full_native_lqr_outcomes.csv": "253489e6c6f1568a329bbb2d15baaef5a89e0fedb9305d10170a37ef1d074a02",
+    "panel.json": "15afa1f56c88b98011e0b9c90287e51c98d4c5f05f3749af1908fcbdbb0f702a",
+    "recording_admission.csv": "1a2f6b728cd2838b1cb5e3f3073ceab2edb65b8997b415c611b8888342d65393"
+  },
+  "license": "MIT",
+  "map_adapter": "upstream lane vector, boundary direction and route connectivity semantics on Lanelet2",
+  "native_postprocessing": null,
+  "official_weights": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_round/policy_repair/weights/official/model.pth",
+  "reserved_gate_a_panel_sha256": "15afa1f56c88b98011e0b9c90287e51c98d4c5f05f3749af1908fcbdbb0f702a",
+  "road_conflict_forecast": null,
+  "source_commit": "366df7654d7b7fa77f9d2577279da63127c6d2f8",
+  "status": "pass",
+  "strata": {
+    "natural": {
+      "collision": 64,
+      "mean_progress_m": 21.64769178005648,
+      "offroad": 9,
+      "violation": 73,
+      "windows": 256,
+      "world_valid_prefix": 0.96875
+    },
+    "recorded": {
+      "collision": 390,
+      "mean_progress_m": 24.58592206213602,
+      "offroad": 44,
+      "violation": 434,
+      "windows": 2338,
+      "world_valid_prefix": 0.9294268605645851
+    },
+    "tail": {
+      "collision": 84,
+      "mean_progress_m": 20.022168325152197,
+      "offroad": 8,
+      "violation": 92,
+      "windows": 256,
+      "world_valid_prefix": 0.984375
+    }
+  },
+  "tracker": "nuPlan native LQR (same HighwayEnv vehicle physics and original planning update cadence)",
+  "weights_sha256": "9231b4c02968c9e42dd2881ad3e7dd4bd362796f7b2c0158e0458c4ab3bde88e",
+  "world_freeze_sha256": "098040c6b837ff58e706e1d55126229a5e25ca35b1997706a01c9e740cbba8af"
+}

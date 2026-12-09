@@ -1,0 +1,4 @@
+event_id,group,seed,target_actor,full_admission_s,full_response_s,selection
+nat_04_000417_009582_actor_2_braking_existing,braking,20261015,2,3.84,3.84,first ID admitted at this seed
+nat_04_000058_001259_actor_6_cut_in_existing,cut_in,20261015,6,,,first source ID
+nat_08_000305_005210_actor_4_cut_in_closing_cut_in,closing_cut_in,20261015,4,2.68,2.6799999999999997,first ID admitted at this seed

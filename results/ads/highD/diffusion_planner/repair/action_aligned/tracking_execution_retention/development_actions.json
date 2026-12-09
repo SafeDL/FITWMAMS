@@ -1,0 +1,3859 @@
+{
+  "gate_passed": true,
+  "model": {
+    "path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/diffusion_planner_repair/action_aligned/tracking_execution_retention/training/conservative/deployment/candidate.pth",
+    "sha256": "d7c20f14619f6e9dab036ce6af4d7952f18d07c3f9f73e556264941ad0b5c750"
+  },
+  "rows": [
+    {
+      "action": "deceleration",
+      "candidate": {
+        "acceleration": -5.679313659667969,
+        "requested_acceleration": -5.679313794392712,
+        "target_mps": [
+          28.702075868435458,
+          26.099255806349674
+        ],
+        "yaw": -0.003362619085237384
+      },
+      "context": {
+        "context": [
+          "following",
+          "front_and_rear"
+        ],
+        "lane": 1
+      },
+      "frame": 0,
+      "instance_id": "083274d2b14271f3181a6189b4675cf451cd24d80538126bdd14423c8f5386b4",
+      "label": {
+        "acceleration": -0.32885414361953735,
+        "requested_acceleration": -0.3288541420916111,
+        "target_mps": [
+          32.269048969969525,
+          31.900518582106702
+        ],
+        "yaw": -0.0028097545728087425
+      },
+      "observed_mps": 32.488285064697266,
+      "official": {
+        "acceleration": -8.0,
+        "requested_acceleration": -30.051976122003715,
+        "target_mps": [
+          12.453634316694787,
+          11.72616971216508
+        ],
+        "yaw": -0.04371792823076248
+      },
+      "partition": "train",
+      "root": "170ad71e0a0ea6821a87f26912a508be1ed7e5c4008fa225df0ede9cf467ee01"
+    },
+    {
+      "action": "deceleration",
+      "candidate": {
+        "acceleration": -0.2677324116230011,
+        "requested_acceleration": -0.2677324255555611,
+        "target_mps": [
+          29.447762936999418,
+          32.4270537487244
+        ],
+        "yaw": -0.002736584283411503
+      },
+      "context": {
+        "context": [
+          "following",
+          "front_and_rear"
+        ],
+        "lane": 1
+      },
+      "frame": 75,
+      "instance_id": "083274d2b14271f3181a6189b4675cf451cd24d80538126bdd14423c8f5386b4",
+      "label": {
+        "acceleration": -0.003111650235950947,
+        "requested_acceleration": -0.0031116501624630644,
+        "target_mps": [
+          29.624176787261483,
+          29.620590209961104
+        ],
+        "yaw": 3.7949183706587064e-07
+      },
+      "observed_mps": 29.626251220703125,
+      "official": {
+        "acceleration": -8.0,
+        "requested_acceleration": -22.903319798285086,
+        "target_mps": [
+          14.357371355179735,
+          13.386532175364177
+        ],
+        "yaw": -0.04980945214629173
+      },
+      "partition": "train",
+      "root": "170ad71e0a0ea6821a87f26912a508be1ed7e5c4008fa225df0ede9cf467ee01"
+    },
+    {
+      "action": "mild",
+      "candidate": {
+        "acceleration": -8.0,
+        "requested_acceleration": -18.77594855691311,
+        "target_mps": [
+          20.744160312643864,
+          18.442814208007746
+        ],
+        "yaw": -0.000578873383346945
+      },
+      "context": {
+        "context": [
+          "unknown_context"
+        ],
+        "lane": 1
+      },
+      "frame": 0,
+      "instance_id": "015ddcbec0aed7fd2bb49d27e2ba62beae1f589e18bb4a01be1c92cfd7bc242d",
+      "label": {
+        "acceleration": 9.167983989755157e-07,
+        "requested_acceleration": 9.167983812119473e-07,
+        "target_mps": [
+          33.26145996178486,
+          33.26145931148009
+        ],
+        "yaw": 0.002906802576035261
+      },
+      "observed_mps": 33.26145935058594,
+      "official": {
+        "acceleration": -8.0,
+        "requested_acceleration": -33.78282664921484,
+        "target_mps": [
+          10.739574917776046,
+          10.99457561040537
+        ],
+        "yaw": -0.04535520076751709
+      },
+      "partition": "train",
+      "root": "170ad71e0a0ea6821a87f26912a508be1ed7e5c4008fa225df0ede9cf467ee01"
+    },
+    {
+      "action": "mild",
+      "candidate": {
+        "acceleration": -0.39334407448768616,
+        "requested_acceleration": -0.39334406818376877,
+        "target_mps": [
+          32.99922997179676,
+          30.5224565245161
+        ],
+        "yaw": 0.02330498769879341
+      },
+      "context": {
+        "context": [
+          "unknown_context"
+        ],
+        "lane": 1
+      },
+      "frame": 80,
+      "instance_id": "015ddcbec0aed7fd2bb49d27e2ba62beae1f589e18bb4a01be1c92cfd7bc242d",
+      "label": {
+        "acceleration": -6.953374395379797e-05,
+        "requested_acceleration": -6.953374592910677e-05,
+        "target_mps": [
+          33.26141299475532,
+          33.2614922523506
+        ],
+        "yaw": 1.0263475758165441e-07
+      },
+      "observed_mps": 33.26145935058594,
+      "official": {
+        "acceleration": -8.0,
+        "requested_acceleration": -29.257820768139712,
+        "target_mps": [
+          13.756245505159464,
+          13.207901168899188
+        ],
+        "yaw": -0.0511372946202755
+      },
+      "partition": "train",
+      "root": "170ad71e0a0ea6821a87f26912a508be1ed7e5c4008fa225df0ede9cf467ee01"
+    },
+    {
+      "action": "mild",
+      "candidate": {
+        "acceleration": -2.9257187843322754,
+        "requested_acceleration": -2.9257188299520838,
+        "target_mps": [
+          30.91510610718038,
+          26.95877100855598
+        ],
+        "yaw": -0.02410218119621277
+      },
+      "context": {
+        "context": [
+          "following",
+          "front_and_rear",
+          "visible_cut_in_motion"
+        ],
+        "lane": 1
+      },
+      "frame": 0,
+      "instance_id": "51cf852aa9dc48c173536ce8f996f9ddfcf83923139d5601470c8373e16b2d64",
+      "label": {
+        "acceleration": -1.0251435014652088e-05,
+        "requested_acceleration": -1.025143510346993e-05,
+        "target_mps": [
+          32.86557849285837,
+          32.86558187481506
+        ],
+        "yaw": -0.01419257652014494
+      },
+      "observed_mps": 32.86558532714844,
+      "official": {
+        "acceleration": -8.0,
+        "requested_acceleration": -29.780701602053135,
+        "target_mps": [
+          13.011784259113014,
+          12.005589117125362
+        ],
+        "yaw": -0.05371464788913727
+      },
+      "partition": "train",
+      "root": "19bed82a4d0f233a0f092ba319a8a93f04e77bd00f9370864d5f06118fb26aac"
+    },
+    {
+      "action": "mild",
+      "candidate": {
+        "acceleration": -4.3237786293029785,
+        "requested_acceleration": -4.323778807341776,
+        "target_mps": [
+          29.98306612225392,
+          32.905537916613156
+        ],
+        "yaw": -0.0114829633384943
+      },
+      "context": {
+        "context": [
+          "following",
+          "front_and_rear",
+          "visible_cut_in_motion"
+        ],
+        "lane": 1
+      },
+      "frame": 65,
+      "instance_id": "51cf852aa9dc48c173536ce8f996f9ddfcf83923139d5601470c8373e16b2d64",
+      "label": {
+        "acceleration": 2.32019792747451e-05,
+        "requested_acceleration": 2.3201980081211104e-05,
+        "target_mps": [
+          32.86560079513516,
+          32.86560058625571
+        ],
+        "yaw": 1.4704813111166004e-05
+      },
+      "observed_mps": 32.86558532714844,
+      "official": {
+        "acceleration": -8.0,
+        "requested_acceleration": -27.78595866288915,
+        "target_mps": [
+          14.341612885222336,
+          13.351465324783529
+        ],
+        "yaw": -0.049461375921964645
+      },
+      "partition": "train",
+      "root": "19bed82a4d0f233a0f092ba319a8a93f04e77bd00f9370864d5f06118fb26aac"
+    },
+    {
+      "action": "mild",
+      "candidate": {
+        "acceleration": -8.0,
+        "requested_acceleration": -16.236214789522137,
+        "target_mps": [
+          22.991004206887585,
+          22.304022726126046
+        ],
+        "yaw": 0.00041170738404616714
+      },
+      "context": {
+        "context": [
+          "following",
+          "front_and_rear"
+        ],
+        "lane": 1
+      },
+      "frame": 0,
+      "instance_id": "3ec652363447a7e68c3ab51a19d4a02cb0e61155f5a4f8ee46c44048a6f0d724",
+      "label": {
+        "acceleration": -1.76187495526392e-05,
+        "requested_acceleration": -1.7618750202785805e-05,
+        "target_mps": [
+          33.815135654068875,
+          33.81513607682974
+        ],
+        "yaw": 0.018456030637025833
+      },
+      "observed_mps": 33.815147399902344,
+      "official": {
+        "acceleration": -8.0,
+        "requested_acceleration": -32.9803761168831,
+        "target_mps": [
+          11.828229988646942,
+          11.21797272869907
+        ],
+        "yaw": -0.011873840354382992
+      },
+      "partition": "train",
+      "root": "26268acca122c2fa7966d3b54a7fc0cb99f2d972380dba840cb9a23ed9549878"
+    },
+    {
+      "action": "mild",
+      "candidate": {
+        "acceleration": 0.26781216263771057,
+        "requested_acceleration": 0.2678121541270393,
+        "target_mps": [
+          33.99368883598704,
+          31.131538157168425
+        ],
+        "yaw": -0.04509110376238823
+      },
+      "context": {
+        "context": [
+          "following",
+          "front_and_rear"
+        ],
+        "lane": 1
+      },
+      "frame": 85,
+      "instance_id": "3ec652363447a7e68c3ab51a19d4a02cb0e61155f5a4f8ee46c44048a6f0d724",
+      "label": {
+        "acceleration": 6.786861922591925e-05,
+        "requested_acceleration": 6.786861823471213e-05,
+        "target_mps": [
+          33.815192645647834,
+          33.815116882351624
+        ],
+        "yaw": 1.3423170912574278e-06
+      },
+      "observed_mps": 33.815147399902344,
+      "official": {
+        "acceleration": -8.0,
+        "requested_acceleration": -29.69196119473881,
+        "target_mps": [
+          14.020506603409803,
+          13.037569438257831
+        ],
+        "yaw": -0.0416753925383091
+      },
+      "partition": "train",
+      "root": "26268acca122c2fa7966d3b54a7fc0cb99f2d972380dba840cb9a23ed9549878"
+    },
+    {
+      "action": "mild",
+      "candidate": {
+        "acceleration": -5.753251552581787,
+        "requested_acceleration": -5.753251385920599,
+        "target_mps": [
+          14.513913901492387,
+          14.25069819719645
+        ],
+        "yaw": -0.08538338541984558
+      },
+      "context": {
+        "context": [
+          "following",
+          "front_and_rear"
+        ],
+        "lane": 1
+      },
+      "frame": 0,
+      "instance_id": "ef1c8e0bfbdd0ef264da2ded8f0dd11f7494cea14dbced6f4bebab2a6d8f72e0",
+      "label": {
+        "acceleration": -3.496657200230402e-06,
+        "requested_acceleration": -3.4966571931249746e-06,
+        "target_mps": [
+          18.349412494334658,
+          18.34941414713559
+        ],
+        "yaw": -0.015739204362034798
+      },
+      "observed_mps": 18.349414825439453,
+      "official": {
+        "acceleration": -8.0,
+        "requested_acceleration": -9.071173019801083,
+        "target_mps": [
+          12.301966145572065,
+          11.617670422490237
+        ],
+        "yaw": -0.07696851342916489
+      },
+      "partition": "train",
+      "root": "36980941b0584738078ae45c359716b45c712193d497dbb050c876f9dfe25913"
+    },
+    {
+      "action": "mild",
+      "candidate": {
+        "acceleration": -1.9571164846420288,
+        "requested_acceleration": -1.9571165230168024,
+        "target_mps": [
+          17.044670476761585,
+          14.75477240905264
+        ],
+        "yaw": -0.1699230819940567
+      },
+      "context": {
+        "context": [
+          "following",
+          "front_and_rear",
+          "visible_cut_in_motion"
+        ],
+        "lane": 1
+      },
+      "frame": 90,
+      "instance_id": "ef1c8e0bfbdd0ef264da2ded8f0dd11f7494cea14dbced6f4bebab2a6d8f72e0",
+      "label": {
+        "acceleration": -5.147215415490791e-05,
+        "requested_acceleration": -5.147215402701022e-05,
+        "target_mps": [
+          18.349380510670102,
+          18.349456787115646
+        ],
+        "yaw": -1.1223833098483738e-06
+      },
+      "observed_mps": 18.349414825439453,
+      "official": {
+        "acceleration": -4.479499816894531,
+        "requested_acceleration": -4.479499928452945,
+        "target_mps": [
+          15.363081539804156,
+          14.112957158563228
+        ],
+        "yaw": -0.12846922874450684
+      },
+      "partition": "train",
+      "root": "36980941b0584738078ae45c359716b45c712193d497dbb050c876f9dfe25913"
+    },
+    {
+      "action": "mild",
+      "candidate": {
+        "acceleration": -6.002542972564697,
+        "requested_acceleration": -6.002542820916293,
+        "target_mps": [
+          28.21892398771596,
+          25.805224275395975
+        ],
+        "yaw": -0.009177228435873985
+      },
+      "context": {
+        "context": [
+          "following",
+          "front_and_rear"
+        ],
+        "lane": 1
+      },
+      "frame": 0,
+      "instance_id": "24665f37535b0b8b69921198974f50b75ecf586ac5ad59a2786b5f25653c593d",
+      "label": {
+        "acceleration": -1.72156535427348e-06,
+        "requested_acceleration": -1.721565364931621e-06,
+        "target_mps": [
+          32.22061805394991,
+          32.22061904374778
+        ],
+        "yaw": -0.0021335056517273188
+      },
+      "observed_mps": 32.220619201660156,
+      "official": {
+        "acceleration": -8.0,
+        "requested_acceleration": -28.644866699202833,
+        "target_mps": [
+          13.1240414021916,
+          12.137017201152718
+        ],
+        "yaw": -0.036412131041288376
+      },
+      "partition": "train",
+      "root": "374b2dd9fa470fc695c94a9e223a1488e605c904d83e11995dc10fff1fbba1e9"
+    },
+    {
+      "action": "mild",
+      "candidate": {
+        "acceleration": -0.397996187210083,
+        "requested_acceleration": -0.3979961825454197,
+        "target_mps": [
+          31.955288413296543,
+          31.69152070727787
+        ],
+        "yaw": -0.0069285063073039055
+      },
+      "context": {
+        "context": [
+          "following",
+          "front_and_rear"
+        ],
+        "lane": 1
+      },
+      "frame": 45,
+      "instance_id": "24665f37535b0b8b69921198974f50b75ecf586ac5ad59a2786b5f25653c593d",
+      "label": {
+        "acceleration": -1.1128576261398848e-05,
+        "requested_acceleration": -1.1128576183239147e-05,
+        "target_mps": [
+          32.22061178260937,
+          32.220649722898074
+        ],
+        "yaw": 2.9370630727498792e-05
+      },
+      "observed_mps": 32.220619201660156,
+      "official": {
+        "acceleration": -8.0,
+        "requested_acceleration": -26.918606362268456,
+        "target_mps": [
+          14.274881626814519,
+          13.216885062363072
+        ],
+        "yaw": -0.04608640819787979
+      },
+      "partition": "train",
+      "root": "374b2dd9fa470fc695c94a9e223a1488e605c904d83e11995dc10fff1fbba1e9"
+    },
+    {
+      "action": "mild",
+      "candidate": {
+        "acceleration": -1.9956849813461304,
+        "requested_acceleration": -1.9956849259448912,
+        "target_mps": [
+          31.41312324720536,
+          26.50100581168478
+        ],
+        "yaw": -0.0811995416879654
+      },
+      "context": {
+        "context": [
+          "following",
+          "front_and_rear",
+          "visible_cut_in_motion",
+          "ego_lateral_motion"
+        ],
+        "lane": 1
+      },
+      "frame": 0,
+      "instance_id": "8ad2557715ef7632aeae56cea7804c215efb6f9ee9d3fa15871da516be4f1905",
+      "label": {
+        "acceleration": -0.00010669751645764336,
+        "requested_acceleration": -0.00010669751736003263,
+        "target_mps": [
+          32.74350873282371,
+          32.74354049445392
+        ],
+        "yaw": -0.04687483608722687
+      },
+      "observed_mps": 32.74357986450195,
+      "official": {
+        "acceleration": -8.0,
+        "requested_acceleration": -30.08708562089851,
+        "target_mps": [
+          12.685522783902949,
+          11.878143402104108
+        ],
+        "yaw": -0.10285712778568268
+      },
+      "partition": "train",
+      "root": "39d321021d58d6117e62c9d56e60bef9e712175bd1b3ab67dd196ceb6a618be4"
+    },
+    {
+      "action": "mild",
+      "candidate": {
+        "acceleration": -1.014006495475769,
+        "requested_acceleration": -1.014006450630518,
+        "target_mps": [
+          32.06757556408161,
+          32.28294002334054
+        ],
+        "yaw": -0.005226809997111559
+      },
+      "context": {
+        "context": [
+          "following",
+          "front_and_rear"
+        ],
+        "lane": 1
+      },
+      "frame": 75,
+      "instance_id": "8ad2557715ef7632aeae56cea7804c215efb6f9ee9d3fa15871da516be4f1905",
+      "label": {
+        "acceleration": 4.048831760883331e-05,
+        "requested_acceleration": 4.048831727487823e-05,
+        "target_mps": [
+          32.74360685671347,
+          32.743604183302836
+        ],
+        "yaw": 4.257267391949426e-06
+      },
+      "observed_mps": 32.74357986450195,
+      "official": {
+        "acceleration": -8.0,
+        "requested_acceleration": -27.324368376239384,
+        "target_mps": [
+          14.527334280342362,
+          13.586334392400742
+        ],
+        "yaw": -0.05181688442826271
+      },
+      "partition": "train",
+      "root": "39d321021d58d6117e62c9d56e60bef9e712175bd1b3ab67dd196ceb6a618be4"
+    },
+    {
+      "action": "mild",
+      "candidate": {
+        "acceleration": -8.0,
+        "requested_acceleration": -9.16905970188967,
+        "target_mps": [
+          18.117796614348944,
+          19.231255866727125
+        ],
+        "yaw": -0.054198648780584335
+      },
+      "context": {
+        "context": [
+          "following",
+          "close_rear",
+          "front_and_rear"
+        ],
+        "lane": 1
+      },
+      "frame": 0,
+      "instance_id": "24dac0b8e24e3343201c7675dbc49eb95fe560137ffa6ea998b592e051ff7020",
+      "label": {
+        "acceleration": 1.0729260111475014e-06,
+        "requested_acceleration": 1.0729260466746382e-06,
+        "target_mps": [
+          24.23050379755942,
+          24.23049944063357
+        ],
+        "yaw": 0.0027482174336910248
+      },
+      "observed_mps": 24.230504989624023,
+      "official": {
+        "acceleration": -8.0,
+        "requested_acceleration": -18.024766001609425,
+        "target_mps": [
+          12.213992414535774,
+          11.538576166307957
+        ],
+        "yaw": -0.046590812504291534
+      },
+      "partition": "train",
+      "root": "3bfa376a7c65218c766ae430d6e32e48e8aea16d80c68603477aa7dfd0b9d1ed"
+    },
+    {
+      "action": "deceleration",
+      "candidate": {
+        "acceleration": -4.547327041625977,
+        "requested_acceleration": -4.547327171712782,
+        "target_mps": [
+          28.48584357172273,
+          26.22399664488546
+        ],
+        "yaw": -0.026994379237294197
+      },
+      "context": {
+        "context": [
+          "following",
+          "front_and_rear"
+        ],
+        "lane": 1
+      },
+      "frame": 0,
+      "instance_id": "0291454a902611ab13bd2e2eedef50acde30f5412706c629d32761cc46a95b2b",
+      "label": {
+        "acceleration": -0.25852757692337036,
+        "requested_acceleration": -0.25852756529512,
+        "target_mps": [
+          31.345043309334503,
+          31.055331015706113
+        ],
+        "yaw": -0.01474685687571764
+      },
+      "observed_mps": 31.51739501953125,
+      "official": {
+        "acceleration": -8.0,
+        "requested_acceleration": -27.139123144181113,
+        "target_mps": [
+          13.424646256743843,
+          12.241541456599869
+        ],
+        "yaw": -0.04784651845693588
+      },
+      "partition": "train",
+      "root": "3d35f89ce1a6aba29665c3d634002aaf522de8861cab60f6bfc123874f219937"
+    },
+    {
+      "action": "deceleration",
+      "candidate": {
+        "acceleration": -3.546401023864746,
+        "requested_acceleration": -3.54640099473958,
+        "target_mps": [
+          26.884695072517363,
+          31.708369268134525
+        ],
+        "yaw": 0.001316262292675674
+      },
+      "context": {
+        "context": [
+          "following",
+          "front_and_rear"
+        ],
+        "lane": 1
+      },
+      "frame": 105,
+      "instance_id": "0291454a902611ab13bd2e2eedef50acde30f5412706c629d32761cc46a95b2b",
+      "label": {
+        "acceleration": -0.0004013391735497862,
+        "requested_acceleration": -0.00040133916922613366,
+        "target_mps": [
+          29.2486948428976,
+          29.24823760986391
+        ],
+        "yaw": -3.99158523123333e-07
+      },
+      "observed_mps": 29.24896240234375,
+      "official": {
+        "acceleration": -8.0,
+        "requested_acceleration": -22.0164788146961,
+        "target_mps": [
+          14.571309859213017,
+          13.48787495234862
+        ],
+        "yaw": -0.04753676801919937
+      },
+      "partition": "train",
+      "root": "3d35f89ce1a6aba29665c3d634002aaf522de8861cab60f6bfc123874f219937"
+    },
+    {
+      "action": "mild",
+      "candidate": {
+        "acceleration": -8.0,
+        "requested_acceleration": -14.520100776759081,
+        "target_mps": [
+          24.2547968596834,
+          22.046677500257758
+        ],
+        "yaw": -0.02288735844194889
+      },
+      "context": {
+        "context": [
+          "unknown_context"
+        ],
+        "lane": 1
+      },
+      "frame": 0,
+      "instance_id": "00235aacc6699cd84843ba9666474396338cc0d26f5c8cd571c0caa61df9b2b7",
+      "label": {
+        "acceleration": -5.813350526295835e-06,
+        "requested_acceleration": -5.813350547612117e-06,
+        "target_mps": [
+          33.93486016862242,
+          33.93486166822628
+        ],
+        "yaw": -0.014085739850997925
+      },
+      "observed_mps": 33.93486785888672,
+      "official": {
+        "acceleration": -8.0,
+        "requested_acceleration": -33.146406393091226,
+        "target_mps": [
+          11.837259782128637,
+          11.309015863184202
+        ],
+        "yaw": -0.03673538193106651
+      },
+      "partition": "train",
+      "root": "3d35f89ce1a6aba29665c3d634002aaf522de8861cab60f6bfc123874f219937"
+    },
+    {
+      "action": "mild",
+      "candidate": {
+        "acceleration": -8.0,
+        "requested_acceleration": -10.324103372088945,
+        "target_mps": [
+          27.052128462796823,
+          30.031242862353164
+        ],
+        "yaw": -0.007174429018050432
+      },
+      "context": {
+        "context": [
+          "unknown_context"
+        ],
+        "lane": 1
+      },
+      "frame": 75,
+      "instance_id": "00235aacc6699cd84843ba9666474396338cc0d26f5c8cd571c0caa61df9b2b7",
+      "label": {
+        "acceleration": -6.169328844407573e-05,
+        "requested_acceleration": -6.169328644745065e-05,
+        "target_mps": [
+          33.93482291533182,
+          33.93489599228885
+        ],
+        "yaw": 1.279291495848156e-06
+      },
+      "observed_mps": 33.93486404418945,
+      "official": {
+        "acceleration": -8.0,
+        "requested_acceleration": -29.22227615584187,
+        "target_mps": [
+          14.453346606961537,
+          13.26849394785586
+        ],
+        "yaw": -0.042947378009557724
+      },
+      "partition": "train",
+      "root": "3d35f89ce1a6aba29665c3d634002aaf522de8861cab60f6bfc123874f219937"
+    },
+    {
+      "action": "mild",
+      "candidate": {
+        "acceleration": -3.8741610050201416,
+        "requested_acceleration": -3.8741610635112878,
+        "target_mps": [
+          27.672248006609337,
+          25.134154012064293
+        ],
+        "yaw": 0.0478951558470726
+      },
+      "context": {
+        "context": [
+          "visible_cut_in_motion"
+        ],
+        "lane": 1
+      },
+      "frame": 0,
+      "instance_id": "12e4685584b204556032e068bd517a3b2ea47535242236b94705934899c02a7f",
+      "label": {
+        "acceleration": -2.2705131414113566e-05,
+        "requested_acceleration": -2.270513171076516e-05,
+        "target_mps": [
+          30.25500691219572,
+          30.255014191740813
+        ],
+        "yaw": 0.023014981299638748
+      },
+      "observed_mps": 30.255022048950195,
+      "official": {
+        "acceleration": -8.0,
+        "requested_acceleration": -26.245851108173113,
+        "target_mps": [
+          12.757787976834788,
+          12.161092388617664
+        ],
+        "yaw": -0.004713770467787981
+      },
+      "partition": "train",
+      "root": "4c949cf9cef2192473133cf15ad7abf398cde92f95ceda17c61c497ecbb930fc"
+    },
+    {
+      "action": "mild",
+      "candidate": {
+        "acceleration": 4.0,
+        "requested_acceleration": 12.83564006875698,
+        "target_mps": [
+          38.812115428121515,
+          28.82292102830565
+        ],
+        "yaw": 0.016571497544646263
+      },
+      "context": {
+        "context": [
+          "unknown_context"
+        ],
+        "lane": 1
+      },
+      "frame": 20,
+      "instance_id": "12e4685584b204556032e068bd517a3b2ea47535242236b94705934899c02a7f",
+      "label": {
+        "acceleration": 4.616733804141404e-06,
+        "requested_acceleration": 4.616733582096799e-06,
+        "target_mps": [
+          30.255025126772583,
+          30.255022929720187
+        ],
+        "yaw": -0.0011055697686970234
+      },
+      "observed_mps": 30.255022048950195,
+      "official": {
+        "acceleration": -8.0,
+        "requested_acceleration": -24.398069242104505,
+        "target_mps": [
+          13.989642554213857,
+          13.176873193681697
+        ],
+        "yaw": -0.047267843037843704
+      },
+      "partition": "train",
+      "root": "4c949cf9cef2192473133cf15ad7abf398cde92f95ceda17c61c497ecbb930fc"
+    },
+    {
+      "action": "mild",
+      "candidate": {
+        "acceleration": -8.0,
+        "requested_acceleration": -28.030539690930443,
+        "target_mps": [
+          12.70396665766584,
+          11.728581839426502
+        ],
+        "yaw": -0.00884049478918314
+      },
+      "context": {
+        "context": [
+          "close_rear"
+        ],
+        "lane": 1
+      },
+      "frame": 0,
+      "instance_id": "1f4645460bded262ef0d6dafce5e48d98b01bd210daa0bf859c7a55fe5c0da33",
+      "label": {
+        "acceleration": -3.1026183933136053e-06,
+        "requested_acceleration": -3.1026184661442358e-06,
+        "target_mps": [
+          31.390991049873822,
+          31.390991123125886
+        ],
+        "yaw": -0.0009796353988349438
+      },
+      "observed_mps": 31.390993118286133,
+      "official": {
+        "acceleration": -8.0,
+        "requested_acceleration": -29.650454911671993,
+        "target_mps": [
+          11.62402317717147,
+          11.182695510861228
+        ],
+        "yaw": -0.03344409167766571
+      },
+      "partition": "train",
+      "root": "537101768050ff3b5c0ba11a7c163d18f1c812f9a6cd0c131060bd3fe19a5a92"
+    },
+    {
+      "action": "mild",
+      "candidate": {
+        "acceleration": -1.151235580444336,
+        "requested_acceleration": -1.1512355707473034,
+        "target_mps": [
+          30.62350273778793,
+          28.2627176698335
+        ],
+        "yaw": -0.03901991993188858
+      },
+      "context": {
+        "context": [
+          "close_rear"
+        ],
+        "lane": 1
+      },
+      "frame": 35,
+      "instance_id": "1f4645460bded262ef0d6dafce5e48d98b01bd210daa0bf859c7a55fe5c0da33",
+      "label": {
+        "acceleration": -3.0216633604140952e-05,
+        "requested_acceleration": -3.0216633227553302e-05,
+        "target_mps": [
+          31.39097297386398,
+          31.39100790634861
+        ],
+        "yaw": 3.23353087878786e-05
+      },
+      "observed_mps": 31.390993118286133,
+      "official": {
+        "acceleration": -8.0,
+        "requested_acceleration": -26.12481631528846,
+        "target_mps": [
+          13.974448908093825,
+          12.684440163623318
+        ],
+        "yaw": -0.04547836631536484
+      },
+      "partition": "train",
+      "root": "537101768050ff3b5c0ba11a7c163d18f1c812f9a6cd0c131060bd3fe19a5a92"
+    },
+    {
+      "action": "mild",
+      "candidate": {
+        "acceleration": -3.221749782562256,
+        "requested_acceleration": -3.221749889134461,
+        "target_mps": [
+          33.17096099106531,
+          27.59713932036285
+        ],
+        "yaw": -0.0065344409085810184
+      },
+      "context": {
+        "context": [
+          "following",
+          "front_and_rear"
+        ],
+        "lane": 1
+      },
+      "frame": 0,
+      "instance_id": "36f60c5a631887a04f9f4c86686543f3295ea6935affb70413715d420d82c428",
+      "label": {
+        "acceleration": -2.3198078906716546e-06,
+        "requested_acceleration": -2.3198078125119537e-06,
+        "target_mps": [
+          35.31879270394974,
+          35.31879304336438
+        ],
+        "yaw": -0.0034173347521573305
+      },
+      "observed_mps": 35.31879425048828,
+      "official": {
+        "acceleration": -8.0,
+        "requested_acceleration": -33.48709659980638,
+        "target_mps": [
+          12.994063183950697,
+          12.03533842137132
+        ],
+        "yaw": -0.03249993547797203
+      },
+      "partition": "train",
+      "root": "5fbd9ded23a09ecb55ea757ff462c060ccc9c2bcbd382e478f7366bfb19926ff"
+    },
+    {
+      "action": "mild",
+      "candidate": {
+        "acceleration": -2.472287654876709,
+        "requested_acceleration": -2.472287623078916,
+        "target_mps": [
+          33.670602501769004,
+          31.913243851421814
+        ],
+        "yaw": 0.007323855999857187
+      },
+      "context": {
+        "context": [
+          "following",
+          "front_and_rear"
+        ],
+        "lane": 1
+      },
+      "frame": 45,
+      "instance_id": "36f60c5a631887a04f9f4c86686543f3295ea6935affb70413715d420d82c428",
+      "label": {
+        "acceleration": -4.519375238487555e-07,
+        "requested_acceleration": -4.519375274014692e-07,
+        "target_mps": [
+          35.318793949196596,
+          35.318758498398985
+        ],
+        "yaw": 4.704428283730522e-05
+      },
+      "observed_mps": 35.31879425048828,
+      "official": {
+        "acceleration": -8.0,
+        "requested_acceleration": -31.834106021386884,
+        "target_mps": [
+          14.096056902897027,
+          13.086806719174175
+        ],
+        "yaw": -0.039520397782325745
+      },
+      "partition": "train",
+      "root": "5fbd9ded23a09ecb55ea757ff462c060ccc9c2bcbd382e478f7366bfb19926ff"
+    },
+    {
+      "action": "mild",
+      "candidate": {
+        "acceleration": -8.0,
+        "requested_acceleration": -24.587769433450568,
+        "target_mps": [
+          18.344619165134517,
+          18.898173190774422
+        ],
+        "yaw": -0.05265362560749054
+      },
+      "context": {
+        "context": [
+          "unknown_context"
+        ],
+        "lane": 1
+      },
+      "frame": 0,
+      "instance_id": "0b4e6ee65a0f9ed03a9e4f65180b3ba98f4b2cebb6b6ae875dbcc2744b8f593f",
+      "label": {
+        "acceleration": -3.112707781838253e-05,
+        "requested_acceleration": -3.112707949526339e-05,
+        "target_mps": [
+          34.73644470271523,
+          34.736455047977216
+        ],
+        "yaw": -0.024128606542944908
+      },
+      "observed_mps": 34.73646545410156,
+      "official": {
+        "acceleration": -8.0,
+        "requested_acceleration": -32.716602136320176,
+        "target_mps": [
+          12.925397363221444,
+          12.519851233022466
+        ],
+        "yaw": -0.050409018993377686
+      },
+      "partition": "train",
+      "root": "600bfa0895c84e3251bc42947c739b5064151a8361d4da327c2913541b639fa2"
+    },
+    {
+      "action": "mild",
+      "candidate": {
+        "acceleration": -8.0,
+        "requested_acceleration": -12.560947839719972,
+        "target_mps": [
+          26.36250022762158,
+          27.816922711843894
+        ],
+        "yaw": -0.00240458850748837
+      },
+      "context": {
+        "context": [
+          "unknown_context"
+        ],
+        "lane": 1
+      },
+      "frame": 65,
+      "instance_id": "0b4e6ee65a0f9ed03a9e4f65180b3ba98f4b2cebb6b6ae875dbcc2744b8f593f",
+      "label": {
+        "acceleration": -3.505431959638372e-05,
+        "requested_acceleration": -3.505431856254404e-05,
+        "target_mps": [
+          34.736442084555854,
+          34.736444951156166
+        ],
+        "yaw": 2.4999431843752973e-05
+      },
+      "observed_mps": 34.73646545410156,
+      "official": {
+        "acceleration": -8.0,
+        "requested_acceleration": -30.1504354156268,
+        "target_mps": [
+          14.636175177017032,
+          14.507649847988944
+        ],
+        "yaw": -0.029794663190841675
+      },
+      "partition": "train",
+      "root": "600bfa0895c84e3251bc42947c739b5064151a8361d4da327c2913541b639fa2"
+    },
+    {
+      "action": "deceleration",
+      "candidate": {
+        "acceleration": -0.7993838787078857,
+        "requested_acceleration": -0.7993838651870622,
+        "target_mps": [
+          30.078664947622688,
+          21.085760360546796
+        ],
+        "yaw": -0.07627318054437637
+      },
+      "context": {
+        "context": [
+          "following",
+          "front_and_rear",
+          "ego_lateral_motion"
+        ],
+        "lane": 1
+      },
+      "frame": 0,
+      "instance_id": "08c91e88157fa29ca087ec5b7a0706afe583d0cd8204dd12d24834b143435f30",
+      "label": {
+        "acceleration": -0.3321090042591095,
+        "requested_acceleration": -0.33210900293624057,
+        "target_mps": [
+          30.39018152245657,
+          30.018117636931308
+        ],
+        "yaw": -0.042197685688734055
+      },
+      "observed_mps": 30.611587524414062,
+      "official": {
+        "acceleration": -8.0,
+        "requested_acceleration": -37.8403695801792,
+        "target_mps": [
+          5.384674470961266,
+          13.19879755347893
+        ],
+        "yaw": -0.6000000238418579
+      },
+      "partition": "train",
+      "root": "64e8c71d66bfb93257c3ce21ca9bfb793bce30cf70c161433f816c299f685b59"
+    },
+    {
+      "action": "deceleration",
+      "candidate": {
+        "acceleration": 4.0,
+        "requested_acceleration": 10.618604248359695,
+        "target_mps": [
+          34.95303762329611,
+          29.064146467639496
+        ],
+        "yaw": -0.0047360192984342575
+      },
+      "context": {
+        "context": [
+          "following",
+          "front_and_rear"
+        ],
+        "lane": 1
+      },
+      "frame": 45,
+      "instance_id": "08c91e88157fa29ca087ec5b7a0706afe583d0cd8204dd12d24834b143435f30",
+      "label": {
+        "acceleration": -0.02050434798002243,
+        "requested_acceleration": -0.020504348365639302,
+        "target_mps": [
+          27.860298558812556,
+          27.83729775861961
+        ],
+        "yaw": 0.0006217681802809238
+      },
+      "observed_mps": 27.87397003173828,
+      "official": {
+        "acceleration": -8.0,
+        "requested_acceleration": -31.08370029913399,
+        "target_mps": [
+          7.1515012583003195,
+          15.205657187438872
+        ],
+        "yaw": -0.21024607121944427
+      },
+      "partition": "train",
+      "root": "64e8c71d66bfb93257c3ce21ca9bfb793bce30cf70c161433f816c299f685b59"
+    },
+    {
+      "action": "mild",
+      "candidate": {
+        "acceleration": -8.0,
+        "requested_acceleration": -33.20726116332553,
+        "target_mps": [
+          12.44641298828428,
+          11.456466194736837
+        ],
+        "yaw": -0.09534720331430435
+      },
+      "context": {
+        "context": [
+          "following",
+          "front_and_rear"
+        ],
+        "lane": 1
+      },
+      "frame": 0,
+      "instance_id": "0103a09364fae44224e4af7d2d9d6ccbbfe9cd78404efe1d93c6857a9c7d0025",
+      "label": {
+        "acceleration": 4.836265361518599e-06,
+        "requested_acceleration": 4.836265148355778e-06,
+        "target_mps": [
+          34.584590321344734,
+          34.58458881065308
+        ],
+        "yaw": 0.0022484937217086554
+      },
+      "observed_mps": 34.58458709716797,
+      "official": {
+        "acceleration": -8.0,
+        "requested_acceleration": -35.65129034431452,
+        "target_mps": [
+          10.817060200958286,
+          11.330951227900826
+        ],
+        "yaw": -0.09944500029087067
+      },
+      "partition": "train",
+      "root": "686e0a8d6d652a28ca67209b46555a441664195b9e1925a5c694d08d212e0155"
+    },
+    {
+      "action": "mild",
+      "candidate": {
+        "acceleration": -8.0,
+        "requested_acceleration": -29.971230391290543,
+        "target_mps": [
+          14.603766836307605,
+          12.494947248335189
+        ],
+        "yaw": -0.09521147608757019
+      },
+      "context": {
+        "context": [
+          "following",
+          "front_and_rear"
+        ],
+        "lane": 1
+      },
+      "frame": 20,
+      "instance_id": "0103a09364fae44224e4af7d2d9d6ccbbfe9cd78404efe1d93c6857a9c7d0025",
+      "label": {
+        "acceleration": 2.228614448540611e-06,
+        "requested_acceleration": 2.2286144023553334e-06,
+        "target_mps": [
+          34.584588582910904,
+          34.58459163488188
+        ],
+        "yaw": -0.00010801126336446032
+      },
+      "observed_mps": 34.58458709716797,
+      "official": {
+        "acceleration": -8.0,
+        "requested_acceleration": -34.023923201026,
+        "target_mps": [
+          11.9019716298173,
+          11.966368873019016
+        ],
+        "yaw": -0.10885020345449448
+      },
+      "partition": "train",
+      "root": "686e0a8d6d652a28ca67209b46555a441664195b9e1925a5c694d08d212e0155"
+    },
+    {
+      "action": "mild",
+      "candidate": {
+        "acceleration": -5.10508394241333,
+        "requested_acceleration": -5.105083980096039,
+        "target_mps": [
+          29.642440452885193,
+          25.971547082222067
+        ],
+        "yaw": -0.044005461037158966
+      },
+      "context": {
+        "context": [
+          "visible_cut_in_motion",
+          "ego_lateral_motion"
+        ],
+        "lane": 1
+      },
+      "frame": 0,
+      "instance_id": "380a37537410e0a2ceb3b67bd00423e5c76c849888a60fe0b188cca4f277967b",
+      "label": {
+        "acceleration": -0.00010376368300057948,
+        "requested_acceleration": -0.0001037636819667398,
+        "target_mps": [
+          33.04576059716124,
+          33.04579761006585
+        ],
+        "yaw": -0.04538404569029808
+      },
+      "observed_mps": 33.04582977294922,
+      "official": {
+        "acceleration": -8.0,
+        "requested_acceleration": -30.06273984910887,
+        "target_mps": [
+          13.004003206876638,
+          12.173128182031641
+        ],
+        "yaw": -0.08221308141946793
+      },
+      "partition": "train",
+      "root": "6dd0dfc0db911552ebf12eb39b65e7e320e9ae542f4a87075ea26f1df45c3bf5"
+    },
+    {
+      "action": "mild",
+      "candidate": {
+        "acceleration": -4.098329544067383,
+        "requested_acceleration": -4.098329314415997,
+        "target_mps": [
+          30.31361023000522,
+          29.606708091059563
+        ],
+        "yaw": 0.027563197538256645
+      },
+      "context": {
+        "context": [
+          "unknown_context"
+        ],
+        "lane": 1
+      },
+      "frame": 45,
+      "instance_id": "380a37537410e0a2ceb3b67bd00423e5c76c849888a60fe0b188cca4f277967b",
+      "label": {
+        "acceleration": 2.4145872885128483e-05,
+        "requested_acceleration": 2.4145872799863355e-05,
+        "target_mps": [
+          33.04584587019775,
+          33.04580665979396
+        ],
+        "yaw": 0.0006247697747312486
+      },
+      "observed_mps": 33.04582977294922,
+      "official": {
+        "acceleration": -8.0,
+        "requested_acceleration": -28.25402253141785,
+        "target_mps": [
+          14.209814752003984,
+          13.143335809362252
+        ],
+        "yaw": -0.03594057261943817
+      },
+      "partition": "train",
+      "root": "6dd0dfc0db911552ebf12eb39b65e7e320e9ae542f4a87075ea26f1df45c3bf5"
+    },
+    {
+      "action": "mild",
+      "candidate": {
+        "acceleration": -5.977700233459473,
+        "requested_acceleration": -5.977700454333579,
+        "target_mps": [
+          27.730949890388942,
+          26.587932610044174
+        ],
+        "yaw": -0.00497382553294301
+      },
+      "context": {
+        "context": [
+          "following",
+          "front_and_rear"
+        ],
+        "lane": 1
+      },
+      "frame": 0,
+      "instance_id": "022ea17dd41eb856d271dcc08e3d045ac9311324ed82ce5ee3f2a6598d2f2770",
+      "label": {
+        "acceleration": -8.543303238184308e-07,
+        "requested_acceleration": -8.543303025021487e-07,
+        "target_mps": [
+          31.716082957057793,
+          31.716088361860088
+        ],
+        "yaw": 0.003907972015440464
+      },
+      "observed_mps": 31.716083526611328,
+      "official": {
+        "acceleration": -8.0,
+        "requested_acceleration": -29.41414660510252,
+        "target_mps": [
+          12.10665245654298,
+          11.668350068805488
+        ],
+        "yaw": -0.04233207181096077
+      },
+      "partition": "train",
+      "root": "7c40f008c3aec1abaf815de17d047d4df56c2a6eca4ceca8477f76b99975eb6f"
+    },
+    {
+      "action": "mild",
+      "candidate": {
+        "acceleration": -5.807392597198486,
+        "requested_acceleration": -5.807392388252177,
+        "target_mps": [
+          31.184778670689955,
+          26.709441615183
+        ],
+        "yaw": -0.0023258535657078028
+      },
+      "context": {
+        "context": [
+          "following",
+          "front_and_rear"
+        ],
+        "lane": 1
+      },
+      "frame": 0,
+      "instance_id": "0a695ebdd7a9611afa0534056091b14acad1c1253e88e4527542fb5b55781754",
+      "label": {
+        "acceleration": -4.562391040963121e-06,
+        "requested_acceleration": -4.562391179518954e-06,
+        "target_mps": [
+          35.05637055459729,
+          35.05637541352293
+        ],
+        "yaw": 0.0034229448065161705
+      },
+      "observed_mps": 35.056373596191406,
+      "official": {
+        "acceleration": -8.0,
+        "requested_acceleration": -33.146116011963905,
+        "target_mps": [
+          12.958962921548801,
+          12.041475908405854
+        ],
+        "yaw": -0.028655661270022392
+      },
+      "partition": "train",
+      "root": "7ec3f8cebbe4021156984dbef717b5c54b1ede8e02cbeb14989debc8bd496ad1"
+    },
+    {
+      "action": "mild",
+      "candidate": {
+        "acceleration": -3.59511399269104,
+        "requested_acceleration": -3.5951140152690577,
+        "target_mps": [
+          32.65963091934537,
+          32.6494858091062
+        ],
+        "yaw": -0.025433862581849098
+      },
+      "context": {
+        "context": [
+          "following",
+          "front_and_rear"
+        ],
+        "lane": 1
+      },
+      "frame": 50,
+      "instance_id": "0a695ebdd7a9611afa0534056091b14acad1c1253e88e4527542fb5b55781754",
+      "label": {
+        "acceleration": 1.2696142221102491e-05,
+        "requested_acceleration": 1.2696142068335803e-05,
+        "target_mps": [
+          35.05638206028612,
+          35.056378844547496
+        ],
+        "yaw": -2.7613165002549067e-05
+      },
+      "observed_mps": 35.056373596191406,
+      "official": {
+        "acceleration": -8.0,
+        "requested_acceleration": -30.571414179899673,
+        "target_mps": [
+          14.675430809591623,
+          13.729475242649892
+        ],
+        "yaw": -0.05412081256508827
+      },
+      "partition": "train",
+      "root": "7ec3f8cebbe4021156984dbef717b5c54b1ede8e02cbeb14989debc8bd496ad1"
+    },
+    {
+      "action": "mild",
+      "candidate": {
+        "acceleration": -5.005632400512695,
+        "requested_acceleration": -5.00563227920577,
+        "target_mps": [
+          28.745679300435086,
+          27.261921663198788
+        ],
+        "yaw": 0.024701165035367012
+      },
+      "context": {
+        "context": [
+          "following",
+          "front_and_rear"
+        ],
+        "lane": 1
+      },
+      "frame": 0,
+      "instance_id": "4a1a5b45e72be2a3a3179cbf622c6c400cf1eb67022a668435b0371956bef0dc",
+      "label": {
+        "acceleration": -7.483180070266826e-06,
+        "requested_acceleration": -7.483179995659839e-06,
+        "target_mps": [
+          32.0827624977856,
+          32.082767579892526
+        ],
+        "yaw": 0.010828038677573204
+      },
+      "observed_mps": 32.082767486572266,
+      "official": {
+        "acceleration": -8.0,
+        "requested_acceleration": -28.2301065484053,
+        "target_mps": [
+          13.262696454302066,
+          12.312149987540687
+        ],
+        "yaw": -0.02167578414082527
+      },
+      "partition": "train",
+      "root": "91bbe3f32feb117cc071865b079ad74f689c6d7a656916a3c7e8f11de2ac6ab6"
+    },
+    {
+      "action": "mild",
+      "candidate": {
+        "acceleration": -6.914900779724121,
+        "requested_acceleration": -6.914900745453892,
+        "target_mps": [
+          27.47283365626967,
+          31.855955168596868
+        ],
+        "yaw": 0.00875457189977169
+      },
+      "context": {
+        "context": [
+          "following",
+          "front_and_rear"
+        ],
+        "lane": 1
+      },
+      "frame": 80,
+      "instance_id": "4a1a5b45e72be2a3a3179cbf622c6c400cf1eb67022a668435b0371956bef0dc",
+      "label": {
+        "acceleration": -2.8998525522183627e-05,
+        "requested_acceleration": -2.899852576732087e-05,
+        "target_mps": [
+          32.082748154221754,
+          32.08282470704196
+        ],
+        "yaw": 3.8232204246924084e-07
+      },
+      "observed_mps": 32.082767486572266,
+      "official": {
+        "acceleration": -8.0,
+        "requested_acceleration": -26.72318418015285,
+        "target_mps": [
+          14.267311366470365,
+          13.64217955486314
+        ],
+        "yaw": -0.04348980262875557
+      },
+      "partition": "train",
+      "root": "91bbe3f32feb117cc071865b079ad74f689c6d7a656916a3c7e8f11de2ac6ab6"
+    },
+    {
+      "action": "deceleration",
+      "candidate": {
+        "acceleration": -8.0,
+        "requested_acceleration": -20.757307909693928,
+        "target_mps": [
+          13.714405124209582,
+          13.890777231830937
+        ],
+        "yaw": -0.0315835140645504
+      },
+      "context": {
+        "context": [
+          "following",
+          "front_and_rear"
+        ],
+        "lane": 1
+      },
+      "frame": 0,
+      "instance_id": "0d53b6372fb62085de6e51e4dbfef218262ccb84ffb537d524bf8ba0dc621235",
+      "label": {
+        "acceleration": -0.10289072245359421,
+        "requested_acceleration": -0.10289072373508645,
+        "target_mps": [
+          27.484016581515476,
+          27.368717440664376
+        ],
+        "yaw": -0.0020910773891955614
+      },
+      "observed_mps": 27.552610397338867,
+      "official": {
+        "acceleration": -8.0,
+        "requested_acceleration": -25.30970533907566,
+        "target_mps": [
+          10.679473504621761,
+          11.484153029814363
+        ],
+        "yaw": -0.06766558438539505
+      },
+      "partition": "train",
+      "root": "93a511ed452a54057fae1052dd140bd659bb83791dac666b2255798f8266168e"
+    },
+    {
+      "action": "deceleration",
+      "candidate": {
+        "acceleration": -8.0,
+        "requested_acceleration": -10.384264443208671,
+        "target_mps": [
+          19.781439798481003,
+          19.030637380106725
+        ],
+        "yaw": -0.016381874680519104
+      },
+      "context": {
+        "context": [
+          "following",
+          "close_rear",
+          "front_and_rear"
+        ],
+        "lane": 1
+      },
+      "frame": 45,
+      "instance_id": "0d53b6372fb62085de6e51e4dbfef218262ccb84ffb537d524bf8ba0dc621235",
+      "label": {
+        "acceleration": -0.006366977468132973,
+        "requested_acceleration": -0.006366977455124712,
+        "target_mps": [
+          26.700038108983367,
+          26.692905429166665
+        ],
+        "yaw": 2.9438137062243186e-05
+      },
+      "observed_mps": 26.704282760620117,
+      "official": {
+        "acceleration": -8.0,
+        "requested_acceleration": -18.87005205572574,
+        "target_mps": [
+          14.124248056802957,
+          13.963721603133944
+        ],
+        "yaw": -0.06161394715309143
+      },
+      "partition": "train",
+      "root": "93a511ed452a54057fae1052dd140bd659bb83791dac666b2255798f8266168e"
+    },
+    {
+      "action": "mild",
+      "candidate": {
+        "acceleration": -8.0,
+        "requested_acceleration": -20.143529662619553,
+        "target_mps": [
+          13.811777267766978,
+          13.93296339869412
+        ],
+        "yaw": -0.027983687818050385
+      },
+      "context": {
+        "context": [
+          "following",
+          "front_and_rear"
+        ],
+        "lane": 1
+      },
+      "frame": 0,
+      "instance_id": "005d0f206db4f2d25c908fa9d90e17390e91eb0ff18963a793647ead7f606974",
+      "label": {
+        "acceleration": -1.5594131355101126e-06,
+        "requested_acceleration": -1.559413163931822e-06,
+        "target_mps": [
+          27.240796003237904,
+          27.24079597199432
+        ],
+        "yaw": 0.0013742680894210935
+      },
+      "observed_mps": 27.24079704284668,
+      "official": {
+        "acceleration": -8.0,
+        "requested_acceleration": -24.634891722511085,
+        "target_mps": [
+          10.817535894505955,
+          11.45899435482273
+        ],
+        "yaw": -0.06272809952497482
+      },
+      "partition": "train",
+      "root": "93a511ed452a54057fae1052dd140bd659bb83791dac666b2255798f8266168e"
+    },
+    {
+      "action": "mild",
+      "candidate": {
+        "acceleration": -8.0,
+        "requested_acceleration": -10.336892009575145,
+        "target_mps": [
+          20.349535703129916,
+          19.347273611280837
+        ],
+        "yaw": 0.001018775044940412
+      },
+      "context": {
+        "context": [
+          "following",
+          "close_rear",
+          "front_and_rear"
+        ],
+        "lane": 1
+      },
+      "frame": 25,
+      "instance_id": "005d0f206db4f2d25c908fa9d90e17390e91eb0ff18963a793647ead7f606974",
+      "label": {
+        "acceleration": 6.953961474209791e-06,
+        "requested_acceleration": 6.953961385391949e-06,
+        "target_mps": [
+          27.240801678820937,
+          27.240798520656444
+        ],
+        "yaw": -7.414894935209304e-05
+      },
+      "observed_mps": 27.24079704284668,
+      "official": {
+        "acceleration": -8.0,
+        "requested_acceleration": -19.888837794911712,
+        "target_mps": [
+          13.981571846238872,
+          13.409678580717951
+        ],
+        "yaw": -0.0531107559800148
+      },
+      "partition": "train",
+      "root": "93a511ed452a54057fae1052dd140bd659bb83791dac666b2255798f8266168e"
+    },
+    {
+      "action": "mild",
+      "candidate": {
+        "acceleration": -3.8228402137756348,
+        "requested_acceleration": -3.8228401578103863,
+        "target_mps": [
+          29.674622573015732,
+          26.50566513512392
+        ],
+        "yaw": -0.0011704787611961365
+      },
+      "context": {
+        "context": [
+          "following",
+          "front_and_rear"
+        ],
+        "lane": 1
+      },
+      "frame": 0,
+      "instance_id": "a4d90771b19f155fcec2dacebbfbefb9f0387a217de860ea197e1ed1eb2aa3ce",
+      "label": {
+        "acceleration": -5.3633716561307665e-06,
+        "requested_acceleration": -5.363371432309805e-06,
+        "target_mps": [
+          32.2231791026417,
+          32.22317947588771
+        ],
+        "yaw": 0.006949565373361111
+      },
+      "observed_mps": 32.223182678222656,
+      "official": {
+        "acceleration": -8.0,
+        "requested_acceleration": -28.41216722066762,
+        "target_mps": [
+          13.281737864444242,
+          12.247823135525122
+        ],
+        "yaw": -0.02374481037259102
+      },
+      "partition": "train",
+      "root": "9626b3508ac36ddd47ffc5ac875a844af9bb48c2bd3b432bc84ca0fa85f64fc2"
+    },
+    {
+      "action": "mild",
+      "candidate": {
+        "acceleration": -0.30930376052856445,
+        "requested_acceleration": -0.30930377057534386,
+        "target_mps": [
+          32.01698016450576,
+          31.519335319697028
+        ],
+        "yaw": -0.003980334848165512
+      },
+      "context": {
+        "context": [
+          "following",
+          "front_and_rear"
+        ],
+        "lane": 1
+      },
+      "frame": 45,
+      "instance_id": "a4d90771b19f155fcec2dacebbfbefb9f0387a217de860ea197e1ed1eb2aa3ce",
+      "label": {
+        "acceleration": 4.622589585778769e-06,
+        "requested_acceleration": 4.622589745650885e-06,
+        "target_mps": [
+          32.22318575994915,
+          32.2231889169843
+        ],
+        "yaw": -9.56702497205697e-05
+      },
+      "observed_mps": 32.223182678222656,
+      "official": {
+        "acceleration": -8.0,
+        "requested_acceleration": -26.93183163862774,
+        "target_mps": [
+          14.26862825247083,
+          13.15557028091947
+        ],
+        "yaw": -0.04581957682967186
+      },
+      "partition": "train",
+      "root": "9626b3508ac36ddd47ffc5ac875a844af9bb48c2bd3b432bc84ca0fa85f64fc2"
+    },
+    {
+      "action": "mild",
+      "candidate": {
+        "acceleration": -2.7031357288360596,
+        "requested_acceleration": -2.703135755343025,
+        "target_mps": [
+          28.45953860105224,
+          25.523031789975914
+        ],
+        "yaw": -0.019580457359552383
+      },
+      "context": {
+        "context": [
+          "following",
+          "front_and_rear"
+        ],
+        "lane": 1
+      },
+      "frame": 0,
+      "instance_id": "0460280d1055b3d5031bae99c42b3a369a431a1cf5991ea62f872b045e54bc24",
+      "label": {
+        "acceleration": -3.3394856018276187e-06,
+        "requested_acceleration": -3.3394855947221913e-06,
+        "target_mps": [
+          30.261626878290528,
+          30.261625339509877
+        ],
+        "yaw": 0.005255111493170261
+      },
+      "observed_mps": 30.261629104614258,
+      "official": {
+        "acceleration": -8.0,
+        "requested_acceleration": -26.958661790620898,
+        "target_mps": [
+          12.28918791086699,
+          11.618967608313215
+        ],
+        "yaw": -0.03303595259785652
+      },
+      "partition": "train",
+      "root": "989a803777a977b5bae82414adbbe748ece6a1f3bdeea7b7ce7d73e47f6b0e26"
+    },
+    {
+      "action": "mild",
+      "candidate": {
+        "acceleration": 1.394797921180725,
+        "requested_acceleration": 1.394797899081727,
+        "target_mps": [
+          31.191494370668742,
+          30.903700006158864
+        ],
+        "yaw": -0.018243804574012756
+      },
+      "context": {
+        "context": [
+          "following",
+          "front_and_rear"
+        ],
+        "lane": 1
+      },
+      "frame": 45,
+      "instance_id": "0460280d1055b3d5031bae99c42b3a369a431a1cf5991ea62f872b045e54bc24",
+      "label": {
+        "acceleration": -2.5296534658991732e-05,
+        "requested_acceleration": -2.529653413141375e-05,
+        "target_mps": [
+          30.26161224025817,
+          30.261647722875104
+        ],
+        "yaw": -7.234379154397175e-05
+      },
+      "observed_mps": 30.261629104614258,
+      "official": {
+        "acceleration": -8.0,
+        "requested_acceleration": -24.493723969094887,
+        "target_mps": [
+          13.932479791884333,
+          12.811271507845102
+        ],
+        "yaw": -0.04452263563871384
+      },
+      "partition": "train",
+      "root": "989a803777a977b5bae82414adbbe748ece6a1f3bdeea7b7ce7d73e47f6b0e26"
+    },
+    {
+      "action": "mild",
+      "candidate": {
+        "acceleration": -8.0,
+        "requested_acceleration": -22.091372297524124,
+        "target_mps": [
+          17.81773325713561,
+          17.176070559608164
+        ],
+        "yaw": -0.015344065614044666
+      },
+      "context": {
+        "context": [
+          "following",
+          "front_and_rear"
+        ],
+        "lane": 1
+      },
+      "frame": 0,
+      "instance_id": "00c68acef8744985d776f18ad469fb39d63967b15fff2f568f9a33d213554b66",
+      "label": {
+        "acceleration": 1.7307484085904434e-06,
+        "requested_acceleration": 1.7307484085904434e-06,
+        "target_mps": [
+          32.54531594265063,
+          32.54531151455075
+        ],
+        "yaw": 0.00018182086932938546
+      },
+      "observed_mps": 32.54531478881836,
+      "official": {
+        "acceleration": -8.0,
+        "requested_acceleration": -31.25868626534953,
+        "target_mps": [
+          11.706190611918672,
+          11.519885512373111
+        ],
+        "yaw": -0.04012458398938179
+      },
+      "partition": "train",
+      "root": "9f8773e6177ad83022b09f5b2d282628970c39d6ebbd9085849ab0a6eab24e0c"
+    },
+    {
+      "action": "mild",
+      "candidate": {
+        "acceleration": -0.36010226607322693,
+        "requested_acceleration": -0.36010225357839687,
+        "target_mps": [
+          32.305246619766095,
+          29.332610050700247
+        ],
+        "yaw": 0.06301699578762054
+      },
+      "context": {
+        "context": [
+          "following",
+          "front_and_rear"
+        ],
+        "lane": 1
+      },
+      "frame": 45,
+      "instance_id": "00c68acef8744985d776f18ad469fb39d63967b15fff2f568f9a33d213554b66",
+      "label": {
+        "acceleration": 5.260525085759582e-06,
+        "requested_acceleration": 5.260525263395266e-06,
+        "target_mps": [
+          32.5453182958352,
+          32.5453209877292
+        ],
+        "yaw": -2.503013320165337e-06
+      },
+      "observed_mps": 32.54531478881836,
+      "official": {
+        "acceleration": -8.0,
+        "requested_acceleration": -27.340699941358857,
+        "target_mps": [
+          14.31818149457912,
+          13.359276503955654
+        ],
+        "yaw": -0.032669853419065475
+      },
+      "partition": "train",
+      "root": "9f8773e6177ad83022b09f5b2d282628970c39d6ebbd9085849ab0a6eab24e0c"
+    },
+    {
+      "action": "mild",
+      "candidate": {
+        "acceleration": -8.0,
+        "requested_acceleration": -10.734817893942832,
+        "target_mps": [
+          27.1440299937191,
+          26.70747868107916
+        ],
+        "yaw": -0.006608123425394297
+      },
+      "context": {
+        "context": [
+          "following",
+          "front_and_rear"
+        ],
+        "lane": 1
+      },
+      "frame": 0,
+      "instance_id": "5fdd61c04b396ebaffd167c10efdc4fc52b398e2f98aab1fc21c234defe71942",
+      "label": {
+        "acceleration": -8.082956810540054e-06,
+        "requested_acceleration": -8.082956853172618e-06,
+        "target_mps": [
+          34.300569867709754,
+          34.30057146702358
+        ],
+        "yaw": -0.012871873565018177
+      },
+      "observed_mps": 34.30057907104492,
+      "official": {
+        "acceleration": -8.0,
+        "requested_acceleration": -31.215670325610265,
+        "target_mps": [
+          13.49012837260748,
+          12.575951552132087
+        ],
+        "yaw": -0.04952528700232506
+      },
+      "partition": "train",
+      "root": "a739f630b51466dde7a7e78850e4bf487b57ba4dd8b9927e1c6651e83b2ee961"
+    },
+    {
+      "action": "mild",
+      "candidate": {
+        "acceleration": -8.0,
+        "requested_acceleration": -9.557070476301156,
+        "target_mps": [
+          27.929194938813552,
+          31.356418995513103
+        ],
+        "yaw": 0.02612055279314518
+      },
+      "context": {
+        "context": [
+          "following",
+          "front_and_rear"
+        ],
+        "lane": 1
+      },
+      "frame": 55,
+      "instance_id": "5fdd61c04b396ebaffd167c10efdc4fc52b398e2f98aab1fc21c234defe71942",
+      "label": {
+        "acceleration": -5.841509118909016e-05,
+        "requested_acceleration": -5.841509138804213e-05,
+        "target_mps": [
+          34.3005363129534,
+          34.300613414215455
+        ],
+        "yaw": 5.705485455109738e-05
+      },
+      "observed_mps": 34.300575256347656,
+      "official": {
+        "acceleration": -8.0,
+        "requested_acceleration": -29.81619549041563,
+        "target_mps": [
+          14.423111596070571,
+          14.007597659211868
+        ],
+        "yaw": -0.041364673525094986
+      },
+      "partition": "train",
+      "root": "a739f630b51466dde7a7e78850e4bf487b57ba4dd8b9927e1c6651e83b2ee961"
+    },
+    {
+      "action": "mild",
+      "candidate": {
+        "acceleration": -8.0,
+        "requested_acceleration": -11.545472238203356,
+        "target_mps": [
+          23.99420732012029,
+          23.54195710693203
+        ],
+        "yaw": -0.01850864663720131
+      },
+      "context": {
+        "context": [
+          "close_rear"
+        ],
+        "lane": 1
+      },
+      "frame": 0,
+      "instance_id": "1232fd14d4c4ab4d9839e44a1bf7aaea47b884a0a3c8a67c1455314f55b59fa7",
+      "label": {
+        "acceleration": -6.465390015364392e-06,
+        "requested_acceleration": -6.465389978060898e-06,
+        "target_mps": [
+          31.691184501995874,
+          31.691187343722007
+        ],
+        "yaw": -0.0123774204403162
+      },
+      "observed_mps": 31.69118881225586,
+      "official": {
+        "acceleration": -8.0,
+        "requested_acceleration": -28.225332773467112,
+        "target_mps": [
+          12.874300296611116,
+          12.255806062864657
+        ],
+        "yaw": -0.050020694732666016
+      },
+      "partition": "train",
+      "root": "ad1ad5949b7fd35b0fcfe96bd901a783411db6ec71844263f2a3349bce330310"
+    },
+    {
+      "action": "mild",
+      "candidate": {
+        "acceleration": 4.0,
+        "requested_acceleration": 4.445748763366506,
+        "target_mps": [
+          34.65501941381823,
+          29.79033861156923
+        ],
+        "yaw": -0.002258725930005312
+      },
+      "context": {
+        "context": [
+          "close_rear"
+        ],
+        "lane": 1
+      },
+      "frame": 35,
+      "instance_id": "1232fd14d4c4ab4d9839e44a1bf7aaea47b884a0a3c8a67c1455314f55b59fa7",
+      "label": {
+        "acceleration": 2.9025406547589228e-05,
+        "requested_acceleration": 2.9025406808713683e-05,
+        "target_mps": [
+          31.691206255178432,
+          31.69117121728383
+        ],
+        "yaw": 0.00040854763938114047
+      },
+      "observed_mps": 31.69118881225586,
+      "official": {
+        "acceleration": -8.0,
+        "requested_acceleration": -25.9241951826083,
+        "target_mps": [
+          14.408390116501694,
+          13.456995223922148
+        ],
+        "yaw": -0.03911420330405235
+      },
+      "partition": "train",
+      "root": "ad1ad5949b7fd35b0fcfe96bd901a783411db6ec71844263f2a3349bce330310"
+    },
+    {
+      "action": "mild",
+      "candidate": {
+        "acceleration": -8.0,
+        "requested_acceleration": -23.95549454808823,
+        "target_mps": [
+          17.05859715063975,
+          17.070291670105487
+        ],
+        "yaw": -0.07874097675085068
+      },
+      "context": {
+        "context": [
+          "following",
+          "front_and_rear"
+        ],
+        "lane": 1
+      },
+      "frame": 0,
+      "instance_id": "4291557e2e2cc965552c50a3bb05c214ac483ba9ec80e8a690c7f26444b70274",
+      "label": {
+        "acceleration": -3.5616056266007945e-05,
+        "requested_acceleration": -3.5616055416909376e-05,
+        "target_mps": [
+          33.02890310532829,
+          33.02891550447098
+        ],
+        "yaw": -0.02521151304244995
+      },
+      "observed_mps": 33.028926849365234,
+      "official": {
+        "acceleration": -8.0,
+        "requested_acceleration": -30.524788203943764,
+        "target_mps": [
+          12.67906804673606,
+          12.024157239700399
+        ],
+        "yaw": -0.0858694463968277
+      },
+      "partition": "train",
+      "root": "b32832f13a87a69104bd9ec92547f4bf68bcc49d0789a0fb85ffb36c8e78be8c"
+    },
+    {
+      "action": "mild",
+      "candidate": {
+        "acceleration": -8.0,
+        "requested_acceleration": -19.574364694872727,
+        "target_mps": [
+          19.979354200814015,
+          19.10949275838137
+        ],
+        "yaw": -0.04290907084941864
+      },
+      "context": {
+        "context": [
+          "following",
+          "front_and_rear"
+        ],
+        "lane": 1
+      },
+      "frame": 10,
+      "instance_id": "4291557e2e2cc965552c50a3bb05c214ac483ba9ec80e8a690c7f26444b70274",
+      "label": {
+        "acceleration": -1.2009307283733506e-05,
+        "requested_acceleration": -1.2009307564397886e-05,
+        "target_mps": [
+          33.02892265785746,
+          33.02893367217869
+        ],
+        "yaw": -0.003110003424808383
+      },
+      "observed_mps": 33.028926849365234,
+      "official": {
+        "acceleration": -8.0,
+        "requested_acceleration": -29.315984334781753,
+        "target_mps": [
+          13.484941107541331,
+          12.643126482729464
+        ],
+        "yaw": -0.04790721833705902
+      },
+      "partition": "train",
+      "root": "b32832f13a87a69104bd9ec92547f4bf68bcc49d0789a0fb85ffb36c8e78be8c"
+    },
+    {
+      "action": "deceleration",
+      "candidate": {
+        "acceleration": -2.1381213665008545,
+        "requested_acceleration": -2.138121454199803,
+        "target_mps": [
+          30.123862049128842,
+          27.853959735037897
+        ],
+        "yaw": 0.019100194796919823
+      },
+      "context": {
+        "context": [
+          "following",
+          "close_rear",
+          "front_and_rear"
+        ],
+        "lane": 1
+      },
+      "frame": 0,
+      "instance_id": "4f514bb425bb9d1b5068ae9a193a48f0f4be60baf5482772f65bad478387e6ba",
+      "label": {
+        "acceleration": -0.12067781388759613,
+        "requested_acceleration": -0.12067781482265083,
+        "target_mps": [
+          31.468824475380277,
+          31.333599938534803
+        ],
+        "yaw": 0.01601366139948368
+      },
+      "observed_mps": 31.54927635192871,
+      "official": {
+        "acceleration": -8.0,
+        "requested_acceleration": -27.839151270702374,
+        "target_mps": [
+          12.989842171460463,
+          12.121061565560113
+        ],
+        "yaw": -0.01329178735613823
+      },
+      "partition": "train",
+      "root": "c7c24d8773235159cfa3595248f0b5d03d68da4a67678b0d1c2aa43f190201fe"
+    },
+    {
+      "action": "deceleration",
+      "candidate": {
+        "acceleration": 4.0,
+        "requested_acceleration": 7.294027897961321,
+        "target_mps": [
+          35.57733255839837,
+          30.95168505388303
+        ],
+        "yaw": -0.015302861109375954
+      },
+      "context": {
+        "context": [
+          "following",
+          "close_rear",
+          "front_and_rear"
+        ],
+        "lane": 1
+      },
+      "frame": 25,
+      "instance_id": "4f514bb425bb9d1b5068ae9a193a48f0f4be60baf5482772f65bad478387e6ba",
+      "label": {
+        "acceleration": -0.02571449987590313,
+        "requested_acceleration": -0.02571450055730473,
+        "target_mps": [
+          30.697504292719284,
+          30.668723632715977
+        ],
+        "yaw": -0.000868419127073139
+      },
+      "observed_mps": 30.71464729309082,
+      "official": {
+        "acceleration": -8.0,
+        "requested_acceleration": -24.51983982950865,
+        "target_mps": [
+          14.368087406751721,
+          13.304776182261643
+        ],
+        "yaw": -0.041916683316230774
+      },
+      "partition": "train",
+      "root": "c7c24d8773235159cfa3595248f0b5d03d68da4a67678b0d1c2aa43f190201fe"
+    },
+    {
+      "action": "mild",
+      "candidate": {
+        "acceleration": -1.3952651023864746,
+        "requested_acceleration": -1.3952650584029325,
+        "target_mps": [
+          28.258923559900975,
+          26.624530801420455
+        ],
+        "yaw": 0.018560590222477913
+      },
+      "context": {
+        "context": [
+          "following",
+          "close_rear",
+          "front_and_rear"
+        ],
+        "lane": 1
+      },
+      "frame": 0,
+      "instance_id": "0e5cadf56a2017130b2d0fccbe4200d03d4c9351b7ff9aea4df517a14ceede78",
+      "label": {
+        "acceleration": -1.7543599824421108e-05,
+        "requested_acceleration": -1.754360008199285e-05,
+        "target_mps": [
+          29.18908856976954,
+          29.18909363562698
+        ],
+        "yaw": 0.02117288112640381
+      },
+      "observed_mps": 29.18910026550293,
+      "official": {
+        "acceleration": -8.0,
+        "requested_acceleration": -24.995030290046756,
+        "target_mps": [
+          12.525746738805093,
+          11.874398449453981
+        ],
+        "yaw": -0.02063426375389099
+      },
+      "partition": "train",
+      "root": "c7c24d8773235159cfa3595248f0b5d03d68da4a67678b0d1c2aa43f190201fe"
+    },
+    {
+      "action": "mild",
+      "candidate": {
+        "acceleration": 4.0,
+        "requested_acceleration": 5.13609890871971,
+        "target_mps": [
+          32.6131662046494,
+          30.88859739182003
+        ],
+        "yaw": -0.01994735188782215
+      },
+      "context": {
+        "context": [
+          "following",
+          "close_rear",
+          "front_and_rear"
+        ],
+        "lane": 1
+      },
+      "frame": 35,
+      "instance_id": "0e5cadf56a2017130b2d0fccbe4200d03d4c9351b7ff9aea4df517a14ceede78",
+      "label": {
+        "acceleration": 1.9846687791869044e-05,
+        "requested_acceleration": 1.9846687925095807e-05,
+        "target_mps": [
+          29.189113496628213,
+          29.189074956493577
+        ],
+        "yaw": -0.0006988626555539668
+      },
+      "observed_mps": 29.18910026550293,
+      "official": {
+        "acceleration": -8.0,
+        "requested_acceleration": -22.05773437429913,
+        "target_mps": [
+          14.483944015970176,
+          13.34128199570481
+        ],
+        "yaw": -0.054038506001234055
+      },
+      "partition": "train",
+      "root": "c7c24d8773235159cfa3595248f0b5d03d68da4a67678b0d1c2aa43f190201fe"
+    },
+    {
+      "action": "mild",
+      "candidate": {
+        "acceleration": -8.0,
+        "requested_acceleration": -23.857372692262647,
+        "target_mps": [
+          22.842788424070996,
+          22.856975000631316
+        ],
+        "yaw": -0.02949361503124237
+      },
+      "context": {
+        "context": [
+          "following",
+          "front_and_rear"
+        ],
+        "lane": 1
+      },
+      "frame": 0,
+      "instance_id": "0000e9b47db4aa25ed0518eb4ae6f0a66b32fba56442a6048e830ff1b9510077",
+      "label": {
+        "acceleration": -2.135592922059004e-06,
+        "requested_acceleration": -2.135592822583021e-06,
+        "target_mps": [
+          38.747702128517545,
+          38.747703455021835
+        ],
+        "yaw": -0.0036017694510519505
+      },
+      "observed_mps": 38.747703552246094,
+      "official": {
+        "acceleration": -8.0,
+        "requested_acceleration": -39.332910975923255,
+        "target_mps": [
+          12.52576290163059,
+          11.745525936750562
+        ],
+        "yaw": -0.04107506573200226
+      },
+      "partition": "train",
+      "root": "c903787eac7a47b96d14c725838d14e1063943287d4b30fd48d27fec0f420549"
+    },
+    {
+      "action": "mild",
+      "candidate": {
+        "acceleration": -8.0,
+        "requested_acceleration": -10.496830426535004,
+        "target_mps": [
+          31.749816601222758,
+          30.7715901503973
+        ],
+        "yaw": -0.019268279895186424
+      },
+      "context": {
+        "context": [
+          "following",
+          "front_and_rear"
+        ],
+        "lane": 1
+      },
+      "frame": 65,
+      "instance_id": "0000e9b47db4aa25ed0518eb4ae6f0a66b32fba56442a6048e830ff1b9510077",
+      "label": {
+        "acceleration": -4.4225893361726776e-05,
+        "requested_acceleration": -4.42258918873506e-05,
+        "target_mps": [
+          38.74767406831817,
+          38.747749328639784
+        ],
+        "yaw": 3.73176476387016e-06
+      },
+      "observed_mps": 38.747703552246094,
+      "official": {
+        "acceleration": -8.0,
+        "requested_acceleration": -37.20466031490693,
+        "target_mps": [
+          13.944596675641469,
+          13.28204555549709
+        ],
+        "yaw": -0.03784383833408356
+      },
+      "partition": "train",
+      "root": "c903787eac7a47b96d14c725838d14e1063943287d4b30fd48d27fec0f420549"
+    },
+    {
+      "action": "mild",
+      "candidate": {
+        "acceleration": -8.0,
+        "requested_acceleration": -20.230357126669876,
+        "target_mps": [
+          22.38091980333011,
+          23.34892381400423
+        ],
+        "yaw": -0.019112154841423035
+      },
+      "context": {
+        "context": [
+          "following",
+          "front_and_rear"
+        ],
+        "lane": 1
+      },
+      "frame": 0,
+      "instance_id": "1a989c744d39fe69d033d4ca6eccbf63be736e5c94407297336f6af52cba6089",
+      "label": {
+        "acceleration": -2.099539415212348e-06,
+        "requested_acceleration": -2.0995394756084806e-06,
+        "target_mps": [
+          35.867823154750376,
+          35.86782106239815
+        ],
+        "yaw": -0.0023595080710947514
+      },
+      "observed_mps": 35.86782455444336,
+      "official": {
+        "acceleration": -8.0,
+        "requested_acceleration": -33.906835634964295,
+        "target_mps": [
+          13.26326746446716,
+          12.551214112542963
+        ],
+        "yaw": -0.04857225343585014
+      },
+      "partition": "train",
+      "root": "d04551cb91e4fb7b2a24ee66add59a249881c569d9759bece2dc60e448056ba0"
+    },
+    {
+      "action": "mild",
+      "candidate": {
+        "acceleration": -8.0,
+        "requested_acceleration": -12.570488316072387,
+        "target_mps": [
+          27.4874990103951,
+          30.56511678406677
+        ],
+        "yaw": 0.014672777615487576
+      },
+      "context": {
+        "context": [
+          "following",
+          "close_rear",
+          "front_and_rear"
+        ],
+        "lane": 1
+      },
+      "frame": 55,
+      "instance_id": "1a989c744d39fe69d033d4ca6eccbf63be736e5c94407297336f6af52cba6089",
+      "label": {
+        "acceleration": -2.947908615169581e-05,
+        "requested_acceleration": -2.9479086265382648e-05,
+        "target_mps": [
+          35.86780490171918,
+          35.867807865528576
+        ],
+        "yaw": 1.0458574251970276e-05
+      },
+      "observed_mps": 35.86782455444336,
+      "official": {
+        "acceleration": -8.0,
+        "requested_acceleration": -31.78643249500262,
+        "target_mps": [
+          14.676869557774946,
+          14.058103629160396
+        ],
+        "yaw": -0.044088173657655716
+      },
+      "partition": "train",
+      "root": "d04551cb91e4fb7b2a24ee66add59a249881c569d9759bece2dc60e448056ba0"
+    },
+    {
+      "action": "deceleration",
+      "candidate": {
+        "acceleration": -8.0,
+        "requested_acceleration": -47.197068850281994,
+        "target_mps": [
+          15.8354735903719,
+          14.095218143351413
+        ],
+        "yaw": -0.02720811404287815
+      },
+      "context": {
+        "context": [
+          "following",
+          "front_and_rear"
+        ],
+        "lane": 1
+      },
+      "frame": 0,
+      "instance_id": "bdaca7909e0fb372e5440f2c0f67ef24ed27f749fa5e115ae3effb657eff8277",
+      "label": {
+        "acceleration": -0.2617499828338623,
+        "requested_acceleration": -0.261749993400727,
+        "target_mps": [
+          47.12568616162608,
+          46.83236416465129
+        ],
+        "yaw": 0.004169504623860121
+      },
+      "observed_mps": 47.30018615722656,
+      "official": {
+        "acceleration": -8.0,
+        "requested_acceleration": -53.10005532820055,
+        "target_mps": [
+          11.900149271759535,
+          11.321579208815683
+        ],
+        "yaw": -0.03366093710064888
+      },
+      "partition": "train",
+      "root": "e746da3cbfca4fc11e300a876d450a0350568c8a2929a30ff45a1a57691abad8"
+    },
+    {
+      "action": "deceleration",
+      "candidate": {
+        "acceleration": -8.0,
+        "requested_acceleration": -21.45566144933846,
+        "target_mps": [
+          30.752385673585557,
+          27.750143077619054
+        ],
+        "yaw": -0.0055513218976557255
+      },
+      "context": {
+        "context": [
+          "following",
+          "front_and_rear"
+        ],
+        "lane": 1
+      },
+      "frame": 60,
+      "instance_id": "bdaca7909e0fb372e5440f2c0f67ef24ed27f749fa5e115ae3effb657eff8277",
+      "label": {
+        "acceleration": -0.006418357137590647,
+        "requested_acceleration": -0.006418357360708171,
+        "target_mps": [
+          45.05188106823739,
+          45.04470348394831
+        ],
+        "yaw": -9.986480108636897e-06
+      },
+      "observed_mps": 45.05615997314453,
+      "official": {
+        "acceleration": -8.0,
+        "requested_acceleration": -47.253106608150816,
+        "target_mps": [
+          13.554088901043988,
+          13.005421674609922
+        ],
+        "yaw": -0.03948565572500229
+      },
+      "partition": "train",
+      "root": "e746da3cbfca4fc11e300a876d450a0350568c8a2929a30ff45a1a57691abad8"
+    },
+    {
+      "action": "mild",
+      "candidate": {
+        "acceleration": -8.0,
+        "requested_acceleration": -18.74301840769081,
+        "target_mps": [
+          21.963272558935294,
+          22.843679490014956
+        ],
+        "yaw": -0.00969874020665884
+      },
+      "context": {
+        "context": [
+          "following",
+          "front_and_rear"
+        ],
+        "lane": 1
+      },
+      "frame": 0,
+      "instance_id": "0029bf2647a76d4124f6b0507988c82003ec8864c98740ca19092e5066c6a69c",
+      "label": {
+        "acceleration": -4.261413323547458e-06,
+        "requested_acceleration": -4.261413334205599e-06,
+        "target_mps": [
+          34.45861532312028,
+          34.4586144492722
+        ],
+        "yaw": 0.010174334980547428
+      },
+      "observed_mps": 34.4586181640625,
+      "official": {
+        "acceleration": -8.0,
+        "requested_acceleration": -32.91453692122262,
+        "target_mps": [
+          12.515593549914087,
+          11.72582423277666
+        ],
+        "yaw": -0.023639295250177383
+      },
+      "partition": "train",
+      "root": "e746da3cbfca4fc11e300a876d450a0350568c8a2929a30ff45a1a57691abad8"
+    },
+    {
+      "action": "mild",
+      "candidate": {
+        "acceleration": -1.6135504245758057,
+        "requested_acceleration": -1.6135503693644075,
+        "target_mps": [
+          33.38291791781956,
+          29.845347899024272
+        ],
+        "yaw": -0.02442249469459057
+      },
+      "context": {
+        "context": [
+          "following",
+          "front_and_rear"
+        ],
+        "lane": 1
+      },
+      "frame": 45,
+      "instance_id": "0029bf2647a76d4124f6b0507988c82003ec8864c98740ca19092e5066c6a69c",
+      "label": {
+        "acceleration": -3.1109337328416586e-07,
+        "requested_acceleration": -3.110933697314522e-07,
+        "target_mps": [
+          34.45861795666692,
+          34.45861825604451
+        ],
+        "yaw": -0.00014006361016072333
+      },
+      "observed_mps": 34.4586181640625,
+      "official": {
+        "acceleration": -8.0,
+        "requested_acceleration": -30.83866352766071,
+        "target_mps": [
+          13.899509145622027,
+          12.796361242528455
+        ],
+        "yaw": -0.041228700429201126
+      },
+      "partition": "train",
+      "root": "e746da3cbfca4fc11e300a876d450a0350568c8a2929a30ff45a1a57691abad8"
+    },
+    {
+      "action": "mild",
+      "candidate": {
+        "acceleration": -8.0,
+        "requested_acceleration": -10.801601354212133,
+        "target_mps": [
+          24.373689052839698,
+          22.988615461382153
+        ],
+        "yaw": -0.014719313941895962
+      },
+      "context": {
+        "context": [
+          "following",
+          "front_and_rear"
+        ],
+        "lane": 1
+      },
+      "frame": 0,
+      "instance_id": "622a8e24cc916deae28c124d4e5107c037e121b1ed3b4b988190e7fbd2836c70",
+      "label": {
+        "acceleration": -4.876318598689977e-06,
+        "requested_acceleration": -4.876318666191537e-06,
+        "target_mps": [
+          31.574753371435342,
+          31.574754048359782
+        ],
+        "yaw": 0.0104634715244174
+      },
+      "observed_mps": 31.574756622314453,
+      "official": {
+        "acceleration": -8.0,
+        "requested_acceleration": -29.107540039014292,
+        "target_mps": [
+          12.169729929638256,
+          11.412052394709127
+        ],
+        "yaw": -0.022828491404652596
+      },
+      "partition": "development",
+      "root": "0e127240e4422ef0350bcd08d1ebd4c8937ba9227d25e55df6c1cd35b4b6f89c"
+    },
+    {
+      "action": "mild",
+      "candidate": {
+        "acceleration": 0.7877951264381409,
+        "requested_acceleration": 0.7877951379121555,
+        "target_mps": [
+          32.09995338092256,
+          31.23807934333134
+        ],
+        "yaw": -0.04866131767630577
+      },
+      "context": {
+        "context": [
+          "following",
+          "front_and_rear"
+        ],
+        "lane": 1
+      },
+      "frame": 95,
+      "instance_id": "622a8e24cc916deae28c124d4e5107c037e121b1ed3b4b988190e7fbd2836c70",
+      "label": {
+        "acceleration": -1.8296505004400387e-05,
+        "requested_acceleration": -1.8296505372106253e-05,
+        "target_mps": [
+          31.574744424644205,
+          31.5747475624109
+        ],
+        "yaw": 5.908310072300083e-07
+      },
+      "observed_mps": 31.574756622314453,
+      "official": {
+        "acceleration": -8.0,
+        "requested_acceleration": -25.653651943523887,
+        "target_mps": [
+          14.47232199329853,
+          13.29250845604959
+        ],
+        "yaw": -0.04904346913099289
+      },
+      "partition": "development",
+      "root": "0e127240e4422ef0350bcd08d1ebd4c8937ba9227d25e55df6c1cd35b4b6f89c"
+    },
+    {
+      "action": "mild",
+      "candidate": {
+        "acceleration": -7.333837985992432,
+        "requested_acceleration": -7.333838069760025,
+        "target_mps": [
+          29.470332725628733,
+          24.969338386355705
+        ],
+        "yaw": 0.0014401106163859367
+      },
+      "context": {
+        "context": [
+          "unknown_context"
+        ],
+        "lane": 1
+      },
+      "frame": 0,
+      "instance_id": "01701d12a68e4fe2a437d12c9f6e03f42d24e3421bb7d81844691040934b1111",
+      "label": {
+        "acceleration": -5.077210516901687e-06,
+        "requested_acceleration": -5.077210726511794e-06,
+        "target_mps": [
+          34.3595547206616,
+          34.35956030843694
+        ],
+        "yaw": -0.007154813036322594
+      },
+      "observed_mps": 34.35955810546875,
+      "official": {
+        "acceleration": -8.0,
+        "requested_acceleration": -33.030923070054094,
+        "target_mps": [
+          12.338942725432688,
+          11.763701671243636
+        ],
+        "yaw": -0.03202614188194275
+      },
+      "partition": "development",
+      "root": "1ec2d215655a96c4f4654c0f8b2649dc56075c7631476dd5409cbddc21f107d4"
+    },
+    {
+      "action": "mild",
+      "candidate": {
+        "acceleration": -5.172896385192871,
+        "requested_acceleration": -5.172896554756026,
+        "target_mps": [
+          30.910960402298066,
+          29.512398914508434
+        ],
+        "yaw": 0.015700003132224083
+      },
+      "context": {
+        "context": [
+          "unknown_context"
+        ],
+        "lane": 1
+      },
+      "frame": 45,
+      "instance_id": "01701d12a68e4fe2a437d12c9f6e03f42d24e3421bb7d81844691040934b1111",
+      "label": {
+        "acceleration": 4.5774861064273864e-05,
+        "requested_acceleration": 4.577485999845976e-05,
+        "target_mps": [
+          34.35958862204208,
+          34.359550522103824
+        ],
+        "yaw": 9.849578054854646e-05
+      },
+      "observed_mps": 34.35955810546875,
+      "official": {
+        "acceleration": -8.0,
+        "requested_acceleration": -30.428322325947192,
+        "target_mps": [
+          14.074009888170623,
+          13.049361652357627
+        ],
+        "yaw": -0.03450316563248634
+      },
+      "partition": "development",
+      "root": "1ec2d215655a96c4f4654c0f8b2649dc56075c7631476dd5409cbddc21f107d4"
+    },
+    {
+      "action": "mild",
+      "candidate": {
+        "acceleration": -8.0,
+        "requested_acceleration": -10.828361915342853,
+        "target_mps": [
+          27.917150863811145,
+          25.50856284018777
+        ],
+        "yaw": 0.003053113352507353
+      },
+      "context": {
+        "context": [
+          "following",
+          "front_and_rear"
+        ],
+        "lane": 1
+      },
+      "frame": 0,
+      "instance_id": "18d67ca4d5e0608b5d1f5c0902c23b35573ee4281f724e76967171616b1fa693",
+      "label": {
+        "acceleration": -9.41716007218929e-06,
+        "requested_acceleration": -9.417160406144376e-06,
+        "target_mps": [
+          35.13605252926611,
+          35.13605602589214
+        ],
+        "yaw": 0.012661952525377274
+      },
+      "observed_mps": 35.13605880737305,
+      "official": {
+        "acceleration": -8.0,
+        "requested_acceleration": -33.87642282086005,
+        "target_mps": [
+          12.551776926799679,
+          11.744307809121336
+        ],
+        "yaw": -0.017307981848716736
+      },
+      "partition": "development",
+      "root": "3225f8f5b45edd587bb18eb96f65fa492736786ae3c66d03674c48b0198a5189"
+    },
+    {
+      "action": "mild",
+      "candidate": {
+        "acceleration": -3.766404151916504,
+        "requested_acceleration": -3.766404216822636,
+        "target_mps": [
+          32.62512266282462,
+          32.078197753951976
+        ],
+        "yaw": -0.02265351265668869
+      },
+      "context": {
+        "context": [
+          "following",
+          "front_and_rear"
+        ],
+        "lane": 1
+      },
+      "frame": 80,
+      "instance_id": "18d67ca4d5e0608b5d1f5c0902c23b35573ee4281f724e76967171616b1fa693",
+      "label": {
+        "acceleration": -3.883826138917357e-05,
+        "requested_acceleration": -3.8838263048290855e-05,
+        "target_mps": [
+          35.13603291519768,
+          35.136106014267675
+        ],
+        "yaw": 4.470732619665796e-07
+      },
+      "observed_mps": 35.13605880737305,
+      "official": {
+        "acceleration": -8.0,
+        "requested_acceleration": -31.371018679692728,
+        "target_mps": [
+          14.22204635424456,
+          13.364493320588368
+        ],
+        "yaw": -0.042453378438949585
+      },
+      "partition": "development",
+      "root": "3225f8f5b45edd587bb18eb96f65fa492736786ae3c66d03674c48b0198a5189"
+    },
+    {
+      "action": "mild",
+      "candidate": {
+        "acceleration": -4.916767120361328,
+        "requested_acceleration": -4.916766892450799,
+        "target_mps": [
+          29.469633890140223,
+          25.916863655779785
+        ],
+        "yaw": -0.012435223907232285
+      },
+      "context": {
+        "context": [
+          "following",
+          "front_and_rear"
+        ],
+        "lane": 1
+      },
+      "frame": 0,
+      "instance_id": "81ec62784aea8e8bd06a9d84a5ab705987a0590f8623a56552656537004789cb",
+      "label": {
+        "acceleration": -1.66435927440034e-06,
+        "requested_acceleration": -1.6643592637421989e-06,
+        "target_mps": [
+          32.74747737553458,
+          32.747475785035945
+        ],
+        "yaw": 0.0029966116417199373
+      },
+      "observed_mps": 32.74747848510742,
+      "official": {
+        "acceleration": -8.0,
+        "requested_acceleration": -30.01756530079043,
+        "target_mps": [
+          12.73576828458047,
+          11.865287230542966
+        ],
+        "yaw": -0.03904867544770241
+      },
+      "partition": "development",
+      "root": "7567a9a872923ab063184f0086760f6bc42a9f9b1652dd79b59ce78bdb622fe4"
+    },
+    {
+      "action": "mild",
+      "candidate": {
+        "acceleration": -1.0627812147140503,
+        "requested_acceleration": -1.0627812105430472,
+        "target_mps": [
+          32.038957678078724,
+          31.579864618116254
+        ],
+        "yaw": -0.019680194556713104
+      },
+      "context": {
+        "context": [
+          "following",
+          "front_and_rear"
+        ],
+        "lane": 1
+      },
+      "frame": 45,
+      "instance_id": "81ec62784aea8e8bd06a9d84a5ab705987a0590f8623a56552656537004789cb",
+      "label": {
+        "acceleration": -2.9993945645401254e-05,
+        "requested_acceleration": -2.999394543934386e-05,
+        "target_mps": [
+          32.747458489143796,
+          32.74749995043251
+        ],
+        "yaw": -4.1252453229390085e-05
+      },
+      "observed_mps": 32.74747848510742,
+      "official": {
+        "acceleration": -8.0,
+        "requested_acceleration": -27.77720437251186,
+        "target_mps": [
+          14.229342236766183,
+          13.19260156672791
+        ],
+        "yaw": -0.05268843099474907
+      },
+      "partition": "development",
+      "root": "7567a9a872923ab063184f0086760f6bc42a9f9b1652dd79b59ce78bdb622fe4"
+    },
+    {
+      "action": "mild",
+      "candidate": {
+        "acceleration": -8.0,
+        "requested_acceleration": -17.703715778500232,
+        "target_mps": [
+          21.57661979919646,
+          22.51951789461238
+        ],
+        "yaw": -0.007227086927741766
+      },
+      "context": {
+        "context": [
+          "following",
+          "front_and_rear"
+        ],
+        "lane": 1
+      },
+      "frame": 0,
+      "instance_id": "0171b7ca54fbd61f7aa83e055e90aa83915b0c7d407cacee34794b30649af25f",
+      "label": {
+        "acceleration": -4.456670922081685e-06,
+        "requested_acceleration": -4.456671138797219e-06,
+        "target_mps": [
+          33.37909401374919,
+          33.37909421873395
+        ],
+        "yaw": 0.008945418521761894
+      },
+      "observed_mps": 33.37909698486328,
+      "official": {
+        "acceleration": -8.0,
+        "requested_acceleration": -30.25364900869371,
+        "target_mps": [
+          13.20999764573414,
+          12.37425679283693
+        ],
+        "yaw": -0.033098749816417694
+      },
+      "partition": "development",
+      "root": "79b6f423f9c7d8b237d3b16f5343a9e44bdf103d06fffebc3b5a3143d9260a46"
+    },
+    {
+      "action": "mild",
+      "candidate": {
+        "acceleration": -6.849838733673096,
+        "requested_acceleration": -6.84983889866885,
+        "target_mps": [
+          28.812537719084048,
+          30.795522276519442
+        ],
+        "yaw": -0.012379046529531479
+      },
+      "context": {
+        "context": [
+          "following",
+          "front_and_rear"
+        ],
+        "lane": 1
+      },
+      "frame": 45,
+      "instance_id": "0171b7ca54fbd61f7aa83e055e90aa83915b0c7d407cacee34794b30649af25f",
+      "label": {
+        "acceleration": -4.015131196410948e-07,
+        "requested_acceleration": -4.0151311608838114e-07,
+        "target_mps": [
+          33.37909671718787,
+          33.3790994381267
+        ],
+        "yaw": -0.0001231459027621895
+      },
+      "observed_mps": 33.37909698486328,
+      "official": {
+        "acceleration": -8.0,
+        "requested_acceleration": -28.404046180318062,
+        "target_mps": [
+          14.443066197984574,
+          13.630791466952942
+        ],
+        "yaw": -0.051012251526117325
+      },
+      "partition": "development",
+      "root": "79b6f423f9c7d8b237d3b16f5343a9e44bdf103d06fffebc3b5a3143d9260a46"
+    },
+    {
+      "action": "mild",
+      "candidate": {
+        "acceleration": -4.849734783172607,
+        "requested_acceleration": -4.8497348079857545,
+        "target_mps": [
+          26.114394807168026,
+          25.001419903793735
+        ],
+        "yaw": -0.027751239016652107
+      },
+      "context": {
+        "context": [
+          "following",
+          "front_and_rear"
+        ],
+        "lane": 1
+      },
+      "frame": 0,
+      "instance_id": "0d4a907c7e087b66a3e201c052da44d7ce7f6bb994bcc64fc473e41308b07ace",
+      "label": {
+        "acceleration": -1.0889276609304943e-06,
+        "requested_acceleration": -1.0889276946812743e-06,
+        "target_mps": [
+          29.3475506198734,
+          29.347550892526648
+        ],
+        "yaw": -0.00011800574429798871
+      },
+      "observed_mps": 29.347551345825195,
+      "official": {
+        "acceleration": -8.0,
+        "requested_acceleration": -23.657350340323696,
+        "target_mps": [
+          13.575984452276066,
+          12.378991660766491
+        ],
+        "yaw": -0.044164616614580154
+      },
+      "partition": "development",
+      "root": "8417bfe66aa2c81f8286d199e47fc1eca8a6a16ce8a3bc8506e3ada91b0dc3b5"
+    },
+    {
+      "action": "mild",
+      "candidate": {
+        "acceleration": -4.129467487335205,
+        "requested_acceleration": -4.1294675699535865,
+        "target_mps": [
+          26.594572965856138,
+          31.267436245090245
+        ],
+        "yaw": -0.01936683990061283
+      },
+      "context": {
+        "context": [
+          "following",
+          "front_and_rear"
+        ],
+        "lane": 1
+      },
+      "frame": 125,
+      "instance_id": "0d4a907c7e087b66a3e201c052da44d7ce7f6bb994bcc64fc473e41308b07ace",
+      "label": {
+        "acceleration": -0.0001405784278176725,
+        "requested_acceleration": -0.00014057843000614412,
+        "target_mps": [
+          29.347457626871858,
+          29.347610473632812
+        ],
+        "yaw": -2.8419522291045496e-10
+      },
+      "observed_mps": 29.347551345825195,
+      "official": {
+        "acceleration": -8.0,
+        "requested_acceleration": -21.960286331895915,
+        "target_mps": [
+          14.707360457894586,
+          13.561851725112302
+        ],
+        "yaw": -0.061641957610845566
+      },
+      "partition": "development",
+      "root": "8417bfe66aa2c81f8286d199e47fc1eca8a6a16ce8a3bc8506e3ada91b0dc3b5"
+    },
+    {
+      "action": "mild",
+      "candidate": {
+        "acceleration": -8.0,
+        "requested_acceleration": -18.0142303040695,
+        "target_mps": [
+          19.35276822705588,
+          20.9006936256145
+        ],
+        "yaw": -0.03031965158879757
+      },
+      "context": {
+        "context": [
+          "following",
+          "front_and_rear"
+        ],
+        "lane": 1
+      },
+      "frame": 0,
+      "instance_id": "55abdeb9ba351b7f3c1788f5fb67aab40e2a27905a068d5617c69842f5db87c3",
+      "label": {
+        "acceleration": -2.89957665700058e-06,
+        "requested_acceleration": -2.8995766641060072e-06,
+        "target_mps": [
+          31.362253163384437,
+          31.36225271126824
+        ],
+        "yaw": 0.004001112654805183
+      },
+      "observed_mps": 31.362255096435547,
+      "official": {
+        "acceleration": -8.0,
+        "requested_acceleration": -29.457461669671112,
+        "target_mps": [
+          11.723947316654804,
+          11.246730822801656
+        ],
+        "yaw": -0.03892407938838005
+      },
+      "partition": "development",
+      "root": "a5f0dc259d4b11523c20b8a870e89a4361bb24075a90248871e16f654df20ab0"
+    },
+    {
+      "action": "mild",
+      "candidate": {
+        "acceleration": -0.20024222135543823,
+        "requested_acceleration": -0.20024222816006798,
+        "target_mps": [
+          31.228760277662168,
+          29.544667323390932
+        ],
+        "yaw": -0.036928657442331314
+      },
+      "context": {
+        "context": [
+          "following",
+          "close_rear",
+          "front_and_rear"
+        ],
+        "lane": 1
+      },
+      "frame": 45,
+      "instance_id": "55abdeb9ba351b7f3c1788f5fb67aab40e2a27905a068d5617c69842f5db87c3",
+      "label": {
+        "acceleration": -1.256472933164332e-05,
+        "requested_acceleration": -1.2564729155783994e-05,
+        "target_mps": [
+          31.362246719949443,
+          31.362249864070296
+        ],
+        "yaw": -5.50807781110052e-05
+      },
+      "observed_mps": 31.362255096435547,
+      "official": {
+        "acceleration": -8.0,
+        "requested_acceleration": -26.071245260599685,
+        "target_mps": [
+          13.981424922702425,
+          12.90563991927053
+        ],
+        "yaw": -0.053319208323955536
+      },
+      "partition": "development",
+      "root": "a5f0dc259d4b11523c20b8a870e89a4361bb24075a90248871e16f654df20ab0"
+    },
+    {
+      "action": "mild",
+      "candidate": {
+        "acceleration": -5.667040824890137,
+        "requested_acceleration": -5.667040843874409,
+        "target_mps": [
+          28.447890586912504,
+          25.818165182703254
+        ],
+        "yaw": -0.015992125496268272
+      },
+      "context": {
+        "context": [
+          "following",
+          "front_and_rear"
+        ],
+        "lane": 1
+      },
+      "frame": 0,
+      "instance_id": "7c806dc8639d48fc05d74800664a2c54ba928e54e2049095c6c9c658d5481666",
+      "label": {
+        "acceleration": 4.545034698821837e-06,
+        "requested_acceleration": 4.5450347272435465e-06,
+        "target_mps": [
+          32.22592084618526,
+          32.2259232342435
+        ],
+        "yaw": -0.0025027249939739704
+      },
+      "observed_mps": 32.225921630859375,
+      "official": {
+        "acceleration": -8.0,
+        "requested_acceleration": -28.854579820409455,
+        "target_mps": [
+          12.989531269222471,
+          12.033336631241493
+        ],
+        "yaw": -0.03809937834739685
+      },
+      "partition": "development",
+      "root": "a62a646defadfcc6b0e557cb6047518f2abb9caa68a54796a269b78349b408b8"
+    },
+    {
+      "action": "mild",
+      "candidate": {
+        "acceleration": 1.240999698638916,
+        "requested_acceleration": 1.2409996885286745,
+        "target_mps": [
+          33.05325094184789,
+          31.514173204168532
+        ],
+        "yaw": 0.0017672390677034855
+      },
+      "context": {
+        "context": [
+          "following",
+          "front_and_rear"
+        ],
+        "lane": 1
+      },
+      "frame": 45,
+      "instance_id": "7c806dc8639d48fc05d74800664a2c54ba928e54e2049095c6c9c658d5481666",
+      "label": {
+        "acceleration": 2.2169406292960048e-05,
+        "requested_acceleration": 2.216940562860259e-05,
+        "target_mps": [
+          32.22593259576586,
+          32.22589731733039
+        ],
+        "yaw": 3.4453441912773997e-05
+      },
+      "observed_mps": 32.22591781616211,
+      "official": {
+        "acceleration": -8.0,
+        "requested_acceleration": -27.198482295237024,
+        "target_mps": [
+          14.093596286004093,
+          13.035295848820496
+        ],
+        "yaw": -0.045711956918239594
+      },
+      "partition": "development",
+      "root": "a62a646defadfcc6b0e557cb6047518f2abb9caa68a54796a269b78349b408b8"
+    },
+    {
+      "action": "deceleration",
+      "candidate": {
+        "acceleration": -8.0,
+        "requested_acceleration": -19.462614499573377,
+        "target_mps": [
+          21.482614859578035,
+          21.263336481730775
+        ],
+        "yaw": -0.02740900032222271
+      },
+      "context": {
+        "context": [
+          "following",
+          "front_and_rear"
+        ],
+        "lane": 1
+      },
+      "frame": 0,
+      "instance_id": "212354a4574c572a6709f7f2dfce40044546fb11db34abfecc15c2687bac5dfa",
+      "label": {
+        "acceleration": -0.5728495121002197,
+        "requested_acceleration": -0.5728495322958871,
+        "target_mps": [
+          34.075791504429695,
+          33.4338391405554
+        ],
+        "yaw": -0.013784359209239483
+      },
+      "observed_mps": 34.45769119262695,
+      "official": {
+        "acceleration": -8.0,
+        "requested_acceleration": -34.03601147843936,
+        "target_mps": [
+          11.767016873667377,
+          11.474996265296143
+        ],
+        "yaw": -0.056874051690101624
+      },
+      "partition": "development",
+      "root": "ae7fd128b1d9602c4082557082d7f11fb0ba3097056af4a195b8b41f425bd58b"
+    },
+    {
+      "action": "deceleration",
+      "candidate": {
+        "acceleration": -0.7599292397499084,
+        "requested_acceleration": -0.7599292688252071,
+        "target_mps": [
+          28.927327096946932,
+          30.37497932619485
+        ],
+        "yaw": -4.234128937241621e-05
+      },
+      "context": {
+        "context": [
+          "following",
+          "front_and_rear"
+        ],
+        "lane": 1
+      },
+      "frame": 100,
+      "instance_id": "212354a4574c572a6709f7f2dfce40044546fb11db34abfecc15c2687bac5dfa",
+      "label": {
+        "acceleration": -0.0011601051082834601,
+        "requested_acceleration": -0.0011601051445193633,
+        "target_mps": [
+          29.43317320606739,
+          29.43187952041811
+        ],
+        "yaw": -5.804497504868777e-07
+      },
+      "observed_mps": 29.43394660949707,
+      "official": {
+        "acceleration": -8.0,
+        "requested_acceleration": -22.73398682693868,
+        "target_mps": [
+          14.277955391537951,
+          13.46865659292091
+        ],
+        "yaw": -0.06159647926688194
+      },
+      "partition": "development",
+      "root": "ae7fd128b1d9602c4082557082d7f11fb0ba3097056af4a195b8b41f425bd58b"
+    }
+  ],
+  "summary": {
+    "development": {
+      "desaturated_roots": 9,
+      "improved_roots": 9,
+      "roots": {
+        "0e127240e4422ef0350bcd08d1ebd4c8937ba9227d25e55df6c1cd35b4b6f89c": {
+          "anchors": 2,
+          "candidate_mae": 4.393904273312273,
+          "corrected_desaturations": 1,
+          "eligible_desaturations": 2,
+          "original_mae": 7.9999884135881985,
+          "target_speed_change_mps": 14.915795255412736
+        },
+        "1ec2d215655a96c4f4654c0f8b2649dc56075c7631476dd5409cbddc21f107d4": {
+          "anchors": 2,
+          "candidate_mae": 6.253387534417925,
+          "corrected_desaturations": 2,
+          "eligible_desaturations": 2,
+          "original_mae": 8.000020348825274,
+          "target_speed_change_mps": 16.984170257161743
+        },
+        "3225f8f5b45edd587bb18eb96f65fa492736786ae3c66d03674c48b0198a5189": {
+          "anchors": 2,
+          "candidate_mae": 5.883177948247521,
+          "corrected_desaturations": 1,
+          "eligible_desaturations": 2,
+          "original_mae": 7.999975872289269,
+          "target_speed_change_mps": 16.884225122795762
+        },
+        "7567a9a872923ab063184f0086760f6bc42a9f9b1652dd79b59ce78bdb622fe4": {
+          "anchors": 2,
+          "candidate_mae": 2.9897583383852293,
+          "corrected_desaturations": 2,
+          "eligible_desaturations": 2,
+          "original_mae": 7.99998417084754,
+          "target_speed_change_mps": 17.271740523436147
+        },
+        "79b6f423f9c7d8b237d3b16f5343a9e44bdf103d06fffebc3b5a3143d9260a46": {
+          "anchors": 2,
+          "candidate_mae": 7.424916937744527,
+          "corrected_desaturations": 1,
+          "eligible_desaturations": 2,
+          "original_mae": 7.999997570907979,
+          "target_speed_change_mps": 11.368046837280897
+        },
+        "8417bfe66aa2c81f8286d199e47fc1eca8a6a16ce8a3bc8506e3ada91b0dc3b5": {
+          "anchors": 2,
+          "candidate_mae": 4.489530301576167,
+          "corrected_desaturations": 2,
+          "eligible_desaturations": 2,
+          "original_mae": 7.999929166322261,
+          "target_speed_change_mps": 12.212811431426756
+        },
+        "a5f0dc259d4b11523c20b8a870e89a4361bb24075a90248871e16f654df20ab0": {
+          "anchors": 2,
+          "candidate_mae": 4.100113378524725,
+          "corrected_desaturations": 1,
+          "eligible_desaturations": 2,
+          "original_mae": 7.999992267847006,
+          "target_speed_change_mps": 12.43807813268041
+        },
+        "a62a646defadfcc6b0e557cb6047518f2abb9caa68a54796a269b78349b408b8": {
+          "anchors": 2,
+          "candidate_mae": 3.4540114495787293,
+          "corrected_desaturations": 2,
+          "eligible_desaturations": 2,
+          "original_mae": 8.000013357220496,
+          "target_speed_change_mps": 17.209006986766916
+        },
+        "ae7fd128b1d9602c4082557082d7f11fb0ba3097056af4a195b8b41f425bd58b": {
+          "anchors": 2,
+          "candidate_mae": 4.092959811270703,
+          "corrected_desaturations": 1,
+          "eligible_desaturations": 2,
+          "original_mae": 7.712995191395748,
+          "target_speed_change_mps": 12.18248484565982
+        }
+      }
+    },
+    "train": {
+      "desaturated_roots": 21,
+      "improved_roots": 21,
+      "roots": {
+        "170ad71e0a0ea6821a87f26912a508be1ed7e5c4008fa225df0ede9cf467ee01": {
+          "anchors": 4,
+          "candidate_mae": 3.502088933744403,
+          "corrected_desaturations": 3,
+          "eligible_desaturations": 4,
+          "original_mae": 7.916991397299739,
+          "target_speed_change_mps": 15.146600748766366
+        },
+        "19bed82a4d0f233a0f092ba319a8a93f04e77bd00f9370864d5f06118fb26aac": {
+          "anchors": 2,
+          "candidate_mae": 3.624755182089757,
+          "corrected_desaturations": 2,
+          "eligible_desaturations": 2,
+          "original_mae": 8.00000647527213,
+          "target_speed_change_mps": 16.772387542549474
+        },
+        "26268acca122c2fa7966d3b54a7fc0cb99f2d972380dba840cb9a23ed9549878": {
+          "anchors": 2,
+          "candidate_mae": 4.133863337634466,
+          "corrected_desaturations": 1,
+          "eligible_desaturations": 2,
+          "original_mae": 8.000025124934837,
+          "target_speed_change_mps": 15.567978225408938
+        },
+        "36980941b0584738078ae45c359716b45c712193d497dbb050c876f9dfe25913": {
+          "anchors": 2,
+          "candidate_mae": 3.8551565342062304,
+          "corrected_desaturations": 1,
+          "eligible_desaturations": 1,
+          "original_mae": 6.239722424041588,
+          "target_speed_change_mps": 1.9467683464388754
+        },
+        "374b2dd9fa470fc695c94a9e223a1488e605c904d83e11995dc10fff1fbba1e9": {
+          "anchors": 2,
+          "candidate_mae": 3.2002631548165823,
+          "corrected_desaturations": 2,
+          "eligible_desaturations": 2,
+          "original_mae": 7.999993574929192,
+          "target_speed_change_mps": 16.387644686003192
+        },
+        "39d321021d58d6117e62c9d56e60bef9e712175bd1b3ab67dd196ceb6a618be4": {
+          "anchors": 2,
+          "candidate_mae": 1.5048126338115253,
+          "corrected_desaturations": 2,
+          "eligible_desaturations": 2,
+          "original_mae": 7.999966895400576,
+          "target_speed_change_mps": 18.13392087352083
+        },
+        "3bfa376a7c65218c766ae430d6e32e48e8aea16d80c68603477aa7dfd0b9d1ed": {
+          "anchors": 1,
+          "candidate_mae": 8.000001072926011,
+          "corrected_desaturations": 0,
+          "eligible_desaturations": 1,
+          "original_mae": 8.000001072926011,
+          "target_speed_change_mps": 5.90380419981317
+        },
+        "3d35f89ce1a6aba29665c3d634002aaf522de8861cab60f6bfc123874f219937": {
+          "anchors": 4,
+          "candidate_mae": 5.958682910688708,
+          "corrected_desaturations": 2,
+          "eligible_desaturations": 4,
+          "original_mae": 7.935250894316027,
+          "target_speed_change_mps": 13.09772536541832
+        },
+        "4c949cf9cef2192473133cf15ad7abf398cde92f95ceda17c61c497ecbb930fc": {
+          "anchors": 2,
+          "candidate_mae": 3.9370668415774617,
+          "corrected_desaturations": 2,
+          "eligible_desaturations": 2,
+          "original_mae": 7.999990955801195,
+          "target_speed_change_mps": 19.8684664518411
+        },
+        "537101768050ff3b5c0ba11a7c163d18f1c812f9a6cd0c131060bd3fe19a5a92": {
+          "anchors": 2,
+          "candidate_mae": 4.575601130596169,
+          "corrected_desaturations": 1,
+          "eligible_desaturations": 2,
+          "original_mae": 7.999983340374001,
+          "target_speed_change_mps": 8.864498655094238
+        },
+        "5fbd9ded23a09ecb55ea757ff462c060ccc9c2bcbd382e478f7366bfb19926ff": {
+          "anchors": 2,
+          "candidate_mae": 2.847017332846775,
+          "corrected_desaturations": 2,
+          "eligible_desaturations": 2,
+          "original_mae": 7.999998614127293,
+          "target_speed_change_mps": 19.875721702993296
+        },
+        "600bfa0895c84e3251bc42947c739b5064151a8361d4da327c2913541b639fa2": {
+          "anchors": 2,
+          "candidate_mae": 7.999966909301293,
+          "corrected_desaturations": 0,
+          "eligible_desaturations": 2,
+          "original_mae": 7.999966909301293,
+          "target_speed_change_mps": 8.572773426258811
+        },
+        "64e8c71d66bfb93257c3ce21ca9bfb793bce30cf70c161433f816c299f685b59": {
+          "anchors": 2,
+          "candidate_mae": 2.2438896112143993,
+          "corrected_desaturations": 2,
+          "eligible_desaturations": 2,
+          "original_mae": 7.823693323880434,
+          "target_speed_change_mps": 26.247763420828605
+        },
+        "686e0a8d6d652a28ca67209b46555a441664195b9e1925a5c694d08d212e0155": {
+          "anchors": 2,
+          "candidate_mae": 8.000003532439905,
+          "corrected_desaturations": 0,
+          "eligible_desaturations": 2,
+          "original_mae": 8.000003532439905,
+          "target_speed_change_mps": 2.165573996908149
+        },
+        "6dd0dfc0db911552ebf12eb39b65e7e320e9ae542f4a87075ea26f1df45c3bf5": {
+          "anchors": 2,
+          "candidate_mae": 4.601666934335299,
+          "corrected_desaturations": 2,
+          "eligible_desaturations": 2,
+          "original_mae": 7.999960191094942,
+          "target_speed_change_mps": 16.371116362004898
+        },
+        "7c40f008c3aec1abaf815de17d047d4df56c2a6eca4ceca8477f76b99975eb6f": {
+          "anchors": 1,
+          "candidate_mae": 5.977699379129149,
+          "corrected_desaturations": 1,
+          "eligible_desaturations": 1,
+          "original_mae": 7.999999145669676,
+          "target_speed_change_mps": 15.624297433845962
+        },
+        "7ec3f8cebbe4021156984dbef717b5c54b1ede8e02cbeb14989debc8bd496ad1": {
+          "anchors": 2,
+          "candidate_mae": 4.701257361820353,
+          "corrected_desaturations": 2,
+          "eligible_desaturations": 2,
+          "original_mae": 8.00000406687559,
+          "target_speed_change_mps": 18.10500792944745
+        },
+        "91bbe3f32feb117cc071865b079ad74f689c6d7a656916a3c7e8f11de2ac6ab6": {
+          "anchors": 2,
+          "candidate_mae": 5.960248349265612,
+          "corrected_desaturations": 2,
+          "eligible_desaturations": 2,
+          "original_mae": 7.999981759147204,
+          "target_speed_change_mps": 14.344252567966162
+        },
+        "93a511ed452a54057fae1052dd140bd659bb83791dac666b2255798f8266168e": {
+          "anchors": 4,
+          "candidate_mae": 7.972686923656653,
+          "corrected_desaturations": 0,
+          "eligible_desaturations": 4,
+          "original_mae": 7.972686923656653,
+          "target_speed_change_mps": 4.513582147854484
+        },
+        "9626b3508ac36ddd47ffc5ac875a844af9bb48c2bd3b432bc84ca0fa85f64fc2": {
+          "anchors": 2,
+          "candidate_mae": 2.0660716167610644,
+          "corrected_desaturations": 2,
+          "eligible_desaturations": 2,
+          "original_mae": 7.999999629608965,
+          "target_speed_change_mps": 17.07061831030321
+        },
+        "989a803777a977b5bae82414adbbe748ece6a1f3bdeea7b7ce7d73e47f6b0e26": {
+          "anchors": 2,
+          "candidate_mae": 2.048977803532921,
+          "corrected_desaturations": 2,
+          "eligible_desaturations": 2,
+          "original_mae": 7.99998568198987,
+          "target_speed_change_mps": 16.71468263448483
+        },
+        "9f8773e6177ad83022b09f5b2d282628970c39d6ebbd9085849ab0a6eab24e0c": {
+          "anchors": 2,
+          "candidate_mae": 4.180054628673361,
+          "corrected_desaturations": 1,
+          "eligible_desaturations": 2,
+          "original_mae": 8.000003495636747,
+          "target_speed_change_mps": 12.049303885201956
+        },
+        "a739f630b51466dde7a7e78850e4bf487b57ba4dd8b9927e1c6651e83b2ee961": {
+          "anchors": 2,
+          "candidate_mae": 7.999966750976,
+          "corrected_desaturations": 0,
+          "eligible_desaturations": 2,
+          "original_mae": 7.999966750976,
+          "target_speed_change_mps": 13.579992481927302
+        },
+        "ad1ad5949b7fd35b0fcfe96bd901a783411db6ec71844263f2a3349bce330310": {
+          "anchors": 2,
+          "candidate_mae": 5.9999822546017185,
+          "corrected_desaturations": 1,
+          "eligible_desaturations": 2,
+          "original_mae": 8.000011280008266,
+          "target_speed_change_mps": 15.683268160412855
+        },
+        "b32832f13a87a69104bd9ec92547f4bf68bcc49d0789a0fb85ffb36c8e78be8c": {
+          "anchors": 2,
+          "candidate_mae": 7.999976187318225,
+          "corrected_desaturations": 0,
+          "eligible_desaturations": 2,
+          "original_mae": 7.999976187318225,
+          "target_speed_change_mps": 5.436971098588186
+        },
+        "c7c24d8773235159cfa3595248f0b5d03d68da4a67678b0d1c2aa43f190201fe": {
+          "anchors": 4,
+          "candidate_mae": 2.859596441147005,
+          "corrected_desaturations": 4,
+          "eligible_desaturations": 4,
+          "original_mae": 7.963402497331117,
+          "target_speed_change_mps": 18.051416009772534
+        },
+        "c903787eac7a47b96d14c725838d14e1063943287d4b30fd48d27fec0f420549": {
+          "anchors": 2,
+          "candidate_mae": 7.999976819256858,
+          "corrected_desaturations": 0,
+          "eligible_desaturations": 2,
+          "original_mae": 7.999976819256858,
+          "target_speed_change_mps": 14.061122724010849
+        },
+        "d04551cb91e4fb7b2a24ee66add59a249881c569d9759bece2dc60e448056ba0": {
+          "anchors": 2,
+          "candidate_mae": 7.9999842106872165,
+          "corrected_desaturations": 0,
+          "eligible_desaturations": 2,
+          "original_mae": 7.9999842106872165,
+          "target_speed_change_mps": 10.96414089574155
+        },
+        "e746da3cbfca4fc11e300a876d450a0350568c8a2929a30ff45a1a57691abad8": {
+          "anchors": 4,
+          "candidate_mae": 6.336344378024414,
+          "corrected_desaturations": 1,
+          "eligible_desaturations": 4,
+          "original_mae": 7.9329567718804626,
+          "target_speed_change_mps": 12.51617721809317
+        }
+      }
+    }
+  },
+  "yaw_mae_root_equal_rad_s": {
+    "candidate": 0.01893811719371249,
+    "official": 0.0438758364125577
+  }
+}

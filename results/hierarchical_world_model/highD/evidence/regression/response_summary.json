@@ -1,0 +1,710 @@
+[
+  {
+    "scope": "original_pressure",
+    "group": "acceleration",
+    "mode": "frozen_autonomous",
+    "events": 9,
+    "recordings": 9,
+    "runs": 27,
+    "responses": 27,
+    "event_equal_response_rate": 1.0,
+    "response_cluster_ci95": [
+      1.0,
+      1.0
+    ],
+    "collisions": 20,
+    "median_responding_delay_s": 0.04,
+    "actual_action_types": {
+      "positive_acceleration": 20,
+      "mixed_sign": 4,
+      "reduced_braking": 3
+    },
+    "actual_opportunity_runs": 27
+  },
+  {
+    "scope": "original_pressure",
+    "group": "acceleration",
+    "mode": "frozen_full",
+    "events": 9,
+    "recordings": 9,
+    "runs": 27,
+    "responses": 27,
+    "event_equal_response_rate": 1.0,
+    "response_cluster_ci95": [
+      1.0,
+      1.0
+    ],
+    "collisions": 21,
+    "median_responding_delay_s": 1.04,
+    "actual_action_types": {
+      "positive_acceleration": 24,
+      "mixed_sign": 3
+    },
+    "actual_opportunity_runs": 27
+  },
+  {
+    "scope": "original_pressure",
+    "group": "acceleration",
+    "mode": "history_autonomous",
+    "events": 9,
+    "recordings": 9,
+    "runs": 27,
+    "responses": 27,
+    "event_equal_response_rate": 1.0,
+    "response_cluster_ci95": [
+      1.0,
+      1.0
+    ],
+    "collisions": 20,
+    "median_responding_delay_s": 0.04,
+    "actual_action_types": {
+      "positive_acceleration": 20,
+      "mixed_sign": 4,
+      "reduced_braking": 3
+    },
+    "actual_opportunity_runs": 27
+  },
+  {
+    "scope": "original_pressure",
+    "group": "acceleration",
+    "mode": "history_full",
+    "events": 9,
+    "recordings": 9,
+    "runs": 27,
+    "responses": 27,
+    "event_equal_response_rate": 1.0,
+    "response_cluster_ci95": [
+      1.0,
+      1.0
+    ],
+    "collisions": 21,
+    "median_responding_delay_s": 1.04,
+    "actual_action_types": {
+      "positive_acceleration": 24,
+      "mixed_sign": 3
+    },
+    "actual_opportunity_runs": 27
+  },
+  {
+    "scope": "original_pressure",
+    "group": "acceleration",
+    "mode": "tracker",
+    "events": 9,
+    "recordings": 9,
+    "runs": 9,
+    "responses": 0,
+    "event_equal_response_rate": 0.0,
+    "response_cluster_ci95": [
+      0.0,
+      0.0
+    ],
+    "collisions": 7,
+    "median_responding_delay_s": null,
+    "actual_action_types": {
+      "no_positive_delta_response": 9
+    },
+    "actual_opportunity_runs": 9
+  },
+  {
+    "scope": "original_pressure",
+    "group": "braking",
+    "mode": "frozen_autonomous",
+    "events": 9,
+    "recordings": 9,
+    "runs": 27,
+    "responses": 27,
+    "event_equal_response_rate": 1.0,
+    "response_cluster_ci95": [
+      1.0,
+      1.0
+    ],
+    "collisions": 0,
+    "median_responding_delay_s": 0.04,
+    "actual_action_types": {
+      "braking": 25,
+      "mixed_sign": 2
+    },
+    "actual_opportunity_runs": 0
+  },
+  {
+    "scope": "original_pressure",
+    "group": "braking",
+    "mode": "frozen_full",
+    "events": 9,
+    "recordings": 9,
+    "runs": 27,
+    "responses": 15,
+    "event_equal_response_rate": 0.5555555555555556,
+    "response_cluster_ci95": [
+      0.2222222222222222,
+      0.8888888888888888
+    ],
+    "collisions": 0,
+    "median_responding_delay_s": 1.44,
+    "actual_action_types": {
+      "braking": 15,
+      "no_negative_delta_response": 12
+    },
+    "actual_opportunity_runs": 0
+  },
+  {
+    "scope": "original_pressure",
+    "group": "braking",
+    "mode": "history_autonomous",
+    "events": 9,
+    "recordings": 9,
+    "runs": 27,
+    "responses": 27,
+    "event_equal_response_rate": 1.0,
+    "response_cluster_ci95": [
+      1.0,
+      1.0
+    ],
+    "collisions": 0,
+    "median_responding_delay_s": 0.04,
+    "actual_action_types": {
+      "braking": 25,
+      "mixed_sign": 2
+    },
+    "actual_opportunity_runs": 0
+  },
+  {
+    "scope": "original_pressure",
+    "group": "braking",
+    "mode": "history_full",
+    "events": 9,
+    "recordings": 9,
+    "runs": 27,
+    "responses": 15,
+    "event_equal_response_rate": 0.5555555555555556,
+    "response_cluster_ci95": [
+      0.2222222222222222,
+      0.8888888888888888
+    ],
+    "collisions": 0,
+    "median_responding_delay_s": 1.44,
+    "actual_action_types": {
+      "braking": 15,
+      "no_negative_delta_response": 12
+    },
+    "actual_opportunity_runs": 0
+  },
+  {
+    "scope": "original_pressure",
+    "group": "braking",
+    "mode": "tracker",
+    "events": 9,
+    "recordings": 9,
+    "runs": 9,
+    "responses": 0,
+    "event_equal_response_rate": 0.0,
+    "response_cluster_ci95": [
+      0.0,
+      0.0
+    ],
+    "collisions": 5,
+    "median_responding_delay_s": null,
+    "actual_action_types": {
+      "no_negative_delta_response": 9
+    },
+    "actual_opportunity_runs": 0
+  },
+  {
+    "scope": "original_pressure",
+    "group": "closing_cut_in",
+    "mode": "frozen_autonomous",
+    "events": 9,
+    "recordings": 9,
+    "runs": 27,
+    "responses": 27,
+    "event_equal_response_rate": 1.0,
+    "response_cluster_ci95": [
+      1.0,
+      1.0
+    ],
+    "collisions": 0,
+    "median_responding_delay_s": 0.92,
+    "actual_action_types": {
+      "braking": 23,
+      "mixed_sign": 4
+    },
+    "actual_opportunity_runs": 0
+  },
+  {
+    "scope": "original_pressure",
+    "group": "closing_cut_in",
+    "mode": "frozen_full",
+    "events": 9,
+    "recordings": 9,
+    "runs": 27,
+    "responses": 24,
+    "event_equal_response_rate": 0.8888888888888888,
+    "response_cluster_ci95": [
+      0.6666666666666666,
+      1.0
+    ],
+    "collisions": 0,
+    "median_responding_delay_s": 1.78,
+    "actual_action_types": {
+      "braking": 21,
+      "no_negative_delta_response": 3,
+      "mixed_sign": 3
+    },
+    "actual_opportunity_runs": 0
+  },
+  {
+    "scope": "original_pressure",
+    "group": "closing_cut_in",
+    "mode": "history_autonomous",
+    "events": 9,
+    "recordings": 9,
+    "runs": 27,
+    "responses": 27,
+    "event_equal_response_rate": 1.0,
+    "response_cluster_ci95": [
+      1.0,
+      1.0
+    ],
+    "collisions": 0,
+    "median_responding_delay_s": 0.92,
+    "actual_action_types": {
+      "braking": 23,
+      "mixed_sign": 4
+    },
+    "actual_opportunity_runs": 0
+  },
+  {
+    "scope": "original_pressure",
+    "group": "closing_cut_in",
+    "mode": "history_full",
+    "events": 9,
+    "recordings": 9,
+    "runs": 27,
+    "responses": 24,
+    "event_equal_response_rate": 0.8888888888888888,
+    "response_cluster_ci95": [
+      0.6666666666666666,
+      1.0
+    ],
+    "collisions": 0,
+    "median_responding_delay_s": 1.78,
+    "actual_action_types": {
+      "braking": 21,
+      "no_negative_delta_response": 3,
+      "mixed_sign": 3
+    },
+    "actual_opportunity_runs": 0
+  },
+  {
+    "scope": "original_pressure",
+    "group": "closing_cut_in",
+    "mode": "tracker",
+    "events": 9,
+    "recordings": 9,
+    "runs": 9,
+    "responses": 0,
+    "event_equal_response_rate": 0.0,
+    "response_cluster_ci95": [
+      0.0,
+      0.0
+    ],
+    "collisions": 8,
+    "median_responding_delay_s": null,
+    "actual_action_types": {
+      "no_negative_delta_response": 9
+    },
+    "actual_opportunity_runs": 0
+  },
+  {
+    "scope": "original_pressure",
+    "group": "corridor_release",
+    "mode": "frozen_autonomous",
+    "events": 9,
+    "recordings": 9,
+    "runs": 27,
+    "responses": 6,
+    "event_equal_response_rate": 0.2222222222222222,
+    "response_cluster_ci95": [
+      0.0,
+      0.4444444444444444
+    ],
+    "collisions": 20,
+    "median_responding_delay_s": 0.64,
+    "actual_action_types": {
+      "no_positive_delta_response": 21,
+      "positive_acceleration": 4,
+      "reduced_braking": 2
+    },
+    "actual_opportunity_runs": 16
+  },
+  {
+    "scope": "original_pressure",
+    "group": "corridor_release",
+    "mode": "frozen_full",
+    "events": 9,
+    "recordings": 9,
+    "runs": 27,
+    "responses": 4,
+    "event_equal_response_rate": 0.14814814814814814,
+    "response_cluster_ci95": [
+      0.0,
+      0.3703703703703704
+    ],
+    "collisions": 20,
+    "median_responding_delay_s": 1.28,
+    "actual_action_types": {
+      "no_positive_delta_response": 23,
+      "mixed_sign": 2,
+      "reduced_braking": 1,
+      "positive_acceleration": 1
+    },
+    "actual_opportunity_runs": 15
+  },
+  {
+    "scope": "original_pressure",
+    "group": "corridor_release",
+    "mode": "history_autonomous",
+    "events": 9,
+    "recordings": 9,
+    "runs": 27,
+    "responses": 6,
+    "event_equal_response_rate": 0.2222222222222222,
+    "response_cluster_ci95": [
+      0.0,
+      0.4444444444444444
+    ],
+    "collisions": 20,
+    "median_responding_delay_s": 0.64,
+    "actual_action_types": {
+      "no_positive_delta_response": 21,
+      "positive_acceleration": 4,
+      "reduced_braking": 2
+    },
+    "actual_opportunity_runs": 16
+  },
+  {
+    "scope": "original_pressure",
+    "group": "corridor_release",
+    "mode": "history_full",
+    "events": 9,
+    "recordings": 9,
+    "runs": 27,
+    "responses": 4,
+    "event_equal_response_rate": 0.14814814814814814,
+    "response_cluster_ci95": [
+      0.0,
+      0.3703703703703704
+    ],
+    "collisions": 20,
+    "median_responding_delay_s": 1.28,
+    "actual_action_types": {
+      "no_positive_delta_response": 23,
+      "mixed_sign": 2,
+      "reduced_braking": 1,
+      "positive_acceleration": 1
+    },
+    "actual_opportunity_runs": 15
+  },
+  {
+    "scope": "original_pressure",
+    "group": "corridor_release",
+    "mode": "tracker",
+    "events": 9,
+    "recordings": 9,
+    "runs": 9,
+    "responses": 0,
+    "event_equal_response_rate": 0.0,
+    "response_cluster_ci95": [
+      0.0,
+      0.0
+    ],
+    "collisions": 7,
+    "median_responding_delay_s": null,
+    "actual_action_types": {
+      "no_positive_delta_response": 9
+    },
+    "actual_opportunity_runs": 5
+  },
+  {
+    "scope": "original_pressure",
+    "group": "cut_in",
+    "mode": "frozen_autonomous",
+    "events": 7,
+    "recordings": 7,
+    "runs": 21,
+    "responses": 9,
+    "event_equal_response_rate": 0.42857142857142855,
+    "response_cluster_ci95": [
+      0.14285714285714285,
+      0.7142857142857143
+    ],
+    "collisions": 1,
+    "median_responding_delay_s": 1.12,
+    "actual_action_types": {
+      "no_negative_delta_response": 12,
+      "braking": 8,
+      "mixed_sign": 1
+    },
+    "actual_opportunity_runs": 0
+  },
+  {
+    "scope": "original_pressure",
+    "group": "cut_in",
+    "mode": "frozen_full",
+    "events": 7,
+    "recordings": 7,
+    "runs": 21,
+    "responses": 0,
+    "event_equal_response_rate": 0.0,
+    "response_cluster_ci95": [
+      0.0,
+      0.0
+    ],
+    "collisions": 0,
+    "median_responding_delay_s": null,
+    "actual_action_types": {
+      "no_negative_delta_response": 21
+    },
+    "actual_opportunity_runs": 0
+  },
+  {
+    "scope": "original_pressure",
+    "group": "cut_in",
+    "mode": "history_autonomous",
+    "events": 7,
+    "recordings": 7,
+    "runs": 21,
+    "responses": 9,
+    "event_equal_response_rate": 0.42857142857142855,
+    "response_cluster_ci95": [
+      0.14285714285714285,
+      0.7142857142857143
+    ],
+    "collisions": 1,
+    "median_responding_delay_s": 1.12,
+    "actual_action_types": {
+      "no_negative_delta_response": 12,
+      "braking": 8,
+      "mixed_sign": 1
+    },
+    "actual_opportunity_runs": 0
+  },
+  {
+    "scope": "original_pressure",
+    "group": "cut_in",
+    "mode": "history_full",
+    "events": 7,
+    "recordings": 7,
+    "runs": 21,
+    "responses": 0,
+    "event_equal_response_rate": 0.0,
+    "response_cluster_ci95": [
+      0.0,
+      0.0
+    ],
+    "collisions": 0,
+    "median_responding_delay_s": null,
+    "actual_action_types": {
+      "no_negative_delta_response": 21
+    },
+    "actual_opportunity_runs": 0
+  },
+  {
+    "scope": "original_pressure",
+    "group": "cut_in",
+    "mode": "tracker",
+    "events": 7,
+    "recordings": 7,
+    "runs": 7,
+    "responses": 0,
+    "event_equal_response_rate": 0.0,
+    "response_cluster_ci95": [
+      0.0,
+      0.0
+    ],
+    "collisions": 0,
+    "median_responding_delay_s": null,
+    "actual_action_types": {
+      "no_negative_delta_response": 7
+    },
+    "actual_opportunity_runs": 0
+  },
+  {
+    "scope": "qualified_opportunity",
+    "group": "acceleration",
+    "mode": "frozen_autonomous",
+    "events": 2,
+    "recordings": 2,
+    "runs": 6,
+    "responses": 6,
+    "event_equal_response_rate": 1.0,
+    "response_cluster_ci95": null,
+    "collisions": 0,
+    "median_responding_delay_s": 0.04,
+    "actual_action_types": {
+      "positive_acceleration": 4,
+      "mixed_sign": 2
+    },
+    "actual_opportunity_runs": 6
+  },
+  {
+    "scope": "qualified_opportunity",
+    "group": "acceleration",
+    "mode": "frozen_full",
+    "events": 2,
+    "recordings": 2,
+    "runs": 6,
+    "responses": 6,
+    "event_equal_response_rate": 1.0,
+    "response_cluster_ci95": null,
+    "collisions": 0,
+    "median_responding_delay_s": 0.96,
+    "actual_action_types": {
+      "positive_acceleration": 6
+    },
+    "actual_opportunity_runs": 6
+  },
+  {
+    "scope": "qualified_opportunity",
+    "group": "acceleration",
+    "mode": "history_autonomous",
+    "events": 2,
+    "recordings": 2,
+    "runs": 6,
+    "responses": 6,
+    "event_equal_response_rate": 1.0,
+    "response_cluster_ci95": null,
+    "collisions": 0,
+    "median_responding_delay_s": 0.04,
+    "actual_action_types": {
+      "positive_acceleration": 4,
+      "mixed_sign": 2
+    },
+    "actual_opportunity_runs": 6
+  },
+  {
+    "scope": "qualified_opportunity",
+    "group": "acceleration",
+    "mode": "history_full",
+    "events": 2,
+    "recordings": 2,
+    "runs": 6,
+    "responses": 6,
+    "event_equal_response_rate": 1.0,
+    "response_cluster_ci95": null,
+    "collisions": 0,
+    "median_responding_delay_s": 0.96,
+    "actual_action_types": {
+      "positive_acceleration": 6
+    },
+    "actual_opportunity_runs": 6
+  },
+  {
+    "scope": "qualified_opportunity",
+    "group": "acceleration",
+    "mode": "tracker",
+    "events": 2,
+    "recordings": 2,
+    "runs": 2,
+    "responses": 0,
+    "event_equal_response_rate": 0.0,
+    "response_cluster_ci95": null,
+    "collisions": 0,
+    "median_responding_delay_s": null,
+    "actual_action_types": {
+      "no_positive_delta_response": 2
+    },
+    "actual_opportunity_runs": 2
+  },
+  {
+    "scope": "qualified_opportunity",
+    "group": "corridor_release",
+    "mode": "frozen_autonomous",
+    "events": 2,
+    "recordings": 1,
+    "runs": 6,
+    "responses": 4,
+    "event_equal_response_rate": 0.6666666666666666,
+    "response_cluster_ci95": null,
+    "collisions": 0,
+    "median_responding_delay_s": 0.8200000000000001,
+    "actual_action_types": {
+      "no_positive_delta_response": 2,
+      "reduced_braking": 2,
+      "positive_acceleration": 2
+    },
+    "actual_opportunity_runs": 6
+  },
+  {
+    "scope": "qualified_opportunity",
+    "group": "corridor_release",
+    "mode": "frozen_full",
+    "events": 2,
+    "recordings": 1,
+    "runs": 6,
+    "responses": 3,
+    "event_equal_response_rate": 0.5,
+    "response_cluster_ci95": null,
+    "collisions": 0,
+    "median_responding_delay_s": 2.24,
+    "actual_action_types": {
+      "no_positive_delta_response": 3,
+      "reduced_braking": 3
+    },
+    "actual_opportunity_runs": 6
+  },
+  {
+    "scope": "qualified_opportunity",
+    "group": "corridor_release",
+    "mode": "history_autonomous",
+    "events": 2,
+    "recordings": 1,
+    "runs": 6,
+    "responses": 4,
+    "event_equal_response_rate": 0.6666666666666666,
+    "response_cluster_ci95": null,
+    "collisions": 0,
+    "median_responding_delay_s": 0.8200000000000001,
+    "actual_action_types": {
+      "no_positive_delta_response": 2,
+      "reduced_braking": 2,
+      "positive_acceleration": 2
+    },
+    "actual_opportunity_runs": 6
+  },
+  {
+    "scope": "qualified_opportunity",
+    "group": "corridor_release",
+    "mode": "history_full",
+    "events": 2,
+    "recordings": 1,
+    "runs": 6,
+    "responses": 3,
+    "event_equal_response_rate": 0.5,
+    "response_cluster_ci95": null,
+    "collisions": 0,
+    "median_responding_delay_s": 2.24,
+    "actual_action_types": {
+      "no_positive_delta_response": 3,
+      "reduced_braking": 3
+    },
+    "actual_opportunity_runs": 6
+  },
+  {
+    "scope": "qualified_opportunity",
+    "group": "corridor_release",
+    "mode": "tracker",
+    "events": 2,
+    "recordings": 1,
+    "runs": 2,
+    "responses": 0,
+    "event_equal_response_rate": 0.0,
+    "response_cluster_ci95": null,
+    "collisions": 0,
+    "median_responding_delay_s": null,
+    "actual_action_types": {
+      "no_positive_delta_response": 2
+    },
+    "actual_opportunity_runs": 2
+  }
+]

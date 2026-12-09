@@ -1,0 +1,42 @@
+{
+  "checkpoint": "results/rounD/baselines/single_stage_flow/natural_flow.pt",
+  "epochs": 35,
+  "physical_features": [
+    "lane_fraction",
+    "lateral_m",
+    "heading_offset_rad",
+    "speed_mps",
+    "length_m",
+    "width_m",
+    "progress_at_2s_m",
+    "progress_2_to_4s_m",
+    "progress_4_to_end_m",
+    "lateral_at_2s_m",
+    "lateral_at_4s_m",
+    "lateral_at_end_m"
+  ],
+  "protocol": "empirical joint route, participant mask and map-boundary entry/exit structure; conditional spline flow on joint initial state and future knots; unused slots use normal augmentation",
+  "recordings": [
+    3,
+    4,
+    6,
+    7,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    22,
+    23
+  ],
+  "sample_rows": 13496,
+  "seed": 20260926,
+  "sha256": "e25b7717b163d436afd0b6b040a50cd105403d67f01a562b1543d93e0accf0ca"
+}

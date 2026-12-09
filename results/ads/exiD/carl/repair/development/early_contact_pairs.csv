@@ -1,0 +1,17 @@
+source,reference,early_contact_before,early_contact_after,pairs,cutoff_physics_frame,violation_before,violation_after,violation_eliminated,violation_added,collision_before,collision_after,collision_eliminated,collision_added,offroad_before,offroad_after,offroad_eliminated,offroad_added
+natural,Base,False,False,445,20,34,31,8,5,8,7,3,2,26,24,5,3
+natural,Base,False,True,0,20,0,0,0,0,0,0,0,0,0,0,0,0
+natural,Base,True,False,0,20,0,0,0,0,0,0,0,0,0,0,0,0
+natural,Base,True,True,3,20,3,3,0,0,3,3,0,0,0,0,0,0
+tail,Base,False,False,427,20,141,114,30,3,62,57,6,1,80,58,25,3
+tail,Base,False,True,0,20,0,0,0,0,0,0,0,0,0,0,0,0
+tail,Base,True,False,0,20,0,0,0,0,0,0,0,0,0,0,0,0
+tail,Base,True,True,21,20,21,21,0,0,21,21,0,0,0,0,0,0
+natural,Natural-Keep-Only,False,False,445,20,36,31,10,5,8,7,3,2,28,24,7,3
+natural,Natural-Keep-Only,False,True,0,20,0,0,0,0,0,0,0,0,0,0,0,0
+natural,Natural-Keep-Only,True,False,0,20,0,0,0,0,0,0,0,0,0,0,0,0
+natural,Natural-Keep-Only,True,True,3,20,3,3,0,0,3,3,0,0,0,0,0,0
+tail,Natural-Keep-Only,False,False,427,20,139,114,29,4,60,57,7,4,79,58,23,2
+tail,Natural-Keep-Only,False,True,0,20,0,0,0,0,0,0,0,0,0,0,0,0
+tail,Natural-Keep-Only,True,False,0,20,0,0,0,0,0,0,0,0,0,0,0,0
+tail,Natural-Keep-Only,True,True,21,20,21,21,0,0,21,21,0,0,0,0,0,0

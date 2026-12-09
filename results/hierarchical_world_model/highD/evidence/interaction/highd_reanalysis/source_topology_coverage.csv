@@ -1,0 +1,9 @@
+window_type,source_target_topology,events,recordings,anchor_complete,nearest_present,strict_complete
+long_log,front,7,5,1,0,0
+long_log,front+rear,155,9,52,12,0
+long_log,rear,14,7,12,7,0
+long_log,unknown_visibility,39,9,0,3,0
+short,front,1,1,0,0,0
+short,front+rear,21,8,10,2,0
+short,rear,1,1,1,0,0
+short,unknown_visibility,4,3,0,1,0

@@ -1,0 +1,10 @@
+arm,cohort,instances,changed_instances,tracking_actor_calls,tracking_actor_changes,tracking_actor_changes_over_threshold,corridor_actor_calls,corridor_actor_changes,corridor_actor_changes_over_threshold,npc_actor_frames,frames,tracking_frames,corridor_frames,tracking_frames_over_threshold,corridor_frames_over_threshold,changed_frames,changed_windows_fraction,changed_frame_fraction,changed_npc_actor_frame_fraction
+Base,natural,32,28,13049,4735,4735,1348,82,69,14397,4620,2661,82,2661,69,2717,0.875,0.588095238,0.334583594
+Base,recorded,24,10,13245,857,857,576,0,0,13821,3427,758,0,758,0,758,0.416666667,0.22118471,0.0620070907
+Base,tail,32,26,7021,2354,2354,1368,29,21,8389,3869,1725,29,1725,21,1735,0.8125,0.448436288,0.284062463
+Natural-Keep-Only,natural,32,28,13039,4730,4730,1358,82,69,14397,4620,2661,82,2661,69,2717,0.875,0.588095238,0.334236299
+Natural-Keep-Only,recorded,24,10,13322,861,861,509,0,0,13831,3430,762,0,762,0,762,0.416666667,0.222157434,0.0622514641
+Natural-Keep-Only,tail,32,26,7091,2433,2433,1448,26,17,8539,3944,1804,26,1804,17,1811,0.8125,0.459178499,0.287972831
+Pure-Weight Tail-Repaired,natural,32,28,13187,4830,4830,1211,53,41,14398,4620,2703,53,2703,41,2731,0.875,0.591125541,0.339144326
+Pure-Weight Tail-Repaired,recorded,24,10,13293,855,855,526,0,0,13819,3427,756,0,756,0,756,0.416666667,0.220601109,0.0618713366
+Pure-Weight Tail-Repaired,tail,32,26,7104,2430,2430,1440,25,15,8544,3945,1801,25,1801,15,1807,0.8125,0.458048162,0.287336142

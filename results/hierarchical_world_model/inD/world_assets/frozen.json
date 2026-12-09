@@ -1,0 +1,17 @@
+{
+  "dataset": "inD",
+  "status": "pass",
+  "seed": 20260926,
+  "causal_response_sha256": "9e3a6fb57cddca3874a8989ecb601af479e453d8e5f1f6a317b1158e8e926b03",
+  "test_report_sha256": "29694dae4ccb9ca984052ea618f84d40f2bae940c4662794554926179118133c",
+  "test_report_path": "/home/hp/FITWMAMS/results/hierarchical_world_model/inD/world_evaluation/test_fixed/test_report.json",
+  "qualification_sha256": {
+    "/home/hp/FITWMAMS/results/hierarchical_world_model/inD/qualification/gate_a_qualification/tail.json": "c4e0fdf1ef37eceb3e8039a878e90b55b8104b4ec472e1a4d50fcb01d3dbf670",
+    "/home/hp/FITWMAMS/results/hierarchical_world_model/inD/qualification/gate_a_qualification/natural.json": "6dcc37080b0835e5bb60a14c8c6ce5beb722955d6410e87049e9c7751d6d95cf"
+  },
+  "source_sha256": {
+    "curved_evaluation.py": "8edd661ca045e8c0e6fe5ebd324ab9287350e6b0cdac9f6707aa37ea61760c04",
+    "curved_world.py": "9099231571c6c5504afc12d341887207cecc5091095c3437ef4ebd99747f11ad",
+    "curved_support.py": "9c9eca8ed8b55047a6b0ed1a06e4284c58bbdbddf84676f73822d768c5c41155"
+  }
+}

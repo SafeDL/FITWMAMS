@@ -1,0 +1,79 @@
+{
+  "artifact_sha256": {
+    "/home/hp/FITWMAMS/HighwayEnv/highway_env/road/road.py": "41371d422fb2d12c4c2ea0fcdebbeb10a963a7a8610dbe509432a93cb1e49284",
+    "/home/hp/FITWMAMS/HighwayEnv/highway_env/vehicle/kinematics.py": "5013eb5508c5137eab161dcbd65455b403be26d2b446d5ae73b5bd18c0d0c891",
+    "/home/hp/FITWMAMS/HighwayEnv/highway_env/vehicle/objects.py": "d63f41c456ef8e1a3afe9941e624b0c632e767664f0cacf84547ebfad13ebc25",
+    "/home/hp/FITWMAMS/natural_dataset/rounD/maps/lanelets/0_neuweiler/location0.osm": "7b9d9632b65b665723fede58ee44bf118c08762ffaca909aae642efe443d4fbc",
+    "/home/hp/FITWMAMS/process_dataset/src/safety_envelope_risk.py": "ba0a3407bb5fb2c24a68fe65097c67bcf8c885b3e0202ec53e03e3bf1a99ad6d",
+    "/home/hp/FITWMAMS/results/rounD/runs/traffic_world/evt/events.csv": "ea4036c6d44f5b1772c4804bcafb9b053b4308e09c3a58e5a4cb6a8f9914293b",
+    "/home/hp/FITWMAMS/results/rounD/runs/traffic_world/evt/recording_split.json": "2fd93f06fd61918526fcfb577d4d342cb14654aff42074d61ce5494d1e25a484",
+    "/home/hp/FITWMAMS/results/rounD/runs/traffic_world/execution/npc_calibration.npz": "943afc60870c508205660ffd7493b6a18a27a8daa8ec3659be9d83299597d95d",
+    "/home/hp/FITWMAMS/results/rounD/runs/traffic_world/execution/reference_diffusion.pt": "5232cf7eb2e88d6fe8a0171a5297a17d5d4df45352a3010c45dd98b7e0df18e4"
+  },
+  "backend": "local HighwayEnv Road.step and Vehicle bicycle dynamics with instantaneous upstream polygon contact",
+  "backend_path": "/home/hp/FITWMAMS/HighwayEnv/highway_env",
+  "control": {
+    "accel_limit": 4.0,
+    "boundary_horizon_s": 0.61,
+    "brake_limit": 7.0,
+    "lookahead_s": 0.56,
+    "position_gain": 2.0,
+    "speed_gain": 3.5,
+    "steering_limit": 0.68
+  },
+  "deviation_thresholds": [
+    1.6,
+    2.3
+  ],
+  "npc_parameters": [
+    15.161513763013781,
+    0.4000000000001126,
+    1.9274370763070094,
+    0.3000000000003865,
+    0.40000000000116787,
+    0.9
+  ],
+  "npc_study": {
+    "actions": 387736,
+    "error_trajectories": 73292,
+    "gap_balanced_error": 0.48883205547461656,
+    "gap_observations": 40392,
+    "idm_mae": 0.5626807785697799,
+    "train_recordings": [
+      4,
+      6,
+      7,
+      9,
+      10,
+      11,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      22,
+      23
+    ],
+    "val_gap_balanced_error": 0.4751605383384493,
+    "val_gap_observations": 6389,
+    "val_recordings": [
+      3,
+      12,
+      13
+    ]
+  },
+  "reference_boundary_control": "Lanelet2 footprint inset, map-only bicycle feasibility and bounded retiming of pre-existing nominal footprint contacts. The preview uses only the fixed reference and no ADS outputs",
+  "seed": 20260926,
+  "switch_rule": "one or more of sixteen full error trajectories detect added SAT contact, merge arrival conflict, or following gap loss versus the reference",
+  "world_sources": {
+    "calibration.py": "e917c8a9a16381b89ebf654c1382018f48c68f6493394ad4b44e1f4c1c01a66c",
+    "conditions.py": "bcee6c27627a9a0ecbadd6fbf2d3a863f533ea023fc4611f41d9f74612998df4",
+    "reference.py": "a8c6d13ed045023f475e262c3d7dbb467ada1dfd72de5c8548dec268cfc01c0a",
+    "reference_feasibility.py": "38a6753b79da740fc2e4ffacf9e9463bfc1b27c6d23cfefadce64524e2a50da7",
+    "road.py": "5e6d53975ba13fcb9eab10b1570f233b1191404857e36aded27720f167d28707",
+    "world.py": "9c6c57458d84d1e92167cc8903fd6f90eecd7983fa83d65f55b9c03c515e8fd1",
+    "world_evaluation.py": "1015008951d6103cf21673cf5c8bc39e69117b6d7bfeac18191b100a2832533d"
+  }
+}

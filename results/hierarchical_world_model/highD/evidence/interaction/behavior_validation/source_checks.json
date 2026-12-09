@@ -1,0 +1,41 @@
+{
+  "status": "pass",
+  "events": 282,
+  "deduplicated": true,
+  "source_alignment": true,
+  "contiguous_target_history": true,
+  "window_horizons": {
+    "count": {
+      "test": 270.0,
+      "val": 12.0
+    },
+    "mean": {
+      "test": 137.15925925925927,
+      "val": 144.33333333333334
+    },
+    "std": {
+      "test": 26.80357795651216,
+      "val": 11.105554165971787
+    },
+    "min": {
+      "test": 26.0,
+      "val": 116.0
+    },
+    "25%": {
+      "test": 149.0,
+      "val": 149.0
+    },
+    "50%": {
+      "test": 149.0,
+      "val": 149.0
+    },
+    "75%": {
+      "test": 149.0,
+      "val": 149.0
+    },
+    "max": {
+      "test": 149.0,
+      "val": 149.0
+    }
+  }
+}

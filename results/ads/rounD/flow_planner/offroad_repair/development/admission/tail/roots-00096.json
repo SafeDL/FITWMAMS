@@ -1,0 +1,1543 @@
+{
+  "attempts": [
+    {
+      "draw": 0,
+      "physical_key": "55cc4e61cec451d28baffe9ee3f09cd1d20a503fa01d63a0cb26ae5b8e1f1969",
+      "physical_steps": 149,
+      "reason": "background_offroad",
+      "reference_identity": "offroad_repair/development/tail/96/0",
+      "root_id": "b29a67684fb8dac9f056665345c46a48391b884d7b6f7c7d741fafaed4e9f479",
+      "selected": false
+    },
+    {
+      "draw": 1,
+      "physical_key": "59b8347934f3a1a1571449ba828d987725244a08e6bc34de448dcb5dfe250055",
+      "physical_steps": 149,
+      "reason": "",
+      "reference_identity": "offroad_repair/development/tail/96/1",
+      "root_id": "8cdb3bc5f831070bc7fda7084a2f8ff5a8930dcea746d4337d65c411e0ef1a39",
+      "selected": true
+    },
+    {
+      "draw": 2,
+      "physical_key": "58b5c0db7c9ab64843995976c4a6809dbfc49e17f0b25a8207ee5604ca5013d3",
+      "physical_steps": 149,
+      "reason": "background_offroad",
+      "reference_identity": "offroad_repair/development/tail/96/2",
+      "root_id": "1b9fc23bc55851886a9f1be1cae710f36f7b758c61828d2c55505a6ba9de653d",
+      "selected": false
+    },
+    {
+      "draw": 3,
+      "physical_key": "5c1c6143cb4b5e1e7fe2d47a684b555fc708bf621209f0c434994946b6aff233",
+      "physical_steps": 149,
+      "reason": "background_offroad",
+      "reference_identity": "offroad_repair/development/tail/96/3",
+      "root_id": "213c4523a656cf2b158cc9cd45c684bced9a7d5afdde4f134cdfc2d3b9a83525",
+      "selected": false
+    },
+    {
+      "draw": 4,
+      "physical_key": "60f87dd3174e192d07506b7e7e7427861b4b47dfdeab8b0548fc64b6b4a3948c",
+      "physical_steps": 149,
+      "reason": "",
+      "reference_identity": "offroad_repair/development/tail/96/4",
+      "root_id": "39fcedab967bcb939b97ca530e548c0b06888e9621f69b1d6a0b3aeebb5e4bbb",
+      "selected": true
+    },
+    {
+      "draw": 5,
+      "physical_key": "a2d94bca261601bafedf5a5e8635d7443b20859e07d570bd2ee1df956cc873f9",
+      "physical_steps": 149,
+      "reason": "",
+      "reference_identity": "offroad_repair/development/tail/96/5",
+      "root_id": "1ea0e3ce8d1d2afc88bb6cbb0b3a60ca6c00c84c430610cc6579bd34f978d945",
+      "selected": true
+    },
+    {
+      "draw": 6,
+      "physical_key": "9d055e6756b23f7015ed7fff2692d3ba8a7f999e268ac112cd3fc5c4aef7e36b",
+      "physical_steps": 149,
+      "reason": "background_offroad;background_collision;background_predicted_impact",
+      "reference_identity": "offroad_repair/development/tail/96/6",
+      "root_id": "7adccd8f18683366cf9ea1cab2156010b080ffb60590ccc5514cd5cf2702dbfd",
+      "selected": false
+    },
+    {
+      "draw": 7,
+      "physical_key": "d353d0411ff6888e36e0caa18bd6b67e2b80ebcf175663c7e2b59029718b0956",
+      "physical_steps": 149,
+      "reason": "background_offroad;background_collision;background_predicted_impact",
+      "reference_identity": "offroad_repair/development/tail/96/7",
+      "root_id": "b549012950819fe449fa794bea3922d452cd8c2d36947973beff3eefc45676bf",
+      "selected": false
+    },
+    {
+      "draw": 8,
+      "physical_key": "15c865a5d579a5b259bb1ea66cde990dd5cbf499eeb7028254088cd22c4fe45c",
+      "physical_steps": 149,
+      "reason": "background_offroad;background_collision;background_predicted_impact",
+      "reference_identity": "offroad_repair/development/tail/96/8",
+      "root_id": "9c7cbb34458f6a07b5f1ab65228b69dc672fcb475ee256c50092e23e74f3fb4b",
+      "selected": false
+    },
+    {
+      "draw": 9,
+      "physical_key": "3448f752a8894ae9afd37d57b8a4deea9ea65f77f0e0802aa7987f8dbd406fba",
+      "physical_steps": 0,
+      "reason": "initial_projection",
+      "reference_identity": "offroad_repair/development/tail/96/9",
+      "root_id": "2ef61ebab84831289bc645d1d34f6d0932ca843845e06a21cbe93ba4ee0fa878",
+      "selected": false
+    },
+    {
+      "draw": 10,
+      "physical_key": "9229c27f6362d70ab54842725aac205ce0d01de860d602627e2f36265ea141e2",
+      "physical_steps": 149,
+      "reason": "background_offroad;background_collision;background_predicted_impact",
+      "reference_identity": "offroad_repair/development/tail/96/10",
+      "root_id": "498fbdcb79f37da3ad32ba08ef2929072253e54118c9c80f75ff616af92c7543",
+      "selected": false
+    },
+    {
+      "draw": 11,
+      "physical_key": "7754aba09916de4facd2473ccc2e863bbd787929554e13fc16b2ea879bf7ab6b",
+      "physical_steps": 0,
+      "reason": "initial_projection",
+      "reference_identity": "offroad_repair/development/tail/96/11",
+      "root_id": "78d27461f5f3e93dd6791dd62eec4f7752251c3b93978a1b2d10dde10afa92d5",
+      "selected": false
+    },
+    {
+      "draw": 12,
+      "physical_key": "a51667050cf97d5a91b3b81523532a9bb15f97a708f1a662d4729a9087f150b4",
+      "physical_steps": 149,
+      "reason": "background_collision;background_predicted_impact",
+      "reference_identity": "offroad_repair/development/tail/96/12",
+      "root_id": "e31a07a7e2dfead5b4d405a36fb14293577133ce36c91f071c14b5b70f831a16",
+      "selected": false
+    },
+    {
+      "draw": 13,
+      "physical_key": "26b4d44e28a4ac3f21af32973373613f14211429278900c91f89314c7fcbb646",
+      "physical_steps": 149,
+      "reason": "background_collision;background_predicted_impact",
+      "reference_identity": "offroad_repair/development/tail/96/13",
+      "root_id": "b31664ffde7f40c0b7678560abd455490db6b497bf02049735992d8de06cd853",
+      "selected": false
+    },
+    {
+      "draw": 14,
+      "physical_key": "9c365a16bdbe0cf4620df60f26b8bdc43c62eda6abbb867a4022927479c416f5",
+      "physical_steps": 149,
+      "reason": "",
+      "reference_identity": "offroad_repair/development/tail/96/14",
+      "root_id": "4a89ddf651ae54d93cd9b11e0f60ae64ebdf70a8cd16f9d23efb83a2ee752679",
+      "selected": true
+    },
+    {
+      "draw": 15,
+      "physical_key": "85ec1e6181336c4a79dfd2091ceded10ec570ad20a9f93736d6f5b38482a4cdd",
+      "physical_steps": 149,
+      "reason": "",
+      "reference_identity": "offroad_repair/development/tail/96/15",
+      "root_id": "15725908e4c331f16a4ff405c9a2c3a5ba37c2f7cb1dc06a80038170668380e0",
+      "selected": true
+    },
+    {
+      "draw": 16,
+      "physical_key": "cee66544a608e513d51ba05763fa4ef29092720e7eeef8e7a62a1449277b1a27",
+      "physical_steps": 149,
+      "reason": "background_offroad;background_collision;background_predicted_impact",
+      "reference_identity": "offroad_repair/development/tail/96/16",
+      "root_id": "fdd6cf62518348bc51b99a4606b3ebf63c325febf099e927a20345e6a5e620c5",
+      "selected": false
+    },
+    {
+      "draw": 17,
+      "physical_key": "f6a42963cc5809367b1f8463e96ff7e030f8642cbda1456991f62666fdc0af5a",
+      "physical_steps": 149,
+      "reason": "background_collision;background_predicted_impact",
+      "reference_identity": "offroad_repair/development/tail/96/17",
+      "root_id": "274228f2bdbe45565acb0c8c0cf6adcdd111658fc76c0443c724050843802bab",
+      "selected": false
+    },
+    {
+      "draw": 18,
+      "physical_key": "7942c263e85c62e6dca48e94ed3ff0d4e80ae8be36a2143fef2fdba6e9f2c936",
+      "physical_steps": 149,
+      "reason": "background_offroad",
+      "reference_identity": "offroad_repair/development/tail/96/18",
+      "root_id": "f8bbdc0407a54b6235e9bf7e067eaf53a2d945f3a5e2ba24b0612c7cd44b4a72",
+      "selected": false
+    },
+    {
+      "draw": 19,
+      "physical_key": "3039a0c40dea17a10055c850a8371af279c6e4e00a8556719be4852d583f26a9",
+      "physical_steps": 149,
+      "reason": "background_collision;background_predicted_impact",
+      "reference_identity": "offroad_repair/development/tail/96/19",
+      "root_id": "4aa6c0a387c1d14563a2d97aac943c3746d90c3081ab87e9de2f8ebe41b666d3",
+      "selected": false
+    },
+    {
+      "draw": 20,
+      "physical_key": "7a6203880b58ae0ce82da4571fede7a5c46295c4e34f98201c70b0a26ca689ac",
+      "physical_steps": 149,
+      "reason": "background_collision;background_predicted_impact",
+      "reference_identity": "offroad_repair/development/tail/96/20",
+      "root_id": "b53f1361110d7954b83adc054db91b36eef8a9f862c0ba620266a6162116b85d",
+      "selected": false
+    },
+    {
+      "draw": 21,
+      "physical_key": "5ee978c42028a8d3035ac7ecc5b2d7a7b7c6d1177dc52bef78091ddd7eeedf40",
+      "physical_steps": 149,
+      "reason": "background_offroad;background_collision;background_predicted_impact",
+      "reference_identity": "offroad_repair/development/tail/96/21",
+      "root_id": "ad833807bc4f91c8460d7dc0a484b27ff5d68dc0c795ad1f14028a3c3e6eb156",
+      "selected": false
+    },
+    {
+      "draw": 22,
+      "physical_key": "ae1043aa430d92024597bea95588a0282ac4dc7f53df5643dc3a30679dd12b96",
+      "physical_steps": 149,
+      "reason": "background_offroad",
+      "reference_identity": "offroad_repair/development/tail/96/22",
+      "root_id": "5e4579bde6d622a7f70c3abc088ecbe081d690f948c1bbc7012fdc41ad2ee182",
+      "selected": false
+    },
+    {
+      "draw": 23,
+      "physical_key": "5ccc9e00f9559975e297305b1051b458fb741b63a0aab966751fe694b4f12eee",
+      "physical_steps": 149,
+      "reason": "ego_first_window_no_feasible_probe;background_collision;background_predicted_impact",
+      "reference_identity": "offroad_repair/development/tail/96/23",
+      "root_id": "7323aadad085f17427d03c6d5451d50063006a6581fbf616d034f408b5c239c6",
+      "selected": false
+    },
+    {
+      "draw": 24,
+      "physical_key": "efb997bd0b286bb1daeab2f50b62d161e0ef276852053ad87843484a29425458",
+      "physical_steps": 0,
+      "reason": "initial_projection",
+      "reference_identity": "offroad_repair/development/tail/96/24",
+      "root_id": "36ee8e821c5be97c414643bee890d48b4d4fc0c2e46cbe6fb49b2a9e197fce7c",
+      "selected": false
+    },
+    {
+      "draw": 25,
+      "physical_key": "a2427e244ba7e600ed0f6a61da7d64227b21d2b2c0bcde9408c168dfe4f7424b",
+      "physical_steps": 149,
+      "reason": "",
+      "reference_identity": "offroad_repair/development/tail/96/25",
+      "root_id": "2137bd6059dfa0feb13ce191472e36689bd2a69627940e80fc8591c408a7c40f",
+      "selected": true
+    },
+    {
+      "draw": 26,
+      "physical_key": "0cac7ae3a8a45f07748dcced57edd3799dcd7cf841dcb3202e99bb76abfe7aaf",
+      "physical_steps": 149,
+      "reason": "ego_first_window_no_feasible_probe;background_offroad",
+      "reference_identity": "offroad_repair/development/tail/96/26",
+      "root_id": "1cf44b47d9c1621bb81d8b76a12ea990733747c7be93d5d899a31e27f7e12b6b",
+      "selected": false
+    },
+    {
+      "draw": 27,
+      "physical_key": "a85697d77484757d1ddfc8c811af671613a02ffc05d0b702db1c8364e467c8bd",
+      "physical_steps": 149,
+      "reason": "background_collision;background_predicted_impact",
+      "reference_identity": "offroad_repair/development/tail/96/27",
+      "root_id": "8c6ea2d5ac9c4137b42afffd232ec9818ac972c985712872a6fdb55d7b6f98e3",
+      "selected": false
+    },
+    {
+      "draw": 28,
+      "physical_key": "f6eecbce91ddc0e421020557029c2ca514da29987c8a3f218a82297ac6e9de77",
+      "physical_steps": 149,
+      "reason": "background_offroad;background_collision;background_predicted_impact",
+      "reference_identity": "offroad_repair/development/tail/96/28",
+      "root_id": "dbb98f651968b6d40becce55d0f0ff70c733c1932d6668981daeb6fa6a408cd1",
+      "selected": false
+    },
+    {
+      "draw": 29,
+      "physical_key": "ff4497fc737d80a41d649001aad0c0d4f3185aa3ba597c910e3d61abf40632d3",
+      "physical_steps": 149,
+      "reason": "",
+      "reference_identity": "offroad_repair/development/tail/96/29",
+      "root_id": "1937d5f622d6682d55b373435cfeb90c71f5f8ba4ef95c30c7eab1fc46599c8f",
+      "selected": true
+    },
+    {
+      "draw": 30,
+      "physical_key": "6c77c18936028fe3405b67ad90b68800fcdae5528e95d1d123468c241c071ece",
+      "physical_steps": 149,
+      "reason": "background_collision;background_predicted_impact",
+      "reference_identity": "offroad_repair/development/tail/96/30",
+      "root_id": "56ab8df8fc504d62c90c7d405b2c4a53ff905fc41b2c57743285c519c07e17fd",
+      "selected": false
+    },
+    {
+      "draw": 31,
+      "physical_key": "5abae54d6add322731a635742db5ee524ceb09d4e24e976f5edb5be59007fd93",
+      "physical_steps": 149,
+      "reason": "background_offroad",
+      "reference_identity": "offroad_repair/development/tail/96/31",
+      "root_id": "abfc01159138041706a346d6ceb265daece27c249d085ee27520b646e2ba1c78",
+      "selected": false
+    },
+    {
+      "draw": 32,
+      "physical_key": "4128f8ce09b38c7a1cc94567462682e40e753adb5b7a26abcf8cc5b8cded2742",
+      "physical_steps": 0,
+      "reason": "initial_projection",
+      "reference_identity": "offroad_repair/development/tail/96/32",
+      "root_id": "d899eabfff500a9c5dbebaa174376e5f9fcfaada94f1eef771b4284f15d6b031",
+      "selected": false
+    },
+    {
+      "draw": 33,
+      "physical_key": "bbb57b783c93b96687675b3db7ae4b05dda4a5b3ac7f6befecc977165fdf7676",
+      "physical_steps": 149,
+      "reason": "background_collision;background_predicted_impact",
+      "reference_identity": "offroad_repair/development/tail/96/33",
+      "root_id": "fabc99459a576a3fcab3a71b9175390d45d87f437d1a20b8098a183d706c64f4",
+      "selected": false
+    },
+    {
+      "draw": 34,
+      "physical_key": "03a8f79dbd5106ebf0950e126ef009312249651a15e8919a3e923f4505244c80",
+      "physical_steps": 149,
+      "reason": "background_offroad;background_collision;background_predicted_impact",
+      "reference_identity": "offroad_repair/development/tail/96/34",
+      "root_id": "8dc06fafa78c90d54a5277c710688b41e887d0164fdd8ee31a2ff44880f6eb2a",
+      "selected": false
+    },
+    {
+      "draw": 35,
+      "physical_key": "535fa391cf344dec2bd0ef862b9427f3ebe6d5877edef0ada94d90dde2c47d95",
+      "physical_steps": 149,
+      "reason": "",
+      "reference_identity": "offroad_repair/development/tail/96/35",
+      "root_id": "28a5fbceeaa884f3680625d8ed37a52bfa7355cec6d10f6c7dab2796fc96e258",
+      "selected": true
+    },
+    {
+      "draw": 36,
+      "physical_key": "e927b06c7917a537023c106bedd555c87921c0f5393d00703b99d897e462f346",
+      "physical_steps": 149,
+      "reason": "background_collision;background_predicted_impact",
+      "reference_identity": "offroad_repair/development/tail/96/36",
+      "root_id": "1487315dc247e05d8aa3aba0f5568e3e5edf1bc1dac904f296d6dacfc88444ff",
+      "selected": false
+    },
+    {
+      "draw": 37,
+      "physical_key": "5865d4f0049972700f4e23e1f8e73062811302aa258cd9f259b81d15198ffee9",
+      "physical_steps": 149,
+      "reason": "background_offroad;background_collision;background_predicted_impact",
+      "reference_identity": "offroad_repair/development/tail/96/37",
+      "root_id": "ada8981432d878241312a9da31ece99d1c60ca006a35b0967e7917e8f36d015d",
+      "selected": false
+    },
+    {
+      "draw": 38,
+      "physical_key": "c3d565a80612d054c719c2a43b8ccd6623a8c7201f41b5f3c9fc138b12ec3f03",
+      "physical_steps": 149,
+      "reason": "background_offroad;background_collision;background_predicted_impact",
+      "reference_identity": "offroad_repair/development/tail/96/38",
+      "root_id": "ff28486c90e52d0d23423c2a805505a3d7527ef521f276f50912337305658718",
+      "selected": false
+    },
+    {
+      "draw": 39,
+      "physical_key": "a386dba54826eef11b6285831fb3d33aa7c311830d76b9beb646bef96656cb3e",
+      "physical_steps": 149,
+      "reason": "background_offroad;background_collision;background_predicted_impact",
+      "reference_identity": "offroad_repair/development/tail/96/39",
+      "root_id": "70058c2cdf4f674709f7ef4b271b515aba4824a2317665507dbc11a28df22f35",
+      "selected": false
+    },
+    {
+      "draw": 40,
+      "physical_key": "92e5feddbf37887c932536d63ee5c2d6ed2ceb81bcaab3ed61a8760c2c4875d7",
+      "physical_steps": 149,
+      "reason": "ego_first_window_no_feasible_probe",
+      "reference_identity": "offroad_repair/development/tail/96/40",
+      "root_id": "cd9d0447e9ff131633f2767d8ba5cf7063dc6ff9ba9a9c7757d69d89189bd360",
+      "selected": false
+    },
+    {
+      "draw": 41,
+      "physical_key": "8f458b54cc6a147a5d57f67b1e2bc3c459d4ec56b55b1365f707590b1aa79da9",
+      "physical_steps": 149,
+      "reason": "background_offroad",
+      "reference_identity": "offroad_repair/development/tail/96/41",
+      "root_id": "43914cf21b687b43a94b14131eabe7937d132c61404e1e7f3b2769bb0791331b",
+      "selected": false
+    },
+    {
+      "draw": 42,
+      "physical_key": "da390b1a28b3debd109688a3ad386102786433aa2a8ce96f17db73df366988a5",
+      "physical_steps": 149,
+      "reason": "background_offroad;background_collision;background_predicted_impact",
+      "reference_identity": "offroad_repair/development/tail/96/42",
+      "root_id": "89067dde0fc7414f6360c7d0e227fc2953cdd4d36c13efdc05966e2578af01d5",
+      "selected": false
+    },
+    {
+      "draw": 43,
+      "physical_key": "f539df51eca89aad877cb7f5d179c00403a99997fc776d0f10436ad7235ea9bf",
+      "physical_steps": 0,
+      "reason": "initial_projection",
+      "reference_identity": "offroad_repair/development/tail/96/43",
+      "root_id": "7b938a6a14ad04c33c4f61c08955870f8bd093452b545f5e08a7a06a4ec8952d",
+      "selected": false
+    },
+    {
+      "draw": 44,
+      "physical_key": "93996afd55cac7076b37f852af1b4823a471a1f61198b1aa8ae315b84208261c",
+      "physical_steps": 149,
+      "reason": "ego_first_window_no_feasible_probe",
+      "reference_identity": "offroad_repair/development/tail/96/44",
+      "root_id": "4d93c7a74c911d37f93cda0e8cf2b3d8c6fef20eca7ca79ab69d08110738cde9",
+      "selected": false
+    },
+    {
+      "draw": 45,
+      "physical_key": "8fa4a1bea7556e373a3af62ed54ff7da64b8e36937f993730e0f311bebf93b45",
+      "physical_steps": 0,
+      "reason": "initial_projection",
+      "reference_identity": "offroad_repair/development/tail/96/45",
+      "root_id": "089c07fe8bd15c7ce827464eec77aa0ae9e4f8f0dbd0de923227847d6362c5b5",
+      "selected": false
+    },
+    {
+      "draw": 46,
+      "physical_key": "6f09c7ae062327cd4ee098f69f1e2b6bc577c419e7adeea767b9d45573cf0306",
+      "physical_steps": 149,
+      "reason": "background_offroad",
+      "reference_identity": "offroad_repair/development/tail/96/46",
+      "root_id": "d57a33324fbf614ff60873b3b630aba34f86e26bd562851548ff572c2d4d9d8c",
+      "selected": false
+    },
+    {
+      "draw": 47,
+      "physical_key": "2e0dba548657206f9e972ed07b850029b135fcf68f1a49d17447b569fe08dfd9",
+      "physical_steps": 149,
+      "reason": "background_offroad",
+      "reference_identity": "offroad_repair/development/tail/96/47",
+      "root_id": "75e51c19aa7b1b412ddd6f73acabc4b05af8fd2a584c04fda42127ff83306314",
+      "selected": false
+    },
+    {
+      "draw": 48,
+      "physical_key": "55499bc54c1935a5e322e945ee7dde32d6560564840fa088c4468e74641e28ae",
+      "physical_steps": 149,
+      "reason": "background_offroad;background_collision;background_predicted_impact",
+      "reference_identity": "offroad_repair/development/tail/96/48",
+      "root_id": "61f7474e4a471d1f896b0474447ca7544dcbd639cc8c20fcef9a66b119008925",
+      "selected": false
+    },
+    {
+      "draw": 49,
+      "physical_key": "6ec51f6ed4eabfdf49817641eafa93a047ecbfae4e783d966c028b0cc72d72ee",
+      "physical_steps": 149,
+      "reason": "",
+      "reference_identity": "offroad_repair/development/tail/96/49",
+      "root_id": "ad7748c6a143000e276972d890a03b35f98cd58c93dc83fda0a4021aa86e8f4b",
+      "selected": true
+    },
+    {
+      "draw": 50,
+      "physical_key": "19eee507d507ecc2a8ac324bbba92696a3c3f99c9d900526315837c7de841676",
+      "physical_steps": 149,
+      "reason": "",
+      "reference_identity": "offroad_repair/development/tail/96/50",
+      "root_id": "22efcf0b600b5f8540ae704d6e8e07ad5bc7fcb9bbc2db3d11ee903bd2c12b3f",
+      "selected": true
+    },
+    {
+      "draw": 51,
+      "physical_key": "318c1ff82ad8522294c5f3fe6748c1024523b90d7123c762a2cac592bc739551",
+      "physical_steps": 149,
+      "reason": "",
+      "reference_identity": "offroad_repair/development/tail/96/51",
+      "root_id": "c3af0a4030c7d40939f3d121402dd6e62fb6286fb3e1cafb001926194a695924",
+      "selected": true
+    },
+    {
+      "draw": 52,
+      "physical_key": "3cafb7ccc6c03367bb80859ccc4f801a9387a4c7f28ebd585c81833495eebf73",
+      "physical_steps": 149,
+      "reason": "",
+      "reference_identity": "offroad_repair/development/tail/96/52",
+      "root_id": "4daa4e424aaf5e07de49bc97fd028d07a27960342ccca8277884eb20415dc03a",
+      "selected": true
+    },
+    {
+      "draw": 53,
+      "physical_key": "28b2d11f381ae87c2cb57da31710390660ea82fdd0e2fce5d848474b9b7a14aa",
+      "physical_steps": 149,
+      "reason": "background_offroad",
+      "reference_identity": "offroad_repair/development/tail/96/53",
+      "root_id": "f3476ab04d67991e07cb42f8c2aa1ba011755b9b4c187bc9d2957858d13cf0cc",
+      "selected": false
+    },
+    {
+      "draw": 54,
+      "physical_key": "c05aa1465242f0cfe30c5fd74ac66f355600e356da4db8cf567e48c287362851",
+      "physical_steps": 149,
+      "reason": "",
+      "reference_identity": "offroad_repair/development/tail/96/54",
+      "root_id": "fffaa781b50e4de776ac83fa8a0c478fdc4d39cb6659bf7a97417ae27544a03f",
+      "selected": true
+    },
+    {
+      "draw": 55,
+      "physical_key": "6ba40a6733370648db8f677bef9279987127051e955cb8b04edae2a4d9d1a032",
+      "physical_steps": 149,
+      "reason": "background_collision;background_predicted_impact",
+      "reference_identity": "offroad_repair/development/tail/96/55",
+      "root_id": "91da064d9f5380d58b6228649bb1f5e28b120efb0bbeff613d15a0e21be10f45",
+      "selected": false
+    },
+    {
+      "draw": 56,
+      "physical_key": "c7bf43d2254e1fd6dc1df3a7ffe5811b9b9aec1f3ca6bcd3dd856ca1220a74f8",
+      "physical_steps": 149,
+      "reason": "background_offroad",
+      "reference_identity": "offroad_repair/development/tail/96/56",
+      "root_id": "9b5995bc7c51e5058fd2baa11b1b6257e0161a98cb130f1d26ccf981964ab855",
+      "selected": false
+    },
+    {
+      "draw": 57,
+      "physical_key": "4730af48ebf655edaa549ed320041de8dae1149271e4c46827543ba2e7cc660b",
+      "physical_steps": 149,
+      "reason": "background_offroad;background_collision;background_predicted_impact",
+      "reference_identity": "offroad_repair/development/tail/96/57",
+      "root_id": "928bb66506b4b3ec8b29b6967bb12cf4477bb676d419cbb2a955b61516117841",
+      "selected": false
+    },
+    {
+      "draw": 58,
+      "physical_key": "ad552234c2a93323b4d6ad97988e3c58a1854f5a25398393c63a5a0a15e19cf6",
+      "physical_steps": 149,
+      "reason": "",
+      "reference_identity": "offroad_repair/development/tail/96/58",
+      "root_id": "a0ca1931370b4c1735717c5ddefb0bbe4ddb8dba39c1a5a0c3124900a77ffcc8",
+      "selected": true
+    },
+    {
+      "draw": 59,
+      "physical_key": "ef0049ff8e00b3f66cb472a9df5f563da38b0a34682cc55d69384c696ac75c28",
+      "physical_steps": 149,
+      "reason": "background_offroad",
+      "reference_identity": "offroad_repair/development/tail/96/59",
+      "root_id": "ca13748a043c0424024bcebfe362da7d09af432ddc41ae2100fcb73cbbe18a75",
+      "selected": false
+    },
+    {
+      "draw": 60,
+      "physical_key": "586f6c9ad5e9a760d07cc6ace2045dabe13d943ed7bf50d571feb3e920eb0bf4",
+      "physical_steps": 149,
+      "reason": "background_offroad;background_collision;background_predicted_impact",
+      "reference_identity": "offroad_repair/development/tail/96/60",
+      "root_id": "2c534b27d3a375524ea5d5e365f27a452b82412a73cdf8fa2f9de8b1858e480a",
+      "selected": false
+    },
+    {
+      "draw": 61,
+      "physical_key": "72480c3213224306ae83d3a590525da14328aac4ea8223a0fe7ab1b6ae6e2d2d",
+      "physical_steps": 149,
+      "reason": "background_collision;background_predicted_impact",
+      "reference_identity": "offroad_repair/development/tail/96/61",
+      "root_id": "2a079c390f00c730f9b021b3ef655f4a8deb62416f50aeeec820408b47b29d74",
+      "selected": false
+    },
+    {
+      "draw": 62,
+      "physical_key": "1afb56332bbe25697b7077effcdde7e1bae35ec0392705a15aff18c54e7a727d",
+      "physical_steps": 149,
+      "reason": "background_offroad;background_collision;background_predicted_impact",
+      "reference_identity": "offroad_repair/development/tail/96/62",
+      "root_id": "2ccc54d56ed3de0ca23b850a3aa18c7c6ef69459ecb049bd96d7cc6d9e0eb45c",
+      "selected": false
+    },
+    {
+      "draw": 63,
+      "physical_key": "139676b701018d42d058e828a146323d47115075bc66119772076ffbc8c6f872",
+      "physical_steps": 149,
+      "reason": "background_offroad",
+      "reference_identity": "offroad_repair/development/tail/96/63",
+      "root_id": "0735ca467248cd6f3d1232d8dd8116f0939fbe5223628688852da7377e951bf7",
+      "selected": false
+    },
+    {
+      "draw": 64,
+      "physical_key": "a9640099eb808ec0a058596f8446310718425cdf8867c2bc82e9d20d032bf39b",
+      "physical_steps": 0,
+      "reason": "initial_projection",
+      "reference_identity": "offroad_repair/development/tail/96/64",
+      "root_id": "195305e163623a02e882dd9c11b42a23fff5836d1aaf01c5cd7af45e49d4704d",
+      "selected": false
+    },
+    {
+      "draw": 65,
+      "physical_key": "fcc8fd396ef46c27d1bf296c02fcf45cb0f7cf23bbf253cb625d7c5ec16a13ea",
+      "physical_steps": 149,
+      "reason": "background_offroad;background_collision;background_predicted_impact",
+      "reference_identity": "offroad_repair/development/tail/96/65",
+      "root_id": "e674ddcf8e24a843572f1fa9144cf985560763244d38ad1c5210bd414a215825",
+      "selected": false
+    },
+    {
+      "draw": 66,
+      "physical_key": "bb61ce06bc23fc2e74948c710d7b2f6b89bc73b5afead3586d78d73ae9edd763",
+      "physical_steps": 149,
+      "reason": "background_offroad;background_collision;background_predicted_impact",
+      "reference_identity": "offroad_repair/development/tail/96/66",
+      "root_id": "33bdd04435ac6a6d5c45ef8b452730c95ef900261076e1fb8d15287e1cd70aae",
+      "selected": false
+    },
+    {
+      "draw": 67,
+      "physical_key": "1b8a9061271d8f16649b426dc8a3584ea21545cc4778d50117716793bbac339e",
+      "physical_steps": 149,
+      "reason": "background_offroad",
+      "reference_identity": "offroad_repair/development/tail/96/67",
+      "root_id": "80c556e61c9c2377cbe4636409708ed263d6ef8199b67ada44a2bf7dabb52975",
+      "selected": false
+    },
+    {
+      "draw": 68,
+      "physical_key": "6b84eddd45c886e65e501f8f5b2f1c16260c209f139b1d73f41aa018412e66ab",
+      "physical_steps": 149,
+      "reason": "background_offroad",
+      "reference_identity": "offroad_repair/development/tail/96/68",
+      "root_id": "a49d714dc66dc7a7f34010fc01e17ad406f3da6c6eef3ed26d8bc7a6c59a7327",
+      "selected": false
+    },
+    {
+      "draw": 69,
+      "physical_key": "6c5949357375a693ff0324e8abe805f90a1947edc78de91e18ff00850a9d4e15",
+      "physical_steps": 149,
+      "reason": "",
+      "reference_identity": "offroad_repair/development/tail/96/69",
+      "root_id": "a8721f3db96bb4100b0ba55de126aa6e49118cc904ded28f2647b71ae5b0221e",
+      "selected": true
+    },
+    {
+      "draw": 70,
+      "physical_key": "5e5a0c5c9e348dc986198c8949129782118d7ab6d7bfb0862fd21696ae3be613",
+      "physical_steps": 149,
+      "reason": "background_offroad",
+      "reference_identity": "offroad_repair/development/tail/96/70",
+      "root_id": "8425ac85fe374c75246ec6be5cd5b72a9c1d26fd69126948c7c2ea350b19ab57",
+      "selected": false
+    },
+    {
+      "draw": 71,
+      "physical_key": "6f073e2120d40c7b59bc4b329d48adb8bce73495e06296361e67793200a840a4",
+      "physical_steps": 149,
+      "reason": "background_offroad;background_collision;background_predicted_impact",
+      "reference_identity": "offroad_repair/development/tail/96/71",
+      "root_id": "a7c9b604bd79d30c308ee18b36c34d0f320fc27c6560e70f7360abb15642f2e4",
+      "selected": false
+    },
+    {
+      "draw": 72,
+      "physical_key": "0525365df7db6caa982cec8baee77b6615ddc32248534a409bd947b349ffb0eb",
+      "physical_steps": 149,
+      "reason": "background_offroad",
+      "reference_identity": "offroad_repair/development/tail/96/72",
+      "root_id": "d8a567069539c523bec996ca73f0de2ca03d9bf2c6e3b1b4e735267e5a904e37",
+      "selected": false
+    },
+    {
+      "draw": 73,
+      "physical_key": "b688fc715b4b07dd35f071fc0f39954bb3750572dbb28d16c31c25ce724075dd",
+      "physical_steps": 149,
+      "reason": "background_offroad;background_collision;background_predicted_impact",
+      "reference_identity": "offroad_repair/development/tail/96/73",
+      "root_id": "262e2141bdf29e230e7107bf3082e82e529a29ade98fc96236f8c7004d588ed0",
+      "selected": false
+    },
+    {
+      "draw": 74,
+      "physical_key": "88c95c8f978ec966188d349e38c75b9468ae018d77c8b321d1540bfba05a2271",
+      "physical_steps": 149,
+      "reason": "background_collision;background_predicted_impact",
+      "reference_identity": "offroad_repair/development/tail/96/74",
+      "root_id": "808730c0da6b1c94f43dcd5d78393ef9d8a78613cc436d35cab30fbcef5fe5a2",
+      "selected": false
+    },
+    {
+      "draw": 75,
+      "physical_key": "67fda2267b3b3fd099be1389521b3a166e18d938e3c1de288cfdc722ba56a3b8",
+      "physical_steps": 149,
+      "reason": "background_collision;background_predicted_impact",
+      "reference_identity": "offroad_repair/development/tail/96/75",
+      "root_id": "a477608f3cc6a87865af80419d2e55556bd580bac537993e98e5a0e065d6e630",
+      "selected": false
+    },
+    {
+      "draw": 76,
+      "physical_key": "695cd7647e0739cf6b93910523a2e37ae0d6172708c0a4e5b482c66b885ed6a1",
+      "physical_steps": 0,
+      "reason": "initial_projection",
+      "reference_identity": "offroad_repair/development/tail/96/76",
+      "root_id": "be60c82e6042c2ff12012764241e53f36cca61ca7011d7df91e928c635c92868",
+      "selected": false
+    },
+    {
+      "draw": 77,
+      "physical_key": "bf80a080996be2245550582fe4a11e01fb4677d062abc2b68f60f467934fcd19",
+      "physical_steps": 149,
+      "reason": "background_offroad",
+      "reference_identity": "offroad_repair/development/tail/96/77",
+      "root_id": "652ca55bad3e469bebf57d65a8b0eb0802ea46cafdaa3e3002c32a072d05861a",
+      "selected": false
+    },
+    {
+      "draw": 78,
+      "physical_key": "9de0abd6ba021d010eff8edecd9c38c2fc56ed39af2e58357ffee07bd0f2b4d5",
+      "physical_steps": 149,
+      "reason": "",
+      "reference_identity": "offroad_repair/development/tail/96/78",
+      "root_id": "bc6f0720fa7ef0ba265def515ef6c8882a30ddc33024cf78f9d8569aea1fb9cb",
+      "selected": true
+    },
+    {
+      "draw": 79,
+      "physical_key": "1681ee7ee217d21432b84a76e1fdd780c3bc5b5c4b09f3570c01ef3f562c07e3",
+      "physical_steps": 149,
+      "reason": "background_offroad;background_collision;background_predicted_impact",
+      "reference_identity": "offroad_repair/development/tail/96/79",
+      "root_id": "eceedf46e7190449faeb6fa82ab410cce815f232c307bc1c95518ac66ab10df4",
+      "selected": false
+    },
+    {
+      "draw": 80,
+      "physical_key": "bec67fcff79242c613ff071032aca22ed7e5aacad07d974f5fd802272655ac9b",
+      "physical_steps": 149,
+      "reason": "background_offroad",
+      "reference_identity": "offroad_repair/development/tail/96/80",
+      "root_id": "24b9694d6422b234fa721c7708810a5589aba2d7c7f476901cd4b635de6ada1e",
+      "selected": false
+    },
+    {
+      "draw": 81,
+      "physical_key": "6f5f4b19b7928d269c8c0c594b684c9e810638f242bb1eff5a02f975fee3f0f5",
+      "physical_steps": 149,
+      "reason": "background_offroad;background_collision;background_predicted_impact",
+      "reference_identity": "offroad_repair/development/tail/96/81",
+      "root_id": "8b6ffcd8853edd76126a9bfdaed88da17e9b2d8e1a38ddda557159c48c5c39f0",
+      "selected": false
+    },
+    {
+      "draw": 82,
+      "physical_key": "ebafa79c23cc8096f7564e01323806293148184649b4264fedbbaffa2317de7c",
+      "physical_steps": 149,
+      "reason": "background_offroad",
+      "reference_identity": "offroad_repair/development/tail/96/82",
+      "root_id": "0a529586b20e3abfa4389ad24d26d6df3e156ac5196448166c42d42dba2a65e1",
+      "selected": false
+    },
+    {
+      "draw": 83,
+      "physical_key": "4c278106027dccd8a54d29f36f3be1e123b5be49830ec28252317dfb16f545d0",
+      "physical_steps": 149,
+      "reason": "background_offroad;background_collision;background_predicted_impact",
+      "reference_identity": "offroad_repair/development/tail/96/83",
+      "root_id": "6a1d2395172899a1661d72928421698cf33a0cf2f48d73d04b9cbdc9ae23d799",
+      "selected": false
+    },
+    {
+      "draw": 84,
+      "physical_key": "09825a96bcf0c358ea96fdb672eef8d694386a935c41b5e1d0e9e1eea8223426",
+      "physical_steps": 149,
+      "reason": "background_offroad",
+      "reference_identity": "offroad_repair/development/tail/96/84",
+      "root_id": "e2fc250f7ee82d6ff5a2bf681d077148c5f395ed5dc2a8171ee598b25493b94f",
+      "selected": false
+    },
+    {
+      "draw": 85,
+      "physical_key": "246022c6c9d9468e12f72be627afb7b0667f6fe4edac15beb3e839a760d6bdcb",
+      "physical_steps": 149,
+      "reason": "background_offroad;background_collision;background_predicted_impact",
+      "reference_identity": "offroad_repair/development/tail/96/85",
+      "root_id": "5b6ebb986051643ddbab4bd635bb4913dd35cab7f18c7f33c588825c8c3cc441",
+      "selected": false
+    },
+    {
+      "draw": 86,
+      "physical_key": "55c18bee56648fd5c52aaf004278a2f41b9cb47a5e15503f179e6739da1754c0",
+      "physical_steps": 149,
+      "reason": "",
+      "reference_identity": "offroad_repair/development/tail/96/86",
+      "root_id": "adc2f6250a28780256d47402ebebaf73e941050ad088afd7033abf9685c739f8",
+      "selected": true
+    },
+    {
+      "draw": 87,
+      "physical_key": "ade2b08e30c88c98e45063a5f103d8d87c01ec492de2291847e047008d5c7d87",
+      "physical_steps": 149,
+      "reason": "",
+      "reference_identity": "offroad_repair/development/tail/96/87",
+      "root_id": "3cdc598e98aacf60931f889fe36e1ee65e268df8a6a896988c61915d54f42f50",
+      "selected": true
+    },
+    {
+      "draw": 88,
+      "physical_key": "0b10fadaaeb55e0865a1f5afc972ff85ed51363f22cd91e5b2eb56511e9813ff",
+      "physical_steps": 149,
+      "reason": "background_offroad",
+      "reference_identity": "offroad_repair/development/tail/96/88",
+      "root_id": "4ce01912f37754f05bbe6bb70dc940c1ed735ac1b35830fae9494c6e9c89ea94",
+      "selected": false
+    },
+    {
+      "draw": 89,
+      "physical_key": "a144fa5ac6246969a89e871b0e1bfb88b819a32e1a049e843d07c1b5ef199b97",
+      "physical_steps": 149,
+      "reason": "",
+      "reference_identity": "offroad_repair/development/tail/96/89",
+      "root_id": "f9816101e8fd5cf5c19d359d1b936d1353f77b4fc0a61ac7037a55b36a181a1a",
+      "selected": true
+    },
+    {
+      "draw": 90,
+      "physical_key": "11a51aa22c4c8ecabbf191fd71dd9e74c98f37864f7fec85d772453f3d762a4d",
+      "physical_steps": 149,
+      "reason": "background_offroad;background_collision;background_predicted_impact",
+      "reference_identity": "offroad_repair/development/tail/96/90",
+      "root_id": "3929feb156d6ebd61058f2aa9834158d58c963807bef6015b07973b7731b4b78",
+      "selected": false
+    },
+    {
+      "draw": 91,
+      "physical_key": "89cefd7fccd5dfc7403926d6bd055e679103864b67abbb890a679b9690692d29",
+      "physical_steps": 149,
+      "reason": "",
+      "reference_identity": "offroad_repair/development/tail/96/91",
+      "root_id": "c6783b02a9377ba53a12d128b9515b3bcf7df9cd61481453d9a1a21517823293",
+      "selected": true
+    },
+    {
+      "draw": 92,
+      "physical_key": "9148cb1ce76492b5d336dafd18e271b729517933523620f2ea83412ae3def27c",
+      "physical_steps": 149,
+      "reason": "background_offroad",
+      "reference_identity": "offroad_repair/development/tail/96/92",
+      "root_id": "e30b692b640b3b1983b7bdd445317c74ac4dabe49f3e757cded57eabadd1690a",
+      "selected": false
+    },
+    {
+      "draw": 93,
+      "physical_key": "87417dbca0c70278116a61d518a487e1c3c9a104f44f70620412a8b5d7faa6fb",
+      "physical_steps": 149,
+      "reason": "background_offroad;background_collision;background_predicted_impact",
+      "reference_identity": "offroad_repair/development/tail/96/93",
+      "root_id": "4902545443d5a17a43fc586ab5bcd6b45c45d528f6ab5c831058f10fec3d0401",
+      "selected": false
+    },
+    {
+      "draw": 94,
+      "physical_key": "1e16397ae894abc6104371ce70146ac4d31b839593ef6a1924fd32885e36a09c",
+      "physical_steps": 149,
+      "reason": "background_offroad",
+      "reference_identity": "offroad_repair/development/tail/96/94",
+      "root_id": "caf8596e783625d8b685478ca7114f61a2e46eafe2e697b597e34bf8ec7ec836",
+      "selected": false
+    },
+    {
+      "draw": 95,
+      "physical_key": "be8dee04264fc1ad0630ccbf7f53dbf0ea2a2b9f5e1b371d0ba29b7da2d3db20",
+      "physical_steps": 149,
+      "reason": "",
+      "reference_identity": "offroad_repair/development/tail/96/95",
+      "root_id": "5564059721946e33f7bdf5a970bb32a581cb5fd068612a8be33c2d6a26f65149",
+      "selected": true
+    },
+    {
+      "draw": 96,
+      "physical_key": "7cc9ada8ef00b6e426c9b19a96eae84333d783b42c97e47a0e6796a6017cfe6d",
+      "physical_steps": 149,
+      "reason": "",
+      "reference_identity": "offroad_repair/development/tail/96/96",
+      "root_id": "5cf74541214a5f60dcd88d8da4be90ea0287df4633873f6cceb71741af802cb1",
+      "selected": true
+    },
+    {
+      "draw": 97,
+      "physical_key": "2dfe40c524fa639b8f4c54513e7695d80cbe8a21d49595b9421dc9c435f3c50d",
+      "physical_steps": 149,
+      "reason": "background_collision;background_predicted_impact",
+      "reference_identity": "offroad_repair/development/tail/96/97",
+      "root_id": "59dbeb666eb0e4078689dac87d107a9a7062443a2cf6eae725e440e48599ba51",
+      "selected": false
+    },
+    {
+      "draw": 98,
+      "physical_key": "d8a63d0ed2d56e2884dc4ecc6bcdbd59128db13f90d842509ed3b75d22c36d18",
+      "physical_steps": 149,
+      "reason": "background_collision;background_predicted_impact",
+      "reference_identity": "offroad_repair/development/tail/96/98",
+      "root_id": "3223190ebb36f8c73e55eff2ae717883ed79abf061e6babc1acd9d23cf8539a4",
+      "selected": false
+    },
+    {
+      "draw": 99,
+      "physical_key": "913d57ae3b1c551ea4f5cfde8e59c3de72a26b2287908b9ff5ca5969645c3685",
+      "physical_steps": 149,
+      "reason": "",
+      "reference_identity": "offroad_repair/development/tail/96/99",
+      "root_id": "cd1d424d601ec533c04e5cc58815b2308faf857a21926eee1043f77552a7e78e",
+      "selected": true
+    },
+    {
+      "draw": 100,
+      "physical_key": "473343a0d2befe952d82c05818855a0591cd1455f217ebe99fc9c8d7cdbf067b",
+      "physical_steps": 149,
+      "reason": "background_offroad;background_collision;background_predicted_impact",
+      "reference_identity": "offroad_repair/development/tail/96/100",
+      "root_id": "af45e0c16d5776aafddaa343fbb92fd4e2f01db131b3329d8fdf69a7d88bc7e0",
+      "selected": false
+    },
+    {
+      "draw": 101,
+      "physical_key": "e1d4e6e3cb7025b434369644e3070f4f2c35837c7c4aaae247929e09358a2fe7",
+      "physical_steps": 149,
+      "reason": "background_offroad",
+      "reference_identity": "offroad_repair/development/tail/96/101",
+      "root_id": "c9656e07be44fc955b6fb2449e8f977cc6ab1f67c8b2d7ec7a2b28da825fd242",
+      "selected": false
+    },
+    {
+      "draw": 102,
+      "physical_key": "7bcb5e08db5aedb16edde6a9b367e0c1bc73d4bc6669d5b00e0721b0e5dac154",
+      "physical_steps": 149,
+      "reason": "background_offroad",
+      "reference_identity": "offroad_repair/development/tail/96/102",
+      "root_id": "e8647a7ddcae3bfb9117b86a89d3a84fd730d91a53d63efa6c53c86af860f280",
+      "selected": false
+    },
+    {
+      "draw": 103,
+      "physical_key": "dbe5754333012f1d6b19a05ec2bf2f32644ba1a24a60042773d9744d33897ec5",
+      "physical_steps": 149,
+      "reason": "background_offroad;background_collision;background_predicted_impact",
+      "reference_identity": "offroad_repair/development/tail/96/103",
+      "root_id": "cacea29f454e83847f8f54c3c98b20ac2dc111a65b5d5ee2a56ea6197a7d3031",
+      "selected": false
+    },
+    {
+      "draw": 104,
+      "physical_key": "e21085874415a932cb0d469f738fce83b952b618a23adece6bdd33daef7c90a9",
+      "physical_steps": 149,
+      "reason": "background_offroad;background_collision;background_predicted_impact",
+      "reference_identity": "offroad_repair/development/tail/96/104",
+      "root_id": "93e8364a43afbb30ac95c764d8594a4b8b0d154d2ac4686801da8551b0902ce5",
+      "selected": false
+    },
+    {
+      "draw": 105,
+      "physical_key": "a390f7107e929af04284e48d1968f3c1f3aef79418eab1193a99842e92777203",
+      "physical_steps": 149,
+      "reason": "",
+      "reference_identity": "offroad_repair/development/tail/96/105",
+      "root_id": "88bad99328716d173516371a6ab09d2a704c07e4c9144dcdbf0dd0e0175c73d7",
+      "selected": true
+    },
+    {
+      "draw": 106,
+      "physical_key": "6eebc9ff92ba1227e009e4d4fc3c1d3076fb181207938b38340f103d2d52dd3d",
+      "physical_steps": 149,
+      "reason": "block_full",
+      "reference_identity": "offroad_repair/development/tail/96/106",
+      "root_id": "a33990f6ae7311d8b6a21a069f4fd18cf39b4485a22e101b7fb0779655e65092",
+      "selected": false
+    },
+    {
+      "draw": 107,
+      "physical_key": "e964e531fd7a0d5a18a7f8f8daf466fe7b3eaabd1298ad5b6480f28c6078490f",
+      "physical_steps": 149,
+      "reason": "background_offroad",
+      "reference_identity": "offroad_repair/development/tail/96/107",
+      "root_id": "cd5919a24d15b91404634c21e011352eb3c5d443422ac857528ef1f1bf59c45d",
+      "selected": false
+    },
+    {
+      "draw": 108,
+      "physical_key": "5ee8391e169a7e54daedf67265834d23b6cb9d28c3e0daea1750690f26f63e16",
+      "physical_steps": 149,
+      "reason": "background_offroad;background_collision;background_predicted_impact",
+      "reference_identity": "offroad_repair/development/tail/96/108",
+      "root_id": "9df5584e5f884182553c1d0332614e7db128cc793c628781a8d75f75dcfdc66a",
+      "selected": false
+    },
+    {
+      "draw": 109,
+      "physical_key": "5458408093d9e9f59d9d5764dd6bbce28bc613d76f7c7aefb419a0c4caeeb02c",
+      "physical_steps": 149,
+      "reason": "background_offroad;background_collision;background_predicted_impact",
+      "reference_identity": "offroad_repair/development/tail/96/109",
+      "root_id": "14414a4f29c5b75a79ceef30c74ca54f48e178bc9e712062b5c02882c82323f7",
+      "selected": false
+    },
+    {
+      "draw": 110,
+      "physical_key": "348664b002e7ceb1966c5773872d26378d86c4789fb58f5bd5318821169d2dd3",
+      "physical_steps": 149,
+      "reason": "block_full",
+      "reference_identity": "offroad_repair/development/tail/96/110",
+      "root_id": "c0763780fa76d56d1bac054535b0b2dfb6f03cd8c597e8129061c3ab436d0b0f",
+      "selected": false
+    },
+    {
+      "draw": 111,
+      "physical_key": "6102548a0db037884a84284ebe6a58a2dbbce5ccf6685e2969117b6f22aeb34b",
+      "physical_steps": 149,
+      "reason": "background_collision;background_predicted_impact",
+      "reference_identity": "offroad_repair/development/tail/96/111",
+      "root_id": "d8d0769580bef374b3e3c69aa3d7c9e5ee1d1cd64413b152d1b32c3eac3ec20c",
+      "selected": false
+    },
+    {
+      "draw": 112,
+      "physical_key": "3b2ed0e8ae1f7638584cbd626d9c43c28e613b5eed63d89c601e0f3350a7efff",
+      "physical_steps": 149,
+      "reason": "background_offroad;background_collision;background_predicted_impact",
+      "reference_identity": "offroad_repair/development/tail/96/112",
+      "root_id": "4fd15a416a401d041474c51823e213824bac2b34b0c96282a97cb2c7a4ba42fd",
+      "selected": false
+    },
+    {
+      "draw": 113,
+      "physical_key": "46aa0472b12531167ba0038b744e55dce23a5fa60aca5bca40dcf9f5cb0ea511",
+      "physical_steps": 149,
+      "reason": "background_offroad",
+      "reference_identity": "offroad_repair/development/tail/96/113",
+      "root_id": "15971590f7e0e5d01cf4ecc893b23c447224b42d88646c6d9c5a55ba83935d1d",
+      "selected": false
+    },
+    {
+      "draw": 114,
+      "physical_key": "2335e8205afad20c765de61369dc1aca76071cef5f3e13012bccb3d0bd9a83eb",
+      "physical_steps": 149,
+      "reason": "background_offroad;background_collision;background_predicted_impact",
+      "reference_identity": "offroad_repair/development/tail/96/114",
+      "root_id": "7ae85972a2a2ce766003ff8a91a48a5b56684e0ece77a639bd5b790c044f6842",
+      "selected": false
+    },
+    {
+      "draw": 115,
+      "physical_key": "3d62eaa9e94adc1124fcda8d4dd1ac0e4e7d982dee432d22b4c40ac8feaf4762",
+      "physical_steps": 149,
+      "reason": "background_offroad;background_collision;background_predicted_impact",
+      "reference_identity": "offroad_repair/development/tail/96/115",
+      "root_id": "0ca57eb2fd7ae80c72b922c5f7f1a2cd5018c1229a265bbde9787b9b30cc8dce",
+      "selected": false
+    },
+    {
+      "draw": 116,
+      "physical_key": "3ce2db41ade87edd898b0482f6596da331887d4bf80ea43cb0482950d8818c72",
+      "physical_steps": 149,
+      "reason": "background_collision;background_predicted_impact",
+      "reference_identity": "offroad_repair/development/tail/96/116",
+      "root_id": "ed4cfc8232825c3b52ebad74b25c55a860210953f5ed940b08e2784e37d340ef",
+      "selected": false
+    },
+    {
+      "draw": 117,
+      "physical_key": "47be39b27fb681322b0525d9731ac4169a2b2b7356274566ca130fee38e7ee2f",
+      "physical_steps": 149,
+      "reason": "block_full",
+      "reference_identity": "offroad_repair/development/tail/96/117",
+      "root_id": "0bb25facf125ea5a327d915e40091ca88e36daa8cd30008fb981e908048820b4",
+      "selected": false
+    },
+    {
+      "draw": 118,
+      "physical_key": "9b2273a108140fabc3ee7312d0f8b104b9d7e97408efd5a7be8aa65aa7fb8eed",
+      "physical_steps": 149,
+      "reason": "background_offroad;background_collision;background_predicted_impact",
+      "reference_identity": "offroad_repair/development/tail/96/118",
+      "root_id": "e1a7a2dee277a3c43fc81837d6ffb2c9c43a19060bdeb77de486eae2a1b7384b",
+      "selected": false
+    },
+    {
+      "draw": 119,
+      "physical_key": "b5a762c550929d1c55ec3114df67c5c8a85e960cd9a119edc6489b6500a40c87",
+      "physical_steps": 149,
+      "reason": "background_offroad",
+      "reference_identity": "offroad_repair/development/tail/96/119",
+      "root_id": "f3ee5d7857401c8b2e72d533dec0a2786396f929f6be568babe6217b9c75d3af",
+      "selected": false
+    },
+    {
+      "draw": 120,
+      "physical_key": "7fc3b01e61263ab516f3ace34fd3c04e414b12f8522bf7aeace6c6a748a78aca",
+      "physical_steps": 149,
+      "reason": "background_offroad;background_collision;background_predicted_impact",
+      "reference_identity": "offroad_repair/development/tail/96/120",
+      "root_id": "12ff939ad863f78485f9b53b5b2e0c192d94f50a70202b99c93f9e6e9c5967c5",
+      "selected": false
+    },
+    {
+      "draw": 121,
+      "physical_key": "34ec7dac755c8dae968f7a88ec8195a6a59a8dc560a1021f6b90e03487247ecb",
+      "physical_steps": 149,
+      "reason": "background_offroad;background_collision;background_predicted_impact",
+      "reference_identity": "offroad_repair/development/tail/96/121",
+      "root_id": "5953878a4f4ea080c14df9b76ed9818b9a70d077320106e5ec208eeb7bf02445",
+      "selected": false
+    },
+    {
+      "draw": 122,
+      "physical_key": "67d34b5ce09ee3aca23325eb2f85582ee270668783ae5d247210272abad2a4be",
+      "physical_steps": 149,
+      "reason": "background_offroad",
+      "reference_identity": "offroad_repair/development/tail/96/122",
+      "root_id": "a327505c9d2fe991ce2536fbf31830066b10e2478fbef341b95ceeda5857ab97",
+      "selected": false
+    },
+    {
+      "draw": 123,
+      "physical_key": "85c7f7dcaee1bfdbdd932e5fde199326be8f5227e0dcada57d5d59f327bab220",
+      "physical_steps": 149,
+      "reason": "background_offroad;background_collision;background_predicted_impact",
+      "reference_identity": "offroad_repair/development/tail/96/123",
+      "root_id": "1d584c519338cbbd1c698e9be1371f78d9ab92512cd5029443274bd371b6252d",
+      "selected": false
+    },
+    {
+      "draw": 124,
+      "physical_key": "84d53561ca168e3916f73951eceb6c4ed008d6257bfa038cf285695a544169ca",
+      "physical_steps": 149,
+      "reason": "block_full",
+      "reference_identity": "offroad_repair/development/tail/96/124",
+      "root_id": "e05f0055e77f4727272f5af0e6669a2ea2d981d60218833179c69008595eb4ac",
+      "selected": false
+    },
+    {
+      "draw": 125,
+      "physical_key": "8776310270c4d1d68bf4d8b631225f0dab755075413837728cedc6dc23c16f98",
+      "physical_steps": 149,
+      "reason": "background_collision;background_predicted_impact",
+      "reference_identity": "offroad_repair/development/tail/96/125",
+      "root_id": "7147d1ce7494b2117ae775219829333c49a1fbbbe6c074061f7def568f7daa79",
+      "selected": false
+    },
+    {
+      "draw": 126,
+      "physical_key": "64172df9a6a6637e5d5efc692762e5b1e853e7ccdbc94332d9edee45d29fe526",
+      "physical_steps": 0,
+      "reason": "initial_projection",
+      "reference_identity": "offroad_repair/development/tail/96/126",
+      "root_id": "45ad55af579cc52108607def40c124d8cf3869d780b492dd7c1e6187e2312ddf",
+      "selected": false
+    },
+    {
+      "draw": 127,
+      "physical_key": "048f227a42436fdbb236fb2626684cb45e21bca53ba484639f2035e773dbcba3",
+      "physical_steps": 149,
+      "reason": "block_full",
+      "reference_identity": "offroad_repair/development/tail/96/127",
+      "root_id": "598007e1410fc2895fd7075abfe92ecac38a9b3c1183e04f7d1dd7a6ba3a6ed3",
+      "selected": false
+    },
+    {
+      "draw": 128,
+      "physical_key": "2a09ba9d1949b31fdece2db188acd8a6b192f8e07effc42125376d9199240096",
+      "physical_steps": 149,
+      "reason": "background_offroad",
+      "reference_identity": "offroad_repair/development/tail/96/128",
+      "root_id": "e9cfe4fbe64f09d569f31e020fbcc934cef221b6cf603b55914a55a639a1285e",
+      "selected": false
+    },
+    {
+      "draw": 129,
+      "physical_key": "f2a4873f74a51536482bfd7ddad934ee5f34881915c2bf7e65b2a9917a2e9682",
+      "physical_steps": 149,
+      "reason": "background_offroad",
+      "reference_identity": "offroad_repair/development/tail/96/129",
+      "root_id": "72d1b3227f782350d71de5852f379ccb0189d0f5001de44b9c60c51ff7226352",
+      "selected": false
+    },
+    {
+      "draw": 130,
+      "physical_key": "d8b3d819efb2b6eaaed715e4a6d8798be0077885eacf388499c47ebd40a7405a",
+      "physical_steps": 149,
+      "reason": "block_full",
+      "reference_identity": "offroad_repair/development/tail/96/130",
+      "root_id": "99095b49ed6c8bc35efe90c59407b380b5dd1b10c0d55a037a45341cdafd1e48",
+      "selected": false
+    },
+    {
+      "draw": 131,
+      "physical_key": "879df0dbc68647bbb6681c89e7cb0e2fce57b6f76f42af17a6a31d945b51c88f",
+      "physical_steps": 149,
+      "reason": "background_offroad;background_collision;background_predicted_impact",
+      "reference_identity": "offroad_repair/development/tail/96/131",
+      "root_id": "4c1f115716b786a1aaa1d53b5f540df32c1ee875059961f6dc650f0d937a793b",
+      "selected": false
+    },
+    {
+      "draw": 132,
+      "physical_key": "d83a038ef6a3f205d424fd392fe0a7626ddb418cad4b00bd84b1412255a110b1",
+      "physical_steps": 149,
+      "reason": "background_offroad;background_collision;background_predicted_impact",
+      "reference_identity": "offroad_repair/development/tail/96/132",
+      "root_id": "403a30fa3245d72387dd8b5b4b1bdc24b5dce6c2354b4127af3be16faccf9e97",
+      "selected": false
+    },
+    {
+      "draw": 133,
+      "physical_key": "570ad47694839a6118c2ab224cdf19aa37afc6f44a1e18fbe5911dc27085a4e8",
+      "physical_steps": 149,
+      "reason": "background_offroad",
+      "reference_identity": "offroad_repair/development/tail/96/133",
+      "root_id": "d7eecca71ae239342934476b219e4b47b53a84085e508b6f96ec006ae1e2c93f",
+      "selected": false
+    },
+    {
+      "draw": 134,
+      "physical_key": "1b9d8a39520e42d25e53d76efda993f15debea24f5e769478a37bd5f2dbc5d2f",
+      "physical_steps": 149,
+      "reason": "block_full",
+      "reference_identity": "offroad_repair/development/tail/96/134",
+      "root_id": "e50001bd05f45ba14efa35165731e58aa09fdc289faa81c88caae791d6378afe",
+      "selected": false
+    },
+    {
+      "draw": 135,
+      "physical_key": "520de1aa81623682b6e0652f663304cb9a25e86672d0518293c3339262a95e46",
+      "physical_steps": 149,
+      "reason": "background_offroad;background_collision;background_predicted_impact",
+      "reference_identity": "offroad_repair/development/tail/96/135",
+      "root_id": "f443bc4256a8a7d43565e626c28a195b9294a02b962b918cfe11e17c647904e3",
+      "selected": false
+    },
+    {
+      "draw": 136,
+      "physical_key": "1d570b495d8c7894aa461a5ccb1f46f0539a5ad30a0afd61ac850e46376d94f3",
+      "physical_steps": 149,
+      "reason": "background_collision;background_predicted_impact",
+      "reference_identity": "offroad_repair/development/tail/96/136",
+      "root_id": "c705be3dbee2ccc1e82a2bfa1577675f2f9c2a545621d800083b9fd7eb69eecf",
+      "selected": false
+    },
+    {
+      "draw": 137,
+      "physical_key": "5e2975dce394904a4a5cbcd0f2de34d84d720a4cf63a68c7b83baaece2ac2517",
+      "physical_steps": 149,
+      "reason": "background_offroad",
+      "reference_identity": "offroad_repair/development/tail/96/137",
+      "root_id": "7d0902ca809aabc63792996d0a0f028d823fc4fa6dda05fb209357e794b77066",
+      "selected": false
+    },
+    {
+      "draw": 138,
+      "physical_key": "aaf2883feef095d3126d63749f061c23dc6cebc5c25028cf77b0a03b743b988c",
+      "physical_steps": 149,
+      "reason": "block_full",
+      "reference_identity": "offroad_repair/development/tail/96/138",
+      "root_id": "75b2d1c083389515a27ae4b4353429110c18d76cea3dec7eb22dfe16145defba",
+      "selected": false
+    },
+    {
+      "draw": 139,
+      "physical_key": "29098ccfc6fd345112916fa3c14fa4296bcb82cf2c08974a405c71635933aba2",
+      "physical_steps": 149,
+      "reason": "background_offroad;background_collision;background_predicted_impact",
+      "reference_identity": "offroad_repair/development/tail/96/139",
+      "root_id": "f5b3227c7968c11babffed751c4219400f2a4bed16edb20d3139b5b8d2f1c21f",
+      "selected": false
+    },
+    {
+      "draw": 140,
+      "physical_key": "ec64209534b69888cb3276e9d612066479544bb008be5901344f83ade18d93f5",
+      "physical_steps": 149,
+      "reason": "background_offroad",
+      "reference_identity": "offroad_repair/development/tail/96/140",
+      "root_id": "a3ddc5c2bcf7ca860807de7b08e77435b72433bc4730479a9778b2434f3b30cd",
+      "selected": false
+    },
+    {
+      "draw": 141,
+      "physical_key": "27b26f6e434086c52b30c6afc4266b799b06201ec53800265edfbafb0132cec4",
+      "physical_steps": 149,
+      "reason": "background_offroad;background_collision;background_predicted_impact",
+      "reference_identity": "offroad_repair/development/tail/96/141",
+      "root_id": "3f4980e0f24c3da0c618fe4e5537a307cd973f0715886e713ff24cbc5a3e5eaf",
+      "selected": false
+    },
+    {
+      "draw": 142,
+      "physical_key": "3c7b1673b43587773339efcd2a7852a8df3fcc067659fc1f567924493ff4b3e4",
+      "physical_steps": 149,
+      "reason": "block_full",
+      "reference_identity": "offroad_repair/development/tail/96/142",
+      "root_id": "21b7fd4e4f06f420c2032c985af346bb9278eb9ba0a26c4899d8dc6ea37a1af5",
+      "selected": false
+    },
+    {
+      "draw": 143,
+      "physical_key": "bf51c8674b171a03e28544f7c5d00312db9ab2e03f7a19c79d58a622c09ebb0f",
+      "physical_steps": 149,
+      "reason": "ego_first_window_no_feasible_probe;background_collision;background_predicted_impact",
+      "reference_identity": "offroad_repair/development/tail/96/143",
+      "root_id": "1b739bba408cc86316f566ba52d8a5a8201fca7a0f6947de6877e20b111ef34e",
+      "selected": false
+    }
+  ],
+  "cases": [
+    {
+      "exogenous_reference_id": "offroad_repair/development/tail/96/1",
+      "instance_id": "8cdb3bc5f831070bc7fda7084a2f8ff5a8930dcea746d4337d65c411e0ef1a39",
+      "path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_round/policy_repair/offroad_repair/development/scenes/tail/8cdb3bc5f831070bc7fda7084a2f8ff5a8930dcea746d4337d65c411e0ef1a39.npz",
+      "physical_key": "59b8347934f3a1a1571449ba828d987725244a08e6bc34de448dcb5dfe250055",
+      "reference_identity": "offroad_repair/development/tail/96/1",
+      "root_id": "8cdb3bc5f831070bc7fda7084a2f8ff5a8930dcea746d4337d65c411e0ef1a39",
+      "sha256": "e31088fa9bdb7dbaa4b9d46ce8fdabef01abc74a36387d82db86865d0c0e87e3",
+      "source": "tail"
+    },
+    {
+      "exogenous_reference_id": "offroad_repair/development/tail/96/4",
+      "instance_id": "39fcedab967bcb939b97ca530e548c0b06888e9621f69b1d6a0b3aeebb5e4bbb",
+      "path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_round/policy_repair/offroad_repair/development/scenes/tail/39fcedab967bcb939b97ca530e548c0b06888e9621f69b1d6a0b3aeebb5e4bbb.npz",
+      "physical_key": "60f87dd3174e192d07506b7e7e7427861b4b47dfdeab8b0548fc64b6b4a3948c",
+      "reference_identity": "offroad_repair/development/tail/96/4",
+      "root_id": "39fcedab967bcb939b97ca530e548c0b06888e9621f69b1d6a0b3aeebb5e4bbb",
+      "sha256": "a8e07f0c66761b8e19545055d4b8574bc4a8c30dcf148f9934fd3b3d38b7f301",
+      "source": "tail"
+    },
+    {
+      "exogenous_reference_id": "offroad_repair/development/tail/96/5",
+      "instance_id": "1ea0e3ce8d1d2afc88bb6cbb0b3a60ca6c00c84c430610cc6579bd34f978d945",
+      "path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_round/policy_repair/offroad_repair/development/scenes/tail/1ea0e3ce8d1d2afc88bb6cbb0b3a60ca6c00c84c430610cc6579bd34f978d945.npz",
+      "physical_key": "a2d94bca261601bafedf5a5e8635d7443b20859e07d570bd2ee1df956cc873f9",
+      "reference_identity": "offroad_repair/development/tail/96/5",
+      "root_id": "1ea0e3ce8d1d2afc88bb6cbb0b3a60ca6c00c84c430610cc6579bd34f978d945",
+      "sha256": "76c46357c591908ab4fe24072939041beb19a13d18efe8fc00c6be67211adf76",
+      "source": "tail"
+    },
+    {
+      "exogenous_reference_id": "offroad_repair/development/tail/96/14",
+      "instance_id": "4a89ddf651ae54d93cd9b11e0f60ae64ebdf70a8cd16f9d23efb83a2ee752679",
+      "path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_round/policy_repair/offroad_repair/development/scenes/tail/4a89ddf651ae54d93cd9b11e0f60ae64ebdf70a8cd16f9d23efb83a2ee752679.npz",
+      "physical_key": "9c365a16bdbe0cf4620df60f26b8bdc43c62eda6abbb867a4022927479c416f5",
+      "reference_identity": "offroad_repair/development/tail/96/14",
+      "root_id": "4a89ddf651ae54d93cd9b11e0f60ae64ebdf70a8cd16f9d23efb83a2ee752679",
+      "sha256": "f1ae6fe24a608def7341ccec075798281ded67063ad6c8d92fe51e4a51c35f9f",
+      "source": "tail"
+    },
+    {
+      "exogenous_reference_id": "offroad_repair/development/tail/96/15",
+      "instance_id": "15725908e4c331f16a4ff405c9a2c3a5ba37c2f7cb1dc06a80038170668380e0",
+      "path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_round/policy_repair/offroad_repair/development/scenes/tail/15725908e4c331f16a4ff405c9a2c3a5ba37c2f7cb1dc06a80038170668380e0.npz",
+      "physical_key": "85ec1e6181336c4a79dfd2091ceded10ec570ad20a9f93736d6f5b38482a4cdd",
+      "reference_identity": "offroad_repair/development/tail/96/15",
+      "root_id": "15725908e4c331f16a4ff405c9a2c3a5ba37c2f7cb1dc06a80038170668380e0",
+      "sha256": "9695c704b414ed04c037153a2ac5096efb60996d8e0c6cdb38fdf4fd095de321",
+      "source": "tail"
+    },
+    {
+      "exogenous_reference_id": "offroad_repair/development/tail/96/25",
+      "instance_id": "2137bd6059dfa0feb13ce191472e36689bd2a69627940e80fc8591c408a7c40f",
+      "path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_round/policy_repair/offroad_repair/development/scenes/tail/2137bd6059dfa0feb13ce191472e36689bd2a69627940e80fc8591c408a7c40f.npz",
+      "physical_key": "a2427e244ba7e600ed0f6a61da7d64227b21d2b2c0bcde9408c168dfe4f7424b",
+      "reference_identity": "offroad_repair/development/tail/96/25",
+      "root_id": "2137bd6059dfa0feb13ce191472e36689bd2a69627940e80fc8591c408a7c40f",
+      "sha256": "90e4e4a595b26a2ac736b710cae31c2f17a3c6335dc1f2a7b859eed22a28fd90",
+      "source": "tail"
+    },
+    {
+      "exogenous_reference_id": "offroad_repair/development/tail/96/29",
+      "instance_id": "1937d5f622d6682d55b373435cfeb90c71f5f8ba4ef95c30c7eab1fc46599c8f",
+      "path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_round/policy_repair/offroad_repair/development/scenes/tail/1937d5f622d6682d55b373435cfeb90c71f5f8ba4ef95c30c7eab1fc46599c8f.npz",
+      "physical_key": "ff4497fc737d80a41d649001aad0c0d4f3185aa3ba597c910e3d61abf40632d3",
+      "reference_identity": "offroad_repair/development/tail/96/29",
+      "root_id": "1937d5f622d6682d55b373435cfeb90c71f5f8ba4ef95c30c7eab1fc46599c8f",
+      "sha256": "55cdc14ad6f5e28f9fa20af0002647368c64cee23aa3ee6c1c8f688fcbcf1bc4",
+      "source": "tail"
+    },
+    {
+      "exogenous_reference_id": "offroad_repair/development/tail/96/35",
+      "instance_id": "28a5fbceeaa884f3680625d8ed37a52bfa7355cec6d10f6c7dab2796fc96e258",
+      "path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_round/policy_repair/offroad_repair/development/scenes/tail/28a5fbceeaa884f3680625d8ed37a52bfa7355cec6d10f6c7dab2796fc96e258.npz",
+      "physical_key": "535fa391cf344dec2bd0ef862b9427f3ebe6d5877edef0ada94d90dde2c47d95",
+      "reference_identity": "offroad_repair/development/tail/96/35",
+      "root_id": "28a5fbceeaa884f3680625d8ed37a52bfa7355cec6d10f6c7dab2796fc96e258",
+      "sha256": "11a5dc88e7ca5dc500220e72dcc4d4dc1650a5ac22f97459ef745bf21725b8df",
+      "source": "tail"
+    },
+    {
+      "exogenous_reference_id": "offroad_repair/development/tail/96/49",
+      "instance_id": "ad7748c6a143000e276972d890a03b35f98cd58c93dc83fda0a4021aa86e8f4b",
+      "path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_round/policy_repair/offroad_repair/development/scenes/tail/ad7748c6a143000e276972d890a03b35f98cd58c93dc83fda0a4021aa86e8f4b.npz",
+      "physical_key": "6ec51f6ed4eabfdf49817641eafa93a047ecbfae4e783d966c028b0cc72d72ee",
+      "reference_identity": "offroad_repair/development/tail/96/49",
+      "root_id": "ad7748c6a143000e276972d890a03b35f98cd58c93dc83fda0a4021aa86e8f4b",
+      "sha256": "629d77abe6423b3fe8e4f4c3fee1f7bb4e45e6aafe5103d24b29cad734549b7d",
+      "source": "tail"
+    },
+    {
+      "exogenous_reference_id": "offroad_repair/development/tail/96/50",
+      "instance_id": "22efcf0b600b5f8540ae704d6e8e07ad5bc7fcb9bbc2db3d11ee903bd2c12b3f",
+      "path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_round/policy_repair/offroad_repair/development/scenes/tail/22efcf0b600b5f8540ae704d6e8e07ad5bc7fcb9bbc2db3d11ee903bd2c12b3f.npz",
+      "physical_key": "19eee507d507ecc2a8ac324bbba92696a3c3f99c9d900526315837c7de841676",
+      "reference_identity": "offroad_repair/development/tail/96/50",
+      "root_id": "22efcf0b600b5f8540ae704d6e8e07ad5bc7fcb9bbc2db3d11ee903bd2c12b3f",
+      "sha256": "79ac819d0b7ad01b05b5327e1b9aa908fc46b0bfa27c966deba39fdb64b88eca",
+      "source": "tail"
+    },
+    {
+      "exogenous_reference_id": "offroad_repair/development/tail/96/51",
+      "instance_id": "c3af0a4030c7d40939f3d121402dd6e62fb6286fb3e1cafb001926194a695924",
+      "path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_round/policy_repair/offroad_repair/development/scenes/tail/c3af0a4030c7d40939f3d121402dd6e62fb6286fb3e1cafb001926194a695924.npz",
+      "physical_key": "318c1ff82ad8522294c5f3fe6748c1024523b90d7123c762a2cac592bc739551",
+      "reference_identity": "offroad_repair/development/tail/96/51",
+      "root_id": "c3af0a4030c7d40939f3d121402dd6e62fb6286fb3e1cafb001926194a695924",
+      "sha256": "efdfcc7b608ad6ed84a11191a43ae2ac9f24042a48738ab0138c64f3013251a8",
+      "source": "tail"
+    },
+    {
+      "exogenous_reference_id": "offroad_repair/development/tail/96/52",
+      "instance_id": "4daa4e424aaf5e07de49bc97fd028d07a27960342ccca8277884eb20415dc03a",
+      "path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_round/policy_repair/offroad_repair/development/scenes/tail/4daa4e424aaf5e07de49bc97fd028d07a27960342ccca8277884eb20415dc03a.npz",
+      "physical_key": "3cafb7ccc6c03367bb80859ccc4f801a9387a4c7f28ebd585c81833495eebf73",
+      "reference_identity": "offroad_repair/development/tail/96/52",
+      "root_id": "4daa4e424aaf5e07de49bc97fd028d07a27960342ccca8277884eb20415dc03a",
+      "sha256": "f1b7bbfc0c5ffff1d04557173ce2e25229be0df23c1a8c7ab8cf2500992312e4",
+      "source": "tail"
+    },
+    {
+      "exogenous_reference_id": "offroad_repair/development/tail/96/54",
+      "instance_id": "fffaa781b50e4de776ac83fa8a0c478fdc4d39cb6659bf7a97417ae27544a03f",
+      "path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_round/policy_repair/offroad_repair/development/scenes/tail/fffaa781b50e4de776ac83fa8a0c478fdc4d39cb6659bf7a97417ae27544a03f.npz",
+      "physical_key": "c05aa1465242f0cfe30c5fd74ac66f355600e356da4db8cf567e48c287362851",
+      "reference_identity": "offroad_repair/development/tail/96/54",
+      "root_id": "fffaa781b50e4de776ac83fa8a0c478fdc4d39cb6659bf7a97417ae27544a03f",
+      "sha256": "5d40d3c21ca4e446a9b3b633c8a5763477d6c2c4e5ea246e012de43a56b6ca9a",
+      "source": "tail"
+    },
+    {
+      "exogenous_reference_id": "offroad_repair/development/tail/96/58",
+      "instance_id": "a0ca1931370b4c1735717c5ddefb0bbe4ddb8dba39c1a5a0c3124900a77ffcc8",
+      "path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_round/policy_repair/offroad_repair/development/scenes/tail/a0ca1931370b4c1735717c5ddefb0bbe4ddb8dba39c1a5a0c3124900a77ffcc8.npz",
+      "physical_key": "ad552234c2a93323b4d6ad97988e3c58a1854f5a25398393c63a5a0a15e19cf6",
+      "reference_identity": "offroad_repair/development/tail/96/58",
+      "root_id": "a0ca1931370b4c1735717c5ddefb0bbe4ddb8dba39c1a5a0c3124900a77ffcc8",
+      "sha256": "638caf9c32409de1de22334c16ab34791e66c084339ce5c31ec74f0e21fc90ca",
+      "source": "tail"
+    },
+    {
+      "exogenous_reference_id": "offroad_repair/development/tail/96/69",
+      "instance_id": "a8721f3db96bb4100b0ba55de126aa6e49118cc904ded28f2647b71ae5b0221e",
+      "path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_round/policy_repair/offroad_repair/development/scenes/tail/a8721f3db96bb4100b0ba55de126aa6e49118cc904ded28f2647b71ae5b0221e.npz",
+      "physical_key": "6c5949357375a693ff0324e8abe805f90a1947edc78de91e18ff00850a9d4e15",
+      "reference_identity": "offroad_repair/development/tail/96/69",
+      "root_id": "a8721f3db96bb4100b0ba55de126aa6e49118cc904ded28f2647b71ae5b0221e",
+      "sha256": "9bffaae8ee7c983d48da43b7f487c2f7c6e69b6598b3978c8be35a9d66446f39",
+      "source": "tail"
+    },
+    {
+      "exogenous_reference_id": "offroad_repair/development/tail/96/78",
+      "instance_id": "bc6f0720fa7ef0ba265def515ef6c8882a30ddc33024cf78f9d8569aea1fb9cb",
+      "path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_round/policy_repair/offroad_repair/development/scenes/tail/bc6f0720fa7ef0ba265def515ef6c8882a30ddc33024cf78f9d8569aea1fb9cb.npz",
+      "physical_key": "9de0abd6ba021d010eff8edecd9c38c2fc56ed39af2e58357ffee07bd0f2b4d5",
+      "reference_identity": "offroad_repair/development/tail/96/78",
+      "root_id": "bc6f0720fa7ef0ba265def515ef6c8882a30ddc33024cf78f9d8569aea1fb9cb",
+      "sha256": "cac0ba5b259b8fb72d97a200730b26396f33da418042550f1cb40f76b57d2a2e",
+      "source": "tail"
+    },
+    {
+      "exogenous_reference_id": "offroad_repair/development/tail/96/86",
+      "instance_id": "adc2f6250a28780256d47402ebebaf73e941050ad088afd7033abf9685c739f8",
+      "path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_round/policy_repair/offroad_repair/development/scenes/tail/adc2f6250a28780256d47402ebebaf73e941050ad088afd7033abf9685c739f8.npz",
+      "physical_key": "55c18bee56648fd5c52aaf004278a2f41b9cb47a5e15503f179e6739da1754c0",
+      "reference_identity": "offroad_repair/development/tail/96/86",
+      "root_id": "adc2f6250a28780256d47402ebebaf73e941050ad088afd7033abf9685c739f8",
+      "sha256": "598f73759bf6e61bbbd5adc236c1e1711523fd9006497126f9ce9df67f51bf3b",
+      "source": "tail"
+    },
+    {
+      "exogenous_reference_id": "offroad_repair/development/tail/96/87",
+      "instance_id": "3cdc598e98aacf60931f889fe36e1ee65e268df8a6a896988c61915d54f42f50",
+      "path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_round/policy_repair/offroad_repair/development/scenes/tail/3cdc598e98aacf60931f889fe36e1ee65e268df8a6a896988c61915d54f42f50.npz",
+      "physical_key": "ade2b08e30c88c98e45063a5f103d8d87c01ec492de2291847e047008d5c7d87",
+      "reference_identity": "offroad_repair/development/tail/96/87",
+      "root_id": "3cdc598e98aacf60931f889fe36e1ee65e268df8a6a896988c61915d54f42f50",
+      "sha256": "964c92660ef7a9ee45c50a76fd7e2da56bdff47d2274d4cf733d6775a3c78dab",
+      "source": "tail"
+    },
+    {
+      "exogenous_reference_id": "offroad_repair/development/tail/96/89",
+      "instance_id": "f9816101e8fd5cf5c19d359d1b936d1353f77b4fc0a61ac7037a55b36a181a1a",
+      "path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_round/policy_repair/offroad_repair/development/scenes/tail/f9816101e8fd5cf5c19d359d1b936d1353f77b4fc0a61ac7037a55b36a181a1a.npz",
+      "physical_key": "a144fa5ac6246969a89e871b0e1bfb88b819a32e1a049e843d07c1b5ef199b97",
+      "reference_identity": "offroad_repair/development/tail/96/89",
+      "root_id": "f9816101e8fd5cf5c19d359d1b936d1353f77b4fc0a61ac7037a55b36a181a1a",
+      "sha256": "7b6cdb4d2c11785e4f5d8572cd273eaf38a17837261bc3861ecb993ac4660bfa",
+      "source": "tail"
+    },
+    {
+      "exogenous_reference_id": "offroad_repair/development/tail/96/91",
+      "instance_id": "c6783b02a9377ba53a12d128b9515b3bcf7df9cd61481453d9a1a21517823293",
+      "path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_round/policy_repair/offroad_repair/development/scenes/tail/c6783b02a9377ba53a12d128b9515b3bcf7df9cd61481453d9a1a21517823293.npz",
+      "physical_key": "89cefd7fccd5dfc7403926d6bd055e679103864b67abbb890a679b9690692d29",
+      "reference_identity": "offroad_repair/development/tail/96/91",
+      "root_id": "c6783b02a9377ba53a12d128b9515b3bcf7df9cd61481453d9a1a21517823293",
+      "sha256": "105b360774801b7907514f7ea5477c5e3124d62f922d5d976457facba8482494",
+      "source": "tail"
+    },
+    {
+      "exogenous_reference_id": "offroad_repair/development/tail/96/95",
+      "instance_id": "5564059721946e33f7bdf5a970bb32a581cb5fd068612a8be33c2d6a26f65149",
+      "path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_round/policy_repair/offroad_repair/development/scenes/tail/5564059721946e33f7bdf5a970bb32a581cb5fd068612a8be33c2d6a26f65149.npz",
+      "physical_key": "be8dee04264fc1ad0630ccbf7f53dbf0ea2a2b9f5e1b371d0ba29b7da2d3db20",
+      "reference_identity": "offroad_repair/development/tail/96/95",
+      "root_id": "5564059721946e33f7bdf5a970bb32a581cb5fd068612a8be33c2d6a26f65149",
+      "sha256": "b26a93a0d260fe86bb6bc31cc15a4914ec2e917cda3aa9dd4fc7b569b0a88c64",
+      "source": "tail"
+    },
+    {
+      "exogenous_reference_id": "offroad_repair/development/tail/96/96",
+      "instance_id": "5cf74541214a5f60dcd88d8da4be90ea0287df4633873f6cceb71741af802cb1",
+      "path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_round/policy_repair/offroad_repair/development/scenes/tail/5cf74541214a5f60dcd88d8da4be90ea0287df4633873f6cceb71741af802cb1.npz",
+      "physical_key": "7cc9ada8ef00b6e426c9b19a96eae84333d783b42c97e47a0e6796a6017cfe6d",
+      "reference_identity": "offroad_repair/development/tail/96/96",
+      "root_id": "5cf74541214a5f60dcd88d8da4be90ea0287df4633873f6cceb71741af802cb1",
+      "sha256": "9e002f5ba32b5cbb1965e392e6019f85613a37441e4f8ed149ec5a41c9f3feb7",
+      "source": "tail"
+    },
+    {
+      "exogenous_reference_id": "offroad_repair/development/tail/96/99",
+      "instance_id": "cd1d424d601ec533c04e5cc58815b2308faf857a21926eee1043f77552a7e78e",
+      "path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_round/policy_repair/offroad_repair/development/scenes/tail/cd1d424d601ec533c04e5cc58815b2308faf857a21926eee1043f77552a7e78e.npz",
+      "physical_key": "913d57ae3b1c551ea4f5cfde8e59c3de72a26b2287908b9ff5ca5969645c3685",
+      "reference_identity": "offroad_repair/development/tail/96/99",
+      "root_id": "cd1d424d601ec533c04e5cc58815b2308faf857a21926eee1043f77552a7e78e",
+      "sha256": "602e64b8d30c9ac5f8c56ddb03f8b913f629f4a202a4d316b66b8a5a6f8c29f2",
+      "source": "tail"
+    },
+    {
+      "exogenous_reference_id": "offroad_repair/development/tail/96/105",
+      "instance_id": "88bad99328716d173516371a6ab09d2a704c07e4c9144dcdbf0dd0e0175c73d7",
+      "path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_round/policy_repair/offroad_repair/development/scenes/tail/88bad99328716d173516371a6ab09d2a704c07e4c9144dcdbf0dd0e0175c73d7.npz",
+      "physical_key": "a390f7107e929af04284e48d1968f3c1f3aef79418eab1193a99842e92777203",
+      "reference_identity": "offroad_repair/development/tail/96/105",
+      "root_id": "88bad99328716d173516371a6ab09d2a704c07e4c9144dcdbf0dd0e0175c73d7",
+      "sha256": "53aad7a16c589db488fbf7601de20cc7e0d977bf13b1919235ce332eca5ccfc6",
+      "source": "tail"
+    }
+  ],
+  "seed": 4134061347
+}

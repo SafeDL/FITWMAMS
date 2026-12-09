@@ -1,0 +1,1336 @@
+{
+  "all_required_implementation_checks_pass": true,
+  "frozen_assets": {
+    "assets": 10,
+    "evaluation_inputs": 26,
+    "unchanged": true
+  },
+  "dependencies_match_lock": true,
+  "replay_scene_rollouts": 146,
+  "replay_checks": [
+    {
+      "scope": "new_short",
+      "file": "short_replays/0/runs/history_full/log/20261015/lane_04_655_15803.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "new_short",
+      "file": "short_replays/0/runs/history_full/log/20261015/lane_04_692_16572.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "new_short",
+      "file": "short_replays/0/runs/history_full/log/20261015/lane_04_763_18199.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "new_short",
+      "file": "short_replays/0/runs/history_full/log/20261015/lane_04_812_19080.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "new_short",
+      "file": "short_replays/0/runs/history_full/log/20261015/lane_04_93_2282.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "new_short",
+      "file": "short_replays/0/runs/history_full/log/20261015/lane_08_1298_21650.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "new_short",
+      "file": "short_replays/0/runs/history_full/log/20261015/lane_08_366_6277.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "new_short",
+      "file": "short_replays/0/runs/history_full/log/20261015/lane_08_38_313.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "new_short",
+      "file": "short_replays/0/runs/history_full/diffusion/20261015/lane_04_655_15803.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "new_short",
+      "file": "short_replays/0/runs/history_full/diffusion/20261015/lane_04_692_16572.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "new_short",
+      "file": "short_replays/0/runs/history_full/diffusion/20261015/lane_04_763_18199.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "new_short",
+      "file": "short_replays/0/runs/history_full/diffusion/20261015/lane_04_812_19080.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "new_short",
+      "file": "short_replays/0/runs/history_full/diffusion/20261015/lane_04_93_2282.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "new_short",
+      "file": "short_replays/0/runs/history_full/diffusion/20261015/lane_08_1298_21650.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "new_short",
+      "file": "short_replays/0/runs/history_full/diffusion/20261015/lane_08_366_6277.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "new_short",
+      "file": "short_replays/0/runs/history_full/diffusion/20261015/lane_08_38_313.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "new_short",
+      "file": "short_replays/0/runs/history_autonomous/log/20261015/lane_04_655_15803.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "new_short",
+      "file": "short_replays/0/runs/history_autonomous/log/20261015/lane_04_692_16572.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "new_short",
+      "file": "short_replays/0/runs/history_autonomous/log/20261015/lane_04_763_18199.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "new_short",
+      "file": "short_replays/0/runs/history_autonomous/log/20261015/lane_04_812_19080.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "new_short",
+      "file": "short_replays/0/runs/history_autonomous/log/20261015/lane_04_93_2282.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "new_short",
+      "file": "short_replays/0/runs/history_autonomous/log/20261015/lane_08_1298_21650.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "new_short",
+      "file": "short_replays/0/runs/history_autonomous/log/20261015/lane_08_366_6277.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "new_short",
+      "file": "short_replays/0/runs/history_autonomous/log/20261015/lane_08_38_313.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "new_short",
+      "file": "short_replays/0/runs/history_autonomous/diffusion/20261015/lane_04_655_15803.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "new_short",
+      "file": "short_replays/0/runs/history_autonomous/diffusion/20261015/lane_04_692_16572.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "new_short",
+      "file": "short_replays/0/runs/history_autonomous/diffusion/20261015/lane_04_763_18199.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "new_short",
+      "file": "short_replays/0/runs/history_autonomous/diffusion/20261015/lane_04_812_19080.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "new_short",
+      "file": "short_replays/0/runs/history_autonomous/diffusion/20261015/lane_04_93_2282.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "new_short",
+      "file": "short_replays/0/runs/history_autonomous/diffusion/20261015/lane_08_1298_21650.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "new_short",
+      "file": "short_replays/0/runs/history_autonomous/diffusion/20261015/lane_08_366_6277.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "new_short",
+      "file": "short_replays/0/runs/history_autonomous/diffusion/20261015/lane_08_38_313.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "new_long",
+      "file": "long_replays/0/runs/history_full/20261015/lane_04_692_16572.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "new_long",
+      "file": "long_replays/0/runs/history_full/20261015/lane_04_763_18199.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "new_long",
+      "file": "long_replays/0/runs/history_full/20261015/lane_10_27_359.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "new_long",
+      "file": "long_replays/0/runs/history_full/20261015/lane_17_606_14059.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "new_long",
+      "file": "long_replays/0/runs/history_autonomous/20261015/lane_04_692_16572.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "new_long",
+      "file": "long_replays/0/runs/history_autonomous/20261015/lane_04_763_18199.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "new_long",
+      "file": "long_replays/0/runs/history_autonomous/20261015/lane_10_27_359.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "new_long",
+      "file": "long_replays/0/runs/history_autonomous/20261015/lane_17_606_14059.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "new_long",
+      "file": "long_replays/1/runs/history_full/20261015/lane_11_1443_12578.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "new_long",
+      "file": "long_replays/1/runs/history_autonomous/20261015/lane_11_1443_12578.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "legacy_factual",
+      "file": "legacy_replays/factual/runs/tracker/20261015/lane_04_1002_23613.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "legacy_factual",
+      "file": "legacy_replays/factual/runs/tracker/20261015/lane_04_1020_24055.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "legacy_factual",
+      "file": "legacy_replays/factual/runs/tracker/20261015/lane_04_1101_26115.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "legacy_factual",
+      "file": "legacy_replays/factual/runs/tracker/20261015/lane_04_1108_26255.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "legacy_factual",
+      "file": "legacy_replays/factual/runs/frozen_full/20261015/lane_04_1002_23613.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "legacy_factual",
+      "file": "legacy_replays/factual/runs/frozen_full/20261015/lane_04_1020_24055.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "legacy_factual",
+      "file": "legacy_replays/factual/runs/frozen_full/20261015/lane_04_1101_26115.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "legacy_factual",
+      "file": "legacy_replays/factual/runs/frozen_full/20261015/lane_04_1108_26255.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "legacy_factual",
+      "file": "legacy_replays/factual/runs/history_full/20261015/lane_04_1002_23613.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "legacy_factual",
+      "file": "legacy_replays/factual/runs/history_full/20261015/lane_04_1020_24055.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "legacy_factual",
+      "file": "legacy_replays/factual/runs/history_full/20261015/lane_04_1101_26115.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "legacy_factual",
+      "file": "legacy_replays/factual/runs/history_full/20261015/lane_04_1108_26255.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "legacy_factual",
+      "file": "legacy_replays/factual/runs/frozen_autonomous/20261015/lane_04_1002_23613.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "legacy_factual",
+      "file": "legacy_replays/factual/runs/frozen_autonomous/20261015/lane_04_1020_24055.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "legacy_factual",
+      "file": "legacy_replays/factual/runs/frozen_autonomous/20261015/lane_04_1101_26115.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "legacy_factual",
+      "file": "legacy_replays/factual/runs/frozen_autonomous/20261015/lane_04_1108_26255.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "legacy_factual",
+      "file": "legacy_replays/factual/runs/history_autonomous/20261015/lane_04_1002_23613.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "legacy_factual",
+      "file": "legacy_replays/factual/runs/history_autonomous/20261015/lane_04_1020_24055.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "legacy_factual",
+      "file": "legacy_replays/factual/runs/history_autonomous/20261015/lane_04_1101_26115.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "legacy_factual",
+      "file": "legacy_replays/factual/runs/history_autonomous/20261015/lane_04_1108_26255.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "legacy_interventions",
+      "file": "legacy_replays/interventions/runs/tracker/20261015/nat_04_000417_009582_actor_2_braking_existing.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "legacy_interventions",
+      "file": "legacy_replays/interventions/runs/tracker/20261015/nat_04_000058_001259_actor_6_cut_in_existing.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "legacy_interventions",
+      "file": "legacy_replays/interventions/runs/tracker/20261015/nat_08_000113_001489_actor_2_braking_existing.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "legacy_interventions",
+      "file": "legacy_replays/interventions/runs/tracker/20261015/nat_10_000239_003993_actor_2_braking_existing.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "legacy_interventions",
+      "file": "legacy_replays/interventions/runs/frozen_full/20261015/nat_04_000417_009582_actor_2_braking_existing.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "legacy_interventions",
+      "file": "legacy_replays/interventions/runs/frozen_full/20261015/nat_04_000058_001259_actor_6_cut_in_existing.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "legacy_interventions",
+      "file": "legacy_replays/interventions/runs/frozen_full/20261015/nat_08_000113_001489_actor_2_braking_existing.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "legacy_interventions",
+      "file": "legacy_replays/interventions/runs/frozen_full/20261015/nat_10_000239_003993_actor_2_braking_existing.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "legacy_interventions",
+      "file": "legacy_replays/interventions/runs/history_full/20261015/nat_04_000417_009582_actor_2_braking_existing.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "legacy_interventions",
+      "file": "legacy_replays/interventions/runs/history_full/20261015/nat_04_000058_001259_actor_6_cut_in_existing.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "legacy_interventions",
+      "file": "legacy_replays/interventions/runs/history_full/20261015/nat_08_000113_001489_actor_2_braking_existing.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "legacy_interventions",
+      "file": "legacy_replays/interventions/runs/history_full/20261015/nat_10_000239_003993_actor_2_braking_existing.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "legacy_interventions",
+      "file": "legacy_replays/interventions/runs/frozen_autonomous/20261015/nat_04_000417_009582_actor_2_braking_existing.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "legacy_interventions",
+      "file": "legacy_replays/interventions/runs/frozen_autonomous/20261015/nat_04_000058_001259_actor_6_cut_in_existing.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "legacy_interventions",
+      "file": "legacy_replays/interventions/runs/frozen_autonomous/20261015/nat_08_000113_001489_actor_2_braking_existing.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "legacy_interventions",
+      "file": "legacy_replays/interventions/runs/frozen_autonomous/20261015/nat_10_000239_003993_actor_2_braking_existing.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "legacy_interventions",
+      "file": "legacy_replays/interventions/runs/history_autonomous/20261015/nat_04_000417_009582_actor_2_braking_existing.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "legacy_interventions",
+      "file": "legacy_replays/interventions/runs/history_autonomous/20261015/nat_04_000058_001259_actor_6_cut_in_existing.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "legacy_interventions",
+      "file": "legacy_replays/interventions/runs/history_autonomous/20261015/nat_08_000113_001489_actor_2_braking_existing.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "legacy_interventions",
+      "file": "legacy_replays/interventions/runs/history_autonomous/20261015/nat_10_000239_003993_actor_2_braking_existing.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "nominal_opportunity",
+      "file": "opportunity_replays/runs/tracker/20261015/nat_21_000098_002100_follower_101_corridor_release.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "nominal_opportunity",
+      "file": "opportunity_replays/runs/tracker/20261015/nat_21_000388_008549_follower_389_acceleration.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "nominal_opportunity",
+      "file": "opportunity_replays/runs/tracker/20261015/nat_21_000388_008549_follower_389_corridor_release.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "nominal_opportunity",
+      "file": "opportunity_replays/runs/tracker/20261015/nat_49_000208_002365_follower_212_acceleration.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "nominal_opportunity",
+      "file": "opportunity_replays/runs/frozen_full/20261015/nat_21_000098_002100_follower_101_corridor_release.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "nominal_opportunity",
+      "file": "opportunity_replays/runs/frozen_full/20261015/nat_21_000388_008549_follower_389_acceleration.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "nominal_opportunity",
+      "file": "opportunity_replays/runs/frozen_full/20261015/nat_21_000388_008549_follower_389_corridor_release.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "nominal_opportunity",
+      "file": "opportunity_replays/runs/frozen_full/20261015/nat_49_000208_002365_follower_212_acceleration.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "nominal_opportunity",
+      "file": "opportunity_replays/runs/history_full/20261015/nat_21_000098_002100_follower_101_corridor_release.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "nominal_opportunity",
+      "file": "opportunity_replays/runs/history_full/20261015/nat_21_000388_008549_follower_389_acceleration.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "nominal_opportunity",
+      "file": "opportunity_replays/runs/history_full/20261015/nat_21_000388_008549_follower_389_corridor_release.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "nominal_opportunity",
+      "file": "opportunity_replays/runs/history_full/20261015/nat_49_000208_002365_follower_212_acceleration.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "nominal_opportunity",
+      "file": "opportunity_replays/runs/frozen_autonomous/20261015/nat_21_000098_002100_follower_101_corridor_release.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "nominal_opportunity",
+      "file": "opportunity_replays/runs/frozen_autonomous/20261015/nat_21_000388_008549_follower_389_acceleration.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "nominal_opportunity",
+      "file": "opportunity_replays/runs/frozen_autonomous/20261015/nat_21_000388_008549_follower_389_corridor_release.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "nominal_opportunity",
+      "file": "opportunity_replays/runs/frozen_autonomous/20261015/nat_49_000208_002365_follower_212_acceleration.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "nominal_opportunity",
+      "file": "opportunity_replays/runs/history_autonomous/20261015/nat_21_000098_002100_follower_101_corridor_release.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "nominal_opportunity",
+      "file": "opportunity_replays/runs/history_autonomous/20261015/nat_21_000388_008549_follower_389_acceleration.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "nominal_opportunity",
+      "file": "opportunity_replays/runs/history_autonomous/20261015/nat_21_000388_008549_follower_389_corridor_release.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "nominal_opportunity",
+      "file": "opportunity_replays/runs/history_autonomous/20261015/nat_49_000208_002365_follower_212_acceleration.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "road",
+      "file": "road_replays/frozen/04_1_00.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "road",
+      "file": "road_replays/observed_maneuver_initialization/04_1_00.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "road",
+      "file": "road_replays/frozen/49_2_15.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    },
+    {
+      "scope": "road",
+      "file": "road_replays/observed_maneuver_initialization/49_2_15.npz",
+      "bitwise_equal_on_recorded_fields": true,
+      "mismatched_fields": [],
+      "maximum_absolute_error": 0.0,
+      "legacy_optional_suffixes_time_aligned": []
+    }
+  ],
+  "reference_generation_replay": {
+    "scenes": 27,
+    "maximum_position_error_m": 0.0,
+    "bitwise_equal": true
+  },
+  "handover_records": 120,
+  "handover_maxima": {
+    "position_integration_residual_m": 7.62939453125e-06,
+    "velocity_integration_residual_mps": 2.427081402525128e-06,
+    "acceleration_step_mps2": 0.48000001907348633,
+    "yaw_rate_step_rps": 0.002761746756732464
+  },
+  "unowned_precontact_actor_frames": 889819,
+  "exact_unowned_precontact_actor_frames": 889819,
+  "provenance": {
+    "groups": [
+      {
+        "directory": "common_prefix_target_autonomy_v1/train/opportunities",
+        "code_archive_mismatches": [],
+        "input_mismatches": [],
+        "output_mismatches": [],
+        "completion_manifest_present": true
+      },
+      {
+        "directory": "common_prefix_target_autonomy_v1/val/opportunities",
+        "code_archive_mismatches": [],
+        "input_mismatches": [],
+        "output_mismatches": [],
+        "completion_manifest_present": true
+      },
+      {
+        "directory": "factual_lane_candidate_regression_v1/train",
+        "code_archive_mismatches": [],
+        "input_mismatches": [],
+        "output_mismatches": [],
+        "completion_manifest_present": true
+      },
+      {
+        "directory": "factual_lane_candidate_regression_v1/val",
+        "code_archive_mismatches": [],
+        "input_mismatches": [],
+        "output_mismatches": [],
+        "completion_manifest_present": true
+      },
+      {
+        "directory": "final_history_factual_regression_v1/test",
+        "code_archive_mismatches": [],
+        "input_mismatches": [],
+        "output_mismatches": [],
+        "completion_manifest_present": true
+      },
+      {
+        "directory": "final_history_policy_regression_v1/test/road",
+        "code_archive_mismatches": [],
+        "input_mismatches": [],
+        "output_mismatches": [],
+        "completion_manifest_present": true
+      },
+      {
+        "directory": "final_history_policy_regression_v1/test/road_analysis",
+        "code_archive_mismatches": [],
+        "input_mismatches": [],
+        "output_mismatches": [],
+        "completion_manifest_present": true
+      },
+      {
+        "directory": "final_legacy_condition_regression_v1/test/compatibility",
+        "code_archive_mismatches": [],
+        "input_mismatches": [],
+        "output_mismatches": [],
+        "completion_manifest_present": true
+      },
+      {
+        "directory": "final_legacy_condition_regression_v1/test/factual",
+        "code_archive_mismatches": [],
+        "input_mismatches": [],
+        "output_mismatches": [],
+        "completion_manifest_present": true
+      },
+      {
+        "directory": "final_legacy_condition_regression_v1/test/interventions",
+        "code_archive_mismatches": [],
+        "input_mismatches": [],
+        "output_mismatches": [],
+        "completion_manifest_present": true
+      },
+      {
+        "directory": "final_legacy_condition_regression_v1/test/source",
+        "code_archive_mismatches": [],
+        "input_mismatches": [],
+        "output_mismatches": [],
+        "completion_manifest_present": true
+      },
+      {
+        "directory": "final_response_opportunity_regression_v1/test",
+        "code_archive_mismatches": [],
+        "input_mismatches": [],
+        "output_mismatches": [],
+        "completion_manifest_present": true
+      },
+      {
+        "directory": "final_verification",
+        "code_archive_mismatches": [],
+        "input_mismatches": [],
+        "output_mismatches": [],
+        "completion_manifest_present": false
+      },
+      {
+        "directory": "fixed_braking_cut_in_regression_v1/train/source_cohort",
+        "code_archive_mismatches": [],
+        "input_mismatches": [],
+        "output_mismatches": [],
+        "completion_manifest_present": true
+      },
+      {
+        "directory": "fixed_braking_cut_in_regression_v1/val/execution",
+        "code_archive_mismatches": [],
+        "input_mismatches": [],
+        "output_mismatches": [],
+        "completion_manifest_present": true
+      },
+      {
+        "directory": "fixed_braking_cut_in_regression_v1/val/source_cohort",
+        "code_archive_mismatches": [],
+        "input_mismatches": [],
+        "output_mismatches": [],
+        "completion_manifest_present": true
+      },
+      {
+        "directory": "fixed_intervention_measurement_review_v2/val",
+        "code_archive_mismatches": [],
+        "input_mismatches": [],
+        "output_mismatches": [],
+        "completion_manifest_present": true
+      },
+      {
+        "directory": "frozen_error_support_validation_v1",
+        "code_archive_mismatches": [],
+        "input_mismatches": [],
+        "output_mismatches": [],
+        "completion_manifest_present": true
+      },
+      {
+        "directory": "frozen_train_diagnosis_v1/train/phase-diagnosis",
+        "code_archive_mismatches": [],
+        "input_mismatches": [],
+        "output_mismatches": [],
+        "completion_manifest_present": true
+      },
+      {
+        "directory": "history_and_release_applicability_v1/train/opportunities",
+        "code_archive_mismatches": [],
+        "input_mismatches": [],
+        "output_mismatches": [],
+        "completion_manifest_present": true
+      },
+      {
+        "directory": "history_and_release_applicability_v2/train/opportunities",
+        "code_archive_mismatches": [],
+        "input_mismatches": [],
+        "output_mismatches": [],
+        "completion_manifest_present": true
+      },
+      {
+        "directory": "history_and_release_applicability_v2/val/opportunities",
+        "code_archive_mismatches": [],
+        "input_mismatches": [],
+        "output_mismatches": [],
+        "completion_manifest_present": true
+      },
+      {
+        "directory": "long_logged_maneuver_execution_v1/train",
+        "code_archive_mismatches": [],
+        "input_mismatches": [],
+        "output_mismatches": [],
+        "completion_manifest_present": true
+      },
+      {
+        "directory": "long_logged_maneuver_execution_v2/test",
+        "code_archive_mismatches": [],
+        "input_mismatches": [],
+        "output_mismatches": [],
+        "completion_manifest_present": true
+      },
+      {
+        "directory": "long_logged_maneuver_execution_v2/train",
+        "code_archive_mismatches": [],
+        "input_mismatches": [],
+        "output_mismatches": [],
+        "completion_manifest_present": true
+      },
+      {
+        "directory": "long_logged_maneuver_execution_v2/val",
+        "code_archive_mismatches": [],
+        "input_mismatches": [],
+        "output_mismatches": [],
+        "completion_manifest_present": true
+      },
+      {
+        "directory": "nominal_opportunity_context_review_v2/train",
+        "code_archive_mismatches": [],
+        "input_mismatches": [],
+        "output_mismatches": [],
+        "completion_manifest_present": true
+      },
+      {
+        "directory": "nominal_opportunity_context_review_v2/val",
+        "code_archive_mismatches": [],
+        "input_mismatches": [],
+        "output_mismatches": [],
+        "completion_manifest_present": true
+      },
+      {
+        "directory": "nominal_response_opportunity_v1/test/prescribed_context_qualification_v2",
+        "code_archive_mismatches": [],
+        "input_mismatches": [],
+        "output_mismatches": [],
+        "completion_manifest_present": true
+      },
+      {
+        "directory": "nominal_response_opportunity_v1/train/carriageway_checked_qualification",
+        "code_archive_mismatches": [],
+        "input_mismatches": [],
+        "output_mismatches": [],
+        "completion_manifest_present": true
+      },
+      {
+        "directory": "nominal_response_opportunity_v1/train/exact_script_carriageway_qualification",
+        "code_archive_mismatches": [],
+        "input_mismatches": [],
+        "output_mismatches": [],
+        "completion_manifest_present": true
+      },
+      {
+        "directory": "nominal_response_opportunity_v1/train/full_source_qualification",
+        "code_archive_mismatches": [],
+        "input_mismatches": [],
+        "output_mismatches": [],
+        "completion_manifest_present": true
+      },
+      {
+        "directory": "nominal_response_opportunity_v1/train/prescribed_context_qualification_v2",
+        "code_archive_mismatches": [],
+        "input_mismatches": [],
+        "output_mismatches": [],
+        "completion_manifest_present": true
+      },
+      {
+        "directory": "nominal_response_opportunity_v1/train/source_geometry_pilot",
+        "code_archive_mismatches": [],
+        "input_mismatches": [],
+        "output_mismatches": [],
+        "completion_manifest_present": true
+      },
+      {
+        "directory": "nominal_response_opportunity_v1/val/carriageway_checked_qualification",
+        "code_archive_mismatches": [],
+        "input_mismatches": [],
+        "output_mismatches": [],
+        "completion_manifest_present": true
+      },
+      {
+        "directory": "nominal_response_opportunity_v1/val/exact_script_carriageway_qualification",
+        "code_archive_mismatches": [],
+        "input_mismatches": [],
+        "output_mismatches": [],
+        "completion_manifest_present": true
+      },
+      {
+        "directory": "nominal_response_opportunity_v1/val/full_source_qualification",
+        "code_archive_mismatches": [],
+        "input_mismatches": [],
+        "output_mismatches": [],
+        "completion_manifest_present": true
+      },
+      {
+        "directory": "nominal_response_opportunity_v1/val/prescribed_context_qualification_v2",
+        "code_archive_mismatches": [],
+        "input_mismatches": [],
+        "output_mismatches": [],
+        "completion_manifest_present": true
+      },
+      {
+        "directory": "observed_maneuver_initialization/train/paired_road_development_all_recordings",
+        "code_archive_mismatches": [],
+        "input_mismatches": [],
+        "output_mismatches": [],
+        "completion_manifest_present": true
+      },
+      {
+        "directory": "observed_maneuver_initialization/train/road-pilot",
+        "code_archive_mismatches": [],
+        "input_mismatches": [],
+        "output_mismatches": [],
+        "completion_manifest_present": true
+      },
+      {
+        "directory": "observed_maneuver_initialization/val/paired_road_validation_all_recordings",
+        "code_archive_mismatches": [],
+        "input_mismatches": [],
+        "output_mismatches": [],
+        "completion_manifest_present": true
+      },
+      {
+        "directory": "original_diffusion_maneuver_coverage_train_v1",
+        "code_archive_mismatches": [],
+        "input_mismatches": [],
+        "output_mismatches": [],
+        "completion_manifest_present": true
+      },
+      {
+        "directory": "paired_response_opportunities_v1/train",
+        "code_archive_mismatches": [],
+        "input_mismatches": [],
+        "output_mismatches": [],
+        "completion_manifest_present": true
+      },
+      {
+        "directory": "paired_response_opportunities_v1/val",
+        "code_archive_mismatches": [],
+        "input_mismatches": [],
+        "output_mismatches": [],
+        "completion_manifest_present": true
+      },
+      {
+        "directory": "real_train_maneuver_enrichment_v1/short_evaluation/train",
+        "code_archive_mismatches": [],
+        "input_mismatches": [],
+        "output_mismatches": [],
+        "completion_manifest_present": true
+      },
+      {
+        "directory": "real_train_maneuver_enrichment_v1/short_evaluation/val",
+        "code_archive_mismatches": [],
+        "input_mismatches": [],
+        "output_mismatches": [],
+        "completion_manifest_present": true
+      },
+      {
+        "directory": "real_train_maneuver_enrichment_v1/training",
+        "code_archive_mismatches": [],
+        "input_mismatches": [],
+        "output_mismatches": [],
+        "completion_manifest_present": true
+      },
+      {
+        "directory": "reference_residual_support_diagnosis_v1/train",
+        "code_archive_mismatches": [],
+        "input_mismatches": [],
+        "output_mismatches": [],
+        "completion_manifest_present": true
+      },
+      {
+        "directory": "same_window_reference_diagnosis_v1/test",
+        "code_archive_mismatches": [],
+        "input_mismatches": [],
+        "output_mismatches": [],
+        "completion_manifest_present": true
+      },
+      {
+        "directory": "same_window_reference_diagnosis_v1/train",
+        "code_archive_mismatches": [],
+        "input_mismatches": [],
+        "output_mismatches": [],
+        "completion_manifest_present": true
+      },
+      {
+        "directory": "same_window_reference_diagnosis_v1/val",
+        "code_archive_mismatches": [],
+        "input_mismatches": [],
+        "output_mismatches": [],
+        "completion_manifest_present": true
+      },
+      {
+        "directory": "source_centered_lane_windows_v1/test",
+        "code_archive_mismatches": [],
+        "input_mismatches": [],
+        "output_mismatches": [],
+        "completion_manifest_present": true
+      },
+      {
+        "directory": "source_centered_lane_windows_v1/train",
+        "code_archive_mismatches": [],
+        "input_mismatches": [],
+        "output_mismatches": [],
+        "completion_manifest_present": true
+      },
+      {
+        "directory": "source_centered_lane_windows_v1/val",
+        "code_archive_mismatches": [],
+        "input_mismatches": [],
+        "output_mismatches": [],
+        "completion_manifest_present": true
+      },
+      {
+        "directory": "source_lane_context_audit_v1/train",
+        "code_archive_mismatches": [],
+        "input_mismatches": [],
+        "output_mismatches": [],
+        "completion_manifest_present": true
+      },
+      {
+        "directory": "source_lane_context_audit_v1/val",
+        "code_archive_mismatches": [],
+        "input_mismatches": [],
+        "output_mismatches": [],
+        "completion_manifest_present": true
+      },
+      {
+        "directory": "source_lane_context_audit_v2/test",
+        "code_archive_mismatches": [],
+        "input_mismatches": [],
+        "output_mismatches": [],
+        "completion_manifest_present": true
+      },
+      {
+        "directory": "source_lane_context_audit_v2/train",
+        "code_archive_mismatches": [],
+        "input_mismatches": [],
+        "output_mismatches": [],
+        "completion_manifest_present": true
+      },
+      {
+        "directory": "source_lane_context_audit_v2/val",
+        "code_archive_mismatches": [],
+        "input_mismatches": [],
+        "output_mismatches": [],
+        "completion_manifest_present": true
+      },
+      {
+        "directory": "stage_three_verification",
+        "code_archive_mismatches": [],
+        "input_mismatches": [],
+        "output_mismatches": [],
+        "completion_manifest_present": true
+      },
+      {
+        "directory": "train_diffusion_residual_support_v1",
+        "code_archive_mismatches": [],
+        "input_mismatches": [],
+        "output_mismatches": [],
+        "completion_manifest_present": true
+      },
+      {
+        "directory": "train_supported_reference_sampler_v1/train",
+        "code_archive_mismatches": [],
+        "input_mismatches": [],
+        "output_mismatches": [],
+        "completion_manifest_present": true
+      },
+      {
+        "directory": "train_supported_reference_sampler_v1/val",
+        "code_archive_mismatches": [],
+        "input_mismatches": [],
+        "output_mismatches": [],
+        "completion_manifest_present": true
+      },
+      {
+        "directory": "transient_aware_release_factual_regression_v2/train",
+        "code_archive_mismatches": [],
+        "input_mismatches": [],
+        "output_mismatches": [],
+        "completion_manifest_present": true
+      },
+      {
+        "directory": "transient_aware_release_factual_regression_v2/val",
+        "code_archive_mismatches": [],
+        "input_mismatches": [],
+        "output_mismatches": [],
+        "completion_manifest_present": true
+      }
+    ],
+    "first_stage_file_count": 5037,
+    "first_stage_changed_files": []
+  },
+  "completed_other_source_groups": 64
+}

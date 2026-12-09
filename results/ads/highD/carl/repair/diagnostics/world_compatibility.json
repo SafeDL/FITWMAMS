@@ -1,0 +1,241 @@
+{
+  "config_amendment": "Only sequence cache/schema filesystem locations changed; dynamics/tracking/takeover settings unchanged",
+  "identity_note": "Archive world/source digests preserved; current migration digests recorded separately",
+  "official": {
+    "path": "/home/hp/FITWMAMS/ads/carl/artifacts/official.pth",
+    "sha256": "b3d7c9f687743dd3a9b2377b177ada37dc4ae7c9a563a853c18b3158b8d2954d"
+  },
+  "replay_proofs": [
+    {
+      "all_states_bitwise_equal": true,
+      "ego_controls_bitwise_equal": true,
+      "instance_id": "0875e7a11b7e53beb7e2e5d63f97a5df6bc0184b01f15e41177e291549944260"
+    },
+    {
+      "all_states_bitwise_equal": true,
+      "ego_controls_bitwise_equal": true,
+      "instance_id": "a0321619f3c8762ce2027e11b0c7941de025e15d4f16ccbeb5d1b5212bbe0353"
+    },
+    {
+      "all_states_bitwise_equal": true,
+      "ego_controls_bitwise_equal": true,
+      "instance_id": "8223aada27d543c02ad3407081ad27552991adbc2b2bb65f5493ff728d1238c5"
+    },
+    {
+      "all_states_bitwise_equal": true,
+      "ego_controls_bitwise_equal": true,
+      "instance_id": "723b15450682f81b57fd031e01b0ddeff8510e95590a0ed1439a9c54e4a03734"
+    },
+    {
+      "all_states_bitwise_equal": true,
+      "ego_controls_bitwise_equal": true,
+      "instance_id": "db7a866650360fbded68f8f26d432e705422bc028834be2c44864a1bf804c390"
+    },
+    {
+      "all_states_bitwise_equal": true,
+      "ego_controls_bitwise_equal": true,
+      "instance_id": "53e10b41573183a7c1a27e2017d3ab55b30ad69409f23f733c960b34287295f8"
+    },
+    {
+      "all_states_bitwise_equal": true,
+      "ego_controls_bitwise_equal": true,
+      "instance_id": "faab221deb91bd5cb95b4c0c68c4f9acc30702c066c5a650547d53ffff5c44a5"
+    },
+    {
+      "all_states_bitwise_equal": true,
+      "ego_controls_bitwise_equal": true,
+      "instance_id": "c913c5eeac1a45f967eee7e3dce1afd9bdc94f128b1708853390903d0ae3dbd4"
+    },
+    {
+      "all_states_bitwise_equal": true,
+      "ego_controls_bitwise_equal": true,
+      "instance_id": "085da16fddefcf54dcdf00f254f922865e7c79658c4b77876ceaeb71d575b4f9"
+    },
+    {
+      "all_states_bitwise_equal": true,
+      "ego_controls_bitwise_equal": true,
+      "instance_id": "34e6b20e1f7e6f2752a3842d2d20e03de1bc73962d6f497c982768b433116e5b"
+    },
+    {
+      "all_states_bitwise_equal": true,
+      "ego_controls_bitwise_equal": true,
+      "instance_id": "4f608783023b6c671bf2c96aab3d38712a3f766a0a314540a21c0694d9c71068"
+    },
+    {
+      "all_states_bitwise_equal": true,
+      "ego_controls_bitwise_equal": true,
+      "instance_id": "2d51838be46ad80f3bd758033fb4ff125153edc931d02fc5062f3580b4d99a44"
+    }
+  ],
+  "shared_evaluation_amendment": "Only artifact path/identity validation changed in load_shared_components; fitted parameters unchanged",
+  "sources": {
+    "ads/carl/policy.py": {
+      "archived": {
+        "path": "/home/hp/FITWMAMS/results/ads/search_source_and_carl/search/source_snapshot/ads/carl/policy.py",
+        "sha256": "7f8ace641b8b99f607c58c044b3ff3ac5bb188cfb61eca6dafe84bae8115596d"
+      },
+      "current": {
+        "path": "/home/hp/FITWMAMS/ads/carl/policy.py",
+        "sha256": "7f8ace641b8b99f607c58c044b3ff3ac5bb188cfb61eca6dafe84bae8115596d"
+      },
+      "metadata_amendment": null,
+      "native_tensor_and_execution_logic_equal": true
+    },
+    "ads/carl/witness.py": {
+      "archived": {
+        "path": "/home/hp/FITWMAMS/results/ads/search_source_and_carl/search/source_snapshot/ads/carl/witness.py",
+        "sha256": "96f0a66d2e870305af6a4fbb401ba8a89aa5d9e460e07c1eb0078eb1240e874b"
+      },
+      "current": {
+        "path": "/home/hp/FITWMAMS/ads/carl/witness.py",
+        "sha256": "96f0a66d2e870305af6a4fbb401ba8a89aa5d9e460e07c1eb0078eb1240e874b"
+      },
+      "metadata_amendment": null,
+      "native_tensor_and_execution_logic_equal": true
+    },
+    "ads/common/control.py": {
+      "archived": {
+        "path": "/home/hp/FITWMAMS/results/ads/search_source_and_carl/search/source_snapshot/ads/common/control.py",
+        "sha256": "88eb130ac2d495e3e55a756ad56429bd2ce7c334f8825bb9f3760704e0c5bd82"
+      },
+      "current": {
+        "path": "/home/hp/FITWMAMS/ads/common/control.py",
+        "sha256": "88eb130ac2d495e3e55a756ad56429bd2ce7c334f8825bb9f3760704e0c5bd82"
+      },
+      "metadata_amendment": null,
+      "native_tensor_and_execution_logic_equal": true
+    },
+    "ads/common/environment.py": {
+      "archived": {
+        "path": "/home/hp/FITWMAMS/results/ads/search_source_and_carl/search/source_snapshot/ads/common/environment.py",
+        "sha256": "ba6448fad954de9501825ccb71ad1d59d652052cca914e2800fa598a43a213a3"
+      },
+      "current": {
+        "path": "/home/hp/FITWMAMS/ads/common/environment.py",
+        "sha256": "ba6448fad954de9501825ccb71ad1d59d652052cca914e2800fa598a43a213a3"
+      },
+      "metadata_amendment": null,
+      "native_tensor_and_execution_logic_equal": true
+    },
+    "ads/common/expert.py": {
+      "archived": {
+        "path": "/home/hp/FITWMAMS/results/ads/search_source_and_carl/search/source_snapshot/ads/common/expert.py",
+        "sha256": "1737b9e184d6a84d7294a2cfa24519d64fa6e34c754d91a29366aeb2378a55c5"
+      },
+      "current": {
+        "path": "/home/hp/FITWMAMS/ads/common/expert.py",
+        "sha256": "1737b9e184d6a84d7294a2cfa24519d64fa6e34c754d91a29366aeb2378a55c5"
+      },
+      "metadata_amendment": null,
+      "native_tensor_and_execution_logic_equal": true
+    },
+    "ads/common/observations.py": {
+      "archived": {
+        "path": "/home/hp/FITWMAMS/results/ads/search_source_and_carl/search/source_snapshot/ads/common/observations.py",
+        "sha256": "87cf926e0c0ead8e532e1f9d4f69b8ce2453a75fe42bbb288c946db4f709b571"
+      },
+      "current": {
+        "path": "/home/hp/FITWMAMS/ads/common/observations.py",
+        "sha256": "2fe62c87ca09910768c09f0cabab2d3278cd51139c5674ccac7fdac76484b200"
+      },
+      "metadata_amendment": "Current CausalScene attribute only; actor dictionary arrays unchanged",
+      "native_tensor_and_execution_logic_equal": true
+    },
+    "ads/common/randomness.py": {
+      "archived": {
+        "path": "/home/hp/FITWMAMS/results/ads/search_source_and_carl/search/source_snapshot/ads/common/randomness.py",
+        "sha256": "cc8ba2fe62fa69b7e315ae30e30e96e2061a86b62bed67679ce242e82e25a5f3"
+      },
+      "current": {
+        "path": "/home/hp/FITWMAMS/ads/common/randomness.py",
+        "sha256": "cc8ba2fe62fa69b7e315ae30e30e96e2061a86b62bed67679ce242e82e25a5f3"
+      },
+      "metadata_amendment": null,
+      "native_tensor_and_execution_logic_equal": true
+    },
+    "ads/common/safety.py": {
+      "archived": {
+        "path": "/home/hp/FITWMAMS/results/ads/search_source_and_carl/search/source_snapshot/ads/common/safety.py",
+        "sha256": "a7a4b1afc0c0884875a0232c8f590647d00b3c8100b73baa16aabbe6e29c9ea2"
+      },
+      "current": {
+        "path": "/home/hp/FITWMAMS/ads/common/safety.py",
+        "sha256": "a7a4b1afc0c0884875a0232c8f590647d00b3c8100b73baa16aabbe6e29c9ea2"
+      },
+      "metadata_amendment": null,
+      "native_tensor_and_execution_logic_equal": true
+    },
+    "ads/common/world.py": {
+      "archived": {
+        "path": "/home/hp/FITWMAMS/results/ads/search_source_and_carl/search/source_snapshot/ads/common/world.py",
+        "sha256": "bf5bfe32f480e494e4e9770a8299464f1b51358076ac83e3df37fb9f31620b1c"
+      },
+      "current": {
+        "path": "/home/hp/FITWMAMS/ads/common/world.py",
+        "sha256": "bf5bfe32f480e494e4e9770a8299464f1b51358076ac83e3df37fb9f31620b1c"
+      },
+      "metadata_amendment": null,
+      "native_tensor_and_execution_logic_equal": true
+    },
+    "hierarchical_world_model/src/core/dynamics.py": {
+      "archived": {
+        "path": "/home/hp/FITWMAMS/results/ads/search_source_and_carl/search/source_snapshot/hierarchical_world_model/src/core/dynamics.py",
+        "sha256": "652eb62fd1a31031f9643ea5b4f6a8d40c884bcad48078555beefa73c118a0ec"
+      },
+      "current": {
+        "path": "/home/hp/FITWMAMS/hierarchical_world_model/src/core/dynamics.py",
+        "sha256": "652eb62fd1a31031f9643ea5b4f6a8d40c884bcad48078555beefa73c118a0ec"
+      },
+      "metadata_amendment": null,
+      "native_tensor_and_execution_logic_equal": true
+    },
+    "hierarchical_world_model/src/highway.py": {
+      "archived": {
+        "path": "/home/hp/FITWMAMS/results/ads/search_source_and_carl/search/source_snapshot/hierarchical_world_model/src/highway.py",
+        "sha256": "727707be96e2ba7f4635cd61c1143dbd38bdc7a2f012267899fcb6a401eb6648"
+      },
+      "current": {
+        "path": "/home/hp/FITWMAMS/hierarchical_world_model/src/highway.py",
+        "sha256": "727707be96e2ba7f4635cd61c1143dbd38bdc7a2f012267899fcb6a401eb6648"
+      },
+      "metadata_amendment": null,
+      "native_tensor_and_execution_logic_equal": true
+    },
+    "hierarchical_world_model/src/reaction_controller.py": {
+      "archived": {
+        "path": "/home/hp/FITWMAMS/results/ads/search_source_and_carl/search/source_snapshot/hierarchical_world_model/src/reaction_controller.py",
+        "sha256": "49bd6bebf3208349fa24cc7b7399fa5e4fa7e8a02d2a88db28b5bc46cb99c97a"
+      },
+      "current": {
+        "path": "/home/hp/FITWMAMS/hierarchical_world_model/src/reaction_controller.py",
+        "sha256": "49bd6bebf3208349fa24cc7b7399fa5e4fa7e8a02d2a88db28b5bc46cb99c97a"
+      },
+      "metadata_amendment": null,
+      "native_tensor_and_execution_logic_equal": true
+    },
+    "hierarchical_world_model/src/takeover.py": {
+      "archived": {
+        "path": "/home/hp/FITWMAMS/results/ads/search_source_and_carl/search/source_snapshot/hierarchical_world_model/src/takeover.py",
+        "sha256": "9b5bfabee125c6f2544c801f6c61ccf0fea71a75612468c7e2b144f4524119c6"
+      },
+      "current": {
+        "path": "/home/hp/FITWMAMS/hierarchical_world_model/src/takeover.py",
+        "sha256": "9b5bfabee125c6f2544c801f6c61ccf0fea71a75612468c7e2b144f4524119c6"
+      },
+      "metadata_amendment": null,
+      "native_tensor_and_execution_logic_equal": true
+    },
+    "hierarchical_world_model/src/tracking.py": {
+      "archived": {
+        "path": "/home/hp/FITWMAMS/results/ads/search_source_and_carl/search/source_snapshot/hierarchical_world_model/src/tracking.py",
+        "sha256": "cabd241385d3e48b7c1252da792d53892cf37313a5acc04d82832409c802afa9"
+      },
+      "current": {
+        "path": "/home/hp/FITWMAMS/hierarchical_world_model/src/tracking.py",
+        "sha256": "cabd241385d3e48b7c1252da792d53892cf37313a5acc04d82832409c802afa9"
+      },
+      "metadata_amendment": null,
+      "native_tensor_and_execution_logic_equal": true
+    }
+  }
+}

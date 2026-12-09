@@ -1,0 +1,51 @@
+output_dir: results/ads/runs/domain_repair
+master_seed: 20260926
+methods:
+- guided
+runtime:
+  device: cuda
+  world_device: cpu
+  torch_threads: 1
+  generation_batch_size: 32
+  workers: 12
+  search_workers: 6
+  expert_workers: 16
+world_config: hierarchical_world_model/config.yaml
+evt_model: results/evt/evt_model.json
+ddim_steps: 20
+evaluation:
+  instances: 5000
+  natural_flow_checkpoint: results/flow/natural/checkpoints/scenario_flow.pt
+run_kind: qualified_domain_repair
+reuse_search: results/ads/runs/domain_repair/search
+admission_reuse_index: results/ads/runs/domain_repair/admission_reuse_index.json
+native_materials: /media/hp/DATA/nuplan_workspace/data/nuplan-v1.1/retention/diffusion_planner/materials.json
+repair:
+  micro_batch_size: 8
+  learning_rate: 1.0e-05
+  reference_updates: 250
+  ema_decay: 0.999
+  retention_coefficient: 1.0
+  expert_candidates: 128
+  minimum_phase_updates: 250
+materials:
+  development_instances: 5000
+  retention_source: results/ads/history/safety_enhanced/materials.json
+search:
+  budget: 5000
+  batch_size: 500
+  generation_batch_size: 32
+  initial_samples: 1024
+  elite_fraction: 0.1
+  beta: 0.2
+  joint_fraction: 0.2
+  subset_max_levels: 8
+  terminal_proposals: 250
+  archive_capacity: 16
+  archive_root_limit: 4
+  fixed_budget: true
+  terminal_batch_size: 50
+  active_paths: 2
+  stall_batches: 2
+  coverage_delta: 0.05
+search_controls: []

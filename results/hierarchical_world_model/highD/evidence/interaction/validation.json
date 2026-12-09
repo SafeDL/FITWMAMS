@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "paired_runs": 147,
+  "design_cells": 21,
+  "execution_integrations": 294,
+  "replay_integrations": 42,
+  "source_initial_state_and_step_checks": 294,
+  "natural_intervention_prefix_checks": 294,
+  "paired_mode_random_reference_checks": 756,
+  "saved_metric_recomputations": 882,
+  "unchanged_highd_inputs": 379,
+  "frozen_assets": 10,
+  "pngs_verified": 4,
+  "replay_all_recorded_arrays_exact": true,
+  "scope": "Only constructed mechanism cases and read-only existing highD results; no human counterfactual labels or new ADS execution"
+}

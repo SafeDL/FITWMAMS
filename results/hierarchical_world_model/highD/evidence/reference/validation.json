@@ -1,0 +1,45 @@
+{
+  "status": "passed",
+  "checks": {
+    "independent_maneuvers": true,
+    "unique_scenes": true,
+    "strict_completion_denominator": true,
+    "topology_denominator": true,
+    "missing_neighbors_marked": true,
+    "lane_runs": true,
+    "lane_identity_unique": true,
+    "long_runs": true,
+    "complete_long_runs": true,
+    "arrival_accounting": true,
+    "intervention_runs": true,
+    "extension_runs": true,
+    "six_vehicle_parity": true,
+    "reference_alignment": true,
+    "replay": true,
+    "unchanged_reused_sources": true,
+    "lane_unowned_actions": true,
+    "intervention_unowned_actions": true,
+    "complete_short_runs": true,
+    "targeted_tests": true
+  },
+  "frozen": {
+    "assets": 10,
+    "evaluation_inputs": 26,
+    "unchanged": true
+  },
+  "runs": {
+    "formal_long": 288,
+    "formal_lane": 1225,
+    "formal_extension": 54,
+    "formal_total": 1567,
+    "short_replay": 32,
+    "long_replay": 1,
+    "interface_parity": 24,
+    "road_smoke_seconds": 3
+  },
+  "tests": {
+    "passed": 50,
+    "log": "targeted_tests.log",
+    "verified": true
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "dataset": "inD",
+  "sha256": "a3e223b3738008ca3c9a327e717996ce0576d6e26158836d8959c5b0cbba03da",
+  "epochs": 565,
+  "window_manifest_sha256": "6544d09862d7b045f13c29db0a89c6fe20c93d5af22a599aa931bae2d9b10553",
+  "source_sha256": "155eec3831d9c2ea45a22d9ab3b68dd4f14a3c8c845a693c9f39ee0619452937",
+  "seed": 20260926,
+  "train_recordings": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    9,
+    10,
+    12,
+    13,
+    14,
+    16,
+    17,
+    18,
+    21,
+    22,
+    23,
+    24,
+    25,
+    27,
+    29,
+    31
+  ],
+  "val_recordings": [
+    6,
+    8,
+    15,
+    20,
+    28,
+    32
+  ],
+  "train_windows": 7363,
+  "val_windows": 2214,
+  "selected": {
+    "epoch": 87,
+    "train_loss": 0.49162566661834717,
+    "val_loss": 0.5513984502376925,
+    "updates": 3393,
+    "learning_rate": 0.00042525327825435917
+  },
+  "residual_scale": [
+    0.230869323015213,
+    0.19514024257659912
+  ],
+  "knots": [
+    0,
+    50,
+    100,
+    149
+  ],
+  "inference_steps": 18,
+  "optimizer_updates": 22000,
+  "batch_size": 192,
+  "learning_rate_schedule": "cosine",
+  "ema_decay": 0.995,
+  "decoder": {
+    "control": {
+      "position_gain": 2.0,
+      "speed_gain": 3.5,
+      "lookahead_s": 0.3,
+      "accel_limit": 4.0,
+      "brake_limit": 7.0,
+      "steering_limit": 0.68,
+      "boundary_horizon_s": 0.58
+    },
+    "speed_limit": 26.163230895996094,
+    "scale": 0.5,
+    "mode": "residual_zero_latent",
+    "map_fallback": false
+  },
+  "decoder_selection_sha256": "925dafa50efdad74ed39b60def607bdcf0a942f44754784804325078b2fa7c86"
+}

@@ -1,0 +1,7 @@
+arm,source,both_safe,both_safe_progress_delta_m,collision_to_safe,safe_to_collision,offroad_to_collision,before_rear,after_rear,before_front_or_side,after_front_or_side
+Official,natural,185,0.0,0,0,0,26,26,38,38
+Official,tail,176,0.0,0,0,0,38,38,31,31
+Natural-Keep-Only,natural,184,0.05218824612115614,0,1,0,26,27,38,38
+Natural-Keep-Only,tail,174,0.06343898787095446,0,1,0,38,39,31,29
+Tail-Repaired,natural,173,0.16413311395553115,25,11,0,26,25,38,25
+Tail-Repaired,tail,165,-0.4545434590598366,17,7,0,38,38,31,20

@@ -1,0 +1,61 @@
+{
+  "dataset": "inD",
+  "calibration_recordings": [
+    6,
+    8,
+    15,
+    20,
+    28,
+    32
+  ],
+  "val_windows": 2341,
+  "thresholds": [
+    0.6,
+    0.8
+  ],
+  "control": {
+    "position_gain": 2.0,
+    "speed_gain": 3.5,
+    "lookahead_s": 0.3,
+    "accel_limit": 4.0,
+    "brake_limit": 7.0,
+    "steering_limit": 0.68,
+    "boundary_horizon_s": 0.58
+  },
+  "choice": {
+    "arm": "0.6/0.8@0.58",
+    "complete": true,
+    "coverage": {
+      "early_yield": 311,
+      "spatial_negative": 390,
+      "unprotected_entry": 464
+    },
+    "positive_handover_rates": {
+      "early_yield": 0.36012861736334406,
+      "unprotected_entry": 0.5711206896551724
+    },
+    "spatial_false_positive": 0.0,
+    "spatial_raw_handover": 0.0,
+    "target_legal_after_handover": 1.0,
+    "worst_positive_minus_negative": 0.36012861736334406,
+    "target_legal_entire_window": 0.9972677595628415,
+    "target_legal_all_handover": 0.9007782101167315,
+    "paired_target_reference_offroad": 271,
+    "pre_stimulus_invalid": 674,
+    "paired_valid_handover_cases": 366
+  },
+  "paired_legality_endpoint": "through_first_contact",
+  "paired_reference_control": true,
+  "files": {
+    "diffusion/assets.json": "8676b1e3d141a752204c2af2843efaab032ef155dad37647c939f44a88285130",
+    "world_assets/npc_train_fit.json": "b9b21755ae33ec9ecccce58b5f7c40d1e30894e43be00dd13ce8e9cccaa085f7",
+    "recording_split.json": "f07c191fab7f07a53bbe9e92b0c5b28d5f5cb015ebca258a09b0472916a85cc2",
+    "world_evaluation/val_calibration/val_candidates.json": "fc25ed250b1bf3a4f5867bf47c56931d5db06513487fdebc37edbc87219dce28",
+    "world_evaluation/val_calibration/val_controlled.csv": "adceb95b818eb2558d4a4edc3ea2283826a526432a444d154eeffecc789f182c"
+  },
+  "source_sha256": {
+    "curved_evaluation.py": "8edd661ca045e8c0e6fe5ebd324ab9287350e6b0cdac9f6707aa37ea61760c04",
+    "curved_world.py": "9099231571c6c5504afc12d341887207cecc5091095c3437ef4ebd99747f11ad",
+    "curved_support.py": "9c9eca8ed8b55047a6b0ed1a06e4284c58bbdbddf84676f73822d768c5c41155"
+  }
+}

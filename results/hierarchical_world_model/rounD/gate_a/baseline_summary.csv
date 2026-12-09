@@ -1,0 +1,4 @@
+arm,panel,n,collision,offroad,violation,world_valid_prefix,mean_progress_m
+Official,natural,256,64,9,73,0.96875,21.64769178005648
+Official,recorded,2338,390,44,434,0.9294268605645851,24.58592206213602
+Official,tail,256,84,8,92,0.984375,20.022168325152197

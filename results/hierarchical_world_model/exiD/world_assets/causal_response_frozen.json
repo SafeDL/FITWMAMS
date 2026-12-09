@@ -1,0 +1,71 @@
+{
+  "dataset": "exiD",
+  "calibration_recordings": [
+    3,
+    7,
+    10,
+    24,
+    28,
+    31,
+    47,
+    48,
+    54,
+    63,
+    64,
+    74,
+    81,
+    89
+  ],
+  "val_windows": 1400,
+  "thresholds": [
+    0.6,
+    0.8
+  ],
+  "control": {
+    "position_gain": 2.0,
+    "speed_gain": 3.5,
+    "lookahead_s": 0.3,
+    "accel_limit": 4.0,
+    "brake_limit": 7.0,
+    "steering_limit": 0.68,
+    "boundary_horizon_s": 0.75
+  },
+  "choice": {
+    "arm": "0.6/0.8@0.75",
+    "complete": true,
+    "coverage": {
+      "lateral_approach": 411,
+      "mainline_brake": 355,
+      "ramp_entry_acceleration": 138,
+      "spatial_negative": 616
+    },
+    "positive_handover_rates": {
+      "lateral_approach": 0.6155717761557178,
+      "mainline_brake": 0.647887323943662,
+      "ramp_entry_acceleration": 0.2028985507246377
+    },
+    "spatial_false_positive": 0.021103896103896104,
+    "spatial_raw_handover": 0.030844155844155844,
+    "target_legal_after_handover": 1.0,
+    "worst_positive_minus_negative": 0.1817946546207416,
+    "target_legal_entire_window": 0.9961832061068703,
+    "target_legal_all_handover": 0.9647435897435898,
+    "paired_target_reference_offroad": 97,
+    "pre_stimulus_invalid": 252,
+    "paired_valid_handover_cases": 524
+  },
+  "paired_legality_endpoint": "through_first_contact",
+  "paired_reference_control": true,
+  "files": {
+    "diffusion/assets.json": "d826c4c64c5a342a974096d4fb8756abaf99ebfde0d400afc3acd1f59432745b",
+    "world_assets/npc_train_fit.json": "5164f5941d2216f1291e3c3ff14d07767f6ed38939ee34c8e0c3165a22c9a103",
+    "recording_split.json": "c14bd358a8b7213e1a0a44bd8e305091ec5b80d3ff54feb8514487b330d3301d",
+    "world_evaluation/val_calibration/val_candidates.json": "98fc5f4ab32559b236ee2d2ce106f17687a2ec146d70a1da816e13d419511d47",
+    "world_evaluation/val_calibration/val_controlled.csv": "7f660f3f1616df28114729c601a814471aa621db7ca26f3f4ab658b840a5451d"
+  },
+  "source_sha256": {
+    "curved_evaluation.py": "4832721abc7933c070d0cd2f2809d1772ed644037e9c9fc87473be655f182600",
+    "curved_world.py": "fa5a64d13a26a4054218b7b861025aeb1e35ac51066e23d8c3fb3c9f484c308b",
+    "curved_support.py": "3e8825a6dd1893fb209dc821ecd7f02567770e630424cec103e9a3da09d3c89e"
+  }
+}

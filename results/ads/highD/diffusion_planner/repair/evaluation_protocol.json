@@ -1,0 +1,65 @@
+{
+  "dangerous_holdout": {
+    "path": "/home/hp/FITWMAMS/results/ads/diffusion_planner_repair/materials/dangerous_holdout.json",
+    "sha256": "90a681e09c5c010d8ee153cbc26668d240e60a8166ab5f8b3e189d4c03224482"
+  },
+  "devices": {
+    "conservative_dangerous": "cuda",
+    "early_dangerous": "cpu",
+    "independent": "cuda",
+    "recent_dangerous": "cuda"
+  },
+  "inspection": "open outcomes only after all trained policies are frozen",
+  "nonfinite_retry_amendment": {
+    "change": "Route non-finite native trajectory output through the existing same-input retry and adverse-missing rules. Identity and structural shape errors propagate. Bind the final report to the evaluation protocol.",
+    "early_completed_updates_at_registration": 5500,
+    "parent_of_previous_protocol_sha256": "c1bb66594fc7b3953012b118dc8220d4fb607607da7f7af53d0aec514c4cf8fe",
+    "previous_implementations": [
+      {
+        "path": "/home/hp/FITWMAMS/ads/diffusion_planner/repair_evaluation.py",
+        "sha256": "22c9e8c0d949c8fff6a837ff0803e06f967cb52e46f2704a8c417104863c25b8"
+      },
+      {
+        "path": "/home/hp/FITWMAMS/ads/diffusion_planner/repair_summary.py",
+        "sha256": "27e5fb4e58a7f73458b05c29a046fb369c30160efb6f9e7f640ade3ab806915a"
+      },
+      {
+        "path": "/home/hp/FITWMAMS/ads/nuplan/policy.py",
+        "sha256": "8002c15297c69f4100ff2fe5c4b5681eae39e54f9b5cceb4f40f03df3488cbb4"
+      }
+    ],
+    "registered_before_any_candidate_or_independent_evaluation": true
+  },
+  "pairing": "one shared valid intersection of all five final policies; any missing outcomes also scored least favourably",
+  "previous_protocol_sha256": "d903ebb74c6acc99173a969bc026c433f544a13f2fae0584f24aac9ce112f3f3",
+  "sources": [
+    {
+      "path": "/home/hp/FITWMAMS/ads/diffusion_planner/repair_evaluation.py",
+      "sha256": "0995c8a21cef4af7115c5187cdf1b67cf2d098a31f86bee5091f2892b98f9f27"
+    },
+    {
+      "path": "/home/hp/FITWMAMS/ads/diffusion_planner/repair_summary.py",
+      "sha256": "66c996dfd83770b51fd3a966f31cbaa092e7e94a6b04d8b61b8bea203595258a"
+    },
+    {
+      "path": "/home/hp/FITWMAMS/ads/common/batch_evaluation.py",
+      "sha256": "8b30f48700af8b8382f7a88d28180724290b6bb6f0d1f4bdf850f1c54d677d51"
+    },
+    {
+      "path": "/home/hp/FITWMAMS/ads/search/paired_statistics.py",
+      "sha256": "c86ce1704480b4f6b257aa2e2e6efef3be5bec7bb1ed952a1f86224ec386bbb0"
+    },
+    {
+      "path": "/home/hp/FITWMAMS/ads/diffusion_planner/repair_holdout.py",
+      "sha256": "fad5c3fd210edd500a9d44d88a12fdf792696f471918d8680840633832e1efa3"
+    },
+    {
+      "path": "/home/hp/FITWMAMS/ads/nuplan/policy.py",
+      "sha256": "d1c6de113b9d088734ba16a04827ef022e43aa3e6f1f8493883e03467b59804c"
+    }
+  ],
+  "training": {
+    "path": "/home/hp/FITWMAMS/results/ads/diffusion_planner_repair/training_protocol.json",
+    "sha256": "0c97f196a25d9ddb085e5bcb0debf665acc4e7b03cfbec02bfd985f48b8102db"
+  }
+}

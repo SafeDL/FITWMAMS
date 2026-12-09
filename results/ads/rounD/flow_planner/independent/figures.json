@@ -1,0 +1,146 @@
+{
+  "generated_safety": {
+    "path": "figures/ads/rounD/flow_planner/generated_safety.png",
+    "rendering": {
+      "collisions": {
+        "auditable": true,
+        "filled_region_count": 46,
+        "findings": [],
+        "image_region_count": 0,
+        "page_count": 1,
+        "stroke_path_count": 27,
+        "summary": {
+          "contained_fill_overlays": 0,
+          "contained_image_overlays": 0,
+          "fail": 0,
+          "warn": 0
+        },
+        "text_trace_count": 23,
+        "thresholds": {
+          "clipping_tolerance_pt": 0.5,
+          "min_overlap_ratio": 0.05,
+          "text_inset_pt": 0.6
+        },
+        "verdict": "PASS",
+        "visible_text_box_count": 23
+      },
+      "fonts": {
+        "all_times_new_roman": true,
+        "families": [
+          "TimesNewRomanPS-BoldMT",
+          "TimesNewRomanPSMT"
+        ]
+      },
+      "return_codes": {
+        "collisions": 0,
+        "text": 0
+      },
+      "text": {
+        "auditable": true,
+        "below_minimum": [],
+        "below_minimum_count": 0,
+        "minimum_found_pt": 7.5,
+        "minimum_required_pt": 5.0,
+        "text_run_count": 6,
+        "warnings": []
+      }
+    },
+    "sha256": "8e26382362d19d432abe14cdca2497f0692b3feb6acd3c7b1dc20afe9237ad72"
+  },
+  "progress": {
+    "path": "figures/ads/rounD/flow_planner/progress.png",
+    "rendering": {
+      "collisions": {
+        "auditable": true,
+        "filled_region_count": 17,
+        "findings": [],
+        "image_region_count": 0,
+        "page_count": 1,
+        "stroke_path_count": 14,
+        "summary": {
+          "contained_fill_overlays": 0,
+          "contained_image_overlays": 0,
+          "fail": 0,
+          "warn": 0
+        },
+        "text_trace_count": 12,
+        "thresholds": {
+          "clipping_tolerance_pt": 0.5,
+          "min_overlap_ratio": 0.05,
+          "text_inset_pt": 0.6
+        },
+        "verdict": "PASS",
+        "visible_text_box_count": 12
+      },
+      "fonts": {
+        "all_times_new_roman": true,
+        "families": [
+          "TimesNewRomanPS-BoldMT",
+          "TimesNewRomanPSMT"
+        ]
+      },
+      "return_codes": {
+        "collisions": 0,
+        "text": 0
+      },
+      "text": {
+        "auditable": true,
+        "below_minimum": [],
+        "below_minimum_count": 0,
+        "minimum_found_pt": 7.5,
+        "minimum_required_pt": 5.0,
+        "text_run_count": 6,
+        "warnings": []
+      }
+    },
+    "sha256": "5f86e02a62d4188a3ace4ab9a15d681c13223a7db0d62ef2bb05d2cd06871d63"
+  },
+  "recorded_safety": {
+    "path": "figures/ads/rounD/flow_planner/recorded_safety.png",
+    "rendering": {
+      "collisions": {
+        "auditable": true,
+        "filled_region_count": 30,
+        "findings": [],
+        "image_region_count": 0,
+        "page_count": 1,
+        "stroke_path_count": 25,
+        "summary": {
+          "contained_fill_overlays": 0,
+          "contained_image_overlays": 0,
+          "fail": 0,
+          "warn": 0
+        },
+        "text_trace_count": 19,
+        "thresholds": {
+          "clipping_tolerance_pt": 0.5,
+          "min_overlap_ratio": 0.05,
+          "text_inset_pt": 0.6
+        },
+        "verdict": "PASS",
+        "visible_text_box_count": 19
+      },
+      "fonts": {
+        "all_times_new_roman": true,
+        "families": [
+          "TimesNewRomanPS-BoldMT",
+          "TimesNewRomanPSMT"
+        ]
+      },
+      "return_codes": {
+        "collisions": 0,
+        "text": 0
+      },
+      "text": {
+        "auditable": true,
+        "below_minimum": [],
+        "below_minimum_count": 0,
+        "minimum_found_pt": 7.5,
+        "minimum_required_pt": 5.0,
+        "text_run_count": 6,
+        "warnings": []
+      }
+    },
+    "sha256": "00b3e4c0e4c41d4b24502398fbd73bd98c2baa4e2a7ead6db6a31cf44c5d1929"
+  }
+}

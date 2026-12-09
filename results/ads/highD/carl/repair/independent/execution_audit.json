@@ -1,0 +1,72 @@
+{
+  "checks": [
+    "input_bytes",
+    "same_initial_states",
+    "policy_and_world_identity",
+    "policy_random_stream",
+    "finite_states_and_bounded_requests",
+    "complete_safe_windows",
+    "all_traffic_geometry_and_backend_flags",
+    "actual_progress",
+    "decision_and_braking_retention_counters"
+  ],
+  "executions": 40000,
+  "freeze": {
+    "path": "/home/hp/FITWMAMS/results/ads/carl_repair/three_source/independent/freeze.json",
+    "sha256": "ff259fa3ed8c791b6be4bc8822fdd78c3a86174e989a084f7b3e33d9d64f4782"
+  },
+  "invalid_executions": 0,
+  "material_physical_overlaps": [],
+  "new_policy_or_simulation_calls": 0,
+  "per_panel": {
+    "natural_generated/carl_adaptive_expanded_tail": {
+      "complete_window": 4966,
+      "early_terminated_failure": 34,
+      "executions": 5000,
+      "full_traffic_safe": 4964
+    },
+    "natural_generated/carl_adaptive_matched_tail": {
+      "complete_window": 4979,
+      "early_terminated_failure": 21,
+      "executions": 5000,
+      "full_traffic_safe": 4979
+    },
+    "natural_generated/carl_guided_tail": {
+      "complete_window": 4981,
+      "early_terminated_failure": 19,
+      "executions": 5000,
+      "full_traffic_safe": 4980
+    },
+    "natural_generated/official": {
+      "complete_window": 4947,
+      "early_terminated_failure": 53,
+      "executions": 5000,
+      "full_traffic_safe": 4947
+    },
+    "tail_generated/carl_adaptive_expanded_tail": {
+      "complete_window": 4931,
+      "early_terminated_failure": 69,
+      "executions": 5000,
+      "full_traffic_safe": 4930
+    },
+    "tail_generated/carl_adaptive_matched_tail": {
+      "complete_window": 4954,
+      "early_terminated_failure": 46,
+      "executions": 5000,
+      "full_traffic_safe": 4953
+    },
+    "tail_generated/carl_guided_tail": {
+      "complete_window": 4972,
+      "early_terminated_failure": 28,
+      "executions": 5000,
+      "full_traffic_safe": 4971
+    },
+    "tail_generated/official": {
+      "complete_window": 4909,
+      "early_terminated_failure": 91,
+      "executions": 5000,
+      "full_traffic_safe": 4907
+    }
+  },
+  "status": "passed"
+}

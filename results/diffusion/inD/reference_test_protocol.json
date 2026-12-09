@@ -1,0 +1,91 @@
+{
+  "dataset": "inD",
+  "role": "recording-held-out factual regression",
+  "checkpoint_sha256": "a3e223b3738008ca3c9a327e717996ce0576d6e26158836d8959c5b0cbba03da",
+  "window_manifest_sha256": "6544d09862d7b045f13c29db0a89c6fe20c93d5af22a599aa931bae2d9b10553",
+  "test_recordings": [
+    4,
+    7,
+    11,
+    19,
+    26,
+    30
+  ],
+  "windows": 384,
+  "max_windows_per_recording": 64,
+  "seed": 20260926,
+  "residual_draws_per_window": 8,
+  "device": "cuda",
+  "pairs_sha256": "2062e57d7c3d0a96ccf2e25823c6e678be074a4cf559ea01b826b1374d63f941",
+  "decoder": {
+    "control": {
+      "position_gain": 2.0,
+      "speed_gain": 3.5,
+      "lookahead_s": 0.3,
+      "accel_limit": 4.0,
+      "brake_limit": 7.0,
+      "steering_limit": 0.68,
+      "boundary_horizon_s": 0.58
+    },
+    "speed_limit": 26.163230895996094,
+    "scale": 0.5,
+    "mode": "residual_zero_latent",
+    "map_fallback": false
+  },
+  "arms": [
+    "pchip",
+    "residual_mean",
+    "residual_zero_latent",
+    "residual_single_draw"
+  ],
+  "gate_1": {
+    "passed": true,
+    "checks": {
+      "residual_mean_ade": true,
+      "residual_mean_fde": true,
+      "residual_zero_latent_ade": true,
+      "residual_zero_latent_fde": true,
+      "single_draw_ade_m": true,
+      "single_draw_fde_m": true,
+      "min_ade_8": true,
+      "test_tracking": true,
+      "val_tracking": true
+    },
+    "effects": {
+      "residual_mean": {
+        "difference_m": -0.001288335582423256,
+        "interval_95_m": [
+          -0.002822232601797259,
+          0.00017712991728489896
+        ],
+        "recordings_improved": 5
+      },
+      "residual_zero_latent": {
+        "difference_m": -0.0027120529780436937,
+        "interval_95_m": [
+          -0.004080792241749612,
+          -0.0015470912208415814
+        ],
+        "recordings_improved": 6
+      },
+      "single_draw_vs_historical_ade_m": {
+        "difference_m": -0.12245769299084604,
+        "interval_95_m": [
+          -0.1576205214728999,
+          -0.09024668679602191
+        ],
+        "recordings_improved": 6
+      },
+      "single_draw_vs_historical_fde_m": {
+        "difference_m": -0.1366671825492367,
+        "interval_95_m": [
+          -0.17873950888781787,
+          -0.08582761489225853
+        ],
+        "recordings_improved": 6
+      }
+    },
+    "min_ade_k_m": 0.23223879441636894,
+    "historical_pairs_sha256": "29e9dfa69f1825f84f63616ef62bcf61903b8f51b2481cd04e7f775af75b8852"
+  }
+}

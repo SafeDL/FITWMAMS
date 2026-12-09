@@ -1,0 +1,116 @@
+{
+  "status": "pass",
+  "events": [
+    {
+      "event_id": "real_01_000093_001771_following_acceleration",
+      "class": "following_acceleration",
+      "steps": 149,
+      "finite_actions": true,
+      "units_limits": true,
+      "observed_states_exact": true,
+      "road_step_counts": true
+    },
+    {
+      "event_id": "real_03_000800_022046_corridor_release",
+      "class": "corridor_release",
+      "steps": 149,
+      "finite_actions": true,
+      "units_limits": true,
+      "observed_states_exact": true,
+      "road_step_counts": true
+    },
+    {
+      "event_id": "real_27_001866_021646_following_deceleration",
+      "class": "following_deceleration",
+      "steps": 149,
+      "finite_actions": true,
+      "units_limits": true,
+      "observed_states_exact": true,
+      "road_step_counts": true
+    },
+    {
+      "event_id": "real_41_001473_017035_neighbor_cut_in",
+      "class": "neighbor_cut_in",
+      "steps": 116,
+      "finite_actions": true,
+      "units_limits": true,
+      "observed_states_exact": true,
+      "road_step_counts": true
+    },
+    {
+      "event_id": "real_41_001712_019767_own_lane_change",
+      "class": "own_lane_change",
+      "steps": 149,
+      "finite_actions": true,
+      "units_limits": true,
+      "observed_states_exact": true,
+      "road_step_counts": true
+    },
+    {
+      "event_id": "real_47_000733_007450_neighbor_cut_in",
+      "class": "neighbor_cut_in",
+      "steps": 149,
+      "finite_actions": true,
+      "units_limits": true,
+      "observed_states_exact": true,
+      "road_step_counts": true
+    },
+    {
+      "event_id": "real_50_000199_002597_following_acceleration",
+      "class": "following_acceleration",
+      "steps": 126,
+      "finite_actions": true,
+      "units_limits": true,
+      "observed_states_exact": true,
+      "road_step_counts": true
+    },
+    {
+      "event_id": "real_50_000370_005235_own_lane_change",
+      "class": "own_lane_change",
+      "steps": 149,
+      "finite_actions": true,
+      "units_limits": true,
+      "observed_states_exact": true,
+      "road_step_counts": true
+    },
+    {
+      "event_id": "real_52_001981_023695_following_deceleration",
+      "class": "following_deceleration",
+      "steps": 149,
+      "finite_actions": true,
+      "units_limits": true,
+      "observed_states_exact": true,
+      "road_step_counts": true
+    },
+    {
+      "event_id": "real_52_000167_001626_free",
+      "class": "free",
+      "steps": 149,
+      "finite_actions": true,
+      "units_limits": true,
+      "observed_states_exact": true,
+      "road_step_counts": true
+    },
+    {
+      "event_id": "real_56_001423_018878_corridor_release",
+      "class": "corridor_release",
+      "steps": 149,
+      "finite_actions": true,
+      "units_limits": true,
+      "observed_states_exact": true,
+      "road_step_counts": true
+    },
+    {
+      "event_id": "real_56_000114_001222_free",
+      "class": "free",
+      "steps": 149,
+      "finite_actions": true,
+      "units_limits": true,
+      "observed_states_exact": true,
+      "road_step_counts": true
+    }
+  ],
+  "future_access": "Context contains current/history only; rollout updates own history from Road.step; future neighbor poses passed only to exogenous Road step",
+  "label_alignment": "current highD acceleration projected at current velocity; previous-action limit uses prior observed control in scoring",
+  "baseline_deterministic": "No learned hazard, no parameter variation, zero random arrays; shared executor"
+}

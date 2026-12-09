@@ -1,0 +1,40 @@
+{
+  "training_protocol_sha256": "22960343de5563fdf5ed7eb03b1e04b674c6a4117a4e9649b28b9a4b0048a957",
+  "symmetric_updates": 250,
+  "tested_arms": {
+    "Natural-Keep-Only": {
+      "training_loss_sha256": "0b136ba0d3c43d8c20cd3444e6681466f7fe2ec25a0206fbe91c69173b749fe2",
+      "val_monitor_sha256": "a305f33c9e8dc2423d235815d10bb0d1343e637c7ed1ed1e580e6501564f0463",
+      "gradient_projection_max_post_update_normalized_dot": {
+        "native_projected_dot": 0.0,
+        "exid_projected_dot": -1.2268945996196769e-08
+      },
+      "monitored_updates": [
+        50,
+        100,
+        150,
+        200,
+        250
+      ],
+      "mean_keep_loss": 0.016412470842711576,
+      "mean_teacher_kl": 0.00011680302593592555
+    },
+    "Pure-Weight Tail-Repaired": {
+      "training_loss_sha256": "d74e706f373ecc8fe69a7f771afebbf09587a9d9a83eab29f9f9e309743d3831",
+      "val_monitor_sha256": "282cd76fc1fdd8581d68e3d33861b320c2667f31a3949876e9fe1591db0b1d01",
+      "gradient_projection_max_post_update_normalized_dot": {
+        "native_projected_dot": 9.39682128720411e-10,
+        "exid_projected_dot": -8.896691655427706e-10
+      },
+      "monitored_updates": [
+        50,
+        100,
+        150,
+        200,
+        250
+      ],
+      "mean_keep_loss": 0.01672826771624382,
+      "mean_teacher_kl": 0.0023783535213442028
+    }
+  }
+}

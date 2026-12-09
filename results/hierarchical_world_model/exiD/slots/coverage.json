@@ -1,0 +1,19 @@
+{
+  "source_windows": 157559,
+  "source_tail_windows": 2005,
+  "tail_peak_retained": 1994,
+  "tail_risk_and_peak_retained": 1993,
+  "tail_retention_rate": 0.9940149625935162,
+  "tail_focal_slot_reason": {
+    "retained": 1994,
+    "focal_route_unreachable": 5,
+    "peak_omitted": 6
+  },
+  "tail_peak_omission_reason": {
+    "focal_omitted": 5,
+    "opposing_heading": 6
+  },
+  "tail_vru_context_windows": 0,
+  "vru_context_windows": 0,
+  "test_recordings": 15
+}

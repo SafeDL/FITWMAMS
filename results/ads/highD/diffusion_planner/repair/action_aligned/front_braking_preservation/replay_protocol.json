@@ -1,0 +1,32 @@
+{
+  "action": {
+    "path": "/home/hp/FITWMAMS/results/ads/diffusion_planner_repair/action_aligned/front_braking_preservation/development_actions.json",
+    "sha256": "ac0dfe6c02ba55ac8d4cb20f41177d6d85bb2cb74247ccc6bb38a98dc3958fb5"
+  },
+  "baselines": {
+    "dangerous_conservative": {
+      "path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/diffusion_planner_repair/action_aligned/replay/dangerous_conservative/official/outcomes.json",
+      "sha256": "76b22f146477caf198eec1d783354f7f26110dbcc7d25d2ad5c1081223c90861"
+    },
+    "mixed_tail": {
+      "path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/diffusion_planner_repair/action_aligned/replay/mixed_tail/official/outcomes.json",
+      "sha256": "46d496e1a040edcd8cd62b9f91035d87f294ba9d082c65428b93fb05966dc6ba"
+    }
+  },
+  "candidate": {
+    "path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/diffusion_planner_repair/action_aligned/front_braking_preservation/deployment/conservative/candidate.json",
+    "sha256": "8d512e8233ac12486b5a66e935042b1d3c5960b4bf863c28213991ef41402c27"
+  },
+  "implementation": {
+    "path": "/home/hp/FITWMAMS/ads/diffusion_planner/repair_tracker_evaluation.py",
+    "sha256": "f2a518e94ed5b081c63b30ac74b27f75f9ad94217e70e9d156442f214619226f"
+  },
+  "inputs": {
+    "path": "/home/hp/FITWMAMS/results/ads/diffusion_planner_repair/action_aligned/student_replay_protocol.json",
+    "sha256": "af4b0846a7b2d50d344977b6876c45f621e93500bf72ef0d2e82458445ed46ba"
+  },
+  "training": {
+    "path": "/home/hp/FITWMAMS/results/ads/diffusion_planner_repair/action_aligned/tracking_execution_retention/protocol.json",
+    "sha256": "5942b548d72dfc9f22c77abc5212ddaed447783d53c9f6c54d9d69b4e53783f7"
+  }
+}

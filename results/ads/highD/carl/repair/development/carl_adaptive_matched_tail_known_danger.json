@@ -1,0 +1,23 @@
+{
+  "clean_repaired_roots": 2,
+  "clean_repairs": 32,
+  "inference": "Descriptive related variants and independent held-out roots",
+  "instance_repair_fraction": 0.9411764705882353,
+  "instances": 34,
+  "per_root": {
+    "664d1e32f6cd11dc62d8914785fc3ee662895d500b73ed4c207cb6b916a3e4d3": {
+      "clean_repairs": 27,
+      "instances": 27,
+      "offroad": 0,
+      "remaining_collisions": 0
+    },
+    "cfbb6c0a01b456b4a2bd6b71bcdef47d95712dfbc1e29a78de392c207cab0873": {
+      "clean_repairs": 5,
+      "instances": 7,
+      "offroad": 0,
+      "remaining_collisions": 2
+    }
+  },
+  "root_repair_fraction": 1.0,
+  "roots": 2
+}

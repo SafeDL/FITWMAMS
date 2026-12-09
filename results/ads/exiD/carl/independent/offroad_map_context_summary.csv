@@ -1,0 +1,13 @@
+arm,source,human_map_context,windows,offroad_cases
+Natural-Keep-Only,recorded,human_boundary_or_tagged_overlap,2323,1324
+Natural-Keep-Only,recorded,human_footprint_within_corridor,21380,1246
+Official,recorded,human_boundary_or_tagged_overlap,2323,1318
+Official,recorded,human_footprint_within_corridor,21380,1367
+Pure-Weight Tail-Repaired,recorded,human_boundary_or_tagged_overlap,2323,1288
+Pure-Weight Tail-Repaired,recorded,human_footprint_within_corridor,21380,1101
+Official,natural,no_paired_human_reference,5000,339
+Official,tail,no_paired_human_reference,5000,895
+Natural-Keep-Only,natural,no_paired_human_reference,5000,314
+Natural-Keep-Only,tail,no_paired_human_reference,5000,902
+Pure-Weight Tail-Repaired,natural,no_paired_human_reference,5000,266
+Pure-Weight Tail-Repaired,tail,no_paired_human_reference,5000,727

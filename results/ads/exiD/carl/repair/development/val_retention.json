@@ -1,0 +1,21 @@
+{
+  "windows": 128,
+  "weights": {
+    "Base": "16c5f47aa1b9aa520ff911b1456b4a055ec89c5785581f9ba006f45d3325432a",
+    "Natural-Keep-Only": "d296890cf2e6fd8850d8d44e3d2040071b6acc9d78d32a717d1875ce2d538df9",
+    "Pure-Weight Tail-Repaired": "7c122b6922ce24c513b6cc946d7e7df9b884863ae1e80fdae6e06890055e70fc"
+  },
+  "mean_ade_m": {
+    "Base": 0.3438846742766891,
+    "Natural-Keep-Only": 0.329171767798276,
+    "Pure-Weight Tail-Repaired": 0.3487455410067053
+  },
+  "paired_change_m": {
+    "Base": 0.0,
+    "Natural-Keep-Only": -0.014712906478412866,
+    "Pure-Weight Tail-Repaired": 0.004860866730016223
+  },
+  "cohort_sha256": "b130c7ad3d3be5ae730d6eceb2131954e42114518dbf4db9131d5549d11dd20f",
+  "table_sha256": "1dbb27071e21de361de8cb79d5e86357013f4c8d3e1cfbfddbcce97322de4e1e",
+  "method": "Integrated 10 Hz deterministic commands sampled on factual observations; 15 positions up to 1.5 s."
+}

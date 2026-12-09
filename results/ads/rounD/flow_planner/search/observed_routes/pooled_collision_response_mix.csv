@@ -1,0 +1,7 @@
+collision_family,response_family,demonstrations,independent_roots
+front,pace,4,2
+front,yield,119,30
+rear,pace,562,61
+rear,yield,11,6
+side,pace,25,13
+side,yield,147,42

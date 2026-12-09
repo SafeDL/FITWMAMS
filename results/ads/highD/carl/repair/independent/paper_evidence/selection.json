@@ -1,0 +1,1157 @@
+{
+  "cases": [
+    {
+      "arm": "carl_guided_tail",
+      "category": "repaired",
+      "input": {
+        "exogenous_sha256": "6af998b861c9d727c0b3d7b7b279733d64d6a21747b4e256acc3d57be6efdadd",
+        "file_sha256": "ef10814b381cf0175955ab1db85856dbd226f1153bee50a5f83131abba258557",
+        "instance_id": "05604b4c8913993e1670deb9dd8f826895c873b6f9d19712ee86a2478ad895a9",
+        "path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/carl_repair/three_source/cohorts/instances/tail_generated/05604b4c8913993e1670deb9dd8f826895c873b6f9d19712ee86a2478ad895a9.npz",
+        "root": "bc05f3d42825b60d61ea2258f7a7dda39607796c3d72907a429279b3318b24ea"
+      },
+      "input_context": {
+        "actors": {
+          "adjacent_traffic": [
+            5
+          ],
+          "front_closing": [
+            1
+          ]
+        },
+        "contexts": [
+          "front_closing",
+          "adjacent_traffic"
+        ],
+        "initial_roles": [
+          {
+            "bumper_gap_m": 14.707077980041504,
+            "lane": 1,
+            "relation": "front",
+            "relative_speed_mps": -1.1004371643066406,
+            "side": "same",
+            "slot": 1
+          },
+          {
+            "bumper_gap_m": 45.74205160140991,
+            "lane": 0,
+            "relation": "front",
+            "relative_speed_mps": -12.140443801879883,
+            "side": "adjacent",
+            "slot": 5
+          }
+        ],
+        "instance_id": "05604b4c8913993e1670deb9dd8f826895c873b6f9d19712ee86a2478ad895a9",
+        "root": "bc05f3d42825b60d61ea2258f7a7dda39607796c3d72907a429279b3318b24ea",
+        "topology": "F1R0A1"
+      },
+      "kind": "tail_generated",
+      "name": "tail_generated_carl_guided_tail_repaired_05604b4c8913",
+      "scope": "independent"
+    },
+    {
+      "arm": "carl_adaptive_expanded_tail",
+      "category": "repaired",
+      "input": {
+        "exogenous_sha256": "a926622712a1f027dd30473e42df5cd58caab60ae64dfdd44984eacf967a4fd4",
+        "file_sha256": "483c4baa8957faf7e39f73ec0c8bbc75928914726e15e36d20358b9e10e0a96a",
+        "instance_id": "05ef74d9bf4215749e459d25f32bb9356b8a6387cf7fdeb2e74dfea131c2a0a9",
+        "path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/carl_repair/three_source/cohorts/instances/tail_generated/05ef74d9bf4215749e459d25f32bb9356b8a6387cf7fdeb2e74dfea131c2a0a9.npz",
+        "root": "a8885ec3d83198ae0205939131acba1d419cc1a0e0937447c7d30ed15ae7f156"
+      },
+      "input_context": {
+        "actors": {
+          "adjacent_traffic": [
+            5,
+            6
+          ],
+          "front_and_rear": [
+            1,
+            2
+          ],
+          "front_closing": [
+            1
+          ]
+        },
+        "contexts": [
+          "front_closing",
+          "front_and_rear",
+          "adjacent_traffic"
+        ],
+        "initial_roles": [
+          {
+            "bumper_gap_m": 21.237268924713135,
+            "lane": 1,
+            "relation": "front",
+            "relative_speed_mps": -0.43926239013671875,
+            "side": "same",
+            "slot": 1
+          },
+          {
+            "bumper_gap_m": 12.75522518157959,
+            "lane": 1,
+            "relation": "rear",
+            "relative_speed_mps": -0.7141551971435547,
+            "side": "same",
+            "slot": 2
+          },
+          {
+            "bumper_gap_m": -0.8507118225097656,
+            "lane": 0,
+            "relation": "alongside",
+            "relative_speed_mps": -3.03350830078125,
+            "side": "adjacent",
+            "slot": 5
+          },
+          {
+            "bumper_gap_m": 13.270926475524902,
+            "lane": 0,
+            "relation": "rear",
+            "relative_speed_mps": -2.197246551513672,
+            "side": "adjacent",
+            "slot": 6
+          }
+        ],
+        "instance_id": "05ef74d9bf4215749e459d25f32bb9356b8a6387cf7fdeb2e74dfea131c2a0a9",
+        "root": "a8885ec3d83198ae0205939131acba1d419cc1a0e0937447c7d30ed15ae7f156",
+        "topology": "F1R1A1"
+      },
+      "kind": "tail_generated",
+      "name": "tail_generated_carl_adaptive_expanded_tail_repaired_05ef74d9bf42",
+      "scope": "independent"
+    },
+    {
+      "arm": "carl_adaptive_matched_tail",
+      "category": "maintained",
+      "input": {
+        "exogenous_sha256": "8417a27dee065affa4d7baa7702d9a4f992388f656194507274bfb388ab76c82",
+        "file_sha256": "4fb2bd4fbd4b6faae99692b9b12557df530dc597ffcaa6079db11a5164f29f04",
+        "instance_id": "00008e0c929e3d778dad90cb0385332dc10bdc06771ac1350a9054f81b6d0331",
+        "path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/carl_repair/three_source/cohorts/instances/tail_generated/00008e0c929e3d778dad90cb0385332dc10bdc06771ac1350a9054f81b6d0331.npz",
+        "root": "23d85260bfb3a729b76be5f8f2bc7acd0d6d0bb0e5a73845dafd307a5b2be333"
+      },
+      "input_context": {
+        "actors": {
+          "adjacent_traffic": [
+            5
+          ],
+          "front_closing": [
+            1
+          ]
+        },
+        "contexts": [
+          "front_closing",
+          "adjacent_traffic"
+        ],
+        "initial_roles": [
+          {
+            "bumper_gap_m": 11.997440338134766,
+            "lane": 1,
+            "relation": "front",
+            "relative_speed_mps": -1.4762039184570312,
+            "side": "same",
+            "slot": 1
+          },
+          {
+            "bumper_gap_m": 25.45307445526123,
+            "lane": 0,
+            "relation": "front",
+            "relative_speed_mps": -4.223997116088867,
+            "side": "adjacent",
+            "slot": 5
+          }
+        ],
+        "instance_id": "00008e0c929e3d778dad90cb0385332dc10bdc06771ac1350a9054f81b6d0331",
+        "root": "23d85260bfb3a729b76be5f8f2bc7acd0d6d0bb0e5a73845dafd307a5b2be333",
+        "topology": "F1R0A1"
+      },
+      "kind": "tail_generated",
+      "name": "tail_generated_carl_adaptive_matched_tail_maintained_00008e0c929e",
+      "scope": "independent"
+    },
+    {
+      "arm": "carl_guided_tail",
+      "category": "maintained",
+      "input": {
+        "exogenous_sha256": "31d463b636873b481d0e9734f4056de8750381b605b9bafcd66b6da7b1cbde53",
+        "file_sha256": "6dc26925309e21b4d727c16e2151e4261ac6cf7b2a8f6230a50fa1a92e29c85e",
+        "instance_id": "0009fc8e9215fa4d57df6d34c94fcaa492d0a2ade32e2d3d4f5be77b842f2e83",
+        "path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/carl_repair/three_source/cohorts/instances/tail_generated/0009fc8e9215fa4d57df6d34c94fcaa492d0a2ade32e2d3d4f5be77b842f2e83.npz",
+        "root": "5eff1b6b0c662db8d12d6f8782cc50253fb82ecd0922be735d2e4a6bdb3cfab7"
+      },
+      "input_context": {
+        "actors": {
+          "adjacent_traffic": [
+            3,
+            5
+          ],
+          "front_closing": [
+            1
+          ]
+        },
+        "contexts": [
+          "front_closing",
+          "adjacent_traffic"
+        ],
+        "initial_roles": [
+          {
+            "bumper_gap_m": 13.693167209625244,
+            "lane": 1,
+            "relation": "front",
+            "relative_speed_mps": -0.6543846130371094,
+            "side": "same",
+            "slot": 1
+          },
+          {
+            "bumper_gap_m": 56.96667003631592,
+            "lane": 2,
+            "relation": "front",
+            "relative_speed_mps": 1.9993629455566406,
+            "side": "adjacent",
+            "slot": 3
+          },
+          {
+            "bumper_gap_m": 93.70301532745361,
+            "lane": 0,
+            "relation": "front",
+            "relative_speed_mps": -6.201488494873047,
+            "side": "adjacent",
+            "slot": 5
+          }
+        ],
+        "instance_id": "0009fc8e9215fa4d57df6d34c94fcaa492d0a2ade32e2d3d4f5be77b842f2e83",
+        "root": "5eff1b6b0c662db8d12d6f8782cc50253fb82ecd0922be735d2e4a6bdb3cfab7",
+        "topology": "F1R0A1"
+      },
+      "kind": "tail_generated",
+      "name": "tail_generated_carl_guided_tail_maintained_0009fc8e9215",
+      "scope": "independent"
+    },
+    {
+      "arm": "carl_adaptive_expanded_tail",
+      "category": "persistent",
+      "input": {
+        "exogenous_sha256": "35c510e79a2a67fa8ee0fb791685d8b506a07ef2e489a293f0fa6530cc28d7f1",
+        "file_sha256": "d50c00182f6aa6eb619df7c3c783afda8f7e349f9f324c80654600314a8baf11",
+        "instance_id": "09a7735c926caa0de7eea69c84846c34ff57f228eab9a7a6c3a87d0e535f048b",
+        "path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/carl_repair/three_source/cohorts/instances/tail_generated/09a7735c926caa0de7eea69c84846c34ff57f228eab9a7a6c3a87d0e535f048b.npz",
+        "root": "d7de1544b123706d7304a3a1aa7298e105835e3a3c8099ce786c0eb017a3001b"
+      },
+      "input_context": {
+        "actors": {
+          "adjacent_traffic": [
+            3,
+            4,
+            5,
+            6
+          ],
+          "front_and_rear": [
+            1,
+            2
+          ],
+          "front_closing": [
+            1
+          ],
+          "rear_closing": [
+            2
+          ]
+        },
+        "contexts": [
+          "rear_closing",
+          "front_closing",
+          "front_and_rear",
+          "adjacent_traffic"
+        ],
+        "initial_roles": [
+          {
+            "bumper_gap_m": 9.49315357208252,
+            "lane": 1,
+            "relation": "front",
+            "relative_speed_mps": -1.8564090728759766,
+            "side": "same",
+            "slot": 1
+          },
+          {
+            "bumper_gap_m": 18.732677459716797,
+            "lane": 1,
+            "relation": "rear",
+            "relative_speed_mps": 2.542348861694336,
+            "side": "same",
+            "slot": 2
+          },
+          {
+            "bumper_gap_m": 0.22355413436889648,
+            "lane": 2,
+            "relation": "front",
+            "relative_speed_mps": 3.816835403442383,
+            "side": "adjacent",
+            "slot": 3
+          },
+          {
+            "bumper_gap_m": 34.69597816467285,
+            "lane": 2,
+            "relation": "rear",
+            "relative_speed_mps": 7.108091354370117,
+            "side": "adjacent",
+            "slot": 4
+          },
+          {
+            "bumper_gap_m": -9.284934997558594,
+            "lane": 0,
+            "relation": "alongside",
+            "relative_speed_mps": -2.2074508666992188,
+            "side": "adjacent",
+            "slot": 5
+          },
+          {
+            "bumper_gap_m": 125.2706127166748,
+            "lane": 0,
+            "relation": "rear",
+            "relative_speed_mps": -1.8059844970703125,
+            "side": "adjacent",
+            "slot": 6
+          }
+        ],
+        "instance_id": "09a7735c926caa0de7eea69c84846c34ff57f228eab9a7a6c3a87d0e535f048b",
+        "root": "d7de1544b123706d7304a3a1aa7298e105835e3a3c8099ce786c0eb017a3001b",
+        "topology": "F1R1A1"
+      },
+      "kind": "tail_generated",
+      "name": "tail_generated_carl_adaptive_expanded_tail_persistent_09a7735c926c",
+      "scope": "independent"
+    },
+    {
+      "arm": "carl_adaptive_matched_tail",
+      "category": "persistent",
+      "input": {
+        "exogenous_sha256": "b9a559efc2576c9f1061cd7550fe355857959dd65f1ad75c65c16bd3212ad372",
+        "file_sha256": "71cf7e18b098279fefd363222290474c78dac5423282f19254ae94db5b88e969",
+        "instance_id": "0a923ed8f2af0645a53ebe28f1d3fca1bb5ca83d7b3a62c4c4a8131e58ac56d4",
+        "path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/carl_repair/three_source/cohorts/instances/tail_generated/0a923ed8f2af0645a53ebe28f1d3fca1bb5ca83d7b3a62c4c4a8131e58ac56d4.npz",
+        "root": "c41c72c4af4eca07fec2fba3a89574401615681014f74a0cd797ec6c8f13c423"
+      },
+      "input_context": {
+        "actors": {
+          "adjacent_traffic": [
+            3,
+            4,
+            5,
+            6
+          ],
+          "front_and_rear": [
+            1,
+            2
+          ],
+          "front_closing": [
+            1
+          ],
+          "rear_closing": [
+            2
+          ]
+        },
+        "contexts": [
+          "rear_closing",
+          "front_closing",
+          "front_and_rear",
+          "adjacent_traffic"
+        ],
+        "initial_roles": [
+          {
+            "bumper_gap_m": 3.5146656036376953,
+            "lane": 1,
+            "relation": "front",
+            "relative_speed_mps": -1.853384017944336,
+            "side": "same",
+            "slot": 1
+          },
+          {
+            "bumper_gap_m": 19.46495485305786,
+            "lane": 1,
+            "relation": "rear",
+            "relative_speed_mps": 1.4668025970458984,
+            "side": "same",
+            "slot": 2
+          },
+          {
+            "bumper_gap_m": 0.5643219947814941,
+            "lane": 2,
+            "relation": "front",
+            "relative_speed_mps": 3.3948612213134766,
+            "side": "adjacent",
+            "slot": 3
+          },
+          {
+            "bumper_gap_m": -0.22264671325683594,
+            "lane": 2,
+            "relation": "alongside",
+            "relative_speed_mps": 1.1943893432617188,
+            "side": "adjacent",
+            "slot": 4
+          },
+          {
+            "bumper_gap_m": 86.62399196624756,
+            "lane": 0,
+            "relation": "front",
+            "relative_speed_mps": -0.45207786560058594,
+            "side": "adjacent",
+            "slot": 5
+          },
+          {
+            "bumper_gap_m": -5.059988021850586,
+            "lane": 0,
+            "relation": "alongside",
+            "relative_speed_mps": -3.502798080444336,
+            "side": "adjacent",
+            "slot": 6
+          }
+        ],
+        "instance_id": "0a923ed8f2af0645a53ebe28f1d3fca1bb5ca83d7b3a62c4c4a8131e58ac56d4",
+        "root": "c41c72c4af4eca07fec2fba3a89574401615681014f74a0cd797ec6c8f13c423",
+        "topology": "F1R1A1"
+      },
+      "kind": "tail_generated",
+      "name": "tail_generated_carl_adaptive_matched_tail_persistent_0a923ed8f2af",
+      "scope": "independent"
+    },
+    {
+      "arm": "carl_guided_tail",
+      "category": "regression",
+      "input": {
+        "exogenous_sha256": "a03c37df26341867643d0e7725af50486901d2ebd989d0600f3f639244de9e42",
+        "file_sha256": "c48d651b879e2ce593e70bdd42177c41f1339aac89ddbbc58bee2f54da0e11c8",
+        "instance_id": "0d2dc0976d255b9669cc6ffde7adffc1a7b489cbfa0f79dd4851794bffa4f06c",
+        "path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/carl_repair/three_source/cohorts/instances/tail_generated/0d2dc0976d255b9669cc6ffde7adffc1a7b489cbfa0f79dd4851794bffa4f06c.npz",
+        "root": "2cc05c46788b8018f75bfeed9a2105cc5e7bc3cf709f6d823c09f68c8ed64f68"
+      },
+      "input_context": {
+        "actors": {
+          "adjacent_traffic": [
+            5
+          ],
+          "front_closing": [
+            1
+          ]
+        },
+        "contexts": [
+          "front_closing",
+          "adjacent_traffic"
+        ],
+        "initial_roles": [
+          {
+            "bumper_gap_m": 29.047257900238037,
+            "lane": 1,
+            "relation": "front",
+            "relative_speed_mps": -0.8668365478515625,
+            "side": "same",
+            "slot": 1
+          },
+          {
+            "bumper_gap_m": 25.725868225097656,
+            "lane": 0,
+            "relation": "front",
+            "relative_speed_mps": -10.618705749511719,
+            "side": "adjacent",
+            "slot": 5
+          }
+        ],
+        "instance_id": "0d2dc0976d255b9669cc6ffde7adffc1a7b489cbfa0f79dd4851794bffa4f06c",
+        "root": "2cc05c46788b8018f75bfeed9a2105cc5e7bc3cf709f6d823c09f68c8ed64f68",
+        "topology": "F1R0A1"
+      },
+      "kind": "tail_generated",
+      "name": "tail_generated_carl_guided_tail_regression_0d2dc0976d25",
+      "scope": "independent"
+    },
+    {
+      "arm": "carl_adaptive_expanded_tail",
+      "category": "regression",
+      "input": {
+        "exogenous_sha256": "9badac15848134564a8ce6b57cf1c222e8c48f910182e670e49bbc69890d4a71",
+        "file_sha256": "d4b00779796b7158ca271a02b0e098e8befde55468c3d2368ff39b5b6018ae64",
+        "instance_id": "01d2dff3140ba89674bde699ed9d3da79adae54838b2eb0824cbba4fecca67d0",
+        "path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/carl_repair/three_source/cohorts/instances/tail_generated/01d2dff3140ba89674bde699ed9d3da79adae54838b2eb0824cbba4fecca67d0.npz",
+        "root": "61fb53a939a9744d8393c9ac0209d1779bff6b194639d91e692611e1aa13fd8d"
+      },
+      "input_context": {
+        "actors": {
+          "adjacent_traffic": [
+            5,
+            6
+          ],
+          "front_and_rear": [
+            1,
+            2
+          ]
+        },
+        "contexts": [
+          "front_and_rear",
+          "adjacent_traffic"
+        ],
+        "initial_roles": [
+          {
+            "bumper_gap_m": 63.06604290008545,
+            "lane": 1,
+            "relation": "front",
+            "relative_speed_mps": 0.3854713439941406,
+            "side": "same",
+            "slot": 1
+          },
+          {
+            "bumper_gap_m": 15.866713047027588,
+            "lane": 1,
+            "relation": "rear",
+            "relative_speed_mps": -0.526641845703125,
+            "side": "same",
+            "slot": 2
+          },
+          {
+            "bumper_gap_m": 6.068853378295898,
+            "lane": 0,
+            "relation": "front",
+            "relative_speed_mps": -2.2987213134765625,
+            "side": "adjacent",
+            "slot": 5
+          },
+          {
+            "bumper_gap_m": -8.34242868423462,
+            "lane": 0,
+            "relation": "alongside",
+            "relative_speed_mps": -4.385950088500977,
+            "side": "adjacent",
+            "slot": 6
+          }
+        ],
+        "instance_id": "01d2dff3140ba89674bde699ed9d3da79adae54838b2eb0824cbba4fecca67d0",
+        "root": "61fb53a939a9744d8393c9ac0209d1779bff6b194639d91e692611e1aa13fd8d",
+        "topology": "F1R1A1"
+      },
+      "kind": "tail_generated",
+      "name": "tail_generated_carl_adaptive_expanded_tail_regression_01d2dff3140b",
+      "scope": "independent"
+    },
+    {
+      "arm": "carl_adaptive_matched_tail",
+      "category": "repaired",
+      "input": {
+        "exogenous_sha256": "533e7dba81022f5815635324db37a431dc28612ae299743c14100885294d6c74",
+        "file_sha256": "7da163cfc462a5bafe57dcc0194425e1d0cc159876caa48963f449a9b171f3fe",
+        "instance_id": "04c7dd005aaa81c610b1535d0082716bc5f43d33465fddb451fa2281f3cab4c0",
+        "path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/carl_repair/three_source/cohorts/instances/natural_generated/04c7dd005aaa81c610b1535d0082716bc5f43d33465fddb451fa2281f3cab4c0.npz",
+        "root": "531d19a1a66eade1b39b58f03e3cba993b69b2a65c52fc994a78d32c7cd70466"
+      },
+      "input_context": {
+        "actors": {
+          "adjacent_traffic": [
+            5,
+            6
+          ],
+          "front_and_rear": [
+            1,
+            2
+          ],
+          "front_closing": [
+            1
+          ],
+          "rear_closing": [
+            2
+          ]
+        },
+        "contexts": [
+          "rear_closing",
+          "front_closing",
+          "front_and_rear",
+          "adjacent_traffic"
+        ],
+        "initial_roles": [
+          {
+            "bumper_gap_m": 49.41034698486328,
+            "lane": 1,
+            "relation": "front",
+            "relative_speed_mps": -0.775970458984375,
+            "side": "same",
+            "slot": 1
+          },
+          {
+            "bumper_gap_m": 23.45587682723999,
+            "lane": 1,
+            "relation": "rear",
+            "relative_speed_mps": 0.19629859924316406,
+            "side": "same",
+            "slot": 2
+          },
+          {
+            "bumper_gap_m": -3.9325881004333496,
+            "lane": 0,
+            "relation": "alongside",
+            "relative_speed_mps": -4.4360504150390625,
+            "side": "adjacent",
+            "slot": 5
+          },
+          {
+            "bumper_gap_m": 142.3340606689453,
+            "lane": 0,
+            "relation": "rear",
+            "relative_speed_mps": -4.1734771728515625,
+            "side": "adjacent",
+            "slot": 6
+          }
+        ],
+        "instance_id": "04c7dd005aaa81c610b1535d0082716bc5f43d33465fddb451fa2281f3cab4c0",
+        "root": "531d19a1a66eade1b39b58f03e3cba993b69b2a65c52fc994a78d32c7cd70466",
+        "topology": "F1R1A1"
+      },
+      "kind": "natural_generated",
+      "name": "natural_generated_carl_adaptive_matched_tail_repaired_04c7dd005aaa",
+      "scope": "independent"
+    },
+    {
+      "arm": "carl_guided_tail",
+      "category": "repaired",
+      "input": {
+        "exogenous_sha256": "d512aa0b983ebd5f0dee8f6a4a0b114eb9fbf3913578a4e191b577b8c3a9d0cf",
+        "file_sha256": "f24979a7256c6c9c606b4f10f52baf7186159b18c3f07dfbe980aa61812fbe4d",
+        "instance_id": "0af15e417406ab48f379c17540baac8b876cd6de9455d918a9d092bc788a6162",
+        "path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/carl_repair/three_source/cohorts/instances/natural_generated/0af15e417406ab48f379c17540baac8b876cd6de9455d918a9d092bc788a6162.npz",
+        "root": "9b476141654b07a77fb24df1e2794eb9f5c6f2f6f0d458ca12bfc82d7c8e6252"
+      },
+      "input_context": {
+        "actors": {
+          "adjacent_traffic": [
+            3,
+            4,
+            5,
+            6
+          ],
+          "front_and_rear": [
+            1,
+            2
+          ],
+          "front_closing": [
+            1
+          ],
+          "rear_closing": [
+            2
+          ]
+        },
+        "contexts": [
+          "rear_closing",
+          "front_closing",
+          "front_and_rear",
+          "adjacent_traffic"
+        ],
+        "initial_roles": [
+          {
+            "bumper_gap_m": 40.69159507751465,
+            "lane": 1,
+            "relation": "front",
+            "relative_speed_mps": -1.522268295288086,
+            "side": "same",
+            "slot": 1
+          },
+          {
+            "bumper_gap_m": 20.90425682067871,
+            "lane": 1,
+            "relation": "rear",
+            "relative_speed_mps": 0.13623046875,
+            "side": "same",
+            "slot": 2
+          },
+          {
+            "bumper_gap_m": 20.18718957901001,
+            "lane": 2,
+            "relation": "front",
+            "relative_speed_mps": 0.6877822875976562,
+            "side": "adjacent",
+            "slot": 3
+          },
+          {
+            "bumper_gap_m": 0.908113956451416,
+            "lane": 2,
+            "relation": "rear",
+            "relative_speed_mps": 2.1096572875976562,
+            "side": "adjacent",
+            "slot": 4
+          },
+          {
+            "bumper_gap_m": 29.23836898803711,
+            "lane": 0,
+            "relation": "front",
+            "relative_speed_mps": -5.177951812744141,
+            "side": "adjacent",
+            "slot": 5
+          },
+          {
+            "bumper_gap_m": 61.413408279418945,
+            "lane": 0,
+            "relation": "rear",
+            "relative_speed_mps": -3.9504013061523438,
+            "side": "adjacent",
+            "slot": 6
+          }
+        ],
+        "instance_id": "0af15e417406ab48f379c17540baac8b876cd6de9455d918a9d092bc788a6162",
+        "root": "9b476141654b07a77fb24df1e2794eb9f5c6f2f6f0d458ca12bfc82d7c8e6252",
+        "topology": "F1R1A1"
+      },
+      "kind": "natural_generated",
+      "name": "natural_generated_carl_guided_tail_repaired_0af15e417406",
+      "scope": "independent"
+    },
+    {
+      "arm": "carl_adaptive_expanded_tail",
+      "category": "maintained",
+      "input": {
+        "exogenous_sha256": "349436f46dbefdcb921a4088ad87ed638672aa040a6333b55d24e969d9374e25",
+        "file_sha256": "2aee2cfbe440840f36d7fa967f37ed89582547c5ccb0030617355fe93285009c",
+        "instance_id": "0002376345015888535a44f75e157ba74b92e980673af94b798ec07473cdb01a",
+        "path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/carl_repair/three_source/cohorts/instances/natural_generated/0002376345015888535a44f75e157ba74b92e980673af94b798ec07473cdb01a.npz",
+        "root": "a3b2ea92adbc9499a843f7d70d9a284e5939605c2b4edbf9b594c6baae4008ee"
+      },
+      "input_context": {
+        "actors": {
+          "adjacent_traffic": [
+            5,
+            6
+          ],
+          "front_and_rear": [
+            1,
+            2
+          ]
+        },
+        "contexts": [
+          "front_and_rear",
+          "adjacent_traffic"
+        ],
+        "initial_roles": [
+          {
+            "bumper_gap_m": 47.622119426727295,
+            "lane": 1,
+            "relation": "front",
+            "relative_speed_mps": 0.2376728057861328,
+            "side": "same",
+            "slot": 1
+          },
+          {
+            "bumper_gap_m": 55.28980350494385,
+            "lane": 1,
+            "relation": "rear",
+            "relative_speed_mps": -1.317220687866211,
+            "side": "same",
+            "slot": 2
+          },
+          {
+            "bumper_gap_m": 0.4337592124938965,
+            "lane": 0,
+            "relation": "front",
+            "relative_speed_mps": -5.416860580444336,
+            "side": "adjacent",
+            "slot": 5
+          },
+          {
+            "bumper_gap_m": 9.196683883666992,
+            "lane": 0,
+            "relation": "rear",
+            "relative_speed_mps": -4.479240417480469,
+            "side": "adjacent",
+            "slot": 6
+          }
+        ],
+        "instance_id": "0002376345015888535a44f75e157ba74b92e980673af94b798ec07473cdb01a",
+        "root": "a3b2ea92adbc9499a843f7d70d9a284e5939605c2b4edbf9b594c6baae4008ee",
+        "topology": "F1R1A1"
+      },
+      "kind": "natural_generated",
+      "name": "natural_generated_carl_adaptive_expanded_tail_maintained_000237634501",
+      "scope": "independent"
+    },
+    {
+      "arm": "carl_adaptive_matched_tail",
+      "category": "maintained",
+      "input": {
+        "exogenous_sha256": "c410b5a9f8fbaf36187a00c2b2fff327e556d021a14c45e25b82384e2a5ff836",
+        "file_sha256": "738f3eec917fabd16390376ce5441bd7e5b5f77cd9404339f07665ae362fb387",
+        "instance_id": "003e387992f4db70b1ab46d292b37f5f51c2f83fa085465fc755dc5263a117cd",
+        "path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/carl_repair/three_source/cohorts/instances/natural_generated/003e387992f4db70b1ab46d292b37f5f51c2f83fa085465fc755dc5263a117cd.npz",
+        "root": "8ed9292cfb2f2a182875b30326a4ce668f4e0733d3a58f300b42b85110c16a04"
+      },
+      "input_context": {
+        "actors": {
+          "adjacent_traffic": [
+            5
+          ]
+        },
+        "contexts": [
+          "adjacent_traffic"
+        ],
+        "initial_roles": [
+          {
+            "bumper_gap_m": 23.89893388748169,
+            "lane": 1,
+            "relation": "front",
+            "relative_speed_mps": 0.04845428466796875,
+            "side": "same",
+            "slot": 1
+          },
+          {
+            "bumper_gap_m": 47.063079833984375,
+            "lane": 0,
+            "relation": "front",
+            "relative_speed_mps": -6.373523712158203,
+            "side": "adjacent",
+            "slot": 5
+          }
+        ],
+        "instance_id": "003e387992f4db70b1ab46d292b37f5f51c2f83fa085465fc755dc5263a117cd",
+        "root": "8ed9292cfb2f2a182875b30326a4ce668f4e0733d3a58f300b42b85110c16a04",
+        "topology": "F1R0A1"
+      },
+      "kind": "natural_generated",
+      "name": "natural_generated_carl_adaptive_matched_tail_maintained_003e387992f4",
+      "scope": "independent"
+    },
+    {
+      "arm": "carl_guided_tail",
+      "category": "persistent",
+      "input": {
+        "exogenous_sha256": "203674a4e42c22adf1c7b69247ab5d59ec48a9dbb74472f233ba49701a596cef",
+        "file_sha256": "81289ac130dd37eb60edf409d91dd83f591cf5dacda2c96e4dd63ba78abf4067",
+        "instance_id": "038304f7f317fdf1e5b6f420799af39cbe75d183b78220945733fb718621de75",
+        "path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/carl_repair/three_source/cohorts/instances/natural_generated/038304f7f317fdf1e5b6f420799af39cbe75d183b78220945733fb718621de75.npz",
+        "root": "7bd32b4b90c05ec17d496b4b928b6e052862475a4bfb0d04ba2197078c40191e"
+      },
+      "input_context": {
+        "actors": {
+          "adjacent_traffic": [
+            3,
+            4,
+            5
+          ],
+          "front_closing": [
+            1
+          ]
+        },
+        "contexts": [
+          "front_closing",
+          "adjacent_traffic"
+        ],
+        "initial_roles": [
+          {
+            "bumper_gap_m": 69.09736061096191,
+            "lane": 1,
+            "relation": "front",
+            "relative_speed_mps": -0.7891292572021484,
+            "side": "same",
+            "slot": 1
+          },
+          {
+            "bumper_gap_m": 28.569783210754395,
+            "lane": 2,
+            "relation": "front",
+            "relative_speed_mps": 7.6949005126953125,
+            "side": "adjacent",
+            "slot": 3
+          },
+          {
+            "bumper_gap_m": 6.072073936462402,
+            "lane": 2,
+            "relation": "rear",
+            "relative_speed_mps": 3.47833251953125,
+            "side": "adjacent",
+            "slot": 4
+          },
+          {
+            "bumper_gap_m": 52.69226264953613,
+            "lane": 0,
+            "relation": "front",
+            "relative_speed_mps": -0.8323936462402344,
+            "side": "adjacent",
+            "slot": 5
+          }
+        ],
+        "instance_id": "038304f7f317fdf1e5b6f420799af39cbe75d183b78220945733fb718621de75",
+        "root": "7bd32b4b90c05ec17d496b4b928b6e052862475a4bfb0d04ba2197078c40191e",
+        "topology": "F1R0A1"
+      },
+      "kind": "natural_generated",
+      "name": "natural_generated_carl_guided_tail_persistent_038304f7f317",
+      "scope": "independent"
+    },
+    {
+      "arm": "carl_adaptive_expanded_tail",
+      "category": "persistent",
+      "input": {
+        "exogenous_sha256": "a20bfa6e17adf932317f6fef72881b77a62c156e254405cafa2512c174253b50",
+        "file_sha256": "fe0091d41da003e94bb23c5e794af3a271c8feb719bd6dac8650884c11443c69",
+        "instance_id": "0b158fe50dff1b2fa7c12dde6ba40bb0f0856fc988e26168b8bb100de1f9eb14",
+        "path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/carl_repair/three_source/cohorts/instances/natural_generated/0b158fe50dff1b2fa7c12dde6ba40bb0f0856fc988e26168b8bb100de1f9eb14.npz",
+        "root": "ece961c9b32012588f438dbfde5a698604f0361edd1855232c2a66e48091112c"
+      },
+      "input_context": {
+        "actors": {
+          "adjacent_traffic": [
+            5,
+            6
+          ],
+          "front_and_rear": [
+            1,
+            2
+          ],
+          "rear_closing": [
+            2
+          ]
+        },
+        "contexts": [
+          "rear_closing",
+          "front_and_rear",
+          "adjacent_traffic"
+        ],
+        "initial_roles": [
+          {
+            "bumper_gap_m": 36.97670078277588,
+            "lane": 1,
+            "relation": "front",
+            "relative_speed_mps": 2.0124988555908203,
+            "side": "same",
+            "slot": 1
+          },
+          {
+            "bumper_gap_m": 21.28175163269043,
+            "lane": 1,
+            "relation": "rear",
+            "relative_speed_mps": 0.5739860534667969,
+            "side": "same",
+            "slot": 2
+          },
+          {
+            "bumper_gap_m": 55.216944217681885,
+            "lane": 0,
+            "relation": "front",
+            "relative_speed_mps": 0.8573837280273438,
+            "side": "adjacent",
+            "slot": 5
+          },
+          {
+            "bumper_gap_m": 13.269515037536621,
+            "lane": 0,
+            "relation": "rear",
+            "relative_speed_mps": 1.2220993041992188,
+            "side": "adjacent",
+            "slot": 6
+          }
+        ],
+        "instance_id": "0b158fe50dff1b2fa7c12dde6ba40bb0f0856fc988e26168b8bb100de1f9eb14",
+        "root": "ece961c9b32012588f438dbfde5a698604f0361edd1855232c2a66e48091112c",
+        "topology": "F1R1A1"
+      },
+      "kind": "natural_generated",
+      "name": "natural_generated_carl_adaptive_expanded_tail_persistent_0b158fe50dff",
+      "scope": "independent"
+    },
+    {
+      "arm": "carl_adaptive_matched_tail",
+      "category": "regression",
+      "input": {
+        "exogenous_sha256": "760949b69b665412f886cc69dec275a15ded1d8ce54bbbec6b1aefdd543356a9",
+        "file_sha256": "7c98ca99029ca265fc7a4f18fad64e74ebda11f8ff80ae63098cc5b513f60cf1",
+        "instance_id": "462e75565b65e2cf4e57872976b49e83dd50c1c711ae2186a7f92400fec29f60",
+        "path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/carl_repair/three_source/cohorts/instances/natural_generated/462e75565b65e2cf4e57872976b49e83dd50c1c711ae2186a7f92400fec29f60.npz",
+        "root": "08cd884cbeadffb7fa3b8f70b1ed2d80d7487bd6016c8b0860716e2f59c69810"
+      },
+      "input_context": {
+        "actors": {
+          "adjacent_traffic": [
+            3,
+            4,
+            5,
+            6
+          ],
+          "front_and_rear": [
+            1,
+            2
+          ],
+          "rear_closing": [
+            2
+          ]
+        },
+        "contexts": [
+          "rear_closing",
+          "front_and_rear",
+          "adjacent_traffic"
+        ],
+        "initial_roles": [
+          {
+            "bumper_gap_m": 2.7325973510742188,
+            "lane": 1,
+            "relation": "front",
+            "relative_speed_mps": -0.04110145568847656,
+            "side": "same",
+            "slot": 1
+          },
+          {
+            "bumper_gap_m": 26.25030517578125,
+            "lane": 1,
+            "relation": "rear",
+            "relative_speed_mps": 2.0162906646728516,
+            "side": "same",
+            "slot": 2
+          },
+          {
+            "bumper_gap_m": 23.41091251373291,
+            "lane": 2,
+            "relation": "front",
+            "relative_speed_mps": 1.3757781982421875,
+            "side": "adjacent",
+            "slot": 3
+          },
+          {
+            "bumper_gap_m": 15.456384658813477,
+            "lane": 2,
+            "relation": "rear",
+            "relative_speed_mps": 4.870126724243164,
+            "side": "adjacent",
+            "slot": 4
+          },
+          {
+            "bumper_gap_m": 27.809123992919922,
+            "lane": 0,
+            "relation": "front",
+            "relative_speed_mps": 0.31278419494628906,
+            "side": "adjacent",
+            "slot": 5
+          },
+          {
+            "bumper_gap_m": 40.37270212173462,
+            "lane": 0,
+            "relation": "rear",
+            "relative_speed_mps": 1.4761333465576172,
+            "side": "adjacent",
+            "slot": 6
+          }
+        ],
+        "instance_id": "462e75565b65e2cf4e57872976b49e83dd50c1c711ae2186a7f92400fec29f60",
+        "root": "08cd884cbeadffb7fa3b8f70b1ed2d80d7487bd6016c8b0860716e2f59c69810",
+        "topology": "F1R1A1"
+      },
+      "kind": "natural_generated",
+      "name": "natural_generated_carl_adaptive_matched_tail_regression_462e75565b65",
+      "scope": "independent"
+    },
+    {
+      "arm": "carl_guided_tail",
+      "category": "regression",
+      "input": {
+        "exogenous_sha256": "2af9cdf01b2c665b0d958a9b17badcdcd3f98ea391394c5dd2618944ee96e504",
+        "file_sha256": "100e6d196d231e23f99e1fdd925763e2522396228c6b1ae1b2c283ded534ff4c",
+        "instance_id": "40c78be9fcee06768e9115cbade2da4f045a0437246ae67ce524f590d3ab28ce",
+        "path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/carl_repair/three_source/cohorts/instances/natural_generated/40c78be9fcee06768e9115cbade2da4f045a0437246ae67ce524f590d3ab28ce.npz",
+        "root": "7bcbd222ca6df4a46dd57bcc3e03285abab361eeac20a9721e547d2600994b6a"
+      },
+      "input_context": {
+        "actors": {
+          "adjacent_traffic": [
+            3
+          ]
+        },
+        "contexts": [
+          "adjacent_traffic",
+          "no_modeled_front_or_rear"
+        ],
+        "initial_roles": [
+          {
+            "bumper_gap_m": 105.16914701461792,
+            "lane": 2,
+            "relation": "front",
+            "relative_speed_mps": 7.398176193237305,
+            "side": "adjacent",
+            "slot": 3
+          }
+        ],
+        "instance_id": "40c78be9fcee06768e9115cbade2da4f045a0437246ae67ce524f590d3ab28ce",
+        "root": "7bcbd222ca6df4a46dd57bcc3e03285abab361eeac20a9721e547d2600994b6a",
+        "topology": "F0R0A1"
+      },
+      "kind": "natural_generated",
+      "name": "natural_generated_carl_guided_tail_regression_40c78be9fcee",
+      "scope": "independent"
+    }
+  ],
+  "coverage": [
+    {
+      "arm": "carl_guided_tail",
+      "available": {
+        "maintained": 4903,
+        "other_traffic_failure": 1,
+        "persistent": 24,
+        "regression": 4,
+        "repaired": 68
+      },
+      "kind": "tail_generated"
+    },
+    {
+      "arm": "carl_adaptive_expanded_tail",
+      "available": {
+        "maintained": 4884,
+        "other_traffic_failure": 1,
+        "persistent": 46,
+        "regression": 23,
+        "repaired": 46
+      },
+      "kind": "tail_generated"
+    },
+    {
+      "arm": "carl_adaptive_matched_tail",
+      "available": {
+        "maintained": 4892,
+        "other_traffic_failure": 1,
+        "persistent": 31,
+        "regression": 15,
+        "repaired": 61
+      },
+      "kind": "tail_generated"
+    },
+    {
+      "arm": "carl_guided_tail",
+      "available": {
+        "maintained": 4944,
+        "other_traffic_failure": 0,
+        "persistent": 17,
+        "regression": 3,
+        "repaired": 36
+      },
+      "kind": "natural_generated"
+    },
+    {
+      "arm": "carl_adaptive_expanded_tail",
+      "available": {
+        "maintained": 4940,
+        "other_traffic_failure": 0,
+        "persistent": 29,
+        "regression": 7,
+        "repaired": 24
+      },
+      "kind": "natural_generated"
+    },
+    {
+      "arm": "carl_adaptive_matched_tail",
+      "available": {
+        "maintained": 4943,
+        "other_traffic_failure": 0,
+        "persistent": 17,
+        "regression": 4,
+        "repaired": 36
+      },
+      "kind": "natural_generated"
+    }
+  ],
+  "selection": {
+    "categories": [
+      "repaired",
+      "maintained",
+      "persistent",
+      "regression"
+    ],
+    "maximum": 16,
+    "missing_categories": "zero; no filler examples",
+    "order": "lexicographic instance_id; cycle candidates across category slots"
+  }
+}

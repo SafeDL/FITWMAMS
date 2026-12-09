@@ -1,0 +1,144 @@
+{
+  "seed": 20260926,
+  "frame_rate_hz": 25,
+  "samples_per_window": 150,
+  "stride_frames": 125,
+  "context_radius_m": 30.0,
+  "raw_directory": "/home/hp/FITWMAMS/natural_dataset/inD",
+  "recordings": {
+    "0": {
+      "site": 4,
+      "split": "train_val"
+    },
+    "1": {
+      "site": 4,
+      "split": "train_val"
+    },
+    "2": {
+      "site": 4,
+      "split": "train_val"
+    },
+    "3": {
+      "site": 4,
+      "split": "train_val"
+    },
+    "4": {
+      "site": 4,
+      "split": "test"
+    },
+    "5": {
+      "site": 4,
+      "split": "train_val"
+    },
+    "6": {
+      "site": 4,
+      "split": "train_val"
+    },
+    "7": {
+      "site": 1,
+      "split": "test"
+    },
+    "8": {
+      "site": 1,
+      "split": "train_val"
+    },
+    "9": {
+      "site": 1,
+      "split": "train_val"
+    },
+    "10": {
+      "site": 1,
+      "split": "train_val"
+    },
+    "11": {
+      "site": 1,
+      "split": "test"
+    },
+    "12": {
+      "site": 1,
+      "split": "train_val"
+    },
+    "13": {
+      "site": 1,
+      "split": "train_val"
+    },
+    "14": {
+      "site": 1,
+      "split": "train_val"
+    },
+    "15": {
+      "site": 1,
+      "split": "train_val"
+    },
+    "16": {
+      "site": 1,
+      "split": "train_val"
+    },
+    "17": {
+      "site": 1,
+      "split": "train_val"
+    },
+    "18": {
+      "site": 2,
+      "split": "train_val"
+    },
+    "19": {
+      "site": 2,
+      "split": "test"
+    },
+    "20": {
+      "site": 2,
+      "split": "train_val"
+    },
+    "21": {
+      "site": 2,
+      "split": "train_val"
+    },
+    "22": {
+      "site": 2,
+      "split": "train_val"
+    },
+    "23": {
+      "site": 2,
+      "split": "train_val"
+    },
+    "24": {
+      "site": 2,
+      "split": "train_val"
+    },
+    "25": {
+      "site": 2,
+      "split": "train_val"
+    },
+    "26": {
+      "site": 2,
+      "split": "test"
+    },
+    "27": {
+      "site": 2,
+      "split": "train_val"
+    },
+    "28": {
+      "site": 2,
+      "split": "train_val"
+    },
+    "29": {
+      "site": 2,
+      "split": "train_val"
+    },
+    "30": {
+      "site": 3,
+      "split": "test"
+    },
+    "31": {
+      "site": 3,
+      "split": "train_val"
+    },
+    "32": {
+      "site": 3,
+      "split": "train_val"
+    }
+  },
+  "context": "all co-observed motor vehicles entering the radius during the window; missing samples contribute zero",
+  "interaction": "observed pair at peak SEI, using relative heading and published lane-change flag when available"
+}

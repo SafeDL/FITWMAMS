@@ -1,0 +1,72 @@
+{
+  "materials_sha256": "67754278bd7dcbc912d9b3da236ab621fdf0d292dfdb436bde216b1922cf603a",
+  "training_dynamics_sha256": "089c74468f9da376f6e908b48bc2571682dfa3c8573b8f3994eb810c9e2aca98",
+  "coordinates": [
+    "local_x_m",
+    "local_y_m",
+    "yaw_rad",
+    "speed_mps"
+  ],
+  "groups": {
+    "clear": {
+      "anchors": 500,
+      "physics_steps": 2500,
+      "max_abs_error": [
+        9.5367431640625e-07,
+        2.9802322387695312e-08,
+        3.725290298461914e-09,
+        3.814697265625e-06
+      ]
+    },
+    "curved_ramp": {
+      "anchors": 461,
+      "physics_steps": 2305,
+      "max_abs_error": [
+        9.5367431640625e-07,
+        2.9802322387695312e-08,
+        5.587935447692871e-09,
+        3.814697265625e-06
+      ]
+    },
+    "edge_recovery": {
+      "anchors": 52,
+      "physics_steps": 260,
+      "max_abs_error": [
+        4.76837158203125e-07,
+        1.4901161193847656e-08,
+        3.725290298461914e-09,
+        3.814697265625e-06
+      ]
+    },
+    "following_brake": {
+      "anchors": 281,
+      "physics_steps": 1405,
+      "max_abs_error": [
+        9.5367431640625e-07,
+        7.450580596923828e-09,
+        1.862645149230957e-09,
+        3.814697265625e-06
+      ]
+    },
+    "high_speed_cruise": {
+      "anchors": 1168,
+      "physics_steps": 5840,
+      "max_abs_error": [
+        1.430511474609375e-06,
+        2.9802322387695312e-08,
+        5.587935447692871e-09,
+        7.62939453125e-06
+      ]
+    },
+    "yield": {
+      "anchors": 479,
+      "physics_steps": 2395,
+      "max_abs_error": [
+        1.430511474609375e-06,
+        4.470348358154297e-08,
+        1.1175870895385742e-08,
+        7.62939453125e-06
+      ]
+    }
+  }
+}

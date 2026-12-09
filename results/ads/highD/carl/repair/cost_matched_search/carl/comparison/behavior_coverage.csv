@@ -1,0 +1,7 @@
+repetition,method,qualified,independent_roots,largest_root_outputs,largest_root_fraction,known_contexts,base_behavior_families,families,compound_outputs
+0,uniform,338,4,161,0.47633136094674555,28,3,ego_lane_change_conflict | lateral_corridor_restriction | rear_approach_and_ego_deceleration,97
+0,allocated,426,7,109,0.25586854460093894,48,4,ego_lane_change_conflict | lateral_corridor_restriction | lead_vehicle_braking | rear_approach_and_ego_deceleration,266
+1,uniform,479,1,479,1.0,26,3,ego_lane_change_conflict | lateral_corridor_restriction | rear_approach_and_ego_deceleration,159
+1,allocated,380,5,85,0.2236842105263158,46,4,ego_lane_change_conflict | lateral_corridor_restriction | npc_cut_in | rear_approach_and_ego_deceleration,188
+2,uniform,444,4,423,0.9527027027027027,17,3,ego_lane_change_conflict | lateral_corridor_restriction | rear_approach_and_ego_deceleration,74
+2,allocated,453,5,137,0.30242825607064017,37,3,ego_lane_change_conflict | lateral_corridor_restriction | rear_approach_and_ego_deceleration,214

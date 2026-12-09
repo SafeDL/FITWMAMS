@@ -1,0 +1,37 @@
+{
+  "adaptive_mutation_phases": {
+    "progress": {
+      "ads": 89,
+      "attempt_wall_s": 271.61675288001425,
+      "attempts": 96,
+      "qualified": 22,
+      "utility": 27.009510552238652
+    },
+    "terminal": {
+      "ads": 198,
+      "attempt_wall_s": 649.9355615970126,
+      "attempts": 215,
+      "qualified": 120,
+      "utility": 138.0
+    }
+  },
+  "ads_executions": 359,
+  "attempts": 401,
+  "charged_prefix_s": 1140.8881984800028,
+  "formal_pair_complete": false,
+  "matched_independent_generation_attempts": 90,
+  "new_simulator_or_policy_calls": 0,
+  "objective": 145.0,
+  "operator_feedback": {
+    "completed_mutations": 311,
+    "new_policy_or_world_calls": 0,
+    "reference_cost_s": 2.6760958435006614,
+    "status": "passed"
+  },
+  "physical_steps": 190267,
+  "qualified_outputs": 145,
+  "resource_calls": 1374,
+  "scope": "saved input identity, execution geometry/control bounds, state admission, output deduplication, gains and hard counters; not algorithm superiority or repair efficacy",
+  "status": "passed",
+  "strict_explicit_provenance": true
+}

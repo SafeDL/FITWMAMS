@@ -1,0 +1,25 @@
+{
+  "archived_result_status": "fail",
+  "basis": "Recording-disjoint EVT calibration, matched ranking budgets and full attribution of slot losses.",
+  "checks": {
+    "all_342_source_tail_losses_uniquely_classified": true,
+    "balanced_five_method_budget": true,
+    "five_rates_on_all_four_heldout_recordings": true,
+    "recording_disjointness": true
+  },
+  "heldout_pot_calibration_mae_pp": 0.28978226569895865,
+  "input_sha256": {
+    "results/rounD/runs/traffic_world/evt_comparison/evt_result.json": "fe899fa65dee93564e1e53461fd306b30a5f8e5169aedc8910472e3a90d0e186",
+    "results/rounD/runs/traffic_world/evt_comparison/evt_test_by_recording.csv": "3d1a7f535616d401a2cc9a7e362943869489fe4e8257f44c199c9a31781ff3b5",
+    "results/rounD/runs/traffic_world/evt_comparison/evt_test_calibration.csv": "e1d40852dbdfd75eb15d545751900301ab0e156de04b2c22ffb0b0092efd8326",
+    "results/rounD/runs/traffic_world/evt_comparison/protocol.json": "92b096690a49a88d03eb7d6dc5b6b45ce9820be761338a552b2b9b2cd0c291d6",
+    "results/rounD/runs/traffic_world/evt_comparison/ranked_selections.csv": "4a71ee9c2e6c90bdfed69f023dab55ecce97ef12f19e3dfa59651c00d9d271b5",
+    "results/rounD/runs/traffic_world/evt_comparison/risk_comparison.csv": "a96ebf389d545ca2b06032952d1f62313e447dc936740d467959ce58f8cd8f40",
+    "results/rounD/runs/traffic_world/evt_comparison/slot_loss_causes.csv": "2f989f4e4451dbd37887d993d1aa7c46bc0f38f316110cfb1e3cdec99f998bfa",
+    "results/rounD/runs/traffic_world/evt_comparison/slot_losses.csv": "18fe7bdf189f38d4a294892e5cc1e2cbb44da2aa49bbcf86e68634aabfe6b65e"
+  },
+  "lost_tail": 342,
+  "retained_tail": 1321,
+  "source_tail": 1663,
+  "status": "pass"
+}

@@ -1,0 +1,8 @@
+Method,Calibration_MAE_pp,Initial_legal,Qualified,Failed_events,Discovery_percent_CI95
+Random,—,205/214,200/214,11/200,"5.5 [1.0, 9.4]"
+Minimum TTC,—,206/214,200/214,7/200,"3.5 [1.4, 5.6]"
+Envelope peak,—,203/211,200/211,12/200,"6.0 [2.7, 8.6]"
+"Envelope + exposure
+/ POT-GPD",0.088,202/207,200/207,11/200,"5.5 [1.7, 9.2]"
+"Empirical quantile
+(calibration only)",0.088,—,—,—,—

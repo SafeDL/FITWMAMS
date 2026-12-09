@@ -1,0 +1,96 @@
+{
+  "published_offroad_effect": {
+    "checks": {
+      "collisions": {
+        "auditable": true,
+        "filled_region_count": 14,
+        "findings": [],
+        "image_region_count": 0,
+        "page_count": 1,
+        "stroke_path_count": 12,
+        "summary": {
+          "contained_fill_overlays": 0,
+          "contained_image_overlays": 0,
+          "fail": 0,
+          "warn": 0
+        },
+        "text_trace_count": 14,
+        "thresholds": {
+          "clipping_tolerance_pt": 0.5,
+          "min_overlap_ratio": 0.05,
+          "text_inset_pt": 0.6
+        },
+        "verdict": "PASS",
+        "visible_text_box_count": 14
+      },
+      "fonts": {
+        "all_times_new_roman": true,
+        "families": [
+          "TimesNewRomanPSMT"
+        ]
+      },
+      "return_codes": {
+        "collisions": 0,
+        "text": 0
+      },
+      "text": {
+        "auditable": true,
+        "below_minimum": [],
+        "below_minimum_count": 0,
+        "minimum_found_pt": 8.0,
+        "minimum_required_pt": 5.0,
+        "text_run_count": 4,
+        "warnings": []
+      }
+    },
+    "file": "figures/ads/rounD/flow_planner/offroad_repair/published_offroad_effect.png",
+    "sha256": "90941a786feb7ca28f0ba92495afdb9e705a1712436fb5453af1a5389a0d7c4c"
+  },
+  "published_offroad_transitions": {
+    "checks": {
+      "collisions": {
+        "auditable": true,
+        "filled_region_count": 6,
+        "findings": [],
+        "image_region_count": 0,
+        "page_count": 1,
+        "stroke_path_count": 0,
+        "summary": {
+          "contained_fill_overlays": 12,
+          "contained_image_overlays": 0,
+          "fail": 0,
+          "warn": 0
+        },
+        "text_trace_count": 20,
+        "thresholds": {
+          "clipping_tolerance_pt": 0.5,
+          "min_overlap_ratio": 0.05,
+          "text_inset_pt": 0.6
+        },
+        "verdict": "PASS",
+        "visible_text_box_count": 20
+      },
+      "fonts": {
+        "all_times_new_roman": true,
+        "families": [
+          "TimesNewRomanPSMT"
+        ]
+      },
+      "return_codes": {
+        "collisions": 0,
+        "text": 0
+      },
+      "text": {
+        "auditable": true,
+        "below_minimum": [],
+        "below_minimum_count": 0,
+        "minimum_found_pt": 8.0,
+        "minimum_required_pt": 5.0,
+        "text_run_count": 3,
+        "warnings": []
+      }
+    },
+    "file": "figures/ads/rounD/flow_planner/offroad_repair/published_offroad_transitions.png",
+    "sha256": "62a1a3d5c314d722f887b13530f72522a6d785d22b840928e993d8be117b8f1f"
+  }
+}

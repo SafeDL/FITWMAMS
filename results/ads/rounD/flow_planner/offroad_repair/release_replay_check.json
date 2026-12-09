@@ -1,0 +1,64 @@
+{
+  "arm": "Tail-Repaired",
+  "checked": "all archived NPZ arrays plus terminal frame and stream",
+  "cohorts": {
+    "recorded": {
+      "first_batch_count": 24,
+      "ids": [
+        "r02-v2-f175",
+        "r02-v7-f50",
+        "r02-v8-f50",
+        "r02-v16-f120",
+        "r02-v17-f152",
+        "r02-v19-f198",
+        "r02-v19-f323",
+        "r02-v22-f491",
+        "r02-v22-f616",
+        "r02-v25-f685",
+        "r02-v26-f721",
+        "r02-v26-f846",
+        "r02-v27-f744",
+        "r02-v27-f869",
+        "r02-v29-f902",
+        "r02-v32-f1136",
+        "r02-v33-f1162",
+        "r02-v34-f1184",
+        "r02-v35-f1240",
+        "r02-v37-f1295",
+        "r02-v38-f1656",
+        "r02-v42-f1725",
+        "r02-v43-f1505",
+        "r02-v43-f1630"
+      ]
+    },
+    "tail": {
+      "first_batch_count": 24,
+      "ids": [
+        "7c1b839aa4e03461cd4649cb06a5672c545c019c2c4db6b593a4dc2d68e54da1",
+        "3630900e3c54812a8f03090f4657cf41dd695b6498986c9362604f85b86ddd18",
+        "f4e10dd400ee47a45caf9c82bba30bad984c61bf8df25658b2163190a3a6ef19",
+        "a5ff36e284fe5dd69032f4aadb2b02e6aaed9ebd04f14ace45080326de62a894",
+        "6f38c58eabd68d875001f49c0b5ba0ebea0051974f68a0cc89c4259827d386ca",
+        "de31ce1c7397cd3a82288fa4243c37ddc96403259d8b9c793903eeee2d333bba",
+        "c582401305c13443599db64a11484582fe3f4ee38883e14db54a875ed8e84302",
+        "96673c934be31c2797dc29878637d4a327d8a062b8a3d39f9417befdee8b1dc8",
+        "3baf3cd492242228e0bfd06787cf14fd64a9f13ddd988886a6b280a6497633e0",
+        "4d5c0884781fda7e11ee5b8554194d004db278fc24e6d6bb1c4659b521bb5069",
+        "65a9d92fcfa54b5c23ca07e2e23cc808b7f29511451a5a21f2b8d5c3cfb9c63e",
+        "b4b74e31372dd35753b47c49ee9633cb96f0fc550f909c40ff217c22bfe86632",
+        "db4c455532545325c4be5afd6f5f92904fff1381f7169f0c0744b4d24a86cc3b",
+        "da10e05d634e5914385df99564bd439aec338b7214fba9523327e5679a96c0bb",
+        "7b140ce8cd4b733e9353165fe72fa14424547be75b2e731a835e185a509bbb59",
+        "0e639827e3f23143b340c1860868f8466c686ff297291ef86af0c1181ca967db",
+        "7479bd2faaed480db5aad6991c724ca69e29e885d4ea195f4d28bdd1361e72f0",
+        "bc0146dc8378c620b948e1e119d92fa9ae1a696339244373ac002b3097997eb9",
+        "7786140e1616afebc60e6038fd072ad9b3218a2cb9366d805d8bfe949ee11b41",
+        "341dc0e0c7c19f551c4f17e5b264b141b5616643c90ba3e27f5773d6fe91e517",
+        "800e402cade6ffb4f1518291b0f11424badaa520efd2965d1cf92b526ac501f6",
+        "fa251edebd20da54c8dc82431d9c09acc6461cd498e260e5160acec32283b3c0",
+        "7167ec41bad4b97b3fb0715061dcb152d41c04721c431e68477ce24c4449b2cd",
+        "6240024e2a78b2d70d610ad4b28a92f56954ca4c428284bd8589d2ee5269258c"
+      ]
+    }
+  }
+}

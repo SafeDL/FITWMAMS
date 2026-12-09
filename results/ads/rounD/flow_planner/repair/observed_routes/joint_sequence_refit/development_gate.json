@@ -1,0 +1,85 @@
+{
+  "criteria": {
+    "beats_matched_keep": true,
+    "collision_elimination_ratio_at_least_two": true,
+    "collision_reduces": true,
+    "composite_reduces": true,
+    "independent_power_ready": true,
+    "native_ade_holds": true,
+    "natural_progress_holds": true,
+    "no_mechanism_worsens": true,
+    "offroad_holds": true
+  },
+  "development_sha256": {
+    "Natural-Keep-Only": "26941e3e05e3320aff455f070c251d9fe8ccecf4ab8520f0f7af44981cc74522",
+    "Official": "4fff2b2312ae89d3a482ef20b37b582a1fe03c5c3f4c30d146cdf80cdb1cce43",
+    "Tail-Repaired": "1ac56bc08e67fd77a1b4885eae0ef3ed664a60b0740ea67d6611a56645b40555"
+  },
+  "evidence_sha256": {
+    "results/rounD/runs/policy_repair/repair/observed_routes/conditional_repair/native_Natural-Keep-Only_1000.csv": "2d4a0e428c7f6f3dac153b0adc86317ae0fe2a5517f215f0d52f031f4fa02396",
+    "results/rounD/runs/policy_repair/repair/observed_routes/joint_sequence_refit/metrics_1000.csv": "8d7a9c8d2bd2f5bb04b504ffb9c9778f391fa224214ca533445e7b18522dcc7c",
+    "results/rounD/runs/policy_repair/repair/observed_routes/joint_sequence_refit/native_Tail-Repaired_1000.csv": "7268eef2ab121e399dab9ffba8b3b2ab729549137435667f28f71eeeb943e3d7",
+    "results/rounD/runs/policy_repair/repair/observed_routes/joint_sequence_refit/transitions_1000.csv": "e31e4b4588abf8f81c54f5512bbc8a79e922a91241f1529a4c2e1be933f7a87a",
+    "results/rounD/runs/policy_repair/repair/observed_routes/native_Official_0.csv": "57c4163d5244878f89fd15bfdcdb11b01c16d3b120dcce6401e2d175590b36b4"
+  },
+  "native_ade_drift_m": 0.029247826486907227,
+  "power_analysis": {
+    "natural_collision": {
+      "dev_added": 11,
+      "dev_discordant_rate": 0.140625,
+      "dev_eliminated": 25,
+      "dev_pairs": 256,
+      "dev_reduction": 0.0546875,
+      "discounted_reduction": 0.038281249999999996,
+      "estimated_power": 0.978019870599808,
+      "one_sided_alpha": 0.025,
+      "shrinkage_factor": 0.7,
+      "target_cohort_size": 1500
+    },
+    "natural_violation": {
+      "dev_added": 12,
+      "dev_discordant_rate": 0.15625,
+      "dev_eliminated": 28,
+      "dev_pairs": 256,
+      "dev_reduction": 0.0625,
+      "discounted_reduction": 0.04375,
+      "estimated_power": 0.9906922443027213,
+      "one_sided_alpha": 0.025,
+      "shrinkage_factor": 0.7,
+      "target_cohort_size": 1500
+    },
+    "tail_collision": {
+      "dev_added": 7,
+      "dev_discordant_rate": 0.09765625,
+      "dev_eliminated": 18,
+      "dev_pairs": 256,
+      "dev_reduction": 0.04296875,
+      "discounted_reduction": 0.030078124999999997,
+      "estimated_power": 0.9628831616470748,
+      "one_sided_alpha": 0.025,
+      "shrinkage_factor": 0.7,
+      "target_cohort_size": 1500
+    },
+    "tail_violation": {
+      "dev_added": 11,
+      "dev_discordant_rate": 0.12890625,
+      "dev_eliminated": 22,
+      "dev_pairs": 256,
+      "dev_reduction": 0.04296875,
+      "discounted_reduction": 0.030078124999999997,
+      "estimated_power": 0.9025241022599197,
+      "one_sided_alpha": 0.025,
+      "shrinkage_factor": 0.7,
+      "target_cohort_size": 1500
+    }
+  },
+  "protocol_sha256": "e65861ae3dc0dfb1accd2d84fc6d94d1e8ad7c0b890ee5dae398f3523c1f6a98",
+  "road_conflict_forecast": null,
+  "status": "pass",
+  "target_cohort_size": 1500,
+  "weights_sha256": {
+    "Natural-Keep-Only": "c2fc82df949418fcbb4542b272c21e208bd9f267c05dde02a111134c54fcd5ac",
+    "Official": "9231b4c02968c9e42dd2881ad3e7dd4bd362796f7b2c0158e0458c4ab3bde88e",
+    "Tail-Repaired": "34425d384ba533e78ed7cd4fc5bea7f554ede47c98db81803171fd13a8125938"
+  }
+}

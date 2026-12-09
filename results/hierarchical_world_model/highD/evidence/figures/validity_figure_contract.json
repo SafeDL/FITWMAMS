@@ -1,0 +1,15 @@
+{
+  "scope": "Autonomous long-horizon naturalness and component interaction capability only; downstream ADS benefits belong to the third method component.",
+  "backend": "Python, existing matplotlib workflow",
+  "export": "7.2 inch, 300 dpi PNG, genuine Times New Roman",
+  "new_simulation_runs": 0,
+  "model_changes": false,
+  "figures": {
+    "long_horizon_distribution_evolution": "Early/late distribution shapes plus within-recording paired drift; separates shape from temporal change.",
+    "contextual_response_by_spacing": "All 21 prescribed topology-gap cells and all modes; do not hide short-gap failures in marginal averages.",
+    "paired_response_timing_and_observation": "Timing against all pairs, with contact-limited observations visible; prevents responder-only latency interpretation."
+  },
+  "adaptation": "Original plots using existing project style; literature supplies experimental organization, never artwork or numerical data.",
+  "uncertainty": "Nine-recording cluster bootstrap, 2000 resamples for natural distributions and highD event summaries; fixed controlled cells descriptive only.",
+  "source_mapping": "Saved window counts to normalized densities/JSD; saved paired metrics to cell means and empirical detection curves; all exclusions documented in captions."
+}

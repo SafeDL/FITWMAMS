@@ -1,0 +1,54 @@
+{
+  "tests": {
+    "initial_passed": 403,
+    "initial_failed": 2,
+    "followup_passed": 2,
+    "unique_test_cases_verified": 405,
+    "fix": "AnalyticSampler now provides road_projection_delta=None under the same sampler contract; no tests removed or physical checks relaxed.",
+    "logs": [
+      "tests.log",
+      "tests_followup.log"
+    ]
+  },
+  "new_source_calls": 32,
+  "all_execution_hashes_verified": true,
+  "exact_executed_source_snapshots_verified": true,
+  "all_plan_outputs_recorded": true,
+  "gif_count": 7,
+  "decoded_gif_frames": 334,
+  "gif_hashes_verified": true,
+  "gif_only_no_static_derivatives": true,
+  "gallery_links_verified": true,
+  "inspected_gifs": [
+    "road_largest.gif",
+    "initial_npc.gif"
+  ],
+  "protected_models": {
+    "official": "7a441df91ebe1c912d8262010c40486da24f425f757e2b4228072e251ab67d45",
+    "accepted_enhanced": "84af836087a6bd92d3df83729c5ec5adaa37ee621ad503daea9a15332c5342a2"
+  },
+  "source_pool_sha256": "f58e61cb334d5fe1b61b84f6f938a402ef6491fcb111d0ae305cd1708b827778",
+  "no_training_or_nuplan_execution": true,
+  "remaining_issue": "Low-speed planning remains; road_smallest later has NPC road overhang. Neither is accepted as solved.",
+  "ruff": "passed",
+  "git_diff_check": "passed",
+  "preflight_protocol": {
+    "base": "protocol.json",
+    "base_sha256": "80bad9193daf88e4bfe0690186b1c56aab5fc8e26898b1f82a14b1862e5c4dc7",
+    "replace_fields": {
+      "revision": {
+        "execution_revision": "012b0b1ef76d8825122f1dcdb4bb4da76d4cf590c9a99875c677c22dec7a37b4"
+      },
+      "runtime_files": {
+        "ads/search/validity_retest.py": "1fabe7e2e20f8e2e4733d1ee09a165faf56a1687be716748ae80f6aecadc34c4"
+      }
+    },
+    "original_sha256": "a89a2f278d782e16a867fedca607d98dfd42b5daf9d000ab299c21c168112e5d",
+    "serialization": {
+      "ensure_ascii": true,
+      "sort_keys": true,
+      "indent": 2,
+      "final_newline": true
+    }
+  }
+}

@@ -1,0 +1,11 @@
+window_type,topology,events
+short,none,0
+short,front,1
+short,rear,1
+short,front+rear,21
+short,unknown_visibility,4
+long_log,none,0
+long_log,front,7
+long_log,rear,14
+long_log,front+rear,155
+long_log,unknown_visibility,39

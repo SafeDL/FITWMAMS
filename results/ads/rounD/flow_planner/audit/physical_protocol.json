@@ -1,0 +1,16 @@
+{
+  "admission_decision": "Only a sound nominal bound with separately verified artifact attribution can support rejection. Missing tested controls alone are unresolved.",
+  "frozen_input_sha256": {
+    "results/rounD/runs/traffic_world/gate_a/deployment.json": "87d2391cdc85988cb87f951da6110530b5525710db4970c07e4dacffe597272f",
+    "results/rounD/runs/traffic_world/gate_a/flow_full_native_lqr_outcomes.csv": "253489e6c6f1568a329bbb2d15baaef5a89e0fedb9305d10170a37ef1d074a02",
+    "results/rounD/runs/traffic_world/gate_a/panel.json": "15afa1f56c88b98011e0b9c90287e51c98d4c5f05f3749af1908fcbdbb0f702a"
+  },
+  "horizons_steps": [
+    15,
+    20
+  ],
+  "physical_step_s": 0.04,
+  "seed": 20260926,
+  "support_min_recorded_fraction": 0.99,
+  "training_updates": 0
+}

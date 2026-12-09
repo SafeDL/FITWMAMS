@@ -1,0 +1,35 @@
+{
+  "candidates": {
+    "anchored025": [
+      0.25,
+      false
+    ],
+    "anchored050": [
+      0.5,
+      false
+    ],
+    "anchored_supported025": [
+      0.25,
+      true
+    ],
+    "anchored_supported050": [
+      0.5,
+      true
+    ],
+    "pchip": [
+      0.0,
+      false
+    ]
+  },
+  "control_sha256": "3d455150e080603e02584c2bdce43ce017eb62676a3c6c39a4a8659d831a529f",
+  "rationale": "Reduce residual perturbations around the nominal soft knots. Supported variants may keep the PCHIP trajectory if map-only actor tracking is infeasible under the learned correction.",
+  "recordings": [
+    3,
+    12,
+    13
+  ],
+  "seed": 20260926,
+  "split": "val",
+  "weight_sha256": "5232cf7eb2e88d6fe8a0171a5297a17d5d4df45352a3010c45dd98b7e0df18e4",
+  "windows": 1873
+}

@@ -1,0 +1,442 @@
+{
+  "anchor_gate": {
+    "max_following_acceleration_mps2": 0.15,
+    "min_open_road_acceleration_mps2": 0.0,
+    "steering_ratio": [
+      0.8,
+      1.2
+    ]
+  },
+  "balanced_retention": true,
+  "checks": {
+    "following_braking_retained": true,
+    "lateral_avoidance_retained": true,
+    "open_road_braking_released": true,
+    "routine_front_collision_not_increased": true,
+    "routine_union_not_increased": true,
+    "tail_collision_reduced": true,
+    "tail_offroad_reduced": false
+  },
+  "fixed_anchors": {
+    "carl_adaptive_expanded_tail": {
+      "critical_window": {
+        "acceleration_median_delta_mps2": 0.036719989776611284,
+        "acceleration_release_fraction": 0.5,
+        "anchors": 2,
+        "root_equal_mae": {
+          "official": [
+            0.6055487096309662,
+            0.03890024428255856
+          ],
+          "student": [
+            0.5907917320728302,
+            0.027580502210184932
+          ]
+        },
+        "roots": 2,
+        "steering_magnitude_median_ratio": 0.688937783241272
+      },
+      "following_braking": {
+        "acceleration_median_delta_mps2": -0.20851440429687496,
+        "acceleration_release_fraction": 0.046875,
+        "anchors": 64,
+        "root_equal_mae": {
+          "official": [
+            0.0,
+            0.0
+          ],
+          "student": [
+            0.08458846327266656,
+            0.027090516020336963
+          ]
+        },
+        "roots": 64,
+        "steering_magnitude_median_ratio": 0.7374361157417297
+      },
+      "free_flow": {
+        "acceleration_median_delta_mps2": -0.0008359909057618076,
+        "acceleration_release_fraction": 0.484375,
+        "anchors": 64,
+        "root_equal_mae": {
+          "official": [
+            0.0,
+            0.0
+          ],
+          "student": [
+            0.02861614916326971,
+            0.007679647650775223
+          ]
+        },
+        "roots": 64,
+        "steering_magnitude_median_ratio": 0.8607324957847595
+      },
+      "lateral_avoidance": {
+        "acceleration_median_delta_mps2": -0.13645229339599607,
+        "acceleration_release_fraction": 0.234375,
+        "anchors": 64,
+        "root_equal_mae": {
+          "official": [
+            0.0,
+            0.0
+          ],
+          "student": [
+            0.05570337324547836,
+            0.019321693946039886
+          ]
+        },
+        "roots": 64,
+        "steering_magnitude_median_ratio": 0.808014839887619
+      },
+      "native_development": {
+        "acceleration_median_delta_mps2": -0.00012717247009275123,
+        "acceleration_release_fraction": 0.46875,
+        "anchors": 64,
+        "root_equal_mae": {
+          "official": [
+            0.0,
+            0.0
+          ],
+          "student": [
+            0.010469360291040175,
+            0.0018165129730456364
+          ]
+        },
+        "roots": 64,
+        "steering_magnitude_median_ratio": 0.9421401619911194
+      },
+      "open_road_overbraking": {
+        "acceleration_median_delta_mps2": 0.05207118988037107,
+        "acceleration_release_fraction": 0.671875,
+        "anchors": 64,
+        "root_equal_mae": {
+          "official": [
+            0.0,
+            0.0
+          ],
+          "student": [
+            0.03835555113982991,
+            0.0066971219334845955
+          ]
+        },
+        "roots": 64,
+        "steering_magnitude_median_ratio": null
+      }
+    }
+  },
+  "interaction_projection": true,
+  "known_danger": {
+    "clean_repaired_roots": 1,
+    "clean_repairs": 30,
+    "inference": "Descriptive related variants and independent held-out roots",
+    "instance_repair_fraction": 0.42857142857142855,
+    "instances": 70,
+    "per_root": {
+      "c05870665d6787c3fd59dbcc321f9d2399b7b7505a3766c93c93fb67f88cd73a": {
+        "clean_repairs": 30,
+        "instances": 42,
+        "offroad": 0,
+        "remaining_collisions": 12
+      },
+      "d58f4c0c5cd71beb0158bf93152ca399c16b38c8e8b6106105d868d2a91dad39": {
+        "clean_repairs": 0,
+        "instances": 28,
+        "offroad": 0,
+        "remaining_collisions": 28
+      }
+    },
+    "root_repair_fraction": 0.5,
+    "roots": 2
+  },
+  "models": {
+    "carl_adaptive_expanded_tail": {
+      "path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/carl_repair/three_source/training/final/interaction_projection_balanced_retention/carl_adaptive_expanded_tail/deployment.json",
+      "sha256": "625b623674a019b8e5ad0b2c0b9141b138ded7c6506971e534dd93b90b303ac7"
+    }
+  },
+  "passed": false,
+  "regressions": {
+    "candidate": {
+      "path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/carl_repair/three_source/training/final/interaction_projection_balanced_retention/carl_adaptive_expanded_tail/deployment.json",
+      "sha256": "625b623674a019b8e5ad0b2c0b9141b138ded7c6506971e534dd93b90b303ac7"
+    },
+    "examples": [],
+    "new_reached_following_braking_regressions": 0,
+    "tag": "interaction_projection_balanced_retention_carl_adaptive_expanded_tail"
+  },
+  "results": {
+    "natural_generated": {
+      "expanded_vs_official": {
+        "avoidable_stop": {
+          "added": 0,
+          "after": 0,
+          "after_rate": 0.0,
+          "alpha": 0.05,
+          "before": 0,
+          "before_rate": 0.0,
+          "both_safe": 1024,
+          "confidence_interval": [
+            -0.004270179630208315,
+            0.004270179630208315
+          ],
+          "difference_after_minus_before": 0.0,
+          "mcnemar_exact_two_sided_p": 1.0,
+          "method": "paired_discordance_exact_binomial_bonferroni",
+          "n_instances": 1024,
+          "one_sided_upper": 0.0035959404068344504,
+          "persistent": 0,
+          "relative_reduction": null,
+          "repaired": 0
+        },
+        "collision": {
+          "added": 1,
+          "after": 2,
+          "after_rate": 0.001953125,
+          "alpha": 0.05,
+          "before": 7,
+          "before_rate": 0.0068359375,
+          "both_safe": 1016,
+          "confidence_interval": [
+            -0.013810049825567668,
+            0.004379958751465839
+          ],
+          "difference_after_minus_before": -0.0048828125,
+          "mcnemar_exact_two_sided_p": 0.125,
+          "method": "paired_discordance_exact_binomial_bonferroni",
+          "n_instances": 1024,
+          "one_sided_upper": 0.0032756953847714815,
+          "persistent": 1,
+          "relative_reduction": 0.7142857142857143,
+          "repaired": 6
+        },
+        "collision_by_interaction": {
+          "adjacent_owned": {
+            "added": 0,
+            "after": 1,
+            "before": 2,
+            "repaired": 1
+          },
+          "front_tracking": {
+            "added": 0,
+            "after": 0,
+            "before": 5,
+            "repaired": 5
+          },
+          "rear_owned": {
+            "added": 1,
+            "after": 1,
+            "before": 0,
+            "repaired": 0
+          }
+        },
+        "collision_or_offroad": {
+          "added": 4,
+          "after": 8,
+          "after_rate": 0.0078125,
+          "alpha": 0.05,
+          "before": 11,
+          "before_rate": 0.0107421875,
+          "both_safe": 1009,
+          "confidence_interval": [
+            -0.014334257723878648,
+            0.008592024905154379
+          ],
+          "difference_after_minus_before": -0.0029296875,
+          "mcnemar_exact_two_sided_p": 0.548828125,
+          "method": "paired_discordance_exact_binomial_bonferroni",
+          "n_instances": 1024,
+          "one_sided_upper": 0.007218416935428408,
+          "persistent": 4,
+          "relative_reduction": 0.2727272727272727,
+          "repaired": 7
+        },
+        "offroad": {
+          "added": 3,
+          "after": 6,
+          "after_rate": 0.005859375,
+          "alpha": 0.05,
+          "before": 4,
+          "before_rate": 0.00390625,
+          "both_safe": 1017,
+          "confidence_interval": [
+            -0.005751693083323736,
+            0.009467432951256915
+          ],
+          "difference_after_minus_before": 0.001953125,
+          "mcnemar_exact_two_sided_p": 0.625,
+          "method": "paired_discordance_exact_binomial_bonferroni",
+          "n_instances": 1024,
+          "one_sided_upper": 0.00851298516541497,
+          "persistent": 3,
+          "relative_reduction": -0.5,
+          "repaired": 1
+        },
+        "safe_progress_instances": 1013,
+        "safe_progress_median_delta_m": -0.6178436279296875,
+        "stalled": {
+          "added": 1,
+          "after": 1,
+          "after_rate": 0.0009765625,
+          "alpha": 0.05,
+          "before": 0,
+          "before_rate": 0.0,
+          "both_safe": 1023,
+          "confidence_interval": [
+            -0.004257895738679969,
+            0.0062150255600536474
+          ],
+          "difference_after_minus_before": 0.0009765625,
+          "mcnemar_exact_two_sided_p": 1.0,
+          "method": "paired_discordance_exact_binomial_bonferroni",
+          "n_instances": 1024,
+          "one_sided_upper": 0.005428927737063288,
+          "persistent": 0,
+          "relative_reduction": null,
+          "repaired": 0
+        }
+      }
+    },
+    "tail_generated": {
+      "expanded_vs_official": {
+        "avoidable_stop": {
+          "added": 0,
+          "after": 0,
+          "after_rate": 0.0,
+          "alpha": 0.05,
+          "before": 0,
+          "before_rate": 0.0,
+          "both_safe": 1024,
+          "confidence_interval": [
+            -0.004270179630208315,
+            0.004270179630208315
+          ],
+          "difference_after_minus_before": 0.0,
+          "mcnemar_exact_two_sided_p": 1.0,
+          "method": "paired_discordance_exact_binomial_bonferroni",
+          "n_instances": 1024,
+          "one_sided_upper": 0.0035959404068344504,
+          "persistent": 0,
+          "relative_reduction": null,
+          "repaired": 0
+        },
+        "collision": {
+          "added": 2,
+          "after": 6,
+          "after_rate": 0.005859375,
+          "alpha": 0.05,
+          "before": 8,
+          "before_rate": 0.0078125,
+          "both_safe": 1014,
+          "confidence_interval": [
+            -0.010812422249325397,
+            0.007047823023695311
+          ],
+          "difference_after_minus_before": -0.001953125,
+          "mcnemar_exact_two_sided_p": 0.6875,
+          "method": "paired_discordance_exact_binomial_bonferroni",
+          "n_instances": 1024,
+          "one_sided_upper": 0.005972066996414345,
+          "persistent": 4,
+          "relative_reduction": 0.25,
+          "repaired": 4
+        },
+        "collision_by_interaction": {
+          "adjacent_owned": {
+            "added": 0,
+            "after": 1,
+            "before": 2,
+            "repaired": 1
+          },
+          "adjacent_tracking": {
+            "added": 0,
+            "after": 0,
+            "before": 1,
+            "repaired": 1
+          },
+          "front_tracking": {
+            "added": 1,
+            "after": 1,
+            "before": 2,
+            "repaired": 2
+          },
+          "rear_owned": {
+            "added": 2,
+            "after": 2,
+            "before": 2,
+            "repaired": 2
+          },
+          "rear_tracking": {
+            "added": 1,
+            "after": 2,
+            "before": 1,
+            "repaired": 0
+          }
+        },
+        "collision_or_offroad": {
+          "added": 6,
+          "after": 21,
+          "after_rate": 0.0205078125,
+          "alpha": 0.05,
+          "before": 23,
+          "before_rate": 0.0224609375,
+          "both_safe": 995,
+          "confidence_interval": [
+            -0.014706525338364173,
+            0.01086045496077177
+          ],
+          "difference_after_minus_before": -0.001953125,
+          "mcnemar_exact_two_sided_p": 0.79052734375,
+          "method": "paired_discordance_exact_binomial_bonferroni",
+          "n_instances": 1024,
+          "one_sided_upper": 0.009330732261422675,
+          "persistent": 15,
+          "relative_reduction": 0.08695652173913043,
+          "repaired": 8
+        },
+        "offroad": {
+          "added": 5,
+          "after": 15,
+          "after_rate": 0.0146484375,
+          "alpha": 0.05,
+          "before": 15,
+          "before_rate": 0.0146484375,
+          "both_safe": 1004,
+          "confidence_interval": [
+            -0.011095231892763836,
+            0.011095231892763836
+          ],
+          "difference_after_minus_before": 0.0,
+          "mcnemar_exact_two_sided_p": 1.0,
+          "method": "paired_discordance_exact_binomial_bonferroni",
+          "n_instances": 1024,
+          "one_sided_upper": 0.009770513949665972,
+          "persistent": 10,
+          "relative_reduction": 0.0,
+          "repaired": 5
+        },
+        "safe_progress_instances": 1001,
+        "safe_progress_median_delta_m": -2.861175537109375,
+        "stalled": {
+          "added": 0,
+          "after": 0,
+          "after_rate": 0.0,
+          "alpha": 0.05,
+          "before": 0,
+          "before_rate": 0.0,
+          "both_safe": 1024,
+          "confidence_interval": [
+            -0.004270179630208315,
+            0.004270179630208315
+          ],
+          "difference_after_minus_before": 0.0,
+          "mcnemar_exact_two_sided_p": 1.0,
+          "method": "paired_discordance_exact_binomial_bonferroni",
+          "n_instances": 1024,
+          "one_sided_upper": 0.0035959404068344504,
+          "persistent": 0,
+          "relative_reduction": null,
+          "repaired": 0
+        }
+      }
+    }
+  }
+}

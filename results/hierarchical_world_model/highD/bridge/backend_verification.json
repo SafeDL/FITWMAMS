@@ -1,0 +1,79 @@
+{
+  "passed": true,
+  "local_import": "/home/hp/FITWMAMS/HighwayEnv/highway_env/__init__.py",
+  "module_version": "1.11",
+  "installed_distribution_version": "1.11",
+  "classes": {
+    "StraightLane": {
+      "class": "highway_env.road.lane.StraightLane",
+      "file": "HighwayEnv/highway_env/road/lane.py",
+      "sha256": "eba8586e22930047e74059872b396cccf0b8ae9a27a783bd1cc4eae60b42856f"
+    },
+    "Road": {
+      "class": "highway_env.road.road.Road",
+      "file": "HighwayEnv/highway_env/road/road.py",
+      "sha256": "41371d422fb2d12c4c2ea0fcdebbeb10a963a7a8610dbe509432a93cb1e49284"
+    },
+    "RoadNetwork": {
+      "class": "highway_env.road.road.RoadNetwork",
+      "file": "HighwayEnv/highway_env/road/road.py",
+      "sha256": "41371d422fb2d12c4c2ea0fcdebbeb10a963a7a8610dbe509432a93cb1e49284"
+    },
+    "IDMVehicle": {
+      "class": "highway_env.vehicle.behavior.IDMVehicle",
+      "file": "HighwayEnv/highway_env/vehicle/behavior.py",
+      "sha256": "59c278af30479d2ae3541f0003016060e78d2fb48667f482ded4a2ec29e25d30"
+    },
+    "Vehicle": {
+      "class": "highway_env.vehicle.kinematics.Vehicle",
+      "file": "HighwayEnv/highway_env/vehicle/kinematics.py",
+      "sha256": "5013eb5508c5137eab161dcbd65455b403be26d2b446d5ae73b5bd18c0d0c891"
+    },
+    "RoadObject": {
+      "class": "highway_env.vehicle.objects.RoadObject",
+      "file": "HighwayEnv/highway_env/vehicle/objects.py",
+      "sha256": "d63f41c456ef8e1a3afe9941e624b0c632e767664f0cacf84547ebfad13ebc25"
+    }
+  },
+  "runtime_smoke_checks": [
+    {
+      "condition": "free_motion",
+      "road_step_calls": 1,
+      "upstream_handle_collisions_calls": 1,
+      "dt_s": 0.04,
+      "collision": false,
+      "ego_uses_project_unicycle": true,
+      "npc_uses_project_unicycle": true,
+      "ego_uses_idm": false
+    },
+    {
+      "condition": "initial_overlap",
+      "road_step_calls": 1,
+      "upstream_handle_collisions_calls": 1,
+      "dt_s": 0.04,
+      "collision": true,
+      "ego_uses_project_unicycle": true,
+      "npc_uses_project_unicycle": true,
+      "ego_uses_idm": false
+    },
+    {
+      "condition": "idm_ego",
+      "road_step_calls": 1,
+      "upstream_handle_collisions_calls": 1,
+      "dt_s": 0.04,
+      "collision": false,
+      "ego_uses_project_unicycle": false,
+      "npc_uses_project_unicycle": true,
+      "ego_uses_idm": true
+    }
+  ],
+  "dynamics_contract": "kinematic_unicycle_on_highwayenv_road",
+  "execution_scope": "Three one-step integration checks, not new scientific experiments or ADS evaluations",
+  "world_uses_default_highway_v0": false,
+  "upstream_default_dynamics": "modified kinematic bicycle",
+  "project_external_and_npc_dynamics": "acceleration-aware unicycle; [acceleration,yaw_rate]",
+  "upstream_idm_ego_dynamics": "original bicycle model",
+  "policy_source": "calibrated project NPC policies, not Road.act replacing external controls",
+  "offroad_source": "project SceneGeometry with rotated vehicle footprint",
+  "formal_evidence": "logged_traffic_rollout counts each actual Road.step; contextual 147 pairs each arm 149 calls; long frozen roads call the same Road.step with custom vehicles"
+}

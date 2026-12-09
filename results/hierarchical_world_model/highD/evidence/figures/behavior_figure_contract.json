@@ -1,0 +1,24 @@
+{
+  "backend": "Python; style-only inheritance from existing project figures",
+  "export": "7.2in, 300 dpi PNG, genuine Times New Roman; temporary PDF geometry only",
+  "archetype": "quantitative grid",
+  "real_conditioned_short_horizon_behavior": {
+    "question": "Does the actual frozen policy have observed short-horizon behavioral support?",
+    "panels": [
+      "observed action distribution",
+      "condition-specific paired scoring",
+      "speed propagation",
+      "same-leader geometry propagation"
+    ]
+  },
+  "paired_response_timing_and_observation": {
+    "question": "Where does selective response occur or fail in the stimulus-handover-action process?",
+    "panels": [
+      "constraint-to-handover",
+      "handover-to-action",
+      "full cohort outcomes",
+      "detected-by-time fraction with fixed denominator"
+    ]
+  },
+  "statistics": "event equal; 2000 recording-cluster resamples; source-only classes; technical draws not new events"
+}

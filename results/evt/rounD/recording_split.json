@@ -1,0 +1,79 @@
+{
+  "audited_connector_edges": [
+    [
+      3814,
+      3818
+    ],
+    [
+      3832,
+      3818
+    ]
+  ],
+  "circulating_lanelets": [
+    3818,
+    3822,
+    3823,
+    3824,
+    3832,
+    3859,
+    3875,
+    3876,
+    3877,
+    3878,
+    3880,
+    3883,
+    3892,
+    3893,
+    3895,
+    3896,
+    3898,
+    3899,
+    3903
+  ],
+  "elapsed_seconds": 5.96,
+  "eligible_window": "center through Lanelet2 yield-line neighborhood within 7 m, ego whole box on road for 150 frames, at least one co-observed motor vehicle within 25 m",
+  "frame_rate": 25,
+  "history_samples": 50,
+  "lanelet_map_sha256": "7b9d9632b65b665723fede58ee44bf118c08762ffaca909aae642efe443d4fbc",
+  "risk_context": "all co-observed motor tracks near the ego in the window; zero-padded for non-observed samples; smooth pair aggregation",
+  "seed": 20260926,
+  "site_id": 0,
+  "slots": "prioritize measured conflict samples; continue at measured boundary speed along connected routes to the valid map boundary; use open entry/exit outside the mapped corridor; retain observation and activity masks",
+  "splits": {
+    "test": [
+      2,
+      5,
+      8,
+      21
+    ],
+    "train": [
+      4,
+      6,
+      7,
+      9,
+      10,
+      11,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      22,
+      23
+    ],
+    "val": [
+      3,
+      12,
+      13
+    ]
+  },
+  "stride_frames": 125,
+  "topology": {
+    "1": "entry",
+    "2": "circulating",
+    "3": "exit"
+  },
+  "window_samples": 150
+}

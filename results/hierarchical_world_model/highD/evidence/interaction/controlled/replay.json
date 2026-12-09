@@ -1,0 +1,196 @@
+{
+  "paired_runs": 21,
+  "integrations": 42,
+  "all_exact": true,
+  "rows": [
+    {
+      "event_id": "constructed_free_driving_gap12",
+      "layout": "free_driving",
+      "gap_m": 12,
+      "mode": "history_full",
+      "seed": 20261015,
+      "exact": true,
+      "maximum_state_action_error": 0.0
+    },
+    {
+      "event_id": "constructed_free_driving_gap24",
+      "layout": "free_driving",
+      "gap_m": 24,
+      "mode": "history_full",
+      "seed": 20261015,
+      "exact": true,
+      "maximum_state_action_error": 0.0
+    },
+    {
+      "event_id": "constructed_free_driving_gap36",
+      "layout": "free_driving",
+      "gap_m": 36,
+      "mode": "history_full",
+      "seed": 20261015,
+      "exact": true,
+      "maximum_state_action_error": 0.0
+    },
+    {
+      "event_id": "constructed_ego_cut_in_gap12",
+      "layout": "ego_cut_in",
+      "gap_m": 12,
+      "mode": "history_full",
+      "seed": 20261015,
+      "exact": true,
+      "maximum_state_action_error": 0.0
+    },
+    {
+      "event_id": "constructed_ego_cut_in_gap24",
+      "layout": "ego_cut_in",
+      "gap_m": 24,
+      "mode": "history_full",
+      "seed": 20261015,
+      "exact": true,
+      "maximum_state_action_error": 0.0
+    },
+    {
+      "event_id": "constructed_ego_cut_in_gap36",
+      "layout": "ego_cut_in",
+      "gap_m": 36,
+      "mode": "history_full",
+      "seed": 20261015,
+      "exact": true,
+      "maximum_state_action_error": 0.0
+    },
+    {
+      "event_id": "constructed_lane_change_none_gap12",
+      "layout": "lane_change_none",
+      "gap_m": 12,
+      "mode": "history_full",
+      "seed": 20261015,
+      "exact": true,
+      "maximum_state_action_error": 0.0
+    },
+    {
+      "event_id": "constructed_lane_change_none_gap24",
+      "layout": "lane_change_none",
+      "gap_m": 24,
+      "mode": "history_full",
+      "seed": 20261015,
+      "exact": true,
+      "maximum_state_action_error": 0.0
+    },
+    {
+      "event_id": "constructed_lane_change_none_gap36",
+      "layout": "lane_change_none",
+      "gap_m": 36,
+      "mode": "history_full",
+      "seed": 20261015,
+      "exact": true,
+      "maximum_state_action_error": 0.0
+    },
+    {
+      "event_id": "constructed_car_following_gap12",
+      "layout": "car_following",
+      "gap_m": 12,
+      "mode": "history_full",
+      "seed": 20261015,
+      "exact": true,
+      "maximum_state_action_error": 0.0
+    },
+    {
+      "event_id": "constructed_car_following_gap24",
+      "layout": "car_following",
+      "gap_m": 24,
+      "mode": "history_full",
+      "seed": 20261015,
+      "exact": true,
+      "maximum_state_action_error": 0.0
+    },
+    {
+      "event_id": "constructed_car_following_gap36",
+      "layout": "car_following",
+      "gap_m": 36,
+      "mode": "history_full",
+      "seed": 20261015,
+      "exact": true,
+      "maximum_state_action_error": 0.0
+    },
+    {
+      "event_id": "constructed_lane_change_front_gap12",
+      "layout": "lane_change_front",
+      "gap_m": 12,
+      "mode": "history_full",
+      "seed": 20261015,
+      "exact": true,
+      "maximum_state_action_error": 0.0
+    },
+    {
+      "event_id": "constructed_lane_change_front_gap24",
+      "layout": "lane_change_front",
+      "gap_m": 24,
+      "mode": "history_full",
+      "seed": 20261015,
+      "exact": true,
+      "maximum_state_action_error": 0.0
+    },
+    {
+      "event_id": "constructed_lane_change_front_gap36",
+      "layout": "lane_change_front",
+      "gap_m": 36,
+      "mode": "history_full",
+      "seed": 20261015,
+      "exact": true,
+      "maximum_state_action_error": 0.0
+    },
+    {
+      "event_id": "constructed_lane_change_rear_gap12",
+      "layout": "lane_change_rear",
+      "gap_m": 12,
+      "mode": "history_full",
+      "seed": 20261015,
+      "exact": true,
+      "maximum_state_action_error": 0.0
+    },
+    {
+      "event_id": "constructed_lane_change_rear_gap24",
+      "layout": "lane_change_rear",
+      "gap_m": 24,
+      "mode": "history_full",
+      "seed": 20261015,
+      "exact": true,
+      "maximum_state_action_error": 0.0
+    },
+    {
+      "event_id": "constructed_lane_change_rear_gap36",
+      "layout": "lane_change_rear",
+      "gap_m": 36,
+      "mode": "history_full",
+      "seed": 20261015,
+      "exact": true,
+      "maximum_state_action_error": 0.0
+    },
+    {
+      "event_id": "constructed_lane_change_both_gap12",
+      "layout": "lane_change_both",
+      "gap_m": 12,
+      "mode": "history_full",
+      "seed": 20261015,
+      "exact": true,
+      "maximum_state_action_error": 0.0
+    },
+    {
+      "event_id": "constructed_lane_change_both_gap24",
+      "layout": "lane_change_both",
+      "gap_m": 24,
+      "mode": "history_full",
+      "seed": 20261015,
+      "exact": true,
+      "maximum_state_action_error": 0.0
+    },
+    {
+      "event_id": "constructed_lane_change_both_gap36",
+      "layout": "lane_change_both",
+      "gap_m": 36,
+      "mode": "history_full",
+      "seed": 20261015,
+      "exact": true,
+      "maximum_state_action_error": 0.0
+    }
+  ]
+}

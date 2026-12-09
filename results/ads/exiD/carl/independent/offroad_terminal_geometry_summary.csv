@@ -1,0 +1,30 @@
+arm,source,footprint_class,human_map_context,cases
+Base,natural,boundary_footprint,,153
+Base,natural,center_departure,,1
+Base,natural,tagged_lane_overlap,,185
+Base,recorded,boundary_footprint,human_boundary_or_tagged_overlap,319
+Base,recorded,boundary_footprint,human_footprint_within_corridor,547
+Base,recorded,tagged_lane_overlap,human_boundary_or_tagged_overlap,999
+Base,recorded,tagged_lane_overlap,human_footprint_within_corridor,820
+Base,tail,boundary_footprint,,241
+Base,tail,center_departure,,2
+Base,tail,tagged_lane_overlap,,652
+Natural-Keep-Only,natural,boundary_footprint,,124
+Natural-Keep-Only,natural,center_departure,,1
+Natural-Keep-Only,natural,tagged_lane_overlap,,189
+Natural-Keep-Only,recorded,boundary_footprint,human_boundary_or_tagged_overlap,319
+Natural-Keep-Only,recorded,boundary_footprint,human_footprint_within_corridor,377
+Natural-Keep-Only,recorded,tagged_lane_overlap,human_boundary_or_tagged_overlap,1005
+Natural-Keep-Only,recorded,tagged_lane_overlap,human_footprint_within_corridor,869
+Natural-Keep-Only,tail,boundary_footprint,,235
+Natural-Keep-Only,tail,center_departure,,3
+Natural-Keep-Only,tail,tagged_lane_overlap,,664
+Pure-Weight Tail-Repaired,natural,boundary_footprint,,112
+Pure-Weight Tail-Repaired,natural,center_departure,,1
+Pure-Weight Tail-Repaired,natural,tagged_lane_overlap,,153
+Pure-Weight Tail-Repaired,recorded,boundary_footprint,human_boundary_or_tagged_overlap,317
+Pure-Weight Tail-Repaired,recorded,boundary_footprint,human_footprint_within_corridor,300
+Pure-Weight Tail-Repaired,recorded,tagged_lane_overlap,human_boundary_or_tagged_overlap,971
+Pure-Weight Tail-Repaired,recorded,tagged_lane_overlap,human_footprint_within_corridor,801
+Pure-Weight Tail-Repaired,tail,boundary_footprint,,196
+Pure-Weight Tail-Repaired,tail,tagged_lane_overlap,,531

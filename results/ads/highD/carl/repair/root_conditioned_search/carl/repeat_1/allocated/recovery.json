@@ -1,0 +1,56 @@
+{
+  "accounting": "The interrupted ADS outcome and exact duration are unavailable. Charge its full hard reservation and impute wall and CPU with the maximum observed completed ADS call in this arm before interruption. Preserve original committed prefix and resume its proposal state with the reservation charged. No output or feedback from the incomplete attempt.",
+  "instance_sha256": "37a6e1add84d8376f7bafd1aa22cabc7b35b026845ccd4cbb8948a9292c4ecb9",
+  "interrupted_ads_cpu_s_imputed": 1.469678412999201,
+  "interrupted_ads_wall_s_imputed": 1.4675415130041074,
+  "interrupted_attempt": 776,
+  "last_completed_ads": 712,
+  "last_completed_attempt": 775,
+  "original_digests": {
+    "attempts.jsonl": "6ba055ad99f3ff2806ca55d9df28da7a2dc3364a95bd06481dea01f2bb718f4f",
+    "calls.jsonl": "1f8f5bf7fa4d18392a80d466d07394b2246ab54bf0af324231d00b115734d18e",
+    "completion.jsonl": "f76acc11b327ffd2980c004496db5b794ee36c6e68a0442d06d1589b37079d4c",
+    "resources.json": "e915f739e413e5e0f834f57ebf9c3cc76d0126a2044bd3b29ecfafee99918fd5",
+    "segment_start.json": "e40707d86a73c5935882566d19c122d7f80b968fea034cedff7de3d7b4415afc",
+    "state.json": "6784f8e558ad899a043c343887490cb4394935acf43ce4e7eac04e5139d6c051"
+  },
+  "original_resources": {
+    "call_count": 2534,
+    "call_journal": "calls.jsonl",
+    "caps": {
+      "ads_executions": 1667,
+      "generation_attempts": 16670,
+      "physics_steps": 1241915,
+      "verification_executions": 6668
+    },
+    "pending": {
+      "index": 2533,
+      "instance_id": "1a1e705bbc318d6611bf46c27f68a8575bb36aa6ea9317aa23c88c0eb7e40a9d",
+      "kind": "ads",
+      "reserved": {
+        "ads_executions": 1,
+        "physics_steps": 149
+      },
+      "status": "reserved"
+    },
+    "used": {
+      "ads_executions": 713,
+      "cpu_s": 1429.7661575519614,
+      "generation_attempts": 777,
+      "generation_internal_physics_steps": 108174,
+      "overhead_cpu_s": 59.58544032001555,
+      "overhead_wall_s": 80.79671107347531,
+      "physics_steps": 351707,
+      "verification_executions": 1044,
+      "wall_s": 1426.7502049396717
+    }
+  },
+  "original_segment": {
+    "first_attempt": 0,
+    "prior_active_wall_s": 0.0
+  },
+  "physics_steps_charged": 149,
+  "pre_reservation_wall_s": 0.3130042552947998,
+  "status": "interrupted_reservation_charged",
+  "total_active_wall_s": 1513.32130628929
+}

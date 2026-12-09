@@ -1,0 +1,95 @@
+{
+  "artifact_sha256": {
+    "/home/hp/FITWMAMS/results/rounD/runs/traffic_world/diffusion/ablation_selection.json": "c30734ba9174c1275dcadb3bda946c16612d497ff4faa80f79e2f3b2fb6a684f",
+    "/home/hp/FITWMAMS/results/rounD/runs/traffic_world/evt/events.csv": "ea4036c6d44f5b1772c4804bcafb9b053b4308e09c3a58e5a4cb6a8f9914293b",
+    "/home/hp/FITWMAMS/results/rounD/runs/traffic_world/evt/recording_split.json": "2fd93f06fd61918526fcfb577d4d342cb14654aff42074d61ce5494d1e25a484",
+    "/home/hp/FITWMAMS/results/rounD/runs/traffic_world/execution/natural_staged_flow.pt": "25f729ed8a1a1d04f7815d10c7b76a3809cf4a09a8c46b0523ca4d2088918473",
+    "/home/hp/FITWMAMS/results/rounD/runs/traffic_world/execution/npc_calibration.npz": "943afc60870c508205660ffd7493b6a18a27a8daa8ec3659be9d83299597d95d",
+    "/home/hp/FITWMAMS/results/rounD/runs/traffic_world/execution/reference_diffusion.pt": "5232cf7eb2e88d6fe8a0171a5297a17d5d4df45352a3010c45dd98b7e0df18e4",
+    "/home/hp/FITWMAMS/results/rounD/runs/traffic_world/execution/tail_staged_flow.pt": "f7f1e6698b60ef61095d362ca7e167ad94fe562e9c7b2d0622c53c31656d5c92",
+    "/home/hp/FITWMAMS/results/rounD/runs/traffic_world/qualification/qualification_result.json": "38d8309ee4e3d0fda8e6ffa125cce59fb00558a3a5ec8e7c9c0ae8f3f4ab9bc8",
+    "/home/hp/FITWMAMS/results/rounD/runs/traffic_world/world_assets/tracking_validation.csv": "9f46ee911b53bef8dbb744de374cf49669a270979ea0a4a819878e2abb299f8d",
+    "/home/hp/FITWMAMS/results/rounD/baselines/reference_tracking.json": "3d455150e080603e02584c2bdce43ce017eb62676a3c6c39a4a8659d831a529f"
+  },
+  "control": {
+    "accel_limit": 4.0,
+    "boundary_horizon_s": 0.61,
+    "brake_limit": 7.0,
+    "lookahead_s": 0.56,
+    "position_gain": 2.0,
+    "speed_gain": 3.5,
+    "steering_limit": 0.68
+  },
+  "deviation_thresholds": [
+    1.85,
+    2.5
+  ],
+  "error_library_shape": [
+    16,
+    2,
+    9,
+    3
+  ],
+  "npc_train_recordings": [
+    4,
+    6,
+    7,
+    9,
+    10,
+    11,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    22,
+    23
+  ],
+  "residual_decoder": {
+    "candidate_scales": {
+      "pchip": 0.0,
+      "residual_mean025": 0.25,
+      "residual_mean050": 0.5,
+      "residual_mean100": 1.0
+    },
+    "comparison": "identical curved geometry and tracking in both arms",
+    "control_sha256": "3d455150e080603e02584c2bdce43ce017eb62676a3c6c39a4a8659d831a529f",
+    "draws": 8,
+    "recordings": [
+      3,
+      12,
+      13
+    ],
+    "scale": 0.5,
+    "seed": 20260926,
+    "selected": "residual_mean050",
+    "selection": "Val only; prefer maintaining full-window on-road rate, then lowest ADE and FDE",
+    "weight_sha256": "5232cf7eb2e88d6fe8a0171a5297a17d5d4df45352a3010c45dd98b7e0df18e4",
+    "windows": 376
+  },
+  "seed": 20260926,
+  "world_sources": {
+    "HighwayEnv/highway_env/road/road.py": "41371d422fb2d12c4c2ea0fcdebbeb10a963a7a8610dbe509432a93cb1e49284",
+    "HighwayEnv/highway_env/vehicle/kinematics.py": "5013eb5508c5137eab161dcbd65455b403be26d2b446d5ae73b5bd18c0d0c891",
+    "HighwayEnv/highway_env/vehicle/objects.py": "d63f41c456ef8e1a3afe9941e624b0c632e767664f0cacf84547ebfad13ebc25",
+    "diffusion/rounD/ablation.py": "7c894bf48ddfa13613ac80bc48656d7b4cc857ebdc0c4c94bce5f609ceef7167",
+    "diffusion/rounD/reference.py": "e2421e1cd7bfe184aa97e0f31342188eb18b80509e916b21009d0ab709bb8aa1",
+    "diffusion/src/masked_residual.py": "d9d580168076fa26e5dcdd2c4f10ab02fe636e47f0ceeb74af9882b8b8cf3b20",
+    "hierarchical_world_model/rounD/calibration.py": "f8659394b7a977645aefba71865dab0d93bfb6613c7225287ec199e5cf59ffa8",
+    "hierarchical_world_model/rounD/interaction_evaluation.py": "0db35c2cd153d5dd9a4cfaa016c45be8ae72cd407510d2e27c2fa58b2555bc21",
+    "hierarchical_world_model/rounD/qualification.py": "ee367fbda22ea87169797541aa2f043138d0bbd928486d8862051a520b974780",
+    "hierarchical_world_model/rounD/reference_feasibility.py": "f9f2efe9ad97af2e3ec526e869e21077db1e42315b995d6c16d542f2545bd262",
+    "hierarchical_world_model/rounD/world.py": "fd9c27850136e7995818c42c3f81fe08108cf06acf1ca3731490abe8e0b00120",
+    "hierarchical_world_model/rounD/world_evaluation.py": "8ff417337eaf4f4e92e21f552d8d7559d7bc416fb619ef8f666564739d8dbbd7",
+    "natural_dataset/rounD/maps/lanelets/0_neuweiler/location0.osm": "7b9d9632b65b665723fede58ee44bf118c08762ffaca909aae642efe443d4fbc",
+    "normalizing_flow/rounD/conditions.py": "f1a8bd1c06b979fd89de1ceaab8c363769b9b847c84dffb7ecafb1302a66fdb9",
+    "normalizing_flow/rounD/staged_flow.py": "9e08a3b0681a82dc9f95c80f48b006e99f5970bb3612181116975738dd85ecf5",
+    "normalizing_flow/src/conditional_stage.py": "2ab9ae044f34acfe17f0b0cadcaf17042a494fc941ee5a50f2a2a11cb81081f2",
+    "process_dataset/rounD/config.py": "33157d21cd70e8ef8102336fb6b386e148313af735da3897215ff6e492a3ba01",
+    "process_dataset/rounD/road.py": "c84ad03d4edb161b8ea83c976728dac4537c2765bc4e48ee9f794d7a77c00acf",
+    "process_dataset/src/geometry.py": "72810677cb4fd5bc32800a23042135a54924620388d6df74db0fd1733bff1a49",
+    "tools/dataset_paths.py": "acd97900b227e536425ecdb798e9ed28a596ce293a66fac24a9c6ce642e2c9ba"
+  }
+}

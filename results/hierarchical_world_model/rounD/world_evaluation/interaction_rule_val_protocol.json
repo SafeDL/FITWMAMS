@@ -1,0 +1,55 @@
+{
+  "arms": {
+    "always_reference": {
+      "pair_roles": false,
+      "paired_priority_response": false,
+      "thresholds": [
+        1.85,
+        2.5
+      ]
+    },
+    "directed_roles": {
+      "pair_roles": true,
+      "paired_priority_response": false,
+      "thresholds": [
+        1.85,
+        2.5
+      ]
+    },
+    "original": {
+      "pair_roles": false,
+      "paired_priority_response": false,
+      "thresholds": [
+        1.85,
+        2.5
+      ]
+    },
+    "paired_response": {
+      "pair_roles": true,
+      "paired_priority_response": true,
+      "thresholds": [
+        1.85,
+        2.5
+      ]
+    },
+    "paired_response_earlier": {
+      "pair_roles": true,
+      "paired_priority_response": true,
+      "thresholds": [
+        1.25,
+        1.75
+      ]
+    }
+  },
+  "decoder_manifest_sha256": "146a7c2b465e2bca7f0e7a02e4c0fbb15aca6a315d519aab51ef1747867a0ead",
+  "npc_sha256": "943afc60870c508205660ffd7493b6a18a27a8daa8ec3659be9d83299597d95d",
+  "seed": 20260926,
+  "selected": "paired_response",
+  "selection": "Val only; require no entry contact increase and a reduction under in-ring braking, then rank negative handovers, factual retention, and braking benefit.",
+  "val_recordings": [
+    3,
+    12,
+    13
+  ],
+  "windows": 376
+}

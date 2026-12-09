@@ -1,0 +1,5 @@
+component,measure,value
+EVT calibration,heldout mean absolute probability error (percentage points),0.08780218697665251
+EVT threshold,recording bootstrap 95% interval,"[0.4075430452823639, 0.772754356265068]"
+Initial states,all-tail mean marginal KS,0.0596486880952707
+Sparse knots,all-tail mean marginal KS,0.09621642499676157

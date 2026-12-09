@@ -1,0 +1,99 @@
+{
+  "candidate": {
+    "path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/diffusion_planner_repair/action_aligned/tracking_execution_retention/training/recent/deployment/candidate.pth",
+    "sha256": "615d305c85dce3661934efb9e598fa2b0a2b3698105ecc3172b059d3988f87db"
+  },
+  "checkpoint": {
+    "path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/diffusion_planner_repair/action_aligned/tracking_execution_retention/training/recent/partial.pth",
+    "sha256": "9f1325a35fff849361f54b3bd6b0419c2f7f4a634384318e42a0d5e015d38364"
+  },
+  "final_loss": {
+    "correction_ego_loss": 0.0,
+    "correction_loss": 4.423094272613525,
+    "correction_neighbor_loss": 0.0,
+    "ema_decay": 0.999,
+    "gradient_norm": 104.97001647949219,
+    "learning_rate": 1.0000000000000002e-06,
+    "native_loss": 0.08470177045091987,
+    "native_supervised_loss": 0.08376611792482436,
+    "native_teacher_loss": 0.0009356533628306352,
+    "reached_keep_loss": 5.8846964836120605,
+    "retention_loss": 2.749529220163822,
+    "student_constraint": {
+      "active_constraints": 2,
+      "actual_normalized_dots": [
+        -2.4031675473671962e-06,
+        -5.417270333071077e-08
+      ],
+      "actual_step_norm": 0.00041962170507758856,
+      "normalized_dots": [
+        -2.3200683041193247e-06,
+        -3.017554874593445e-21
+      ],
+      "projection_norm": 6.698596488656513e-06,
+      "rounding_attempts": 1,
+      "rounding_margin": 1.0815841270882095e-07
+    },
+    "total_loss": 1.8355067584197968,
+    "tracker_label_counts": [
+      63,
+      30
+    ],
+    "update": 250,
+    "update_rule": "dp_tracker_signals_reached_keep_projected_student_v1"
+  },
+  "objective": "dp_tracker_signals_reached_keep_projected_student_v1",
+  "protective_braking_visits": 2000,
+  "protocol": {
+    "path": "/home/hp/FITWMAMS/results/ads/diffusion_planner_repair/action_aligned/tracking_execution_retention/protocol.json",
+    "sha256": "5942b548d72dfc9f22c77abc5212ddaed447783d53c9f6c54d9d69b4e53783f7"
+  },
+  "reached_keep_visits": 2000,
+  "retention_samplers": {
+    "keep": "80aac31700465225c7aa31877989dfb957868b6faf851b506121696cbb554c96",
+    "native": "f932d8c3fc83a71c4d115ff4fe8bacfe7128807e65740477d5be7596c8f067a4",
+    "reached_keep": "2582d2fb2ec94b8c21cfa3c6c5761a0aaf273a446c127f5c062873214b920688"
+  },
+  "trainable": [
+    "decoder.decoder.dit.blocks.2.norm1.weight",
+    "decoder.decoder.dit.blocks.2.norm1.bias",
+    "decoder.decoder.dit.blocks.2.attn.in_proj_weight",
+    "decoder.decoder.dit.blocks.2.attn.in_proj_bias",
+    "decoder.decoder.dit.blocks.2.attn.out_proj.weight",
+    "decoder.decoder.dit.blocks.2.attn.out_proj.bias",
+    "decoder.decoder.dit.blocks.2.norm2.weight",
+    "decoder.decoder.dit.blocks.2.norm2.bias",
+    "decoder.decoder.dit.blocks.2.mlp1.fc1.weight",
+    "decoder.decoder.dit.blocks.2.mlp1.fc1.bias",
+    "decoder.decoder.dit.blocks.2.mlp1.fc2.weight",
+    "decoder.decoder.dit.blocks.2.mlp1.fc2.bias",
+    "decoder.decoder.dit.blocks.2.adaLN_modulation.1.weight",
+    "decoder.decoder.dit.blocks.2.adaLN_modulation.1.bias",
+    "decoder.decoder.dit.blocks.2.norm3.weight",
+    "decoder.decoder.dit.blocks.2.norm3.bias",
+    "decoder.decoder.dit.blocks.2.cross_attn.in_proj_weight",
+    "decoder.decoder.dit.blocks.2.cross_attn.in_proj_bias",
+    "decoder.decoder.dit.blocks.2.cross_attn.out_proj.weight",
+    "decoder.decoder.dit.blocks.2.cross_attn.out_proj.bias",
+    "decoder.decoder.dit.blocks.2.norm4.weight",
+    "decoder.decoder.dit.blocks.2.norm4.bias",
+    "decoder.decoder.dit.blocks.2.mlp2.fc1.weight",
+    "decoder.decoder.dit.blocks.2.mlp2.fc1.bias",
+    "decoder.decoder.dit.blocks.2.mlp2.fc2.weight",
+    "decoder.decoder.dit.blocks.2.mlp2.fc2.bias",
+    "decoder.decoder.dit.final_layer.norm_final.weight",
+    "decoder.decoder.dit.final_layer.norm_final.bias",
+    "decoder.decoder.dit.final_layer.proj.0.weight",
+    "decoder.decoder.dit.final_layer.proj.0.bias",
+    "decoder.decoder.dit.final_layer.proj.1.weight",
+    "decoder.decoder.dit.final_layer.proj.1.bias",
+    "decoder.decoder.dit.final_layer.proj.3.weight",
+    "decoder.decoder.dit.final_layer.proj.3.bias",
+    "decoder.decoder.dit.final_layer.proj.4.weight",
+    "decoder.decoder.dit.final_layer.proj.4.bias",
+    "decoder.decoder.dit.final_layer.adaLN_modulation.1.weight",
+    "decoder.decoder.dit.final_layer.adaLN_modulation.1.bias",
+    "decoder.speed_projection.weight"
+  ],
+  "updates": 250
+}

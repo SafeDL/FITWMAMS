@@ -1,0 +1,12 @@
+{
+  "core_conclusion": "Selective response depends on traffic constraints; preserve applicable references and report unhandled rear-neighbor pressure without ranking by collision alone.",
+  "evidence": {
+    "controlled_traffic_topologies": "Executed physical layout and controlled factorial design",
+    "controlled_topology_response": "All modes, layouts and spacing levels; no human counterfactual labels",
+    "selective_interaction_and_progress": "Saved highD pairs: fraction of NPCs handed over and within-mode progress changes",
+    "context_dependent_lane_change": "Same prescribed maneuver under empty, front-blocked and rear-approaching target lanes"
+  },
+  "backend": "python",
+  "export": "300 dpi PNG,7.2in,Times New Roman,blue/orange, external captions",
+  "statistics": "highD event-equal means and2000 recording-cluster intervals when>=3recordings; constructed fixed cells have no population intervals"
+}

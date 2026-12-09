@@ -1,0 +1,92 @@
+{
+  "model": "vector_planner",
+  "dataset": "inD",
+  "seed": 20260926,
+  "parameter_count": 1048579,
+  "architecture": "route and causal agent Transformer; dense near-term queries; 80 poses at 10 Hz",
+  "agent_context_layers": 1,
+  "decoder_tau_s": 0.8,
+  "decoder_knot_times_s": [
+    0.0,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.55,
+    0.7,
+    0.9,
+    1.1,
+    1.35,
+    1.6,
+    1.9,
+    2.2,
+    2.55,
+    2.95,
+    3.4,
+    4.0,
+    4.7,
+    5.6,
+    6.7,
+    8.0
+  ],
+  "initialization": "random from scratch",
+  "updates": 9000,
+  "batch": 72,
+  "learning_rate": 0.0003,
+  "optimizer": "AdamW, 150-step warmup, cosine to 0.1x, global gradient clip 5",
+  "deterministic_torch": true,
+  "cuda_blas_workspace": ":4096:8",
+  "weights": {
+    "path": 1.0,
+    "surveyed_curb": 3.0,
+    "LQR_first_five_actions": 0.4,
+    "physical_first_five_states": 2.0,
+    "plan_roughness": 0.035
+  },
+  "train_sampling": "equal maneuver counts; site-balanced within maneuver; high-curvature emphasis",
+  "perturbation": {
+    "probability": 0.64,
+    "proposals": 16,
+    "maximum_lateral_yaw_speed": [
+      0.65,
+      0.22,
+      1.0
+    ],
+    "quintic_duration_s": [
+      0.85,
+      1.5
+    ],
+    "rejection": "rotated footprint at 25 Hz on surveyed polygon; present-agent intersection; reversal"
+  },
+  "train_input_roster_sha256": "7d92e7b5f32fa343ce80d46a858179089115abb1ae4d0caf13e308e92e865f24",
+  "val_cohort_sha256": "69a00ef594ec4b29b7209a6cb947ae73615cbb6c774f37fcd21e460617a66350",
+  "old_val_sha256": "a05c9974a15c9adb5a327a898a6a7bf17aab1aa00c3ded2a524bf3bd6247bfb8",
+  "world_sha256": "b816e4bd0f1ccc71f2d9de47428a0758d98d0cc8d6d4cf76e4b9089444cd8fbb",
+  "admission": {
+    "official_fallbacks": 0,
+    "all_unconstrained_progress": "three fixed Train P10\u2013P90 envelopes",
+    "site_3_right_not_worse": 1,
+    "val_violation_ceiling": 24
+  },
+  "anchors": [
+    0,
+    15,
+    30,
+    45,
+    60,
+    75
+  ],
+  "physical_hz": 25,
+  "plan_hz": 5,
+  "shared_inference_shield": false,
+  "sources": {
+    "ads/vector_planner/inD/train.py": "dca66ceed8db32c6b83797cbdac387f5f7dbcf006d861525590de5e22cc23559",
+    "ads/vector_planner/inD/model.py": "e8f3676d75f9af628d27921292b6b9b933f930990d7e0bdbd5c02cf1c6417724",
+    "ads/vector_planner/inD/recovery.py": "97fe864482663dbae9bf998de32621dec2017aa5cfa53ca3c0e8fb480761d61d",
+    "ads/vector_planner/inD/data.py": "e523a5328a5580252439a3a1f247a038ad76a54c79276a7bc1301874e5527fb6",
+    "ads/common/lanelet_planner.py": "f3083305782c5cb9461da720c5e90344088f8680b56b74eb5681d821821e587a",
+    "ads/common/curved_execution_loss.py": "c8b116a0c4efb9619409657780927857add502fc8ea54fa1e73a1645c5fda362",
+    "process_dataset/src/lanelet_graph.py": "ee1337aa8285573a4a882f4ff7e5c3f176af158679efae3b04d7e4a9add29756",
+    "external_resources/upstream_code/nuplan-devkit/nuplan/planning/script/config/simulation/ego_controller/tracker/lqr_tracker.yaml": "79d9baa95cf6b4046f0f230d5b4576c13d13b50a2871f2af5f1d2d5d45f6a14c"
+  }
+}

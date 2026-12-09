@@ -1,0 +1,1436 @@
+{
+  "cohort": {
+    "matched_windows": 259,
+    "independent_events": 175,
+    "unique_scenes": 175,
+    "strict_complete_events": 4,
+    "topology_complete_events": 67,
+    "selection": "Observed complete first, then maximum visible maneuver frames, then lowest canonical scene row; no model outcomes."
+  },
+  "summary": [
+    {
+      "group": "all",
+      "arm": "autonomous",
+      "metric": "ADE_m",
+      "mean": 2.3197556038697558,
+      "CI95": [
+        2.19336652745545,
+        2.4790285192021337
+      ],
+      "observations": 175,
+      "recordings": 9
+    },
+    {
+      "group": "all",
+      "arm": "autonomous",
+      "metric": "FDE_m",
+      "mean": 6.036379550752186,
+      "CI95": [
+        5.639903194791423,
+        6.515252332479819
+      ],
+      "observations": 175,
+      "recordings": 9
+    },
+    {
+      "group": "all",
+      "arm": "autonomous",
+      "metric": "target_ADE_m",
+      "mean": 3.1676594744409834,
+      "CI95": [
+        2.9389246397651734,
+        3.397252182025845
+      ],
+      "observations": 175,
+      "recordings": 9
+    },
+    {
+      "group": "all",
+      "arm": "autonomous",
+      "metric": "non_target_ADE_m",
+      "mean": 1.7267826976242409,
+      "CI95": [
+        1.5535267805992334,
+        1.9210466295190078
+      ],
+      "observations": 153,
+      "recordings": 9
+    },
+    {
+      "group": "all",
+      "arm": "autonomous",
+      "metric": "direction_retained",
+      "mean": 0.011428571428571429,
+      "CI95": [
+        0.0024509803921568627,
+        0.0213903743315508
+      ],
+      "observations": 175,
+      "recordings": 9
+    },
+    {
+      "group": "all",
+      "arm": "autonomous",
+      "metric": "observed_completion_retained",
+      "mean": 0.0,
+      "CI95": [
+        0.0,
+        0.0
+      ],
+      "observations": 4,
+      "recordings": 3
+    },
+    {
+      "group": "all",
+      "arm": "autonomous",
+      "metric": "collision",
+      "mean": 0.022857142857142854,
+      "CI95": [
+        0.006248070987654322,
+        0.04167290419161673
+      ],
+      "observations": 175,
+      "recordings": 9
+    },
+    {
+      "group": "all",
+      "arm": "autonomous",
+      "metric": "npc_offroad",
+      "mean": 0.04,
+      "CI95": [
+        0.0,
+        0.07647058823529412
+      ],
+      "observations": 175,
+      "recordings": 9
+    },
+    {
+      "group": "all",
+      "arm": "takeover",
+      "metric": "ADE_m",
+      "mean": 0.05221747492040907,
+      "CI95": [
+        0.049855858128364225,
+        0.05532264120429137
+      ],
+      "observations": 175,
+      "recordings": 9
+    },
+    {
+      "group": "all",
+      "arm": "takeover",
+      "metric": "FDE_m",
+      "mean": 0.006320433189005902,
+      "CI95": [
+        0.003029097886899902,
+        0.01509929075438399
+      ],
+      "observations": 175,
+      "recordings": 9
+    },
+    {
+      "group": "all",
+      "arm": "takeover",
+      "metric": "target_ADE_m",
+      "mean": 0.06793182903102465,
+      "CI95": [
+        0.06200165703532196,
+        0.07390355089050221
+      ],
+      "observations": 175,
+      "recordings": 9
+    },
+    {
+      "group": "all",
+      "arm": "takeover",
+      "metric": "non_target_ADE_m",
+      "mean": 0.04275872410642295,
+      "CI95": [
+        0.03912671763967994,
+        0.048045610974830545
+      ],
+      "observations": 153,
+      "recordings": 9
+    },
+    {
+      "group": "all",
+      "arm": "takeover",
+      "metric": "direction_retained",
+      "mean": 1.0,
+      "CI95": [
+        1.0,
+        1.0
+      ],
+      "observations": 175,
+      "recordings": 9
+    },
+    {
+      "group": "all",
+      "arm": "takeover",
+      "metric": "observed_completion_retained",
+      "mean": 0.75,
+      "CI95": [
+        0.0,
+        1.0
+      ],
+      "observations": 4,
+      "recordings": 3
+    },
+    {
+      "group": "all",
+      "arm": "takeover",
+      "metric": "collision",
+      "mean": 0.0,
+      "CI95": [
+        0.0,
+        0.0
+      ],
+      "observations": 175,
+      "recordings": 9
+    },
+    {
+      "group": "all",
+      "arm": "takeover",
+      "metric": "npc_offroad",
+      "mean": 0.05142857142857143,
+      "CI95": [
+        0.0136986301369863,
+        0.09090909090909091
+      ],
+      "observations": 175,
+      "recordings": 9
+    },
+    {
+      "group": "all",
+      "arm": "tracker",
+      "metric": "ADE_m",
+      "mean": 0.05141379364899227,
+      "CI95": [
+        0.04914635082177793,
+        0.054251302481414035
+      ],
+      "observations": 175,
+      "recordings": 9
+    },
+    {
+      "group": "all",
+      "arm": "tracker",
+      "metric": "FDE_m",
+      "mean": 0.0030931326071731748,
+      "CI95": [
+        0.0029668792019037936,
+        0.0032260176909105352
+      ],
+      "observations": 175,
+      "recordings": 9
+    },
+    {
+      "group": "all",
+      "arm": "tracker",
+      "metric": "target_ADE_m",
+      "mean": 0.06793182903102465,
+      "CI95": [
+        0.06200165703532196,
+        0.07390355089050221
+      ],
+      "observations": 175,
+      "recordings": 9
+    },
+    {
+      "group": "all",
+      "arm": "tracker",
+      "metric": "non_target_ADE_m",
+      "mean": 0.04153306645895141,
+      "CI95": [
+        0.03866650300580367,
+        0.04507240693352292
+      ],
+      "observations": 153,
+      "recordings": 9
+    },
+    {
+      "group": "all",
+      "arm": "tracker",
+      "metric": "direction_retained",
+      "mean": 1.0,
+      "CI95": [
+        1.0,
+        1.0
+      ],
+      "observations": 175,
+      "recordings": 9
+    },
+    {
+      "group": "all",
+      "arm": "tracker",
+      "metric": "observed_completion_retained",
+      "mean": 0.75,
+      "CI95": [
+        0.0,
+        1.0
+      ],
+      "observations": 4,
+      "recordings": 3
+    },
+    {
+      "group": "all",
+      "arm": "tracker",
+      "metric": "collision",
+      "mean": 0.0,
+      "CI95": [
+        0.0,
+        0.0
+      ],
+      "observations": 175,
+      "recordings": 9
+    },
+    {
+      "group": "all",
+      "arm": "tracker",
+      "metric": "npc_offroad",
+      "mean": 0.05142857142857143,
+      "CI95": [
+        0.0136986301369863,
+        0.09090909090909091
+      ],
+      "observations": 175,
+      "recordings": 9
+    },
+    {
+      "group": "none",
+      "arm": "autonomous",
+      "metric": "ADE_m",
+      "mean": 2.2668642732832165,
+      "CI95": [
+        2.2668642732832165,
+        2.2668642732832165
+      ],
+      "observations": 3,
+      "recordings": 1
+    },
+    {
+      "group": "none",
+      "arm": "autonomous",
+      "metric": "FDE_m",
+      "mean": 5.067193110783895,
+      "CI95": [
+        5.067193110783895,
+        5.067193110783895
+      ],
+      "observations": 3,
+      "recordings": 1
+    },
+    {
+      "group": "none",
+      "arm": "autonomous",
+      "metric": "target_ADE_m",
+      "mean": 2.82706810368432,
+      "CI95": [
+        2.82706810368432,
+        2.82706810368432
+      ],
+      "observations": 3,
+      "recordings": 1
+    },
+    {
+      "group": "none",
+      "arm": "autonomous",
+      "metric": "non_target_ADE_m",
+      "mean": 1.5628340393304825,
+      "CI95": [
+        1.5628340393304825,
+        1.5628340393304825
+      ],
+      "observations": 2,
+      "recordings": 1
+    },
+    {
+      "group": "none",
+      "arm": "autonomous",
+      "metric": "direction_retained",
+      "mean": 0.0,
+      "CI95": [
+        0.0,
+        0.0
+      ],
+      "observations": 3,
+      "recordings": 1
+    },
+    {
+      "group": "none",
+      "arm": "autonomous",
+      "metric": "observed_completion_retained",
+      "mean": null,
+      "CI95": null,
+      "observations": 0,
+      "recordings": 0
+    },
+    {
+      "group": "none",
+      "arm": "autonomous",
+      "metric": "collision",
+      "mean": 0.0,
+      "CI95": [
+        0.0,
+        0.0
+      ],
+      "observations": 3,
+      "recordings": 1
+    },
+    {
+      "group": "none",
+      "arm": "autonomous",
+      "metric": "npc_offroad",
+      "mean": 0.0,
+      "CI95": [
+        0.0,
+        0.0
+      ],
+      "observations": 3,
+      "recordings": 1
+    },
+    {
+      "group": "none",
+      "arm": "takeover",
+      "metric": "ADE_m",
+      "mean": 0.0471461166938146,
+      "CI95": [
+        0.0471461166938146,
+        0.0471461166938146
+      ],
+      "observations": 3,
+      "recordings": 1
+    },
+    {
+      "group": "none",
+      "arm": "takeover",
+      "metric": "FDE_m",
+      "mean": 0.003696499470000466,
+      "CI95": [
+        0.003696499470000466,
+        0.003696499470000466
+      ],
+      "observations": 3,
+      "recordings": 1
+    },
+    {
+      "group": "none",
+      "arm": "takeover",
+      "metric": "target_ADE_m",
+      "mean": 0.05385326345761617,
+      "CI95": [
+        0.05385326345761617,
+        0.05385326345761617
+      ],
+      "observations": 3,
+      "recordings": 1
+    },
+    {
+      "group": "none",
+      "arm": "takeover",
+      "metric": "non_target_ADE_m",
+      "mean": 0.035444749519228935,
+      "CI95": [
+        0.035444749519228935,
+        0.035444749519228935
+      ],
+      "observations": 2,
+      "recordings": 1
+    },
+    {
+      "group": "none",
+      "arm": "takeover",
+      "metric": "direction_retained",
+      "mean": 1.0,
+      "CI95": [
+        1.0,
+        1.0
+      ],
+      "observations": 3,
+      "recordings": 1
+    },
+    {
+      "group": "none",
+      "arm": "takeover",
+      "metric": "observed_completion_retained",
+      "mean": null,
+      "CI95": null,
+      "observations": 0,
+      "recordings": 0
+    },
+    {
+      "group": "none",
+      "arm": "takeover",
+      "metric": "collision",
+      "mean": 0.0,
+      "CI95": [
+        0.0,
+        0.0
+      ],
+      "observations": 3,
+      "recordings": 1
+    },
+    {
+      "group": "none",
+      "arm": "takeover",
+      "metric": "npc_offroad",
+      "mean": 0.0,
+      "CI95": [
+        0.0,
+        0.0
+      ],
+      "observations": 3,
+      "recordings": 1
+    },
+    {
+      "group": "none",
+      "arm": "tracker",
+      "metric": "ADE_m",
+      "mean": 0.0471461166938146,
+      "CI95": [
+        0.0471461166938146,
+        0.0471461166938146
+      ],
+      "observations": 3,
+      "recordings": 1
+    },
+    {
+      "group": "none",
+      "arm": "tracker",
+      "metric": "FDE_m",
+      "mean": 0.003696499470000466,
+      "CI95": [
+        0.003696499470000466,
+        0.003696499470000466
+      ],
+      "observations": 3,
+      "recordings": 1
+    },
+    {
+      "group": "none",
+      "arm": "tracker",
+      "metric": "target_ADE_m",
+      "mean": 0.05385326345761617,
+      "CI95": [
+        0.05385326345761617,
+        0.05385326345761617
+      ],
+      "observations": 3,
+      "recordings": 1
+    },
+    {
+      "group": "none",
+      "arm": "tracker",
+      "metric": "non_target_ADE_m",
+      "mean": 0.035444749519228935,
+      "CI95": [
+        0.035444749519228935,
+        0.035444749519228935
+      ],
+      "observations": 2,
+      "recordings": 1
+    },
+    {
+      "group": "none",
+      "arm": "tracker",
+      "metric": "direction_retained",
+      "mean": 1.0,
+      "CI95": [
+        1.0,
+        1.0
+      ],
+      "observations": 3,
+      "recordings": 1
+    },
+    {
+      "group": "none",
+      "arm": "tracker",
+      "metric": "observed_completion_retained",
+      "mean": null,
+      "CI95": null,
+      "observations": 0,
+      "recordings": 0
+    },
+    {
+      "group": "none",
+      "arm": "tracker",
+      "metric": "collision",
+      "mean": 0.0,
+      "CI95": [
+        0.0,
+        0.0
+      ],
+      "observations": 3,
+      "recordings": 1
+    },
+    {
+      "group": "none",
+      "arm": "tracker",
+      "metric": "npc_offroad",
+      "mean": 0.0,
+      "CI95": [
+        0.0,
+        0.0
+      ],
+      "observations": 3,
+      "recordings": 1
+    },
+    {
+      "group": "front",
+      "arm": "autonomous",
+      "metric": "ADE_m",
+      "mean": 2.360044899914,
+      "CI95": [
+        1.9148426959054041,
+        2.8493144740013108
+      ],
+      "observations": 24,
+      "recordings": 9
+    },
+    {
+      "group": "front",
+      "arm": "autonomous",
+      "metric": "FDE_m",
+      "mean": 6.264220416545868,
+      "CI95": [
+        5.11612027666482,
+        7.506937065432614
+      ],
+      "observations": 24,
+      "recordings": 9
+    },
+    {
+      "group": "front",
+      "arm": "autonomous",
+      "metric": "target_ADE_m",
+      "mean": 2.844856542017725,
+      "CI95": [
+        2.4499922148330744,
+        3.2356470416594236
+      ],
+      "observations": 24,
+      "recordings": 9
+    },
+    {
+      "group": "front",
+      "arm": "autonomous",
+      "metric": "non_target_ADE_m",
+      "mean": 2.0861543646703162,
+      "CI95": [
+        1.506300921370036,
+        2.655919627243032
+      ],
+      "observations": 24,
+      "recordings": 9
+    },
+    {
+      "group": "front",
+      "arm": "autonomous",
+      "metric": "direction_retained",
+      "mean": 0.0,
+      "CI95": [
+        0.0,
+        0.0
+      ],
+      "observations": 24,
+      "recordings": 9
+    },
+    {
+      "group": "front",
+      "arm": "autonomous",
+      "metric": "observed_completion_retained",
+      "mean": null,
+      "CI95": null,
+      "observations": 0,
+      "recordings": 0
+    },
+    {
+      "group": "front",
+      "arm": "autonomous",
+      "metric": "collision",
+      "mean": 0.0,
+      "CI95": [
+        0.0,
+        0.0
+      ],
+      "observations": 24,
+      "recordings": 9
+    },
+    {
+      "group": "front",
+      "arm": "autonomous",
+      "metric": "npc_offroad",
+      "mean": 0.041666666666666664,
+      "CI95": [
+        0.0,
+        0.13043478260869565
+      ],
+      "observations": 24,
+      "recordings": 9
+    },
+    {
+      "group": "front",
+      "arm": "takeover",
+      "metric": "ADE_m",
+      "mean": 0.05272960763735076,
+      "CI95": [
+        0.04779182361770616,
+        0.056029389876489304
+      ],
+      "observations": 24,
+      "recordings": 9
+    },
+    {
+      "group": "front",
+      "arm": "takeover",
+      "metric": "FDE_m",
+      "mean": 0.0034679229041406265,
+      "CI95": [
+        0.0031088002962060273,
+        0.003702959576670158
+      ],
+      "observations": 24,
+      "recordings": 9
+    },
+    {
+      "group": "front",
+      "arm": "takeover",
+      "metric": "target_ADE_m",
+      "mean": 0.07010011258535087,
+      "CI95": [
+        0.05809338323467235,
+        0.08294502576214394
+      ],
+      "observations": 24,
+      "recordings": 9
+    },
+    {
+      "group": "front",
+      "arm": "takeover",
+      "metric": "non_target_ADE_m",
+      "mean": 0.04037439442860583,
+      "CI95": [
+        0.030214298740029333,
+        0.050165465025714145
+      ],
+      "observations": 24,
+      "recordings": 9
+    },
+    {
+      "group": "front",
+      "arm": "takeover",
+      "metric": "direction_retained",
+      "mean": 1.0,
+      "CI95": [
+        1.0,
+        1.0
+      ],
+      "observations": 24,
+      "recordings": 9
+    },
+    {
+      "group": "front",
+      "arm": "takeover",
+      "metric": "observed_completion_retained",
+      "mean": null,
+      "CI95": null,
+      "observations": 0,
+      "recordings": 0
+    },
+    {
+      "group": "front",
+      "arm": "takeover",
+      "metric": "collision",
+      "mean": 0.0,
+      "CI95": [
+        0.0,
+        0.0
+      ],
+      "observations": 24,
+      "recordings": 9
+    },
+    {
+      "group": "front",
+      "arm": "takeover",
+      "metric": "npc_offroad",
+      "mean": 0.041666666666666664,
+      "CI95": [
+        0.0,
+        0.13043478260869565
+      ],
+      "observations": 24,
+      "recordings": 9
+    },
+    {
+      "group": "front",
+      "arm": "tracker",
+      "metric": "ADE_m",
+      "mean": 0.05272960763735076,
+      "CI95": [
+        0.04779182361770616,
+        0.056029389876489304
+      ],
+      "observations": 24,
+      "recordings": 9
+    },
+    {
+      "group": "front",
+      "arm": "tracker",
+      "metric": "FDE_m",
+      "mean": 0.0034679229041406265,
+      "CI95": [
+        0.0031088002962060273,
+        0.003702959576670158
+      ],
+      "observations": 24,
+      "recordings": 9
+    },
+    {
+      "group": "front",
+      "arm": "tracker",
+      "metric": "target_ADE_m",
+      "mean": 0.07010011258535087,
+      "CI95": [
+        0.05809338323467235,
+        0.08294502576214394
+      ],
+      "observations": 24,
+      "recordings": 9
+    },
+    {
+      "group": "front",
+      "arm": "tracker",
+      "metric": "non_target_ADE_m",
+      "mean": 0.04037439442860583,
+      "CI95": [
+        0.030214298740029333,
+        0.050165465025714145
+      ],
+      "observations": 24,
+      "recordings": 9
+    },
+    {
+      "group": "front",
+      "arm": "tracker",
+      "metric": "direction_retained",
+      "mean": 1.0,
+      "CI95": [
+        1.0,
+        1.0
+      ],
+      "observations": 24,
+      "recordings": 9
+    },
+    {
+      "group": "front",
+      "arm": "tracker",
+      "metric": "observed_completion_retained",
+      "mean": null,
+      "CI95": null,
+      "observations": 0,
+      "recordings": 0
+    },
+    {
+      "group": "front",
+      "arm": "tracker",
+      "metric": "collision",
+      "mean": 0.0,
+      "CI95": [
+        0.0,
+        0.0
+      ],
+      "observations": 24,
+      "recordings": 9
+    },
+    {
+      "group": "front",
+      "arm": "tracker",
+      "metric": "npc_offroad",
+      "mean": 0.041666666666666664,
+      "CI95": [
+        0.0,
+        0.13043478260869565
+      ],
+      "observations": 24,
+      "recordings": 9
+    },
+    {
+      "group": "rear",
+      "arm": "autonomous",
+      "metric": "ADE_m",
+      "mean": 2.0285625060399375,
+      "CI95": [
+        1.5892990976572041,
+        2.436977518929376
+      ],
+      "observations": 7,
+      "recordings": 5
+    },
+    {
+      "group": "rear",
+      "arm": "autonomous",
+      "metric": "FDE_m",
+      "mean": 5.295555585906619,
+      "CI95": [
+        3.8960828440529958,
+        6.705759083783184
+      ],
+      "observations": 7,
+      "recordings": 5
+    },
+    {
+      "group": "rear",
+      "arm": "autonomous",
+      "metric": "target_ADE_m",
+      "mean": 2.8877787873858494,
+      "CI95": [
+        2.3090471086047946,
+        3.6465614438056946
+      ],
+      "observations": 7,
+      "recordings": 5
+    },
+    {
+      "group": "rear",
+      "arm": "autonomous",
+      "metric": "non_target_ADE_m",
+      "mean": 1.4748447355296879,
+      "CI95": [
+        1.0988046849767368,
+        2.2269248366355896
+      ],
+      "observations": 6,
+      "recordings": 4
+    },
+    {
+      "group": "rear",
+      "arm": "autonomous",
+      "metric": "direction_retained",
+      "mean": 0.0,
+      "CI95": [
+        0.0,
+        0.0
+      ],
+      "observations": 7,
+      "recordings": 5
+    },
+    {
+      "group": "rear",
+      "arm": "autonomous",
+      "metric": "observed_completion_retained",
+      "mean": null,
+      "CI95": null,
+      "observations": 0,
+      "recordings": 0
+    },
+    {
+      "group": "rear",
+      "arm": "autonomous",
+      "metric": "collision",
+      "mean": 0.09523809523809523,
+      "CI95": [
+        0.0,
+        0.25
+      ],
+      "observations": 7,
+      "recordings": 5
+    },
+    {
+      "group": "rear",
+      "arm": "autonomous",
+      "metric": "npc_offroad",
+      "mean": 0.0,
+      "CI95": [
+        0.0,
+        0.0
+      ],
+      "observations": 7,
+      "recordings": 5
+    },
+    {
+      "group": "rear",
+      "arm": "takeover",
+      "metric": "ADE_m",
+      "mean": 0.07648622856608459,
+      "CI95": [
+        0.04161395442982515,
+        0.14872351847589016
+      ],
+      "observations": 7,
+      "recordings": 5
+    },
+    {
+      "group": "rear",
+      "arm": "takeover",
+      "metric": "FDE_m",
+      "mean": 0.08375599899140763,
+      "CI95": [
+        0.0018437851453199984,
+        0.28762841123777133
+      ],
+      "observations": 7,
+      "recordings": 5
+    },
+    {
+      "group": "rear",
+      "arm": "takeover",
+      "metric": "target_ADE_m",
+      "mean": 0.06810287040259157,
+      "CI95": [
+        0.049444465711712834,
+        0.08108471371233464
+      ],
+      "observations": 7,
+      "recordings": 5
+    },
+    {
+      "group": "rear",
+      "arm": "takeover",
+      "metric": "non_target_ADE_m",
+      "mean": 0.0815097303647134,
+      "CI95": [
+        0.03846625673274199,
+        0.19137523993849753
+      ],
+      "observations": 6,
+      "recordings": 4
+    },
+    {
+      "group": "rear",
+      "arm": "takeover",
+      "metric": "direction_retained",
+      "mean": 1.0,
+      "CI95": [
+        1.0,
+        1.0
+      ],
+      "observations": 7,
+      "recordings": 5
+    },
+    {
+      "group": "rear",
+      "arm": "takeover",
+      "metric": "observed_completion_retained",
+      "mean": null,
+      "CI95": null,
+      "observations": 0,
+      "recordings": 0
+    },
+    {
+      "group": "rear",
+      "arm": "takeover",
+      "metric": "collision",
+      "mean": 0.0,
+      "CI95": [
+        0.0,
+        0.0
+      ],
+      "observations": 7,
+      "recordings": 5
+    },
+    {
+      "group": "rear",
+      "arm": "takeover",
+      "metric": "npc_offroad",
+      "mean": 0.0,
+      "CI95": [
+        0.0,
+        0.0
+      ],
+      "observations": 7,
+      "recordings": 5
+    },
+    {
+      "group": "rear",
+      "arm": "tracker",
+      "metric": "ADE_m",
+      "mean": 0.05639419678066458,
+      "CI95": [
+        0.04161395442982515,
+        0.07623432762920856
+      ],
+      "observations": 7,
+      "recordings": 5
+    },
+    {
+      "group": "rear",
+      "arm": "tracker",
+      "metric": "FDE_m",
+      "mean": 0.0030734844455894616,
+      "CI95": [
+        0.0018437851453199984,
+        0.005239610327407718
+      ],
+      "observations": 7,
+      "recordings": 5
+    },
+    {
+      "group": "rear",
+      "arm": "tracker",
+      "metric": "target_ADE_m",
+      "mean": 0.06810287040259157,
+      "CI95": [
+        0.049444465711712834,
+        0.08108471371233464
+      ],
+      "observations": 7,
+      "recordings": 5
+    },
+    {
+      "group": "rear",
+      "arm": "tracker",
+      "metric": "non_target_ADE_m",
+      "mean": 0.050255460354189076,
+      "CI95": [
+        0.03846625673274199,
+        0.07885986790060998
+      ],
+      "observations": 6,
+      "recordings": 4
+    },
+    {
+      "group": "rear",
+      "arm": "tracker",
+      "metric": "direction_retained",
+      "mean": 1.0,
+      "CI95": [
+        1.0,
+        1.0
+      ],
+      "observations": 7,
+      "recordings": 5
+    },
+    {
+      "group": "rear",
+      "arm": "tracker",
+      "metric": "observed_completion_retained",
+      "mean": null,
+      "CI95": null,
+      "observations": 0,
+      "recordings": 0
+    },
+    {
+      "group": "rear",
+      "arm": "tracker",
+      "metric": "collision",
+      "mean": 0.0,
+      "CI95": [
+        0.0,
+        0.0
+      ],
+      "observations": 7,
+      "recordings": 5
+    },
+    {
+      "group": "rear",
+      "arm": "tracker",
+      "metric": "npc_offroad",
+      "mean": 0.0,
+      "CI95": [
+        0.0,
+        0.0
+      ],
+      "observations": 7,
+      "recordings": 5
+    },
+    {
+      "group": "front+rear",
+      "arm": "autonomous",
+      "metric": "ADE_m",
+      "mean": 2.5731452492752465,
+      "CI95": [
+        2.3132727479432096,
+        3.272277385580774
+      ],
+      "observations": 33,
+      "recordings": 7
+    },
+    {
+      "group": "front+rear",
+      "arm": "autonomous",
+      "metric": "FDE_m",
+      "mean": 6.861029146897672,
+      "CI95": [
+        5.898139992507982,
+        9.222345452559622
+      ],
+      "observations": 33,
+      "recordings": 7
+    },
+    {
+      "group": "front+rear",
+      "arm": "autonomous",
+      "metric": "target_ADE_m",
+      "mean": 3.786246502038204,
+      "CI95": [
+        3.0622478357039244,
+        4.27348832455925
+      ],
+      "observations": 33,
+      "recordings": 7
+    },
+    {
+      "group": "front+rear",
+      "arm": "autonomous",
+      "metric": "non_target_ADE_m",
+      "mean": 2.1682943024418577,
+      "CI95": [
+        1.7395409863246116,
+        3.218192809937047
+      ],
+      "observations": 33,
+      "recordings": 7
+    },
+    {
+      "group": "front+rear",
+      "arm": "autonomous",
+      "metric": "direction_retained",
+      "mean": 0.0,
+      "CI95": [
+        0.0,
+        0.0
+      ],
+      "observations": 33,
+      "recordings": 7
+    },
+    {
+      "group": "front+rear",
+      "arm": "autonomous",
+      "metric": "observed_completion_retained",
+      "mean": 0.0,
+      "CI95": [
+        0.0,
+        0.0
+      ],
+      "observations": 1,
+      "recordings": 1
+    },
+    {
+      "group": "front+rear",
+      "arm": "autonomous",
+      "metric": "collision",
+      "mean": 0.06060606060606061,
+      "CI95": [
+        0.0,
+        0.15384615384615385
+      ],
+      "observations": 33,
+      "recordings": 7
+    },
+    {
+      "group": "front+rear",
+      "arm": "autonomous",
+      "metric": "npc_offroad",
+      "mean": 0.0,
+      "CI95": [
+        0.0,
+        0.0
+      ],
+      "observations": 33,
+      "recordings": 7
+    },
+    {
+      "group": "front+rear",
+      "arm": "takeover",
+      "metric": "ADE_m",
+      "mean": 0.05377442660656842,
+      "CI95": [
+        0.05085187379205436,
+        0.05959395141828628
+      ],
+      "observations": 33,
+      "recordings": 7
+    },
+    {
+      "group": "front+rear",
+      "arm": "takeover",
+      "metric": "FDE_m",
+      "mean": 0.003002810552998474,
+      "CI95": [
+        0.002386392903575879,
+        0.003557552313167961
+      ],
+      "observations": 33,
+      "recordings": 7
+    },
+    {
+      "group": "front+rear",
+      "arm": "takeover",
+      "metric": "target_ADE_m",
+      "mean": 0.08252527248678786,
+      "CI95": [
+        0.07304924396941295,
+        0.08987596958875656
+      ],
+      "observations": 33,
+      "recordings": 7
+    },
+    {
+      "group": "front+rear",
+      "arm": "takeover",
+      "metric": "non_target_ADE_m",
+      "mean": 0.04167625003240325,
+      "CI95": [
+        0.03832742399736789,
+        0.047942459151053274
+      ],
+      "observations": 33,
+      "recordings": 7
+    },
+    {
+      "group": "front+rear",
+      "arm": "takeover",
+      "metric": "direction_retained",
+      "mean": 1.0,
+      "CI95": [
+        1.0,
+        1.0
+      ],
+      "observations": 33,
+      "recordings": 7
+    },
+    {
+      "group": "front+rear",
+      "arm": "takeover",
+      "metric": "observed_completion_retained",
+      "mean": 1.0,
+      "CI95": [
+        1.0,
+        1.0
+      ],
+      "observations": 1,
+      "recordings": 1
+    },
+    {
+      "group": "front+rear",
+      "arm": "takeover",
+      "metric": "collision",
+      "mean": 0.0,
+      "CI95": [
+        0.0,
+        0.0
+      ],
+      "observations": 33,
+      "recordings": 7
+    },
+    {
+      "group": "front+rear",
+      "arm": "takeover",
+      "metric": "npc_offroad",
+      "mean": 0.06060606060606061,
+      "CI95": [
+        0.0,
+        0.1724512743628184
+      ],
+      "observations": 33,
+      "recordings": 7
+    },
+    {
+      "group": "front+rear",
+      "arm": "tracker",
+      "metric": "ADE_m",
+      "mean": 0.05377442660656842,
+      "CI95": [
+        0.05085187379205436,
+        0.05959395141828628
+      ],
+      "observations": 33,
+      "recordings": 7
+    },
+    {
+      "group": "front+rear",
+      "arm": "tracker",
+      "metric": "FDE_m",
+      "mean": 0.003002810552998474,
+      "CI95": [
+        0.002386392903575879,
+        0.003557552313167961
+      ],
+      "observations": 33,
+      "recordings": 7
+    },
+    {
+      "group": "front+rear",
+      "arm": "tracker",
+      "metric": "target_ADE_m",
+      "mean": 0.08252527248678786,
+      "CI95": [
+        0.07304924396941295,
+        0.08987596958875656
+      ],
+      "observations": 33,
+      "recordings": 7
+    },
+    {
+      "group": "front+rear",
+      "arm": "tracker",
+      "metric": "non_target_ADE_m",
+      "mean": 0.04167625003240325,
+      "CI95": [
+        0.03832742399736789,
+        0.047942459151053274
+      ],
+      "observations": 33,
+      "recordings": 7
+    },
+    {
+      "group": "front+rear",
+      "arm": "tracker",
+      "metric": "direction_retained",
+      "mean": 1.0,
+      "CI95": [
+        1.0,
+        1.0
+      ],
+      "observations": 33,
+      "recordings": 7
+    },
+    {
+      "group": "front+rear",
+      "arm": "tracker",
+      "metric": "observed_completion_retained",
+      "mean": 1.0,
+      "CI95": [
+        1.0,
+        1.0
+      ],
+      "observations": 1,
+      "recordings": 1
+    },
+    {
+      "group": "front+rear",
+      "arm": "tracker",
+      "metric": "collision",
+      "mean": 0.0,
+      "CI95": [
+        0.0,
+        0.0
+      ],
+      "observations": 33,
+      "recordings": 7
+    },
+    {
+      "group": "front+rear",
+      "arm": "tracker",
+      "metric": "npc_offroad",
+      "mean": 0.06060606060606061,
+      "CI95": [
+        0.0,
+        0.1724512743628184
+      ],
+      "observations": 33,
+      "recordings": 7
+    }
+  ],
+  "checks": {
+    "unowned_frames": 216060,
+    "exact_unowned_frames": 216060
+  },
+  "handovers": 3,
+  "continuity_max": {
+    "position_integration_residual_m": 7.62939453125e-06,
+    "velocity_integration_residual_mps": 5.84665012461158e-07,
+    "acceleration_step_mps2": 0.47999995946884155,
+    "yaw_rate_step_rps": 0.0027587623335421085
+  }
+}

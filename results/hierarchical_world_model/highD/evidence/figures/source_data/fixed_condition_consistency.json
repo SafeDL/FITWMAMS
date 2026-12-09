@@ -1,0 +1,11 @@
+{
+  "replay_runs": 146,
+  "reference_scenes": 27,
+  "unowned_actor_frames": 889819,
+  "handover_maxima": {
+    "position_integration_residual_m": 7.62939453125e-06,
+    "velocity_integration_residual_mps": 2.427081402525128e-06,
+    "acceleration_step_mps2": 0.48000001907348633,
+    "yaw_rate_step_rps": 0.002761746756732464
+  }
+}

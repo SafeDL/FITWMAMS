@@ -1,0 +1,23 @@
+{
+  "criteria": {
+    "both_collision_families_represented": true,
+    "both_response_families_verified": true,
+    "tail_any_recovery_at_least_45_pct": true,
+    "tail_reached_improvement_p_under_0_05": true,
+    "tail_reached_recovery_at_least_25_pct": true
+  },
+  "evidence_sha256": {
+    "gate_a_attempt_steps.csv": "f94364bbcebd3d989c2912e0db70037c392b7330643008473caea8394ea0287b",
+    "gate_a_recoveries.csv": "ccdd06892f81a69feb6aa83b10ccf8f95ccd7c4710dca52149c42f05b8a656c9",
+    "gate_a_recoveries_by_family.csv": "87e82cc37f864d415a4bdd98af87fabf5afdcfdd7f748f38b1090ab7e1bd1adc"
+  },
+  "protocol_sha256": "4d5001cdba5a88b80e77f65c79ee825699934f93ea27dc11285f57b55f9f3fa8",
+  "status": "pass",
+  "tail_front_or_side_solved": 27,
+  "tail_paired_reached_pvalue": 3.490541189421492e-11,
+  "tail_reached": 48,
+  "tail_rear_solved": 25,
+  "tail_steps": 60556,
+  "tail_verified": 56,
+  "tail_windows": 92
+}

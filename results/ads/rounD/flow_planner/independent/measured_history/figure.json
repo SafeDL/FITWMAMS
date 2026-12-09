@@ -1,0 +1,48 @@
+{
+  "path": "figures/ads/rounD/flow_planner/independent/measured_history/recorded_measured_history_safety.png",
+  "rendering": {
+    "collisions": {
+      "auditable": true,
+      "filled_region_count": 30,
+      "findings": [],
+      "image_region_count": 0,
+      "page_count": 1,
+      "stroke_path_count": 25,
+      "summary": {
+        "contained_fill_overlays": 0,
+        "contained_image_overlays": 0,
+        "fail": 0,
+        "warn": 0
+      },
+      "text_trace_count": 19,
+      "thresholds": {
+        "clipping_tolerance_pt": 0.5,
+        "min_overlap_ratio": 0.05,
+        "text_inset_pt": 0.6
+      },
+      "verdict": "PASS",
+      "visible_text_box_count": 19
+    },
+    "fonts": {
+      "all_times_new_roman": true,
+      "families": [
+        "TimesNewRomanPS-BoldMT",
+        "TimesNewRomanPSMT"
+      ]
+    },
+    "return_codes": {
+      "collisions": 0,
+      "text": 0
+    },
+    "text": {
+      "auditable": true,
+      "below_minimum": [],
+      "below_minimum_count": 0,
+      "minimum_found_pt": 7.5,
+      "minimum_required_pt": 5.0,
+      "text_run_count": 6,
+      "warnings": []
+    }
+  },
+  "sha256": "a8c750ebf86f40749ef8e47a092163e855908b37d964f909ac7f594ac8f876ad"
+}

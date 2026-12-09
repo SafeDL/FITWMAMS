@@ -1,0 +1,27 @@
+{
+  "cpu_core_hours": 0.0003440828963888889,
+  "flow": {
+    "changed_rows": [
+      690,
+      778,
+      1483,
+      2793,
+      2920
+    ],
+    "changed_scenes": 5,
+    "invalid_after": 0,
+    "invalid_before": 5,
+    "maximum_feature_change": 0.02729034423828125,
+    "sample_sha256": "52db85df702fed3466337bee185ed245595c0f9e8f65dceaebd462826176184e",
+    "scenes": 2964
+  },
+  "new_simulations": 0,
+  "source_ancestors": 103,
+  "source_cases": 335,
+  "source_changed_scenes": 2,
+  "source_invalid_after": 27,
+  "source_invalid_before": 29,
+  "source_max_change_m": 0.022823333740234375,
+  "source_overlap_after": 0,
+  "source_pool_sha256": "f58e61cb334d5fe1b61b84f6f938a402ef6491fcb111d0ae305cd1708b827778"
+}

@@ -1,0 +1,16 @@
+stimulus,mode,windows,recordings,handovers,visible_changes,actions,collisions,transition_failures,max_prefix_difference
+circulating_brake,always_autonomous,884,4,0,225,681,22,0,0.0
+circulating_brake,always_reference,884,4,0,609,63,63,0,0.0
+circulating_brake,log_replay,884,4,0,588,0,28,0,0.0
+circulating_brake,selective_handover,884,4,517,581,537,24,0,0.0
+circulating_brake,selective_handover_no_error_bank,884,4,493,583,513,24,0,0.0
+entry_acceleration,always_autonomous,475,4,0,344,167,198,0,0.0
+entry_acceleration,always_reference,475,4,0,306,11,17,0,0.0
+entry_acceleration,log_replay,475,4,0,298,0,8,0,0.0
+entry_acceleration,selective_handover,475,4,1,306,11,16,0,0.0
+entry_acceleration,selective_handover_no_error_bank,475,4,1,306,11,16,0,0.0
+spatial_negative,always_autonomous,1130,4,0,96,196,130,0,0.0
+spatial_negative,always_reference,1130,4,0,30,14,12,0,0.0
+spatial_negative,log_replay,1130,4,0,16,0,3,0,0.0
+spatial_negative,selective_handover,1130,4,0,29,39,12,0,0.0
+spatial_negative,selective_handover_no_error_bank,1130,4,0,29,39,12,0,0.0

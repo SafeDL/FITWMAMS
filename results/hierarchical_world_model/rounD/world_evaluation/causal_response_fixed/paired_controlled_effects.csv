@@ -1,0 +1,9 @@
+stimulus,metric,comparison,windows,rate_difference,ci95_lower,ci95_upper
+circulating_brake,target_collision,always_reference,884,-0.04411764705882353,-0.054271356783919596,-0.03431372549019608
+circulating_brake,target_collision,selective_handover_no_error_bank,884,0.0,0.0,0.0
+circulating_brake,handover_frame,always_reference,884,0.584841628959276,0.5563636363636364,0.6216216216216216
+circulating_brake,handover_frame,selective_handover_no_error_bank,884,0.027149321266968326,0.023017902813299233,0.03301384451544196
+entry_acceleration,target_collision,always_reference,475,-0.002105263157894737,-0.006928406466512702,0.0
+entry_acceleration,target_collision,selective_handover_no_error_bank,475,0.0,0.0,0.0
+entry_acceleration,handover_frame,always_reference,475,0.002105263157894737,0.0,0.006928406466512702
+entry_acceleration,handover_frame,selective_handover_no_error_bank,475,0.0,0.0,0.0

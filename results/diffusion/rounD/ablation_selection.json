@@ -1,0 +1,22 @@
+{
+  "candidate_scales": {
+    "pchip": 0.0,
+    "residual_mean025": 0.25,
+    "residual_mean050": 0.5,
+    "residual_mean100": 1.0
+  },
+  "comparison": "identical curved geometry and tracking in both arms",
+  "control_sha256": "3d455150e080603e02584c2bdce43ce017eb62676a3c6c39a4a8659d831a529f",
+  "draws": 8,
+  "recordings": [
+    3,
+    12,
+    13
+  ],
+  "scale": 0.5,
+  "seed": 20260926,
+  "selected": "residual_mean050",
+  "selection": "Val only; prefer maintaining full-window on-road rate, then lowest ADE and FDE",
+  "weight_sha256": "5232cf7eb2e88d6fe8a0171a5297a17d5d4df45352a3010c45dd98b7e0df18e4",
+  "windows": 376
+}

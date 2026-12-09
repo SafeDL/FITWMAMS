@@ -1,0 +1,587 @@
+any,attempted_starts,baseline_terminal_frame,contact_actor,family,initial_fallback,instance_id,legacy_any,legacy_reached,reached,response,response_family,source,total_steps,verified_start
+False,"[10, 0]",26,,offroad,False,54ce16f2a4ea6b128aa8c9b3368c173b4088a3a46c4f554defe3f6e4dec2c36b,True,True,False,,,natural,927,
+True,"[20, 40, 5, 0]",70,1.0,rear,False,d230c990d6e0de340babdb622162a3e818160a1925b2766af4aceb5b9c03d7d6,False,False,True,visible_gap_pace,pace,natural,520,20.0
+True,"[15, 0]",31,1.0,side,True,60ae6a1f9125f3dba8c55ee8e8f1421fb0b0255a38c6ddabdfcd420ea3826fed,False,False,False,visible_gap_yield,yield,natural,747,0.0
+True,[0],15,2.0,rear,True,38654d1a43aa6f61dcff6e0762e4c4bc733d5665b6505f7d42408173b5f8de06,False,False,False,visible_gap_pace,pace,natural,338,0.0
+False,"[50, 65, 5, 0]",84,2.0,side,False,96b91f5a1e3a11a2b00e1d76f24294395d3765d86fbe14869082afbea26a717c,False,False,False,,,natural,3433,
+True,"[10, 30, 5, 0]",63,2.0,rear,False,61e70628aa9cd2a41e8f8e45c94c73626b4337d445bd5736d24c6c799cd15520,True,False,True,autonomous,track,natural,732,10.0
+True,"[5, 30, 0]",82,1.0,rear,False,1ef051dc2a46710133fe1acf1356fd4bd6918cf27a042b4a472ec46381aed6e8,False,False,True,visible_gap_yield,yield,natural,671,5.0
+True,"[55, 40, 5, 0]",74,,offroad,False,af4d6b77b8479d4b7c4b82414fa7705a627b7b8612763f36e5eb2e41e757d142,True,True,True,autonomous,track,natural,1224,40.0
+False,[0],3,,offroad,False,21abcdd90dd39191eb0ed908fd990042d95a1473a3d4587c144597ef3a96aecd,False,False,False,,,natural,36,
+False,[0],4,2.0,side,False,36c66b5c83499ef2203b83767a17d33785d77dabea57d9f6d45ee4c2fce497c9,False,False,False,,,natural,38,
+True,"[15, 35, 5, 0]",66,3.0,front,False,85d6cd45e7bcf3462069bb2d7da3dc17d7e9827ddcc56448d1c04a5b32af474c,True,False,True,visible_gap_yield,yield,natural,487,15.0
+True,"[45, 65, 20, 0]",96,5.0,rear,False,65ffe1d15b0a93edcdc5dabf932ed3055de42f3787d06af353b92f611025623f,False,False,True,visible_gap_pace,pace,natural,478,45.0
+True,"[15, 35, 5, 0]",65,2.0,side,False,f5b66a982fc9411b868890c2e368d5974f7107abdba0f9e7ce175b2ad3d687e2,True,False,True,visible_gap_yield,yield,natural,412,15.0
+False,[0],7,1.0,side,False,e7362491879a7f9733d3e141ee2906a1d673f755198d32f3ea2f766610180937,False,False,False,,,natural,106,
+True,"[5, 0]",24,1.0,rear,False,35a186775a2d6655026fba9d0200369cbf90293be0b19ffcd4d68d8233734fc5,True,False,True,rear_escape_boost_1.5,pace,natural,298,5.0
+False,"[25, 45, 5, 0]",75,1.0,rear,False,8202e0238c569452bee8d5038f59d9247e607196ec10b7f63727309dca64564c,False,False,False,,,natural,3338,
+True,"[40, 60, 15, 0]",91,2.0,side,False,b6d18c6b32de614c315e1a1d431dc4e49cd9019d35c98bbbcf19b112c7790a8d,False,False,True,yield_until_clear,yield,natural,298,40.0
+False,"[95, 80, 35, 0]",114,,offroad,False,4a874609f852524b53069aa3ef4b6279bec0f3ab979136a4289d1caa43c42cfd,False,False,False,,,natural,3103,
+True,"[30, 55, 0]",106,2.0,front,False,85540e821a1c2753e575239982f0d0999c52c7bd5b28b53d30f7bf54a2e36d98,True,True,True,yield_until_clear,yield,natural,298,30.0
+True,"[35, 15, 5, 0]",66,2.0,side,False,214d6a8132798d8675ec5ff844a451e048f7ef4bdf405b3c83ffa383b45cd665,False,False,True,visible_gap_pace,pace,natural,1295,15.0
+True,"[15, 0]",34,1.0,rear,False,06af87d6e687514588c5eebf2d59260356a77a11d05a16a35b6aea53d84c316f,True,True,True,rear_escape_boost_1.5,pace,natural,298,15.0
+False,"[25, 10, 0]",44,1.0,side,False,93c418491e0b853102b7b39a4e0ff0bdd59fcc976f9296cbea20da4bd68c4c85,False,False,False,,,natural,1887,
+False,"[35, 20, 0]",51,,offroad,False,39b5e157402dc7063e3f925a27c3fa9c09e8b81e4e3cbd079f7fb51d5908c694,False,False,False,,,natural,1279,
+True,"[25, 50, 0]",103,3.0,rear,False,1c8dfad80dad69081110625edb67cecd7c186e74839e42ef572a5c13bbc1785a,True,False,True,visible_gap_pace,pace,natural,556,25.0
+True,"[15, 30, 0]",49,1.0,side,False,d46d4171479c26fb04a3cee41ac3e8aacb39d12ef79de21d6ea0b168864cffdf,True,False,True,visible_gap_yield,yield,natural,411,15.0
+True,"[45, 70, 0]",122,3.0,front,False,66dc0bc4f8f48881d0d2953f38464de72e6f37963ae41f7ba9f6d681daba75d1,False,False,True,visible_gap_yield,yield,natural,510,45.0
+False,[0],5,1.0,rear,False,49af1e807cf736c7013025369843bb3477fe2adbab358e329d62f1a9b9847bf2,False,False,False,,,natural,91,
+True,"[40, 65, 0]",119,1.0,side,False,3287d4451e382a548451b82d67763f4244be9f6e82f62ec8c2ff234df3c42f77,False,False,True,visible_gap_pace,pace,natural,667,40.0
+True,"[40, 25, 5, 0]",55,,offroad,False,23b90cdf7153fa82cd7dcce5328cca1f8592403ceb173f57e47e48885b762ed5,True,False,True,autonomous,track,natural,958,25.0
+False,[0],6,2.0,front,False,3bbd30aa7d4c767dbc4625af6fae843de134f15f4de5e7c1e50cf0868049fe4b,False,False,False,,,natural,156,
+False,"[20, 35, 0]",52,1.0,rear,False,df69338a77493f42f77fc4ee73fbd2977158b31d10930b1dc8424e060a3ce130,False,False,False,,,natural,1874,
+False,[0],7,1.0,front,False,ddd9578ea03c075b952b678fd7a9206bbd4b19bc3f8c4bde89c7308fc0a0f59d,False,False,False,,,natural,84,
+True,"[35, 60, 0]",110,1.0,side,False,998eb6ba961fa14851e48ab825d94d3d8af9d500bf162597ed1f8db54170ae3e,False,False,True,yield_until_clear,yield,natural,298,35.0
+True,"[25, 5, 0]",57,1.0,side,False,794094df1408c821a6db45ffeec5d2b54f14627eda2064d58805b9d72fea4fcb,False,False,True,visible_gap_pace,pace,natural,566,25.0
+True,"[120, 105, 60, 0]",138,4.0,rear,False,3cf0c4c085089ce8f4c946dd27976824252c0676cf320884e8b41e628273e743,False,False,True,visible_gap_pace,pace,natural,2506,60.0
+True,"[75, 90, 30, 0]",109,1.0,side,False,0ae2ba9e351917aca5231cce3d4d65f0d81f05c3d8f1f5c4acffe567800c3e78,True,False,True,yield_until_clear,yield,natural,298,75.0
+False,"[15, 30, 0]",46,2.0,side,False,4357fe07ecf5fbf4c197457409f521aab56d1d878c47103c335b4a8be5576cfa,False,False,False,,,natural,1704,
+True,"[45, 60, 5, 0]",77,2.0,side,False,aa16898b10427419656323392889bb5d87fc8e2174b60aac1055a8a4d04128b7,False,False,True,visible_gap_pace,pace,natural,590,45.0
+False,[0],14,2.0,rear,False,c648acd2b6c6814fa534aabe39733013afe258d79d266e21989cca2d429e60fb,False,False,False,,,natural,907,
+True,"[35, 60, 0]",114,1.0,front,False,83f7f401c3ae69cfcd469a55914c2215ddaae34d93d27051cad608d959e79b24,True,False,True,yield_until_clear,yield,natural,298,35.0
+True,"[75, 60, 15, 0]",93,2.0,side,True,ca71249ce6b6be6be0aebb8966fabe4858796e19012de82cf8407b72c9b21680,True,False,False,firm_brake_2.5,yield,natural,3248,0.0
+True,"[80, 95, 35, 0]",114,3.0,rear,False,552381dfff581f406e9f6a437cfbb7d6f6f4e093995451a2d48e54588fa67080,True,False,True,visible_gap_pace,pace,natural,524,80.0
+True,"[60, 45, 5, 0]",75,,offroad,False,8f08a91435004e1032ec839bfe788e80a5ddcfb60d50f6415f9065c3a6fe510f,False,False,True,visible_gap_yield,yield,natural,1526,45.0
+False,[0],10,1.0,rear,False,f9016f49e46cda338d06adb634f2990ea5792e9171d3df9b43468403f9cd2ce0,False,False,False,,,natural,130,
+True,"[5, 20, 0]",38,1.0,front,False,5b9f63c911f67e8d5e3fd712bc3f3d98ac442b81f00e32dc2c7fc47aec36892b,True,False,True,firm_brake_4.5,yield,natural,545,5.0
+True,"[10, 25, 0]",40,1.0,front,True,0f7a0d9ccc0c4e649114a2456d5d8632d491cb71a873af0b2760529f100c188f,False,False,False,yield_until_clear,yield,natural,1224,0.0
+False,[0],7,,offroad,False,14006d339481be02d73d992f3216a97d6978ec7d2d73eb00eece7933fc74a3f9,True,True,False,,,natural,84,
+False,"[5, 0]",20,3.0,side,False,2aab8bfc55590cd2bcc619ae8d94614380b1ef01b36a90e968772fe481347c58,False,False,False,,,natural,466,
+True,"[30, 55, 0]",107,3.0,rear,False,e0d05771bc8b6c849e06c600da02f68c7ba6ba9fa26d18f7b708d0820e9e8424,False,False,True,rear_escape_boost_1.5,pace,natural,298,30.0
+False,[0],12,1.0,front,False,89c6b26b0393733709a2ddf63c1d000250aebcd7a77083601a920df1764f8317,False,False,False,,,natural,144,
+True,"[60, 35, 0]",113,3.0,rear,False,694848c707bf7d67e2e3b37370a446d942f8ba2cee51f7e597e59b4dfecf01fc,True,False,True,rear_escape_boost_1.5,pace,natural,298,60.0
+True,"[10, 25, 0]",42,2.0,side,False,3fd79d7c58d1ccb5220fec3e8cbb4aa8ef2e7eced23625cf1cccb7fe97a63684,False,False,True,visible_gap_yield,yield,natural,382,10.0
+False,[0],7,1.0,front,False,9f9cda2f0c2aac49a988b4d659e2eb3c4ac11680bf24b5440a3c104215bd7baf,False,False,False,,,natural,96,
+True,"[100, 115, 55, 0]",133,2.0,side,False,55215158427c7b7f10a29bb27ad6415b05eb7d889e9b28d42c0f8ba5ea4b5ed1,True,False,True,visible_gap_yield,yield,natural,565,100.0
+True,"[70, 85, 25, 0]",100,1.0,rear,False,7760b1ddea8dc54afb782305b4d22db5f1588feca4a2b53410e87539aa442ef4,False,False,True,visible_gap_pace,pace,natural,498,70.0
+True,"[70, 85, 25, 0]",101,1.0,side,False,ad5c8f8acf9205ef047ed7872b5582daa07d2d46c70b43c1fcd85cb08e9d6a27,False,False,True,visible_gap_pace,pace,natural,2430,25.0
+False,"[20, 35, 0]",52,1.0,front,False,95cd4a6ad4effe8a94439325584db0b1e3164a051e13d512ad8118782cbacd8f,False,False,False,,,natural,1752,
+True,"[45, 65, 20, 0]",95,2.0,rear,False,99861ac109590a16299e00bae96eaa79cb7ac2c422f6905318e5818f3adc98a7,True,False,True,visible_gap_pace,pace,natural,500,45.0
+False,"[5, 30, 0]",83,2.0,front,False,904373a066ba1b7bb70e414400e5d7e36ae64915ba42cf0409c8024daf5504d2,False,False,False,,,natural,2811,
+True,"[15, 0]",33,1.0,front,True,76c74029b5927630331d339ddb680192f3678fb524c451856dff407c6d644146,False,False,False,visible_gap_yield,yield,natural,802,0.0
+False,[0],8,,offroad,False,8be28be46e7041ebec0397182e39dc1d52a5b66a5cc3cffc8eb9fa36a0cf9951,True,True,False,,,natural,103,
+False,"[45, 30, 5, 0]",61,2.0,rear,False,6bf1fd02ecde4bd3a9b0bfb47c07a6e799219e7f3f211120be33cc12c325af9d,False,False,False,,,natural,2853,
+True,"[80, 60, 35, 0]",112,2.0,rear,False,17bd23b3216ca38cd0daac6ca70c3620b7633a82dd4a100b79db1703d6ac59d7,True,False,True,visible_gap_pace,pace,natural,520,80.0
+False,"[10, 0]",29,5.0,rear,False,62035cb5d4b9c190177dea9c39aa412d652e7f85ece995a198810ba4763deb39,False,False,False,,,natural,610,
+True,"[75, 90, 30, 0]",109,1.0,side,False,2318668550e7d12d5fe1988b567fd1fa7b5105a6bb65c39e39bf720181c83be6,False,False,True,visible_gap_yield,yield,natural,512,75.0
+True,[0],13,3.0,rear,True,8b85225c1acc4b60834360757e12bdd3a9b0619764f1bcbee4fe4b7f738bbb68,False,False,False,visible_gap_yield,yield,natural,431,0.0
+True,"[5, 0]",23,2.0,rear,False,eccb666f282bd1facd1bd55b7ac1c56316ed7c925511af9f71114a74579faf2c,False,False,True,visible_gap_pace,pace,natural,348,5.0
+True,"[60, 75, 15, 0]",91,2.0,side,False,74d9bbaf05b56116e4239c24e22b9ce8bf004a47316b94ebe7bd92103406f34f,False,False,True,visible_gap_pace,pace,natural,2377,15.0
+True,"[5, 0]",23,1.0,rear,False,190fe25d7cbd382332535a20cdfd3b50fbff15ee1b52fec70d26e8308f6c3828,False,False,True,visible_gap_pace,pace,natural,372,5.0
+True,"[45, 60, 5, 0]",75,3.0,side,False,11d4501e8cff6c0d0c22819f1222838c65572abf877df7af3a2668e2fe1e3547,False,False,True,visible_gap_yield,yield,natural,450,45.0
+True,"[60, 80, 35, 0]",110,2.0,side,False,b0e26bf0a50292c8876a0bea997342c26c52ac3316dcda6b122ef0617580a346,False,False,True,visible_gap_yield,yield,natural,526,60.0
+True,"[20, 40, 5, 0]",71,1.0,rear,False,09688bdac18fd73dbcaadc6cfdd4d49339de18202dd4516eeaa800473bc2982a,False,False,True,rear_escape_boost_1.5,pace,natural,2195,5.0
+True,"[10, 25, 0]",41,3.0,rear,False,7a539aa7027e2511ded480b109e993b9b4fb65d3164afd7ccdac1dad12004ffd,False,False,True,visible_gap_pace,pace,natural,392,10.0
+True,"[45, 65, 20, 0]",95,2.0,side,False,r02-v44-f1642,False,False,True,visible_gap_yield,yield,recorded,487,45.0
+True,"[115, 100, 55, 0]",133,,offroad,False,r02-v56-f1936,True,True,True,autonomous,track,recorded,2206,55.0
+True,"[55, 75, 30, 0]",108,3.0,front,False,r02-v58-f2042,True,False,True,yield_until_clear,yield,recorded,298,55.0
+True,"[60, 80, 35, 0]",112,4.0,side,False,r02-v58-f2167,True,False,True,yield_until_clear,yield,recorded,298,60.0
+True,"[55, 80, 0]",132,1.0,side,False,r02-v58-f2292,False,False,True,visible_gap_pace,pace,recorded,687,55.0
+True,"[70, 90, 45, 0]",121,2.0,front,False,r02-v59-f2230,True,False,True,visible_gap_yield,yield,recorded,534,70.0
+False,"[10, 25, 0]",40,1.0,rear,False,r02-v67-f2488,False,False,False,,,recorded,2610,
+True,"[55, 70, 10, 0]",88,1.0,side,False,r02-v73-f2550,False,False,True,visible_gap_yield,yield,recorded,476,55.0
+True,"[105, 85, 60, 0]",138,4.0,front,False,r02-v79-f2886,True,False,True,yield_until_clear,yield,recorded,298,105.0
+True,"[15, 35, 5, 0]",68,2.0,side,False,r02-v83-f2810,False,False,True,visible_gap_yield,yield,recorded,440,15.0
+True,"[35, 15, 5, 0]",65,2.0,side,False,r02-v91-f2988,True,False,True,visible_gap_yield,yield,recorded,1203,15.0
+True,"[60, 75, 15, 0]",91,1.0,side,False,r02-v111-f3634,True,False,True,visible_gap_pace,pace,recorded,582,60.0
+True,"[45, 60, 5, 0]",75,2.0,side,False,r02-v116-f3825,True,False,True,visible_gap_yield,yield,recorded,450,45.0
+True,"[35, 55, 10, 0]",89,1.0,rear,False,r02-v116-f4075,True,False,True,rear_escape_boost_1.5,pace,recorded,298,35.0
+True,"[15, 30, 0]",49,3.0,front,True,r02-v128-f4860,True,False,False,yield_until_clear,yield,recorded,1406,0.0
+True,"[80, 100, 55, 0]",130,3.0,side,False,r02-v156-f6124,False,False,True,visible_gap_pace,pace,recorded,689,80.0
+True,"[55, 70, 10, 0]",85,5.0,side,False,r02-v156-f6249,True,False,True,visible_gap_yield,yield,recorded,468,55.0
+True,"[5, 25, 0]",55,1.0,side,False,r02-v158-f6166,False,False,True,yield_until_clear,yield,recorded,298,5.0
+True,"[25, 5, 0]",58,1.0,side,False,r02-v175-f6826,True,False,True,visible_gap_yield,yield,recorded,428,25.0
+True,"[15, 35, 5, 0]",69,1.0,front,False,r02-v175-f6951,True,False,True,yield_until_clear,yield,recorded,298,15.0
+False,"[100, 85, 40, 0]",118,,offroad,False,r02-v176-f6578,False,False,False,,,recorded,3713,
+True,"[45, 70, 0]",121,2.0,front,False,r02-v178-f6400,False,False,True,yield_until_clear,yield,recorded,298,45.0
+True,"[85, 65, 40, 0]",117,2.0,rear,False,r02-v198-f7165,True,False,True,visible_gap_pace,pace,recorded,532,85.0
+True,"[55, 80, 0]",134,1.0,front,False,r02-v199-f7201,True,False,True,visible_gap_yield,yield,recorded,552,55.0
+True,"[55, 40, 5, 0]",70,,offroad,True,r02-v208-f7299,True,True,False,visible_gap_yield,yield,recorded,3213,0.0
+True,"[100, 85, 40, 0]",118,,offroad,True,r02-v212-f7627,False,False,False,autonomous,track,recorded,3103,0.0
+True,"[80, 60, 35, 0]",113,1.0,rear,True,r02-v214-f7541,True,False,False,autonomous,track,recorded,3959,0.0
+False,"[5, 0]",24,1.0,rear,False,r02-v220-f7859,False,False,False,,,recorded,1725,
+True,"[20, 40, 5, 0]",70,2.0,side,False,r02-v227-f7810,False,False,True,yield_until_clear,yield,recorded,298,20.0
+True,"[105, 90, 45, 0]",124,,offroad,True,r02-v235-f8139,True,False,False,autonomous,track,recorded,3211,0.0
+True,"[65, 80, 20, 0]",97,2.0,side,False,r02-v236-f8219,True,False,True,firm_brake_2.5,yield,recorded,395,65.0
+True,"[55, 35, 10, 0]",85,2.0,front,False,r02-v236-f8469,False,False,True,yield_until_clear,yield,recorded,298,55.0
+True,"[50, 70, 25, 0]",104,2.0,side,False,r02-v245-f8475,False,False,True,visible_gap_yield,yield,recorded,504,50.0
+True,"[80, 95, 35, 0]",114,1.0,side,True,r02-v246-f8878,True,False,False,visible_gap_yield,yield,recorded,3352,0.0
+True,"[5, 20, 0]",38,3.0,side,False,r02-v248-f8406,False,False,True,visible_gap_yield,yield,recorded,532,5.0
+True,"[25, 5, 0]",58,2.0,front,False,r02-v256-f8639,True,False,True,visible_gap_yield,yield,recorded,529,25.0
+True,"[40, 55, 5, 0]",73,2.0,side,False,r02-v256-f8764,False,False,True,visible_gap_yield,yield,recorded,451,40.0
+True,"[90, 70, 45, 0]",120,3.0,rear,False,r02-v256-f9014,False,False,True,visible_gap_pace,pace,recorded,534,90.0
+True,"[25, 45, 5, 0]",75,2.0,side,False,r02-v258-f9117,True,False,True,yield_until_clear,yield,recorded,298,25.0
+True,"[30, 55, 0]",106,2.0,side,False,r02-v269-f9301,True,False,True,visible_gap_pace,pace,recorded,691,30.0
+True,"[80, 95, 35, 0]",114,2.0,rear,False,r02-v271-f9082,False,False,True,visible_gap_pace,pace,recorded,522,80.0
+True,"[60, 40, 15, 0]",94,1.0,side,False,r02-v271-f9207,True,False,True,visible_gap_yield,yield,recorded,486,60.0
+True,"[65, 45, 20, 0]",98,4.0,side,False,r02-v277-f9360,True,False,True,visible_gap_yield,yield,recorded,496,65.0
+True,"[55, 70, 10, 0]",86,2.0,front,False,r02-v279-f9258,False,False,True,visible_gap_yield,yield,recorded,470,55.0
+True,"[35, 60, 0]",114,5.0,side,False,r02-v279-f9383,True,False,True,yield_until_clear,yield,recorded,298,35.0
+True,"[95, 115, 70, 0]",146,3.0,rear,False,r02-v285-f9760,True,False,True,rear_escape_boost_1.5,pace,recorded,1313,115.0
+True,"[100, 85, 40, 0]",116,,offroad,True,r02-v285-f10010,False,False,False,visible_gap_yield,yield,recorded,3468,0.0
+True,"[50, 25, 0]",104,3.0,front,False,r02-v287-f9964,True,False,True,yield_until_clear,yield,recorded,298,50.0
+True,"[35, 60, 0]",113,3.0,side,False,r02-v297-f9801,True,False,True,yield_until_clear,yield,recorded,298,35.0
+True,"[55, 40, 5, 0]",73,,offroad,False,r02-v301-f9931,True,True,True,autonomous,track,recorded,1739,5.0
+True,"[40, 55, 5, 0]",70,2.0,side,False,r02-v302-f9972,False,False,True,visible_gap_yield,yield,recorded,439,40.0
+True,"[40, 25, 5, 0]",55,,offroad,False,r02-v303-f10004,False,False,True,visible_gap_yield,yield,recorded,1910,5.0
+True,"[20, 35, 0]",52,1.0,side,False,r02-v303-f10254,False,False,True,yield_until_clear,yield,recorded,1319,35.0
+True,"[15, 0]",34,2.0,front,False,r02-v305-f10290,False,False,True,visible_gap_pace,pace,recorded,492,15.0
+True,"[45, 70, 0]",124,5.0,side,False,r02-v306-f10048,True,False,True,yield_until_clear,yield,recorded,298,45.0
+True,"[40, 60, 15, 0]",91,4.0,front,False,r02-v309-f10277,True,False,True,yield_until_clear,yield,recorded,298,40.0
+True,"[60, 75, 15, 0]",92,4.0,side,False,r02-v320-f10925,False,False,True,visible_gap_pace,pace,recorded,576,60.0
+True,"[90, 110, 65, 0]",144,2.0,side,False,r02-v321-f10943,True,False,True,visible_gap_yield,yield,recorded,594,90.0
+True,"[5, 25, 0]",56,1.0,front,False,r02-v326-f11108,False,False,True,yield_until_clear,yield,recorded,298,5.0
+True,"[10, 30, 5, 0]",64,2.0,side,False,r02-v330-f11323,False,False,True,visible_gap_pace,pace,recorded,2373,5.0
+True,"[100, 115, 55, 0]",134,3.0,side,False,r02-v356-f12296,True,False,True,yield_until_clear,yield,recorded,2170,55.0
+True,"[45, 30, 5, 0]",62,,offroad,False,r02-v360-f12238,True,True,True,autonomous,track,recorded,298,45.0
+True,"[60, 80, 35, 0]",114,5.0,front,False,r02-v365-f12745,False,False,True,yield_until_clear,yield,recorded,298,60.0
+True,"[75, 95, 50, 0]",128,3.0,side,False,r02-v365-f12870,True,False,True,yield_until_clear,yield,recorded,298,75.0
+True,"[5, 20, 0]",35,1.0,front,False,r02-v366-f12896,True,False,True,yield_until_clear,yield,recorded,298,5.0
+True,"[20, 40, 5, 0]",71,3.0,side,False,r02-v366-f13021,True,False,True,yield_until_clear,yield,recorded,298,20.0
+True,"[75, 95, 50, 0]",129,1.0,side,False,r02-v369-f13205,True,False,True,visible_gap_yield,yield,recorded,562,75.0
+True,"[130, 115, 70, 0]",149,,offroad,True,r02-v373-f13423,True,True,False,autonomous,track,recorded,3240,0.0
+True,"[5, 25, 0]",55,1.0,front,False,r02-v388-f13187,False,False,True,yield_until_clear,yield,recorded,1221,25.0
+True,"[50, 75, 0]",128,4.0,rear,False,r02-v395-f13437,False,False,True,rear_escape_boost_1.5,pace,recorded,298,50.0
+True,"[10, 35, 0]",86,1.0,front,False,r05-v12-f50,False,False,True,visible_gap_yield,yield,recorded,569,10.0
+False,"[80, 65, 20, 0]",98,,offroad,False,r05-v13-f175,True,False,False,,,recorded,3815,
+True,"[5, 20, 0]",38,1.0,front,False,r05-v17-f50,True,False,True,yield_until_clear,yield,recorded,298,5.0
+True,"[40, 60, 15, 0]",93,2.0,side,False,r05-v19-f175,True,False,True,visible_gap_yield,yield,recorded,482,40.0
+True,"[115, 95, 70, 0]",145,3.0,side,False,r05-v20-f300,True,False,True,visible_gap_pace,pace,recorded,733,115.0
+True,"[25, 45, 5, 0]",75,2.0,front,False,r05-v22-f50,False,False,True,visible_gap_yield,yield,recorded,430,25.0
+True,"[80, 95, 35, 0]",111,3.0,side,False,r05-v39-f556,False,False,True,visible_gap_yield,yield,recorded,518,80.0
+True,"[55, 70, 10, 0]",88,2.0,rear,False,r05-v44-f855,False,False,True,visible_gap_pace,pace,recorded,474,55.0
+True,"[40, 60, 15, 0]",90,3.0,front,False,r05-v53-f1145,True,False,True,yield_until_clear,yield,recorded,298,40.0
+False,"[15, 0]",30,1.0,rear,False,r05-v54-f1155,False,False,False,,,recorded,912,
+True,"[110, 90, 65, 0]",140,1.0,side,False,r05-v60-f1023,False,False,True,visible_gap_pace,pace,recorded,717,110.0
+True,"[50, 70, 25, 0]",104,2.0,rear,False,r05-v61-f1063,False,False,True,visible_gap_pace,pace,recorded,502,50.0
+True,[0],19,1.0,rear,True,r05-v71-f1848,False,False,False,visible_gap_pace,pace,recorded,406,0.0
+True,"[90, 65, 0]",144,2.0,side,False,r05-v72-f1875,False,False,True,visible_gap_pace,pace,recorded,732,90.0
+True,"[55, 75, 30, 0]",109,5.0,side,False,r05-v74-f2016,True,False,True,yield_until_clear,yield,recorded,298,55.0
+False,"[15, 0]",30,,offroad,False,r05-v103-f3553,False,False,False,,,recorded,798,
+True,"[70, 95, 0]",145,1.0,side,True,r05-v109-f3225,True,False,False,yield_until_clear,yield,recorded,2344,0.0
+False,"[130, 115, 70, 0]",148,,offroad,False,r05-v124-f4233,False,False,False,,,recorded,3805,
+True,"[40, 65, 0]",117,1.0,front,False,r05-v128-f4276,True,True,True,yield_until_clear,yield,recorded,298,40.0
+True,"[25, 50, 0]",102,2.0,side,False,r05-v132-f4288,True,False,True,yield_until_clear,yield,recorded,298,25.0
+True,"[10, 30, 5, 0]",64,1.0,side,False,r05-v135-f4244,False,False,True,visible_gap_pace,pace,recorded,533,10.0
+True,"[65, 85, 40, 0]",117,1.0,side,False,r05-v148-f4811,True,False,True,yield_until_clear,yield,recorded,298,65.0
+True,"[80, 95, 35, 0]",114,3.0,side,False,r05-v163-f5173,False,False,True,visible_gap_yield,yield,recorded,546,80.0
+True,"[5, 0]",24,1.0,rear,False,r05-v166-f5306,False,False,True,visible_gap_yield,yield,recorded,500,5.0
+True,"[5, 0]",22,1.0,rear,False,r05-v166-f5431,False,False,True,visible_gap_yield,yield,recorded,501,5.0
+True,"[55, 75, 30, 0]",105,1.0,side,False,r05-v167-f5309,False,False,True,visible_gap_yield,yield,recorded,527,55.0
+True,"[5, 20, 0]",37,6.0,side,False,r05-v169-f5365,False,False,True,visible_gap_yield,yield,recorded,496,5.0
+True,"[30, 55, 0]",105,1.0,side,False,r05-v172-f5553,True,True,True,yield_until_clear,yield,recorded,298,30.0
+True,"[70, 50, 25, 0]",100,3.0,side,False,r05-v177-f5466,True,False,True,visible_gap_yield,yield,recorded,504,70.0
+True,"[30, 50, 5, 0]",83,4.0,front,False,r05-v181-f5544,False,False,True,yield_until_clear,yield,recorded,298,30.0
+True,"[40, 20, 5, 0]",70,1.0,side,False,r05-v181-f5669,False,False,True,visible_gap_yield,yield,recorded,1282,20.0
+True,"[5, 25, 0]",55,1.0,rear,False,r05-v184-f5889,True,False,True,rear_escape_boost_1.5,pace,recorded,298,5.0
+False,"[25, 45, 5, 0]",77,1.0,rear,False,r05-v184-f6014,False,False,False,,,recorded,3840,
+True,"[5, 20, 0]",35,1.0,rear,False,r05-v201-f7198,False,False,True,visible_gap_pace,pace,recorded,576,5.0
+True,"[10, 30, 5, 0]",60,1.0,side,False,r05-v210-f7598,False,False,True,visible_gap_yield,yield,recorded,432,10.0
+True,"[85, 65, 40, 0]",115,3.0,side,False,r05-v212-f7421,False,False,True,visible_gap_pace,pace,recorded,1594,65.0
+True,"[80, 100, 55, 0]",133,2.0,side,False,r05-v212-f7546,True,False,True,yield_until_clear,yield,recorded,298,80.0
+True,"[75, 95, 50, 0]",127,4.0,front,False,r05-v216-f7518,False,False,True,visible_gap_yield,yield,recorded,543,75.0
+True,"[90, 110, 65, 0]",142,2.0,side,False,r05-v220-f7724,True,False,True,visible_gap_yield,yield,recorded,590,90.0
+True,"[80, 60, 35, 0]",110,1.0,side,True,r05-v220-f7849,False,False,False,yield_until_clear,yield,recorded,3227,0.0
+True,"[45, 65, 20, 0]",95,2.0,side,False,r05-v220-f7974,True,False,True,yield_until_clear,yield,recorded,298,45.0
+False,"[65, 50, 5, 0]",80,,offroad,False,r05-v220-f8224,False,False,False,,,recorded,3501,
+True,"[10, 0]",27,2.0,front,True,r05-v223-f7933,True,False,False,visible_gap_pace,pace,recorded,1237,0.0
+True,"[50, 70, 25, 0]",101,1.0,front,False,r05-v223-f8058,True,False,True,yield_until_clear,yield,recorded,298,50.0
+True,"[10, 30, 5, 0]",60,1.0,side,False,r05-v235-f8327,False,False,True,visible_gap_pace,pace,recorded,680,10.0
+True,"[50, 70, 25, 0]",103,1.0,side,False,r05-v240-f8354,False,False,True,visible_gap_pace,pace,recorded,600,50.0
+True,"[120, 105, 60, 0]",138,,offroad,True,r05-v252-f9239,False,False,False,autonomous,track,recorded,3200,0.0
+True,"[80, 60, 35, 0]",111,2.0,rear,False,r05-v255-f9167,False,False,True,visible_gap_pace,pace,recorded,526,80.0
+True,"[50, 35, 5, 0]",69,,offroad,False,r05-v278-f10289,False,False,True,autonomous,track,recorded,2171,5.0
+True,"[5, 25, 0]",56,4.0,front,False,r05-v279-f10329,True,False,True,yield_until_clear,yield,recorded,298,5.0
+True,"[60, 75, 15, 0]",90,1.0,side,False,r05-v305-f12168,True,False,True,yield_until_clear,yield,recorded,2098,15.0
+True,"[35, 15, 5, 0]",68,1.0,side,False,r05-v309-f11960,True,False,True,visible_gap_pace,pace,recorded,1344,15.0
+True,"[125, 110, 65, 0]",142,,offroad,False,r05-v310-f12724,True,True,True,autonomous,track,recorded,2215,65.0
+False,"[15, 40, 0]",93,2.0,side,False,r05-v324-f12532,False,False,False,,,recorded,2504,
+True,"[55, 40, 5, 0]",74,,offroad,False,r05-v326-f12878,False,False,True,autonomous,track,recorded,1173,40.0
+True,"[75, 55, 30, 0]",105,1.0,side,False,r05-v336-f13000,True,False,True,visible_gap_yield,yield,recorded,508,75.0
+True,"[80, 65, 20, 0]",99,1.0,side,False,r05-v337-f12909,True,False,True,visible_gap_yield,yield,recorded,1396,65.0
+True,"[90, 75, 30, 0]",108,,offroad,False,r05-v352-f13123,True,True,True,visible_gap_yield,yield,recorded,2448,30.0
+True,"[55, 80, 0]",133,1.0,side,False,r05-v352-f13373,True,False,True,visible_gap_yield,yield,recorded,568,55.0
+True,"[60, 40, 15, 0]",93,2.0,side,False,r05-v353-f13337,True,False,True,visible_gap_yield,yield,recorded,2359,15.0
+True,"[10, 25, 0]",41,1.0,rear,False,r05-v355-f13570,False,False,True,rear_escape_boost_1.5,pace,recorded,298,10.0
+False,"[15, 0]",31,1.0,rear,False,r05-v355-f13695,False,False,False,,,recorded,1132,
+True,"[80, 55, 0]",133,2.0,side,False,r05-v356-f13597,True,False,True,visible_gap_yield,yield,recorded,566,80.0
+True,"[10, 30, 5, 0]",61,1.0,front,False,r05-v357-f13407,True,False,True,yield_until_clear,yield,recorded,298,10.0
+True,"[20, 45, 0]",97,2.0,front,False,r05-v360-f13494,False,False,True,visible_gap_pace,pace,recorded,631,20.0
+True,"[15, 35, 5, 0]",69,2.0,front,False,r05-v360-f13619,True,False,True,yield_until_clear,yield,recorded,298,15.0
+True,"[60, 85, 0]",138,1.0,side,False,r05-v362-f13780,True,False,True,yield_until_clear,yield,recorded,298,60.0
+True,"[55, 75, 30, 0]",106,3.0,side,False,r05-v365-f13766,True,False,True,visible_gap_yield,yield,recorded,515,55.0
+True,"[65, 80, 20, 0]",97,3.0,rear,False,r05-v370-f13989,False,False,True,visible_gap_pace,pace,recorded,490,65.0
+True,"[90, 105, 45, 0]",123,1.0,rear,False,r05-v371-f13780,False,False,True,visible_gap_pace,pace,recorded,2500,45.0
+True,"[60, 75, 15, 0]",93,2.0,side,False,r05-v373-f13976,True,False,True,visible_gap_yield,yield,recorded,514,60.0
+True,"[15, 30, 0]",48,1.0,front,False,r05-v384-f14221,True,False,True,yield_until_clear,yield,recorded,298,15.0
+True,"[65, 45, 20, 0]",97,1.0,rear,False,r05-v395-f14613,True,False,True,visible_gap_pace,pace,recorded,490,65.0
+True,"[50, 25, 0]",101,1.0,front,False,r05-v416-f15467,False,False,True,yield_until_clear,yield,recorded,298,50.0
+True,"[70, 95, 0]",147,1.0,side,False,r05-v421-f15707,False,False,True,yield_until_clear,yield,recorded,298,70.0
+True,"[10, 0]",29,1.0,front,False,r05-v424-f15736,True,False,True,yield_until_clear,yield,recorded,298,10.0
+True,"[15, 30, 0]",46,1.0,side,False,r05-v427-f16221,False,False,True,yield_until_clear,yield,recorded,298,15.0
+False,"[70, 55, 10, 0]",86,,offroad,False,r05-v434-f16421,False,False,False,,,recorded,3830,
+True,"[40, 55, 5, 0]",71,1.0,side,False,r05-v460-f17410,False,False,True,visible_gap_pace,pace,recorded,2215,5.0
+True,"[25, 5, 0]",58,1.0,front,False,r05-v462-f18000,True,False,True,yield_until_clear,yield,recorded,298,25.0
+True,"[35, 60, 0]",113,2.0,side,False,r05-v462-f18125,True,False,True,yield_until_clear,yield,recorded,298,35.0
+True,"[70, 85, 25, 0]",101,1.0,side,False,r05-v497-f19143,False,False,True,visible_gap_yield,yield,recorded,502,70.0
+True,"[60, 75, 15, 0]",92,1.0,side,False,r05-v505-f19442,True,False,True,visible_gap_yield,yield,recorded,484,60.0
+True,"[15, 30, 0]",46,1.0,rear,False,r05-v507-f19459,False,False,True,rear_escape_boost_1.5,pace,recorded,298,15.0
+False,"[10, 0]",28,1.0,rear,False,r05-v507-f19709,False,False,False,,,recorded,1795,
+True,"[50, 75, 0]",127,1.0,front,False,r05-v510-f19479,True,True,True,yield_until_clear,yield,recorded,298,50.0
+True,"[95, 80, 35, 0]",111,,offroad,False,r05-v512-f19561,True,True,True,autonomous,track,recorded,2187,35.0
+True,"[20, 35, 0]",52,3.0,rear,False,r05-v515-f19986,False,False,True,visible_gap_pace,pace,recorded,546,20.0
+False,"[30, 15, 0]",49,,offroad,False,r05-v517-f20561,False,False,False,,,recorded,2920,
+True,"[70, 50, 25, 0]",100,4.0,side,False,r05-v521-f20577,False,False,True,visible_gap_pace,pace,recorded,1495,50.0
+True,"[65, 45, 20, 0]",97,2.0,rear,False,r05-v524-f20887,False,False,True,visible_gap_pace,pace,recorded,1442,45.0
+True,[0],17,4.0,front,True,r05-v527-f20816,False,False,False,visible_gap_pace,pace,recorded,700,0.0
+False,"[5, 25, 0]",56,1.0,front,False,r05-v537-f20567,False,False,False,,,recorded,2161,
+True,"[15, 30, 0]",47,2.0,rear,False,r05-v540-f21141,True,False,True,rear_escape_boost_1.5,pace,recorded,298,15.0
+True,"[85, 100, 40, 0]",117,2.0,side,False,r05-v544-f21101,False,False,True,firm_brake_4.5,yield,recorded,912,85.0
+True,"[90, 110, 65, 0]",143,5.0,rear,False,r05-v548-f20860,True,False,True,rear_escape_boost_1.5,pace,recorded,298,90.0
+True,"[95, 110, 50, 0]",128,1.0,rear,False,r05-v554-f21049,False,False,True,rear_escape_boost_1.5,pace,recorded,2215,50.0
+True,"[50, 65, 5, 0]",81,1.0,side,False,r05-v556-f21323,True,False,True,yield_until_clear,yield,recorded,2170,5.0
+True,"[55, 70, 10, 0]",89,1.0,side,False,r05-v557-f21142,True,False,True,yield_until_clear,yield,recorded,2248,10.0
+True,"[20, 40, 5, 0]",70,2.0,side,False,r05-v557-f21267,False,False,True,visible_gap_yield,yield,recorded,1391,40.0
+True,"[15, 30, 0]",47,3.0,rear,False,r05-v563-f21507,True,False,True,rear_escape_boost_1.5,pace,recorded,298,15.0
+True,"[80, 95, 35, 0]",111,4.0,rear,False,r05-v564-f21554,True,False,True,visible_gap_pace,pace,recorded,520,80.0
+False,[0],7,,offroad,False,r05-v568-f21841,False,False,False,,,recorded,96,
+True,"[35, 50, 5, 0]",68,1.0,side,False,r05-v583-f22448,False,False,True,visible_gap_pace,pace,recorded,505,35.0
+True,"[100, 85, 40, 0]",119,,offroad,False,r05-v591-f22685,True,False,True,visible_gap_yield,yield,recorded,2516,40.0
+True,"[40, 55, 5, 0]",70,1.0,side,False,r05-v591-f22810,True,False,True,visible_gap_yield,yield,recorded,440,40.0
+True,"[50, 70, 25, 0]",103,1.0,side,False,r05-v591-f22935,True,False,True,yield_until_clear,yield,recorded,298,50.0
+True,"[95, 110, 50, 0]",126,1.0,rear,False,r05-v593-f22873,False,False,True,visible_gap_pace,pace,recorded,550,95.0
+True,"[105, 90, 45, 0]",123,1.0,side,False,r05-v623-f24874,False,False,True,visible_gap_pace,pace,recorded,2644,45.0
+True,"[80, 60, 35, 0]",113,2.0,rear,False,r05-v629-f24965,False,False,True,visible_gap_pace,pace,recorded,520,80.0
+True,"[105, 85, 60, 0]",138,2.0,side,False,r05-v630-f25198,True,False,True,visible_gap_yield,yield,recorded,582,105.0
+False,"[40, 25, 5, 0]",55,,offroad,False,r05-v642-f25450,False,False,False,,,recorded,2120,
+False,"[15, 0]",33,,offroad,False,r05-v642-f25575,False,False,False,,,recorded,791,
+True,"[25, 45, 5, 0]",79,2.0,front,False,r05-v652-f26042,True,False,True,visible_gap_yield,yield,recorded,430,25.0
+True,"[100, 80, 55, 0]",130,2.0,rear,False,r05-v658-f26317,True,False,True,rear_escape_boost_1.5,pace,recorded,298,100.0
+True,"[30, 5, 0]",83,3.0,side,False,r08-v17-f230,False,False,True,yield_until_clear,yield,recorded,1266,5.0
+True,"[20, 45, 0]",99,2.0,side,False,r08-v19-f202,False,False,True,visible_gap_yield,yield,recorded,487,20.0
+False,"[60, 45, 5, 0]",76,,offroad,False,r08-v20-f472,False,False,False,,,recorded,3731,
+True,"[115, 95, 70, 0]",147,4.0,rear,False,r08-v33-f848,True,False,True,visible_gap_pace,pace,recorded,592,115.0
+True,"[130, 115, 70, 0]",148,,offroad,True,r08-v40-f1350,False,False,False,autonomous,track,recorded,3236,0.0
+True,"[5, 0]",24,1.0,rear,False,r08-v41-f877,False,False,True,visible_gap_pace,pace,recorded,428,5.0
+True,"[5, 0]",21,1.0,rear,False,r08-v41-f1002,False,False,True,rear_escape_boost_1.5,pace,recorded,298,5.0
+True,"[25, 45, 5, 0]",75,2.0,rear,False,r08-v42-f1014,True,False,True,rear_escape_boost_1.5,pace,recorded,298,25.0
+True,"[40, 25, 5, 0]",58,,offroad,False,r08-v44-f1007,False,False,True,autonomous,track,recorded,1954,5.0
+True,"[5, 0]",23,1.0,rear,False,r08-v45-f1290,True,False,True,visible_gap_yield,yield,recorded,488,5.0
+True,"[70, 50, 25, 0]",102,1.0,side,False,r08-v52-f1693,True,False,True,visible_gap_yield,yield,recorded,500,70.0
+True,"[10, 0]",27,3.0,front,False,r08-v53-f1890,True,False,True,firm_brake_2.5,yield,recorded,343,10.0
+True,"[20, 40, 5, 0]",70,1.0,front,False,r08-v65-f2248,True,False,True,visible_gap_yield,yield,recorded,1282,40.0
+True,"[35, 50, 5, 0]",67,1.0,side,False,r08-v66-f2173,True,False,True,yield_until_clear,yield,recorded,1910,5.0
+False,"[5, 30, 0]",80,5.0,side,False,r08-v74-f2454,False,False,False,,,recorded,2830,
+True,"[70, 85, 25, 0]",102,2.0,side,False,r08-v78-f2541,False,False,True,visible_gap_yield,yield,recorded,504,70.0
+True,"[10, 35, 0]",86,5.0,front,False,r08-v80-f2728,True,False,True,visible_gap_yield,yield,recorded,454,10.0
+False,"[15, 30, 0]",49,4.0,front,False,r08-v87-f2980,False,False,False,,,recorded,2075,
+True,"[15, 40, 0]",93,1.0,rear,False,r08-v90-f3164,False,False,True,visible_gap_pace,pace,recorded,586,15.0
+True,"[65, 50, 5, 0]",84,,offroad,True,r08-v127-f4866,False,False,False,autonomous,track,recorded,3156,0.0
+True,"[15, 0]",32,2.0,side,False,r08-v136-f4893,False,False,True,yield_until_clear,yield,recorded,298,15.0
+False,"[35, 60, 0]",110,2.0,front,False,r08-v159-f6298,True,False,False,,,recorded,2757,
+True,"[70, 90, 45, 0]",120,1.0,side,False,r08-v169-f6403,False,False,True,yield_until_clear,yield,recorded,298,70.0
+True,"[40, 65, 0]",118,1.0,front,False,r08-v172-f6743,False,False,True,visible_gap_pace,pace,recorded,639,40.0
+True,"[10, 30, 5, 0]",61,2.0,front,False,r08-v173-f6659,True,False,True,yield_until_clear,yield,recorded,298,10.0
+True,"[50, 70, 25, 0]",101,5.0,side,False,r08-v176-f6998,True,False,True,visible_gap_pace,pace,recorded,609,50.0
+True,"[110, 125, 65, 0]",143,1.0,side,False,r08-v178-f7080,True,False,True,visible_gap_yield,yield,recorded,588,110.0
+True,"[5, 30, 0]",81,1.0,rear,False,r08-v183-f7304,False,False,True,rear_escape_boost_1.5,pace,recorded,298,5.0
+True,"[10, 0]",27,1.0,rear,False,r08-v183-f7429,True,False,True,visible_gap_pace,pace,recorded,362,10.0
+True,"[25, 45, 5, 0]",75,1.0,front,False,r08-v184-f7191,True,False,True,yield_until_clear,yield,recorded,298,25.0
+True,"[90, 110, 65, 0]",143,3.0,front,False,r08-v185-f6967,False,False,True,firm_brake_2.5,yield,recorded,445,90.0
+True,"[65, 85, 40, 0]",118,1.0,side,False,r08-v207-f8284,True,False,True,yield_until_clear,yield,recorded,298,65.0
+True,"[35, 50, 5, 0]",65,1.0,side,False,r08-v216-f8593,True,False,True,visible_gap_yield,yield,recorded,434,35.0
+True,"[5, 0]",23,1.0,rear,False,r08-v226-f8857,False,False,True,visible_gap_pace,pace,recorded,366,5.0
+True,"[65, 90, 0]",143,2.0,side,True,r08-v232-f10566,True,False,False,yield_until_clear,yield,recorded,2179,0.0
+False,"[20, 35, 0]",51,1.0,front,False,r08-v233-f9500,False,False,False,,,recorded,2197,
+True,"[105, 85, 60, 0]",138,1.0,front,False,r08-v243-f9975,False,False,True,visible_gap_yield,yield,recorded,574,105.0
+True,"[100, 85, 40, 0]",116,,offroad,False,r08-v248-f10372,True,False,True,visible_gap_yield,yield,recorded,2369,40.0
+True,"[10, 35, 0]",85,1.0,side,False,r08-v252-f10289,True,False,True,firm_brake_2.5,yield,recorded,410,10.0
+True,"[100, 80, 55, 0]",130,1.0,rear,False,r08-v260-f10527,False,False,True,visible_gap_pace,pace,recorded,548,100.0
+True,"[20, 45, 0]",97,5.0,rear,False,r08-v260-f10652,False,False,True,rear_escape_boost_1.5,pace,recorded,298,20.0
+True,"[40, 55, 5, 0]",70,2.0,side,False,r08-v261-f10565,False,False,True,visible_gap_pace,pace,recorded,2258,5.0
+True,"[25, 50, 0]",100,3.0,front,False,r08-v262-f10574,True,False,True,yield_until_clear,yield,recorded,298,25.0
+True,"[95, 75, 50, 0]",126,1.0,rear,False,r08-v265-f10670,True,False,True,visible_gap_pace,pace,recorded,1518,75.0
+True,"[100, 80, 55, 0]",130,3.0,rear,False,r08-v268-f10745,False,False,True,visible_gap_pace,pace,recorded,556,100.0
+False,"[5, 0]",20,1.0,rear,False,r08-v271-f11098,False,False,False,,,recorded,759,
+False,[0],19,2.0,rear,False,r08-v271-f11223,False,False,False,,,recorded,333,
+False,"[5, 0]",20,1.0,rear,False,r08-v272-f11076,False,False,False,,,recorded,1681,
+True,"[60, 35, 0]",113,1.0,side,False,r08-v286-f11680,False,False,True,visible_gap_yield,yield,recorded,532,60.0
+True,"[10, 25, 0]",41,1.0,rear,False,r08-v299-f12571,True,False,True,rear_escape_boost_1.5,pace,recorded,298,10.0
+False,"[10, 25, 0]",42,1.0,rear,False,r08-v299-f12696,False,False,False,,,recorded,1673,
+True,"[10, 35, 0]",87,1.0,rear,False,r08-v304-f12205,True,False,True,rear_escape_boost_1.5,pace,recorded,298,10.0
+True,"[30, 5, 0]",80,1.0,side,False,r08-v310-f12731,False,False,True,yield_until_clear,yield,recorded,298,30.0
+True,"[85, 60, 0]",138,1.0,side,False,r08-v319-f13245,False,False,True,visible_gap_yield,yield,recorded,574,85.0
+False,"[75, 60, 15, 0]",92,,offroad,False,r08-v319-f13370,True,False,False,,,recorded,3762,
+True,"[10, 25, 0]",42,1.0,front,False,r08-v322-f13087,True,False,True,yield_until_clear,yield,recorded,298,10.0
+True,"[65, 85, 40, 0]",115,3.0,side,False,r08-v358-f14185,True,False,True,yield_until_clear,yield,recorded,298,65.0
+False,"[30, 45, 5, 0]",60,1.0,side,False,r08-v362-f14407,False,False,False,,,recorded,2928,
+True,"[75, 95, 50, 0]",125,5.0,side,False,r08-v363-f14206,True,False,True,yield_until_clear,yield,recorded,298,75.0
+True,"[105, 90, 45, 0]",120,,offroad,False,r08-v374-f14703,True,True,True,autonomous,track,recorded,2177,45.0
+True,"[15, 0]",33,1.0,rear,False,r08-v387-f15660,False,False,True,visible_gap_pace,pace,recorded,372,15.0
+True,"[15, 0]",32,1.0,rear,False,r08-v387-f15785,False,False,True,visible_gap_pace,pace,recorded,362,15.0
+True,"[50, 70, 25, 0]",101,4.0,side,False,r08-v393-f15718,True,False,True,yield_until_clear,yield,recorded,298,50.0
+True,"[100, 85, 40, 0]",117,,offroad,False,r08-v398-f16038,False,False,True,visible_gap_pace,pace,recorded,649,100.0
+False,"[110, 95, 50, 0]",129,,offroad,False,r08-v398-f16163,False,False,False,,,recorded,3564,
+True,"[95, 70, 0]",149,1.0,side,False,r08-v402-f16122,True,False,True,yield_until_clear,yield,recorded,298,95.0
+True,"[30, 45, 5, 0]",64,1.0,side,False,r08-v403-f16218,True,False,True,visible_gap_pace,pace,recorded,574,30.0
+True,"[10, 35, 0]",85,1.0,rear,False,r08-v414-f16531,False,False,True,rear_escape_boost_1.5,pace,recorded,298,10.0
+True,"[5, 0]",22,1.0,rear,False,r08-v414-f16656,False,False,True,visible_gap_pace,pace,recorded,360,5.0
+True,"[35, 55, 10, 0]",87,1.0,side,False,r08-v420-f16768,True,False,True,visible_gap_yield,yield,recorded,477,35.0
+True,"[5, 20, 0]",37,1.0,rear,False,r08-v425-f16760,False,False,True,visible_gap_pace,pace,recorded,398,5.0
+True,"[5, 0]",23,1.0,rear,False,r08-v425-f16885,False,False,True,rear_escape_boost_1.5,pace,recorded,298,5.0
+True,"[20, 40, 5, 0]",70,1.0,rear,False,r08-v427-f17049,False,False,True,rear_escape_boost_1.5,pace,recorded,298,20.0
+True,[0],18,1.0,rear,True,r08-v427-f17174,False,False,False,visible_gap_pace,pace,recorded,360,0.0
+True,"[90, 70, 45, 0]",121,2.0,side,False,r08-v431-f16822,False,False,True,visible_gap_pace,pace,recorded,1639,70.0
+True,"[90, 110, 65, 0]",140,3.0,side,False,r08-v438-f17141,True,False,True,yield_until_clear,yield,recorded,298,90.0
+True,"[35, 15, 5, 0]",69,4.0,side,True,r08-v443-f17453,False,False,False,visible_gap_yield,yield,recorded,2925,0.0
+True,"[10, 0]",27,1.0,rear,False,r08-v450-f17621,False,False,True,visible_gap_pace,pace,recorded,358,10.0
+True,"[10, 0]",27,1.0,rear,False,r08-v450-f17746,False,False,True,visible_gap_pace,pace,recorded,354,10.0
+False,"[40, 25, 5, 0]",57,,offroad,False,r08-v458-f18150,False,False,False,,,recorded,3010,
+True,"[25, 45, 5, 0]",75,1.0,front,False,r08-v460-f18216,False,False,True,visible_gap_yield,yield,recorded,538,25.0
+True,"[85, 105, 60, 0]",136,4.0,side,False,r08-v467-f18438,False,False,True,visible_gap_pace,pace,recorded,713,85.0
+True,"[5, 20, 0]",39,1.0,rear,False,r08-v467-f18688,True,False,True,rear_escape_boost_1.5,pace,recorded,298,5.0
+True,"[70, 50, 25, 0]",103,1.0,side,False,r08-v490-f19077,False,False,True,visible_gap_yield,yield,recorded,508,70.0
+True,"[95, 70, 0]",149,2.0,side,False,r08-v490-f19202,False,False,True,yield_until_clear,yield,recorded,298,95.0
+True,"[80, 60, 35, 0]",111,1.0,rear,False,r08-v507-f20327,True,False,True,rear_escape_boost_1.5,pace,recorded,298,80.0
+True,"[60, 75, 15, 0]",93,1.0,side,False,r08-v526-f21142,True,False,True,yield_until_clear,yield,recorded,298,60.0
+True,"[105, 120, 60, 0]",138,1.0,side,False,r08-v529-f21417,True,False,True,visible_gap_yield,yield,recorded,2535,60.0
+True,"[95, 110, 50, 0]",128,1.0,side,False,r08-v535-f21600,True,False,True,visible_gap_yield,yield,recorded,560,95.0
+True,"[60, 85, 0]",137,1.0,side,False,r08-v544-f21987,True,False,True,yield_until_clear,yield,recorded,298,60.0
+True,"[115, 130, 70, 0]",146,1.0,side,False,r08-v548-f22103,False,False,True,yield_until_clear,yield,recorded,2362,70.0
+True,"[50, 65, 5, 0]",80,1.0,side,False,r08-v556-f22392,True,False,True,yield_until_clear,yield,recorded,2238,5.0
+True,"[80, 95, 35, 0]",111,5.0,rear,False,r08-v557-f22511,False,False,True,rear_escape_boost_1.5,pace,recorded,2207,35.0
+True,"[80, 60, 35, 0]",110,1.0,front,False,r08-v593-f23706,True,False,True,visible_gap_yield,yield,recorded,521,80.0
+False,"[55, 40, 5, 0]",74,,offroad,False,r08-v593-f23956,True,False,False,,,recorded,3752,
+True,"[15, 30, 0]",48,4.0,front,False,r08-v600-f24285,True,False,True,yield_until_clear,yield,recorded,298,15.0
+False,"[15, 0]",30,1.0,rear,False,r08-v601-f24288,False,False,False,,,recorded,1397,
+True,"[40, 60, 15, 0]",92,2.0,front,False,r08-v609-f24737,True,False,True,yield_until_clear,yield,recorded,298,40.0
+True,"[40, 20, 5, 0]",71,1.0,front,False,r21-v5-f175,True,False,True,visible_gap_yield,yield,recorded,459,40.0
+True,"[100, 80, 55, 0]",131,1.0,side,False,r21-v15-f175,True,False,True,visible_gap_pace,pace,recorded,2532,55.0
+True,"[40, 65, 0]",119,4.0,rear,False,r21-v26-f524,True,False,True,rear_escape_boost_1.5,pace,recorded,298,40.0
+True,"[45, 65, 20, 0]",96,1.0,rear,False,r21-v30-f738,True,False,True,visible_gap_pace,pace,recorded,478,45.0
+True,"[5, 30, 0]",84,1.0,rear,False,r21-v51-f1395,True,False,True,rear_escape_boost_1.5,pace,recorded,298,5.0
+True,"[85, 100, 40, 0]",116,1.0,side,False,r21-v52-f1517,True,False,True,visible_gap_yield,yield,recorded,2385,40.0
+True,"[30, 15, 0]",47,,offroad,False,r21-v55-f1318,True,True,True,autonomous,track,recorded,298,30.0
+True,"[40, 15, 0]",92,1.0,front,False,r21-v59-f1654,False,False,True,visible_gap_yield,yield,recorded,448,40.0
+True,"[60, 40, 15, 0]",90,1.0,side,False,r21-v60-f1781,False,False,True,visible_gap_pace,pace,recorded,2360,15.0
+True,"[5, 0]",22,1.0,rear,False,r21-v64-f1995,False,False,True,rear_escape_boost_1.5,pace,recorded,298,5.0
+False,"[10, 0]",29,1.0,rear,False,r21-v64-f2120,False,False,False,,,recorded,1198,
+True,"[45, 25, 5, 0]",77,2.0,side,False,r21-v66-f2034,True,False,True,yield_until_clear,yield,recorded,2220,5.0
+True,"[70, 95, 0]",146,2.0,side,False,r21-v67-f2037,True,False,True,yield_until_clear,yield,recorded,298,70.0
+False,"[25, 50, 0]",101,1.0,side,False,r21-v68-f2055,False,False,False,,,recorded,2844,
+True,"[20, 40, 5, 0]",70,2.0,front,False,r21-v71-f2149,False,False,True,visible_gap_yield,yield,recorded,558,20.0
+True,"[15, 30, 0]",46,3.0,front,False,r21-v73-f2078,True,False,True,yield_until_clear,yield,recorded,298,15.0
+True,"[75, 90, 30, 0]",109,1.0,side,False,r21-v76-f2354,False,False,True,visible_gap_yield,yield,recorded,516,75.0
+True,"[75, 90, 30, 0]",107,2.0,side,False,r21-v76-f2479,True,False,True,visible_gap_yield,yield,recorded,2435,30.0
+True,"[50, 65, 5, 0]",81,1.0,side,False,r21-v83-f2370,False,False,True,visible_gap_pace,pace,recorded,2412,5.0
+True,"[105, 120, 60, 0]",138,1.0,side,False,r21-v83-f2495,False,False,True,visible_gap_pace,pace,recorded,2624,60.0
+True,"[65, 90, 0]",140,1.0,rear,False,r21-v87-f2596,True,True,True,rear_escape_boost_1.5,pace,recorded,298,65.0
+True,"[15, 0]",34,1.0,rear,False,r21-v88-f2524,False,False,True,visible_gap_pace,pace,recorded,382,15.0
+True,"[90, 70, 45, 0]",121,2.0,side,False,r21-v93-f2813,False,False,True,visible_gap_pace,pace,recorded,662,90.0
+True,"[45, 65, 20, 0]",97,1.0,side,False,r21-v105-f3655,False,False,True,visible_gap_yield,yield,recorded,494,45.0
+True,"[20, 35, 0]",54,1.0,rear,False,r21-v111-f3756,False,False,True,visible_gap_pace,pace,recorded,406,20.0
+True,"[85, 105, 60, 0]",139,1.0,side,False,r21-v111-f3881,True,False,True,visible_gap_yield,yield,recorded,588,85.0
+True,"[25, 50, 0]",102,1.0,side,False,r21-v116-f4143,True,False,True,yield_until_clear,yield,recorded,298,25.0
+False,"[10, 25, 0]",44,4.0,front,False,r21-v121-f3892,False,False,False,,,recorded,1635,
+True,"[65, 80, 20, 0]",99,1.0,side,False,r21-v126-f4110,True,False,True,yield_until_clear,yield,recorded,298,65.0
+True,"[80, 95, 35, 0]",110,1.0,side,False,r21-v131-f4330,False,False,True,visible_gap_yield,yield,recorded,2513,35.0
+True,"[30, 5, 0]",82,4.0,front,False,r21-v134-f4320,True,False,True,visible_gap_yield,yield,recorded,452,30.0
+True,"[110, 90, 65, 0]",142,5.0,side,False,r21-v138-f4406,True,False,True,visible_gap_yield,yield,recorded,585,110.0
+True,"[5, 25, 0]",57,2.0,front,False,r21-v139-f4666,True,False,True,yield_until_clear,yield,recorded,298,5.0
+True,"[55, 75, 30, 0]",108,1.0,rear,False,r21-v142-f4684,True,False,True,visible_gap_pace,pace,recorded,518,55.0
+True,"[20, 35, 0]",50,1.0,front,False,r21-v146-f4890,True,False,True,visible_gap_yield,yield,recorded,399,20.0
+True,"[85, 65, 40, 0]",115,1.0,side,False,r21-v149-f5060,True,False,True,visible_gap_yield,yield,recorded,528,85.0
+True,"[5, 20, 0]",36,3.0,front,False,r21-v171-f6062,False,False,True,yield_until_clear,yield,recorded,298,5.0
+False,"[15, 35, 5, 0]",65,1.0,front,False,r21-v175-f6318,False,False,False,,,recorded,3028,
+True,"[15, 30, 0]",49,1.0,rear,False,r21-v179-f6405,True,False,True,rear_escape_boost_1.5,pace,recorded,298,15.0
+True,"[60, 80, 35, 0]",114,2.0,side,False,r21-v188-f6839,True,False,True,yield_until_clear,yield,recorded,298,60.0
+True,"[20, 35, 0]",51,1.0,front,False,r21-v188-f6964,False,False,True,yield_until_clear,yield,recorded,298,20.0
+True,"[35, 60, 0]",110,2.0,rear,False,r21-v188-f7089,True,False,True,rear_escape_boost_1.5,pace,recorded,298,35.0
+True,"[30, 50, 5, 0]",82,2.0,front,False,r21-v202-f7114,False,False,True,visible_gap_yield,yield,recorded,442,30.0
+True,"[85, 100, 40, 0]",116,3.0,side,False,r21-v203-f7439,True,False,True,visible_gap_yield,yield,recorded,2377,40.0
+True,"[90, 70, 45, 0]",121,1.0,rear,False,r21-v224-f8095,False,False,True,rear_escape_boost_1.5,pace,recorded,2151,45.0
+True,"[110, 125, 65, 0]",143,3.0,side,False,r21-v224-f8220,True,False,True,yield_until_clear,yield,recorded,2285,65.0
+True,"[60, 40, 15, 0]",93,4.0,rear,False,r21-v224-f8345,True,False,True,visible_gap_pace,pace,recorded,474,60.0
+True,"[85, 60, 0]",135,3.0,rear,False,r21-v238-f8781,True,False,True,rear_escape_boost_1.5,pace,recorded,298,85.0
+True,"[55, 35, 10, 0]",86,2.0,side,False,r21-v242-f8967,True,False,True,visible_gap_yield,yield,recorded,1404,35.0
+True,"[10, 30, 5, 0]",61,1.0,rear,False,r21-v244-f8902,False,False,True,visible_gap_pace,pace,recorded,430,10.0
+False,"[25, 40, 5, 0]",59,4.0,front,False,r21-v251-f9076,False,False,False,,,recorded,3395,
+True,"[65, 90, 0]",143,2.0,front,False,r21-v254-f9445,True,False,True,yield_until_clear,yield,recorded,298,65.0
+True,"[15, 0]",34,1.0,side,True,r21-v257-f9366,False,False,False,visible_gap_yield,yield,recorded,756,0.0
+True,"[75, 90, 30, 0]",109,3.0,side,False,r21-v264-f9764,True,False,True,visible_gap_yield,yield,recorded,517,75.0
+True,"[15, 30, 0]",45,1.0,rear,False,r21-v269-f10200,False,False,True,rear_escape_boost_1.5,pace,recorded,298,15.0
+True,"[70, 85, 25, 0]",100,1.0,side,False,r21-v275-f10204,True,False,True,visible_gap_yield,yield,recorded,2467,25.0
+True,"[10, 0]",25,2.0,front,False,r21-v277-f10275,True,False,True,yield_until_clear,yield,recorded,298,10.0
+True,"[60, 75, 15, 0]",94,1.0,rear,False,r21-v285-f10472,False,False,True,visible_gap_pace,pace,recorded,2360,15.0
+True,"[90, 110, 65, 0]",144,2.0,side,False,r21-v286-f10648,False,False,True,yield_until_clear,yield,recorded,298,90.0
+True,"[10, 30, 5, 0]",63,5.0,front,False,r21-v293-f11020,False,False,True,visible_gap_yield,yield,recorded,491,10.0
+True,"[15, 35, 5, 0]",65,2.0,side,False,r21-v293-f11145,False,False,True,yield_until_clear,yield,recorded,2040,5.0
+True,"[5, 25, 0]",58,4.0,front,False,r21-v293-f11270,False,False,True,yield_until_clear,yield,recorded,298,5.0
+True,"[10, 35, 0]",87,3.0,rear,False,r21-v293-f11395,False,False,True,visible_gap_pace,pace,recorded,416,10.0
+True,"[10, 30, 5, 0]",63,4.0,side,False,r21-v294-f10971,False,False,True,visible_gap_pace,pace,recorded,667,10.0
+True,"[45, 65, 20, 0]",96,1.0,side,False,r21-v296-f11411,False,False,True,firm_brake_2.5,yield,recorded,2328,20.0
+False,"[45, 60, 5, 0]",76,1.0,side,False,r21-v299-f11652,False,False,False,,,recorded,3652,
+True,"[65, 90, 0]",142,2.0,rear,False,r21-v308-f11510,True,False,True,rear_escape_boost_1.5,pace,recorded,298,65.0
+True,"[5, 0]",24,1.0,rear,False,r21-v313-f11636,False,False,True,visible_gap_pace,pace,recorded,342,5.0
+True,"[5, 30, 0]",81,1.0,side,False,r21-v330-f12272,True,False,True,yield_until_clear,yield,recorded,298,5.0
+True,"[35, 55, 10, 0]",86,3.0,front,False,r21-v331-f12397,True,False,True,yield_until_clear,yield,recorded,298,35.0
+False,"[45, 60, 5, 0]",76,2.0,side,False,r21-v338-f12415,False,False,False,,,recorded,3712,
+True,"[40, 20, 5, 0]",70,1.0,side,False,r21-v343-f12502,False,False,True,visible_gap_yield,yield,recorded,2219,5.0
+True,"[70, 50, 25, 0]",100,1.0,side,False,r21-v364-f13658,False,False,True,visible_gap_yield,yield,recorded,1417,50.0
+True,"[85, 105, 60, 0]",138,1.0,front,False,r21-v368-f13716,False,False,True,visible_gap_yield,yield,recorded,556,85.0
+True,"[10, 25, 0]",44,2.0,side,False,r21-v391-f14417,True,False,True,visible_gap_yield,yield,recorded,399,10.0
+True,"[90, 110, 65, 0]",142,2.0,side,False,r21-v394-f14582,True,False,True,yield_until_clear,yield,recorded,298,90.0
+True,"[10, 0]",27,3.0,front,False,r21-v397-f14658,True,True,True,yield_until_clear,yield,recorded,298,10.0
+True,"[45, 25, 5, 0]",79,2.0,side,False,r21-v397-f14783,False,False,True,yield_until_clear,yield,recorded,298,45.0
+True,"[45, 70, 0]",124,1.0,front,False,r21-v397-f14908,True,False,True,yield_until_clear,yield,recorded,298,45.0
+True,"[5, 25, 0]",58,1.0,front,False,r21-v397-f15033,False,False,True,yield_until_clear,yield,recorded,298,5.0
+True,"[35, 50, 5, 0]",65,1.0,side,False,r21-v401-f14651,True,False,True,visible_gap_yield,yield,recorded,1995,5.0
+True,"[35, 55, 10, 0]",87,2.0,side,False,r21-v402-f15039,True,False,True,visible_gap_yield,yield,recorded,466,35.0
+True,"[95, 115, 70, 0]",145,2.0,rear,False,r21-v408-f14839,False,False,True,rear_escape_boost_1.5,pace,recorded,298,95.0
+True,"[85, 105, 60, 0]",135,1.0,rear,False,r21-v409-f15022,True,False,True,visible_gap_pace,pace,recorded,548,85.0
+True,"[50, 30, 5, 0]",83,2.0,side,False,r21-v413-f15558,True,False,True,yield_until_clear,yield,recorded,298,50.0
+True,"[30, 10, 5, 0]",61,1.0,side,False,r21-v428-f15508,False,False,True,visible_gap_pace,pace,recorded,1238,10.0
+True,"[10, 25, 0]",41,2.0,side,False,r21-v431-f15706,False,False,True,visible_gap_yield,yield,recorded,574,10.0
+True,"[15, 0]",33,2.0,side,False,r21-v431-f15831,False,False,True,yield_until_clear,yield,recorded,298,15.0
+True,"[5, 25, 0]",59,1.0,side,False,r21-v434-f15951,False,False,True,yield_until_clear,yield,recorded,298,5.0
+True,"[35, 55, 10, 0]",87,2.0,front,False,r21-v435-f15701,True,False,True,yield_until_clear,yield,recorded,298,35.0
+True,"[15, 30, 0]",48,2.0,front,False,r21-v435-f15826,False,False,True,visible_gap_yield,yield,recorded,428,15.0
+True,"[45, 65, 20, 0]",95,1.0,rear,False,r21-v440-f16060,True,False,True,rear_escape_boost_1.5,pace,recorded,298,45.0
+False,"[40, 55, 5, 0]",73,1.0,side,False,r21-v444-f16211,False,False,False,,,recorded,3652,
+True,"[35, 50, 5, 0]",67,1.0,side,False,r21-v444-f16336,True,False,True,visible_gap_yield,yield,recorded,526,35.0
+True,"[95, 110, 50, 0]",129,3.0,rear,False,r21-v450-f16351,True,False,True,visible_gap_pace,pace,recorded,554,95.0
+True,"[70, 85, 25, 0]",104,1.0,rear,False,r21-v460-f16818,False,False,True,visible_gap_pace,pace,recorded,508,70.0
+True,"[110, 95, 50, 0]",126,,offroad,True,r21-v460-f17068,False,False,False,autonomous,track,recorded,3213,0.0
+True,"[50, 25, 0]",102,2.0,front,False,r21-v461-f16886,False,False,True,yield_until_clear,yield,recorded,298,50.0
+True,"[35, 50, 5, 0]",66,1.0,side,False,r21-v464-f16931,False,False,True,visible_gap_yield,yield,recorded,2027,5.0
+False,"[65, 50, 5, 0]",84,,offroad,False,r21-v466-f17381,True,False,False,,,recorded,3846,
+False,"[55, 70, 10, 0]",89,1.0,side,False,r21-v470-f17190,False,False,False,,,recorded,3889,
+True,"[95, 115, 70, 0]",146,4.0,front,False,r21-v472-f17247,True,False,True,yield_until_clear,yield,recorded,298,95.0
+True,"[65, 80, 20, 0]",96,1.0,side,False,r21-v483-f17688,False,False,True,visible_gap_yield,yield,recorded,490,65.0
+True,"[20, 40, 5, 0]",70,2.0,front,False,r21-v497-f18185,True,False,True,yield_until_clear,yield,recorded,298,20.0
+True,"[80, 55, 0]",132,1.0,front,False,r21-v498-f18367,False,False,True,visible_gap_yield,yield,recorded,548,80.0
+True,"[85, 105, 60, 0]",138,4.0,rear,False,r21-v540-f20638,True,False,True,rear_escape_boost_1.5,pace,recorded,298,85.0
+True,"[60, 80, 35, 0]",111,4.0,rear,False,r21-v548-f20680,False,False,True,visible_gap_pace,pace,recorded,506,60.0
+True,"[95, 115, 70, 0]",149,1.0,front,False,r21-v550-f20721,False,False,True,visible_gap_yield,yield,recorded,586,95.0
+True,"[60, 35, 0]",110,5.0,front,False,r21-v558-f21296,False,False,True,visible_gap_yield,yield,recorded,554,60.0
+True,"[15, 35, 5, 0]",69,1.0,front,False,r21-v558-f21421,True,False,True,yield_until_clear,yield,recorded,298,15.0
+True,"[90, 110, 65, 0]",144,2.0,side,False,r21-v560-f21237,False,False,True,visible_gap_yield,yield,recorded,586,90.0
+True,"[65, 80, 20, 0]",99,1.0,side,False,r21-v560-f21362,True,False,True,visible_gap_yield,yield,recorded,496,65.0
+True,"[45, 65, 20, 0]",95,2.0,rear,False,r21-v561-f21637,True,False,True,rear_escape_boost_1.5,pace,recorded,298,45.0
+True,"[30, 50, 5, 0]",81,2.0,front,False,r21-v563-f21731,True,False,True,visible_gap_yield,yield,recorded,521,30.0
+True,"[20, 35, 0]",50,1.0,side,False,r21-v581-f22601,False,False,True,visible_gap_pace,pace,recorded,511,20.0
+True,"[120, 105, 60, 0]",139,,offroad,True,r21-v583-f22696,False,False,False,autonomous,track,recorded,3117,0.0
+True,"[35, 60, 0]",114,4.0,side,False,r21-v587-f22570,False,False,True,visible_gap_yield,yield,recorded,556,35.0
+True,"[45, 25, 5, 0]",79,4.0,rear,False,r21-v587-f22820,True,False,True,visible_gap_pace,pace,recorded,458,45.0
+True,"[85, 60, 0]",136,1.0,side,False,r21-v588-f22586,False,False,True,visible_gap_yield,yield,recorded,576,85.0
+True,"[10, 0]",29,1.0,rear,False,r21-v591-f22744,False,False,True,visible_gap_pace,pace,recorded,464,10.0
+True,"[15, 30, 0]",49,1.0,side,True,r21-v596-f22867,True,False,False,yield_until_clear,yield,recorded,1524,0.0
+True,"[50, 65, 5, 0]",84,3.0,side,True,r21-v597-f22985,False,False,False,visible_gap_yield,yield,recorded,3311,0.0
+True,"[5, 30, 0]",84,1.0,rear,False,r21-v598-f22989,True,False,True,rear_escape_boost_1.5,pace,recorded,298,5.0
+True,"[5, 20, 0]",39,1.0,rear,False,r21-v598-f23114,False,False,True,rear_escape_boost_1.5,pace,recorded,298,5.0
+True,"[65, 45, 20, 0]",97,2.0,side,False,r21-v599-f23042,False,False,True,visible_gap_yield,yield,recorded,494,65.0
+False,"[80, 95, 35, 0]",114,3.0,side,False,r21-v601-f23226,False,False,False,,,recorded,3653,
+True,"[20, 40, 5, 0]",71,3.0,front,False,r21-v601-f23351,True,False,True,yield_until_clear,yield,recorded,298,20.0
+True,"[10, 25, 0]",42,5.0,side,False,r21-v603-f23196,False,False,True,yield_until_clear,yield,recorded,298,10.0
+True,"[10, 0]",25,4.0,front,False,r21-v607-f23412,True,False,True,yield_until_clear,yield,recorded,298,10.0
+True,"[80, 60, 35, 0]",111,1.0,rear,False,r21-v627-f24114,True,False,True,visible_gap_pace,pace,recorded,520,80.0
+False,"[30, 55, 0]",105,1.0,rear,False,r21-v629-f24454,False,False,False,,,recorded,2758,
+True,"[15, 30, 0]",48,1.0,front,False,r21-v631-f24249,True,True,True,yield_until_clear,yield,recorded,298,15.0
+True,"[50, 75, 0]",129,1.0,side,False,r21-v644-f24918,True,False,True,yield_until_clear,yield,recorded,298,50.0
+False,"[25, 5, 0]",55,1.0,side,False,r21-v646-f24930,False,False,False,,,recorded,1941,
+True,"[45, 25, 5, 0]",75,1.0,side,False,r21-v700-f27049,False,False,True,visible_gap_yield,yield,recorded,448,45.0
+True,"[10, 0]",29,1.0,front,True,r21-v703-f27119,False,False,False,yield_until_clear,yield,recorded,786,0.0
+True,"[25, 45, 5, 0]",75,3.0,front,False,r21-v704-f27177,True,False,True,yield_until_clear,yield,recorded,298,25.0
+True,"[55, 70, 10, 0]",88,2.0,side,False,r21-v710-f27361,True,False,True,visible_gap_yield,yield,recorded,2394,10.0
+True,"[60, 75, 15, 0]",92,1.0,side,False,9c8a5e7b804da363c8ae66e7751f3f7f4257d5cc65c9108543885cf18c6abf21,True,False,True,pace_match_1.15,pace,tail,1038,60.0
+False,[0],17,1.0,rear,False,558f49638246de19b20748b8bf294494b15ed7fce81a70015ea0c39b5647df26,False,False,False,,,tail,192,
+True,"[10, 0]",28,1.0,rear,False,484c94c1cf3f2349ae37ab00ae22cb7628c5f6c55b4000316130e883d614f536,False,False,True,visible_gap_pace,pace,tail,361,10.0
+True,"[25, 45, 5, 0]",77,1.0,rear,False,5f48cb4487aa6bc922b82e96757f1f8f28404d017f206a581774612e39c178fb,False,False,True,visible_gap_pace,pace,tail,594,25.0
+True,"[10, 0]",25,1.0,rear,False,c6c51bec0a2e787543c113add4ec308e75bec037de6675fd641b3bb2a0db659f,False,False,True,visible_gap_pace,pace,tail,364,10.0
+True,"[35, 60, 0]",111,1.0,rear,False,24b221dfb1093c55bb7b9a7a1af86a037e5d2f998c87a182f9655c5463dc9ecd,True,False,True,rear_escape_boost_1.5,pace,tail,298,35.0
+False,"[15, 0]",34,3.0,side,False,3a2541d39ea003177de2f98cb90935e5bc2f9ef4e7f05982a6b792704471b5de,False,False,False,,,tail,865,
+False,[0],5,1.0,front,False,7b742fc3a7dde208217d84edadb520563daa2e5cd66bd2a730b79b547839a611,False,False,False,,,tail,62,
+False,[0],8,1.0,side,False,9e6ae8dcf5054be749f7b3ba7b4c91dfe566b4f7a44432563416214ecb81dff0,False,False,False,,,tail,96,
+True,"[95, 75, 50, 0]",126,1.0,side,False,35a91fd548f25078f2c1ae9b5519f2bd6738af16455eafe34ffa087311b3273e,False,False,True,visible_gap_pace,pace,tail,1580,75.0
+True,"[60, 75, 15, 0]",91,1.0,rear,False,2a19bf2cf717c588e3474981d4f6bc6057e1fbda931086438907f31b6455a8e4,True,False,True,visible_gap_pace,pace,tail,476,60.0
+True,"[105, 120, 60, 0]",139,1.0,side,True,d9da311707493c8cbf978c0e1e62874c94fd11c82d6aa160d8d16c1f7eed7bca,False,False,False,visible_gap_pace,pace,tail,3483,0.0
+True,"[15, 30, 0]",45,1.0,side,False,d4f6d2013f605356737ee43206241ff5cad6ba67db755634e5f803fe8f0b9405,False,False,True,visible_gap_pace,pace,tail,426,15.0
+True,"[20, 35, 0]",50,2.0,front,False,59b2e4e5756bdaa0e984315522eb0ed8c24cc6f793573734da88ace32874d658,False,False,True,yield_until_clear,yield,tail,298,20.0
+True,"[10, 25, 0]",40,2.0,rear,False,3122251dd8c647428dfc15d3c1d54e7129bd64b74b2ecc39196aa1ebd2a797fa,False,False,True,visible_gap_pace,pace,tail,380,10.0
+True,"[10, 30, 5, 0]",64,1.0,rear,False,5bb7e38444bcd48ef8ed57a85f68d5dbd1b61950d7ea6a85e2d168fa03c1f4ce,False,False,True,visible_gap_pace,pace,tail,443,10.0
+False,[0],5,,offroad,False,851e51aecee1ae2ab54604b7c37710b4801b2deeffb097688745a763919b3236,True,True,False,,,tail,49,
+True,"[20, 40, 5, 0]",71,1.0,side,False,4a31b8870e39c7c3a4766be7d9d10edfec06aa596e5b45ca730d853a2adbfdca,False,False,True,yield_until_clear,yield,tail,298,20.0
+True,"[5, 25, 0]",57,3.0,side,False,acc40e571477b4ae3eb41f1c3958455ed43184e8d099287f3831e5b2489e7cb8,False,False,True,visible_gap_yield,yield,tail,413,5.0
+True,"[45, 60, 5, 0]",79,3.0,rear,False,8b4d59748aa49583e681af7e1b648323ca84b4db0bc4812fcff5bb2ac9717ba9,False,False,True,visible_gap_pace,pace,tail,456,45.0
+False,"[15, 30, 0]",49,2.0,side,False,9514f688444d640d6f9e37bf2e702d9a45bae805f881667736c0046b4c0549b6,False,False,False,,,tail,1881,
+False,"[20, 5, 0]",37,,offroad,False,46579a94ce298be7b8b0925c7d0d144d3649c78d61460b6e4b146ec7e50070e8,False,False,False,,,tail,1447,
+False,[0],8,1.0,rear,False,ecb84657b9ec4aee33f17e8d471e3e88228cd112bace6aa167b79e3b00371d0d,False,False,False,,,tail,99,
+False,"[5, 0]",20,1.0,rear,False,b3702efbcdaf5059e17c82d0ac63ab851b50bad4ea3328e67bf213f445c1b17b,False,False,False,,,tail,430,
+True,"[85, 100, 40, 0]",117,1.0,side,False,67afa093b46f256d7d66e163aa7a0a4afab2fa1e7f1aa373160e72a03a07f947,True,False,True,visible_gap_pace,pace,tail,2521,40.0
+True,"[50, 65, 5, 0]",81,2.0,side,False,d0a8f07716b4e47554dbf04c6648e2c4b0610882ca0ee69591a95401f66c843b,False,False,True,visible_gap_yield,yield,tail,461,50.0
+True,[0],7,1.0,rear,True,f876524e4cdf17efdc0575f01e11be844e2231a43ba77b3d93ed7f31513cfa63,False,False,False,visible_gap_pace,pace,tail,314,0.0
+False,"[15, 0]",34,1.0,side,False,78e9f97e1afc8dfccaaf0974b51dc32dfe66903a6c5c0a07c4cbd0baa65f1081,False,False,False,,,tail,920,
+True,"[25, 45, 5, 0]",76,1.0,front,False,64f494c4bbc6840b2f34caeabb27bdb735d765a57083160a386f989c53513e42,True,False,True,visible_gap_yield,yield,tail,442,25.0
+True,"[10, 0]",29,1.0,rear,True,e47a838312edfecf2483ec39fce272e7b062a20974d8aa96b664c225d1234da6,False,False,False,visible_gap_pace,pace,tail,704,0.0
+False,[0],18,2.0,side,False,5b93c612ef4f06a6c1c53347fa05307b0c4cbfa39965b7114436370b7ac9d912,False,False,False,,,tail,226,
+True,"[10, 25, 0]",44,1.0,rear,False,4be56532e6e53dbc450e59cb92af327f71674bbac86adbc2fd9890a9a33319a1,False,False,True,visible_gap_pace,pace,tail,922,25.0
+True,"[120, 105, 60, 0]",136,,offroad,False,24fcc3451fd128604849da86d72a244b7190d313f4b5f7433b933df9c8b57abb,False,False,True,autonomous,track,tail,2180,60.0
+False,[0],16,2.0,rear,False,523ca8577ee7fb7df965e45fe6002f27f74dc37c8dda44c194a759daf9ee4263,False,False,False,,,tail,170,
+True,[0],13,1.0,front,True,ef5869249e44f8ba51917898e85bb8cc3cc8c3787b8c9d691afb5615f82220b2,False,False,False,yield_until_clear,yield,tail,298,0.0
+True,"[5, 0]",22,1.0,rear,False,fc743e4d3ffd2e3b2b888e5a67ac917dcf2f336ff917339118146772d3f2c284,False,False,True,visible_gap_pace,pace,tail,368,5.0
+False,[0],13,3.0,front,False,4934cf54847528441e4c291ef7f8e8d33021449d4ca0561af6a3c899f65725b8,False,False,False,,,tail,177,
+True,"[50, 75, 0]",125,6.0,front,False,41cae71a3372047feb07cc6a5f5a61bec491d4dbe98b658387a7d45610dff4c6,False,False,True,yield_until_clear,yield,tail,298,50.0
+True,"[85, 105, 60, 0]",135,1.0,side,False,6c2af72387b8e8315576b216043e05f4aaa7f48c0f2a179cac4db33c43aaebdb,False,False,True,visible_gap_pace,pace,tail,702,85.0
+False,[0],5,2.0,front,False,2615fb7abe0cd8ce3d412bffdbe9331f086132753713705159700432d6d5b3f7,False,False,False,,,tail,60,
+True,"[15, 0]",31,1.0,rear,False,293063863bd5376a9c3277d0713693783ba9e9c7db8fb4107ee280f8fabc37b7,False,False,True,rear_escape_boost_2.5,pace,tail,378,15.0
+False,[0],7,3.0,front,False,2bdb2778915a10c0c67abc833bc16eaa40707146ae0eb4e937cd7bdc4527548d,False,False,False,,,tail,94,
+False,"[20, 40, 5, 0]",70,3.0,front,False,21b2918694f4098f463cb527a6fd5a2099e00702e2a3141db1111778840da3c7,False,False,False,,,tail,3526,
+False,"[15, 30, 0]",48,4.0,side,False,34f8cb5d4c36e1a3672488e4c185368447a9309c044431a59d0e51f092a311df,False,False,False,,,tail,1786,
+False,[0],13,3.0,rear,False,b6d62045c5324f567ec085a6eba6144ca14681e230f17d1534fd5049454f27cf,False,False,False,,,tail,156,
+False,[0],7,1.0,rear,False,c002acb4fa4ba0d4eccf82b2bd9cff3996559cbba8fcd01835f1ac113d77ecd8,False,False,False,,,tail,82,
+False,"[5, 0]",24,4.0,side,False,adf277b2c4d875a69ed788282c9b4dbb9e4806030fde429cba3a6a676da69e04,False,False,False,,,tail,606,
+True,"[25, 45, 5, 0]",75,2.0,rear,False,edd4d073f45330f2d84d689493f4f38e295a89c892c91fdae840c04a79cfa8d0,False,False,True,rear_escape_boost_1.5,pace,tail,298,25.0
+True,"[60, 45, 5, 0]",75,,offroad,False,df270b7a680bf367b2ec52441b0c5e72d37f6aeea8ba9719cde3d8da63a84239,False,False,True,autonomous,track,tail,1185,45.0
+True,"[10, 0]",25,1.0,rear,False,6d986bd2430ffaf9b11b04878a9138b55b513e862e8759a86214fc956d31ac08,False,False,True,visible_gap_pace,pace,tail,348,10.0
+True,"[15, 30, 0]",49,1.0,side,False,efb5c769428d990312ce61042ce4ef46225dc1b5a92fd009dbc6f85304a83cd6,False,False,True,yield_until_clear,yield,tail,298,15.0
+True,"[65, 80, 20, 0]",96,3.0,rear,False,e4bab4d296c47e1c4443a2597169499ed88eadd2f6c396dc41541c62dc139652,False,False,True,visible_gap_pace,pace,tail,486,65.0
+False,[0],17,3.0,rear,False,f790b6e873e6fe49024971b8d163ffdaf103d9b24118898a1dc13a31348e2be6,False,False,False,,,tail,204,
+True,"[15, 0]",34,2.0,rear,True,4bb2a3878241885b932820bf56a18187c1197029d60e7edeed975706de49372f,False,False,False,visible_gap_pace,pace,tail,760,0.0
+False,"[10, 30, 5, 0]",63,3.0,rear,False,7303c162fe75c0d28c49d1b65bb448b4265c1bb0c334ab5363badcf9bb1c0086,False,False,False,,,tail,3126,
+True,"[5, 0]",24,3.0,rear,False,c4083b4d901284c664cd0e0009edb6e96f328b19906c6137177089da6cec94f0,False,False,True,visible_gap_pace,pace,tail,340,5.0
+True,"[75, 95, 50, 0]",128,3.0,front,False,b3be15d09aacda430621702f9dadf4b745a44d28afad6041921b61008342de9f,False,False,True,visible_gap_yield,yield,tail,534,75.0
+True,[0],19,1.0,rear,True,c92862ffdbcbc36396856705878bf2672c1977b52d6d73f4f1b0a0e501dac850,False,False,False,visible_gap_pace,pace,tail,340,0.0
+False,[0],10,1.0,rear,False,825bd6f96fc96568a3d1d2cfbb8db9ad700a5ba1cf2b31faaa62641fd9b7cc43,False,False,False,,,tail,110,
+True,"[5, 0]",21,1.0,front,True,8483464515799338f46cee80f70346f3e21976a212d95eadd3e0822383afddb9,False,False,False,visible_gap_yield,yield,tail,882,0.0
+True,"[25, 5, 0]",59,2.0,rear,False,b614eacf34f0128cda519ee0870f0098fc1b6ad4443903662f00eef7f35b14c1,True,False,True,rear_escape_boost_1.5,pace,tail,298,25.0
+False,"[20, 5, 0]",39,3.0,rear,False,01cba5248b0cd360444a378e0f60873c07690aa0760715565fe7ab273f92713f,False,False,False,,,tail,1404,
+False,[0],5,1.0,front,False,52c1f52ba6e80b5e68d3ee8ac57701898b703fc2d685b00789cda8cc3a58748c,False,False,False,,,tail,58,
+False,[0],11,1.0,rear,False,f0ae58076273a78038a74ca3d48000184284fc66031bf98dcf541a2aa9bbf292,False,False,False,,,tail,138,
+True,"[60, 45, 5, 0]",78,,offroad,False,897389511cdd018aa3e1c777d469e74d18db49bd2379db9e422e5e7ee3d5f504,True,True,True,autonomous,track,tail,1197,45.0
+True,"[130, 115, 70, 0]",149,1.0,side,False,e1ee9d3a23c5a845437f1d6e667d8f80a7d2c76712925e88d54b44d4d75915d1,False,False,True,yield_until_clear,yield,tail,1339,115.0
+True,"[20, 5, 0]",36,,offroad,False,c2f403071905f378a3fe940fcd3db1feae2f3bc7eea7ed095a9123855260c2e8,False,False,True,autonomous,track,tail,804,5.0
+False,[0],15,1.0,side,False,c514e72e2c6ab111f6e043c761d6fa975ac08bec4f041ee22d79e9c9e8e78f15,False,False,False,,,tail,191,
+True,"[80, 95, 35, 0]",114,2.0,side,False,aa81b26ed162241760f28e1044fddfa150980f031aa74d1b1dae4db5c79cc456,False,False,True,firm_brake_2.5,yield,tail,413,80.0
+True,"[35, 20, 0]",52,4.0,side,False,32af010d336c4d2adfe54849fc554401c8371a1367da266f703c706ee4f64701,False,False,True,visible_gap_pace,pace,tail,498,35.0
+True,"[10, 0]",26,1.0,front,False,66cf40420571c1e7173e5571c59ba7e400c1e6b507759275919ee829bcbf0ddd,True,True,True,visible_gap_pace,pace,tail,509,10.0
+False,"[40, 65, 0]",115,2.0,front,False,51104f10dcfe64e107ffe011bdf8825fbbb0cf452acbf83c4dbfa3d9f1691808,False,False,False,,,tail,2878,
+True,"[15, 0]",31,1.0,rear,True,eca0d6e289877f272dde36ae6be0e542f751e62c0bbfd5d7ded18d716333aef6,False,False,False,visible_gap_pace,pace,tail,727,0.0
+False,"[5, 0]",20,2.0,front,False,674f408aff1fdfc43abeaba1fcfd3e2bc46f15c0ffda801ef3b455f6940b165a,False,False,False,,,tail,492,
+True,"[80, 55, 0]",131,1.0,front,False,1e7f49dc48e9607ca8fef6e79ee99d4fcbaff68750d519768719c850a6535ffb,True,False,True,visible_gap_yield,yield,tail,556,80.0
+False,"[5, 0]",20,1.0,side,False,5267a7e11f71662ab29ed7c855fc709ef7e6bcc2ad361aec561bb704b6956262,False,False,False,,,tail,433,
+False,[0],3,,offroad,False,5c7942d9dc6e739978a10d66df79ec84e0ff2b88bb62e2b065639df06948f6d2,True,True,False,,,tail,36,
+True,"[15, 30, 0]",45,3.0,side,False,0536c1d123ae56a836be0499dfcab2ba78652191285862e3de9b4a380359d34f,False,False,True,visible_gap_yield,yield,tail,484,15.0
+False,[0],3,1.0,rear,False,12cd5f4b96eb8ea6518d47b6cd20125a490d229bca53f8b5ff9c9bee17e1d78a,False,False,False,,,tail,36,
+True,"[15, 30, 0]",47,2.0,rear,False,4c730e23dbf9d0b95cd39c9fbbe8f93e9ddfd612aefb2873dad072fbc9c9c9c3,True,False,True,autonomous,track,tail,779,15.0
+True,"[5, 25, 0]",55,3.0,front,False,556513e2e9ee0787f46d2543c33f6bd6550d4d640771ecafbbbdb1caeff0df57,False,False,True,visible_gap_yield,yield,tail,374,5.0
+True,"[115, 95, 70, 0]",146,2.0,side,False,1f3721fc789ab069be72a21b57d1307530d52f58d14981ada2178788c7fd2fa3,False,False,True,yield_until_clear,yield,tail,298,115.0
+False,[0],6,1.0,rear,False,27ed716ce504feffd2f499623f135da65030655c5b65b8725f6ab3ff79b46c43,False,False,False,,,tail,72,
+True,"[35, 10, 0]",87,5.0,rear,False,8db50345cda590030700af4355c9f2ecdfc30ab9758720830db159ec9eebb53e,False,False,True,rear_escape_boost_1.5,pace,tail,298,35.0
+True,"[60, 85, 0]",136,2.0,rear,False,7c95c7a81e185f695b42066d71c19a40f7a47358d075994ae5385c5960a09273,True,False,True,rear_escape_boost_1.5,pace,tail,298,60.0
+True,"[110, 95, 50, 0]",128,1.0,side,False,84b1bea72455ce3158ac089ff2e356595e7f0547a9b86690deaaff129aacae07,False,False,True,visible_gap_yield,yield,tail,1461,95.0
+True,"[15, 35, 5, 0]",67,3.0,side,False,edf41664320e92dec4f7d2a486d66a7c8d82f77b8505f118892cbe8d001b1557,False,False,True,visible_gap_yield,yield,tail,438,15.0
+False,[0],14,2.0,side,False,18de2320395600772e621ef4ca7035021b38c9eeff9fe4463fff44227d87779f,False,False,False,,,tail,144,
+True,"[10, 35, 0]",86,2.0,rear,False,08b3e3978dfb2f1228a0606ab01724e54202e29dc638d272077b279270548ff9,False,False,True,rear_escape_boost_1.5,pace,tail,298,10.0
+False,[0],6,,offroad,False,ff9a22314e27d23e4c9f9bd587dc7d529bc5470d825737532d44e460f22c222c,True,True,False,,,tail,118,
+False,"[15, 0]",32,2.0,side,False,c67daca56b44fd14d72b6edddec378279e18c1ed2aaf693f6d9275b24ad0b80a,False,False,False,,,tail,788,
+True,"[10, 25, 0]",42,1.0,front,False,57c5c96365264769b1cf10eab092c3a700b46534bd5cb0f1d793250d5bb6d7ca,False,False,True,visible_gap_yield,yield,tail,368,10.0

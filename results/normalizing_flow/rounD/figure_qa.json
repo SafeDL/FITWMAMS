@@ -1,0 +1,440 @@
+{
+  "training_diagnostics.png": {
+    "alignment": {
+      "schema_version": 1,
+      "applicable": true,
+      "auditable": true,
+      "verdict": "PASS",
+      "backend": "python-matplotlib",
+      "summary": {
+        "fail": 0,
+        "warn": 0,
+        "comparisons": 1,
+        "exemptions": 0
+      },
+      "tolerances": {
+        "alignment_pt": 1.5,
+        "gutter_pt": 1.5
+      },
+      "layout": {
+        "schema_version": 1,
+        "backend": "python-matplotlib",
+        "figure": {
+          "width_pt": 518.4,
+          "height_pt": 201.6
+        },
+        "panels": [
+          {
+            "id": "a",
+            "bbox_pt": [
+              49.248,
+              34.272000000000006,
+              244.74630508474579,
+              165.31199999999998
+            ],
+            "grid_id": "matplotlib-grid-1",
+            "row_start": 0,
+            "row_stop": 1,
+            "col_start": 0,
+            "col_stop": 1,
+            "panel_label": "a",
+            "panel_label_anchor_pt": [
+              39.47308474576271,
+              170.5536
+            ]
+          },
+          {
+            "id": "b",
+            "bbox_pt": [
+              315.1256949152542,
+              34.272000000000006,
+              510.624,
+              165.31199999999998
+            ],
+            "grid_id": "matplotlib-grid-1",
+            "row_start": 0,
+            "row_stop": 1,
+            "col_start": 1,
+            "col_stop": 2,
+            "panel_label": "b",
+            "panel_label_anchor_pt": [
+              305.350779661017,
+              170.5536
+            ]
+          }
+        ],
+        "row_groups": [
+          {
+            "id": "inferred-row-1",
+            "panels": [
+              "a",
+              "b"
+            ]
+          }
+        ],
+        "column_groups": [],
+        "boundary_groups": [],
+        "exemptions": []
+      },
+      "findings": []
+    },
+    "rendering": {
+      "fonts": {
+        "families": [
+          "TimesNewRomanPS-BoldMT",
+          "TimesNewRomanPSMT"
+        ],
+        "all_times_new_roman": true
+      },
+      "text": {
+        "pdf": "/tmp/figure_geometry_f1dn7k4d/geometry.pdf",
+        "auditable": true,
+        "minimum_required_pt": 5.0,
+        "minimum_found_pt": 7.8,
+        "text_run_count": 11,
+        "below_minimum_count": 0,
+        "below_minimum": [],
+        "warnings": []
+      },
+      "collisions": {
+        "pdf": "/tmp/figure_geometry_f1dn7k4d/geometry.pdf",
+        "auditable": true,
+        "verdict": "PASS",
+        "page_count": 1,
+        "visible_text_box_count": 35,
+        "text_trace_count": 35,
+        "stroke_path_count": 64,
+        "filled_region_count": 30,
+        "image_region_count": 0,
+        "summary": {
+          "fail": 0,
+          "warn": 0,
+          "contained_fill_overlays": 0,
+          "contained_image_overlays": 0
+        },
+        "thresholds": {
+          "text_inset_pt": 0.6,
+          "min_overlap_ratio": 0.05,
+          "clipping_tolerance_pt": 0.5
+        },
+        "findings": []
+      },
+      "return_codes": {
+        "text": 0,
+        "collisions": 0
+      }
+    }
+  },
+  "source_distribution.png": {
+    "alignment": {
+      "schema_version": 1,
+      "applicable": true,
+      "auditable": true,
+      "verdict": "PASS",
+      "backend": "python-matplotlib",
+      "summary": {
+        "fail": 0,
+        "warn": 0,
+        "comparisons": 4,
+        "exemptions": 0
+      },
+      "tolerances": {
+        "alignment_pt": 1.5,
+        "gutter_pt": 1.5
+      },
+      "layout": {
+        "schema_version": 1,
+        "backend": "python-matplotlib",
+        "figure": {
+          "width_pt": 518.4,
+          "height_pt": 316.8
+        },
+        "panels": [
+          {
+            "id": "a",
+            "bbox_pt": [
+              49.248,
+              179.80016326530614,
+              245.57821276595743,
+              281.952
+            ],
+            "grid_id": "matplotlib-grid-1",
+            "row_start": 0,
+            "row_stop": 1,
+            "col_start": 0,
+            "col_stop": 1,
+            "panel_label": "a",
+            "panel_label_anchor_pt": [
+              39.43148936170213,
+              286.0380734693878
+            ]
+          },
+          {
+            "id": "b",
+            "bbox_pt": [
+              314.2937872340425,
+              179.80016326530614,
+              510.6239999999999,
+              281.952
+            ],
+            "grid_id": "matplotlib-grid-1",
+            "row_start": 0,
+            "row_stop": 1,
+            "col_start": 1,
+            "col_stop": 2,
+            "panel_label": "b",
+            "panel_label_anchor_pt": [
+              304.4772765957446,
+              286.0380734693878
+            ]
+          },
+          {
+            "id": "c",
+            "bbox_pt": [
+              49.248,
+              31.680000000000028,
+              245.57821276595743,
+              133.8318367346939
+            ],
+            "grid_id": "matplotlib-grid-1",
+            "row_start": 1,
+            "row_stop": 2,
+            "col_start": 0,
+            "col_stop": 1,
+            "panel_label": "c",
+            "panel_label_anchor_pt": [
+              39.43148936170213,
+              137.91791020408172
+            ]
+          },
+          {
+            "id": "d",
+            "bbox_pt": [
+              314.2937872340425,
+              31.680000000000028,
+              510.6239999999999,
+              133.8318367346939
+            ],
+            "grid_id": "matplotlib-grid-1",
+            "row_start": 1,
+            "row_stop": 2,
+            "col_start": 1,
+            "col_stop": 2,
+            "panel_label": "d",
+            "panel_label_anchor_pt": [
+              304.4772765957446,
+              137.91791020408172
+            ]
+          }
+        ],
+        "row_groups": [
+          {
+            "id": "inferred-row-1",
+            "panels": [
+              "a",
+              "b"
+            ]
+          },
+          {
+            "id": "inferred-row-2",
+            "panels": [
+              "c",
+              "d"
+            ]
+          }
+        ],
+        "column_groups": [
+          {
+            "id": "inferred-column-1",
+            "panels": [
+              "a",
+              "c"
+            ]
+          },
+          {
+            "id": "inferred-column-2",
+            "panels": [
+              "b",
+              "d"
+            ]
+          }
+        ],
+        "boundary_groups": [],
+        "exemptions": []
+      },
+      "findings": []
+    },
+    "rendering": {
+      "fonts": {
+        "families": [
+          "TimesNewRomanPS-BoldMT",
+          "TimesNewRomanPSMT"
+        ],
+        "all_times_new_roman": true
+      },
+      "text": {
+        "pdf": "/tmp/figure_geometry_1x7i5vr8/geometry.pdf",
+        "auditable": true,
+        "minimum_required_pt": 5.0,
+        "minimum_found_pt": 7.8,
+        "text_run_count": 13,
+        "below_minimum_count": 0,
+        "below_minimum": [],
+        "warnings": []
+      },
+      "collisions": {
+        "pdf": "/tmp/figure_geometry_1x7i5vr8/geometry.pdf",
+        "auditable": true,
+        "verdict": "PASS",
+        "page_count": 1,
+        "visible_text_box_count": 38,
+        "text_trace_count": 38,
+        "stroke_path_count": 56,
+        "filled_region_count": 51,
+        "image_region_count": 0,
+        "summary": {
+          "fail": 0,
+          "warn": 0,
+          "contained_fill_overlays": 0,
+          "contained_image_overlays": 0
+        },
+        "thresholds": {
+          "text_inset_pt": 0.6,
+          "min_overlap_ratio": 0.05,
+          "clipping_tolerance_pt": 0.5
+        },
+        "findings": []
+      },
+      "return_codes": {
+        "text": 0,
+        "collisions": 0
+      }
+    }
+  },
+  "fixed_c0_knot_diversity.png": {
+    "alignment": {
+      "schema_version": 1,
+      "applicable": true,
+      "auditable": true,
+      "verdict": "PASS",
+      "backend": "python-matplotlib",
+      "summary": {
+        "fail": 0,
+        "warn": 0,
+        "comparisons": 1,
+        "exemptions": 0
+      },
+      "tolerances": {
+        "alignment_pt": 1.5,
+        "gutter_pt": 1.5
+      },
+      "layout": {
+        "schema_version": 1,
+        "backend": "python-matplotlib",
+        "figure": {
+          "width_pt": 518.4,
+          "height_pt": 205.20000000000002
+        },
+        "panels": [
+          {
+            "id": "a",
+            "bbox_pt": [
+              49.248,
+              36.93599999999999,
+              258.9643636363636,
+              158.00400000000002
+            ],
+            "grid_id": "matplotlib-grid-1",
+            "row_start": 0,
+            "row_stop": 1,
+            "col_start": 0,
+            "col_stop": 1,
+            "panel_label": "a",
+            "panel_label_anchor_pt": [
+              38.76218181818183,
+              162.84672
+            ]
+          },
+          {
+            "id": "b",
+            "bbox_pt": [
+              300.90763636363636,
+              36.93599999999999,
+              510.62399999999997,
+              158.00400000000002
+            ],
+            "grid_id": "matplotlib-grid-1",
+            "row_start": 0,
+            "row_stop": 1,
+            "col_start": 1,
+            "col_stop": 2,
+            "panel_label": "b",
+            "panel_label_anchor_pt": [
+              290.4218181818182,
+              162.84672
+            ]
+          }
+        ],
+        "row_groups": [
+          {
+            "id": "inferred-row-1",
+            "panels": [
+              "a",
+              "b"
+            ]
+          }
+        ],
+        "column_groups": [],
+        "boundary_groups": [],
+        "exemptions": []
+      },
+      "findings": []
+    },
+    "rendering": {
+      "fonts": {
+        "families": [
+          "TimesNewRomanPS-BoldMT",
+          "TimesNewRomanPSMT"
+        ],
+        "all_times_new_roman": true
+      },
+      "text": {
+        "pdf": "/tmp/figure_geometry_86qerh3a/geometry.pdf",
+        "auditable": true,
+        "minimum_required_pt": 5.0,
+        "minimum_found_pt": 7.8,
+        "text_run_count": 11,
+        "below_minimum_count": 0,
+        "below_minimum": [],
+        "warnings": []
+      },
+      "collisions": {
+        "pdf": "/tmp/figure_geometry_86qerh3a/geometry.pdf",
+        "auditable": true,
+        "verdict": "PASS",
+        "page_count": 1,
+        "visible_text_box_count": 29,
+        "text_trace_count": 29,
+        "stroke_path_count": 62,
+        "filled_region_count": 29,
+        "image_region_count": 0,
+        "summary": {
+          "fail": 0,
+          "warn": 0,
+          "contained_fill_overlays": 0,
+          "contained_image_overlays": 0
+        },
+        "thresholds": {
+          "text_inset_pt": 0.6,
+          "min_overlap_ratio": 0.05,
+          "clipping_tolerance_pt": 0.5
+        },
+        "findings": []
+      },
+      "return_codes": {
+        "text": 0,
+        "collisions": 0
+      }
+    }
+  }
+}

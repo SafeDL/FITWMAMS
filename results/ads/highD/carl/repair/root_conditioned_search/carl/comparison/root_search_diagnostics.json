@@ -1,0 +1,256 @@
+{
+  "common_cost_report": {
+    "path": "/home/hp/FITWMAMS/results/ads/carl_repair/three_source/root_conditioned_search/carl/comparison/report.json",
+    "sha256": "be594006514295bbb2511a20d6019746bb239c9de3a95e25bc424d0604f52d94"
+  },
+  "new_policy_or_simulator_calls": 0,
+  "probe_definition": "Nonfailed qualified parent while the recorded global operator phase is terminal.",
+  "root_table": {
+    "path": "/home/hp/FITWMAMS/results/ads/carl_repair/three_source/root_conditioned_search/carl/comparison/root_search_diagnostics.csv",
+    "sha256": "bc6635afd8abb9272b7dfbfa24d25f0fbe789ac6d580e5060082a4900de5fae7"
+  },
+  "scope": "Saved common-cost prefixes only; qualified executions include physical repeats, unique outputs do not.",
+  "summaries": [
+    {
+      "attempts": {
+        "path": "/home/hp/FITWMAMS/results/ads/carl_repair/three_source/root_conditioned_search/carl/repeat_0/allocated/search/attempts.jsonl",
+        "sha256": "a963b8cbce7969977e362ff1f64149e160ad985c8672bca2c74a79f991b31c21"
+      },
+      "first_output_roles": {
+        "failed_parent": 0,
+        "prior": 1,
+        "progress_parent": 1,
+        "terminal_probe": 3
+      },
+      "method": "allocated",
+      "observed_roots": 299,
+      "output_roots": 5,
+      "probe_eligibility": {
+        "eligible_roots": {
+          "instance_weighted": 36,
+          "root_weighted": 74
+        },
+        "instance_weighted_cutoff": 0.47659715599091373,
+        "never_visited_eligible_roots": {
+          "instance_weighted": 2,
+          "root_weighted": 2
+        },
+        "nonfailed_contexts": 633,
+        "nonfailed_roots": 293,
+        "root_weighted_cutoff": 0.4300414144642871,
+        "scope": "Alternative eligibility calculations on the same saved end-of-prefix states; no alternative executions."
+      },
+      "probe_roots": 76,
+      "repetition": 0,
+      "totals": {
+        "failed_parent_ads": 802.0,
+        "failed_parent_attempts": 855.0,
+        "failed_parent_complete_wall_s": 1923.7565819397278,
+        "prior_ads": 299.0,
+        "prior_attempts": 366.0,
+        "prior_complete_wall_s": 591.0717341037962,
+        "probe_local_admissions": 141.0,
+        "probe_positive_progress": 77.0,
+        "progress_parent_ads": 126.0,
+        "progress_parent_attempts": 130.0,
+        "progress_parent_complete_wall_s": 243.2779455909331,
+        "qualified_executions": 543.0,
+        "terminal_probe_ads": 265.0,
+        "terminal_probe_attempts": 281.0,
+        "terminal_probe_complete_wall_s": 520.4729860300577
+      }
+    },
+    {
+      "attempts": {
+        "path": "/home/hp/FITWMAMS/results/ads/carl_repair/three_source/root_conditioned_search/carl/repeat_0/uniform/search/attempts.jsonl",
+        "sha256": "c90f3f7ec92b85deca8ae9e1a823933636ce5bda9e2f3c5bf916afc7272a8bcf"
+      },
+      "first_output_roles": {
+        "failed_parent": 0,
+        "prior": 1,
+        "progress_parent": 1,
+        "terminal_probe": 0
+      },
+      "method": "uniform",
+      "observed_roots": 334,
+      "output_roots": 2,
+      "probe_eligibility": null,
+      "probe_roots": 0,
+      "repetition": 0,
+      "totals": {
+        "failed_parent_ads": 810.0,
+        "failed_parent_attempts": 835.0,
+        "failed_parent_complete_wall_s": 1590.4130562319333,
+        "prior_ads": 334.0,
+        "prior_attempts": 409.0,
+        "prior_complete_wall_s": 653.0890973700589,
+        "progress_parent_ads": 523.0,
+        "progress_parent_attempts": 528.0,
+        "progress_parent_complete_wall_s": 1021.4104753629945,
+        "qualified_executions": 746.0,
+        "terminal_probe_ads": 0.0
+      }
+    },
+    {
+      "attempts": {
+        "path": "/home/hp/FITWMAMS/results/ads/carl_repair/three_source/root_conditioned_search/carl/repeat_1/allocated/search/attempts.jsonl",
+        "sha256": "40e11961658f724f95b0406529de46ff7de067619fe4d16de4c7330e036b3538"
+      },
+      "first_output_roles": {
+        "failed_parent": 0,
+        "prior": 1,
+        "progress_parent": 0,
+        "terminal_probe": 2
+      },
+      "method": "allocated",
+      "observed_roots": 334,
+      "output_roots": 3,
+      "probe_eligibility": {
+        "eligible_roots": {
+          "instance_weighted": 41,
+          "root_weighted": 83
+        },
+        "instance_weighted_cutoff": 0.46947025118902025,
+        "never_visited_eligible_roots": {
+          "instance_weighted": 0,
+          "root_weighted": 1
+        },
+        "nonfailed_contexts": 721,
+        "nonfailed_roots": 331,
+        "root_weighted_cutoff": 0.4284751945840791,
+        "scope": "Alternative eligibility calculations on the same saved end-of-prefix states; no alternative executions."
+      },
+      "probe_roots": 92,
+      "repetition": 1,
+      "totals": {
+        "failed_parent_ads": 933.0,
+        "failed_parent_attempts": 950.0,
+        "failed_parent_complete_wall_s": 2102.658770346956,
+        "interrupted_attempts": 1.0,
+        "prior_ads": 334.0,
+        "prior_attempts": 429.0,
+        "prior_complete_wall_s": 676.5478475567943,
+        "probe_local_admissions": 154.0,
+        "probe_positive_progress": 66.0,
+        "progress_parent_ads": 107.0,
+        "progress_parent_attempts": 117.0,
+        "progress_parent_complete_wall_s": 220.57378316207905,
+        "qualified_executions": 534.0,
+        "terminal_probe_ads": 292.0,
+        "terminal_probe_attempts": 308.0,
+        "terminal_probe_complete_wall_s": 560.5240789959789
+      }
+    },
+    {
+      "attempts": {
+        "path": "/home/hp/FITWMAMS/results/ads/carl_repair/three_source/root_conditioned_search/carl/repeat_1/uniform/search/attempts.jsonl",
+        "sha256": "bac3631a249a8e01c37e2f67fae478965ace6c2bc40eedbe708cff1f776915ba"
+      },
+      "first_output_roles": {
+        "failed_parent": 0,
+        "prior": 1,
+        "progress_parent": 0,
+        "terminal_probe": 0
+      },
+      "method": "uniform",
+      "observed_roots": 330,
+      "output_roots": 1,
+      "probe_eligibility": null,
+      "probe_roots": 0,
+      "repetition": 1,
+      "totals": {
+        "failed_parent_ads": 1245.0,
+        "failed_parent_attempts": 1245.0,
+        "failed_parent_complete_wall_s": 2809.39088412594,
+        "prior_ads": 330.0,
+        "prior_attempts": 421.0,
+        "prior_complete_wall_s": 661.8633497060364,
+        "progress_parent_ads": 74.0,
+        "progress_parent_attempts": 81.0,
+        "progress_parent_complete_wall_s": 149.71212013995682,
+        "qualified_executions": 775.0,
+        "terminal_probe_ads": 0.0
+      }
+    },
+    {
+      "attempts": {
+        "path": "/home/hp/FITWMAMS/results/ads/carl_repair/three_source/root_conditioned_search/carl/repeat_2/allocated/search/attempts.jsonl",
+        "sha256": "43b7514d865cedbc9ba247b5744e9b3f08cc980bb5b7c4a82a748b422ce8edbf"
+      },
+      "first_output_roles": {
+        "failed_parent": 0,
+        "prior": 2,
+        "progress_parent": 1,
+        "terminal_probe": 1
+      },
+      "method": "allocated",
+      "observed_roots": 334,
+      "output_roots": 4,
+      "probe_eligibility": {
+        "eligible_roots": {
+          "instance_weighted": 39,
+          "root_weighted": 83
+        },
+        "instance_weighted_cutoff": 0.47083850531543875,
+        "never_visited_eligible_roots": {
+          "instance_weighted": 1,
+          "root_weighted": 1
+        },
+        "nonfailed_contexts": 609,
+        "nonfailed_roots": 330,
+        "root_weighted_cutoff": 0.4239904083202567,
+        "scope": "Alternative eligibility calculations on the same saved end-of-prefix states; no alternative executions."
+      },
+      "probe_roots": 87,
+      "repetition": 2,
+      "totals": {
+        "failed_parent_ads": 551.0,
+        "failed_parent_attempts": 589.0,
+        "failed_parent_complete_wall_s": 1291.9292055763071,
+        "prior_ads": 334.0,
+        "prior_attempts": 419.0,
+        "prior_complete_wall_s": 641.5691304736538,
+        "probe_local_admissions": 86.0,
+        "probe_positive_progress": 49.0,
+        "progress_parent_ads": 607.0,
+        "progress_parent_attempts": 628.0,
+        "progress_parent_complete_wall_s": 1233.4255175066646,
+        "qualified_executions": 360.0,
+        "terminal_probe_ads": 174.0,
+        "terminal_probe_attempts": 183.0,
+        "terminal_probe_complete_wall_s": 341.21107667009346
+      }
+    },
+    {
+      "attempts": {
+        "path": "/home/hp/FITWMAMS/results/ads/carl_repair/three_source/root_conditioned_search/carl/repeat_2/uniform/search/attempts.jsonl",
+        "sha256": "30eab7d820304cd034bb39ffca50ab1dbe4e30cbe729ce5a75a64a1cd3e7068d"
+      },
+      "first_output_roles": {
+        "failed_parent": 0,
+        "prior": 2,
+        "progress_parent": 1,
+        "terminal_probe": 0
+      },
+      "method": "uniform",
+      "observed_roots": 313,
+      "output_roots": 3,
+      "probe_eligibility": null,
+      "probe_roots": 0,
+      "repetition": 2,
+      "totals": {
+        "failed_parent_ads": 1138.0,
+        "failed_parent_attempts": 1208.0,
+        "failed_parent_complete_wall_s": 2708.567911187769,
+        "prior_ads": 313.0,
+        "prior_attempts": 396.0,
+        "prior_complete_wall_s": 610.6347441420658,
+        "progress_parent_ads": 111.0,
+        "progress_parent_attempts": 113.0,
+        "progress_parent_complete_wall_s": 221.63040195094072,
+        "qualified_executions": 772.0,
+        "terminal_probe_ads": 0.0
+      }
+    }
+  ]
+}

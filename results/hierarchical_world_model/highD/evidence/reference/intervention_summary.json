@@ -1,0 +1,859 @@
+{
+  "summary": [
+    {
+      "group": "acceleration",
+      "arm": "autonomous",
+      "events": 9,
+      "recordings": 9,
+      "runs": 27,
+      "responses": 27,
+      "collisions": 20,
+      "target_collisions": 0,
+      "target_lane_crossings": 0,
+      "target_lane_completions": 0,
+      "response_types": {
+        "accelerate": 20,
+        "brake+accelerate": 7
+      },
+      "response_delay_median_s": 0.04,
+      "response_delay_range_s": [
+        0.04,
+        0.16
+      ],
+      "minimum_gap_m": 16.25132942199707,
+      "expected_response_event_equal": {
+        "mean": 1.0,
+        "CI95": [
+          1.0,
+          1.0
+        ],
+        "observations": 9,
+        "recordings": 9
+      },
+      "collision_event_equal": {
+        "mean": 0.7407407407407407,
+        "CI95": [
+          0.5185185185185185,
+          0.9629629629629629
+        ],
+        "observations": 9,
+        "recordings": 9
+      },
+      "minimum_gap_m_event_equal": {
+        "mean": 20.054119533962673,
+        "CI95": [
+          18.76037750420747,
+          21.30133617365802
+        ],
+        "observations": 9,
+        "recordings": 9
+      },
+      "response_delay_s_event_equal": {
+        "mean": 0.04444444444444444,
+        "CI95": [
+          0.04,
+          0.05333333333333334
+        ],
+        "observations": 9,
+        "recordings": 9
+      }
+    },
+    {
+      "group": "acceleration",
+      "arm": "takeover",
+      "events": 9,
+      "recordings": 9,
+      "runs": 27,
+      "responses": 27,
+      "collisions": 21,
+      "target_collisions": 0,
+      "target_lane_crossings": 0,
+      "target_lane_completions": 0,
+      "response_types": {
+        "accelerate": 9,
+        "brake+accelerate+steer": 6,
+        "brake+accelerate": 8,
+        "accelerate+steer": 4
+      },
+      "response_delay_median_s": 1.04,
+      "response_delay_range_s": [
+        0.64,
+        1.6
+      ],
+      "minimum_gap_m": 17.09208869934082,
+      "expected_response_event_equal": {
+        "mean": 1.0,
+        "CI95": [
+          1.0,
+          1.0
+        ],
+        "observations": 9,
+        "recordings": 9
+      },
+      "collision_event_equal": {
+        "mean": 0.7777777777777778,
+        "CI95": [
+          0.4444444444444444,
+          1.0
+        ],
+        "observations": 9,
+        "recordings": 9
+      },
+      "minimum_gap_m_event_equal": {
+        "mean": 20.32891633775499,
+        "CI95": [
+          19.257874080869886,
+          21.299083450105456
+        ],
+        "observations": 9,
+        "recordings": 9
+      },
+      "response_delay_s_event_equal": {
+        "mean": 1.0622222222222222,
+        "CI95": [
+          0.8843333333333334,
+          1.2533333333333334
+        ],
+        "observations": 9,
+        "recordings": 9
+      }
+    },
+    {
+      "group": "acceleration",
+      "arm": "tracker",
+      "events": 9,
+      "recordings": 9,
+      "runs": 9,
+      "responses": 0,
+      "collisions": 7,
+      "target_collisions": 0,
+      "target_lane_crossings": 0,
+      "target_lane_completions": 0,
+      "response_types": {
+        "none": 9
+      },
+      "response_delay_median_s": null,
+      "response_delay_range_s": null,
+      "minimum_gap_m": 17.09208869934082,
+      "expected_response_event_equal": {
+        "mean": 0.0,
+        "CI95": [
+          0.0,
+          0.0
+        ],
+        "observations": 9,
+        "recordings": 9
+      },
+      "collision_event_equal": {
+        "mean": 0.7777777777777778,
+        "CI95": [
+          0.4444444444444444,
+          1.0
+        ],
+        "observations": 9,
+        "recordings": 9
+      },
+      "minimum_gap_m_event_equal": {
+        "mean": 20.32891633775499,
+        "CI95": [
+          19.257874080869886,
+          21.299083450105456
+        ],
+        "observations": 9,
+        "recordings": 9
+      },
+      "response_delay_s_event_equal": {
+        "mean": null,
+        "CI95": null,
+        "observations": 0,
+        "recordings": 0
+      }
+    },
+    {
+      "group": "braking",
+      "arm": "autonomous",
+      "events": 9,
+      "recordings": 9,
+      "runs": 27,
+      "responses": 27,
+      "collisions": 0,
+      "target_collisions": 0,
+      "target_lane_crossings": 0,
+      "target_lane_completions": 0,
+      "response_types": {
+        "brake": 27
+      },
+      "response_delay_median_s": 0.04,
+      "response_delay_range_s": [
+        0.04,
+        0.08
+      ],
+      "minimum_gap_m": 4.602014541625977,
+      "expected_response_event_equal": {
+        "mean": 1.0,
+        "CI95": [
+          1.0,
+          1.0
+        ],
+        "observations": 9,
+        "recordings": 9
+      },
+      "collision_event_equal": {
+        "mean": 0.0,
+        "CI95": [
+          0.0,
+          0.0
+        ],
+        "observations": 9,
+        "recordings": 9
+      },
+      "minimum_gap_m_event_equal": {
+        "mean": 13.70117480666549,
+        "CI95": [
+          10.583260941505431,
+          16.953802347183224
+        ],
+        "observations": 9,
+        "recordings": 9
+      },
+      "response_delay_s_event_equal": {
+        "mean": 0.04888888888888889,
+        "CI95": [
+          0.04,
+          0.062222222222222213
+        ],
+        "observations": 9,
+        "recordings": 9
+      }
+    },
+    {
+      "group": "braking",
+      "arm": "takeover",
+      "events": 9,
+      "recordings": 9,
+      "runs": 27,
+      "responses": 15,
+      "collisions": 0,
+      "target_collisions": 0,
+      "target_lane_crossings": 0,
+      "target_lane_completions": 0,
+      "response_types": {
+        "brake": 6,
+        "brake+accelerate+steer": 2,
+        "none": 12,
+        "brake+steer": 3,
+        "brake+accelerate": 4
+      },
+      "response_delay_median_s": 1.44,
+      "response_delay_range_s": [
+        1.0,
+        3.2800000000000002
+      ],
+      "minimum_gap_m": 3.1300880908966064,
+      "expected_response_event_equal": {
+        "mean": 0.5555555555555556,
+        "CI95": [
+          0.2222222222222222,
+          0.8888888888888888
+        ],
+        "observations": 9,
+        "recordings": 9
+      },
+      "collision_event_equal": {
+        "mean": 0.0,
+        "CI95": [
+          0.0,
+          0.0
+        ],
+        "observations": 9,
+        "recordings": 9
+      },
+      "minimum_gap_m_event_equal": {
+        "mean": 7.123038901223077,
+        "CI95": [
+          4.355823213524289,
+          11.207603378428344
+        ],
+        "observations": 9,
+        "recordings": 9
+      },
+      "response_delay_s_event_equal": {
+        "mean": 1.9600000000000002,
+        "CI95": [
+          1.184,
+          2.784
+        ],
+        "observations": 5,
+        "recordings": 5
+      }
+    },
+    {
+      "group": "braking",
+      "arm": "tracker",
+      "events": 9,
+      "recordings": 9,
+      "runs": 9,
+      "responses": 0,
+      "collisions": 5,
+      "target_collisions": 5,
+      "target_lane_crossings": 0,
+      "target_lane_completions": 0,
+      "response_types": {
+        "none": 9
+      },
+      "response_delay_median_s": null,
+      "response_delay_range_s": null,
+      "minimum_gap_m": -0.0018672943115234375,
+      "expected_response_event_equal": {
+        "mean": 0.0,
+        "CI95": [
+          0.0,
+          0.0
+        ],
+        "observations": 9,
+        "recordings": 9
+      },
+      "collision_event_equal": {
+        "mean": 0.5555555555555556,
+        "CI95": [
+          0.2222222222222222,
+          0.8888888888888888
+        ],
+        "observations": 9,
+        "recordings": 9
+      },
+      "minimum_gap_m_event_equal": {
+        "mean": 4.644889089796278,
+        "CI95": [
+          0.7379322906335195,
+          9.770958683225844
+        ],
+        "observations": 9,
+        "recordings": 9
+      },
+      "response_delay_s_event_equal": {
+        "mean": null,
+        "CI95": null,
+        "observations": 0,
+        "recordings": 0
+      }
+    },
+    {
+      "group": "closing_cut_in",
+      "arm": "autonomous",
+      "events": 9,
+      "recordings": 9,
+      "runs": 27,
+      "responses": 27,
+      "collisions": 0,
+      "target_collisions": 0,
+      "target_lane_crossings": 0,
+      "target_lane_completions": 0,
+      "response_types": {
+        "brake": 19,
+        "brake+accelerate": 8
+      },
+      "response_delay_median_s": 0.92,
+      "response_delay_range_s": [
+        0.84,
+        1.32
+      ],
+      "minimum_gap_m": 6.106525421142578,
+      "expected_response_event_equal": {
+        "mean": 1.0,
+        "CI95": [
+          1.0,
+          1.0
+        ],
+        "observations": 9,
+        "recordings": 9
+      },
+      "collision_event_equal": {
+        "mean": 0.0,
+        "CI95": [
+          0.0,
+          0.0
+        ],
+        "observations": 9,
+        "recordings": 9
+      },
+      "minimum_gap_m_event_equal": {
+        "mean": 8.790255316981563,
+        "CI95": [
+          7.899654181356783,
+          10.030803449507113
+        ],
+        "observations": 9,
+        "recordings": 9
+      },
+      "response_delay_s_event_equal": {
+        "mean": 0.9837037037037037,
+        "CI95": [
+          0.9199999999999999,
+          1.0548148148148146
+        ],
+        "observations": 9,
+        "recordings": 9
+      }
+    },
+    {
+      "group": "closing_cut_in",
+      "arm": "takeover",
+      "events": 9,
+      "recordings": 9,
+      "runs": 27,
+      "responses": 24,
+      "collisions": 0,
+      "target_collisions": 0,
+      "target_lane_crossings": 0,
+      "target_lane_completions": 0,
+      "response_types": {
+        "none": 3,
+        "brake+accelerate": 12,
+        "brake+steer": 3,
+        "brake": 9
+      },
+      "response_delay_median_s": 1.78,
+      "response_delay_range_s": [
+        1.36,
+        2.0
+      ],
+      "minimum_gap_m": 0.5732297897338867,
+      "expected_response_event_equal": {
+        "mean": 0.8888888888888888,
+        "CI95": [
+          0.6666666666666666,
+          1.0
+        ],
+        "observations": 9,
+        "recordings": 9
+      },
+      "collision_event_equal": {
+        "mean": 0.0,
+        "CI95": [
+          0.0,
+          0.0
+        ],
+        "observations": 9,
+        "recordings": 9
+      },
+      "minimum_gap_m_event_equal": {
+        "mean": 4.183804785763775,
+        "CI95": [
+          3.2214060480947846,
+          4.938305694527096
+        ],
+        "observations": 9,
+        "recordings": 9
+      },
+      "response_delay_s_event_equal": {
+        "mean": 1.785,
+        "CI95": [
+          1.6400000000000001,
+          1.915
+        ],
+        "observations": 8,
+        "recordings": 8
+      }
+    },
+    {
+      "group": "closing_cut_in",
+      "arm": "tracker",
+      "events": 9,
+      "recordings": 9,
+      "runs": 9,
+      "responses": 0,
+      "collisions": 8,
+      "target_collisions": 8,
+      "target_lane_crossings": 0,
+      "target_lane_completions": 0,
+      "response_types": {
+        "none": 9
+      },
+      "response_delay_median_s": null,
+      "response_delay_range_s": null,
+      "minimum_gap_m": -0.0038733482360839844,
+      "expected_response_event_equal": {
+        "mean": 0.0,
+        "CI95": [
+          0.0,
+          0.0
+        ],
+        "observations": 9,
+        "recordings": 9
+      },
+      "collision_event_equal": {
+        "mean": 0.8888888888888888,
+        "CI95": [
+          0.6666666666666666,
+          1.0
+        ],
+        "observations": 9,
+        "recordings": 9
+      },
+      "minimum_gap_m_event_equal": {
+        "mean": 0.06214284896850586,
+        "CI95": [
+          -0.0022844546371036103,
+          0.19013372659683225
+        ],
+        "observations": 9,
+        "recordings": 9
+      },
+      "response_delay_s_event_equal": {
+        "mean": null,
+        "CI95": null,
+        "observations": 0,
+        "recordings": 0
+      }
+    },
+    {
+      "group": "corridor_release",
+      "arm": "autonomous",
+      "events": 9,
+      "recordings": 9,
+      "runs": 27,
+      "responses": 6,
+      "collisions": 20,
+      "target_collisions": 0,
+      "target_lane_crossings": 0,
+      "target_lane_completions": 0,
+      "response_types": {
+        "accelerate": 6,
+        "none": 19,
+        "brake": 2
+      },
+      "response_delay_median_s": 0.64,
+      "response_delay_range_s": [
+        0.4,
+        1.2
+      ],
+      "minimum_gap_m": 16.38985252380371,
+      "expected_response_event_equal": {
+        "mean": 0.2222222222222222,
+        "CI95": [
+          0.0,
+          0.4444444444444444
+        ],
+        "observations": 9,
+        "recordings": 9
+      },
+      "collision_event_equal": {
+        "mean": 0.7407407407407407,
+        "CI95": [
+          0.4444444444444444,
+          1.0
+        ],
+        "observations": 9,
+        "recordings": 9
+      },
+      "minimum_gap_m_event_equal": {
+        "mean": 19.79014198868363,
+        "CI95": [
+          18.4495536768878,
+          21.104972917062266
+        ],
+        "observations": 9,
+        "recordings": 9
+      },
+      "response_delay_s_event_equal": {
+        "mean": 0.7000000000000001,
+        "CI95": [
+          0.52,
+          0.96
+        ],
+        "observations": 3,
+        "recordings": 3
+      }
+    },
+    {
+      "group": "corridor_release",
+      "arm": "takeover",
+      "events": 9,
+      "recordings": 9,
+      "runs": 27,
+      "responses": 4,
+      "collisions": 20,
+      "target_collisions": 0,
+      "target_lane_crossings": 0,
+      "target_lane_completions": 0,
+      "response_types": {
+        "accelerate": 3,
+        "none": 21,
+        "brake+steer": 2,
+        "brake+accelerate+steer": 1
+      },
+      "response_delay_median_s": 1.28,
+      "response_delay_range_s": [
+        0.92,
+        1.28
+      ],
+      "minimum_gap_m": 15.461495399475098,
+      "expected_response_event_equal": {
+        "mean": 0.14814814814814814,
+        "CI95": [
+          0.0,
+          0.37037037037037035
+        ],
+        "observations": 9,
+        "recordings": 9
+      },
+      "collision_event_equal": {
+        "mean": 0.7407407407407407,
+        "CI95": [
+          0.4444444444444444,
+          1.0
+        ],
+        "observations": 9,
+        "recordings": 9
+      },
+      "minimum_gap_m_event_equal": {
+        "mean": 19.35568798912896,
+        "CI95": [
+          17.97870175043742,
+          20.741287443372933
+        ],
+        "observations": 9,
+        "recordings": 9
+      },
+      "response_delay_s_event_equal": {
+        "mean": 1.1,
+        "CI95": [
+          0.92,
+          1.28
+        ],
+        "observations": 2,
+        "recordings": 2
+      }
+    },
+    {
+      "group": "corridor_release",
+      "arm": "tracker",
+      "events": 9,
+      "recordings": 9,
+      "runs": 9,
+      "responses": 0,
+      "collisions": 7,
+      "target_collisions": 0,
+      "target_lane_crossings": 0,
+      "target_lane_completions": 0,
+      "response_types": {
+        "none": 9
+      },
+      "response_delay_median_s": null,
+      "response_delay_range_s": null,
+      "minimum_gap_m": 15.461495399475098,
+      "expected_response_event_equal": {
+        "mean": 0.0,
+        "CI95": [
+          0.0,
+          0.0
+        ],
+        "observations": 9,
+        "recordings": 9
+      },
+      "collision_event_equal": {
+        "mean": 0.7777777777777778,
+        "CI95": [
+          0.4444444444444444,
+          1.0
+        ],
+        "observations": 9,
+        "recordings": 9
+      },
+      "minimum_gap_m_event_equal": {
+        "mean": 19.35568798912896,
+        "CI95": [
+          17.97870175043742,
+          20.741287443372933
+        ],
+        "observations": 9,
+        "recordings": 9
+      },
+      "response_delay_s_event_equal": {
+        "mean": null,
+        "CI95": null,
+        "observations": 0,
+        "recordings": 0
+      }
+    },
+    {
+      "group": "cut_in",
+      "arm": "autonomous",
+      "events": 7,
+      "recordings": 7,
+      "runs": 21,
+      "responses": 9,
+      "collisions": 1,
+      "target_collisions": 0,
+      "target_lane_crossings": 0,
+      "target_lane_completions": 0,
+      "response_types": {
+        "none": 3,
+        "brake": 5,
+        "accelerate": 9,
+        "brake+accelerate": 4
+      },
+      "response_delay_median_s": 1.12,
+      "response_delay_range_s": [
+        0.96,
+        4.84
+      ],
+      "minimum_gap_m": 11.381497383117676,
+      "expected_response_event_equal": {
+        "mean": 0.42857142857142855,
+        "CI95": [
+          0.14285714285714285,
+          0.7142857142857143
+        ],
+        "observations": 7,
+        "recordings": 7
+      },
+      "collision_event_equal": {
+        "mean": 0.047619047619047616,
+        "CI95": [
+          0.0,
+          0.14285714285714285
+        ],
+        "observations": 7,
+        "recordings": 7
+      },
+      "minimum_gap_m_event_equal": {
+        "mean": 19.881217411586217,
+        "CI95": [
+          15.679655179523285,
+          24.967000176793043
+        ],
+        "observations": 7,
+        "recordings": 7
+      },
+      "response_delay_s_event_equal": {
+        "mean": 1.7200000000000002,
+        "CI95": [
+          1.0,
+          2.96
+        ],
+        "observations": 4,
+        "recordings": 4
+      }
+    },
+    {
+      "group": "cut_in",
+      "arm": "takeover",
+      "events": 7,
+      "recordings": 7,
+      "runs": 21,
+      "responses": 0,
+      "collisions": 0,
+      "target_collisions": 0,
+      "target_lane_crossings": 0,
+      "target_lane_completions": 0,
+      "response_types": {
+        "none": 21
+      },
+      "response_delay_median_s": null,
+      "response_delay_range_s": null,
+      "minimum_gap_m": 12.007242202758789,
+      "expected_response_event_equal": {
+        "mean": 0.0,
+        "CI95": [
+          0.0,
+          0.0
+        ],
+        "observations": 7,
+        "recordings": 7
+      },
+      "collision_event_equal": {
+        "mean": 0.0,
+        "CI95": [
+          0.0,
+          0.0
+        ],
+        "observations": 7,
+        "recordings": 7
+      },
+      "minimum_gap_m_event_equal": {
+        "mean": 18.692633356366837,
+        "CI95": [
+          14.048345422744752,
+          24.263331277029856
+        ],
+        "observations": 7,
+        "recordings": 7
+      },
+      "response_delay_s_event_equal": {
+        "mean": null,
+        "CI95": null,
+        "observations": 0,
+        "recordings": 0
+      }
+    },
+    {
+      "group": "cut_in",
+      "arm": "tracker",
+      "events": 7,
+      "recordings": 7,
+      "runs": 7,
+      "responses": 0,
+      "collisions": 0,
+      "target_collisions": 0,
+      "target_lane_crossings": 0,
+      "target_lane_completions": 0,
+      "response_types": {
+        "none": 7
+      },
+      "response_delay_median_s": null,
+      "response_delay_range_s": null,
+      "minimum_gap_m": 12.007242202758789,
+      "expected_response_event_equal": {
+        "mean": 0.0,
+        "CI95": [
+          0.0,
+          0.0
+        ],
+        "observations": 7,
+        "recordings": 7
+      },
+      "collision_event_equal": {
+        "mean": 0.0,
+        "CI95": [
+          0.0,
+          0.0
+        ],
+        "observations": 7,
+        "recordings": 7
+      },
+      "minimum_gap_m_event_equal": {
+        "mean": 18.692633356366837,
+        "CI95": [
+          14.048345422744752,
+          24.263331277029856
+        ],
+        "observations": 7,
+        "recordings": 7
+      },
+      "response_delay_s_event_equal": {
+        "mean": null,
+        "CI95": null,
+        "observations": 0,
+        "recordings": 0
+      }
+    }
+  ],
+  "pairing": {
+    "maximum_prefix_state_error": 5.960464477539063e-08,
+    "maximum_prefix_action_error": 2.9802322387695312e-08
+  },
+  "reference_preservation": {
+    "unowned_frames": 71304,
+    "exact_unowned_frames": 71304
+  },
+  "handover_count": 81,
+  "continuity_max": {
+    "position_integration_residual_m": 3.82214057026431e-06,
+    "velocity_integration_residual_mps": 1.9492874026437844e-06,
+    "acceleration_step_mps2": 0.48000001907348633,
+    "yaw_rate_step_rps": 0.0025301582645624876
+  },
+  "scope": "Original brake/cut-in traces and original acceleration/release tracker/full traces reused; 54 new autonomous intervention runs. Delays are conditional on observed response before contact."
+}

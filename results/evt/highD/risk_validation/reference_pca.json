@@ -1,0 +1,246 @@
+{
+  "initial_conditions": {
+    "feature_count": 26,
+    "real_n": 2964,
+    "generated_n": 2964,
+    "reference_valid_counts": [
+      2964,
+      2964,
+      2884,
+      2884,
+      2884,
+      2884,
+      960,
+      960,
+      960,
+      960,
+      753,
+      753,
+      753,
+      753,
+      315,
+      315,
+      315,
+      315,
+      2657,
+      2657,
+      2657,
+      2657,
+      890,
+      890,
+      890,
+      890
+    ],
+    "generated_valid_counts": [
+      2964,
+      2964,
+      2884,
+      2884,
+      2884,
+      2884,
+      970,
+      970,
+      970,
+      970,
+      747,
+      747,
+      747,
+      747,
+      328,
+      328,
+      328,
+      328,
+      2653,
+      2653,
+      2653,
+      2653,
+      897,
+      897,
+      897,
+      897
+    ],
+    "explained_variance_ratio": [
+      0.21875558122839453,
+      0.14493890459168224,
+      0.09170641894189638
+    ],
+    "retained_variance_ratio": 0.45540090476197315,
+    "real_projected_sd": [
+      1.7131110011562851,
+      1.3944354666467222,
+      1.109189629357855
+    ],
+    "generated_projected_sd": [
+      1.230929582327183,
+      1.2055277897096357,
+      1.0098051099622807
+    ],
+    "generated_to_real_projected_sd_ratio": [
+      0.7185346317292646,
+      0.8645274869611833,
+      0.9103989824957964
+    ],
+    "fit_population": "All 2964 observed highD tail conditions only",
+    "preprocessing": "Per-feature mean and population SD from valid real entries only; absent entries replaced by that real mean before the shared projection",
+    "projection": "One full-SVD PCA per feature block; both populations share reference centering, scaling and axes; no whitening",
+    "excluded_rows": 0,
+    "excluded_features": 0,
+    "population_row_definition": "Observed rows follow source dataset is_evt_tail==True in original order; generated rows follow the released sample file in original order",
+    "scope": "Descriptive low-dimensional target-fit comparison, not complete distribution equality or diffusion-plan validation",
+    "source_data": "initial_conditions_pca.csv",
+    "projection_parameters": "initial_conditions_pca.npz",
+    "view": {
+      "elevation": 22,
+      "azimuth": -58,
+      "projection": "orthographic"
+    },
+    "display_limits": [
+      [
+        -17.128317744173778,
+        13.289142963476044
+      ],
+      [
+        -9.271930581843913,
+        5.525306658829111
+      ],
+      [
+        -7.965829432415676,
+        5.5513038137939485
+      ]
+    ],
+    "all_projected_points_in_view": true,
+    "rendering": "All rows, equal alpha and size, interleaved populations in one depth-sorted scatter; no point selection or data-dependent camera search"
+  },
+  "motion_knots": {
+    "feature_count": 36,
+    "real_n": 2964,
+    "generated_n": 2964,
+    "reference_valid_counts": [
+      2884,
+      2884,
+      2884,
+      2884,
+      2884,
+      2884,
+      960,
+      960,
+      960,
+      960,
+      960,
+      960,
+      753,
+      753,
+      753,
+      753,
+      753,
+      753,
+      315,
+      315,
+      315,
+      315,
+      315,
+      315,
+      2657,
+      2657,
+      2657,
+      2657,
+      2657,
+      2657,
+      890,
+      890,
+      890,
+      890,
+      890,
+      890
+    ],
+    "generated_valid_counts": [
+      2884,
+      2884,
+      2884,
+      2884,
+      2884,
+      2884,
+      970,
+      970,
+      970,
+      970,
+      970,
+      970,
+      747,
+      747,
+      747,
+      747,
+      747,
+      747,
+      328,
+      328,
+      328,
+      328,
+      328,
+      328,
+      2653,
+      2653,
+      2653,
+      2653,
+      2653,
+      2653,
+      897,
+      897,
+      897,
+      897,
+      897,
+      897
+    ],
+    "explained_variance_ratio": [
+      0.2990064983520385,
+      0.16380232708314846,
+      0.12978639558748462
+    ],
+    "retained_variance_ratio": 0.5925952210226716,
+    "real_projected_sd": [
+      2.2627488431207547,
+      1.674773466339661,
+      1.490769928698862
+    ],
+    "generated_projected_sd": [
+      2.377425564316102,
+      1.1450781415836642,
+      0.9688423987852205
+    ],
+    "generated_to_real_projected_sd_ratio": [
+      1.0506802695067061,
+      0.6837212104191712,
+      0.6498939776916631
+    ],
+    "fit_population": "All 2964 observed highD tail conditions only",
+    "preprocessing": "Per-feature mean and population SD from valid real entries only; absent entries replaced by that real mean before the shared projection",
+    "projection": "One full-SVD PCA per feature block; both populations share reference centering, scaling and axes; no whitening",
+    "excluded_rows": 0,
+    "excluded_features": 0,
+    "population_row_definition": "Observed rows follow source dataset is_evt_tail==True in original order; generated rows follow the released sample file in original order",
+    "scope": "Descriptive low-dimensional target-fit comparison, not complete distribution equality or diffusion-plan validation",
+    "source_data": "motion_knots_pca.csv",
+    "projection_parameters": "motion_knots_pca.npz",
+    "view": {
+      "elevation": 22,
+      "azimuth": -58,
+      "projection": "orthographic"
+    },
+    "display_limits": [
+      [
+        -17.062606795054975,
+        11.318983454650361
+      ],
+      [
+        -15.398797676173574,
+        14.688249908210636
+      ],
+      [
+        -12.106057757070229,
+        16.287563059196557
+      ]
+    ],
+    "all_projected_points_in_view": true,
+    "rendering": "All rows, equal alpha and size, interleaved populations in one depth-sorted scatter; no point selection or data-dependent camera search"
+  }
+}

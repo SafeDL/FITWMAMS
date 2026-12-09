@@ -1,0 +1,25 @@
+{
+  "windows": 23703,
+  "sealed_offroad_windows": 2323,
+  "raw_offroad_windows": 2323,
+  "sealed_offroad_raw_legal_windows": 0,
+  "sealed_legal_raw_offroad_windows": 0,
+  "centroid_over_0p25m_outside_windows": 138,
+  "moving_windows": 23627,
+  "moving_center_over_0p25m_outside_windows": 62,
+  "same_annotated_dimensions_to_mm_windows": 23703,
+  "max_slot_raw_position_delta_m": 4.3020321495361804e-05,
+  "max_slot_raw_dimension_delta_m": 9.521484365393462e-07,
+  "max_slot_raw_heading_delta_rad": 2.3841834639881654e-07,
+  "raw_initial_offroad_windows": 898,
+  "raw_offroad_windows_max_speed_under_0p5mps": 76,
+  "orthophoto_samples_in_image": true,
+  "outside_body_over_1m2_windows": 1311,
+  "tagged_overlap_over_0p25m2_windows": {
+    "emergency_lane": 1478
+  },
+  "ego_corridor_sha256": "357a6d51f0377c3e91551d68763338553fd3d4c02d20e94768a1e9654e7b01f7",
+  "table_sha256": "0e23760e98402954b4a5c9ccead8169efea17fdda2fcbde99d484f5fb56258b5",
+  "native_shoulder_without_highway_windows": 179,
+  "native_highway_with_center_over_0p25m_outside_windows": 0
+}
