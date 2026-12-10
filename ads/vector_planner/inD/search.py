@@ -27,15 +27,15 @@ from ads.common.lanelet_witness import Response, execute, safe_background, valid
 from ads.common.native_base_search import BUDGET, save_case
 from ads.common.new_ads_admission import world_assets
 from ads.common.randomness import named_stream
-from ads.common.vector_world import rollout
+from ads.vector_planner.inD.world import rollout
 from ads.flow_planner.rounD.gate_a_adapters import NativeTracker
 from ads.search.trajectory_diversity import representation
 from ads.vector_planner.inD import data, isolation, model, witnesses
-from diffusion.src.curved_reference import ReferenceSampler
-from hierarchical_world_model.src.curved_qualification import encode_scene, reference_envelope
-from hierarchical_world_model.src.curved_world import qualify_background
-from normalizing_flow.src.curved_flow import ScenarioSampler
-from process_dataset.src.recording_split import SEED, sha256
+from diffusion.exid_ind.reference import ReferenceSampler
+from hierarchical_world_model.exid_ind.curved_qualification import encode_scene, reference_envelope
+from hierarchical_world_model.exid_ind.curved_world import qualify_background
+from normalizing_flow.exid_ind.curved_flow import ScenarioSampler
+from process_dataset.shared.recording_split import SEED, sha256
 from tools.artifact_paths import PROJECT_ROOT, recorded_protocol, relocated_source_digest, resolve_artifact_path
 from tools.dataset_paths import world_component
 
@@ -61,7 +61,7 @@ def frozen_base():
     if (any(sha256(path) != decision[key] for key, path in checks.items())
             or protocol["seed"] != SEED or protocol["shared_inference_shield"] or not data.read(val)["passed"]
             or protocol["world_sha256"] != sha256(data.WORLD / "world_assets/frozen.json")
-            or any(sha256(PROJECT_ROOT / path) != relocated_source_digest(path, digest, dataset="inD") for path, digest in protocol["sources"].items())):
+            or any(sha256(resolve_artifact_path(path, base=PROJECT_ROOT)) != relocated_source_digest(path, digest, dataset="inD") for path, digest in protocol["sources"].items())):
         raise ValueError("Frozen VectorPlanner admission assets differ")
     return weights
 

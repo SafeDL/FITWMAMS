@@ -36,7 +36,8 @@ def approved_world():
     if gate["status"] != "pass" or gate["world_freeze_sha256"] != freeze():
         raise ValueError("world evaluation has not approved this world")
     for name, sha256 in gate["evidence_sha256"].items():
-        if file_hash(RESULTS / name) != sha256:
+        target = ROOT / name if name.startswith("results/") else RESULTS / name
+        if file_hash(target) != sha256:
             raise ValueError(f"world evaluation evidence has changed: {name}")
     return gate
 

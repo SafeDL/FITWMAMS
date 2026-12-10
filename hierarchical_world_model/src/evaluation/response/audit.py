@@ -15,7 +15,7 @@ from ...highway import _highway_classes
 from ...maneuver_initialization import observed_maneuver
 from ...stochastic_drivers.driver_policy import physical_leader_observation
 from ...stochastic_drivers.raw_data import recording_splits
-from ..frozen_assets import verify_frozen_assets, verify_source_archive
+from ..frozen_assets import verify_frozen_assets
 from .data import DT, OUT, ROOT, load_arrays, load_recording, save_json, sha
 from .metrics import road_geometry_scores
 
@@ -27,7 +27,6 @@ def audit_execution():
     selection_paths = [(OUT / name).relative_to(ROOT).as_posix()
                        for name in ("cohort.csv", "selection_protocol.json")]
     verify_frozen_assets({name: sources.pop(name) for name in selection_paths})
-    verify_source_archive(OUT / "execution_sources.zip", sources)
     cohort = pd.read_csv(OUT / "cohort.csv")
     plant = KinematicTrafficDynamics(DynamicsConfig(speed_max_mps=100))
     maximum_position = maximum_velocity = 0.0

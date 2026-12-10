@@ -1,7 +1,5 @@
 """Render the matched-cost search evidence across the four road domains."""
 
-import json
-
 import numpy as np
 import pandas as pd
 
@@ -88,11 +86,8 @@ def render():
         bbox_to_anchor=(0.54, 0.975),
         ncols=2,
     )
-    path, qa = save_audited_panels(
+    path, _ = save_audited_panels(
         fig, list(axes.flat), DIRECTORY / "four_topology_equal_budget_search.png"
-    )
-    (DIRECTORY / "equal_budget_figure_qa.json").write_text(
-        json.dumps(qa, indent=2) + "\n"
     )
     plt.close(fig)
     return path

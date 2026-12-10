@@ -10,13 +10,13 @@
       "csv_rows": 1050,
       "eligible_cases": 95,
       "frames": 52,
-      "gif": "/home/hp/FITWMAMS/figures/ads/diffusion_planner_repair/corner_cases/tail_generated_rear_closing_repaired.gif",
+      "gif": "/home/hp/FITWMAMS/figures/ads/highD/diffusion_planner/corner_cases/tail_generated_rear_closing_repaired.gif",
       "gif_decoded_all_frames": true,
       "identity": {
         "exogenous_sha256": "6a70df03a4bf5c59b59106bc75bdc03ba1b64213d146d76a3b62e1f635e80c1b",
         "file_sha256": "1dc4d1866d0714a5035032eb42ea981e5903d23609cacb3ef8f78e329cc840d6",
         "instance_id": "0020fac72c64ba804dcf42ae1fe134ae48484dd9cfd9b052fba5cfd3577c73a8",
-        "path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/diffusion_planner_repair/action_aligned/front_braking_preservation/independent_inputs/instances/tail_generated/0020fac72c64ba804dcf42ae1fe134ae48484dd9cfd9b052fba5cfd3577c73a8.npz",
+        "path": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/repair/execution/action_aligned/front_braking_preservation/independent_inputs/instances/tail_generated/0020fac72c64ba804dcf42ae1fe134ae48484dd9cfd9b052fba5cfd3577c73a8.npz",
         "root": "8a243a3a9208a631c1ed0a397ed9d3eb2953e54a388594400caf2a283b2bef89"
       },
       "kind": "tail_generated",
@@ -293,18 +293,18 @@
           "collision": false,
           "offroad": false,
           "progress_m": 178.87689208984375,
-          "trace": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/diffusion_planner_repair/action_aligned/replay/protective_front_braking_student_tail_generated/recent/0020fac72c64ba804dcf42ae1fe134ae48484dd9cfd9b052fba5cfd3577c73a8.npz",
+          "trace": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/repair/execution/action_aligned/replay/protective_front_braking_student_tail_generated/recent/0020fac72c64ba804dcf42ae1fe134ae48484dd9cfd9b052fba5cfd3577c73a8.npz",
           "trace_sha256": "7d7e8fed250137c0a22c779da6028bb567279f247a6f6788a8aaa4113528b31a"
         },
         "before": {
           "collision": true,
           "offroad": false,
           "progress_m": 51.49827194213867,
-          "trace": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/diffusion_planner_repair/action_aligned/replay/protective_front_braking_student_tail_generated/official/0020fac72c64ba804dcf42ae1fe134ae48484dd9cfd9b052fba5cfd3577c73a8.npz",
+          "trace": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/repair/execution/action_aligned/replay/protective_front_braking_student_tail_generated/official/0020fac72c64ba804dcf42ae1fe134ae48484dd9cfd9b052fba5cfd3577c73a8.npz",
           "trace_sha256": "c45cdd12886fbedf7ceceba7bc2341e213ef548375c4b64f5d1b492306fd356d"
         }
       },
-      "states_csv": "/home/hp/FITWMAMS/results/ads/diffusion_planner_repair/paper_evidence/replays/tail_generated_rear_closing_repaired.csv"
+      "states_csv": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/repair/paper_evidence/replays/tail_generated_rear_closing_repaired.csv"
     },
     {
       "arm": "recent",
@@ -312,13 +312,13 @@
       "csv_rows": 1170,
       "eligible_cases": 56,
       "frames": 52,
-      "gif": "/home/hp/FITWMAMS/figures/ads/diffusion_planner_repair/corner_cases/tail_generated_front_closing_repaired.gif",
+      "gif": "/home/hp/FITWMAMS/figures/ads/highD/diffusion_planner/corner_cases/tail_generated_front_closing_repaired.gif",
       "gif_decoded_all_frames": true,
       "identity": {
         "exogenous_sha256": "67db2b77c3cfd7c42cb5aca0ef49201be6efba660a864cd19d07e3986cb4f6dc",
         "file_sha256": "18b8c3d33a26044fa34896f60ff56bafce3338d4ebc3705201db3023513a5feb",
         "instance_id": "033f83884b740c26969b5197df510af5a17a035bb3c0c029310ed5f4a1b58d83",
-        "path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/diffusion_planner_repair/action_aligned/front_braking_preservation/independent_inputs/instances/tail_generated/033f83884b740c26969b5197df510af5a17a035bb3c0c029310ed5f4a1b58d83.npz",
+        "path": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/repair/execution/action_aligned/front_braking_preservation/independent_inputs/instances/tail_generated/033f83884b740c26969b5197df510af5a17a035bb3c0c029310ed5f4a1b58d83.npz",
         "root": "330f84fa936d4f0b5fc4e33af04703eb14d26e0aa7080a6461423db12b194ded"
       },
       "kind": "tail_generated",
@@ -631,18 +631,18 @@
           "collision": false,
           "offroad": false,
           "progress_m": 200.00732421875,
-          "trace": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/diffusion_planner_repair/action_aligned/replay/protective_front_braking_student_tail_generated/recent/033f83884b740c26969b5197df510af5a17a035bb3c0c029310ed5f4a1b58d83.npz",
+          "trace": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/repair/execution/action_aligned/replay/protective_front_braking_student_tail_generated/recent/033f83884b740c26969b5197df510af5a17a035bb3c0c029310ed5f4a1b58d83.npz",
           "trace_sha256": "bc58c2472d235c217ed7426064cfa5d4a7c0d4d49bc26402139842aee3d44912"
         },
         "before": {
           "collision": true,
           "offroad": false,
           "progress_m": 77.06692504882812,
-          "trace": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/diffusion_planner_repair/action_aligned/replay/protective_front_braking_student_tail_generated/official/033f83884b740c26969b5197df510af5a17a035bb3c0c029310ed5f4a1b58d83.npz",
+          "trace": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/repair/execution/action_aligned/replay/protective_front_braking_student_tail_generated/official/033f83884b740c26969b5197df510af5a17a035bb3c0c029310ed5f4a1b58d83.npz",
           "trace_sha256": "d4d3478676008c5ace5c90348f0791c3c2b3e48baf3143be15016346d6fc6eb2"
         }
       },
-      "states_csv": "/home/hp/FITWMAMS/results/ads/diffusion_planner_repair/paper_evidence/replays/tail_generated_front_closing_repaired.csv"
+      "states_csv": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/repair/paper_evidence/replays/tail_generated_front_closing_repaired.csv"
     },
     {
       "arm": "recent",
@@ -650,13 +650,13 @@
       "csv_rows": 876,
       "eligible_cases": 92,
       "frames": 52,
-      "gif": "/home/hp/FITWMAMS/figures/ads/diffusion_planner_repair/corner_cases/tail_generated_front_and_rear_repaired.gif",
+      "gif": "/home/hp/FITWMAMS/figures/ads/highD/diffusion_planner/corner_cases/tail_generated_front_and_rear_repaired.gif",
       "gif_decoded_all_frames": true,
       "identity": {
         "exogenous_sha256": "d9458eae0d8045176d75a0a72657027fb4968ab9d0b87d179667c2e4ee5722b9",
         "file_sha256": "948b8b059533329145ac22c2e87cf0b7667491fe981503b34e75faf82516901e",
         "instance_id": "05bcc6366b1e2fdfa15e4c4907ac69cf6f532ffad0d225fe400cf724bf5ab422",
-        "path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/diffusion_planner_repair/action_aligned/front_braking_preservation/independent_inputs/instances/tail_generated/05bcc6366b1e2fdfa15e4c4907ac69cf6f532ffad0d225fe400cf724bf5ab422.npz",
+        "path": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/repair/execution/action_aligned/front_braking_preservation/independent_inputs/instances/tail_generated/05bcc6366b1e2fdfa15e4c4907ac69cf6f532ffad0d225fe400cf724bf5ab422.npz",
         "root": "13208ac1e9321d6348eed41c9450d46ceff5d81ff13f0f80a5766f958b5a14e3"
       },
       "kind": "tail_generated",
@@ -910,18 +910,18 @@
           "collision": false,
           "offroad": false,
           "progress_m": 107.4293441772461,
-          "trace": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/diffusion_planner_repair/action_aligned/replay/protective_front_braking_student_tail_generated/recent/05bcc6366b1e2fdfa15e4c4907ac69cf6f532ffad0d225fe400cf724bf5ab422.npz",
+          "trace": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/repair/execution/action_aligned/replay/protective_front_braking_student_tail_generated/recent/05bcc6366b1e2fdfa15e4c4907ac69cf6f532ffad0d225fe400cf724bf5ab422.npz",
           "trace_sha256": "cf3da2b1af536744ffd61328f5e3ff9aa513ac4b467fe9349a230536c4956fe4"
         },
         "before": {
           "collision": true,
           "offroad": false,
           "progress_m": 61.87149429321289,
-          "trace": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/diffusion_planner_repair/action_aligned/replay/protective_front_braking_student_tail_generated/official/05bcc6366b1e2fdfa15e4c4907ac69cf6f532ffad0d225fe400cf724bf5ab422.npz",
+          "trace": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/repair/execution/action_aligned/replay/protective_front_braking_student_tail_generated/official/05bcc6366b1e2fdfa15e4c4907ac69cf6f532ffad0d225fe400cf724bf5ab422.npz",
           "trace_sha256": "0f8d555ca636bcbed85ba33825e642aed69162f0f34f955effb3d4cabc26dcb3"
         }
       },
-      "states_csv": "/home/hp/FITWMAMS/results/ads/diffusion_planner_repair/paper_evidence/replays/tail_generated_front_and_rear_repaired.csv"
+      "states_csv": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/repair/paper_evidence/replays/tail_generated_front_and_rear_repaired.csv"
     },
     {
       "arm": "recent",
@@ -929,13 +929,13 @@
       "csv_rows": 860,
       "eligible_cases": 3,
       "frames": 52,
-      "gif": "/home/hp/FITWMAMS/figures/ads/diffusion_planner_repair/corner_cases/tail_generated_reference_entry_repaired.gif",
+      "gif": "/home/hp/FITWMAMS/figures/ads/highD/diffusion_planner/corner_cases/tail_generated_reference_entry_repaired.gif",
       "gif_decoded_all_frames": true,
       "identity": {
         "exogenous_sha256": "8bd1d0481b0c31bebb114f1ad2dca5fd9424c63d62e8559fbef0b04390ebb9d9",
         "file_sha256": "4915cc7f32729ecc90b7cf8cacbae8c3a8927544d8b9e87c87a095d4e9c88329",
         "instance_id": "8d3a374f8d95de7c99144801fa7f13a94aa671735915a9a594d1a74298e8b039",
-        "path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/diffusion_planner_repair/action_aligned/front_braking_preservation/independent_inputs/instances/tail_generated/8d3a374f8d95de7c99144801fa7f13a94aa671735915a9a594d1a74298e8b039.npz",
+        "path": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/repair/execution/action_aligned/front_braking_preservation/independent_inputs/instances/tail_generated/8d3a374f8d95de7c99144801fa7f13a94aa671735915a9a594d1a74298e8b039.npz",
         "root": "d26e6e201bccd436b7c2817e10b1ec1455696c3edc5c912fbfbbdfcd27c46667"
       },
       "kind": "tail_generated",
@@ -1193,18 +1193,18 @@
           "collision": false,
           "offroad": false,
           "progress_m": 98.52801513671875,
-          "trace": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/diffusion_planner_repair/action_aligned/replay/protective_front_braking_student_tail_generated/recent/8d3a374f8d95de7c99144801fa7f13a94aa671735915a9a594d1a74298e8b039.npz",
+          "trace": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/repair/execution/action_aligned/replay/protective_front_braking_student_tail_generated/recent/8d3a374f8d95de7c99144801fa7f13a94aa671735915a9a594d1a74298e8b039.npz",
           "trace_sha256": "8530bd49add54d6d959905c5d4a0000564a23288a2ecb57f31a83dc6eac66ab0"
         },
         "before": {
           "collision": true,
           "offroad": false,
           "progress_m": 51.14000701904297,
-          "trace": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/diffusion_planner_repair/action_aligned/replay/protective_front_braking_student_tail_generated/official/8d3a374f8d95de7c99144801fa7f13a94aa671735915a9a594d1a74298e8b039.npz",
+          "trace": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/repair/execution/action_aligned/replay/protective_front_braking_student_tail_generated/official/8d3a374f8d95de7c99144801fa7f13a94aa671735915a9a594d1a74298e8b039.npz",
           "trace_sha256": "5e94ce7cccf509bd6f535443f4bfb2056d75bd03107d85fb855dc0bc1d27dddf"
         }
       },
-      "states_csv": "/home/hp/FITWMAMS/results/ads/diffusion_planner_repair/paper_evidence/replays/tail_generated_reference_entry_repaired.csv"
+      "states_csv": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/repair/paper_evidence/replays/tail_generated_reference_entry_repaired.csv"
     },
     {
       "arm": "recent",
@@ -1212,13 +1212,13 @@
       "csv_rows": 828,
       "eligible_cases": 111,
       "frames": 52,
-      "gif": "/home/hp/FITWMAMS/figures/ads/diffusion_planner_repair/corner_cases/tail_generated_adjacent_traffic_repaired.gif",
+      "gif": "/home/hp/FITWMAMS/figures/ads/highD/diffusion_planner/corner_cases/tail_generated_adjacent_traffic_repaired.gif",
       "gif_decoded_all_frames": true,
       "identity": {
         "exogenous_sha256": "fa19260ca75564a446be8ddb81a7d96efe2e8bc41effb0052227109475a50d1b",
         "file_sha256": "5f232e81f98cc57cba5010d71c32251a1746fe546b7b90bcdc87dcdc5abb3921",
         "instance_id": "045a144d8dfc1c5ccf9ec8090c2f549a9275bdea853de198e72fd88bc570cd43",
-        "path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/diffusion_planner_repair/action_aligned/front_braking_preservation/independent_inputs/instances/tail_generated/045a144d8dfc1c5ccf9ec8090c2f549a9275bdea853de198e72fd88bc570cd43.npz",
+        "path": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/repair/execution/action_aligned/front_braking_preservation/independent_inputs/instances/tail_generated/045a144d8dfc1c5ccf9ec8090c2f549a9275bdea853de198e72fd88bc570cd43.npz",
         "root": "a6f302a711dd317e82e1330a3d540b064a9675cde231ed435008ac76d7dcb3c5"
       },
       "kind": "tail_generated",
@@ -1498,18 +1498,18 @@
           "collision": false,
           "offroad": false,
           "progress_m": 181.9466094970703,
-          "trace": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/diffusion_planner_repair/action_aligned/replay/protective_front_braking_student_tail_generated/recent/045a144d8dfc1c5ccf9ec8090c2f549a9275bdea853de198e72fd88bc570cd43.npz",
+          "trace": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/repair/execution/action_aligned/replay/protective_front_braking_student_tail_generated/recent/045a144d8dfc1c5ccf9ec8090c2f549a9275bdea853de198e72fd88bc570cd43.npz",
           "trace_sha256": "3cf6d5c2c27b370e67b3b47fe4d121c2c07b96585f7db76352453e6bcced7813"
         },
         "before": {
           "collision": true,
           "offroad": false,
           "progress_m": 51.33281326293945,
-          "trace": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/diffusion_planner_repair/action_aligned/replay/protective_front_braking_student_tail_generated/official/045a144d8dfc1c5ccf9ec8090c2f549a9275bdea853de198e72fd88bc570cd43.npz",
+          "trace": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/repair/execution/action_aligned/replay/protective_front_braking_student_tail_generated/official/045a144d8dfc1c5ccf9ec8090c2f549a9275bdea853de198e72fd88bc570cd43.npz",
           "trace_sha256": "99414bc26385b35600776aafdd5d12039ec7f0f1c0f320a0a513e8de53ef766e"
         }
       },
-      "states_csv": "/home/hp/FITWMAMS/results/ads/diffusion_planner_repair/paper_evidence/replays/tail_generated_adjacent_traffic_repaired.csv"
+      "states_csv": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/repair/paper_evidence/replays/tail_generated_adjacent_traffic_repaired.csv"
     },
     {
       "arm": "recent",
@@ -1517,13 +1517,13 @@
       "csv_rows": 900,
       "eligible_cases": 2790,
       "frames": 51,
-      "gif": "/home/hp/FITWMAMS/figures/ads/diffusion_planner_repair/corner_cases/tail_generated_front_closing_maintained.gif",
+      "gif": "/home/hp/FITWMAMS/figures/ads/highD/diffusion_planner/corner_cases/tail_generated_front_closing_maintained.gif",
       "gif_decoded_all_frames": true,
       "identity": {
         "exogenous_sha256": "dedd9da20b1d785ce87d608b29e0a74bf8977f71f5e0918c40ba367912d4d0ad",
         "file_sha256": "a3608738457ee40162c4f84a36ec8f56f30208e6fa61194ede3d983d8cc04ed5",
         "instance_id": "000ebc99566e6807c0e0d0aa2b2649c29fb73af236138f21cf71d9b7054199d3",
-        "path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/diffusion_planner_repair/action_aligned/front_braking_preservation/independent_inputs/instances/tail_generated/000ebc99566e6807c0e0d0aa2b2649c29fb73af236138f21cf71d9b7054199d3.npz",
+        "path": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/repair/execution/action_aligned/front_braking_preservation/independent_inputs/instances/tail_generated/000ebc99566e6807c0e0d0aa2b2649c29fb73af236138f21cf71d9b7054199d3.npz",
         "root": "e76d9d25d691e9adf65a6e731a419126036dee48cc4ac3b87fc504f82ab1b16a"
       },
       "kind": "tail_generated",
@@ -1719,18 +1719,18 @@
           "collision": false,
           "offroad": false,
           "progress_m": 104.46003723144531,
-          "trace": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/diffusion_planner_repair/action_aligned/replay/protective_front_braking_student_tail_generated/recent/000ebc99566e6807c0e0d0aa2b2649c29fb73af236138f21cf71d9b7054199d3.npz",
+          "trace": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/repair/execution/action_aligned/replay/protective_front_braking_student_tail_generated/recent/000ebc99566e6807c0e0d0aa2b2649c29fb73af236138f21cf71d9b7054199d3.npz",
           "trace_sha256": "f6b2c8d853d4d48ac3d93e476ec864f8c7ba9d5821c628beab855bb3bd216eb3"
         },
         "before": {
           "collision": false,
           "offroad": false,
           "progress_m": 103.5031509399414,
-          "trace": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/diffusion_planner_repair/action_aligned/replay/protective_front_braking_student_tail_generated/official/000ebc99566e6807c0e0d0aa2b2649c29fb73af236138f21cf71d9b7054199d3.npz",
+          "trace": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/repair/execution/action_aligned/replay/protective_front_braking_student_tail_generated/official/000ebc99566e6807c0e0d0aa2b2649c29fb73af236138f21cf71d9b7054199d3.npz",
           "trace_sha256": "9b8a5bf9d6e9fd703c10637d4bab0d3715a963286510913dc4e8573bf42f9741"
         }
       },
-      "states_csv": "/home/hp/FITWMAMS/results/ads/diffusion_planner_repair/paper_evidence/replays/tail_generated_front_closing_maintained.csv"
+      "states_csv": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/repair/paper_evidence/replays/tail_generated_front_closing_maintained.csv"
     },
     {
       "arm": "recent",
@@ -1738,13 +1738,13 @@
       "csv_rows": 900,
       "eligible_cases": 55,
       "frames": 51,
-      "gif": "/home/hp/FITWMAMS/figures/ads/diffusion_planner_repair/corner_cases/tail_generated_reference_entry_maintained.gif",
+      "gif": "/home/hp/FITWMAMS/figures/ads/highD/diffusion_planner/corner_cases/tail_generated_reference_entry_maintained.gif",
       "gif_decoded_all_frames": true,
       "identity": {
         "exogenous_sha256": "46bc2d8fd09628876ea7ab152aab8ec0763c93d3cbe4f074dd07d2296f8626db",
         "file_sha256": "2f24dc1272d02b9c31562bf371b2cdaf08fa141af71d539ace3238fa52b11a3a",
         "instance_id": "06a0dd00b1bf3d64f2b0f1d4962a3789f899bf6a4635fc0f921bcc7d2273a7eb",
-        "path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/diffusion_planner_repair/action_aligned/front_braking_preservation/independent_inputs/instances/tail_generated/06a0dd00b1bf3d64f2b0f1d4962a3789f899bf6a4635fc0f921bcc7d2273a7eb.npz",
+        "path": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/repair/execution/action_aligned/front_braking_preservation/independent_inputs/instances/tail_generated/06a0dd00b1bf3d64f2b0f1d4962a3789f899bf6a4635fc0f921bcc7d2273a7eb.npz",
         "root": "cc25f1584d2671e9d18ec7d1cb93ac3a2bdfee80b3b3dc864cdd10db91100b33"
       },
       "kind": "tail_generated",
@@ -1970,18 +1970,18 @@
           "collision": false,
           "offroad": false,
           "progress_m": 110.55994415283203,
-          "trace": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/diffusion_planner_repair/action_aligned/replay/protective_front_braking_student_tail_generated/recent/06a0dd00b1bf3d64f2b0f1d4962a3789f899bf6a4635fc0f921bcc7d2273a7eb.npz",
+          "trace": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/repair/execution/action_aligned/replay/protective_front_braking_student_tail_generated/recent/06a0dd00b1bf3d64f2b0f1d4962a3789f899bf6a4635fc0f921bcc7d2273a7eb.npz",
           "trace_sha256": "1574115bb3dc75b70d7135c1b6c89e0fba5f3aefd50660d64aa75b995138a927"
         },
         "before": {
           "collision": false,
           "offroad": false,
           "progress_m": 105.18517303466797,
-          "trace": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/diffusion_planner_repair/action_aligned/replay/protective_front_braking_student_tail_generated/official/06a0dd00b1bf3d64f2b0f1d4962a3789f899bf6a4635fc0f921bcc7d2273a7eb.npz",
+          "trace": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/repair/execution/action_aligned/replay/protective_front_braking_student_tail_generated/official/06a0dd00b1bf3d64f2b0f1d4962a3789f899bf6a4635fc0f921bcc7d2273a7eb.npz",
           "trace_sha256": "53b697c9e2a099baef195f1d8444f24414ed9d7be7ee575bd5273f159390213a"
         }
       },
-      "states_csv": "/home/hp/FITWMAMS/results/ads/diffusion_planner_repair/paper_evidence/replays/tail_generated_reference_entry_maintained.csv"
+      "states_csv": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/repair/paper_evidence/replays/tail_generated_reference_entry_maintained.csv"
     },
     {
       "arm": "recent",
@@ -1989,13 +1989,13 @@
       "csv_rows": 900,
       "eligible_cases": 5,
       "frames": 51,
-      "gif": "/home/hp/FITWMAMS/figures/ads/diffusion_planner_repair/corner_cases/tail_generated_reference_front_braking_maintained.gif",
+      "gif": "/home/hp/FITWMAMS/figures/ads/highD/diffusion_planner/corner_cases/tail_generated_reference_front_braking_maintained.gif",
       "gif_decoded_all_frames": true,
       "identity": {
         "exogenous_sha256": "da929760ef5fa149a89cc5c0adf3c0aa9a71aa4cc6da743c1f99be663946fc8a",
         "file_sha256": "5441c7463d6eb81fd4823490e9d9acad09a58468af949504763d66300db41ebb",
         "instance_id": "018a3cf9393489f01ada556dc4c0b83ca0820745614a91d4644682c15d1b9e7a",
-        "path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/diffusion_planner_repair/action_aligned/front_braking_preservation/independent_inputs/instances/tail_generated/018a3cf9393489f01ada556dc4c0b83ca0820745614a91d4644682c15d1b9e7a.npz",
+        "path": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/repair/execution/action_aligned/front_braking_preservation/independent_inputs/instances/tail_generated/018a3cf9393489f01ada556dc4c0b83ca0820745614a91d4644682c15d1b9e7a.npz",
         "root": "38d6fe6c167dac45c20e7efa0433815b3a38b01c71c7f7b41df41189b00ff452"
       },
       "kind": "tail_generated",
@@ -2221,18 +2221,18 @@
           "collision": false,
           "offroad": false,
           "progress_m": 99.30712127685547,
-          "trace": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/diffusion_planner_repair/action_aligned/replay/protective_front_braking_student_tail_generated/recent/018a3cf9393489f01ada556dc4c0b83ca0820745614a91d4644682c15d1b9e7a.npz",
+          "trace": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/repair/execution/action_aligned/replay/protective_front_braking_student_tail_generated/recent/018a3cf9393489f01ada556dc4c0b83ca0820745614a91d4644682c15d1b9e7a.npz",
           "trace_sha256": "f2167f48b0cd7825fbd444c8847c258b229606d9ba28a10fb2a8bafc740e4e5c"
         },
         "before": {
           "collision": false,
           "offroad": false,
           "progress_m": 98.8875503540039,
-          "trace": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/diffusion_planner_repair/action_aligned/replay/protective_front_braking_student_tail_generated/official/018a3cf9393489f01ada556dc4c0b83ca0820745614a91d4644682c15d1b9e7a.npz",
+          "trace": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/repair/execution/action_aligned/replay/protective_front_braking_student_tail_generated/official/018a3cf9393489f01ada556dc4c0b83ca0820745614a91d4644682c15d1b9e7a.npz",
           "trace_sha256": "6a3447fc6ac74ec1653554f23a03fb20b7829bb556697b3498f579a7d2ab9660"
         }
       },
-      "states_csv": "/home/hp/FITWMAMS/results/ads/diffusion_planner_repair/paper_evidence/replays/tail_generated_reference_front_braking_maintained.csv"
+      "states_csv": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/repair/paper_evidence/replays/tail_generated_reference_front_braking_maintained.csv"
     },
     {
       "arm": "recent",
@@ -2240,13 +2240,13 @@
       "csv_rows": 600,
       "eligible_cases": 58,
       "frames": 51,
-      "gif": "/home/hp/FITWMAMS/figures/ads/diffusion_planner_repair/corner_cases/tail_generated_no_modeled_front_or_rear_maintained.gif",
+      "gif": "/home/hp/FITWMAMS/figures/ads/highD/diffusion_planner/corner_cases/tail_generated_no_modeled_front_or_rear_maintained.gif",
       "gif_decoded_all_frames": true,
       "identity": {
         "exogenous_sha256": "c2a7f72b79458bb462ac10f19ca24e41258c6c8bbf310bf4c89daa064d9ef54a",
         "file_sha256": "8fb48a9acf30d8a508414058a3011e0f50db5f5403104526bafe6a5ecffbf6a4",
         "instance_id": "010a9be2a37aef06b734a7ec8c2f4db52f613f0280811bbf6b2a1c502fda653d",
-        "path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/diffusion_planner_repair/action_aligned/front_braking_preservation/independent_inputs/instances/tail_generated/010a9be2a37aef06b734a7ec8c2f4db52f613f0280811bbf6b2a1c502fda653d.npz",
+        "path": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/repair/execution/action_aligned/front_braking_preservation/independent_inputs/instances/tail_generated/010a9be2a37aef06b734a7ec8c2f4db52f613f0280811bbf6b2a1c502fda653d.npz",
         "root": "90a63d1d3570e2e47de8bd13ad0056c6b30eb88dc957a273474cb81ab6520c97"
       },
       "kind": "tail_generated",
@@ -2441,18 +2441,18 @@
           "collision": false,
           "offroad": false,
           "progress_m": 141.44314575195312,
-          "trace": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/diffusion_planner_repair/action_aligned/replay/protective_front_braking_student_tail_generated/recent/010a9be2a37aef06b734a7ec8c2f4db52f613f0280811bbf6b2a1c502fda653d.npz",
+          "trace": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/repair/execution/action_aligned/replay/protective_front_braking_student_tail_generated/recent/010a9be2a37aef06b734a7ec8c2f4db52f613f0280811bbf6b2a1c502fda653d.npz",
           "trace_sha256": "d2644fd7d2b9868a253afd43c16b821f0c2171b8819dbe2f5993352abe72dd4f"
         },
         "before": {
           "collision": false,
           "offroad": false,
           "progress_m": 140.70724487304688,
-          "trace": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/diffusion_planner_repair/action_aligned/replay/protective_front_braking_student_tail_generated/official/010a9be2a37aef06b734a7ec8c2f4db52f613f0280811bbf6b2a1c502fda653d.npz",
+          "trace": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/repair/execution/action_aligned/replay/protective_front_braking_student_tail_generated/official/010a9be2a37aef06b734a7ec8c2f4db52f613f0280811bbf6b2a1c502fda653d.npz",
           "trace_sha256": "b3954b92ad15fff6178ee47c158301a828572820425b3bac51538ada5409785f"
         }
       },
-      "states_csv": "/home/hp/FITWMAMS/results/ads/diffusion_planner_repair/paper_evidence/replays/tail_generated_no_modeled_front_or_rear_maintained.csv"
+      "states_csv": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/repair/paper_evidence/replays/tail_generated_no_modeled_front_or_rear_maintained.csv"
     },
     {
       "arm": "recent",
@@ -2460,13 +2460,13 @@
       "csv_rows": 192,
       "eligible_cases": 17,
       "frames": 9,
-      "gif": "/home/hp/FITWMAMS/figures/ads/diffusion_planner_repair/corner_cases/tail_generated_all_persistent.gif",
+      "gif": "/home/hp/FITWMAMS/figures/ads/highD/diffusion_planner/corner_cases/tail_generated_all_persistent.gif",
       "gif_decoded_all_frames": true,
       "identity": {
         "exogenous_sha256": "9c04a0726e92c19844d5c990d89eeb58caa81bdcba446af2377163e5d4c388d2",
         "file_sha256": "c47e8e9f8c2fa1db0bfabec0ad33d7e4e02093cbe44e59eb9cb408b983cfd616",
         "instance_id": "124113fe01bae85ca9212cebbf7175b0a9e8026f79c838b7f78edddfb41643f3",
-        "path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/diffusion_planner_repair/action_aligned/front_braking_preservation/independent_inputs/instances/tail_generated/124113fe01bae85ca9212cebbf7175b0a9e8026f79c838b7f78edddfb41643f3.npz",
+        "path": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/repair/execution/action_aligned/front_braking_preservation/independent_inputs/instances/tail_generated/124113fe01bae85ca9212cebbf7175b0a9e8026f79c838b7f78edddfb41643f3.npz",
         "root": "112ffadc3a0591350b98f57c0662862d76813471cff0ace3ebe608a6d68d5fb9"
       },
       "kind": "tail_generated",
@@ -2677,18 +2677,18 @@
           "collision": true,
           "offroad": false,
           "progress_m": 22.70363998413086,
-          "trace": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/diffusion_planner_repair/action_aligned/replay/protective_front_braking_student_tail_generated/recent/124113fe01bae85ca9212cebbf7175b0a9e8026f79c838b7f78edddfb41643f3.npz",
+          "trace": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/repair/execution/action_aligned/replay/protective_front_braking_student_tail_generated/recent/124113fe01bae85ca9212cebbf7175b0a9e8026f79c838b7f78edddfb41643f3.npz",
           "trace_sha256": "3ce4edce7fa174d1c9c61b597a51c4f378b1df2577034814059a14a13b8e4eee"
         },
         "before": {
           "collision": true,
           "offroad": false,
           "progress_m": 22.70388412475586,
-          "trace": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/diffusion_planner_repair/action_aligned/replay/protective_front_braking_student_tail_generated/official/124113fe01bae85ca9212cebbf7175b0a9e8026f79c838b7f78edddfb41643f3.npz",
+          "trace": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/repair/execution/action_aligned/replay/protective_front_braking_student_tail_generated/official/124113fe01bae85ca9212cebbf7175b0a9e8026f79c838b7f78edddfb41643f3.npz",
           "trace_sha256": "69286525844c88208003bf906d15775304eb12cfdf29dd52f08791b864e2163e"
         }
       },
-      "states_csv": "/home/hp/FITWMAMS/results/ads/diffusion_planner_repair/paper_evidence/replays/tail_generated_all_persistent.csv"
+      "states_csv": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/repair/paper_evidence/replays/tail_generated_all_persistent.csv"
     },
     {
       "arm": "recent",
@@ -2696,13 +2696,13 @@
       "csv_rows": 1350,
       "eligible_cases": 4,
       "frames": 52,
-      "gif": "/home/hp/FITWMAMS/figures/ads/diffusion_planner_repair/corner_cases/tail_generated_all_regression.gif",
+      "gif": "/home/hp/FITWMAMS/figures/ads/highD/diffusion_planner/corner_cases/tail_generated_all_regression.gif",
       "gif_decoded_all_frames": true,
       "identity": {
         "exogenous_sha256": "1ba7ff48d9330e6754b1bb741a5969ca1ee2374f9845857961b9a864f7ceeb10",
         "file_sha256": "4a368c640878b9829360611ac34adf9cd3775c2b8e2c516cc5412a183ae199cb",
         "instance_id": "03f70a10c24053167f95776ad3cf6e911dd24baf4bcf91eee78a50ea35df1466",
-        "path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/diffusion_planner_repair/action_aligned/front_braking_preservation/independent_inputs/instances/tail_generated/03f70a10c24053167f95776ad3cf6e911dd24baf4bcf91eee78a50ea35df1466.npz",
+        "path": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/repair/execution/action_aligned/front_braking_preservation/independent_inputs/instances/tail_generated/03f70a10c24053167f95776ad3cf6e911dd24baf4bcf91eee78a50ea35df1466.npz",
         "root": "b0508adff81ca1356a487c9575162c6d5c5f0cc5beaff4dc898f49b2f3a8af8d"
       },
       "kind": "tail_generated",
@@ -3075,18 +3075,18 @@
           "collision": true,
           "offroad": false,
           "progress_m": 79.35323333740234,
-          "trace": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/diffusion_planner_repair/action_aligned/replay/protective_front_braking_student_tail_generated/recent/03f70a10c24053167f95776ad3cf6e911dd24baf4bcf91eee78a50ea35df1466.npz",
+          "trace": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/repair/execution/action_aligned/replay/protective_front_braking_student_tail_generated/recent/03f70a10c24053167f95776ad3cf6e911dd24baf4bcf91eee78a50ea35df1466.npz",
           "trace_sha256": "847a9e22473d7e0c553e783984bff2f8f11ee97e00e946f987de8dcf27147057"
         },
         "before": {
           "collision": false,
           "offroad": false,
           "progress_m": 89.8482437133789,
-          "trace": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/diffusion_planner_repair/action_aligned/replay/protective_front_braking_student_tail_generated/official/03f70a10c24053167f95776ad3cf6e911dd24baf4bcf91eee78a50ea35df1466.npz",
+          "trace": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/repair/execution/action_aligned/replay/protective_front_braking_student_tail_generated/official/03f70a10c24053167f95776ad3cf6e911dd24baf4bcf91eee78a50ea35df1466.npz",
           "trace_sha256": "d0295a3b5c1296214d50151d6b09afddb86344aa84fff3e5cc883d3db4b465a6"
         }
       },
-      "states_csv": "/home/hp/FITWMAMS/results/ads/diffusion_planner_repair/paper_evidence/replays/tail_generated_all_regression.csv"
+      "states_csv": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/repair/paper_evidence/replays/tail_generated_all_regression.csv"
     },
     {
       "arm": "recent",
@@ -3094,13 +3094,13 @@
       "csv_rows": 1960,
       "eligible_cases": 55,
       "frames": 51,
-      "gif": "/home/hp/FITWMAMS/figures/ads/diffusion_planner_repair/corner_cases/natural_generated_all_repaired.gif",
+      "gif": "/home/hp/FITWMAMS/figures/ads/highD/diffusion_planner/corner_cases/natural_generated_all_repaired.gif",
       "gif_decoded_all_frames": true,
       "identity": {
         "exogenous_sha256": "e8e0fb5d5706642308eb18471132b7ecdbbed149c046385669937b9d88149c1f",
         "file_sha256": "b822ad8e4912a7b75b828bd6487dace700a104fd730e9da59911a852c598bd26",
         "instance_id": "019c5b4f413f52dd8314e273cace5794f6cb0de05575e7171b7e132301e3d039",
-        "path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/diffusion_planner_repair/cohorts/instances/natural_generated/019c5b4f413f52dd8314e273cace5794f6cb0de05575e7171b7e132301e3d039.npz",
+        "path": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/repair/execution/cohorts/instances/natural_generated/019c5b4f413f52dd8314e273cace5794f6cb0de05575e7171b7e132301e3d039.npz",
         "root": "aa92f153581fe34e3735cbbc60be3b3afdf617baec93da477dd3d64c470ece07"
       },
       "kind": "natural_generated",
@@ -3496,18 +3496,18 @@
           "collision": false,
           "offroad": false,
           "progress_m": 178.0231475830078,
-          "trace": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/diffusion_planner_repair/action_aligned/replay/protective_front_braking_student_natural_generated/recent/019c5b4f413f52dd8314e273cace5794f6cb0de05575e7171b7e132301e3d039.npz",
+          "trace": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/repair/execution/action_aligned/replay/protective_front_braking_student_natural_generated/recent/019c5b4f413f52dd8314e273cace5794f6cb0de05575e7171b7e132301e3d039.npz",
           "trace_sha256": "3b2874e9e9443332675aed5e4b3024d7e55d7e1cfcb27f6d7a4fdb3f7e10db60"
         },
         "before": {
           "collision": true,
           "offroad": false,
           "progress_m": 89.84638214111328,
-          "trace": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/diffusion_planner_repair/action_aligned/replay/protective_front_braking_student_natural_generated/official/019c5b4f413f52dd8314e273cace5794f6cb0de05575e7171b7e132301e3d039.npz",
+          "trace": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/repair/execution/action_aligned/replay/protective_front_braking_student_natural_generated/official/019c5b4f413f52dd8314e273cace5794f6cb0de05575e7171b7e132301e3d039.npz",
           "trace_sha256": "f2d84e6adf9bc20829d92ce549b696b88fdc1b0bec064de4f0438c8d1fb4563a"
         }
       },
-      "states_csv": "/home/hp/FITWMAMS/results/ads/diffusion_planner_repair/paper_evidence/replays/natural_generated_all_repaired.csv"
+      "states_csv": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/repair/paper_evidence/replays/natural_generated_all_repaired.csv"
     },
     {
       "arm": "recent",
@@ -3515,13 +3515,13 @@
       "csv_rows": 1200,
       "eligible_cases": 2081,
       "frames": 51,
-      "gif": "/home/hp/FITWMAMS/figures/ads/diffusion_planner_repair/corner_cases/natural_generated_front_closing_maintained.gif",
+      "gif": "/home/hp/FITWMAMS/figures/ads/highD/diffusion_planner/corner_cases/natural_generated_front_closing_maintained.gif",
       "gif_decoded_all_frames": true,
       "identity": {
         "exogenous_sha256": "7c32846568c452798d852bf65ef7c2bd18a9dc491dc776eaaa65e29fc01cd767",
         "file_sha256": "d12acc6ef8923a2f617756a28d6d2a82fd1f66d22701125a8f8df4ea5207beca",
         "instance_id": "00024de82fe82b3d6e072ac0b30ba7225b765cd1d660b6d1ff35cee5ee868574",
-        "path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/diffusion_planner_repair/cohorts/instances/natural_generated/00024de82fe82b3d6e072ac0b30ba7225b765cd1d660b6d1ff35cee5ee868574.npz",
+        "path": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/repair/execution/cohorts/instances/natural_generated/00024de82fe82b3d6e072ac0b30ba7225b765cd1d660b6d1ff35cee5ee868574.npz",
         "root": "f2fbd67970c96931abef5f4adc9e24002314a0d05982926de5da5481aa01f6a6"
       },
       "kind": "natural_generated",
@@ -3768,18 +3768,18 @@
           "collision": false,
           "offroad": false,
           "progress_m": 104.11591339111328,
-          "trace": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/diffusion_planner_repair/action_aligned/replay/protective_front_braking_student_natural_generated/recent/00024de82fe82b3d6e072ac0b30ba7225b765cd1d660b6d1ff35cee5ee868574.npz",
+          "trace": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/repair/execution/action_aligned/replay/protective_front_braking_student_natural_generated/recent/00024de82fe82b3d6e072ac0b30ba7225b765cd1d660b6d1ff35cee5ee868574.npz",
           "trace_sha256": "4ace28aea0fc0d1028431f6effa3cf005c50b42b522ad5da9a70ccfef9819c17"
         },
         "before": {
           "collision": false,
           "offroad": false,
           "progress_m": 102.68509674072266,
-          "trace": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/diffusion_planner_repair/action_aligned/replay/protective_front_braking_student_natural_generated/official/00024de82fe82b3d6e072ac0b30ba7225b765cd1d660b6d1ff35cee5ee868574.npz",
+          "trace": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/repair/execution/action_aligned/replay/protective_front_braking_student_natural_generated/official/00024de82fe82b3d6e072ac0b30ba7225b765cd1d660b6d1ff35cee5ee868574.npz",
           "trace_sha256": "de4b12ddcfe38002f7274955eb14fbb819deda75e69a7883d17e307426e39d88"
         }
       },
-      "states_csv": "/home/hp/FITWMAMS/results/ads/diffusion_planner_repair/paper_evidence/replays/natural_generated_front_closing_maintained.csv"
+      "states_csv": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/repair/paper_evidence/replays/natural_generated_front_closing_maintained.csv"
     },
     {
       "arm": "recent",
@@ -3787,13 +3787,13 @@
       "csv_rows": 600,
       "eligible_cases": 554,
       "frames": 51,
-      "gif": "/home/hp/FITWMAMS/figures/ads/diffusion_planner_repair/corner_cases/natural_generated_no_modeled_front_or_rear_maintained.gif",
+      "gif": "/home/hp/FITWMAMS/figures/ads/highD/diffusion_planner/corner_cases/natural_generated_no_modeled_front_or_rear_maintained.gif",
       "gif_decoded_all_frames": true,
       "identity": {
         "exogenous_sha256": "61abd1b31813be032b3aab971770a57627513ba7197b3c4c4acd34c5c3108535",
         "file_sha256": "4db75738aa63ef0fca2398183b6656756de65a8fe4acea72948198d510e22dc5",
         "instance_id": "0021ca54a6ab0624837e6dc3659facb5be8a8856db52fe853ed0ea06bff15484",
-        "path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/diffusion_planner_repair/cohorts/instances/natural_generated/0021ca54a6ab0624837e6dc3659facb5be8a8856db52fe853ed0ea06bff15484.npz",
+        "path": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/repair/execution/cohorts/instances/natural_generated/0021ca54a6ab0624837e6dc3659facb5be8a8856db52fe853ed0ea06bff15484.npz",
         "root": "d5bba80baf499c528a817cc686301fc406f3b2392894ff81d73953f6a2ba4b39"
       },
       "kind": "natural_generated",
@@ -3962,18 +3962,18 @@
           "collision": false,
           "offroad": false,
           "progress_m": 112.59310913085938,
-          "trace": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/diffusion_planner_repair/action_aligned/replay/protective_front_braking_student_natural_generated/recent/0021ca54a6ab0624837e6dc3659facb5be8a8856db52fe853ed0ea06bff15484.npz",
+          "trace": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/repair/execution/action_aligned/replay/protective_front_braking_student_natural_generated/recent/0021ca54a6ab0624837e6dc3659facb5be8a8856db52fe853ed0ea06bff15484.npz",
           "trace_sha256": "6d0ef9343c09c08be4cb1963094d212c618cab67c0ac849becc763f1b882686c"
         },
         "before": {
           "collision": false,
           "offroad": false,
           "progress_m": 112.47611236572266,
-          "trace": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/diffusion_planner_repair/action_aligned/replay/protective_front_braking_student_natural_generated/official/0021ca54a6ab0624837e6dc3659facb5be8a8856db52fe853ed0ea06bff15484.npz",
+          "trace": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/repair/execution/action_aligned/replay/protective_front_braking_student_natural_generated/official/0021ca54a6ab0624837e6dc3659facb5be8a8856db52fe853ed0ea06bff15484.npz",
           "trace_sha256": "7c69282411b97b41bf42c9320699f8fe546755b24f945703f703fcb36e0f60ff"
         }
       },
-      "states_csv": "/home/hp/FITWMAMS/results/ads/diffusion_planner_repair/paper_evidence/replays/natural_generated_no_modeled_front_or_rear_maintained.csv"
+      "states_csv": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/repair/paper_evidence/replays/natural_generated_no_modeled_front_or_rear_maintained.csv"
     },
     {
       "arm": "recent",
@@ -3981,13 +3981,13 @@
       "csv_rows": 1020,
       "eligible_cases": 38,
       "frames": 50,
-      "gif": "/home/hp/FITWMAMS/figures/ads/diffusion_planner_repair/corner_cases/natural_generated_all_persistent.gif",
+      "gif": "/home/hp/FITWMAMS/figures/ads/highD/diffusion_planner/corner_cases/natural_generated_all_persistent.gif",
       "gif_decoded_all_frames": true,
       "identity": {
         "exogenous_sha256": "5309f8421d21d3ac3f16609b20a3de76dc788a17172d3b7a64e4626ea6664459",
         "file_sha256": "0eae0fe4d4fd0debd3411422718ebee428e6f75e5d72c6b23b3bd9ab8fb1101f",
         "instance_id": "033776a34d3c4ea2d2014246e4fa04067fc98ba73618364daafb4931de9b7ddf",
-        "path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/diffusion_planner_repair/cohorts/instances/natural_generated/033776a34d3c4ea2d2014246e4fa04067fc98ba73618364daafb4931de9b7ddf.npz",
+        "path": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/repair/execution/cohorts/instances/natural_generated/033776a34d3c4ea2d2014246e4fa04067fc98ba73618364daafb4931de9b7ddf.npz",
         "root": "65117ad6e62e04eaa299c19625549afe161571f436d29a49ef6f6384f2fa93e2"
       },
       "kind": "natural_generated",
@@ -4273,18 +4273,18 @@
           "collision": true,
           "offroad": false,
           "progress_m": 85.2528076171875,
-          "trace": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/diffusion_planner_repair/action_aligned/replay/protective_front_braking_student_natural_generated/recent/033776a34d3c4ea2d2014246e4fa04067fc98ba73618364daafb4931de9b7ddf.npz",
+          "trace": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/repair/execution/action_aligned/replay/protective_front_braking_student_natural_generated/recent/033776a34d3c4ea2d2014246e4fa04067fc98ba73618364daafb4931de9b7ddf.npz",
           "trace_sha256": "8c3fecfbcd7ff6c7c6bb5e9fe273eba25641600ce430bf62a47dbd7113118ffc"
         },
         "before": {
           "collision": true,
           "offroad": false,
           "progress_m": 33.23564910888672,
-          "trace": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/diffusion_planner_repair/action_aligned/replay/protective_front_braking_student_natural_generated/official/033776a34d3c4ea2d2014246e4fa04067fc98ba73618364daafb4931de9b7ddf.npz",
+          "trace": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/repair/execution/action_aligned/replay/protective_front_braking_student_natural_generated/official/033776a34d3c4ea2d2014246e4fa04067fc98ba73618364daafb4931de9b7ddf.npz",
           "trace_sha256": "3fc61a9cd454df2edab0a221b14b776ce37d99eb6769923fa4e1f4f824da4dce"
         }
       },
-      "states_csv": "/home/hp/FITWMAMS/results/ads/diffusion_planner_repair/paper_evidence/replays/natural_generated_all_persistent.csv"
+      "states_csv": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/repair/paper_evidence/replays/natural_generated_all_persistent.csv"
     },
     {
       "arm": "recent",
@@ -4292,13 +4292,13 @@
       "csv_rows": 1659,
       "eligible_cases": 15,
       "frames": 52,
-      "gif": "/home/hp/FITWMAMS/figures/ads/diffusion_planner_repair/corner_cases/natural_generated_all_regression.gif",
+      "gif": "/home/hp/FITWMAMS/figures/ads/highD/diffusion_planner/corner_cases/natural_generated_all_regression.gif",
       "gif_decoded_all_frames": true,
       "identity": {
         "exogenous_sha256": "6ee47c0d2cb1d81d89a04d6b71d13348dfabdaefa9399d8014dbff7ef2d6f43f",
         "file_sha256": "6c3247a6680d170048a5e37fc65a1c64704942d17925899696c4f0105ecaac89",
         "instance_id": "21444a7ef25c474a0fd3707e13dd6c41e2be570eba05e6447bb47b07c57d2eb8",
-        "path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/diffusion_planner_repair/cohorts/instances/natural_generated/21444a7ef25c474a0fd3707e13dd6c41e2be570eba05e6447bb47b07c57d2eb8.npz",
+        "path": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/repair/execution/cohorts/instances/natural_generated/21444a7ef25c474a0fd3707e13dd6c41e2be570eba05e6447bb47b07c57d2eb8.npz",
         "root": "644ed98475c53d04adc71ae1d95b5fcb1260879620e3c674da77432cb1ead790"
       },
       "kind": "natural_generated",
@@ -4768,18 +4768,18 @@
           "collision": true,
           "offroad": false,
           "progress_m": 32.76256561279297,
-          "trace": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/diffusion_planner_repair/action_aligned/replay/protective_front_braking_student_natural_generated/recent/21444a7ef25c474a0fd3707e13dd6c41e2be570eba05e6447bb47b07c57d2eb8.npz",
+          "trace": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/repair/execution/action_aligned/replay/protective_front_braking_student_natural_generated/recent/21444a7ef25c474a0fd3707e13dd6c41e2be570eba05e6447bb47b07c57d2eb8.npz",
           "trace_sha256": "1fcf774d87ff9d286718355a9b00f4d4fa7805a4cd67162ce045d211ff3c326e"
         },
         "before": {
           "collision": false,
           "offroad": false,
           "progress_m": 59.20173645019531,
-          "trace": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/diffusion_planner_repair/action_aligned/replay/protective_front_braking_student_natural_generated/official/21444a7ef25c474a0fd3707e13dd6c41e2be570eba05e6447bb47b07c57d2eb8.npz",
+          "trace": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/repair/execution/action_aligned/replay/protective_front_braking_student_natural_generated/official/21444a7ef25c474a0fd3707e13dd6c41e2be570eba05e6447bb47b07c57d2eb8.npz",
           "trace_sha256": "f8e48cc138899df93da83dace0b9896c608619ee0a113cd121846cfb15d01a97"
         }
       },
-      "states_csv": "/home/hp/FITWMAMS/results/ads/diffusion_planner_repair/paper_evidence/replays/natural_generated_all_regression.csv"
+      "states_csv": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/repair/paper_evidence/replays/natural_generated_all_regression.csv"
     }
   ],
   "selection": "recent candidate chosen as the latest batch, not by best test score; first lexicographic unused identity per context and outcome; adverse cases retained"

@@ -1,5 +1,5 @@
 {
-  "checkpoint": "/home/hp/FITWMAMS/results/rounD/runs/traffic_world/execution/reference_diffusion.pt",
+  "checkpoint": "/home/hp/FITWMAMS/results/diffusion/rounD/reference_diffusion.pt",
   "epochs": 45,
   "geometry": "oriented footprints inside Lanelet2 polygons with a lateral inset applied to soft knots and sampled residual paths",
   "knots": [

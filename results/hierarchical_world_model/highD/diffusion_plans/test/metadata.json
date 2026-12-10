@@ -1,5 +1,5 @@
 {
-  "checkpoint": "/home/hp/FITWMAMS/results/diffusion/checkpoints/best_background_diffusion.pt",
+  "checkpoint": "/home/hp/FITWMAMS/results/diffusion/highD/checkpoints/best_background_diffusion.pt",
   "checkpoint_mtime_ns": 1791307976402222219,
   "checkpoint_size_bytes": 3193029,
   "condition_dim": 68,
@@ -15,7 +15,7 @@
     },
     "scenario_dataset": {
       "mtime_ns": 1791272000315982551,
-      "path": "/home/hp/FITWMAMS/results/highd_shared_training_data/scenario_conditions/dataset.npz",
+      "path": "/home/hp/FITWMAMS/natural_dataset/highD/prepared/scenario_conditions/dataset.npz",
       "size_bytes": 30514284
     }
   },

@@ -1,15 +1,15 @@
 {
-  "dataset_npz": "/home/hp/FITWMAMS/results/highd_shared_training_data/scenario_conditions/dataset.npz",
+  "dataset_npz": "/home/hp/FITWMAMS/natural_dataset/highD/prepared/scenario_conditions/dataset.npz",
   "dataset_scope": "full_clean_natural_driving",
-  "source_segments_csv": "/home/hp/FITWMAMS/results/evt/natural_segments.csv",
+  "source_segments_csv": "/home/hp/FITWMAMS/results/evt/highD/natural_segments.csv",
   "evt_reference": {
-    "summary_path": "/home/hp/FITWMAMS/results/evt/evt_summary.json",
+    "summary_path": "/home/hp/FITWMAMS/results/evt/highD/evt_summary.json",
     "pot_threshold_u": 0.5346742868423462,
     "tail_label": "event_risk > u",
     "num_evt_tail": 2964,
     "num_non_tail": 93091
   },
-  "raw_dir": "/home/hp/FITWMAMS/highD_dataset/Matlab/data",
+  "raw_dir": "/home/hp/FITWMAMS/natural_dataset/highD/data",
   "num_samples": 96055,
   "metadata_arrays": [
     "segment_id",

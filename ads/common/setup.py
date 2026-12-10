@@ -85,9 +85,12 @@ def load_world(settings, *, distribution="tail_generated"):
     implementation = {}
     for directory in (
         "hierarchical_world_model/src",
-        "normalizing_flow/src",
-        "diffusion/src",
-        "process_dataset/src",
+        "normalizing_flow/highD",
+        "normalizing_flow/shared",
+        "diffusion/highD",
+        "diffusion/shared",
+        "process_dataset/highD",
+        "process_dataset/shared",
         "HighwayEnv/highway_env",
     ):
         for path in sorted((REPO_ROOT / directory).rglob("*.py")):

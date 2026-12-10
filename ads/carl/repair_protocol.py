@@ -1,8 +1,7 @@
 """Frozen CaRL correction materials, world assets and working paths."""
 
 from ads.common.setup import REPO_ROOT
-from ads.diffusion_planner.repair_cohorts import read, reference, save_once, verify, cohort_settings
-from tools.artifact_paths import resolve_artifact_path
+from ads.diffusion_planner.repair_cohorts import read, reference, save_once as save_once, verify, cohort_settings
 
 SEED = 20260926
 HIGH_D_RESULTS = REPO_ROOT / "results/ads/highD"

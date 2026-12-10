@@ -12,10 +12,10 @@ from ads.common.new_ads_adaptation_data import local_poses
 from ads.common.new_ads_admission import ACCEL_TAU, STEER_TAU
 from ads.common.new_ads_cases import observed_constraint
 from ads.common.randomness import PolicyRandomContext
-from hierarchical_world_model.src.curved_world import DT, FRAMES, tangent
-from process_dataset.src.geometry import corners, wrap
-from process_dataset.src.recording_split import SEED
-from process_dataset.src.safety_envelope_risk import oriented_box_gap
+from hierarchical_world_model.exid_ind.curved_world import DT, FRAMES, tangent
+from process_dataset.shared.geometry import corners, wrap
+from process_dataset.shared.recording_split import SEED
+from process_dataset.shared.safety_envelope_risk import oriented_box_gap
 
 
 def legal(world, frame, state):

@@ -6359,7 +6359,7 @@
           "uniform": 298.3333333333333
         }
       },
-      "source": "/home/hp/FITWMAMS/results/ads/search_source_and_carl/carl/comparison/report.json"
+      "source": "/home/hp/FITWMAMS/results/ads/highD/carl/search/comparison/report.json"
     },
     "diffusion_planner": {
       "coverage": [
@@ -6450,8 +6450,8 @@
           "uniform": 484.3333333333333
         }
       },
-      "source": "/home/hp/FITWMAMS/results/ads/search_source_and_carl/diffusion_planner/comparison/report.json"
+      "source": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/search/comparison/report.json"
     }
   },
-  "source_report": "/home/hp/FITWMAMS/results/ads/diffusion_planner_repair/action_aligned/front_braking_preservation/independent/report.json"
+  "source_report": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/repair/independent/report.json"
 }

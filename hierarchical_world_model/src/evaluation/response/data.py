@@ -8,9 +8,9 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from process_dataset.src.io_utils import load_config, resolve_data_path
-from process_dataset.src.lane_utils import parse_lane_markings
-from process_dataset.src.preprocess import prepare_recording
+from process_dataset.shared.io_utils import load_config, resolve_data_path
+from process_dataset.highD.lane_utils import parse_lane_markings
+from process_dataset.highD.preprocess import prepare_recording
 from tools.artifact_paths import PROJECT_ROOT as ROOT
 from tools.artifact_paths import resolve_artifact_path
 

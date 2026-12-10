@@ -12,7 +12,7 @@ import torch
 from threadpoolctl import threadpool_limits
 
 from hierarchical_world_model.rounD import world as round_world
-from hierarchical_world_model.src import curved_world
+from hierarchical_world_model.exid_ind import curved_world
 from ads.comparison.frozen_safety import LANELET_RUNS, PROJECT_ROOT, lanelet_evidence
 
 
@@ -103,7 +103,7 @@ def exid(monitor, device):
     from ads.common.new_ads_admission import world_assets
     from ads.carl.exiD import independent_evaluation as ex
     from ads.carl.exiD.highway_history import ROOT
-    from normalizing_flow.src.curved_conditions import Observations
+    from normalizing_flow.exid_ind.curved_conditions import Observations
 
     _, frozen, _ = lanelet_evidence("exiD")
     weights, seal, refs = ex.open_seal(ROOT, "repair")

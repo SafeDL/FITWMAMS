@@ -88,5 +88,5 @@
     "conditional_repair.pace.2.bias"
   ],
   "updates": 1000,
-  "weights": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_round/policy_repair/weights/natural_keep/model.pth"
+  "weights": "/home/hp/FITWMAMS/results/ads/rounD/flow_planner/weights/natural_keep/model.pth"
 }

@@ -1,7 +1,7 @@
 {
   "freeze": {
-    "path": "/home/hp/FITWMAMS/results/ads/diffusion_planner_repair/action_aligned/front_braking_preservation/independent/freeze.json",
-    "sha256": "f515088b924f59db19584feb5bb8ff2fb105376edf0e37b1158b48a6a8c0646c"
+    "path": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/repair/independent/freeze.json",
+    "sha256": "75d1eed8d1e5835bcd0ce2ef1ebd94d9f27e1dbdb91d26c6d3e303a9ec8ed6c0"
   },
   "known_dangerous_by_root": {
     "conservative": {

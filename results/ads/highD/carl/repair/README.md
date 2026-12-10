@@ -1,8 +1,8 @@
 # CaRL 三子集对称验证
 
-CaRL 在三个互斥长尾子集上共享保持训练与独立评价协议。三个子集为基础搜索 `baseline_subset`、满预算自适应搜索 `full_budget_adaptive` 和等费用自适应搜索 `equal_cost_adaptive`。[算法设计](../../../../../doc/algorithm_design.md) · [三子集跨算法一致性](../../../README.md#三个训练子集的修复一致性)
+CaRL 在三个互斥长尾子集上共享保持训练与独立评价协议。三个子集为基础搜索 `baseline_subset`、满预算自适应搜索 `full_budget_adaptive` 和等费用自适应搜索 `equal_cost_adaptive`。[ADS 方法与实现](../../../../../ads/README.md) · [三子集跨算法一致性](../../../README.md#三个训练子集的修复一致性)
 
-从 12,000 个保持候选中筛得 11,811 个安全实例，9,448 个用于训练，2,363 个用于验证。三个子集共用长尾与常规各 1,024 条开发基线轨迹。[保持实例与执行记录](inputs/keep/materials.json) · [开发基线](inputs/development/)
+从 12,000 个保持候选中筛得 11,811 个安全实例，9,448 个用于训练，2,363 个用于验证。三个子集共用长尾与常规各 1,024 条开发基线轨迹。[保持实例与执行记录](inputs/keep/materials.json) · [固定开发面板](../../training_inputs/development_panel/)
 
 暂停前第二对所提组有 712 次完整 ADS 提交。第 713 次按原预留计入 1 次 ADS 调用和 149 个物理步，合格输出和反馈均为零。实际耗时缺失，墙钟与 CPU 分别按同臂暂停前完整 ADS 调用的最大观测值 1.468 s 和 1.470 s 计入。恢复前重新核查原提交费用、资源账本及反馈，审计通过。[恢复核算](root_conditioned_search/carl/repeat_1/allocated/recovery.json)
 

@@ -1,8 +1,8 @@
 {
   "arm": "Pure-Weight Tail-Repaired",
-  "protocol_sha256": "30320cb9c6b6aeda95d967ddeb41ff0cec0145b441f61cafeaf78b2a3276951e",
-  "keep_stream": "fa4e88c1993e2889ef83aad30cfa33d84d4cddc4ce1b7c5cf3cacf02b77948a1",
-  "weights": "/home/hp/FITWMAMS/results/exiD/runs/carl_highway_repair/repair/seed_stability/20260927/Pure-Weight Tail-Repaired/weights.pth",
+  "protocol_sha256": "92fa2f523e808889bba2f513ca49e76516f93bea0970ea67c791dacc57710a4d",
+  "keep_stream": "34885d582cbedbff6b4ecd5fddd9a9663c3e5d172d0b1270f062d3eca26395ec",
+  "weights": "/home/hp/FITWMAMS/results/ads/exiD/carl/repair/seed_stability/20260927/Pure-Weight Tail-Repaired/weights.pth",
   "weights_sha256": "eed89079691d17234d841f2458d6473910747d5b80797728955a229a885e639a",
   "updates": 250,
   "changed_tensors": [

@@ -20,7 +20,7 @@ from ads.flow_planner.rounD.observed_witness import ResponseScene
 from ads.flow_planner.rounD.playback import render_playback
 from hierarchical_world_model.rounD.interaction_evaluation import known_context
 from hierarchical_world_model.rounD.world import Control, DT, INTERVAL, tangent
-from process_dataset.src.geometry import corners, wrap
+from process_dataset.shared.geometry import corners, wrap
 from tools.artifact_paths import read_artifact_json, resolve_artifact_path
 from tools.figure_paths import research_figure_directory, save_research_figure
 from tools.figure_qa import audit_manuscript_render

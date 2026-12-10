@@ -21,6 +21,6 @@
     "transitive_merge": false
   },
   "untracked_higher_risk_events": 7689,
-  "evt_model": "/home/hp/FITWMAMS/results/evt/evt_model.json",
-  "source_segment_csv": "/home/hp/FITWMAMS/results/evt/natural_segments.csv"
+  "evt_model": "/home/hp/FITWMAMS/results/evt/highD/evt_model.json",
+  "source_segment_csv": "/home/hp/FITWMAMS/results/evt/highD/natural_segments.csv"
 }

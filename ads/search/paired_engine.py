@@ -16,7 +16,7 @@ from ads.common.instances import file_hash
 from ads.common.physical_identity import SCHEMA as PHYSICAL_SCHEMA
 from ads.common.physical_identity import physical_hash as hash_physical_trace
 from ads.common.reporting import write_json
-from ads.common.rss import AUDIT_SCHEMA, PARAMETER_ID
+from ads.search.rss import AUDIT_SCHEMA, PARAMETER_ID
 from ads.common.witness import (
     SAFE_STOP_SOLVER_SCHEMA, SOLVER_SCHEMA, WitnessSolution, execute_tracking, execute_witness,
     solve, valid_search_execution,
@@ -300,7 +300,7 @@ class PairedSearch:
             "common/environment.py",
             "common/control.py",
             "common/evaluation.py",
-            "common/rss.py",
+            "search/rss.py",
             "common/physical_identity.py",
             "common/instances.py",
             "common/randomness.py",
@@ -310,9 +310,9 @@ class PairedSearch:
             "common/expert.py",
             "search/paired_audit.py",
             "diffusion_planner/label_tracking.py",
-            "nuplan/teacher.py",
-            "nuplan/features.py",
-            "nuplan/policy.py",
+            "common/nuplan/teacher.py",
+            "common/nuplan/features.py",
+            "common/nuplan/policy.py",
         )
         if self.algorithm == "carl":
             names += ("carl/witness.py", "carl/upstream/model.py", "carl/upstream/distributions.py",

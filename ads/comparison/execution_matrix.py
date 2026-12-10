@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from process_dataset.src.recording_split import sha256
+from process_dataset.shared.recording_split import sha256
 from tools.artifact_paths import PROJECT_ROOT, resolve_artifact_path
 from ads.comparison.frozen_safety import LANELET_RUNS
 from tools.dataset_paths import ads_directory, evt_directory, world_directory

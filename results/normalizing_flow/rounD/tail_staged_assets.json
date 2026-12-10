@@ -1,5 +1,5 @@
 {
-  "checkpoint": "results/rounD/runs/traffic_world/execution/tail_staged_flow.pt",
+  "checkpoint": "results/normalizing_flow/rounD/tail_staged_flow.pt",
   "epochs": 35,
   "k_training_rows": 1321,
   "kind": "tail",

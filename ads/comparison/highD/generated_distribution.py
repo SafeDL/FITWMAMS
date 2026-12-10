@@ -5,17 +5,17 @@ import hashlib
 import numpy as np
 
 from ads.common.instances import GeneratedInstance
-from diffusion.src.data import (
+from diffusion.highD.data import (
     ANCHOR_INDEX,
     extract_trajectory_constraint,
     trajectory_reference_positions,
     trajectory_residual_target,
 )
 from hierarchical_world_model.src.tracking import tracking_reference
-from normalizing_flow.src.constraints import KNOT_FEATURE_NAMES, KNOT_INDICES
-from normalizing_flow.src.evaluation import _marginals
-from normalizing_flow.src.features import SLOT_NAMES, initial_states_from_c0
-from normalizing_flow.src.scenario import ScenarioBatch
+from normalizing_flow.highD.constraints import KNOT_FEATURE_NAMES, KNOT_INDICES
+from normalizing_flow.highD.evaluation import _marginals
+from normalizing_flow.highD.features import SLOT_NAMES, initial_states_from_c0
+from normalizing_flow.highD.scenario import ScenarioBatch
 
 
 def dense_motion_features(origin, positions, active, *, window):

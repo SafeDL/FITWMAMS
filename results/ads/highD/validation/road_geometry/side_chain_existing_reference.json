@@ -13,7 +13,7 @@
   "full_horizon": true,
   "id": "side_chain_existing_reference",
   "initial_position_change_m": 0.0,
-  "instance": "/media/hp/DATA/nuplan_workspace/exp/danger_knowledge/validity_retest/instances/side_chain.npz",
+  "instance": "/home/hp/FITWMAMS/results/ads/highD/validation/road_geometry/instances/side_chain.npz",
   "instance_hash": "69d26d50225fa10a0e2e888b55c322520c0f9c6b9830aee1a9327d20051c46c8",
   "kind": "existing_reference",
   "npc_collision": true,
@@ -23,7 +23,7 @@
   "physics_steps": 149,
   "progress_m": 179.3881072998047,
   "status": "completed",
-  "trace": "/media/hp/DATA/nuplan_workspace/exp/danger_knowledge/validity_retest/side_chain_existing_reference.npz",
+  "trace": "/home/hp/FITWMAMS/results/ads/highD/validation/road_geometry/side_chain_existing_reference.npz",
   "trace_sha256": "b6f9ac6ef956287452a0b19cac6d63d1bd01b9a286c583383e11e41ac21d5d89",
   "wall_seconds": 1.5153154930012533
 }

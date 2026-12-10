@@ -10,10 +10,10 @@ import numpy as np
 
 from ads.common.cross_domain_gate_a import initial_observed_legal, pack_recorded_reference
 from ads.common.new_ads_cases import choose, freeze, observed_constraint
-from hierarchical_world_model.src.curved_world import FRAMES
-from normalizing_flow.src.curved_conditions import Observations, domain_run
-from process_dataset.src.curved_slots import decode_route
-from process_dataset.src.recording_split import SEED, sha256
+from hierarchical_world_model.exid_ind.curved_world import FRAMES
+from normalizing_flow.exid_ind.curved_conditions import Observations, domain_run
+from process_dataset.exid_ind.curved_slots import decode_route
+from process_dataset.shared.recording_split import SEED, sha256
 from tools.dataset_paths import MAPPED_EXIT_WORLD
 
 

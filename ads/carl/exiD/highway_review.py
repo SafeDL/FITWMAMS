@@ -13,7 +13,7 @@ from ads.carl.exiD.highway_base import ROOT, WORLD, arm_weight, read
 from ads.carl.exiD.highway_panel import result_table
 from ads.common.independent_power import choose_sample_size
 from ads.common.native_policy_evaluation import ARMS
-from process_dataset.src.recording_split import sha256
+from process_dataset.shared.recording_split import sha256
 
 FOCI = ("collision", "offroad", "retention")
 

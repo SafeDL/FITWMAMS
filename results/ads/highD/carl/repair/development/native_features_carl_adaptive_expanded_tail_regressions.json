@@ -1,6 +1,6 @@
 {
   "candidate": {
-    "path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/carl_repair/three_source/training/final/native_features/carl_adaptive_expanded_tail/deployment.json",
+    "path": "/home/hp/FITWMAMS/results/ads/highD/carl/repair/execution/training/final/native_features/carl_adaptive_expanded_tail/deployment.json",
     "sha256": "4a8ccf7ea4c3e80862f2b325499b3a88f09cbfe7e49c3dfac3e66e0eaacc568b"
   },
   "examples": [],

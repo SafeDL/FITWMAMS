@@ -88,5 +88,5 @@
   ],
   "training_sha256": "1a4872534cdcb63e407178664f42d67dd41eeed057bc83b208602c5906189f79",
   "updates": 1000,
-  "weights": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_round/policy_repair/weights/tail_repaired/model.pth"
+  "weights": "/home/hp/FITWMAMS/results/ads/rounD/flow_planner/weights/tail_repaired/model.pth"
 }

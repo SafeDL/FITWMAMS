@@ -41,6 +41,6 @@
 
 ```bash
 conda activate tread
-python -m ads.flow_planner.rounD.offroad_batch_sources
-python -m ads.flow_planner.rounD.offroad_development seal
+python -m ads.flow_planner.rounD.offroad_audit batch-sources
+python -m ads.flow_planner.rounD.offroad_mining seal-gate
 ```

@@ -5,7 +5,6 @@ from __future__ import annotations
 import argparse
 import json
 import shutil
-import sys
 import time
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
@@ -17,15 +16,12 @@ import pandas as pd
 import torch
 import yaml
 
-ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT))
-
 from ads.common.batch_evaluation import evaluate_paths
 from ads.common.instances import GeneratedInstance, file_hash, json_hash
 from ads.common.randomness import named_stream
 from ads.common.setup import load_world
 from ads.common.world import WorldEvent
-from diffusion.src.data import (
+from diffusion.highD.data import (
     ANCHOR_INDEX,
     decode_residual_trajectory,
     load_data_bundle,
@@ -37,7 +33,7 @@ from hierarchical_world_model.src.scene_geometry import (
     SceneGeometry,
     initial_state_geometry,
 )
-from process_dataset.src.risk_construction import (
+from process_dataset.shared.risk_construction import (
     INTERVAL_REPLICATES,
     METHODS,
     RESULTS,
@@ -49,12 +45,14 @@ from process_dataset.src.risk_construction import (
     write_json,
 )
 
+ROOT = Path(__file__).resolve().parents[2]
+
 TARGET_EVENTS = 200
 ROLLOUTS_PER_EVENT = 4
 WORKERS = 8
 EXECUTION = RESULTS / "execution"
 FROZEN_SOURCE = RESULTS / "source"
-RISK_SOURCE = ROOT / "process_dataset/src/risk_construction.py"
+RISK_SOURCE = ROOT / "process_dataset/shared/risk_construction.py"
 POLICY = ROOT / "ads/diffusion_planner/artifacts/model.pth"
 
 
@@ -92,8 +90,9 @@ def _qualify(job):
 
 
 def load_sources():
-    config = yaml.safe_load((ROOT / "diffusion/config.yaml").read_text())
-    bundle = load_data_bundle(config, ROOT / "diffusion")
+    config_path = ROOT / "diffusion/highD/config.yaml"
+    config = yaml.safe_load(config_path.read_text())
+    bundle = load_data_bundle(config, config_path.parent)
     events = pd.read_csv(ROOT / "results/evt/highD/event_bank/events.csv")
     peaks = pd.read_csv(
         ROOT / "results/evt/highD/natural_segments.csv",

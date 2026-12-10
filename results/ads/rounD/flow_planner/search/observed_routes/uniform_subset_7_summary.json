@@ -46,7 +46,7 @@
   "physical_steps": 450000,
   "scope": {
     "method": "uniform_subset",
-    "protocol_sha256": "e136fcfdc20223f5ca61d920b8068ae5ecc33ad3d91ebc71362b7cc1eabb63e9",
+    "protocol_sha256": "230bff85c5be7dde89b7a4d986baa4ab424dc1989c821c0200c1dc6e4a0f149a",
     "repetition": 7
   }
 }

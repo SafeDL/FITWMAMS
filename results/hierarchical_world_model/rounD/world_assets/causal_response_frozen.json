@@ -1,18 +1,18 @@
 {
-  "base_world_sha256": "d175293554e674c40573feb04592055148626d03f7e21f3f33402538624ea670",
+  "base_world_sha256": "51b520d80ba23b0774dcd106c2b872c694315f5bf6c41001a9014dfeb76e85b6",
   "changed_test_arms": [
     "selective_handover",
     "selective_handover_no_error_bank"
   ],
   "hashes": {
     "hierarchical_world_model/rounD/causal_response_validation.py": "574c308c2a2560d43b9b09debd338d10648640b2058e901c2ba811b91b6ec23b",
-    "hierarchical_world_model/rounD/followup_interaction_regression.py": "b5f90f6f9b60a4f050e094d36c6797a3d7121ab9ed369a43b63000579d1434c6",
-    "hierarchical_world_model/rounD/interaction_support.py": "33bb9784f0f5dbca9d9f33159a0c23051a8951deaa322484709fca712525cea1",
-    "results/rounD/runs/traffic_world/world_evaluation/causal_response_val_protocol.json": "ede0b13ffe1c16c08c4269eae526c16fcfe06bcfadd0f3cde1bda1a18bf4173d",
-    "results/rounD/runs/traffic_world/world_evaluation/causal_response_val_summary.csv": "5cf2ba9c21e88686955461fc1f42fd9036cb3edc7eeb02f5011af7021aedc0fb",
-    "results/rounD/runs/traffic_world/world_evaluation/interaction_fixed/four_modes_controlled.csv": "a196ce33799330087cf38a47be88cf2b850b14266612c21962ed011483871872",
-    "results/rounD/runs/traffic_world/world_evaluation/interaction_fixed/four_modes_factual.csv": "fa71c4eb2efa667f85746b007a197055bf137b6d9955417c9b3305b7039ac99c",
-    "results/rounD/runs/traffic_world/world_evaluation/interaction_fixed/paired_interaction_audit.json": "9711c68145d9682a9d43effa511a70438e1160d191b9ea900b36219b459d6e7d"
+    "hierarchical_world_model/rounD/followup_interaction_regression.py": "ba7e32aea939c49b05ba317bcc942271a8b18dec78fbc4360688de103ebeea74",
+    "hierarchical_world_model/rounD/interaction_support.py": "b65ed7716e6eed0384b59f81490c5baed6a804a7003747ca0fbde722d3c476e1",
+    "results/hierarchical_world_model/rounD/world_evaluation/causal_response_val_protocol.json": "2ded16acb3ae82960afea4108c1044968e8e34589fdccf500e9984fefd02e8ba",
+    "results/hierarchical_world_model/rounD/world_evaluation/causal_response_val_summary.csv": "5cf2ba9c21e88686955461fc1f42fd9036cb3edc7eeb02f5011af7021aedc0fb",
+    "results/hierarchical_world_model/rounD/world_evaluation/causal_response_fixed/control_inputs/four_modes_controlled.csv": "a196ce33799330087cf38a47be88cf2b850b14266612c21962ed011483871872",
+    "results/hierarchical_world_model/rounD/world_evaluation/causal_response_fixed/control_inputs/four_modes_factual.csv": "fa71c4eb2efa667f85746b007a197055bf137b6d9955417c9b3305b7039ac99c",
+    "results/hierarchical_world_model/rounD/world_evaluation/causal_response_fixed/control_inputs/paired_interaction_audit.json": "a2dc01fcf2bfde5f6abd4590f817beb7e1af457076e778bf19bc227fced910af"
   },
   "seed": 20260926,
   "selection_from_val": "all_roles_actor_effect",

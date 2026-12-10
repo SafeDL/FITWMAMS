@@ -17,8 +17,8 @@ from ads.common.new_ads_admission import world_assets
 from ads.common.new_ads_cases import freeze
 from ads.flow_planner.rounD.gate_a_adapters import TRACKER_CONFIG
 from ads.vector_planner.inD import data, model, recovery
-from normalizing_flow.src.curved_conditions import Observations
-from process_dataset.src.recording_split import SEED, sha256
+from normalizing_flow.exid_ind.curved_conditions import Observations
+from process_dataset.shared.recording_split import SEED, sha256
 from tools.artifact_paths import PROJECT_ROOT, recorded_protocol
 
 OUT = data.RUN / "base_adaptation"
@@ -52,7 +52,7 @@ def register(obs, params):
         Path(__file__), Path(model.__file__), Path(recovery.__file__), Path(data.__file__),
         Path(model.native_observation.__code__.co_filename),
         Path(recovery.flow_commands.__code__.co_filename),
-        PROJECT_ROOT / "process_dataset/src/lanelet_graph.py", TRACKER_CONFIG,
+        PROJECT_ROOT / "process_dataset/exid_ind/lanelet_graph.py", TRACKER_CONFIG,
     )
     dest = ADMISSION_DIR / "preregistration.json"
     protocol = dict(

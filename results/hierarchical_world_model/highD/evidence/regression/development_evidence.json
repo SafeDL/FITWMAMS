@@ -210,7 +210,7 @@
           "ARRAY_KEYS",
           "SLOTS"
         ],
-        "hierarchical_world_model/scripts/evaluate_bridge_interventions.py": [
+        "hierarchical_world_model/highD/evaluate_bridge_interventions.py": [
           "controls_for_case"
         ]
       },

@@ -13,7 +13,7 @@
       false
     ]
   },
-  "control_sha256": "3d455150e080603e02584c2bdce43ce017eb62676a3c6c39a4a8659d831a529f",
+  "control_sha256": "fc8e31da7207c01dc766b9d353fedc7b2fecb547b99c9c163a6b915adce39442",
   "rationale": "Reduce residual perturbations around the nominal soft knots. Supported variants may keep the PCHIP trajectory if map-only actor tracking is infeasible under the learned correction.",
   "recordings": [
     2,

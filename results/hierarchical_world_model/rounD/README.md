@@ -39,4 +39,4 @@ FITWMAMS_ROUND_RUN=traffic_world python -m hierarchical_world_model.rounD.qualif
 
 Neuweiler 环岛基线使用 MIT 许可的官方 Flow Planner 权重、静态 Lanelet2 适配和原生 nuPlan LQR。规划器输出在 25 Hz HighwayEnv 执行。开发诊断覆盖 256 长尾、256 常规与 2,338 个录像窗口。综合违规分别为 92、73、434 例，碰撞为 84、64、390 例，越界为 8、9、44 例。开发诊断与最终独立评价有各自的场景、统计和协议。[部署收据](gate_a/deployment.json) · [基线计数](gate_a/baseline_summary.csv) · [基线逐例](gate_a/flow_full_native_lqr_outcomes.csv) · [录像和生成窗面板](gate_a/panel.json) · [独立评价](../../ads/rounD/flow_planner/independent/README.md)
 
-官方模型配置、权重身份及高D与原生 nuPlan 的输入兼容性均有独立收据。[Flow Planner 运行协议](gate_a/flow_backup_protocol.json) · [highD 输入核对](gate_a/flow_backup_highd_compatibility.json) · [原生 nuPlan 输入核对](gate_a/flow_backup_nuplan_compatibility.json)
+官方模型配置、权重身份与准入核对汇总于 [gate_a/deployment.json](gate_a/deployment.json)。

@@ -14,9 +14,9 @@ from ads.carl.lanelet import CaRLLanelet
 from ads.common.new_ads_admission import advance, assess, start_case, world_assets
 from ads.common.new_ads_cases import freeze
 from ads.common.randomness import PolicyRandomContext
-from normalizing_flow.src.curved_conditions import Observations
-from process_dataset.src.geometry import corners
-from process_dataset.src.recording_split import SEED, sha256
+from normalizing_flow.exid_ind.curved_conditions import Observations
+from process_dataset.shared.geometry import corners
+from process_dataset.shared.recording_split import SEED, sha256
 from tools.artifact_paths import PROJECT_ROOT, resolve_artifact_path
 from tools.dataset_paths import ads_directory
 

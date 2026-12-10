@@ -13,7 +13,7 @@
 | ADS 测试与修复 | 四域失效发现、执行对齐策略修复与独立配对评价 | [ads](ads/README.md) |
 | 共享工具 | 路径解析、EVT 标定、上游核验与科研绘图样式／QA | [tools](tools/README.md) |
 
-相关文档与资产索引：[方法总览](doc/algorithm_design.md) · [编码与绘图规范](doc/style.md) · [实验结果](results/README.md) · [图件与回放](figures/README.md) · [自然驾驶数据](natural_dataset/README.md) · [外部研究资料](external_resources/README.md)
+相关文档与资产索引：[编码与绘图规范](doc/style.md) · [实验结果](results/README.md) · [图件与回放](figures/README.md) · [自然驾驶数据](natural_dataset/README.md) · [外部研究资料](external_resources/README.md)
 
 ## 运行环境与核验
 

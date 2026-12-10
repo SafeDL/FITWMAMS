@@ -62,7 +62,7 @@ def comparison():
         save_once(path, dict(schema='carl_three_source_equal_cost_search', master_seed=SEED,
                             settings_sha256=file_hash(SETTINGS), world=assets,
                             policies={'carl':file_hash(OFFICIAL)},
-                            search_sources=snapshot_sources(directory/'search'), jobs=jobs,
+                            search_sources=snapshot_sources(), jobs=jobs,
                             comparison_rule='Same frozen complete-cost cutoff and hard caps within each pair; all costs retained.'))
     for job in read(path)['jobs']:
         (directory/job['name']).mkdir(parents=True, exist_ok=True)

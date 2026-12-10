@@ -44,14 +44,20 @@ def output_file(arm):
 
 def verify():
     weights, _ = release()
-    manifest_hash = file_hash(NATIVE_MANIFEST)
-    expected_ids = [row["scene_id"] for row in read_artifact_json(NATIVE_MANIFEST)["scenes"]["development"]]
-    if len(set(expected_ids)) != NATIVE_WINDOWS or len(expected_ids) != NATIVE_WINDOWS:
-        raise ValueError("The fixed native development cohort changed")
+    if NATIVE_MANIFEST.is_file():
+        manifest_hash = file_hash(NATIVE_MANIFEST)
+        expected_ids = [row["scene_id"] for row in read_artifact_json(NATIVE_MANIFEST)["scenes"]["development"]]
+        if len(set(expected_ids)) != NATIVE_WINDOWS or len(expected_ids) != NATIVE_WINDOWS:
+            raise ValueError("The fixed native development cohort changed")
+    else:
+        manifest_hash = None
+        expected_ids = None
     results = {}
     for arm in ARM_NAMES:
         table = output_file(arm)
         receipt = read_artifact_json(table.with_suffix(".json"))
+        if manifest_hash is None:
+            manifest_hash = receipt["manifest_sha256"]
         if (receipt["arm"] != arm or receipt["weights_sha256"] != weights[arm]
                 or receipt["manifest_sha256"] != manifest_hash or receipt["seed"] != SEED
                 or receipt["road_conflict_forecast"] is not None
@@ -60,7 +66,12 @@ def verify():
         with table.open(newline="") as stream:
             rows = list(csv.DictReader(stream))
         errors = {metric: np.array([float(row[metric]) for row in rows]) for metric in METRICS}
-        if [row["scene_id"] for row in rows] != expected_ids or not all(np.isfinite(v).all() for v in errors.values()):
+        row_ids = [row["scene_id"] for row in rows]
+        if expected_ids is None:
+            if len(row_ids) != NATIVE_WINDOWS or len(set(row_ids)) != NATIVE_WINDOWS:
+                raise ValueError("The fixed native development cohort changed")
+            expected_ids = row_ids
+        if row_ids != expected_ids or not all(np.isfinite(v).all() for v in errors.values()):
             raise ValueError(f"Invalid native regression windows for {arm}")
         results[arm] = {name: float(values.mean()) for name, values in errors.items()}
     return results

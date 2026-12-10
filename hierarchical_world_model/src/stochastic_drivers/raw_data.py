@@ -12,9 +12,9 @@ import pandas as pd
 import torch
 from scipy.ndimage import uniform_filter1d
 
-from process_dataset.src.io_utils import load_config, resolve_data_path
-from process_dataset.src.lane_utils import parse_lane_markings
-from process_dataset.src.preprocess import prepare_recording
+from process_dataset.shared.io_utils import load_config, resolve_data_path
+from process_dataset.highD.lane_utils import parse_lane_markings
+from process_dataset.highD.preprocess import prepare_recording
 
 from ..npc_experiments.lateral import (
     EVENT_FIELDS,

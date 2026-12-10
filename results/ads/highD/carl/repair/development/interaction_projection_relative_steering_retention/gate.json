@@ -18,8 +18,8 @@
     "tail_offroad_reduced": true
   },
   "comparison": {
-    "path": "/home/hp/FITWMAMS/results/ads/carl_repair/three_source/development/interaction_projection_relative_steering_retention/comparison.json",
-    "sha256": "e6593cb4d4a5d6a8b1150ec55a0de0c26ccd7aa1e05f855f737249a7047dacc9"
+    "path": "/home/hp/FITWMAMS/results/ads/highD/carl/repair/development/interaction_projection_relative_steering_retention/comparison.json",
+    "sha256": "da449a757bfd940225378669a6f0bba541e1bb72d805b40c69e1bd2a1bda0809"
   },
   "fixed_anchors": {
     "carl_adaptive_expanded_tail": {
@@ -153,21 +153,21 @@
   },
   "models": {
     "carl_adaptive_expanded_tail": {
-      "path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/carl_repair/three_source/training/final/interaction_projection_relative_steering_retention/carl_adaptive_expanded_tail/deployment.json",
-      "sha256": "077fc0be92d2af6c91b5be891b13941086e796a56b10fc298f55dc769905f5c7"
+      "path": "/home/hp/FITWMAMS/results/ads/highD/carl/repair/execution/training/final/interaction_projection_relative_steering_retention/carl_adaptive_expanded_tail/deployment.json",
+      "sha256": "b6a8ccdf463d84d66bf07ee446a073f03cd27ad02247dbd45e33a9c1091c0752"
     }
   },
   "new_final_policy_queries": 0,
   "passed": true,
   "preceding_development": {
-    "path": "/home/hp/FITWMAMS/results/ads/carl_repair/three_source/development/interaction_projection_road_edge_retention/gate.json",
-    "sha256": "ccaee1073eaa664f1478c0a9af28f9cc0f0ef45e04555b99979a3e64bf912a1d"
+    "path": "/home/hp/FITWMAMS/results/ads/highD/carl/repair/development/interaction_projection_road_edge_retention/gate.json",
+    "sha256": "0838fbb4b46b679a9f856ea2a345ca9eed4b6b75eab39aabce2b6484d8559cbf"
   },
   "rationale": "Strengthen magnitude-relative retention on successful official steering under the road-edge recipe.",
   "regressions": {
     "candidate": {
-      "path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/carl_repair/three_source/training/final/interaction_projection_relative_steering_retention/carl_adaptive_expanded_tail/deployment.json",
-      "sha256": "077fc0be92d2af6c91b5be891b13941086e796a56b10fc298f55dc769905f5c7"
+      "path": "/home/hp/FITWMAMS/results/ads/highD/carl/repair/execution/training/final/interaction_projection_relative_steering_retention/carl_adaptive_expanded_tail/deployment.json",
+      "sha256": "b6a8ccdf463d84d66bf07ee446a073f03cd27ad02247dbd45e33a9c1091c0752"
     },
     "examples": [],
     "new_reached_following_braking_regressions": 0,

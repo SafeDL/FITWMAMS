@@ -14,7 +14,7 @@ import torch
 from ads.common.instances import file_hash
 from ads.common.reporting import write_json
 from diffusion.rounD.reference import SAMPLES, STEPS, References
-from diffusion.src.masked_residual import MaskedResidualDiffusion
+from diffusion.shared.masked_residual import MaskedResidualDiffusion
 from hierarchical_world_model.rounD.qualification import qualify
 from hierarchical_world_model.rounD.reference_feasibility import executable_reference
 from hierarchical_world_model.rounD.world import Control

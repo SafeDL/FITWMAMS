@@ -6,8 +6,8 @@ import torch
 
 from ads.common.curved_execution_loss import advance, flow_commands
 from ads.vector_planner.inD.model import at_route_station
-from hierarchical_world_model.src.curved_world import DT, tangent
-from process_dataset.src.geometry import corners, wrap
+from hierarchical_world_model.exid_ind.curved_world import DT, tangent
+from process_dataset.shared.geometry import corners, wrap
 
 
 PROPOSALS = 16
@@ -33,7 +33,6 @@ def proposals(world, rng):
     # Small displacements and yaw perturbations near standstill avoid stationary rotations.
     lateral, yaw, dv = (rng.uniform(-1., 1., (3, PROPOSALS)).T *
                         [min(LIMITS[0], .12 + .17 * speed), min(LIMITS[1], .03 + .055 * speed), LIMITS[2]]).T
-    travel = tangent(state[2] - angle)
     position = lateral[:, None] * tangent(state[2] - angle + np.pi / 2)
     initial_speed = np.maximum(0., speed + dv)
     slip = np.arctan(.5 * np.tan(steering))

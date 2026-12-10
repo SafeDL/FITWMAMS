@@ -96,11 +96,10 @@ def policies():
 def source_files():
     directories = (
         "ads/carl", "ads/common", "hierarchical_world_model/src",
-        "normalizing_flow/src", "diffusion/src", "process_dataset/src", "HighwayEnv/highway_env",
+        "normalizing_flow/highD", "normalizing_flow/shared", "diffusion/highD", "diffusion/shared", "process_dataset/highD", "process_dataset/shared", "HighwayEnv/highway_env",
     )
     paths = {p for directory in directories for p in (REPO_ROOT / directory).rglob("*.py")}
     paths.update(REPO_ROOT / p for p in (
-        "ads/diffusion_planner/constraints.py", "ads/diffusion_planner/sampling.py",
         "ads/diffusion_planner/repair_reached_action_diagnostics.py",
         "ads/diffusion_planner/repair_cohorts.py", "ads/diffusion_planner/repair_paper_evidence.py",
         "ads/diffusion_planner/capability_materials.py",

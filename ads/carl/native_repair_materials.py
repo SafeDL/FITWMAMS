@@ -17,11 +17,11 @@ from ads.common.new_ads_adaptation_data import local_poses
 from ads.common.new_ads_admission import RUNS, make_adapter, world_assets
 from ads.common.new_ads_cases import freeze, observed_constraint
 from ads.common.randomness import PolicyRandomContext
-from hierarchical_world_model.src.curved_qualification import restore_scene
-from hierarchical_world_model.src.curved_world import tangent
-from normalizing_flow.src.curved_conditions import Observations, domain_run
-from process_dataset.src.geometry import corners
-from process_dataset.src.recording_split import SEED, sha256
+from hierarchical_world_model.exid_ind.curved_qualification import restore_scene
+from hierarchical_world_model.exid_ind.curved_world import tangent
+from normalizing_flow.exid_ind.curved_conditions import Observations, domain_run
+from process_dataset.shared.geometry import corners
+from process_dataset.shared.recording_split import SEED, sha256
 from tools.dataset_paths import MAPPED_EXIT_WORLD
 
 

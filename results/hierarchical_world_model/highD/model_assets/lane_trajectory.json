@@ -14495,7 +14495,7 @@
   },
   "method": "shared-highD learned lane path + Frenet curvature-feedforward tracking",
   "sampling": "resample joint Train duration/shape residuals using a persistent maneuver draw",
-  "source": "/home/hp/FITWMAMS/results/highd_shared_training_data/driver_behavior/coverage.json",
+  "source": "/home/hp/FITWMAMS/natural_dataset/highD/prepared/driver_behavior/coverage.json",
   "test_used_for_parameter_selection": false,
   "tracking": {
     "acceleration_limit_mps2": 1.0,

@@ -1,6 +1,6 @@
 {
   "generated_safety": {
-    "path": "figures/ads/rounD/flow_planner/generated_safety.png",
+    "path": "figures/ads/rounD/flow_planner/independent/generated_safety.png",
     "rendering": {
       "collisions": {
         "auditable": true,
@@ -48,7 +48,7 @@
     "sha256": "8e26382362d19d432abe14cdca2497f0692b3feb6acd3c7b1dc20afe9237ad72"
   },
   "progress": {
-    "path": "figures/ads/rounD/flow_planner/progress.png",
+    "path": "figures/ads/rounD/flow_planner/independent/progress.png",
     "rendering": {
       "collisions": {
         "auditable": true,
@@ -96,7 +96,7 @@
     "sha256": "5f86e02a62d4188a3ace4ab9a15d681c13223a7db0d62ef2bb05d2cd06871d63"
   },
   "recorded_safety": {
-    "path": "figures/ads/rounD/flow_planner/recorded_safety.png",
+    "path": "figures/ads/rounD/flow_planner/independent/recorded_safety.png",
     "rendering": {
       "collisions": {
         "auditable": true,

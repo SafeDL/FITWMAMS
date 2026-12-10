@@ -11877,7 +11877,7 @@
       "vehicles": 3
     },
     "scope": "First admission(s) per natural Test scene, one seed; no previous NPC takeover can have caused this prefix",
-    "source_report_sha256": "4c880deb5e18081dd91ba1ef1546c6975d8646d52f82f3116eed05491323296c",
+    "source_report_sha256": "581e26daac09cada66114c119ca52dc29d7a515a33f1ed8a9064c62e4545641c",
     "source_script_sha256": "4b139d0f931a2fbad12b08648bd9654c9e1a22a5eb784a4aba427e5ff683462a"
   },
   "prior_natural_summary": {

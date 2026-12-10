@@ -214,7 +214,7 @@ def distribution_evolution():
         fig,
         axes,
         "long_horizon_distribution_evolution",
-        "natural_traffic",
+        "supporting_diagnostics/long_horizon",
         "Distribution shape and temporal drift of autonomous traffic. (a,b) Speed and (d,e) time-headway densities during 0–30 s and 90–120 s. Each run pools its three 10 s count histograms and normalizes with underflow/overflow retained, then repeats and directions are averaged within recording. Finite-bin densities therefore need not integrate to one. Shading is a pointwise 95% interval from 2,000 recording-cluster bootstrap draws. Observed highD is counted once, not once per policy. (c,f) Late-minus-early change in matched-window natural-log JSD: run distances are first averaged within recording at each 10 s window, then the last/first three windows are averaged. Bars show recording-equal means. The source tables give the nine recording effects and 95% cluster intervals. This JSD estimator differs from the distance between the displayed pooled densities. Both policies have 288 completed 120 s runs; no warm-up is discarded. The paired drift is descriptive and is not an equivalence test or a proof of stationarity. Inspired by the distribution comparisons in Yan et al., IEEE T-ITS 2025, Fig. 7; all plotted data are this project's saved highD-conditioned runs.",
     )
 

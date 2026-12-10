@@ -23,22 +23,22 @@
     ],
     "directly_replayed_windows": 22,
     "frozen_recorded_table_sha256": {
-      "Natural-Keep-Only": "197407a25dbb9361552c94cddad53689d298b10e8e744823ed17f34399e46dc1",
-      "Official": "ac1cf94d6aa6ef1bca3a9dfcfcf32a70a980f664e616ebe4ea293a84b15dabcc",
-      "Tail-Repaired": "4547a5f3c05b78a9e26d4a197c409a3e699bc4de6b9067cb7205f16c16776ec7"
+      "Natural-Keep-Only": "1220ca5cc390d39ec25ed9fbbf733bea7a8934ba91ab5881960100836ecd72aa",
+      "Official": "4c015b1590357cd2faab7f4b0d4271c2605a8e7f0919f0182855439fdae29e56",
+      "Tail-Repaired": "66919d4f4fff012d264774c092196d8aac48203c733e595bf0430390661e4628"
     },
     "git_objects": {
-      "ads/rounD/enhancement_evaluate.py": {
+      "ads/flow_planner/rounD/enhancement_evaluate.py": {
         "blob": "afbfc9bd3318d1ab00e7cc1cf7d43fbebb5d3acf",
         "call_site": "run/recorded_v3: route B copies all three recorded tables",
         "sha256": "cef2b44fcb9add5432e0bb7b62e8bb11f71689b73fcd817c84998f526706b080"
       },
-      "ads/rounD/independent_evaluate.py": {
+      "ads/flow_planner/rounD/independent_evaluate.py": {
         "blob": "b3bd7b78eca93afa26afefbb74a61a3f019faf4e",
         "call_site": "run_batch passes loaded items to common.run_ads",
-        "sha256": "a528ae9a46b2cc3211b0a79b1780beb508ce3f6900bbda14ed052604f9c54bc4"
+        "sha256": "c91380efb5382676d8e329e380d81deddda91b5736c5e170177b02e2cb5d6074"
       },
-      "ads/rounD/phase_e_initial.py": {
+      "ads/flow_planner/rounD/phase_e_initial.py": {
         "blob": "a9b43148d8224ad6627b0de097aaa3ed00d0394f",
         "call_site": "run_ads passes make_world as factory without a history argument",
         "sha256": "476097af09527fb8a42976d69b359d4369553760194435ef7dc2be36d8d8cba9"
@@ -63,7 +63,7 @@
     "source_protocol_description": "Stage 3.4 fixed regression for the identical frozen weights (reused)"
   },
   "seed": 20260926,
-  "source_execution_sha256": "9b22f128994a03f4ca09c9af74fcb6408a8127f6bc6f9919192a638f5ebd308f",
+  "source_execution_sha256": "c9ec31077eb372048327178ca173a476b4627c7602bae5dd4afcb632e0661d9f",
   "verified_arm_rollouts": 218,
   "verified_fields": [
     "all_agents_state",

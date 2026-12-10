@@ -11,7 +11,7 @@
     "gate_a_recoveries.csv": "ccdd06892f81a69feb6aa83b10ccf8f95ccd7c4710dca52149c42f05b8a656c9",
     "gate_a_recoveries_by_family.csv": "87e82cc37f864d415a4bdd98af87fabf5afdcfdd7f748f38b1090ab7e1bd1adc"
   },
-  "protocol_sha256": "4d5001cdba5a88b80e77f65c79ee825699934f93ea27dc11285f57b55f9f3fa8",
+  "protocol_sha256": "156d2a2e834028c391e7ba39d9aad8fbfe460fcfdf8e1e79cef5baadf08d30a6",
   "status": "pass",
   "tail_front_or_side_solved": 27,
   "tail_paired_reached_pvalue": 3.490541189421492e-11,

@@ -1,7 +1,6 @@
 """Audit existing highD populations, partitions and fitted statistics without training."""
 
 import json
-import sys
 from pathlib import Path
 
 import numpy as np
@@ -9,15 +8,13 @@ import pandas as pd
 import torch
 import yaml
 
-ROOT = Path(__file__).resolve().parents[2]
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
-
-from diffusion.src.data import fit_constraint_statistics, load_data_bundle, split_rows
+from diffusion.highD.data import fit_constraint_statistics, load_data_bundle, split_rows
 from hierarchical_world_model.src.core.utils import file_sha256
 from hierarchical_world_model.src.stochastic_drivers.raw_data import recording_splits
-from normalizing_flow.src.data import evt_tail_indices, load_scenario_dataset
-from normalizing_flow.src.train import _fold_coordinates, _mask_log_prob
+from normalizing_flow.highD.data import evt_tail_indices, load_scenario_dataset
+from normalizing_flow.highD.train import _fold_coordinates, _mask_log_prob
+
+ROOT = Path(__file__).resolve().parents[2]
 
 DATA = ROOT / "natural_dataset/highD/prepared"
 OUTPUT = DATA / "data_usage_audit.json"
@@ -154,7 +151,7 @@ def audit():
         }
         sources.append(checkpoint)
 
-    config_path = ROOT / "diffusion/config.yaml"
+    config_path = ROOT / "diffusion/highD/config.yaml"
     config = yaml.safe_load(config_path.read_text())
     bundle = load_data_bundle(config, config_path.parent)
     check(

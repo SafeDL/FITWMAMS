@@ -1,15 +1,22 @@
 """Plot the rounD risk ranking, calibration and slot representation audit."""
 
-import json
-
 import numpy as np
 import pandas as pd
 
+from process_dataset.comparison.plot_cross_topology_evt_calibration import (
+    plot_exceedance_rates,
+)
 from process_dataset.rounD.risk_comparison import METHODS, OUTPUT, SOURCE
-from process_dataset.src.plot_cross_topology_evt_calibration import plot_exceedance_rates
 from tools.figure_paths import save_research_figure
 from tools.figure_qa import audit_manuscript_render, require_panel_alignment
-from tools.plot_style import GENERATED_COLOR, REAL_COLOR, REFERENCE_COLOR, get_pyplot, style_axes
+from tools.plot_style import (
+    GENERATED_COLOR,
+    REAL_COLOR,
+    IEEE_DOUBLE_WIDTH,
+    REFERENCE_COLOR,
+    manuscript_pyplot,
+    style_axes,
+)
 
 LABELS = ("Random", "TTC", "Distance", "Peak", "Peak +\nexposure")
 
@@ -29,14 +36,11 @@ def plot_recall(ax, scores, maneuver, endpoint, label):
 
 
 def render():
-    plt = get_pyplot()
-    plt.rcParams.update({"font.family": "Times New Roman", "font.serif": ["Times New Roman"], "pdf.fonttype": 42,
-                        "font.size": 9, "axes.labelsize": 9, "xtick.labelsize": 8,
-                        "ytick.labelsize": 8, "legend.fontsize": 8})
+    plt = manuscript_pyplot()
     scores = pd.read_csv(OUTPUT / "risk_comparison.csv")
     calibration = pd.read_csv(SOURCE / "evt_test_calibration.csv").sort_values("target_rate")
     slots = pd.read_csv(OUTPUT / "slot_retention_by_maneuver_neighbor_density.csv")
-    fig, axes = plt.subplots(2, 2, figsize=(7.2, 5.65), layout="constrained")
+    fig, axes = plt.subplots(2, 2, figsize=(IEEE_DOUBLE_WIDTH, 4.9), layout="constrained")
     a, b, c, d = axes.ravel()
     plot_recall(a, scores, "entry", "oblique_close", "Oblique entry events captured (%)")
     plot_recall(b, scores, "all", "sustained_close", "Sustained close events captured (%)")
@@ -70,10 +74,9 @@ def render():
         ax.text(-.13, 1.025, label, transform=ax.transAxes, va="bottom", fontweight="bold", fontsize=10,
                 gid=f"panel-label-{label}")
     fig.canvas.draw()
-    alignment = require_panel_alignment(fig, axes=axes.ravel(), panel_ids=list("abcd"), strict=True)
-    rendering = audit_manuscript_render(fig, "source_risk_and_evt")
+    require_panel_alignment(fig, axes=axes.ravel(), panel_ids=list("abcd"), strict=True)
+    audit_manuscript_render(fig, "source_risk_and_evt")
     path = save_research_figure(fig, SOURCE / "source_risk_and_evt.png")
-    (OUTPUT / "figure_qa.json").write_text(json.dumps({"alignment": alignment, "rendering": rendering}, indent=2) + "\n")
     plt.close(fig)
     print(path)
 

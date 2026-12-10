@@ -444,7 +444,7 @@ def long_traffic():
         fig,
         a,
         "long_horizon_natural_traffic",
-        "natural_traffic",
+        "supporting_diagnostics/long_horizon",
         "Long-horizon autonomous traffic. (a) Recording-equal completed lane-change rates, separated into observable initiation and continuation at entry. (b) Mean change from the original policy to history initialization, paired within nine recordings. Source tables report recording-level values and 95% recording-cluster bootstrap intervals (2,000 resamples). (c,d) Mean speed and headway JSD in matched 10 s windows; shading uses the same cluster bootstrap. Both directions and 16 technical repeats are averaged within recording. Each policy has 288 runs of 120 s at 25 Hz. Bins and overflow mass are unchanged. Initiation remains below observed traffic, and speed drift does not improve. This evaluates the autonomous layer rather than continuous diffusion-reference regeneration.",
     )
 
@@ -780,7 +780,7 @@ def long_distributions():
         fig,
         a,
         "long_horizon_traffic_distributions",
-        "natural_traffic",
+        "supporting_diagnostics/long_horizon",
         "Whole-window natural-traffic distributions. Speed and time-headway histograms use all 288 complete 120 s Test runs per policy, the fixed original physical bins and retained underflow/overflow mass. Within each run, counts are normalized including overflow; technical repeats and both directions are averaged within each of nine recordings, then recordings receive equal weight. Curves are mean finite-bin densities and shading is the 95% recording-cluster bootstrap interval (2,000 resamples). Observed highD is counted once per source condition rather than doubled across policy versions. Finite bins span 0–65 m/s and 0–10 s; their integrals can be below one because overflow remains in the denominator. This whole-window density is distinct from the mean of run-level JSD or the matched 10 s JSD curve. It evaluates the current autonomous layer only.",
     )
 

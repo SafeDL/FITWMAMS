@@ -7,7 +7,7 @@ import torch
 from torch.nn import functional as F
 
 from ads.common.randomness import PolicyRandomContext
-from ads.diffusion_planner.sampling import BalancedSampler
+from ads.common.sampling import BalancedSampler
 
 TRACK_STEPS = 12
 YAW_SCALE = 0.08

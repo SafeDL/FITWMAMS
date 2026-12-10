@@ -3,7 +3,6 @@
 import gzip
 import json
 import os
-import shutil
 import time
 from dataclasses import asdict
 from pathlib import Path
@@ -13,38 +12,34 @@ import torch
 
 from ads.common.instances import file_hash
 from ads.common.reporting import write_json
-from ads.common.rss import audit as audit_rss
+from ads.search.rss import audit as audit_rss
 from ads.common.setup import REPO_ROOT
 from ads.search.paired_behavior import precontact_states
 
 RESULTS_ROOT = REPO_ROOT / "results/ads/highD/training_inputs"
 
 
-def snapshot_sources(output):
-    """Freeze the executable dependencies shared by search and material collection."""
+def snapshot_sources():
+    """Record the executable dependencies shared by search and material collection."""
     sources = {}
     for directory in (
         "ads",
         "hierarchical_world_model/src",
-        "normalizing_flow/src",
-        "diffusion/src",
-        "process_dataset/src",
+        "normalizing_flow/highD",
+        "normalizing_flow/shared",
+        "diffusion/highD",
+        "diffusion/shared",
+        "process_dataset/highD",
+        "process_dataset/shared",
         "HighwayEnv/highway_env",
     ):
         for path in sorted((REPO_ROOT / directory).rglob("*.py")):
             relative = path.relative_to(REPO_ROOT)
             if any(part in {"tests", "idm"} for part in relative.parts):
                 continue
-            target = output / "source_snapshot" / relative
-            target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(path, target)
             sources[str(relative)] = file_hash(path)
     helper = REPO_ROOT / "tools/artifact_paths.py"
-    relative = helper.relative_to(REPO_ROOT)
-    target = output / "source_snapshot" / relative
-    target.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copy2(helper, target)
-    sources[str(relative)] = file_hash(helper)
+    sources[str(helper.relative_to(REPO_ROOT))] = file_hash(helper)
     return sources
 
 

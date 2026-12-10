@@ -12,7 +12,7 @@ import numpy as np
 
 from ads.common.independent_power import choose_sample_size
 from ads.search.paired_statistics import binary_summary
-from process_dataset.src.recording_split import sha256
+from process_dataset.shared.recording_split import sha256
 
 ARMS = ("Official", "Natural-Keep-Only", "Pure-Weight Tail-Repaired")
 STRATA = ("tail", "natural")

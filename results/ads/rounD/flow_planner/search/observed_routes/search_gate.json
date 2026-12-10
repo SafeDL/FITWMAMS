@@ -1,14 +1,14 @@
 {
   "arm_receipts_sha256": {
-    "adaptive_basic_6_summary.json": "7836323bcb5375b1ccaa9baad38fc353d574c434f51b7f79be73fc0858efc378",
-    "adaptive_basic_7_summary.json": "56b9f41dd3e4492667bd95d559154581adde0d99fbe6fdbde71f645e3e81bc49",
-    "adaptive_basic_8_summary.json": "9e2ab9a50c235b1cde39a2ed1c1f975636a48e5f47269df2a0fbd3300d0f0b5b",
-    "equal_cost_adaptive_6_summary.json": "7ad50cb9b8e658fdea0751c595525efdc909b26f283618396c7667ca0f82caf9",
-    "equal_cost_adaptive_7_summary.json": "3c19725a1bc7400d64542a5dce611103f838f78acfef5bdf4e470ea5214e734e",
-    "equal_cost_adaptive_8_summary.json": "96f537f2d23b06fbc4e2626a4add8408d58bc1ad9b6b020488c4dd37c820796d",
-    "uniform_subset_6_summary.json": "adc266892de1fe1a1b1d9d6349394687ecd1ba3c61c4641145d59459cbe65fd4",
-    "uniform_subset_7_summary.json": "22bf967d9fff2344ab2a2594dd06b0027208f3a77e14c619f7e631f87017e36a",
-    "uniform_subset_8_summary.json": "66264fcb8b3f2b26715ea40629826e53642143a7227f88dde8217fc814dc8863"
+    "adaptive_basic_6_summary.json": "e1d3c6f0d73acb9f2262527615a50e3574c7b3bbaaca113826f68299bda3dc5d",
+    "adaptive_basic_7_summary.json": "a613842e84dc6318740b8636e9458e344e968e2340c9682144d6871a96b6bc0a",
+    "adaptive_basic_8_summary.json": "c79b011d40295e60dcae251d8ba7662d5afa73337b90d4feee0255b6639d64ea",
+    "equal_cost_adaptive_6_summary.json": "880eb7bc40533bcae025b6d5102e7fe257af7642939f9a0ad3283a152ed346a6",
+    "equal_cost_adaptive_7_summary.json": "5bf15710885efea5cd34f83ab2eb830bcea7762cd4d3a1c049c44589760db32c",
+    "equal_cost_adaptive_8_summary.json": "ab237ecb066df5da76d7e9cbacec6149e6eb9bffc0d364c980d1f7ee142d6195",
+    "uniform_subset_6_summary.json": "6602437c8efab3d1c646e3f944de73ea8c03cd4be79f55665080c528587863a3",
+    "uniform_subset_7_summary.json": "278e464605f57245e7798787cafeb1a560f4ac4fac39e9895dd585234b7f70b9",
+    "uniform_subset_8_summary.json": "25d98f638696bba87bc0c2e01089becdaaa7ffcc3b88cb0d02416c98ab0d19fc"
   },
   "collision_mean_differences": {
     "cover_0.25m": 47.0,
@@ -41,6 +41,6 @@
   "pooled_distinct_collision_roots": 102,
   "pooled_distinct_collision_witnesses": 868,
   "root_concentration_max": 0.10034602076124567,
-  "search_protocol_sha256": "e136fcfdc20223f5ca61d920b8068ae5ecc33ad3d91ebc71362b7cc1eabb63e9",
+  "search_protocol_sha256": "230bff85c5be7dde89b7a4d986baa4ab424dc1989c821c0200c1dc6e4a0f149a",
   "status": "pass"
 }

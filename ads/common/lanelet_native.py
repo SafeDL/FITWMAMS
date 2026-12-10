@@ -10,9 +10,9 @@ import shapely
 from shapely.geometry import LineString, Point
 
 from ads.common.nuplan.features import rear_offset
-from hierarchical_world_model.src.curved_world import DT, tangent
-from process_dataset.src.geometry import read_lanelet2, wrap
-from process_dataset.src.lanelet_graph import lane_geometry, tags
+from hierarchical_world_model.exid_ind.curved_world import DT, tangent
+from process_dataset.shared.geometry import read_lanelet2, wrap
+from process_dataset.exid_ind.lanelet_graph import lane_geometry, tags
 from tools.artifact_paths import PROJECT_ROOT
 
 

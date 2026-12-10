@@ -1,9 +1,9 @@
 {
-  "config_path": "/home/hp/FITWMAMS/process_highD/config.yaml",
-  "raw_dir": "/home/hp/FITWMAMS/highD_dataset/Matlab/data",
+  "config_path": "/home/hp/FITWMAMS/process_dataset/highD/config.yaml",
+  "raw_dir": "/home/hp/FITWMAMS/natural_dataset/highD/data",
   "output_dir": "/home/hp/FITWMAMS/results/evt",
-  "segment_csv": "/home/hp/FITWMAMS/results/evt/natural_segments.csv",
-  "risk_trace_npz": "/home/hp/FITWMAMS/results/evt/natural_risk_traces.npz",
+  "segment_csv": "/home/hp/FITWMAMS/results/evt/highD/natural_segments.csv",
+  "risk_trace_npz": "/home/hp/FITWMAMS/results/evt/highD/natural_risk_traces.npz",
   "recording_ids": [
     1,
     2,

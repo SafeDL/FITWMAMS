@@ -12,8 +12,8 @@ from highway_env.road.road import RoadNetwork
 from highway_env.vehicle.kinematics import Vehicle
 from process_dataset.rounD.config import HISTORY, N
 from process_dataset.rounD.road import Route
-from process_dataset.src.geometry import wrap
-from process_dataset.src.safety_envelope_risk import oriented_box_gap
+from process_dataset.shared.geometry import wrap
+from process_dataset.shared.safety_envelope_risk import oriented_box_gap
 
 DT = .04
 FORECAST = np.arange(0, 1.501, .2)

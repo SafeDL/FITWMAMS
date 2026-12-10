@@ -7,11 +7,11 @@
     "900": "9eece9f06194f0621bb3e0f98d3c259c857874f6ff153dd8d9879d4eddf2aeec",
     "1200": "16c5f47aa1b9aa520ff911b1456b4a055ec89c5785581f9ba006f45d3325432a"
   },
-  "recipe_sha256": "f006f605b00f042f1a8bdd4a5b67f7436b2b5e2a20ac1aea94815c83de8e4203",
+  "recipe_sha256": "98934704dc2ce8a12c4ecc0dafaf0bae57ba72b6262229e2cef65c656bfd343d",
   "examples_sha256": "de47e4865b943a232978e870d7644cc7a6ddd042dc9c57be037226a707da4ee8",
   "loss_sha256": "7619c8f444f8b9974f3c6a106d7b5bfbdb9de1fd3dee392b995e895e08e03ed0",
   "train_windows": 5600,
   "training_examples": 13440,
-  "frozen_base_path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/exiD/carl_highway_repair/base_adaptation/base.pth",
+  "frozen_base_path": "/home/hp/FITWMAMS/results/ads/exiD/carl/base_adaptation/base.pth",
   "frozen_base_sha256": "16c5f47aa1b9aa520ff911b1456b4a055ec89c5785581f9ba006f45d3325432a"
 }

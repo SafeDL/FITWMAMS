@@ -42,8 +42,8 @@
       "higher_y"
     ],
     "lateral_coordinates": "world-model convention: direction1 y,vy,ay unchanged; direction2 mirrored; sides in increasing canonical y",
-    "preprocessing_config": "/home/hp/FITWMAMS/process_highD/config.yaml",
-    "source": "/home/hp/FITWMAMS/highD_dataset/Matlab/data",
+    "preprocessing_config": "/home/hp/FITWMAMS/process_dataset/highD/config.yaml",
+    "source": "/home/hp/FITWMAMS/natural_dataset/highD/data",
     "split_recordings": {
       "test": [
         4,
@@ -124,302 +124,302 @@
   "data_files": [
     {
       "mtime_ns": 1791787383524219699,
-      "path": "/home/hp/FITWMAMS/results/highd_shared_training_data/driver_behavior/recordings/01.npz",
+      "path": "/home/hp/FITWMAMS/natural_dataset/highD/prepared/driver_behavior/recordings/01.npz",
       "size_bytes": 3806014
     },
     {
       "mtime_ns": 1791787204832912491,
-      "path": "/home/hp/FITWMAMS/results/highd_shared_training_data/driver_behavior/recordings/02.npz",
+      "path": "/home/hp/FITWMAMS/natural_dataset/highD/prepared/driver_behavior/recordings/02.npz",
       "size_bytes": 3946188
     },
     {
       "mtime_ns": 1791787382854211062,
-      "path": "/home/hp/FITWMAMS/results/highd_shared_training_data/driver_behavior/recordings/03.npz",
+      "path": "/home/hp/FITWMAMS/natural_dataset/highD/prepared/driver_behavior/recordings/03.npz",
       "size_bytes": 3057936
     },
     {
       "mtime_ns": 1791787418966676428,
-      "path": "/home/hp/FITWMAMS/results/highd_shared_training_data/driver_behavior/recordings/04.npz",
+      "path": "/home/hp/FITWMAMS/natural_dataset/highD/prepared/driver_behavior/recordings/04.npz",
       "size_bytes": 3866834
     },
     {
       "mtime_ns": 1791787206225930511,
-      "path": "/home/hp/FITWMAMS/results/highd_shared_training_data/driver_behavior/recordings/05.npz",
+      "path": "/home/hp/FITWMAMS/natural_dataset/highD/prepared/driver_behavior/recordings/05.npz",
       "size_bytes": 3928839
     },
     {
       "mtime_ns": 1791787207604948349,
-      "path": "/home/hp/FITWMAMS/results/highd_shared_training_data/driver_behavior/recordings/06.npz",
+      "path": "/home/hp/FITWMAMS/natural_dataset/highD/prepared/driver_behavior/recordings/06.npz",
       "size_bytes": 4441647
     },
     {
       "mtime_ns": 1791787202119877395,
-      "path": "/home/hp/FITWMAMS/results/highd_shared_training_data/driver_behavior/recordings/07.npz",
+      "path": "/home/hp/FITWMAMS/natural_dataset/highD/prepared/driver_behavior/recordings/07.npz",
       "size_bytes": 2576325
     },
     {
       "mtime_ns": 1791787423978740996,
-      "path": "/home/hp/FITWMAMS/results/highd_shared_training_data/driver_behavior/recordings/08.npz",
+      "path": "/home/hp/FITWMAMS/natural_dataset/highD/prepared/driver_behavior/recordings/08.npz",
       "size_bytes": 4728837
     },
     {
       "mtime_ns": 1791787214039031568,
-      "path": "/home/hp/FITWMAMS/results/highd_shared_training_data/driver_behavior/recordings/09.npz",
+      "path": "/home/hp/FITWMAMS/natural_dataset/highD/prepared/driver_behavior/recordings/09.npz",
       "size_bytes": 4129584
     },
     {
       "mtime_ns": 1791787426286770727,
-      "path": "/home/hp/FITWMAMS/results/highd_shared_training_data/driver_behavior/recordings/10.npz",
+      "path": "/home/hp/FITWMAMS/natural_dataset/highD/prepared/driver_behavior/recordings/10.npz",
       "size_bytes": 2617776
     },
     {
       "mtime_ns": 1791787436815906347,
-      "path": "/home/hp/FITWMAMS/results/highd_shared_training_data/driver_behavior/recordings/11.npz",
+      "path": "/home/hp/FITWMAMS/natural_dataset/highD/prepared/driver_behavior/recordings/11.npz",
       "size_bytes": 7601411
     },
     {
       "mtime_ns": 1791787232868275036,
-      "path": "/home/hp/FITWMAMS/results/highd_shared_training_data/driver_behavior/recordings/12.npz",
+      "path": "/home/hp/FITWMAMS/natural_dataset/highD/prepared/driver_behavior/recordings/12.npz",
       "size_bytes": 15382900
     },
     {
       "mtime_ns": 1791787234442295384,
-      "path": "/home/hp/FITWMAMS/results/highd_shared_training_data/driver_behavior/recordings/13.npz",
+      "path": "/home/hp/FITWMAMS/natural_dataset/highD/prepared/driver_behavior/recordings/13.npz",
       "size_bytes": 13786181
     },
     {
       "mtime_ns": 1791787233236279793,
-      "path": "/home/hp/FITWMAMS/results/highd_shared_training_data/driver_behavior/recordings/14.npz",
+      "path": "/home/hp/FITWMAMS/natural_dataset/highD/prepared/driver_behavior/recordings/14.npz",
       "size_bytes": 12618375
     },
     {
       "mtime_ns": 1791787220612116571,
-      "path": "/home/hp/FITWMAMS/results/highd_shared_training_data/driver_behavior/recordings/15.npz",
+      "path": "/home/hp/FITWMAMS/natural_dataset/highD/prepared/driver_behavior/recordings/15.npz",
       "size_bytes": 3592492
     },
     {
       "mtime_ns": 1791787229158227072,
-      "path": "/home/hp/FITWMAMS/results/highd_shared_training_data/driver_behavior/recordings/16.npz",
+      "path": "/home/hp/FITWMAMS/natural_dataset/highD/prepared/driver_behavior/recordings/16.npz",
       "size_bytes": 3703195
     },
     {
       "mtime_ns": 1791787431321835583,
-      "path": "/home/hp/FITWMAMS/results/highd_shared_training_data/driver_behavior/recordings/17.npz",
+      "path": "/home/hp/FITWMAMS/natural_dataset/highD/prepared/driver_behavior/recordings/17.npz",
       "size_bytes": 3547408
     },
     {
       "mtime_ns": 1791787234055290381,
-      "path": "/home/hp/FITWMAMS/results/highd_shared_training_data/driver_behavior/recordings/18.npz",
+      "path": "/home/hp/FITWMAMS/natural_dataset/highD/prepared/driver_behavior/recordings/18.npz",
       "size_bytes": 2048397
     },
     {
       "mtime_ns": 1791787240454373098,
-      "path": "/home/hp/FITWMAMS/results/highd_shared_training_data/driver_behavior/recordings/19.npz",
+      "path": "/home/hp/FITWMAMS/natural_dataset/highD/prepared/driver_behavior/recordings/19.npz",
       "size_bytes": 3452162
     },
     {
       "mtime_ns": 1791787385781248792,
-      "path": "/home/hp/FITWMAMS/results/highd_shared_training_data/driver_behavior/recordings/20.npz",
+      "path": "/home/hp/FITWMAMS/natural_dataset/highD/prepared/driver_behavior/recordings/20.npz",
       "size_bytes": 4529331
     },
     {
       "mtime_ns": 1791787432838855123,
-      "path": "/home/hp/FITWMAMS/results/highd_shared_training_data/driver_behavior/recordings/21.npz",
+      "path": "/home/hp/FITWMAMS/natural_dataset/highD/prepared/driver_behavior/recordings/21.npz",
       "size_bytes": 3801003
     },
     {
       "mtime_ns": 1791787431029831822,
-      "path": "/home/hp/FITWMAMS/results/highd_shared_training_data/driver_behavior/recordings/22.npz",
+      "path": "/home/hp/FITWMAMS/natural_dataset/highD/prepared/driver_behavior/recordings/22.npz",
       "size_bytes": 2769695
     },
     {
       "mtime_ns": 1791787243562413269,
-      "path": "/home/hp/FITWMAMS/results/highd_shared_training_data/driver_behavior/recordings/23.npz",
+      "path": "/home/hp/FITWMAMS/natural_dataset/highD/prepared/driver_behavior/recordings/23.npz",
       "size_bytes": 5409499
     },
     {
       "mtime_ns": 1791787244039419434,
-      "path": "/home/hp/FITWMAMS/results/highd_shared_training_data/driver_behavior/recordings/24.npz",
+      "path": "/home/hp/FITWMAMS/natural_dataset/highD/prepared/driver_behavior/recordings/24.npz",
       "size_bytes": 5028945
     },
     {
       "mtime_ns": 1791787270683763699,
-      "path": "/home/hp/FITWMAMS/results/highd_shared_training_data/driver_behavior/recordings/25.npz",
+      "path": "/home/hp/FITWMAMS/natural_dataset/highD/prepared/driver_behavior/recordings/25.npz",
       "size_bytes": 25967884
     },
     {
       "mtime_ns": 1791787273680802411,
-      "path": "/home/hp/FITWMAMS/results/highd_shared_training_data/driver_behavior/recordings/26.npz",
+      "path": "/home/hp/FITWMAMS/natural_dataset/highD/prepared/driver_behavior/recordings/26.npz",
       "size_bytes": 21469131
     },
     {
       "mtime_ns": 1791787408361539792,
-      "path": "/home/hp/FITWMAMS/results/highd_shared_training_data/driver_behavior/recordings/27.npz",
+      "path": "/home/hp/FITWMAMS/natural_dataset/highD/prepared/driver_behavior/recordings/27.npz",
       "size_bytes": 11873334
     },
     {
       "mtime_ns": 1791787266263706602,
-      "path": "/home/hp/FITWMAMS/results/highd_shared_training_data/driver_behavior/recordings/28.npz",
+      "path": "/home/hp/FITWMAMS/natural_dataset/highD/prepared/driver_behavior/recordings/28.npz",
       "size_bytes": 9501395
     },
     {
       "mtime_ns": 1791787263939676578,
-      "path": "/home/hp/FITWMAMS/results/highd_shared_training_data/driver_behavior/recordings/29.npz",
+      "path": "/home/hp/FITWMAMS/natural_dataset/highD/prepared/driver_behavior/recordings/29.npz",
       "size_bytes": 9280523
     },
     {
       "mtime_ns": 1791787287954986755,
-      "path": "/home/hp/FITWMAMS/results/highd_shared_training_data/driver_behavior/recordings/30.npz",
+      "path": "/home/hp/FITWMAMS/natural_dataset/highD/prepared/driver_behavior/recordings/30.npz",
       "size_bytes": 10918435
     },
     {
       "mtime_ns": 1791787286851972512,
-      "path": "/home/hp/FITWMAMS/results/highd_shared_training_data/driver_behavior/recordings/31.npz",
+      "path": "/home/hp/FITWMAMS/natural_dataset/highD/prepared/driver_behavior/recordings/31.npz",
       "size_bytes": 9808252
     },
     {
       "mtime_ns": 1791787281806907362,
-      "path": "/home/hp/FITWMAMS/results/highd_shared_training_data/driver_behavior/recordings/32.npz",
+      "path": "/home/hp/FITWMAMS/natural_dataset/highD/prepared/driver_behavior/recordings/32.npz",
       "size_bytes": 5781306
     },
     {
       "mtime_ns": 1791787292472045079,
-      "path": "/home/hp/FITWMAMS/results/highd_shared_training_data/driver_behavior/recordings/33.npz",
+      "path": "/home/hp/FITWMAMS/natural_dataset/highD/prepared/driver_behavior/recordings/33.npz",
       "size_bytes": 9861056
     },
     {
       "mtime_ns": 1791787296201093225,
-      "path": "/home/hp/FITWMAMS/results/highd_shared_training_data/driver_behavior/recordings/34.npz",
+      "path": "/home/hp/FITWMAMS/natural_dataset/highD/prepared/driver_behavior/recordings/34.npz",
       "size_bytes": 8005012
     },
     {
       "mtime_ns": 1791787302949180340,
-      "path": "/home/hp/FITWMAMS/results/highd_shared_training_data/driver_behavior/recordings/35.npz",
+      "path": "/home/hp/FITWMAMS/natural_dataset/highD/prepared/driver_behavior/recordings/35.npz",
       "size_bytes": 8160624
     },
     {
       "mtime_ns": 1791787312465303171,
-      "path": "/home/hp/FITWMAMS/results/highd_shared_training_data/driver_behavior/recordings/36.npz",
+      "path": "/home/hp/FITWMAMS/natural_dataset/highD/prepared/driver_behavior/recordings/36.npz",
       "size_bytes": 11388154
     },
     {
       "mtime_ns": 1791787308940257674,
-      "path": "/home/hp/FITWMAMS/results/highd_shared_training_data/driver_behavior/recordings/37.npz",
+      "path": "/home/hp/FITWMAMS/natural_dataset/highD/prepared/driver_behavior/recordings/37.npz",
       "size_bytes": 8296243
     },
     {
       "mtime_ns": 1791787316353353350,
-      "path": "/home/hp/FITWMAMS/results/highd_shared_training_data/driver_behavior/recordings/38.npz",
+      "path": "/home/hp/FITWMAMS/natural_dataset/highD/prepared/driver_behavior/recordings/38.npz",
       "size_bytes": 10258502
     },
     {
       "mtime_ns": 1791787322228429167,
-      "path": "/home/hp/FITWMAMS/results/highd_shared_training_data/driver_behavior/recordings/39.npz",
+      "path": "/home/hp/FITWMAMS/natural_dataset/highD/prepared/driver_behavior/recordings/39.npz",
       "size_bytes": 8312993
     },
     {
       "mtime_ns": 1791787329634524729,
-      "path": "/home/hp/FITWMAMS/results/highd_shared_training_data/driver_behavior/recordings/40.npz",
+      "path": "/home/hp/FITWMAMS/natural_dataset/highD/prepared/driver_behavior/recordings/40.npz",
       "size_bytes": 9839540
     },
     {
       "mtime_ns": 1791787406200511947,
-      "path": "/home/hp/FITWMAMS/results/highd_shared_training_data/driver_behavior/recordings/41.npz",
+      "path": "/home/hp/FITWMAMS/natural_dataset/highD/prepared/driver_behavior/recordings/41.npz",
       "size_bytes": 9466512
     },
     {
       "mtime_ns": 1791787450158078169,
-      "path": "/home/hp/FITWMAMS/results/highd_shared_training_data/driver_behavior/recordings/42.npz",
+      "path": "/home/hp/FITWMAMS/natural_dataset/highD/prepared/driver_behavior/recordings/42.npz",
       "size_bytes": 10300932
     },
     {
       "mtime_ns": 1791787331799552663,
-      "path": "/home/hp/FITWMAMS/results/highd_shared_training_data/driver_behavior/recordings/43.npz",
+      "path": "/home/hp/FITWMAMS/natural_dataset/highD/prepared/driver_behavior/recordings/43.npz",
       "size_bytes": 9318012
     },
     {
       "mtime_ns": 1791787339601653317,
-      "path": "/home/hp/FITWMAMS/results/highd_shared_training_data/driver_behavior/recordings/44.npz",
+      "path": "/home/hp/FITWMAMS/natural_dataset/highD/prepared/driver_behavior/recordings/44.npz",
       "size_bytes": 10558383
     },
     {
       "mtime_ns": 1791787343550704257,
-      "path": "/home/hp/FITWMAMS/results/highd_shared_training_data/driver_behavior/recordings/45.npz",
+      "path": "/home/hp/FITWMAMS/natural_dataset/highD/prepared/driver_behavior/recordings/45.npz",
       "size_bytes": 10038460
     },
     {
       "mtime_ns": 1791787356805875217,
-      "path": "/home/hp/FITWMAMS/results/highd_shared_training_data/driver_behavior/recordings/46.npz",
+      "path": "/home/hp/FITWMAMS/natural_dataset/highD/prepared/driver_behavior/recordings/46.npz",
       "size_bytes": 13512102
     },
     {
       "mtime_ns": 1791787409231551002,
-      "path": "/home/hp/FITWMAMS/results/highd_shared_training_data/driver_behavior/recordings/47.npz",
+      "path": "/home/hp/FITWMAMS/natural_dataset/highD/prepared/driver_behavior/recordings/47.npz",
       "size_bytes": 10952126
     },
     {
       "mtime_ns": 1791787354314843092,
-      "path": "/home/hp/FITWMAMS/results/highd_shared_training_data/driver_behavior/recordings/48.npz",
+      "path": "/home/hp/FITWMAMS/natural_dataset/highD/prepared/driver_behavior/recordings/48.npz",
       "size_bytes": 10644237
     },
     {
       "mtime_ns": 1791787447259040838,
-      "path": "/home/hp/FITWMAMS/results/highd_shared_training_data/driver_behavior/recordings/49.npz",
+      "path": "/home/hp/FITWMAMS/natural_dataset/highD/prepared/driver_behavior/recordings/49.npz",
       "size_bytes": 8733014
     },
     {
       "mtime_ns": 1791787409693556955,
-      "path": "/home/hp/FITWMAMS/results/highd_shared_training_data/driver_behavior/recordings/50.npz",
+      "path": "/home/hp/FITWMAMS/natural_dataset/highD/prepared/driver_behavior/recordings/50.npz",
       "size_bytes": 8561969
     },
     {
       "mtime_ns": 1791787360275919965,
-      "path": "/home/hp/FITWMAMS/results/highd_shared_training_data/driver_behavior/recordings/51.npz",
+      "path": "/home/hp/FITWMAMS/natural_dataset/highD/prepared/driver_behavior/recordings/51.npz",
       "size_bytes": 8959373
     },
     {
       "mtime_ns": 1791787424937753350,
-      "path": "/home/hp/FITWMAMS/results/highd_shared_training_data/driver_behavior/recordings/52.npz",
+      "path": "/home/hp/FITWMAMS/natural_dataset/highD/prepared/driver_behavior/recordings/52.npz",
       "size_bytes": 8002309
     },
     {
       "mtime_ns": 1791787364106969366,
-      "path": "/home/hp/FITWMAMS/results/highd_shared_training_data/driver_behavior/recordings/53.npz",
+      "path": "/home/hp/FITWMAMS/natural_dataset/highD/prepared/driver_behavior/recordings/53.npz",
       "size_bytes": 10651578
     },
     {
       "mtime_ns": 1791787374323101086,
-      "path": "/home/hp/FITWMAMS/results/highd_shared_training_data/driver_behavior/recordings/54.npz",
+      "path": "/home/hp/FITWMAMS/natural_dataset/highD/prepared/driver_behavior/recordings/54.npz",
       "size_bytes": 9557572
     },
     {
       "mtime_ns": 1791787375416115177,
-      "path": "/home/hp/FITWMAMS/results/highd_shared_training_data/driver_behavior/recordings/55.npz",
+      "path": "/home/hp/FITWMAMS/natural_dataset/highD/prepared/driver_behavior/recordings/55.npz",
       "size_bytes": 9176109
     },
     {
       "mtime_ns": 1791787423172730613,
-      "path": "/home/hp/FITWMAMS/results/highd_shared_training_data/driver_behavior/recordings/56.npz",
+      "path": "/home/hp/FITWMAMS/natural_dataset/highD/prepared/driver_behavior/recordings/56.npz",
       "size_bytes": 7400036
     },
     {
       "mtime_ns": 1791787376194125207,
-      "path": "/home/hp/FITWMAMS/results/highd_shared_training_data/driver_behavior/recordings/57.npz",
+      "path": "/home/hp/FITWMAMS/natural_dataset/highD/prepared/driver_behavior/recordings/57.npz",
       "size_bytes": 7528946
     },
     {
       "mtime_ns": 1791787369569039793,
-      "path": "/home/hp/FITWMAMS/results/highd_shared_training_data/driver_behavior/recordings/58.npz",
+      "path": "/home/hp/FITWMAMS/natural_dataset/highD/prepared/driver_behavior/recordings/58.npz",
       "size_bytes": 2389508
     },
     {
       "mtime_ns": 1791787375910121545,
-      "path": "/home/hp/FITWMAMS/results/highd_shared_training_data/driver_behavior/recordings/59.npz",
+      "path": "/home/hp/FITWMAMS/natural_dataset/highD/prepared/driver_behavior/recordings/59.npz",
       "size_bytes": 2506645
     },
     {
       "mtime_ns": 1791787387387269493,
-      "path": "/home/hp/FITWMAMS/results/highd_shared_training_data/driver_behavior/recordings/60.npz",
+      "path": "/home/hp/FITWMAMS/natural_dataset/highD/prepared/driver_behavior/recordings/60.npz",
       "size_bytes": 5031493
     }
   ],
@@ -14972,7 +14972,7 @@
           },
           "method": "shared-highD learned lane path + Frenet curvature-feedforward tracking",
           "sampling": "resample joint Train duration/shape residuals using a persistent maneuver draw",
-          "source": "/home/hp/FITWMAMS/results/highd_shared_training_data/driver_behavior/coverage.json",
+          "source": "/home/hp/FITWMAMS/natural_dataset/highD/prepared/driver_behavior/coverage.json",
           "test_used_for_parameter_selection": false,
           "tracking": {
             "acceleration_limit_mps2": 1.0,

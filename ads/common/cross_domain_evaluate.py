@@ -1,26 +1,46 @@
 """Evaluate three matched frozen weights on development or sealed independent data."""
 
 import argparse
-from itertools import chain, islice
 import json
+from itertools import chain, islice
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import torch
+
 from ads.common import policy_directory
-from ads.common.cross_domain_admission import ARMS, assess_development, assess_independent, content_digest, exact_align
+from ads.common.cross_domain_admission import (
+    ARMS,
+    assess_development,
+    assess_independent,
+    content_digest,
+    exact_align,
+)
 from ads.common.cross_domain_gate_a import assess_world, native_history, recorded_cases
 from ads.common.cross_domain_materials import identities, load_panel
-from ads.common.flow_repair import load_flow_weights
 from ads.common.lanelet_planner import published_policy, rollout
 from ads.diffusion_planner.policy import DiffusionPlannerPolicy
-from hierarchical_world_model.src.curved_calibration import load_train_assets
-from hierarchical_world_model.src.curved_qualification import restore_scene
-from hierarchical_world_model.src.curved_world import Control, DT
-from normalizing_flow.src.curved_conditions import Observations, domain_run
-from process_dataset.src.recording_split import SEED, sha256
+from ads.flow_planner.policy import FlowPlannerCandidate
+from ads.flow_planner.rounD.conditional_repair import ConditionalFlowPlanner
+from hierarchical_world_model.exid_ind.curved_calibration import load_train_assets
+from hierarchical_world_model.exid_ind.curved_qualification import restore_scene
+from hierarchical_world_model.exid_ind.curved_world import Control, DT
+from normalizing_flow.exid_ind.curved_conditions import domain_run, Observations
+from process_dataset.shared.recording_split import SEED, sha256
 from tools.artifact_paths import PROJECT_ROOT, resolve_artifact_path
 from tools.dataset_paths import MAPPED_EXIT_WORLD
+
+
+def load_flow_weights(path, device):
+    checkpoint = torch.load(path, map_location="cpu", weights_only=True)
+    if checkpoint["road_conflict_forecast"] is not None:
+        raise ValueError("The pure-weight checkpoint declares an external forecast")
+    weights = checkpoint["ema_state_dict"]
+    policy_type = ConditionalFlowPlanner if any(key.startswith("conditional_repair.") for key in weights) else FlowPlannerCandidate
+    policy = policy_type(device)
+    policy.network.load_state_dict(weights, strict=True)
+    return policy
 
 
 def read_protocol(observations, recipe, native):

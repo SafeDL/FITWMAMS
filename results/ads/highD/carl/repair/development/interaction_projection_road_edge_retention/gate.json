@@ -18,8 +18,8 @@
     "tail_offroad_reduced": true
   },
   "comparison": {
-    "path": "/home/hp/FITWMAMS/results/ads/carl_repair/three_source/development/interaction_projection_road_edge_retention/comparison.json",
-    "sha256": "d2b64fddf7ed6a5cbd09e2d6d49ffc23b074602262e4e759b7b041fdc8186454"
+    "path": "/home/hp/FITWMAMS/results/ads/highD/carl/repair/development/interaction_projection_road_edge_retention/comparison.json",
+    "sha256": "56e6a640e878210d914615f8ed0fa87065e16e93a486e11b4999258cdd555a5d"
   },
   "fixed_anchors": {
     "carl_adaptive_expanded_tail": {
@@ -153,20 +153,20 @@
   },
   "models": {
     "carl_adaptive_expanded_tail": {
-      "path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/carl_repair/three_source/training/final/interaction_projection_road_edge_retention/carl_adaptive_expanded_tail/deployment.json",
+      "path": "/home/hp/FITWMAMS/results/ads/highD/carl/repair/execution/training/final/interaction_projection_road_edge_retention/carl_adaptive_expanded_tail/deployment.json",
       "sha256": "d69a68bda94904aaf41392c68b1b4ad285e94170577a23caa247cfea19e2757a"
     }
   },
   "new_final_policy_queries": 0,
   "passed": false,
   "preceding_development": {
-    "path": "/home/hp/FITWMAMS/results/ads/carl_repair/three_source/development/interaction_projection_balanced_retention/gate.json",
-    "sha256": "c7c703ca7fa3e823007b7c99046371c9ddfd74bdab30ed32343f92bbaa8cb921"
+    "path": "/home/hp/FITWMAMS/results/ads/highD/carl/repair/development/interaction_projection_balanced_retention/gate.json",
+    "sha256": "4dd180e474f247fda32c522058704c0303a7dbde9f4c5e7eba62cead70e377c6"
   },
   "rationale": "Prioritize successful inward steering near the outer road edges and strengthen verified open-road release supervision.",
   "regressions": {
     "candidate": {
-      "path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/carl_repair/three_source/training/final/interaction_projection_road_edge_retention/carl_adaptive_expanded_tail/deployment.json",
+      "path": "/home/hp/FITWMAMS/results/ads/highD/carl/repair/execution/training/final/interaction_projection_road_edge_retention/carl_adaptive_expanded_tail/deployment.json",
       "sha256": "d69a68bda94904aaf41392c68b1b4ad285e94170577a23caa247cfea19e2757a"
     },
     "examples": [],

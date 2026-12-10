@@ -23,8 +23,8 @@ from hierarchical_world_model.rounD.interaction_support import first_switch
 from hierarchical_world_model.rounD.world import WorldAssets
 from hierarchical_world_model.rounD.world_evaluation import assets, graph
 from normalizing_flow.rounD.conditions import observation, observed_frames, read_events
-from process_dataset.rounD.config import HISTORY, RESULTS, SEED, WORK
-from tools.artifact_paths import PROJECT_ROOT as ROOT
+from process_dataset.rounD.config import HISTORY, RESULTS, WORK
+from tools.artifact_paths import PROJECT_ROOT as ROOT, relocated_source_digest
 
 PROTOCOL = OUTPUT / "causal_response_val_protocol.json"
 FROZEN = RESULTS / "world_assets/causal_response_frozen.json"
@@ -44,7 +44,8 @@ def freeze():
     if val["base_freeze_sha256"] != prior or file_hash(summary) != val["val_summary_sha256"]:
         raise ValueError("World freeze or Val comparison changed")
     roles_source = json.loads((OUTPUT / "interaction_support_val_protocol.json").read_text())
-    if val["code_sha256"] != file_hash(source_files[1]) or roles_source["code_sha256"] != file_hash(source_files[0]):
+    if (relocated_source_digest(source_files[1], val["code_sha256"]) != file_hash(source_files[1])
+            or relocated_source_digest(source_files[0], roles_source["code_sha256"]) != file_hash(source_files[0])):
         raise ValueError("Val-tested rule source has changed")
     receipt = EVIDENCE / "paired_interaction_audit.json"
     controls = json.loads(receipt.read_text())

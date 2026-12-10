@@ -8,7 +8,7 @@ from ads.common.instances import file_hash
 from ads.flow_planner.rounD.audit import contact_slot
 from ads.flow_planner.rounD.experiment_paths import OUTPUT
 from process_dataset.rounD.config import N
-from process_dataset.src.geometry import wrap
+from process_dataset.shared.geometry import wrap
 from tools.artifact_paths import read_artifact_json
 
 DEST = OUTPUT / "witness_gate_observed_routes"

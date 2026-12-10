@@ -5,7 +5,7 @@
     "source": "unchanged historical Test cache",
     "ddim_steps": 20,
     "diffusion_noise": "all zeros",
-    "metadata_sha256": "236960dcf991f3a0b293a273621d051e6a516237353f0ecb05e1c7cee78e3e5b",
+    "metadata_sha256": "5045f92306f0d1d989f4dc3b674b617b4b7b92698449a438f4a5586282578f51",
     "positions_sha256": "c6baa307c67a8a59a19bd188df43fefed29ac0ca96a6b7ed131ba26bd0ae2ffc"
   },
   "new_source_centered_references": {

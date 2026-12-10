@@ -101,7 +101,7 @@
   "common_initializations": 64,
   "equal_material_count": 332,
   "matched_independent_generation_attempts": 398,
-  "protocol_sha256": "b73e64c2e6a108af7a6d1a1751b67b6d9166b727243f1917ffc72c46add1b939",
+  "protocol_sha256": "eb01c3db787aaae1becc835ab659b33728cbce29047efe8ebae2cbadaef1d9d1",
   "repetition": 2,
   "status": "verified_single_pair"
 }

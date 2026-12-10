@@ -16,7 +16,7 @@
   "seam_corrected_frames": 5412,
   "exit_corrected_frames": 0,
   "new_offroad_frames": 0,
-  "lanelet_geometry_sha256": "e18ffc505412e83f8ab7b1873782435c4dcac89300c2d708e2a5a025a9ba8fbb",
+  "lanelet_geometry_sha256": "78caee80fe8dd15d83668fe1fb61aefcf8daf3e31a6d78bd84e275d4c58971a1",
   "windows_sha256": "6544d09862d7b045f13c29db0a89c6fe20c93d5af22a599aa931bae2d9b10553",
   "ego_corridor_sha256": "607d11706d891964453357e2af2939a940025ca8edfb9c700bba06a3bbe40845",
   "passed": true,

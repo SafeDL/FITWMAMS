@@ -5,7 +5,7 @@ import pandas as pd
 
 from ads.common.instances import file_hash
 from ads.flow_planner.rounD.experiment_paths import OUTPUT, ROOT
-from process_dataset.src.safety_envelope_risk import oriented_box_gap
+from process_dataset.shared.safety_envelope_risk import oriented_box_gap
 from tools.artifact_paths import read_artifact_json
 
 GATE = OUTPUT / "audit/audit_gate.json"

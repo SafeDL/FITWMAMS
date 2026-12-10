@@ -1,8 +1,8 @@
 {
   "gate_passed": true,
   "model": {
-    "path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/diffusion_planner_repair/action_aligned/front_braking_preservation/deployment/conservative/candidate.json",
-    "sha256": "8d512e8233ac12486b5a66e935042b1d3c5960b4bf863c28213991ef41402c27"
+    "path": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/repair/execution/action_aligned/front_braking_preservation/deployment/conservative/candidate.json",
+    "sha256": "1311f85d8f33dd85172248bf89496f21982dd7054473f30058ce781f65aa0deb"
   },
   "rows": [
     {

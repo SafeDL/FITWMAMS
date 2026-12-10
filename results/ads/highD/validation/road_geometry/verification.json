@@ -34,7 +34,7 @@
   "git_diff_check": "passed",
   "preflight_protocol": {
     "base": "protocol.json",
-    "base_sha256": "80bad9193daf88e4bfe0690186b1c56aab5fc8e26898b1f82a14b1862e5c4dc7",
+    "base_sha256": "691e4beee1c7b02fa38d4a6016f97308e2c787df027372fe4721d0f6079c7fa3",
     "replace_fields": {
       "revision": {
         "execution_revision": "012b0b1ef76d8825122f1dcdb4bb4da76d4cf590c9a99875c677c22dec7a37b4"

@@ -16,10 +16,10 @@ from ads.common.nuplan.features import HISTORY_STEPS, SAMPLE_INTERVAL, rear_offs
 from ads.flow_planner.policy import FlowPlannerCandidate, verify_sources
 from ads.flow_planner.rounD.gate_a_adapters import NativeTracker, native_api
 from ads.flow_planner.rounD.planner import PlannerTracker
-from hierarchical_world_model.src.curved_world import CurvedWorld, DT, tangent
-from process_dataset.src.curved_slots import FRAMES
-from process_dataset.src.geometry import read_lanelet2, wrap
-from process_dataset.src.recording_split import SEED
+from hierarchical_world_model.exid_ind.curved_world import CurvedWorld, DT, tangent
+from process_dataset.exid_ind.curved_slots import FRAMES
+from process_dataset.shared.geometry import read_lanelet2, wrap
+from process_dataset.shared.recording_split import SEED
 
 
 ARMS = ("diffusion_planner", "flow_planner")

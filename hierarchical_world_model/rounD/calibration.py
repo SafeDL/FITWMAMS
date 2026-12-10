@@ -9,7 +9,7 @@ from hierarchical_world_model.rounD.world import FORECAST_FRAMES, forward, leade
 from normalizing_flow.rounD.conditions import observation, observed_frames, read_events
 from process_dataset.rounD.config import HISTORY, N, RESULTS, SEED, WORK
 from process_dataset.rounD.road import RoundaboutRoadGraph
-from process_dataset.src.geometry import wrap
+from process_dataset.shared.geometry import wrap
 
 def extract(recording, rows):
     graph = RoundaboutRoadGraph()

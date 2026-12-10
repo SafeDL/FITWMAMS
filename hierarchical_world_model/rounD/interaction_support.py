@@ -19,7 +19,7 @@ from hierarchical_world_model.rounD.world import FORECAST_FRAMES, forward, refer
 from hierarchical_world_model.rounD.world_evaluation import assets, graph, initial_stimuli
 from normalizing_flow.rounD.conditions import observation, observed_frames, read_events
 from process_dataset.rounD.config import HISTORY, N, SEED
-from process_dataset.src.safety_envelope_risk import oriented_box_gap
+from process_dataset.shared.safety_envelope_risk import oriented_box_gap
 
 
 class MechanismSupportedWorld(InteractionWorld):

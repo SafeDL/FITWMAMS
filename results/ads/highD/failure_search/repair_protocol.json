@@ -1,12 +1,12 @@
 {
   "banks": {
     "carl": {
-      "path": "/home/hp/FITWMAMS/results/ads/search_source_and_carl/carl/materials/report.json",
+      "path": "/home/hp/FITWMAMS/results/ads/highD/carl/search/materials/report.json",
       "sha256": "f80fc514f25cbe31818ac4c0c0cb7cc33a67900f3140bf79d582a0a1fd3c5fc8"
     },
     "diffusion_planner": {
-      "path": "/home/hp/FITWMAMS/results/ads/search_source_and_carl/diffusion_planner/materials/report.json",
-      "sha256": "088c561b8463789ac0cce1bf48caa5b6cbde3881ad66d76873bdbca2840b7683"
+      "path": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/search/materials/report.json",
+      "sha256": "2370ab0d3d974dc5e3269bf31829ca032a4e26db2eae45d1247a62824421419f"
     }
   },
   "carl_plan": {
@@ -21,8 +21,8 @@
     ],
     "pilot_updates": 100,
     "prepared_native": {
-      "path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/search_source_and_carl/native_carl/materials.json",
-      "sha256": "d60b3d7a2386ce733d55ef479e1fd857bc94920572ea2c9a902ccbd539417401"
+      "path": "/home/hp/FITWMAMS/results/ads/highD/training_inputs/native_carl/materials.json",
+      "sha256": "54e13f7bfdd966d16887691f862ff22ef10fbcf69c2b6c1b8fa15d4e9f4e1226"
     },
     "quotas": {
       "correction": 16,
@@ -38,8 +38,8 @@
     "validation_only_rule": "choose LR by held correction MSE plus native and keep drift"
   },
   "cohorts": {
-    "path": "/home/hp/FITWMAMS/results/ads/search_source_and_carl/cohorts/sealed.json",
-    "sha256": "2456b95ef5f586c982ac8d6dc7b067a134d7aee72ed1cbcae2a4f8ee7908f8f1"
+    "path": "/home/hp/FITWMAMS/results/ads/highD/failure_search/cohorts/sealed.json",
+    "sha256": "0aaf54fa39f95e4f36de867b79a4b2fd048babdc7f2f57c9fd3906bc99640124"
   },
   "dp_quotas": {
     "correction": 32,
@@ -77,12 +77,12 @@
   ],
   "final_acceptance": "tail collision count decreases; tail offroad count does not increase; routine paired exact one-sided 95% union upper bound <= 0.002",
   "keep": {
-    "path": "/home/hp/FITWMAMS/results/ads/behavior_coverage_repair/execution_data/conservative_finetuning/materials/successful_keep.json",
-    "sha256": "230c9f5cb8fae3a76c5554efdf0d7040aa645fa1f2a3a81666ee975d46c1d12a"
+    "path": "/home/hp/FITWMAMS/results/ads/highD/training_inputs/full_budget_materials/successful_keep.json",
+    "sha256": "c39d03e49a2e394403d7e9f0d6c6b91769122281591c9f105528e6285d21c15e"
   },
   "master_seed": 20260926,
   "native": {
-    "path": "/media/hp/DATA/nuplan_workspace/data/nuplan-v1.1/retention/diffusion_planner/materials.json",
+    "path": "/home/hp/FITWMAMS/results/ads/nuplan/data_protocol/nuplan-v1.1/retention/diffusion_planner/materials.json",
     "sha256": "85b81161632c51925ba45e9358e095e7e51412378d67aed204bb67084cac68f8"
   },
   "official": {
@@ -100,11 +100,11 @@
     "final_test"
   ],
   "search": {
-    "path": "/home/hp/FITWMAMS/results/ads/search_source_and_carl/search_protocol.json",
-    "sha256": "b73e64c2e6a108af7a6d1a1751b67b6d9166b727243f1917ffc72c46add1b939"
+    "path": "/home/hp/FITWMAMS/results/ads/highD/failure_search/search_protocol.json",
+    "sha256": "eb01c3db787aaae1becc835ab659b33728cbce29047efe8ebae2cbadaef1d9d1"
   },
   "search_isolation": {
-    "path": "/home/hp/FITWMAMS/results/ads/search_source_and_carl/cohorts/search_isolation.json",
+    "path": "/home/hp/FITWMAMS/results/ads/highD/failure_search/cohorts/search_isolation.json",
     "sha256": "014a455f54a60eba35b90818381fcde09e528a58af848f63b289f7e6258a9297"
   },
   "selection": "development safety eligibility, then tail collisions, new safety incidents across domains, earlier phase",
@@ -112,22 +112,22 @@
     "ads/carl/__init__.py": "2a79b3f0d21ce1962174d032ef54c517c0640e7a9159fbe388ff38ed43877864",
     "ads/carl/action_repair.py": "2e85af1ea4cb8790de964c142f9817136244d339180912d59be24f3e034043d6",
     "ads/carl/native_observations.py": "52925b72fcfe7b40d35e2fba3a84d486dbe191bb6f947218f9589e9f1a3a01b8",
-    "ads/carl/policy.py": "7f8ace641b8b99f607c58c044b3ff3ac5bb188cfb61eca6dafe84bae8115596d",
+    "ads/carl/policy.py": "638c63d214d363a8ace4227dfe98bb894ff6b51c1ca31596cbea1213991e78a3",
     "ads/carl/witness.py": "96f0a66d2e870305af6a4fbb401ba8a89aa5d9e460e07c1eb0078eb1240e874b",
     "ads/diffusion_planner/__init__.py": "a568d5992bc7bc5052debd59241f93093d9868ea8be62c09debd7cbbdd61ed3c",
     "ads/diffusion_planner/capability.py": "9660f91110af5623f0709b7a07802ce62277c782c32ed0d91e3f1e1d7a38d7a1",
-    "ads/diffusion_planner/capability_materials.py": "83b3d2c2f45e4d61332f950253deb3fc93ec29cf2ee54559f71c43d42f6d58a5",
+    "ads/diffusion_planner/capability_materials.py": "71a3889d2557ef7b2ede71f70e7d013f874fb232be3e0703f6b403a096e74d2c",
     "ads/diffusion_planner/checkpoints.py": "a6b731ec80b7fa505f62fd64a243749775d371c78428bbcc1289b207557cddda",
     "ads/diffusion_planner/constraints.py": "3cd32237826d7f0c32c6b96eb0a2ba3f8c161cd21d53922853450861882aa1a1",
-    "ads/diffusion_planner/expert_materials.py": "1cbcee420004e0720087f512deaf2d0b8417ace24f5884f0d062086afeb3815d",
-    "ads/diffusion_planner/label_tracking.py": "8ed4f504246242920afe72f84c319925267b1775407d1bcd748c1dd8db6ac3af",
+    "ads/diffusion_planner/expert_materials.py": "e12262195d609050f59bd5515ec8996e809b42e899c960ef20109a2adcf5a615",
+    "ads/diffusion_planner/label_tracking.py": "2508b90030b972b94c37e8704b038a8443e817085ddca849248d48cebcbe9e53",
     "ads/diffusion_planner/native_coverage.py": "9c95c13701d9c7740be53b70a8cc59cdc4d1c9b69bb6e16371be9727ff9789cf",
     "ads/diffusion_planner/native_export.py": "cb04d1d5a3bb789de5072f921ff2c1d4be1455c0083f1dc61d5c06438e5bab36",
-    "ads/diffusion_planner/policy.py": "31935acd09c0d30bf0fc4de13a382713a0791ad21f7997ceecb0350cecfb5028",
-    "ads/diffusion_planner/prepare_data.py": "a34caee4cfecd34f87fb5355488361e760879ed2b44f3b3d539a9f0d2a3c6247",
-    "ads/diffusion_planner/reached_states.py": "5af62167d60ea639a8b2e786608da9b5a0fee9bfa4ec80b5fc94cdacd4a8c9a5",
+    "ads/diffusion_planner/policy.py": "123199bf9a790cf6189b8a70f9328e7ae7342aa6fdd191475d6f8075e778a28d",
+    "ads/diffusion_planner/prepare_data.py": "a65a72571d1af4dc07ab3bae361b5af6f33b679b8f871bd67ad9379a74f664bb",
+    "ads/diffusion_planner/reached_states.py": "f3d5eae2e9db6b8e30f52327fdb548597ca750ab2eef026503c87bbb9bd682af",
     "ads/diffusion_planner/reference_gradients.py": "0deeaad393d2e1c35b9210dad29584266e34435b8f4bc1fbff8d245276561d27",
-    "ads/diffusion_planner/repair.py": "ce07f50bedeb04be6bdaa99fc8904291bcf8a9dadc39d68f4c7accbd5524d99c",
+    "ads/diffusion_planner/repair.py": "9106181ba1b753ac6f153809ec2dc9c6c6b90fe838ced325abc2d51a9be839ad",
     "ads/diffusion_planner/retention_replay.py": "898d29f0d7297cbd1f444d2045d16378d1d9a571e4bb59cbd719bb508b642246",
     "ads/diffusion_planner/sampling.py": "e8a5d2a1d0396902ea99733a51e60ef770092c463dc885f466456b28bebcd376",
     "ads/diffusion_planner/search_first.py": "b52e15bf8e573caa8e7a45e6569ee2ff8af411d71b12abe702bdf19e2450274f",
@@ -135,9 +135,9 @@
     "ads/diffusion_planner/summarize.py": "2ac233ca1054b8fbfea69b37ef9945917e79e777f8dbfc7c59acf00d1a0ed7eb",
     "ads/search/repair_comparison.py": "97d95d05201329c29bfd821487e021aac67675af5655a3bf5c0db2b80bf9ae3e",
     "ads/search/repair_comparison_evaluation.py": "d88293f40f0d138c71c84c6643a906ce09114e21e208a46231ad6684f1f5f136",
-    "ads/search/repair_comparison_materials.py": "35380a3845c7e699558b5030767229efe16215901324ca948456c8f71d43c308",
+    "ads/search/repair_comparison_materials.py": "2296c349d49c3eb9291295f4a35599204ce86c50179ea0f461bacfda6a6fd53c",
     "ads/search/repair_comparison_native.py": "b41ad2e5116f506dd11b334fe0aff59d289f06256058c878d7d1f4ee0d06e589",
-    "ads/search/repair_comparison_search.py": "49e0ba9ae1134c01842b0171e1c1a1ca4187b0349ab20641b3ab3a9642b8deb2"
+    "ads/search/repair_comparison_search.py": "1c57e4450f4d2f113e72ed5469c5110be2c1e82bccfe576e243edbce4b0f8ed0"
   },
   "status": "frozen",
   "workspace": "/media/hp/DATA1/nuplan_workspace"

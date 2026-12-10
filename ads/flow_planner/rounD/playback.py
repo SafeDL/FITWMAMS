@@ -9,7 +9,7 @@ from PIL import Image
 from ads.common.instances import file_hash
 from hierarchical_world_model.rounD.world import DT
 from process_dataset.rounD.road import RoundaboutRoadGraph
-from process_dataset.src.geometry import corners
+from process_dataset.shared.geometry import corners
 from tools.artifact_paths import PROJECT_ROOT as ROOT, resolve_artifact_path
 from tools.playback_style import BACKGROUND_COLOR, CONTACT_COLOR, EGO_COLOR, ROAD_COLOR, SLOT_COLOR, TARGET_COLOR
 from tools.plot_style import get_pyplot

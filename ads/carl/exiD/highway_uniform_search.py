@@ -16,7 +16,7 @@ from ads.common.cross_domain_search import Search
 from ads.common.cross_domain_search_checkpoint import register_cost_balancer
 from ads.common.new_ads_cases import freeze
 from ads.common.randomness import named_stream
-from process_dataset.src.recording_split import sha256
+from process_dataset.shared.recording_split import sha256
 from tools.artifact_paths import PROJECT_ROOT, recorded_protocol
 from tools.dataset_paths import world_component
 

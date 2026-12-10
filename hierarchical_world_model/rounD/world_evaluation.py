@@ -17,7 +17,7 @@ from tools.artifact_paths import relocated_source_digest, resolve_artifact_path
 DIRECTORY = RESULTS / "world_assets"
 WORLD_SOURCES = (
     "process_dataset/rounD/config.py", "process_dataset/rounD/road.py",
-    "process_dataset/src/geometry.py", "tools/dataset_paths.py",
+    "process_dataset/shared/geometry.py", "tools/dataset_paths.py",
     "hierarchical_world_model/rounD/world.py", "normalizing_flow/rounD/conditions.py",
     "diffusion/rounD/reference.py", "hierarchical_world_model/rounD/world_evaluation.py",
     "hierarchical_world_model/rounD/calibration.py", "hierarchical_world_model/rounD/reference_feasibility.py",

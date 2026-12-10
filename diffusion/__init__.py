@@ -1,1 +1,1 @@
-"""Open-loop conditional trajectory diffusion for highD background traffic."""
+"""Conditional residual trajectory diffusion for background traffic soft plans."""

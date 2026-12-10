@@ -15,11 +15,11 @@ from ads.carl.exiD.highway_panel import entries
 from ads.carl.exiD.independent_evaluation import contact_timing, evaluate, finish, paired_playback
 from ads.carl.exiD.independent_seal import approved_weights, seal
 from ads.carl.exiD.ramp_cohort import WORLD
-from ads.common.native_paired_evidence import plot
+from ads.carl.exiD.native_paired_evidence import plot
 from ads.common.native_policy_evaluation import ARMS
 from ads.common.new_ads_cases import freeze
-from normalizing_flow.src.curved_conditions import Observations
-from process_dataset.src.recording_split import sha256
+from normalizing_flow.exid_ind.curved_conditions import Observations
+from process_dataset.shared.recording_split import sha256
 
 
 def paired_tables(directory):

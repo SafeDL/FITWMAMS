@@ -4,7 +4,7 @@
   "complete": true,
   "interpretation": "Scripted Test mechanisms; all selected outcomes retained. Collisions are outcomes, not the takeover objective. No response-success rate or necessity label inferred from collision counts.",
   "parameters": {
-    "error_trajectories_path": "results/hierarchical_world_model/model_assets/interaction_errors.npz",
+    "error_trajectories_path": "results/hierarchical_world_model/highD/model_assets/interaction_errors.npz",
     "following_scale_s": 0.4361090779304503,
     "interaction_threshold": 0.8392310738563538,
     "lookahead_s": 1.5,

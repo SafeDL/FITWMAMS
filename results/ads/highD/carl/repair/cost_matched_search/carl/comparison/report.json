@@ -11,7 +11,7 @@
       9
     ]
   },
-  "geometric_coverage_sha256": "b918ea125fe0509e5a72f46e4293ae700254adf9f6eaf5572d46b80badc2e0a0",
+  "geometric_coverage_sha256": "f2b7d901c523cc7ef2f0a3800b5ae87a00f6c82f6a14cc750d8e747e101447f1",
   "independent_experimental_units": 3,
   "means": {
     "known_contexts": {
@@ -329,7 +329,7 @@
       "repetition": 2
     }
   ],
-  "protocol_sha256": "a93787613dcca3d600bef1b5865692c24d53900b9465ffabad36f776242be40e",
+  "protocol_sha256": "7a5957414832533c695ffc08b926b22a6f0e8449d2060cf763d368db9dff56a7",
   "quantity_and_coverage_increased": false,
   "repetitions_are_technical": true,
   "status": "complete"

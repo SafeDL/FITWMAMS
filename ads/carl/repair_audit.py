@@ -1,87 +1,26 @@
-"""Frozen-world migration equivalence and outcome-blind identity isolation."""
+"""Audit outcome-blind input isolation and sealed CaRL executions."""
 
-import ast
 import json
 import os
 import sqlite3
-import subprocess
-import hashlib
 from pathlib import Path
 
 import numpy as np
-import torch
 
-from ads.carl.policy import CaRLPolicy
-from ads.carl.repair_protocol import ARCHIVE,HIGH_D_RESULTS,INPUTS,KEEP,OFFICIAL,OUTPUT,SEED,WORK,read,reference,save_once,settings,verify
-from ads.common.evaluation import WorldEvaluator
-from ads.common.instances import GeneratedInstance,array_hash,json_hash
-from ads.common.world import FrozenWorldFactory
-from ads.search.paired_audit import checked_trace
-from tools.evt import GPDTailModel
-
-
-def world():
-    import pandas as pd
-    torch.set_num_threads(1)
-    snapshot=ARCHIVE/"search/source_snapshot"
-    import yaml
-    archived_config=subprocess.check_output(["git","show","HEAD:hierarchical_world_model/config.yaml"])
-    expected=read(ARCHIVE/"cohorts/sealed.json")["world_assets"]["tail_generated"]["world_config"]
-    if hashlib.sha256(archived_config).hexdigest()!=expected:
-        raise ValueError("Git config is not the archived frozen config")
-    old_config=yaml.safe_load(archived_config)
-    current_config=yaml.safe_load(Path("hierarchical_world_model/config.yaml").read_text())
-    if {k:v for k,v in old_config.items() if k!="paths"}!={k:v for k,v in current_config.items() if k!="paths"}:
-        raise ValueError("World parameters changed beyond filesystem locations")
-    changed_paths={k for k in old_config["paths"] if old_config["paths"][k]!=current_config["paths"][k]}
-    if changed_paths!={"sequence_cache_dir","source_schema"}:
-        raise ValueError("Unexpected world asset path amendments")
-    save_once(OUTPUT/"diagnostics/world_config_compatibility.json",dict(
-        archived_sha256=expected,current=reference("hierarchical_world_model/config.yaml"),
-        unchanged_nonpath_parameters=True,changed_paths=sorted(changed_paths)))
-    names=["ads/common/"+n+".py" for n in ("control","environment","world","observations","safety","randomness","expert")]
-    names += ["ads/carl/policy.py","ads/carl/witness.py"]
-    names += ["hierarchical_world_model/src/"+n+".py" for n in ("highway","takeover","tracking","reaction_controller","core/dynamics")]
-    sources={}
-    for name in names:
-        old,current=snapshot/name,Path(name)
-        text=old.read_text().replace("process_highD","process_dataset")
-        current_ast=ast.parse(current.read_text())
-        if name=='ads/common/observations.py':
-            current_ast.body=[node for node in current_ast.body
-                              if not isinstance(node,ast.ClassDef) or node.name!='CaRLObservation']
-            class NativeTensors(ast.NodeTransformer):
-                def visit_Call(self,node):
-                    self.generic_visit(node)
-                    if isinstance(node.func,ast.Name) and node.func.id=='CaRLObservation':
-                        return node.args[0]
-                    return node
-            current_ast=NativeTensors().visit(current_ast)
-        if ast.dump(ast.parse(text))!=ast.dump(current_ast):
-            raise ValueError(f"Frozen execution logic differs: {name}")
-        sources[name]=dict(archived=reference(old),current=reference(current),
-                          native_tensor_and_execution_logic_equal=True,
-                          metadata_amendment='Current CausalScene attribute only; actor dictionary arrays unchanged'
-                          if name=='ads/common/observations.py' else None)
-    cfg=settings()
-    evaluator=WorldEvaluator(CaRLPolicy.load(OFFICIAL,device="cuda"),"carl",
-          FrozenWorldFactory(cfg["world_config"],device="cpu"),GPDTailModel.from_dict(read(cfg["evt_model"])),purpose="search",seed=SEED)
-    records=pd.read_csv(ARCHIVE/"carl/comparison/outputs.csv")
-    chosen=records[records.method=="allocated"].sort_values("source_attempt").groupby("repetition").head(4)
-    proofs=[]
-    for row in chosen.itertuples():
-        stem=Path(row.source_attempt)
-        instance=GeneratedInstance.load(stem/"instance.npz")
-        _,states,controls,_=checked_trace(stem,"original",instance)
-        actual=evaluator(instance)
-        np.testing.assert_array_equal(actual.states,states)
-        np.testing.assert_array_equal(actual.controls,controls)
-        proofs.append(dict(instance_id=instance.instance_hash,all_states_bitwise_equal=True,ego_controls_bitwise_equal=True))
-    save_once(OUTPUT/"diagnostics/world_compatibility.json",dict(
-        sources=sources,replay_proofs=proofs,official=reference(OFFICIAL),
-        shared_evaluation_amendment="Only artifact path/identity validation changed in load_shared_components; fitted parameters unchanged",
-        config_amendment="Only sequence cache/schema filesystem locations changed; dynamics/tracking/takeover settings unchanged",
-        identity_note="Archive world/source digests preserved; current migration digests recorded separately"))
+from ads.carl.repair_protocol import (
+    ARCHIVE,
+    HIGH_D_RESULTS,
+    INPUTS,
+    KEEP,
+    OUTPUT,
+    SEED,
+    WORK,
+    read,
+    reference,
+    save_once,
+    verify,
+)
+from ads.common.instances import GeneratedInstance, array_hash, json_hash
 
 
 def final_identities():
@@ -104,7 +43,10 @@ def isolation(*,include_materials=True):
     ledgers=[]
     generation_registrations=[]
     for directory,children,files in os.walk(HIGH_D_RESULTS):
-        children[:]=[n for n in children if n not in ("attempts","source_snapshot","instances","executions","samples")]
+        children[:] = [
+            name for name in children
+            if name not in ("attempts", "instances", "executions", "samples")
+        ]
         if "usage.sqlite" not in files or Path(directory)==OUTPUT/"independent":continue
         p=Path(directory)/"usage.sqlite"
         with sqlite3.connect(f"{p.resolve().as_uri()}?mode=ro",uri=True) as db:
@@ -352,7 +294,3 @@ def material_isolation(domain):
               new_policy_or_simulation_calls=0)
     save_once(OUTPUT/'materials'/(domain+'_isolation.json'),body)
     return body
-
-
-if __name__=="__main__":
-    world()

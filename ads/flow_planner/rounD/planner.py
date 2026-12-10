@@ -13,7 +13,7 @@ from ads.common.randomness import PolicyRandomContext
 from ads.common.nuplan.features import HISTORY_STEPS, SAMPLE_INTERVAL, rear_offset, sample_history, vector_features
 from hierarchical_world_model.rounD.world import DT, World, leader_for, merge_gap, tangent
 from process_dataset.rounD.config import K, SEED
-from process_dataset.src.geometry import wrap
+from process_dataset.shared.geometry import wrap
 
 EMPTY_GEOMETRY = SimpleNamespace(centerlines=[], lane_widths=[])
 DECISION_FRAMES = 5

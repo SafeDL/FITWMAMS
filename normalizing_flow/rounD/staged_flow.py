@@ -15,12 +15,12 @@ from torch import nn
 from ads.common.instances import file_hash
 from ads.common.reporting import write_json
 from normalizing_flow.rounD.conditions import CONTEXT_DIM, DIM, Scene, legal, lane_range, observation, read_events
-from normalizing_flow.src.conditional_stage import ConditionalStage
-from normalizing_flow.src.utils import set_seed
-from process_dataset.rounD.config import EVT, K, RESULTS, SEED, WORK
+from normalizing_flow.shared.conditional_stage import ConditionalStage
+from normalizing_flow.shared.utils import set_seed
+from process_dataset.rounD.config import EVT, K, RESULTS, SEED
 from process_dataset.rounD.road import RoundaboutRoadGraph
-from process_dataset.src.geometry import wrap
-from process_dataset.src.safety_envelope_risk import oriented_box_gap
+from process_dataset.shared.geometry import wrap
+from process_dataset.shared.safety_envelope_risk import oriented_box_gap
 from tools.artifact_paths import PROJECT_ROOT as ROOT
 
 

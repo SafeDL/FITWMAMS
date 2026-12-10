@@ -10,7 +10,7 @@ import numpy as np
 import torch
 
 from hierarchical_world_model.src.core.evaluation_scope import scoped_agent_valid
-from process_dataset.src.safety_envelope_risk import (
+from process_dataset.shared.safety_envelope_risk import (
     SafetyEnvelopeRiskOptions,
     pairwise_safety_envelope_intrusion,
     smoothmax_axis,

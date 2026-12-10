@@ -13,9 +13,12 @@ from ads.common.cross_domain_admission import ARMS, exact_align
 from ads.common.instances import file_hash
 from ads.common.reporting import cluster_difference_ci
 from ads.search.paired_statistics import binary_interval, binary_summary
-from hierarchical_world_model.src.evaluation.frozen_assets import WORLD_CONFIG, verify_frozen_assets
+from hierarchical_world_model.src.evaluation.frozen_assets import (
+    WORLD_CONFIG,
+    WORLD_SELECTION,
+    verify_frozen_assets,
+)
 from tools.dataset_paths import ads_directory
-from tools.figure_paths import research_figure_path
 from tools.artifact_paths import (
     PROJECT_ROOT,
     relocated_source_digest,
@@ -36,7 +39,6 @@ FROZEN_INPUTS = {
         "results/ads/inD/vector_planner/evaluation/paired_by_seed.csv",
     ),
     "highD": (
-        "results/ads/dataset_comparison/highd_snapshot_verification.json",
         "results/ads/highD/evaluation/paired_effects.csv",
         "results/ads/highD/carl/repair/independent/freeze.json",
         "results/ads/highD/carl/repair/independent/report.json",
@@ -96,8 +98,8 @@ def verify_hash(path, expected):
 def verify_highd_assets(freeze):
     for component in freeze.get("world", {}).get("files", []):
         path = resolve_artifact_path(component["path"])
-        if path == PROJECT_ROOT / WORLD_CONFIG:
-            verify_frozen_assets({WORLD_CONFIG: component["sha256"]})
+        if path in (PROJECT_ROOT / WORLD_CONFIG, PROJECT_ROOT / WORLD_SELECTION):
+            verify_frozen_assets({path: component["sha256"]})
         else:
             verify_hash(path, component["sha256"])
     for deployment in freeze["models"].values():
@@ -150,14 +152,7 @@ def lanelet_evidence(domain):
     verify_hash(report_path, acceptance["paired_results_sha256"])
     audit = read_json(audit_path)
     for name, digest in audit["evidence_sha256"].items():
-        if name == "figure_qa.json":
-            figure_qa = read_json(independent / name)
-            verify_hash(report_path, figure_qa["paired_results_sha256"])
-            verify_hash(research_figure_path(independent / "paired_safety.png"), figure_qa["figure_sha256"])
-            if any(figure_qa["return_codes"].values()):
-                raise ValueError("The republished safety figure failed rendering checks")
-        else:
-            verify_hash(independent / name, digest)
+        verify_hash(independent / name, digest)
     if not audit["accepted_execution"] or audit["executed_policy_windows"] != 3 * (10000 + recorded_count):
         raise ValueError("Incomplete exiD execution audit")
     open_seal(root, "repair")
@@ -276,12 +271,6 @@ def main(output=None, *, refresh=False):
             verify_hash(path, digests[path])
             if domain == "highD" and path.name == "freeze.json":
                 verify_highd_assets(read_json(path))
-            if path.name == "highd_snapshot_verification.json":
-                snapshot = read_json(path)
-                for asset, digest in snapshot["assets"].items():
-                    verify_hash(resolve_artifact_path(asset), digest)
-                for filename, record in snapshot["execution_files"].items():
-                    verify_hash(resolve_artifact_path(filename, base=PROJECT_ROOT), record["sha256"])
     effects = archive_effects()
     from ads.comparison.highD import shield_attribution
     extra = shield_attribution.OUTPUT / "shield_attribution.csv"

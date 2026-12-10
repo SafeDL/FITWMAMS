@@ -3,8 +3,6 @@
 import argparse
 import json
 import os
-from tools.dataset_paths import world_component
-
 from concurrent.futures import ProcessPoolExecutor
 from functools import lru_cache
 from types import SimpleNamespace
@@ -15,20 +13,21 @@ from scipy.ndimage import gaussian_filter1d
 
 from ads.common.instances import file_hash
 from ads.common.reporting import write_json
-from diffusion.rounD.reference import References, SAMPLES, curved_reference
-from hierarchical_world_model.rounD.qualification import background_metrics, background_world
+from diffusion.rounD.reference import SAMPLES, References, curved_reference
+from hierarchical_world_model.rounD.qualification import (
+    background_metrics,
+    background_world,
+)
 from hierarchical_world_model.rounD.world import Control
 from hierarchical_world_model.rounD.world_evaluation import scene_seed
 from normalizing_flow.rounD.conditions import observation, observed_frames, read_events
 from normalizing_flow.rounD.staged_flow import BASELINES
-from process_dataset.rounD.config import HISTORY, K, N, RESULTS, SEED, WORK
+from process_dataset.rounD.config import HISTORY, RESULTS, SEED, K, N
 from process_dataset.rounD.road import RoundaboutRoadGraph
-from process_dataset.src.geometry import wrap
+from process_dataset.shared.geometry import wrap
+from tools.dataset_paths import world_component
 
-
-DIFFUSION_RESULTS = world_component(RESULTS, "diffusion")
-
-OUTPUT = world_component(RESULTS, "diffusion")
+DIFFUSION_RESULTS = OUTPUT = world_component(RESULTS, "diffusion")
 ZERO = np.zeros((K, len(SAMPLES), 2), np.float32)
 CONDITIONAL_DRAWS = 8
 DECODERS = {"pchip": 0., "residual_mean025": .25, "residual_mean050": .50, "residual_mean100": 1.}

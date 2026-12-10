@@ -10,7 +10,7 @@ from ads.common.cross_domain_admission import ENDPOINTS, atomic_json, content_di
 from ads.common.cross_domain_evaluate import assess_final_world
 from ads.common.native_policy_evaluation import context, target_lane_context
 from ads.common.new_ads_admission import world_assets
-from ads.common.vector_world import rollout
+from ads.vector_planner.inD.world import rollout
 from ads.vector_planner.inD import (
     admission,
     conditional,
@@ -22,8 +22,8 @@ from ads.vector_planner.inD import (
     repair,
     search,
 )
-from hierarchical_world_model.src.curved_qualification import encode_scene, restore_scene
-from process_dataset.src.recording_split import SEED, sha256
+from hierarchical_world_model.exid_ind.curved_qualification import encode_scene, restore_scene
+from process_dataset.shared.recording_split import SEED, sha256
 from tools.artifact_paths import PROJECT_ROOT, recorded_protocol, resolve_artifact_path
 
 ROOT = development.EVALUATION

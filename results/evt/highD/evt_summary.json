@@ -6,8 +6,8 @@
   },
   "source": {
     "kind": "process_highD_preprocessed_segments",
-    "preprocessing_config": "/home/hp/FITWMAMS/process_highD/config.yaml",
-    "segment_csv": "/home/hp/FITWMAMS/results/evt/natural_segments.csv",
+    "preprocessing_config": "/home/hp/FITWMAMS/process_dataset/highD/config.yaml",
+    "segment_csv": "/home/hp/FITWMAMS/results/evt/highD/natural_segments.csv",
     "all_segments": 96055,
     "calibration_segments": 96055,
     "calibration_recordings": [
@@ -73,7 +73,7 @@
       60
     ]
   },
-  "model_path": "/home/hp/FITWMAMS/results/evt/evt_model.json",
+  "model_path": "/home/hp/FITWMAMS/results/evt/highD/evt_model.json",
   "risk_variable": "event_risk (R_SEI)",
   "u": 0.5346742868423462,
   "xi": -0.27692266911905483,
@@ -123,7 +123,7 @@
     "min_exceedances": 200.0,
     "max_threshold_candidates": 400.0
   },
-  "threshold_sensitivity_csv": "/home/hp/FITWMAMS/results/evt/threshold_sensitivity.csv",
+  "threshold_sensitivity_csv": "/home/hp/FITWMAMS/results/evt/highD/threshold_sensitivity.csv",
   "figures": {
     "gpd_diagnostics": "/home/hp/FITWMAMS/figures/evt/highD/gpd_diagnostics.png"
   }

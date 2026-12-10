@@ -15,11 +15,11 @@ from ads.common.cross_domain_search import features, save_labels
 from ads.common.lanelet_planner import published_policy, rollout
 from ads.common.lanelet_witness import execution_labels, verified_world
 from ads.flow_planner.rounD.training_batches import NATIVE_MANIFEST
-from hierarchical_world_model.src.curved_calibration import load_train_assets
-from hierarchical_world_model.src.curved_qualification import restore_scene
-from hierarchical_world_model.src.curved_world import Control
-from normalizing_flow.src.curved_conditions import Observations, domain_run
-from process_dataset.src.recording_split import sha256
+from hierarchical_world_model.exid_ind.curved_calibration import load_train_assets
+from hierarchical_world_model.exid_ind.curved_qualification import restore_scene
+from hierarchical_world_model.exid_ind.curved_world import Control
+from normalizing_flow.exid_ind.curved_conditions import Observations, domain_run
+from process_dataset.shared.recording_split import sha256
 from tools.artifact_paths import PROJECT_ROOT, resolve_artifact_path
 from tools.dataset_paths import MAPPED_EXIT_WORLD
 

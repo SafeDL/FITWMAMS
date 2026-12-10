@@ -1233,7 +1233,7 @@ def validate_results():
     )
     source = [
         Path(__file__),
-        ROOT / "hierarchical_world_model/tests/test_frozen_traffic_evaluation.py",
+        ROOT / "hierarchical_world_model/tests/test_highd_traffic_evaluation.py",
     ]
     document = OUT / "README.md"
     if document.exists():

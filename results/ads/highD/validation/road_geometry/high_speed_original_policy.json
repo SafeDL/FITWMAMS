@@ -15,7 +15,7 @@
   "full_horizon": false,
   "id": "high_speed_original_policy",
   "initial_position_change_m": 0.0,
-  "instance": "/media/hp/DATA/nuplan_workspace/exp/danger_knowledge/validity_retest/instances/high_speed.npz",
+  "instance": "/home/hp/FITWMAMS/results/ads/highD/validation/road_geometry/instances/high_speed.npz",
   "instance_hash": "dea07e97295009f88e59585c995a4665f78c3af8f0ec8fd6e5464896c2f272b4",
   "kind": "original_policy",
   "npc_collision": false,
@@ -25,7 +25,7 @@
   "physics_steps": 78,
   "progress_m": 113.4268569946289,
   "status": "completed",
-  "trace": "/media/hp/DATA/nuplan_workspace/exp/danger_knowledge/validity_retest/high_speed_original_policy.npz",
+  "trace": "/home/hp/FITWMAMS/results/ads/highD/validation/road_geometry/high_speed_original_policy.npz",
   "trace_sha256": "a6d9d7ce9489727949697e36cfff0adf364ba7d2419f7240632ea2cb614e9fab",
   "wall_seconds": 1.090143873996567
 }

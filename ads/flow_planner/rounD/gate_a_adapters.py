@@ -3,7 +3,6 @@
 from tools.artifact_paths import PROJECT_ROOT
 
 from functools import lru_cache
-from pathlib import Path
 import sys
 
 import numpy as np
@@ -13,7 +12,7 @@ import yaml
 from ads.common.observations import from_local, to_local
 from ads.flow_planner.rounD.planner import build_observation
 from hierarchical_world_model.rounD.world import DT, tangent
-from process_dataset.src.geometry import wrap
+from process_dataset.shared.geometry import wrap
 
 DEVKIT = PROJECT_ROOT / "external_resources/upstream_code/nuplan-devkit"
 TRACKER_CONFIG = DEVKIT / "nuplan/planning/script/config/simulation/ego_controller/tracker/lqr_tracker.yaml"

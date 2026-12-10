@@ -3,10 +3,8 @@
 import hashlib
 import json
 import os
-from pathlib import Path
 
-
-ROOT = Path(__file__).resolve().parents[1]
+from tools.artifact_paths import PROJECT_ROOT as ROOT
 
 
 def tree_digest(root, *, worktree=False):

@@ -38,12 +38,12 @@ from ads.common.new_ads_admission import world_assets
 from ads.common.new_ads_cases import freeze
 from ads.common.randomness import named_stream
 from ads.search.trajectory_diversity import representation
-from diffusion.src.curved_reference import ReferenceSampler
-from hierarchical_world_model.src.curved_qualification import encode_scene, reference_envelope
-from hierarchical_world_model.src.curved_world import qualify_background
-from normalizing_flow.src.curved_conditions import Observations, domain_run
-from normalizing_flow.src.curved_flow import ScenarioSampler
-from process_dataset.src.recording_split import SEED, sha256
+from diffusion.exid_ind.reference import ReferenceSampler
+from hierarchical_world_model.exid_ind.curved_qualification import encode_scene, reference_envelope
+from hierarchical_world_model.exid_ind.curved_world import qualify_background
+from normalizing_flow.exid_ind.curved_conditions import Observations, domain_run
+from normalizing_flow.exid_ind.curved_flow import ScenarioSampler
+from process_dataset.shared.recording_split import SEED, sha256
 from tools.artifact_paths import recorded_protocol, resolve_artifact_path
 from tools.dataset_paths import world_component
 

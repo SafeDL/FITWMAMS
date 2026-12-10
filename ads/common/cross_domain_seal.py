@@ -17,14 +17,14 @@ import pandas as pd
 
 from ads.common import policy_directory
 from ads.common.cross_domain_admission import content_digest, exogenous_digest, root_digest, seal_independent
-from diffusion.src.curved_reference import ReferenceSampler
-from hierarchical_world_model.src.curved_qualification import encode_scene, reference_envelope, supports_generated_ego, task
-from hierarchical_world_model.src.curved_scene_calibration import motion_cell, probability
-from hierarchical_world_model.src.curved_world import Control
-from normalizing_flow.src.curved_conditions import K_DIM, Observations, domain_run
-from normalizing_flow.src.curved_flow import ScenarioSampler
-from process_dataset.src.curved_slots import FRAMES, SLOTS
-from process_dataset.src.recording_split import SEED, sha256
+from diffusion.exid_ind.reference import ReferenceSampler
+from hierarchical_world_model.exid_ind.curved_qualification import encode_scene, reference_envelope, supports_generated_ego, task
+from hierarchical_world_model.exid_ind.curved_scene_calibration import motion_cell, probability
+from hierarchical_world_model.exid_ind.curved_world import Control
+from normalizing_flow.exid_ind.curved_conditions import K_DIM, Observations, domain_run
+from normalizing_flow.exid_ind.curved_flow import ScenarioSampler
+from process_dataset.exid_ind.curved_slots import FRAMES, SLOTS
+from process_dataset.shared.recording_split import SEED, sha256
 from tools.artifact_paths import read_artifact_json
 from tools.dataset_paths import MAPPED_EXIT_WORLD
 
@@ -73,7 +73,7 @@ def assign_one_kind(observations, sampler, reference, executor, control, kind, p
             if not ids:
                 continue
             generators = [streams[i] for i in ids]
-            from normalizing_flow.src.curved_conditions import C0_DIM
+            from normalizing_flow.exid_ind.curved_conditions import C0_DIM
             controls = (
                 np.stack([g.random((SLOTS, 4), dtype=np.float32) for g in generators]),
                 np.stack([g.random(SLOTS, dtype=np.float32) for g in generators]),

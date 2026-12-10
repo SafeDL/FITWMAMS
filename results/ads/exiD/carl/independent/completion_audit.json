@@ -21,15 +21,14 @@
     "Base.csv": "44a60f567646e775e1d52ba60d63462cb5d79a36e565f8651c77daf5efb6b9a1",
     "Natural-Keep-Only.csv": "d421758f599b2de259a805e1c0ca23978269eed04216652c0971bb9fc8cb6041",
     "Pure-Weight Tail-Repaired.csv": "5705d1d1d4719ec9690d9bfb54325268648be5aff36b960aad335d0078218559",
-    "sealed_panel.json": "ca4d3afb9e24a0f31c1025f44576e0c39813d0a16f6f81f575d896772fcc8d80",
-    "seal_verification.json": "47fdf311dd84c1299d8e2039d12b9444b63073abf2aa2b56f43f80fd8ba221c4",
-    "recorded_roster_check.json": "65493f31713594e664f3ea0fdcbdaaf46f87c621d9dabe55d83e06e9313f7d69",
+    "sealed_panel.json": "230d55854ac9636a1c535006757301a94826a7a0af9c722f1fa90b66af4e08aa",
+    "seal_verification.json": "1e1ec7860d51e80a879e8b3eba41313dc505a6aebd019af029b94504379dab64",
+    "recorded_roster_check.json": "74c93f8271be170cea747937551a2cd2a8102522a11e5219f1fed58fb51eca7a",
     "paired_results.json": "0d8ae434be4b34811b329ff1c7d9faa35c7d05702bccef122b0fe5484d21173a",
     "common_safe_motion.csv": "e54cd2671986d6c8a7ee4c27b30d776cbb257619235d0e79490c0b475f120bbf",
     "interaction_by_target_context.csv": "0605fa25dd3b27d26a3064f356c7cc93edd86ace0f45c20d4a612373ea55d925",
     "first_terminal_transitions.csv": "c3f8555cbd83abe12b928615b2964a8b4b6f2ec976ae3b47301a0462a4f42d05",
     "endpoint_evidence.json": "773e85cd45cab27493eefbbfde4273bd3830e33332bbdd3d09537385d28435e6",
-    "playbacks/manifest.json": "e74d283bfbeaa5ac184c30015c0e23cf6d39fdd8a170918093fe9c4e87049c26",
-    "figure_qa.json": "fc1a4bd043363cfc379fb71dc31e960f03bb885dcdf963d8bde6feaec34b4125"
+    "playbacks/manifest.json": "e74d283bfbeaa5ac184c30015c0e23cf6d39fdd8a170918093fe9c4e87049c26"
   }
 }

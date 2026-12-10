@@ -26,7 +26,7 @@
   "test_role": "Previously inspected Test; frozen-model evaluation, not a fresh blind test",
   "primary_distances": "JSD in nats using existing FEATURE_EDGES with underflow and overflow; empty distributions undefined",
   "source_hashes": {
-    "hierarchical_world_model/scripts/evaluate_reference_guided_traffic.py": "6d8f5a62a5823a3f6993b0325c12c2520fa592bf814ee99ac7ded28fb8119d58",
-    "hierarchical_world_model/src/npc_experiments/frozen_road.py": "3f510eb415a1b3790acf55ec87056702ab83f8f2031e01f11bebb0fb60e96740"
+    "hierarchical_world_model/highD/evaluate_reference_guided_traffic.py": "eb3aa94b0b129661889ba51f00bf7253ac8dd8b0c63dda4354b2c84ccf001dab",
+    "hierarchical_world_model/src/npc_experiments/frozen_road.py": "a8077fa504d1f17f7fc3f55fbf1488cd324f0043943181bb50273f560408f119"
   }
 }

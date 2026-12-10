@@ -59,7 +59,7 @@ python process_dataset/highD/plot_risk_construction.py
 python process_dataset/highD/audit_risk_construction.py
 ```
 
-此入口只回读已有结果，不训练生成模型或执行世界。PCA 从固定真实尾部条件求解线性投影，不新增 Flow 采样、Diffusion 推理或仿真；无用旧布局样本文件已删除，完整原始联合先验样本仍保留。生存函数区间直接使用已有 200 次录像重采样的参数与录像索引计算，不追加拟合。`reliability_figure_contract.json` 统一保存两图的来源、口径、完整对齐与文本检查、源码检查及人工审阅；PCA 数值与可见性复核也合入其中，不重复保存零散 JSON。`reliability_summary.csv` 保存汇总数值。数据与 PNG 文本检查复用 `process_dataset/src/risk_figure_data.py`，不依赖已删除的比较图入口。字体缺失时应安装真正的 Times New Roman，绘图入口会拒绝使用其他字体代替。
+此入口只回读已有结果，不训练生成模型或执行世界。PCA 从固定真实尾部条件求解线性投影，不新增 Flow 采样、Diffusion 推理或仿真；无用旧布局样本文件已删除，完整原始联合先验样本仍保留。生存函数区间直接使用已有 200 次录像重采样的参数与录像索引计算，不追加拟合。`reliability_figure_contract.json` 统一保存两图的来源、口径、完整对齐与文本检查、源码检查及人工审阅；PCA 数值与可见性复核也合入其中，不重复保存零散 JSON。`reliability_summary.csv` 保存汇总数值。数据与 PNG 文本检查复用 `process_dataset/highD/risk_figure_data.py`，不依赖已删除的比较图入口。字体缺失时应安装真正的 Times New Roman，绘图入口会拒绝使用其他字体代替。
 
 `process_dataset/highD/run_risk_construction.py` 的 `evt` 和 `source` 阶段 保留已完成实验的复现入口，恢复执行须使用匹配的冻结源码和资产；当前图重画不需要调用它。追加执行遵循根 `AGENTS.md` 的研究与数据约定。PNG 按用户要求免除 PDF／SVG 导出和 PDF 专属检查，使用 Matplotlib Agg 图面文本检查、严格对齐检查和逐面板人工审阅。
 

@@ -11,7 +11,6 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
 from hierarchical_world_model.src.core.utils import load_json, save_json
-from hierarchical_world_model.src.npc_experiments.animations import vehicle_polygons
 from tools.playback_style import (
     EGO_COLOR,
     ROAD_COLOR,
@@ -25,6 +24,17 @@ TRACE_ARCHIVE = SOURCE / "intervention_traces.npz"
 MANIFEST = SOURCE / "intervention_playbacks/manifest.json"
 OUTPUT = ROOT / "figures/hierarchical_world_model/highD/bridge/intervention_playbacks"
 TRACKING_SEED = 20261015
+
+
+def vehicle_polygons(states, dimensions):
+    """Keep actual dimensions, orientation and equal physical axis scales."""
+    corners = np.asarray([[-1, -1], [1, -1], [1, 1], [-1, 1]])
+    local = dimensions[:, None] * corners[None] / 2
+    heading = np.arctan2(states[:, 3], states[:, 2])
+    cosine, sine = np.cos(heading)[:, None], np.sin(heading)[:, None]
+    x = local[..., 0] * cosine - local[..., 1] * sine
+    y = local[..., 0] * sine + local[..., 1] * cosine
+    return np.stack((x, y), -1) + states[:, None, :2]
 FILENAMES = {
     "braking": "ego_braking.gif",
     "acceleration": "ego_acceleration.gif",

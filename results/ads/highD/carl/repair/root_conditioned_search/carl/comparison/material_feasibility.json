@@ -1,13 +1,13 @@
 {
   "available_roots": 12,
   "comparison": {
-    "path": "/home/hp/FITWMAMS/results/ads/carl_repair/three_source/root_conditioned_search/carl/comparison/report.json",
-    "sha256": "be594006514295bbb2511a20d6019746bb239c9de3a95e25bc424d0604f52d94"
+    "path": "/home/hp/FITWMAMS/results/ads/highD/carl/repair/root_conditioned_search/carl/comparison/report.json",
+    "sha256": "0f2d96c6fe996c6145eaf98ec321f64c534a3b7554fc13c92ed5624f9ed629ed"
   },
   "interpretation": "Final material eligibility is determined by qualification, linked isolation and samplable training anchors.",
   "new_policy_or_simulator_calls": 0,
   "outputs": {
-    "path": "/home/hp/FITWMAMS/results/ads/carl_repair/three_source/root_conditioned_search/carl/comparison/outputs.csv",
+    "path": "/home/hp/FITWMAMS/results/ads/highD/carl/repair/root_conditioned_search/carl/comparison/outputs.csv",
     "sha256": "1c62fe4694638e9e3b8cc3c53bcb8a12538d89a15522c6c3443c99e25bfb1e3c"
   },
   "qualified_outputs": 1138,

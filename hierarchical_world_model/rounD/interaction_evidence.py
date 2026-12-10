@@ -7,7 +7,7 @@ import pandas as pd
 from ads.common.instances import file_hash
 from hierarchical_world_model.rounD.fixed_interaction_evaluation import EVIDENCE
 from hierarchical_world_model.rounD.handover_calibration import OUTPUT
-from process_dataset.src.risk_construction import cluster_rate_interval
+from process_dataset.shared.risk_construction import cluster_rate_interval
 
 CONTROL = "always_reference"
 CANDIDATE = "selective_handover"

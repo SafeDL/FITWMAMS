@@ -14,9 +14,9 @@ from ads.common.cross_domain_seal import run
 from ads.common.native_policy_evaluation import ARMS
 from ads.common.new_ads_cases import freeze
 from ads.common.randomness import named_stream
-from hierarchical_world_model.src.curved_qualification import encode_scene
-from normalizing_flow.src.curved_conditions import Observations
-from process_dataset.src.recording_split import SEED, sha256
+from hierarchical_world_model.exid_ind.curved_qualification import encode_scene
+from normalizing_flow.exid_ind.curved_conditions import Observations
+from process_dataset.shared.recording_split import SEED, sha256
 
 
 def approved_weights(root, stage):

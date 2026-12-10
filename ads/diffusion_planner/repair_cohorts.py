@@ -21,7 +21,6 @@ FINAL = OUTPUT / "independent"
 ARCHIVE = REPO_ROOT / "results/ads/highD/failure_search"
 HISTORY = REPO_ROOT / "results/ads/highD/training_inputs/baseline_corrections"
 PRIOR = REPO_ROOT / "results/ads/highD/training_inputs"
-DESIGN = REPO_ROOT / "doc/algorithm_design.md"
 RUN = "diffusion_planner_three_source_repair"
 WORK = REPO_ROOT / "results/ads/highD/diffusion_planner/repair/execution"
 
@@ -120,7 +119,7 @@ def historical_usage():
     any_use, protected = set(), set()
     for directory, children, files in os.walk(OUTPUT.parents[1]):
         children[:] = [name for name in children if name not in {
-            "attempts", "source_snapshot", "queries", "samples", "executions", "instances"
+            "attempts", "queries", "samples", "executions", "instances"
         } and Path(directory) / name != OUTPUT]
         if "usage.sqlite" not in files:
             continue
@@ -148,10 +147,17 @@ def generate():
     with (directory / "generation.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         settings = cohort_settings(RUN)
-        original_settings = ARCHIVE / "search/source_snapshot/ads/configs/safety_enhanced.yaml"
-        verify({"path": original_settings, "sha256": sealed_prior["settings_sha256"]})
-        contract = dict(master_seed=SEED, settings=reference(SETTINGS), design=reference(DESIGN),
-                        stream=RUN, count=COUNT, outcome_queries=0, worlds=sealed_prior["world_assets"],
+        worlds = {}
+        for kind in KINDS:
+            sampler, _, _, assets = load_world(settings, distribution=kind)
+            del sampler
+            expected = sealed_prior["world_assets"][kind]
+            if any(assets[key] != value for key, value in expected.items()
+                   if key != "world_implementation"):
+                raise ValueError(f"Frozen world inputs differ for {kind}")
+            worlds[kind] = assets
+        contract = dict(master_seed=SEED, settings=reference(SETTINGS),
+                        stream=RUN, count=COUNT, outcome_queries=0, worlds=worlds,
                         checkpoints={"official": official_sha256})
         save_once(OUTPUT / "cohorts/contract.json", contract)
         used, _ = historical_usage()
@@ -165,12 +171,9 @@ def generate():
         torch.set_num_threads(1)
         manifests = {}
         for kind in KINDS:
-            sampler, _, _, assets = load_world(settings, distribution=kind)
-            del sampler
-            if assets != contract["worlds"][kind]:
-                raise ValueError(f"Generated world differs from historical {kind} world")
             paths, actual = generate_pool(settings, directory, name=kind, kind=kind,
                                           purpose="final_test", count=COUNT)
+            assets = worlds[kind]
             if actual != assets or len(paths) != COUNT:
                 raise ValueError("Incomplete or incompatible cohort")
             rows = []
@@ -191,7 +194,6 @@ def generate():
             manifests[kind] = reference(manifest)
         save_once(OUTPUT / "cohorts/sealed.json", dict(contract=reference(OUTPUT / "cohorts/contract.json"),
                   purpose_manifests={"final_test": manifests}, policies_executed=0, world_assets=contract["worlds"]))
-
 
 
 if __name__ == "__main__":

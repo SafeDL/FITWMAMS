@@ -17,8 +17,8 @@ from ads.carl.recovery_examples import examples
 from ads.carl.repair_objective import configure
 from ads.common.new_ads_admission import world_assets
 from ads.common.new_ads_cases import freeze
-from normalizing_flow.src.curved_conditions import Observations
-from process_dataset.src.recording_split import SEED, sha256
+from normalizing_flow.exid_ind.curved_conditions import Observations
+from process_dataset.shared.recording_split import SEED, sha256
 
 TRAIN = ADAPTATION / "train_cohort.json"
 VAL = ADMISSION / "val_cohort.json"

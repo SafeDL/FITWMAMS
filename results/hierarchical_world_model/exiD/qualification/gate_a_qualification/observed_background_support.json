@@ -7,9 +7,9 @@
   "observed_background_valid": 863,
   "seed": 20260926,
   "observed_support_sha256": "4d103f13bb3bac8f2fbdff3d357e7a0bd2c12d264f14b07f8d1d21fbf64a7781",
-  "reused_observed_sha256": "aa35d4f67c20871359b86544ab7ccab61873d4d2ef9367cca9f9519bd43d5080",
+  "reused_observed_sha256": "4d103f13bb3bac8f2fbdff3d357e7a0bd2c12d264f14b07f8d1d21fbf64a7781",
   "panel_receipt_sha256": {
-    "tail": "d1180eed9fd3f450efe66243335a7f5c399fd201170e52934f6b6aa85f978e25",
-    "natural": "9f47daa3bb5745aa609345da5bb6c5ef5163d0b15faed97e9fb8ba6112a4ce08"
+    "tail": "22b03927c4126bf48fb9b1765d259c38c3e3975f7767f53a13b79e30d80f9187",
+    "natural": "675931433ea4cd9f89b624f7b30ada4c76617ab09080fc8347fe0e11b082258c"
   }
 }

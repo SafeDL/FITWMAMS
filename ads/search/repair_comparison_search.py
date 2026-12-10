@@ -26,9 +26,8 @@ from ads.search.paired_engine import PairedConfig, PairedSearch
 from ads.search.paired_runtime import RESULTS_ROOT, append_record, snapshot_sources
 from ads.search.paired_state import BudgetExceeded, GainConfig, ResourceCaps
 
-OUTPUT = REPO_ROOT / "results/ads/highD/failure_search"
+OUTPUT = REPO_ROOT / "results/ads/highD/failure_search/runs"
 SETTINGS = REPO_ROOT / "ads/configs/highd.yaml"
-DESIGN = REPO_ROOT / "doc/algorithm_design.md"
 PRODUCTION = RESULTS_ROOT / "full_budget_search"
 ALGORITHMS = ("diffusion_planner", "carl")
 METHODS = ("uniform", "allocated")
@@ -88,9 +87,9 @@ def contract(output):
                                  config=asdict(config), caps=old["caps"],
                                  active_cap_s=900 * math.ceil((prior_times[repeat] + 300) / 900),
                                  stream=named_stream("search_source_and_carl", group + "_world")))
-    sources = snapshot_sources(output / "search")
+    sources = snapshot_sources()
     plan = dict(schema="paired_search_source_and_carl_v1", master_seed=SEED,
-                settings_sha256=file_hash(SETTINGS), design_sha256=file_hash(DESIGN),
+                settings_sha256=file_hash(SETTINGS),
                 history={name: file_hash(PRODUCTION / name) for name in ("protocol.json", "report.json")},
                 prior_active_search_s=prior_times, world=assets,
                 policies={a: file_hash(path) for a, path in paths.items()},
@@ -101,7 +100,7 @@ def contract(output):
                 wall_rule="Sequential jobs on one GPU. Active spending includes launch, persistence and independent audit. Calls already in progress can settle after the cap. Common output prefix uses the smaller completed total, bounded by the preset cap.",
                 cap_rule="Historical production hard call caps. Count generation acceptance checks in the same physics cap. Wall cap is the larger of measured additional or historical attempt time, plus 300 s, rounded up to 900 s.")
     write_json(target, plan)
-    return plan
+    return read(target)
 
 
 def run_job(output, name):

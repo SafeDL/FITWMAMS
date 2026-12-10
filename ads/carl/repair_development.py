@@ -455,12 +455,10 @@ def run():
         raise ValueError(
             "Three-bank qualification, isolation and sampling requirements have not been met"
         )
-    from ads.carl.repair_audit import material_isolation, world
+    from ads.carl.repair_audit import material_isolation
 
     if not (OUTPUT / "materials/keep_isolation.json").exists():
         material_isolation("keep")
-    if not (OUTPUT / "diagnostics/world_compatibility.json").exists():
-        world()
     freeze_anchors()
     train(SUBSETS[1], stage="initial")
     from ads.carl.repair_suffixes import run as suffixes

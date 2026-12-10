@@ -10,10 +10,10 @@
   "diagnostic_scope": "development, generated roots; conditional on current offroad",
   "inputs": {
     "admission_audit.json": "d69e35d7e62dfd67c3f2db7796c6b360bfa95dd9abdf60309b613a656c33314d",
-    "allocation.json": "47c599e49f5dcbe808430350c63323fdaa472a0c108ebec7a67df7749ba6394a",
+    "allocation.json": "b4cf083a6665198a9304f39195b38f2c0c38ed8af3ed4184d346fcc4845080d7",
     "attribution.csv": "3f5d36108c218c3e476c23942c43c53063e76664c3f016f500f11f97af248a16",
-    "failures.json": "2a98d3efb5dd413e9ba96d4754a5cef7f25bc2396d2ef72ccccae33110c5218a",
-    "official_comparison.json": "491067818caf0d80b188fc9aced6c173ae4217a9b54ec035686057074eb3355c",
+    "failures.json": "cbda97ac197916aa82ebecbf7a1aa1354b12fe4c9b1988182f55ae4ea3be2fd5",
+    "official_comparison.json": "f99a4335ebe57871cba5292ffa5fc9398d633ca7a123d1009e4438921eae0fb1",
     "same_prefix_outcomes.csv": "da5f1ed058ab22787dfa5d39b0a5918ad97d42f0110264c888ca7e2e72587956"
   },
   "mechanisms": {

@@ -11,7 +11,7 @@ from ads.flow_planner.rounD.gate_a_flow import observe
 from ads.flow_planner.rounD.planner import rollout_policy
 from ads.flow_planner.rounD.rollout import clean_before, layout
 from hierarchical_world_model.rounD.interaction_evaluation import known_context
-from process_dataset.src.safety_envelope_risk import oriented_box_gap
+from process_dataset.shared.safety_envelope_risk import oriented_box_gap
 
 METHODS = ("uniform_subset", "adaptive_basic", "equal_cost_adaptive")
 REPETITIONS = (6, 7, 8)

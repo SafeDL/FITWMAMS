@@ -1,6 +1,6 @@
 # 共享训练数据
 
-这里保存从 [highD 原始录像](../data/)准备的场景条件、时序缓存和驾驶行为观测。Flow、Diffusion、交通世界和 ADS 按各自协议读取这份共享数据。
+这里保存从 [highD 原始录像](../data/)准备的场景条件、时序缓存和驾驶行为观测（见 [数据集总览](../../README.md)）。Flow、Diffusion、交通世界和 ADS 按各自协议读取这份共享数据。
 
 ## 文件结构
 
@@ -37,6 +37,6 @@
 
 有效车辆保留实际长宽；缺失槽位尺寸在条件数据中为零，在时序缓存中为 4.8 m × 1.8 m 占位，读取时必须结合有效性标记。`driver_behavior/manifest.json` 与 `driver_behavior/interaction_response/manifest.json` 还用于冻结模型的数据身份校验，应保留原文件及时间戳。
 
-场景条件与时序来自 `results/evt/highD/natural_segments.csv`，生成入口见 [process_dataset](../../../process_dataset/README.md)。NPC 数据直接来自完整 highD 原录像，不局限于七车短片段，由 `hierarchical_world_model.src.stochastic_drivers.raw_data.prepare_raw_data()` 与当前响应数据提取器生成。每段录像的事件与轨迹临时分片在三个 split 完整汇总并保存报告后删除，保留 `NN.npz`。
+场景条件与时序来自 `results/evt/highD/natural_segments.csv`，生成入口见 [process_dataset](../../../process_dataset/README.md)。NPC 数据直接来自完整 highD 原录像，由 [驾驶行为提取](../../../hierarchical_world_model/src/stochastic_drivers/raw_data.py)与[响应数据提取](../../../hierarchical_world_model/src/stochastic_drivers/response_data.py)生成。三个划分完整汇总后保留各录像的 `NN.npz`。
 
 误差库重标定会从原始录像和冻结 Train 计划重建中间窗口，临时保存到 `results/hierarchical_world_model/highD/bridge/.cache/error_trajectories/`，模型和报告成功写入后清理。日常仿真使用发布的经验误差库，不需要这些全量临时窗口。

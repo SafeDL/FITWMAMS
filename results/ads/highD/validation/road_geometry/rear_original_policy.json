@@ -15,7 +15,7 @@
   "full_horizon": false,
   "id": "rear_original_policy",
   "initial_position_change_m": 0.0,
-  "instance": "/media/hp/DATA/nuplan_workspace/exp/danger_knowledge/validity_retest/instances/rear.npz",
+  "instance": "/home/hp/FITWMAMS/results/ads/highD/validation/road_geometry/instances/rear.npz",
   "instance_hash": "9726fad7ad151c05afc5865bc36ff94972275e4106f51cbd6a8a92fab7b6337f",
   "kind": "original_policy",
   "npc_collision": false,
@@ -25,7 +25,7 @@
   "physics_steps": 19,
   "progress_m": 21.898996353149414,
   "status": "completed",
-  "trace": "/media/hp/DATA/nuplan_workspace/exp/danger_knowledge/validity_retest/rear_original_policy.npz",
+  "trace": "/home/hp/FITWMAMS/results/ads/highD/validation/road_geometry/rear_original_policy.npz",
   "trace_sha256": "d37d3b971388ca948e12470434abd7b7aa38a5ffeed3d7e6b292e59f8eaeb9dc",
   "wall_seconds": 0.7090931239945348
 }

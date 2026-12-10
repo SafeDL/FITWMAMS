@@ -17,7 +17,7 @@ from ads.common.instances import GeneratedInstance, array_hash, file_hash
 from ads.common.physical_identity import SCHEMA as PHYSICAL_SCHEMA
 from ads.common.physical_identity import physical_hash
 from ads.common.reporting import write_json
-from ads.common.rss import PARAMETER_ID
+from ads.search.rss import PARAMETER_ID
 from ads.common.safety import initial_safety
 from ads.common.witness import valid_search_execution
 from ads.search.paired_state import Qualification

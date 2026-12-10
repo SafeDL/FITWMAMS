@@ -12,15 +12,15 @@ from shapely import intersects_xy
 
 from ads.common import policy_directory
 from ads.common.lanelet_planner import ARMS, published_policy, rollout
-from hierarchical_world_model.src.curved_calibration import load_train_assets
-from hierarchical_world_model.src.curved_evaluation import scene_identity
-from hierarchical_world_model.src.curved_qualification import restore_scene
-from hierarchical_world_model.src.curved_world import tangent
-from normalizing_flow.src.curved_conditions import Observations, domain_run, legal
-from process_dataset.src.curved_slots import CLASSES, FRAMES
-from process_dataset.src.geometry import wrap
-from process_dataset.src.recording_split import SEED, sha256
-from process_dataset.src.safety_envelope_risk import oriented_box_gap
+from hierarchical_world_model.exid_ind.curved_calibration import load_train_assets
+from hierarchical_world_model.exid_ind.curved_evaluation import scene_identity
+from hierarchical_world_model.exid_ind.curved_qualification import restore_scene
+from hierarchical_world_model.exid_ind.curved_world import tangent
+from normalizing_flow.exid_ind.curved_conditions import Observations, domain_run, legal
+from process_dataset.exid_ind.curved_slots import CLASSES, FRAMES
+from process_dataset.shared.geometry import wrap
+from process_dataset.shared.recording_split import SEED, sha256
+from process_dataset.shared.safety_envelope_risk import oriented_box_gap
 from tools.artifact_paths import PROJECT_ROOT, read_artifact_json, relocated_source_digest
 from tools.dataset_paths import MAPPED_EXIT_WORLD
 
@@ -193,7 +193,7 @@ def run(dataset, run, device, *, batch_size=24, qualified_panel=None, recorded_p
         raise ValueError("Mismatch between frozen world and selected response")
     if world_freeze.get("status") != "pass":
         raise ValueError("Gate A requires passed world validation")
-    runtime = PROJECT_ROOT / "hierarchical_world_model/src"
+    runtime = PROJECT_ROOT / "hierarchical_world_model/exid_ind"
     if any(sha256(runtime / name) != relocated_source_digest(runtime / name, world_freeze["source_sha256"][name],
                                                            dataset=dataset)
            for name in ("curved_world.py", "curved_support.py")):
@@ -204,7 +204,7 @@ def run(dataset, run, device, *, batch_size=24, qualified_panel=None, recorded_p
         qualified_panel, = parents
     if any(sha256(qualified_panel / name) != digest for name, digest in expected_panels.items()):
         raise ValueError("Gate A development differs from the world qualification evidence")
-    from hierarchical_world_model.src.curved_world import Control
+    from hierarchical_world_model.exid_ind.curved_world import Control
     assets = load_train_assets(run, response["thresholds"], Control(**response["control"]))
     output = policy_directory(run) / "gate_a"
     output.mkdir(parents=True, exist_ok=True)

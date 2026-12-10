@@ -9,7 +9,7 @@ from ads.common.lanelet_native import due
 from ads.common.new_ads_adaptation_data import recorded_inputs
 from ads.common.new_ads_admission import physical_command
 from ads.common.randomness import PolicyRandomContext
-from hierarchical_world_model.src.curved_world import (
+from hierarchical_world_model.exid_ind.curved_world import (
     DT,
     CurvedLane,
     CurvedVehicle,
@@ -17,7 +17,7 @@ from hierarchical_world_model.src.curved_world import (
     RoadNetwork,
     snapshot,
 )
-from process_dataset.src.recording_split import SEED
+from process_dataset.shared.recording_split import SEED
 
 
 def project(inputs, action, assets):

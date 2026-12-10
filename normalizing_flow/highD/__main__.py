@@ -3,10 +3,10 @@
 import argparse
 from pathlib import Path
 
-from normalizing_flow.src.data import build_scenario_dataset
-from normalizing_flow.src.evaluation import evaluate_tail_flow
-from normalizing_flow.src.train import train_natural_flow, train_tail_flow
-from normalizing_flow.src.utils import load_yaml, setup_logging
+from normalizing_flow.highD.data import build_scenario_dataset
+from normalizing_flow.highD.evaluation import evaluate_tail_flow
+from normalizing_flow.highD.train import train_natural_flow, train_tail_flow
+from normalizing_flow.shared.utils import load_yaml, setup_logging
 from tools.artifact_paths import PROJECT_ROOT
 
 

@@ -13,7 +13,7 @@ from ads.common.lanelet_witness import (
 )
 from ads.common.vector_witnesses import rear_closing
 from ads.flow_planner.rounD.gate_a_adapters import NativeTracker
-from process_dataset.src.curved_slots import FRAMES
+from process_dataset.exid_ind.curved_slots import FRAMES
 
 
 def find(entry, assets, failed, budget):

@@ -31,7 +31,7 @@
 
 仅在当前可见后车沿自车走廊逼近且前方畅通时保留后向碰撞监督。后向锚点从 47 例的 196 个筛至 11 例的 28 个，统一应对家族后保留 26 个。路由器加入八维扇区运动学特征，`pace` 专家限幅为 `0.25`。中性路由监督对未扰动 Train、Natural-Keep 和 Tail-Safe-Keep 三路等权，Train 中前方有车的锚点采用两倍采样权重。250 步候选一次通过五项开发门禁。长尾综合违规由 Base 的 151 例和保持臂的 153 例降至 139 例，双对照的共同安全进度变化为 −0.301／−0.365 m。Val 预测漂移为 0.01825 m，96 窗的 `P(pace)` 均低于 0.10。[现行冻结收据](vector_planner/repair/development/release.json) · [开发配对](vector_planner/repair/development/20260926/250/decision.json) · [训练协议](vector_planner/repair/20260926/protocol.json)
 
-冻结训练协议的 `router_supervision` 文本沿用了第六轮描述。第七轮实际执行的三路等权配方由 `neutral_balance` 字段记录，训练代码和定向测试均可复核。[中性监督实现](../../../ads/vector_planner/inD/repair.py#L303) · [定向测试](../../../ads/tests/test_ind_vector_planner.py#L90)
+冻结训练协议的 `router_supervision` 文本沿用了第六轮描述。第七轮实际执行的三路等权配方由 `neutral_balance` 字段记录，训练代码和定向测试均可复核。[中性监督实现](../../../ads/vector_planner/inD/repair.py#L303) · [定向测试](../../../ads/tests/test_curved_planners.py)
 
 ## 已发布独立评价
 
@@ -50,3 +50,5 @@
 走廊只读复验覆盖 192 个实例及其三臂共 576 个窗执行。固定录像的地图上下文审计覆盖 5,439 个窗执行。在真人车身全程位于走廊内的 1,249 窗中，修复臂相对 Base 的越界由 213 降至 185 例，碰撞均为 126 例。五组配对回放以 25 Hz 保存逐帧证据。[走廊复验](vector_planner/evaluation/corridor_audit_summary.csv) · [地图上下文计数](vector_planner/evaluation/offroad_map_context_summary.csv) · [回放清单及逐帧证据](vector_planner/evaluation/playbacks/manifest.csv) · [GIF](../../../figures/ads/inD/vector_planner/evaluation/playbacks/)
 
 在项目根目录执行 `python -m ads.comparison.frozen_safety` 可校验封存、三种子逐批结果及主种子跨域配对统计。[复核实现](../../../ads/vector_planner/inD/independent_report.py)
+
+三组独立配对共用主种子的 [Base 逐例结果](vector_planner/evaluation/20260926/Base.csv)。各随机种子的修复臂输出和配对收据保存在各自目录。

@@ -81,14 +81,14 @@
   "frozen_MOBIL_and_lane_correction": true,
   "frozen_assets": {
     "idm_population.npz": "2488e3d6dae615861dc5e15ec216437cbe68f1689ff856deeaaf3216f11ac75e",
-    "lane_trajectory.json": "9305f29a2af57f2fa492e0dcc1e78f491ba24b2829aabb07619c2a2f5f6b6f7f"
+    "lane_trajectory.json": "99688bcdd04cfddc11d9f6e7be1d3e8604927d583bd2c5ad6d692ab521c3f8e9"
   },
   "observation_definition_sha256": "7aada9456f6fe1a26fa637f0c032618eae2319587f644bb013dc1c28231583d3",
   "selected_ridge": 0.1,
   "selection_split": "val",
   "source": {
     "mtime_ns": 1792311517671227819,
-    "path": "/home/hp/FITWMAMS/results/highd_shared_training_data/driver_behavior/interaction_response/manifest.json",
+    "path": "/home/hp/FITWMAMS/natural_dataset/highD/prepared/driver_behavior/interaction_response/manifest.json",
     "size_bytes": 16523
   },
   "test_used": false,

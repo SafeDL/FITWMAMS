@@ -4,10 +4,10 @@
   "seed": 20260926,
   "status": "base_frozen",
   "selected_update": 1200,
-  "frozen_base_path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/exiD/carl_highway_repair/base_adaptation/base.pth",
+  "frozen_base_path": "/home/hp/FITWMAMS/results/ads/exiD/carl/base_adaptation/base.pth",
   "frozen_base_sha256": "16c5f47aa1b9aa520ff911b1456b4a055ec89c5785581f9ba006f45d3325432a",
-  "deployment_sha256": "0e95765e0be912c2f6d9c3323ad531c26fbe2c611c61c4c8cd3d329acda23b03",
-  "world_sha256": "49904a0561ebd22ecce55da316851f9bf1fd2a8fb420c2f6367cf2855ebcb5d0",
+  "deployment_sha256": "479889c8c6d2c5b65aa1f347f6a98969480342ddec5bc9bef2893c8425aec363",
+  "world_sha256": "9ba8addcb1c91cdb1392be62b09496dbbf69943699348d2570610bf5967039d9",
   "val_sha256": "67fdff4d14c05ae5e47d442de3694ddd27fad2bb132279304354e480fd5b048f",
   "by_task": {
     "curved_onramp": {

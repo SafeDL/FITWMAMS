@@ -1,6 +1,6 @@
 {
   "long_horizon_traffic_distributions": {
-    "path": "figures/hierarchical_world_model/highD/natural_traffic/long_horizon_traffic_distributions.png",
+    "path": "figures/hierarchical_world_model/highD/supporting_diagnostics/long_horizon/long_horizon_traffic_distributions.png",
     "sha256": "53cc4505fb219be3a2e18c140699f3ab50e4fd617190d73c745f922d4b75bad4",
     "width_inches": 7.2,
     "height_inches": 2.55,
@@ -716,7 +716,7 @@
     }
   },
   "long_horizon_natural_traffic": {
-    "path": "figures/hierarchical_world_model/highD/natural_traffic/long_horizon_natural_traffic.png",
+    "path": "figures/hierarchical_world_model/highD/supporting_diagnostics/long_horizon/long_horizon_natural_traffic.png",
     "sha256": "1d2857d75d2d5505b0bd52448f2b53d0458b007d318acda9fd58186cd80a1324",
     "width_inches": 7.2,
     "height_inches": 4.3,
@@ -3512,7 +3512,7 @@
     }
   },
   "long_horizon_distribution_evolution": {
-    "path": "figures/hierarchical_world_model/highD/natural_traffic/long_horizon_distribution_evolution.png",
+    "path": "figures/hierarchical_world_model/highD/supporting_diagnostics/long_horizon/long_horizon_distribution_evolution.png",
     "sha256": "b88c588695cc3b09688b7edc8c190d4d134be855ea9efa9c37a22604fed77a22",
     "width_inches": 7.2,
     "height_inches": 4.2,

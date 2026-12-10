@@ -11,11 +11,11 @@ from ads.common.cross_domain_admission import read
 from ads.common.cross_domain_gate_a import native_history
 from ads.common.new_ads_adaptation_data import actor_slots, local_poses, recorded_world
 from ads.vector_planner.inD.model import inputs, observe
-from hierarchical_world_model.src.curved_world import tangent
-from normalizing_flow.src.curved_conditions import Observations
-from process_dataset.src.curved_slots import FRAMES
-from process_dataset.src.geometry import corners, wrap
-from process_dataset.src.recording_split import sha256
+from hierarchical_world_model.exid_ind.curved_world import tangent
+from normalizing_flow.exid_ind.curved_conditions import Observations
+from process_dataset.exid_ind.curved_slots import FRAMES
+from process_dataset.shared.geometry import corners, wrap
+from process_dataset.shared.recording_split import sha256
 from tools.dataset_paths import ads_directory, world_directory
 
 RUN = ads_directory("inD", "vector_planner")

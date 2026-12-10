@@ -1,11 +1,11 @@
 {
-  "bridge_validation": "/home/hp/FITWMAMS/results/hierarchical_world_model/bridge/test_report.json",
+  "bridge_validation": "/home/hp/FITWMAMS/results/hierarchical_world_model/highD/bridge/test_report.json",
   "diffusion": {
     "mtime_ns": 1791307976402222200,
-    "path": "/media/hp/DATA/nuplan_workspace/FITWMAMS_models/diffusion/background/best_background_diffusion.pt",
+    "path": "/home/hp/FITWMAMS/results/diffusion/highD/checkpoints/best_background_diffusion.pt",
     "size_bytes": 3193029
   },
-  "driver_parameter_source": "/home/hp/FITWMAMS/results/hierarchical_world_model/model_assets/idm_population.npz",
+  "driver_parameter_source": "/home/hp/FITWMAMS/results/hierarchical_world_model/highD/model_assets/idm_population.npz",
   "driver_population": {
     "log_cov": [
       [
@@ -67,16 +67,16 @@
       "onset_horizon_seconds": 1.0,
       "opposite_first_crossing": "keep; later return cannot confirm original cue"
     },
-    "longitudinal_calibration": "/home/hp/FITWMAMS/results/hierarchical_world_model/bridge/npc_calibration.json",
-    "npc_calibration": "/home/hp/FITWMAMS/results/hierarchical_world_model/model_assets/selection_history.json",
+    "longitudinal_calibration": "/home/hp/FITWMAMS/results/hierarchical_world_model/highD/bridge/npc_calibration.json",
+    "npc_calibration": "/home/hp/FITWMAMS/results/hierarchical_world_model/highD/model_assets/selection_history.json",
     "raw_data": {
       "mtime_ns": 1791787451595096673,
-      "path": "/home/hp/FITWMAMS/results/highd_shared_training_data/driver_behavior/manifest.json",
+      "path": "/home/hp/FITWMAMS/natural_dataset/highD/prepared/driver_behavior/manifest.json",
       "size_bytes": 2844
     }
   },
   "fit_split": "train",
-  "lane_trajectory_model": "/home/hp/FITWMAMS/results/hierarchical_world_model/model_assets/lane_trajectory.json",
+  "lane_trajectory_model": "/home/hp/FITWMAMS/results/hierarchical_world_model/highD/model_assets/lane_trajectory.json",
   "lane_trajectory_model_mtime_ns": 1791714514669677080,
   "limitations": "Test with observed K_GT measures conditional reconstruction. Generated ADS scenes have no unique trajectory truth; neither branch is safety certification.",
   "mobil": {
@@ -285,14 +285,14 @@
     "politeness": 0.19021502807736396,
     "slope": 0.055139950069021795
   },
-  "mobil_source": "/home/hp/FITWMAMS/results/hierarchical_world_model/model_assets/mobil.json",
+  "mobil_source": "/home/hp/FITWMAMS/results/hierarchical_world_model/highD/model_assets/mobil.json",
   "response_protocol": "positive_body_gap_and_observed_lateral_trend",
   "response_selection": "observed interaction plan applicability",
   "selected_arm": "tracking_npc_takeover",
   "selected_model": "mobil",
   "selection_reason": "Train calibration and bounded search, frozen Val selection",
   "selection_split": "val",
-  "source": "/home/hp/FITWMAMS/results/highd_shared_training_data/driver_behavior",
+  "source": "/home/hp/FITWMAMS/natural_dataset/highD/prepared/driver_behavior",
   "status": "selected_after_shared_val_review",
   "test_used_for_selection": false
 }

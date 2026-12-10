@@ -10,7 +10,7 @@ import torch
 from ads.carl.recovery_examples import examples
 from ads.common.new_ads_adaptation_data import recorded_inputs
 from ads.common.new_ads_cases import freeze
-from process_dataset.src.recording_split import SEED, sha256
+from process_dataset.shared.recording_split import SEED, sha256
 
 
 def material_inputs(observations, rows, folder, adapter, assets):

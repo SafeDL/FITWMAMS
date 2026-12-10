@@ -11,7 +11,7 @@ from ads.common.randomness import PolicyRandomContext
 from ads.common.safety import initial_safety
 from hierarchical_world_model.src.execution import trajectory_event_risk
 from hierarchical_world_model.src.reaction_controller import ManeuverPhase
-from process_dataset.src.safety_envelope_risk import (
+from process_dataset.shared.safety_envelope_risk import (
     SafetyEnvelopeRiskOptions,
     pairwise_safety_envelope_intrusion,
 )

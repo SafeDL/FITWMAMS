@@ -10,15 +10,15 @@
     "Tail-Repaired"
   ],
   "evidence_sha256": {
-    "Natural-Keep-Only_natural.csv": "8f703847c5057a3d84729a4b59ee5a65f38e1feb58f5fe0eb1c7ff74c92a52b4",
-    "Natural-Keep-Only_recorded.csv": "197407a25dbb9361552c94cddad53689d298b10e8e744823ed17f34399e46dc1",
-    "Natural-Keep-Only_tail.csv": "c804f2b80857df3721df6fdf32e27f32528334dafc3134cb6e48047181d5c888",
-    "Official_natural.csv": "5adfe655918ad796b258aa48de9aa22e4205d27276dcd0707045bcf2d2d8b711",
-    "Official_recorded.csv": "ac1cf94d6aa6ef1bca3a9dfcfcf32a70a980f664e616ebe4ea293a84b15dabcc",
-    "Official_tail.csv": "5791c1af01a0ba91fd6335bc516b35391847b7596937871832b827d124baa030",
-    "Tail-Repaired_natural.csv": "8ba1147a450590c8769a0a67a9bfd1f0699fd2895797163b9f5bf48efcad1a5b",
-    "Tail-Repaired_recorded.csv": "4547a5f3c05b78a9e26d4a197c409a3e699bc4de6b9067cb7205f16c16776ec7",
-    "Tail-Repaired_tail.csv": "e71f90c8efd22c0bf0869af7603bd4f401a57fea6f4a463030d692ac6949e190",
+    "Natural-Keep-Only_natural.csv": "82858f189672bd047b80e5e6ee2c6bf76a066739360805e9fb5b0cc4624e91f1",
+    "Natural-Keep-Only_recorded.csv": "1220ca5cc390d39ec25ed9fbbf733bea7a8934ba91ab5881960100836ecd72aa",
+    "Natural-Keep-Only_tail.csv": "2d502ae18da2f149711d397798fe05959676da419fa50bc25714ccea8680892d",
+    "Official_natural.csv": "f2d57e50721e7422f032ee9290c3e97d619038886f9e18ed0166a9c5a0273328",
+    "Official_recorded.csv": "4c015b1590357cd2faab7f4b0d4271c2605a8e7f0919f0182855439fdae29e56",
+    "Official_tail.csv": "a232bfb36ce0be924d1bb126d1fe5d94faa572e829c2353ae5a8dddbfa5e8d4e",
+    "Tail-Repaired_natural.csv": "fe5492b9a9b8e94adf9a9af3b6c12ad47f209ecb8581ece621aa429409de8ccc",
+    "Tail-Repaired_recorded.csv": "66919d4f4fff012d264774c092196d8aac48203c733e595bf0430390661e4628",
+    "Tail-Repaired_tail.csv": "44606f8e42fbf332a1935641c9abb3413fda4edacb566d9276871d3d766d7a54",
     "admission_counts.csv": "045cbd838d08f10f52ab9d83ca0eb1595057e1d2f42ab55b79a894b659df025e",
     "admission_rejections.csv": "3b281f2a8cde410391ca0628223132ab46e7f90d99179b54d5a5e5217252c193",
     "generated.csv": "125e139eb083b35a9f41abd780448f2ccafc68a9919061ef93f7eba235930106",
@@ -27,10 +27,10 @@
     "recorded_by_recording.csv": "033af303733a12bc0a03e30113b83233bed9205a58270958eea13f64e3bc7076",
     "transition_matrix.csv": "db68a1f32131355c9d2eb0ee2d18fd5ee37ff9a8bf1455d9fdf4369ce0229bfd"
   },
-  "execution_sha256": "9b22f128994a03f4ca09c9af74fcb6408a8127f6bc6f9919192a638f5ebd308f",
+  "execution_sha256": "c9ec31077eb372048327178ca173a476b4627c7602bae5dd4afcb632e0661d9f",
   "figures": {
     "generated_safety": {
-      "path": "figures/rounD/runs/policy_repair/generated_safety.png",
+      "path": "figures/ads/rounD/flow_planner/independent/generated_safety.png",
       "rendering": {
         "collisions": {
           "auditable": true,
@@ -75,10 +75,10 @@
           "warnings": []
         }
       },
-      "sha256": "584a8353d96d1cca91e31ce83ab6e5766830e6ee38d08f4f48ba0b3ec53d48d6"
+      "sha256": "8e26382362d19d432abe14cdca2497f0692b3feb6acd3c7b1dc20afe9237ad72"
     },
     "progress": {
-      "path": "figures/rounD/runs/policy_repair/progress.png",
+      "path": "figures/ads/rounD/flow_planner/independent/progress.png",
       "rendering": {
         "collisions": {
           "auditable": true,
@@ -123,10 +123,10 @@
           "warnings": []
         }
       },
-      "sha256": "ca7e1d465c8a39498bbcf0d89d18eee6ac13760724689e5d9b094fed72e8888e"
+      "sha256": "5f86e02a62d4188a3ace4ab9a15d681c13223a7db0d62ef2bb05d2cd06871d63"
     },
     "recorded_safety": {
-      "path": "figures/rounD/runs/policy_repair/recorded_safety.png",
+      "path": "figures/ads/rounD/flow_planner/independent/recorded_safety.png",
       "rendering": {
         "collisions": {
           "auditable": true,
@@ -171,7 +171,7 @@
           "warnings": []
         }
       },
-      "sha256": "c9e5d9881a420317a39bb61d83839f0ce78a6f766e51124be642d6766497f8ac"
+      "sha256": "00b3e4c0e4c41d4b24502398fbd73bd98c2baa4e2a7ead6db6a31cf44c5d1929"
     }
   },
   "pair_counts": {
@@ -188,7 +188,7 @@
       "persistent",
       "added"
     ],
-    "index_sha256": "9be7ae164dcbe212cc968337b50e5fdda64854a1abdf31853f3c74376d4c454c"
+    "index_sha256": "154783a9c75d4c24b22026a5802932c954cf7459d708516ad050508b8609953f"
   },
   "recorded_source": "Fixed regression with observed pre-window history and the released weights",
   "status": "pass",

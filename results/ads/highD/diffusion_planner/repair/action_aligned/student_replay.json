@@ -1,8 +1,8 @@
 {
   "gate_passed": false,
   "protocol": {
-    "path": "/home/hp/FITWMAMS/results/ads/diffusion_planner_repair/action_aligned/student_replay_protocol.json",
-    "sha256": "af4b0846a7b2d50d344977b6876c45f621e93500bf72ef0d2e82458445ed46ba"
+    "path": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/repair/action_aligned/student_replay_protocol.json",
+    "sha256": "3195785f03bfefb65d28d5c972d049028f952206ebee39d101517d0ab9e6c50a"
   },
   "results": {
     "dangerous_conservative": {

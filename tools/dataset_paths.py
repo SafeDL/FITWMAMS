@@ -13,9 +13,13 @@ EVT_COMPARISON = PROJECT_ROOT / "results/evt/dataset_comparison"
 EVT_CALIBRATION = EVT_COMPARISON / "calibration.csv"
 
 
+def _is_single_name(name: str) -> bool:
+    return Path(name).name == name and name not in {".", ".."}
+
+
 def _run_name(env_var: str) -> str:
     name = os.environ.get(env_var, "")
-    if name and (Path(name).name != name or name in {".", ".."}):
+    if name and not _is_single_name(name):
         raise ValueError(f"{env_var} must be a single experiment directory name")
     return name
 
@@ -34,7 +38,7 @@ def world_directory(dataset: str, run: str | None = None) -> Path:
     selected = _run_name(f"FITWMAMS_{dataset.upper()}_RUN") if run is None else run
     if not selected or selected in (MAPPED_EXIT_WORLD, "traffic_world"):
         return canonical
-    if Path(selected).name != selected or selected in {".", ".."}:
+    if not _is_single_name(selected):
         raise ValueError("Expected a single experiment directory name")
     return canonical / "runs" / selected
 

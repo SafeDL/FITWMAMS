@@ -17,8 +17,8 @@ from ads.common.new_ads_admission import physical_command
 from ads.common.nuplan.features import rear_offset
 from ads.common.vector_witnesses import rear_closing
 from ads.flow_planner.rounD.gate_a_adapters import NativeTracker
-from hierarchical_world_model.src.curved_world import DT, FRAMES, CurvedWorld, tangent
-from process_dataset.src.geometry import wrap
+from hierarchical_world_model.exid_ind.curved_world import DT, FRAMES, CurvedWorld, tangent
+from process_dataset.shared.geometry import wrap
 
 
 def rear_contact(world, threats):

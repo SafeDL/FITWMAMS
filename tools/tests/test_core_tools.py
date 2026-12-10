@@ -5,7 +5,7 @@ import json
 import numpy as np
 import pytest
 
-from tools import dataset_paths, evt, external_workspace, figure_qa, plot_style
+from tools import dataset_paths, evt, external_workspace, figure_qa, plot_style, upstream_source
 from tools.artifact_paths import PROJECT_ROOT
 
 
@@ -109,3 +109,18 @@ def test_figure_qa_dynamic_env_and_plot_style_font_dir(tmp_path, monkeypatch):
 
     monkeypatch.setenv("FITWMAMS_FONT_DIR", str(tmp_path / "no_fonts"))
     plot_style._register_times_new_roman()
+
+
+def test_tree_digest_is_deterministic_and_skips_worktree_metadata(tmp_path):
+    (tmp_path / "pkg").mkdir()
+    (tmp_path / "pkg/a.py").write_text("x = 1\n")
+    (tmp_path / ".git").mkdir()
+    (tmp_path / ".git/HEAD").write_text("ref")
+    (tmp_path / "pkg/__pycache__").mkdir()
+    (tmp_path / "pkg/__pycache__/a.cpython-310.pyc").write_bytes(b"\0")
+    first = upstream_source.tree_digest(tmp_path, worktree=True)
+    assert first == upstream_source.tree_digest(tmp_path, worktree=True)
+    assert first["files"] == 1
+    assert upstream_source.tree_digest(tmp_path)["files"] == 3
+    (tmp_path / "pkg/a.py").write_text("x = 2\n")
+    assert upstream_source.tree_digest(tmp_path, worktree=True)["tree_sha256"] != first["tree_sha256"]

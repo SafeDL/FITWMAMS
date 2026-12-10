@@ -15,10 +15,10 @@ from ads.common.cross_domain_gate_a import assess_world, pack_recorded_reference
 from ads.common.lanelet_native import CONTROL_US, PHYSICS_US, WorldInput, due, logged_past
 from ads.common.new_ads_cases import TASKS, calibrate, freeze, observed_constraint
 from ads.common.randomness import PolicyRandomContext
-from hierarchical_world_model.src.curved_calibration import load_train_assets
-from hierarchical_world_model.src.curved_world import DT, FRAMES, Control, CurvedWorld, tangent
-from normalizing_flow.src.curved_conditions import Observations, domain_run
-from process_dataset.src.recording_split import SEED, sha256
+from hierarchical_world_model.exid_ind.curved_calibration import load_train_assets
+from hierarchical_world_model.exid_ind.curved_world import DT, FRAMES, Control, CurvedWorld, tangent
+from normalizing_flow.exid_ind.curved_conditions import Observations, domain_run
+from process_dataset.shared.recording_split import SEED, sha256
 from tools.artifact_paths import PROJECT_ROOT, relocated_source_digest
 from tools.dataset_paths import MAPPED_EXIT_WORLD
 
@@ -54,7 +54,7 @@ def world_assets(observations):
     response = world / "causal_response_frozen.json"
     if spec["status"] != "pass" or spec["causal_response_sha256"] != sha256(response):
         raise ValueError("Invalid frozen world")
-    runtime = PROJECT_ROOT / "hierarchical_world_model/src"
+    runtime = PROJECT_ROOT / "hierarchical_world_model/exid_ind"
     if any(sha256(runtime / name) != relocated_source_digest(runtime / name, spec["source_sha256"][name],
                                                            dataset=observations.dataset)
            for name in ("curved_world.py", "curved_support.py")):

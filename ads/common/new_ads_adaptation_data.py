@@ -13,11 +13,11 @@ import pandas as pd
 from ads.common.lanelet_native import WorldInput, logged_past
 from ads.common.new_ads_admission import RUNS
 from ads.common.new_ads_cases import TASKS, freeze, recording_candidates
-from hierarchical_world_model.src.curved_world import DT, FRAMES, occupancy_mask, tangent
-from normalizing_flow.src.curved_conditions import Observations, domain_run
-from process_dataset.src.curved_slots import decode_route
-from process_dataset.src.geometry import wrap
-from process_dataset.src.recording_split import SEED, sha256
+from hierarchical_world_model.exid_ind.curved_world import DT, FRAMES, occupancy_mask, tangent
+from normalizing_flow.exid_ind.curved_conditions import Observations, domain_run
+from process_dataset.exid_ind.curved_slots import decode_route
+from process_dataset.shared.geometry import wrap
+from process_dataset.shared.recording_split import SEED, sha256
 from tools.dataset_paths import MAPPED_EXIT_WORLD
 
 CAP_PER_TASK_SITE = 96

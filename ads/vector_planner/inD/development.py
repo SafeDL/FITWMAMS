@@ -12,11 +12,11 @@ from ads.common.cross_domain_evaluate import assess_final_world
 from ads.common.independent_power import exact_paired_power
 from ads.common.new_ads_admission import assess, score, world_assets
 from ads.common.observations import from_local
-from ads.common.vector_world import rollout
+from ads.vector_planner.inD.world import rollout
 from ads.search.paired_statistics import binary_summary
 from ads.vector_planner.inD import admission, conditional, data, materials, model, panels, repair, search
-from hierarchical_world_model.src.curved_world import DT, CurvedWorld, tangent
-from process_dataset.src.recording_split import SEED, sha256
+from hierarchical_world_model.exid_ind.curved_world import DT, CurvedWorld, tangent
+from process_dataset.shared.recording_split import SEED, sha256
 from tools.artifact_paths import installed_artifact_references
 
 OUTPUT = panels.REPAIR / "development"

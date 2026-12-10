@@ -9,7 +9,7 @@ import torch
 from ads.carl.policy import CaRLPolicy
 from ads.common.control import carl_action_commands
 from ads.common.lanelet_native import vendor_path
-from process_dataset.src.recording_split import sha256
+from process_dataset.shared.recording_split import sha256
 from tools.artifact_paths import PROJECT_ROOT
 from tools.upstream_source import verify_upstream_checkout
 
@@ -27,7 +27,6 @@ from carl_nuplan.planning.gym.policy.ppo.ppo_model import PPOPolicy
 
 COMMIT = "2677d1477193ecb5eb41ad8d7e4eda78057fd8a9"
 CHECKPOINT_SHA = "b3d7c9f687743dd3a9b2377b177ada37dc4ae7c9a563a853c18b3158b8d2954d"
-
 
 
 class LaneletMapCache(MapCache):

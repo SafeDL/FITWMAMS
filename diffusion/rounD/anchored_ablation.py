@@ -12,21 +12,28 @@ from scipy.ndimage import gaussian_filter1d
 
 from ads.common.instances import file_hash
 from ads.common.reporting import write_json
-from diffusion.rounD.ablation import OUTPUT, ZERO, conditioned_residual, graph, outcome, summarize
+from diffusion.rounD.ablation import (
+    OUTPUT,
+    ZERO,
+    conditioned_residual,
+    graph,
+    outcome,
+    summarize,
+)
 from diffusion.rounD.reference import SAMPLES, References, curved_reference
 from hierarchical_world_model.rounD.reference_feasibility import first_boundary_failure
 from hierarchical_world_model.rounD.world import Control
-from normalizing_flow.rounD.conditions import KNOTS, observation, observed_frames, read_events
+from normalizing_flow.rounD.conditions import (
+    KNOTS,
+    observation,
+    observed_frames,
+    read_events,
+)
 from normalizing_flow.rounD.staged_flow import BASELINES
-from process_dataset.rounD.config import RESULTS, HISTORY, N, SEED, WORK
+from process_dataset.rounD.config import HISTORY, SEED, N
 
 CANDIDATES = {"pchip": (0., False), "anchored025": (.25, False), "anchored050": (.50, False),
               "anchored_supported025": (.25, True), "anchored_supported050": (.50, True)}
-
-from tools.dataset_paths import world_component
-
-
-DIFFUSION_RESULTS = world_component(RESULTS, "diffusion")
 
 
 def anchored_residual(scene, residual):
@@ -95,7 +102,7 @@ def run(device, workers, scope):
         raise ValueError("Select FITWMAMS_ROUND_RUN=traffic_world")
     source = BASELINES / "reference_tracking.json"
     control = Control(**json.loads(source.read_text())["control"])
-    weight_hash, control_hash = file_hash(DIFFUSION_RESULTS / "reference_diffusion.pt"), file_hash(source)
+    weight_hash, control_hash = file_hash(OUTPUT / "reference_diffusion.pt"), file_hash(source)
     modes = CANDIDATES if scope == "val" else test_candidates(OUTPUT, weight_hash, control_hash)
     rows = read_events().query('split == @scope')
     records = [SimpleNamespace(**row) for row in rows.to_dict("records")]

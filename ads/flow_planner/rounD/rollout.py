@@ -2,7 +2,7 @@
 
 import numpy as np
 
-from process_dataset.src.safety_envelope_risk import oriented_box_gap
+from process_dataset.shared.safety_envelope_risk import oriented_box_gap
 
 
 def layout(world):

@@ -1,6 +1,6 @@
 # exiD 实验结果目录
 
-本目录记录 `exiD`（93 段 25 Hz 高速分合流录像）的风险、交通世界与策略修复实验。[提取配置](../../../process_dataset/exiD/config.yaml) · [标定入口](../../../process_dataset/src/calibrate_topology_evt.py) · [独立评价](carl/independent/README.md)
+本目录记录 `exiD`（93 段 25 Hz 高速分合流录像）的风险、交通世界与策略修复实验。[提取配置](../../../process_dataset/exid_ind/configs.yaml) · [标定入口](../../../process_dataset/exid_ind/calibrate_topology_evt.py) · [独立评价](carl/independent/README.md)
 
 ## CaRL 高速策略修复
 

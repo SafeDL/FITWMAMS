@@ -8,9 +8,9 @@ from ads.common.control import carl_action_commands
 from ads.common.lanelet_native import due
 from ads.common.new_ads_adaptation_data import local_poses
 from ads.common.randomness import PolicyRandomContext
-from hierarchical_world_model.src.curved_world import FRAMES, tangent
-from process_dataset.src.geometry import wrap
-from process_dataset.src.recording_split import SEED
+from hierarchical_world_model.exid_ind.curved_world import FRAMES, tangent
+from process_dataset.shared.geometry import wrap
+from process_dataset.shared.recording_split import SEED
 
 
 def examples(adapter, inputs, row, rng, *, assets):

@@ -8,7 +8,7 @@ from hierarchical_world_model.rounD.world import (
     DT, FORECAST, INTERVAL, World, autonomous, forward, leader_for, merge_conflict_zones,
     perturb, track_reference,
 )
-from process_dataset.src.safety_envelope_risk import oriented_box_gap
+from process_dataset.shared.safety_envelope_risk import oriented_box_gap
 
 
 @dataclass(frozen=True)

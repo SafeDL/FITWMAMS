@@ -10,7 +10,7 @@ from ads.common.cross_domain_materials import identities, load_panel
 from ads.common.native_policy_evaluation import ARMS
 from ads.common.new_ads_cases import freeze
 from ads.carl.exiD.highway_base import ROOT, WORLD
-from process_dataset.src.recording_split import sha256
+from process_dataset.shared.recording_split import sha256
 
 PANEL = ROOT / "repair/development_cohort.json"
 

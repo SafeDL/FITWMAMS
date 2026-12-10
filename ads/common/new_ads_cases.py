@@ -10,11 +10,11 @@ import numpy as np
 import pandas as pd
 
 from ads.common.cross_domain_gate_a import initial_observed_legal, pack_recorded_reference
-from hierarchical_world_model.src.curved_world import FRAMES, tangent
-from process_dataset.src.curved_slots import decode_route
+from hierarchical_world_model.exid_ind.curved_world import FRAMES, tangent
+from process_dataset.exid_ind.curved_slots import decode_route
 from tools.artifact_paths import read_experiment_json
-from process_dataset.src.geometry import wrap
-from process_dataset.src.recording_split import SEED, sha256
+from process_dataset.shared.geometry import wrap
+from process_dataset.shared.recording_split import SEED, sha256
 
 TASKS = {"inD": ("through", "left", "right"), "exiD": ("free_mainline", "merge", "exit")}
 

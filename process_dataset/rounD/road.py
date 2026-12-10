@@ -9,7 +9,7 @@ import numpy as np
 import shapely
 from shapely.geometry import LineString, Polygon
 
-from process_dataset.src.geometry import corners, read_lanelet2, wrap
+from process_dataset.shared.geometry import corners, read_lanelet2, wrap
 from tools.artifact_paths import PROJECT_ROOT
 
 RAW = PROJECT_ROOT / "natural_dataset/rounD"

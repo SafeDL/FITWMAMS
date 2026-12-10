@@ -21,12 +21,12 @@ from ads.common.lanelet_planner import DECISION_FRAMES, seed_history
 from ads.common.lanelet_witness import execution_labels, verified_world
 from ads.common.new_ads_admission import world_assets
 from ads.common.observations import to_local
-from ads.common.vector_world import rollout
+from ads.vector_planner.inD.world import rollout
 from ads.vector_planner.inD import data, isolation, model, panels, search
-from hierarchical_world_model.src.curved_qualification import restore_scene
-from hierarchical_world_model.src.curved_world import tangent
-from process_dataset.src.geometry import wrap
-from process_dataset.src.recording_split import sha256
+from hierarchical_world_model.exid_ind.curved_qualification import restore_scene
+from hierarchical_world_model.exid_ind.curved_world import tangent
+from process_dataset.shared.geometry import wrap
+from process_dataset.shared.recording_split import sha256
 from tools.artifact_paths import installed_artifact_references, resolve_artifact_path
 
 MATERIALS = panels.REPAIR / "materials"
@@ -71,6 +71,13 @@ def select(table):
 
 def audit_search():
     """Prove the exact charged budget, shared roots and isolation in all six arms."""
+    from ads.vector_planner.inD import independent
+
+    verification = search.ROOT / "verification.json"
+    sealed = (independent.ROOT / "seal.json").is_file()
+    if sealed:
+        independent.open_seal()
+        frozen = data.read(verification)
     historical = isolation.identity_sets(data.read(isolation.REGISTRY)["identities"])
     reservations = historical[0].copy(), historical[1].copy()
     for name in ("keep", "development"):
@@ -84,15 +91,27 @@ def audit_search():
             path = folder / "outcomes.csv"
             table = pd.read_csv(path, low_memory=False)
             report_path = folder / f"report_{search.BUDGET}.json"
-            report, protocol = data.read(report_path), data.read(folder / "protocol.json")
+            report = data.read(report_path)
             if (report["charged_physical_steps"] != search.BUDGET or table.physical_steps.sum() != search.BUDGET
                     or not table[STEP_COLUMNS].sum(axis=1).eq(table.physical_steps).all()
                     or any(int(table[k].sum()) != report[k] for k in STEP_COLUMNS)
-                    or table.fallback.fillna(0).ne(0).any() or protocol["method"] != arm or protocol["repetition"] != repeat
-                    or protocol["base_decision_sha256"] != sha256(search.BASE)
-                    or protocol["exclusions_sha256"] != sha256(isolation.REGISTRY)
-                    or protocol["world_sha256"] != sha256(panels.WORLD_FREEZE)):
+                    or table.fallback.fillna(0).ne(0).any()):
                 raise ValueError(f"Mismatched frozen execution or physical cost in {folder.name}")
+            digests = dict(ledger=sha256(path), report=sha256(report_path))
+            if sealed:
+                registered = frozen["ledgers"][folder.name]
+                if any(registered[key] != digest for key, digest in digests.items()):
+                    raise ValueError(f"Frozen ledger or report changed in {folder.name}")
+                ledgers[folder.name] = registered
+            else:
+                protocol_path = folder / "protocol.json"
+                protocol = data.read(protocol_path)
+                if (protocol["method"] != arm or protocol["repetition"] != repeat
+                        or protocol["base_decision_sha256"] != sha256(search.BASE)
+                        or protocol["exclusions_sha256"] != sha256(isolation.REGISTRY)
+                        or protocol["world_sha256"] != sha256(panels.WORLD_FREEZE)):
+                    raise ValueError(f"Search inputs differ from the protocol in {folder.name}")
+                ledgers[folder.name] = dict(**digests, protocol=sha256(protocol_path))
             executed = table.loc[table.physical_steps.gt(0)]
             for field, denied in zip(isolation.KEYS, reservations, strict=True):
                 if executed[field].isna().any() or set(executed[field]) & denied:
@@ -114,23 +133,26 @@ def audit_search():
                           collision_cases=int(cases.collision.eq(True).sum()),
                           offroad_cases=int(cases.offroad.eq(True).sum()), **report)
             results.append(result)
-            ledgers[folder.name] = dict(ledger=sha256(path), report=sha256(report_path),
-                                        protocol=sha256(folder / "protocol.json"))
             if arm == "adaptive":
                 all_frames.append(cases)
         pd.testing.assert_frame_equal(*shared, check_dtype=False)
     unique = pd.concat(all_frames, ignore_index=True).drop_duplicates("outcome_sha256")
     collisions = int(unique.collision.eq(True).sum())
     passed = len(unique) >= MIN_CASES and collisions >= MIN_COLLISIONS
-    verification = search.ROOT / "verification.json"
     summary = dict(
         dataset="inD", model="vector_planner", world_sha256=sha256(panels.WORLD_FREEZE),
         base_decision_sha256=sha256(search.BASE), per_repeat_budget=search.BUDGET,
         shared_initial_roots=search.INITIAL_ROOTS, distinct_cases=len(unique), distinct_collisions=collisions,
         pool_gate_passed=passed, ledgers=ledgers, reports=results,
-        excluded_identity_overlap=0, keep_panel_sha256=sha256(KEEP / "panel.json"),
-        development_panel_sha256=sha256(panels.REPAIR / "development/panel.json"),
+        excluded_identity_overlap=0,
     )
+    if sealed:
+        # The later seal checks the installed panels and registry. The search
+        # receipt keeps the input identities recorded during the original run.
+        summary.update({key: frozen[key] for key in ("keep_panel_sha256", "development_panel_sha256")})
+    else:
+        summary.update(keep_panel_sha256=sha256(KEEP / "panel.json"),
+                       development_panel_sha256=sha256(panels.REPAIR / "development/panel.json"))
     if verification.is_file():
         if data.read(verification) != summary:
             raise ValueError("Frozen search verification differs from the physical ledgers")

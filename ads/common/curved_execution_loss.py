@@ -103,26 +103,3 @@ def flow_commands(poses, speed, steering, dimensions, offset, control, speed_cap
 
 def masked_mean(value, valid):
     return (value * valid).sum() / valid.sum().clamp_min(1)
-
-
-def alignment_loss(prediction, target, valid, commands, speed, steering, dimensions, control, speed_cap, algorithm,
-                   *, native_lqr=False):
-    offset = dimensions[:, 0] * (1.461 / 5.176)
-    integration = diffusion_commands if algorithm == "diffusion_planner" and not native_lqr else flow_commands
-    executed = integration(prediction, speed, steering, dimensions, offset, control, speed_cap)
-    supported = torch.isfinite(commands).all(-1)
-    command = torch.nan_to_num(commands)
-    actual_a, actual_steer = executed.unbind(-1)
-    expected_a, expected_steer = command.unbind(-1)
-    a_delta = (actual_a - expected_a) / 2.
-    turn_delta = (actual_steer - expected_steer) / .25
-    penalty = lambda x: F.smooth_l1_loss(x, torch.zeros_like(x), beta=.35, reduction="none")
-    symmetric = masked_mean(penalty(a_delta) + .45 * penalty(turn_delta), supported)
-    early_yield = masked_mean(penalty(a_delta.clamp_min(0.)), supported & (expected_a < -.20))
-    clear = masked_mean(penalty((-a_delta).clamp_min(0.)), supported & (expected_a >= -.05) & (speed[:, None] > 1.))
-    delta = prediction[:, :15, :2] - target[:, :15, :2]
-    yaw = target[:, :15, 2]
-    laterally = (delta * tangent(yaw + torch.pi / 2)).sum(-1)
-    forward = (delta * tangent(yaw)).sum(-1)
-    geometry = masked_mean(.55 * penalty(laterally) + .25 * penalty(forward), valid[:, :15])
-    return symmetric + .5 * (early_yield + clear) + geometry

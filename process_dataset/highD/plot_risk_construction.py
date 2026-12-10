@@ -7,12 +7,9 @@ use strict Times New Roman, shared reference PCA axes and external captions.
 from __future__ import annotations
 
 import json
-import sys
 from pathlib import Path
 
 import matplotlib
-
-matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
@@ -22,15 +19,19 @@ from matplotlib.text import Text
 from matplotlib.ticker import MaxNLocator, NullLocator
 from scipy.stats import genpareto, ks_2samp
 
-ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT))
-
 from ads.common.instances import file_hash
-from process_dataset.src.risk_construction import RESULTS, write_json
-from process_dataset.src.risk_figure_data import prior_evidence, reference_pca, text_qa
+from process_dataset.highD.risk_figure_data import (
+    prior_evidence,
+    reference_pca,
+    text_qa,
+)
+from process_dataset.shared.risk_construction import RESULTS, write_json
 from tools.figure_paths import save_research_figure
 from tools.figure_qa import require_panel_alignment
 from tools.plot_style import PAPER_FIGURE_DPI
+
+ROOT = Path(__file__).resolve().parents[2]
+plt.switch_backend("Agg")
 
 OUTPUT = ROOT / "figures/evt/highD/risk_validation"
 REAL, MODEL, GREY = "#4C78A8", "#F58518", "#333333"
@@ -683,7 +684,7 @@ def main():
         "new_training_or_world_executions": 0,
         "export_contract": f"{PAPER_FIGURE_DPI} dpi PNG only; genuine Times New Roman, no titles or explanatory paragraphs.",
         "plotting_source": str(Path(__file__).resolve().relative_to(ROOT)),
-        "support_source": "process_dataset/src/risk_figure_data.py",
+        "support_source": "process_dataset/highD/risk_figure_data.py",
         "style": {
             "titles": False,
             "explanatory_paragraphs": False,

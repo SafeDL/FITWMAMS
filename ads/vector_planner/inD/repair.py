@@ -13,9 +13,9 @@ from ads.common.cross_domain_admission import atomic_json, locked
 from ads.common.curved_execution_loss import advance, flow_commands, masked_mean
 from ads.common.new_ads_admission import world_assets
 from ads.common.randomness import named_stream
-from ads.diffusion_planner.constraints import constrain_step
+from ads.common.constraints import constrain_step
 from ads.vector_planner.inD import conditional, data, materials, model, panels, recovery, search, train
-from process_dataset.src.recording_split import SEED, sha256
+from process_dataset.shared.recording_split import SEED, sha256
 from tools.artifact_paths import recorded_protocol
 
 ARMS = ("Base", "Natural-Keep-Only", "Pure-Weight Tail-Repaired")

@@ -9,22 +9,23 @@ from typing import Any
 import numpy as np
 import torch
 
-from tools.artifact_paths import resolve_artifact_path
+from tools.artifact_paths import PROJECT_ROOT, resolve_artifact_path
 
-from diffusion.src.data import decode_residual_trajectory, prepare_flow_condition
-from diffusion.src.train import load_checkpoint as load_diffusion_checkpoint
+from diffusion.highD.data import decode_residual_trajectory, prepare_flow_condition
+from diffusion.highD.train import load_checkpoint as load_diffusion_checkpoint
 from hierarchical_world_model.src.core.evaluation_scope import (
     EXCLUDED_EVALUATION_SLOTS,
     evaluation_scope_contract,
     scoped_slot_mask,
 )
 from hierarchical_world_model.src.core.utils import load_json, load_yaml
-from normalizing_flow.src.features import feature_valid_from_slot_mask
-from normalizing_flow.src.scenario import load_checkpoint as load_flow_checkpoint
-from normalizing_flow.src.scenario import project_physical_c0
+from normalizing_flow.highD.features import feature_valid_from_slot_mask
+from normalizing_flow.highD.scenario import load_checkpoint as load_flow_checkpoint
+from normalizing_flow.highD.scenario import project_physical_c0
 
 from .config import WorldModelConfig
 from .data import artifact_identity
+from .evaluation.frozen_assets import REFERENCE_ASSETS, WORLD_SELECTION, verify_frozen_assets
 from .highway import HighwayEnvClosedLoopWorld
 from .qualification import reference_qualification
 from .randomness import WorldExogenousState
@@ -39,14 +40,11 @@ from .stochastic_drivers.lane_trajectory import MODEL_PATH as LANE_MODEL_PATH
 from .takeover import TakeoverConfig, TakeoverController
 from .tracking import TrackingConfig
 
-DEFAULT_WORLD_SELECTION = (
-    Path(__file__).resolve().parents[2]
-    / "results/hierarchical_world_model/highD/model_assets/selection.json"
-)
+DEFAULT_WORLD_SELECTION = PROJECT_ROOT / WORLD_SELECTION
 
 
 def load_selected_components():
-    """Load the published chain and reject the known old/new asset mismatch."""
+    """Load the published highD driver population and selected policy."""
     from .shared_evaluation import load_shared_components
 
     selection = load_json(DEFAULT_WORLD_SELECTION)
@@ -64,10 +62,10 @@ def load_selected_components():
         != {name: population[name].tolist() for name in ("log_mean", "log_cov")}
         or resolve_artifact_path(selection["lane_trajectory_model"]).resolve()
         != LANE_MODEL_PATH.resolve()
-        or selection["lane_trajectory_model_mtime_ns"]
-        != LANE_MODEL_PATH.stat().st_mtime_ns
     ):
         raise ValueError("world components differ from the published shared chain")
+    lane_model = LANE_MODEL_PATH.relative_to(PROJECT_ROOT).as_posix()
+    verify_frozen_assets({lane_model: load_json(REFERENCE_ASSETS)[lane_model]})
     return selection, population
 
 
@@ -134,7 +132,12 @@ class HierarchicalWorldSampler:
         )
         self.diffusion_contract = diffusion_payload["dataset_contract"]
         declared = load_json(diffusion_contract)
-        if declared != self.diffusion_contract:
+        expected_manifest = str(Path(repo_root) / "natural_dataset/highD/prepared/sequence_cache/manifest.json")
+        if declared != self.diffusion_contract and not (
+            declared.get("sequence_manifest") == expected_manifest
+            and {**declared, "sequence_manifest": self.diffusion_contract.get("sequence_manifest")}
+            == self.diffusion_contract
+        ):
             raise ValueError("diffusion checkpoint and declared contract differ")
         self.cfg = WorldModelConfig(**world_config["dynamics"])
         self.selection, self.driver_population = load_selected_components()

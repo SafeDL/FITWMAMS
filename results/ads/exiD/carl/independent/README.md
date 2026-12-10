@@ -26,7 +26,7 @@
 
 ## 图件与复核
 
-配对图以百分点表示 Tail-Repaired 减相应比较臂，双侧 95% 保守精确配对区间由配对源表提供。录像窗口允许重叠，窗级推断同时提供整段录像单位的非参数区间和符号检验。主表保留全部封存实例，0.8 s 内首次接触按两臂接触时间交叉拆分另表报告。[300 dpi 配对图](../../../../../figures/ads/exiD/carl/independent/paired_safety.png) · [制图数据](paired_figure_values.csv) · [字体与排版核验](figure_qa.json) · [25 Hz 蓝橙回放](../../../../../figures/ads/exiD/carl/independent/playbacks/) · [回放逐帧数值与清单](playbacks/) · [终点收据](endpoint_evidence.json)
+配对图以百分点表示 Tail-Repaired 减相应比较臂，双侧 95% 保守精确配对区间由配对源表提供。录像窗口允许重叠，窗级推断同时提供整段录像单位的非参数区间和符号检验。主表保留全部封存实例，0.8 s 内首次接触按两臂接触时间交叉拆分另表报告。[300 dpi 配对图](../../../../../figures/ads/exiD/carl/independent/paired_safety.png) · [制图数据](paired_figure_values.csv) · [25 Hz 蓝橙回放](../../../../../figures/ads/exiD/carl/independent/playbacks/) · [回放逐帧数值与清单](playbacks/) · [终点收据](endpoint_evidence.json)
 
 终测验收逐行复核了 101,109 份执行记录、三臂协议、终点统计与 12 组回放。[全量复核收据](completion_audit.json)
 ## 背景车走廊约束与越界上下文

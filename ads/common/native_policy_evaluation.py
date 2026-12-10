@@ -6,7 +6,7 @@ import json
 import numpy as np
 import pandas as pd
 from shapely.geometry import Point
-from process_dataset.src.geometry import wrap
+from process_dataset.shared.geometry import wrap
 
 from ads.common.cross_domain_admission import content_digest, paired_endpoints, transitions
 from ads.common.cross_domain_evaluate import assess_final_world, independent_entries
@@ -17,9 +17,9 @@ from ads.common.native_base_search import base_receipt
 from ads.common.native_repair_world import execute, runtime_hash
 from ads.common.new_ads_admission import RUNS, make_adapter, world_assets
 from ads.common.new_ads_cases import freeze
-from normalizing_flow.src.curved_conditions import Observations, domain_run
-from process_dataset.src.curved_slots import decode_route, in_context
-from process_dataset.src.recording_split import sha256
+from normalizing_flow.exid_ind.curved_conditions import Observations, domain_run
+from process_dataset.exid_ind.curved_slots import decode_route, in_context
+from process_dataset.shared.recording_split import sha256
 from tools.artifact_paths import resolve_artifact_path
 from tools.dataset_paths import MAPPED_EXIT_WORLD
 

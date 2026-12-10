@@ -1,13 +1,28 @@
+"""Diffusion contract, continuation, and curved-domain tests."""
+
+
 from __future__ import annotations
 
 from pathlib import Path
 from types import SimpleNamespace
 
 import numpy as np
+import pandas as pd
 import pytest
 import torch
 
-from diffusion.src.data import (
+from diffusion.exid_ind.evaluation import (
+    ARMS,
+    IDENTITY,
+    MEAN,
+    SINGLE,
+    ZERO,
+    sample_metrics,
+    select_decoder,
+    validate_pairs,
+)
+from diffusion.exid_ind.reference import KNOTS, monotone_progress
+from diffusion.highD.data import (
     CONDITION_DIM,
     CONSTRAINT_FEATURE_DIM,
     BackgroundTrajectoryDataset,
@@ -20,15 +35,16 @@ from diffusion.src.data import (
     trajectory_reference_positions,
     trajectory_residual_target,
 )
-from diffusion.src.model import BackgroundTrajectoryDiffusion, DiffusionModelConfig
+from diffusion.highD.model import BackgroundTrajectoryDiffusion, DiffusionModelConfig
 from hierarchical_world_model.src.core.utils import load_json, load_yaml
-from normalizing_flow.src.features import (
+from normalizing_flow.highD.features import (
     build_feature_schema,
     feature_index,
     feature_valid_from_slot_mask,
     initial_states_from_c0,
 )
 
+# --- test_highd ---
 
 def test_compact_condition_layout() -> None:
     c0 = np.arange(26, dtype=np.float32)
@@ -107,7 +123,7 @@ def test_extract_trajectory_constraint_returns_three_xy_knots() -> None:
 
 def test_external_condition_matches_dataset_item() -> None:
     root = Path(__file__).resolve().parents[2]
-    config_path = root / "diffusion/config.yaml"
+    config_path = root / "diffusion/highD/config.yaml"
     config = load_yaml(config_path)
     bundle = load_data_bundle(config, config_path.parent)
     row = int(np.flatnonzero(np.asarray(bundle.arrays["split_index"]) == 2)[0])
@@ -182,7 +198,7 @@ def test_sampler_is_deterministic_and_masks_absent_agents() -> None:
 
 
 def test_physical_diagnostics_use_decoded_speed() -> None:
-    from diffusion.src.evaluation import _physical_rates
+    from diffusion.highD.evaluate import _physical_rates
 
     actions = np.zeros((1, 149, 6, 2), np.float32)
     vx = np.full((1, 149, 6), 20.0, np.float32)
@@ -207,7 +223,7 @@ def test_cutin_mask_matches_single_and_batch_inputs() -> None:
 
 
 def test_cohort_metrics_keep_only_active_trajectory_targets() -> None:
-    from diffusion.src.evaluation import _cohort_metrics
+    from diffusion.highD.evaluate import _cohort_metrics
 
     target = np.zeros((3, 149, 6, 2), np.float32)
     samples = np.broadcast_to(target[:, None], (3, 2, 149, 6, 2)).copy()
@@ -248,10 +264,10 @@ def test_empty_scenes_do_not_dilute_training_loss() -> None:
 
 
 def test_training_report_and_interrupted_resume(tmp_path, monkeypatch) -> None:
-    from diffusion.src import train
+    from diffusion.highD import train
 
     root = Path(__file__).resolve().parents[2]
-    config = load_yaml(root / "diffusion/config.yaml")
+    config = load_yaml(root / "diffusion/highD/config.yaml")
     config["paths"]["output_dir"] = str(tmp_path)
     config["training"].update(device="cpu", epochs=2, num_workers=0)
     config["model"].update(hidden_dim=32, num_layers=1)
@@ -288,7 +304,7 @@ def test_training_report_and_interrupted_resume(tmp_path, monkeypatch) -> None:
     monkeypatch.setattr(train, "_train_epoch", interrupted_epoch)
     monkeypatch.setattr(train, "_fixed_validation", lambda *args: {"loss": 0.1})
     with pytest.raises(RuntimeError, match="test interruption"):
-        train.train_background_diffusion(config, config_dir=root / "diffusion")
+        train.train_background_diffusion(config, config_dir=root / "diffusion/highD")
     last = tmp_path / "checkpoints/last_training_state.pt"
     assert last.is_file()
     assert len(load_json(tmp_path / "training.json")["history"]) == 1
@@ -296,7 +312,7 @@ def test_training_report_and_interrupted_resume(tmp_path, monkeypatch) -> None:
 
     monkeypatch.setattr(train, "_fixed_validation", lambda *args: {"loss": 0.05})
     summary = train.train_background_diffusion(
-        config, config_dir=root / "diffusion", resume=last
+        config, config_dir=root / "diffusion/highD", resume=last
     )
     report = load_json(tmp_path / "training.json")
     assert report["summary"] == summary
@@ -309,3 +325,101 @@ def test_training_report_and_interrupted_resume(tmp_path, monkeypatch) -> None:
     )
     assert checkpoint["epoch"] == 2
     assert "optimizer_state" not in checkpoint and "ema_model_state" not in checkpoint
+
+
+# --- test_exid_ind ---
+
+
+@pytest.mark.parametrize("first,last", [(0, 149), (9, 121)])
+def test_ind_low_speed_decode_preserves_progress_anchors(first, last):
+    frames = np.arange(first, last + 1)
+    samples = 12 + .9 * np.sin(frames / 2)
+    knots = first + KNOTS * (last - first) / 149
+    anchors = np.array([12., 12., 12.05, 12.10])
+    projected = monotone_progress(samples, first, last, anchors)
+    np.testing.assert_array_equal(projected[[0, -1]], anchors[[0, -1]])
+    assert np.all(np.diff(projected) >= 0)
+    for f0, f1, s0, s1 in zip(knots[:-1], knots[1:], anchors[:-1], anchors[1:], strict=True):
+        span = projected[(frames >= f0) & (frames <= f1)]
+        assert np.all((span >= s0) & (span <= s1))
+
+
+def test_multidraw_distance_and_minade_exclude_ego_and_unobserved_frames():
+    truth = np.zeros((2, 3, 6))
+    samples = np.full((3, *truth.shape), 100.)
+    valid = np.array([[False, True, True]])
+    for i, distance in enumerate([2., 1., 3.]):
+        samples[i, 1, 1:, :2] = (distance, 0.)
+    metrics = sample_metrics(samples, truth, valid)
+    assert metrics == {"min_ade_k_m": 1., "pairwise_distance_m": pytest.approx(4 / 3)}
+
+
+def test_multidraw_requires_paired_identity_and_observed_support():
+    table = pd.DataFrame([dict(zip(IDENTITY, (recording, 1, 2, 3), strict=True), arm=arm,
+                               observed_npc_frames=50, npcs=2)
+                          for recording in (0, 1) for arm in ARMS])
+    validate_pairs(table)
+    with pytest.raises(ValueError, match="same unique windows"):
+        validate_pairs(table.iloc[:-1])
+    table.loc[0, "observed_npc_frames"] = 49
+    with pytest.raises(ValueError, match="share observed activity"):
+        validate_pairs(table)
+
+
+def test_val_selects_tracking_eligible_decoder_with_two_improving_centers():
+    rows = [("pchip", 0., False, .2, .1, .9),
+            (MEAN, .25, False, .19, .1, .89),
+            (ZERO, .25, False, .18, .1, .91),
+            (SINGLE, .25, False, .17, .11, .88),
+            (MEAN, .50, True, .19, .11, .93),
+            (ZERO, .50, True, .16, .1, .92),
+            (SINGLE, .50, True, .17, .1, .94)]
+    data = pd.DataFrame(rows, columns=["arm", "scale", "map_fallback", "ade_m", "fde_m", "tracking_window_on_road"])
+    selected = select_decoder(data)
+    assert (selected.arm, selected.scale, selected.map_fallback) == (ZERO, .25, False)
+
+
+def test_comparison_uses_trajectory_mean_and_single_draw_for_all_four_domains(tmp_path, monkeypatch):
+    from diffusion.comparison import plot_diagnostics as plot
+
+    data = pd.DataFrame({"recording_id": [0, 1], "weight": [1, 3], "draws": [8, 8],
+                         "pchip": [.2, .4], MEAN: [.1, .3], ZERO: [.1, .2],
+                         SINGLE: [.3, .5], "residual_sample_mean": [.5, .6],
+                         "min_ade_k_m": [.09, .18], "pairwise_distance_m": [.12, .15],
+                         "deployed_mean_ade_m": [.11, .29]})
+    (tmp_path / "highD").mkdir()
+    data.to_csv(tmp_path / "highD/reference_multidraw_pairs.csv", index=False)
+    monkeypatch.setattr(plot, "ROOT", tmp_path)
+    monkeypatch.setattr(plot, "reference_pairs", lambda dataset: data)
+    monkeypatch.setattr(plot, "deployment_fields", lambda dataset: {})
+    values = plot.paired_results()
+    assert tuple(values.dataset) == plot.DATASETS
+    np.testing.assert_allclose(values[f"{MEAN}_difference_m"], -.1)
+    np.testing.assert_allclose(values[f"{SINGLE}_difference_m"], .1)
+    np.testing.assert_allclose(values[f"{MEAN}_lower_ade_fraction"], 1.)
+    np.testing.assert_allclose(values[f"{SINGLE}_lower_ade_fraction"], 0.)
+    np.testing.assert_allclose(values[f"{MEAN}_upper_95_m"], -.1)
+
+
+def test_reference_pairs_extracts_single_draw_support(monkeypatch):
+    from diffusion.comparison import case_evidence
+
+    rows = []
+    for recording in (0, 1):
+        for arm, ade in zip(ARMS, (.20, .15, .16, .25), strict=True):
+            rows.append({
+                "recording_id": recording,
+                "ego_id": 10,
+                "frame": 50,
+                "slot_index": 0,
+                "arm": arm,
+                "ade_m": ade + recording * .05,
+                "min_ade_k_m": .12,
+                "pairwise_distance_m": .08,
+                "observed_npc_frames": 40,
+            })
+    monkeypatch.setattr(case_evidence, "curved_pairs", lambda dataset: pd.DataFrame(rows))
+    pairs = case_evidence.reference_pairs("exiD")
+    assert set(ARMS) | {"min_ade_k_m", "pairwise_distance_m", "weight", "draws"} <= set(pairs.columns)
+    assert (pairs["draws"] == 8).all()
+    np.testing.assert_allclose(pairs[SINGLE], [.25, .30])

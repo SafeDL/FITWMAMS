@@ -11,7 +11,7 @@ from torch.nn import functional as F
 
 from ads.common.lanelet_planner import native_observation
 from ads.common.observations import to_local
-from process_dataset.src.geometry import read_lanelet2, wrap
+from process_dataset.shared.geometry import read_lanelet2
 
 
 WIDTH = 128

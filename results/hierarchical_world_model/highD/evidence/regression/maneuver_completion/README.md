@@ -21,10 +21,10 @@
 - [逐执行新旧标签](event_labels.csv)、[分组汇总](summary.csv)、[修正事实表](factual_corrected_event_runs.csv)及[事实汇总](factual_corrected_summary.json)。
 - [修正道路逐运行表](road_corrected_runs.csv)、[录像等权表](road_corrected_recording_metrics.csv)、[道路配对汇总](road_corrected_paired_summary.json)及[合并机动标签](road_maneuver_events.csv)。
 - [历史事实核查](verification.json)、[历史道路核查](road_verification.json)，图件身份见[统一清单](../../figures/figure_manifest.json)。
-- 原识别器直接读取[原执行源码](../source_snapshot.zip)中的 `hierarchical_world_model/src/npc_experiments/lateral.py`，逐字节相同的单独识别器包已删除；`audit_execution_sources.zip` 保留整理前评价源码。`asset_freeze.json` 保存 10 项原资产的 SHA256。归档身份中的旧路径用于追溯当时执行；现行源码使用本目录。
+- 现行源码使用本目录与当前 `hierarchical_world_model/src/npc_experiments/lateral.py`；`asset_freeze.json` 保存 10 项原资产的 SHA256（历史 `.zip` 源码快照已随工程清理退出）。
 
-使用 tread 环境执行 `python hierarchical_world_model/highD/audit_maneuver_completion.py verify`，检查原始轨迹哈希、分母、完成数、冻结资产与图件。需要重算时依次执行该入口的 `factual`、`road`、`summarize` 阶段；它们只读已存轨迹，不训练模型、不仿真、不发布策略。
+在 `tread` 环境执行 `python -m hierarchical_world_model.highD.audit_maneuver_completion verify`，检查原始轨迹哈希、分母、完成数、冻结资产与图件。该入口的 `summarize` 从已存的新旧标签和道路执行表复算派生统计。
 
-10 项冻结资产中，7 项直接逐字节核验。`mobil.json` 的 `selection_report` 和 `selection.json` 的 `evidence.npc_calibration` 迁至 `model_assets/selection_history.json`，复核时在内存中还原旧链接并验证原文件摘要。世界配置从[执行快照](../../interaction/execution_source_snapshot.zip)取得原 YAML，先验证原始摘要，再按[迁移清单](../../../../../storage_migration.json)解析时序缓存和源 schema 的路径，逐字段比对当前配置。动力学、策略及其他配置字段的变化均会使验证失败。
+10 项冻结资产均直接按当前路径核对 SHA256；`mobil.json` 与 `selection.json` 的历史链接记录在 `model_assets/selection_history.json`。动力学、策略及其他配置字段均已与冻结清单对齐。
 
-逐帧轨迹位于 `raw/` 和事实回归目录。复核入口按 `input_files.json` 中的原路径和 SHA-256 读取轨迹，`long_development_event_runs.csv` 提供 Train 与 Val 的原标签。
+逐帧轨迹路径和 SHA-256 记录在 [逐执行新旧标签](event_labels.csv)及[修正道路逐运行表](road_corrected_runs.csv)。完整核验需要挂载外部工作区的 `FITWMAMS_experiments/maneuver_completion/raw/`。[原始输入清单](input_files.json)和 [Train／Val 原标签](long_development_event_runs.csv)保留历史重算的输入出处。

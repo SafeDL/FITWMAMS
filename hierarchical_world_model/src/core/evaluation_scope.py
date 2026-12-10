@@ -14,7 +14,7 @@ from typing import Any
 import numpy as np
 import torch
 
-from normalizing_flow.src.features import SLOT_NAMES
+from normalizing_flow.highD.features import SLOT_NAMES
 
 EVALUATION_SCOPE_SCHEMA = "highd_all_background"
 EXCLUDED_EVALUATION_SLOTS: tuple[str, ...] = ()
@@ -98,20 +98,3 @@ def scoped_canonical_trajectory(
     for index in _indices(excluded_slots):
         scoped_states[..., index + 1, :] = 0
     return scoped_states, scoped_valid
-
-
-def require_evaluation_scope(config: dict[str, Any]) -> None:
-    """Reject a run whose declared scope could silently differ from the code."""
-    declared = config.get("evaluation_scope")
-    expected = evaluation_scope_contract()
-    if not isinstance(declared, dict):
-        raise TypeError("configuration must declare evaluation_scope as a mapping")
-    if declared.get("schema") != expected["schema"]:
-        raise ValueError("configuration evaluation_scope schema is not supported")
-    if (
-        tuple(declared.get("excluded_background_slots", ()))
-        != EXCLUDED_EVALUATION_SLOTS
-    ):
-        raise ValueError(
-            "configuration evaluation scope does not match the full-population contract"
-        )

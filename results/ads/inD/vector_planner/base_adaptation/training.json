@@ -9,7 +9,7 @@
   "train_windows": 2600,
   "train_anchors": 15600,
   "loss_sha256": "75e14a8c915a7d3001d507c6988005670ea66fca626fb309db09c97f47aa6ab2",
-  "protocol_sha256": "ad6988688f8dc70ac5bb07228cab8de2cc73c4fdcb5e5ea2b2a74abe103a3b1c",
+  "protocol_sha256": "d47da1f7bdd9fe4a1696e0e57202d43ea82d62eb9e4e3aeedf8c306fa4230099",
   "examples_sha256": "027fd74be3336ed8c745e2e10aeceae5aa2a59e35707556a0a2e4069269f2733",
   "weights_origin": "predeclared original single-layer Base; restored for complete physical revalidation",
   "original_training_sha256": "9902873d834275bab0704749039562a76d67b9118cd4642276fe2da38132057f",
@@ -18,7 +18,7 @@
   "repeat_fitting": {
     "candidate_sha256": "8837551d293b8aff53a7d4ce249a32b9bfab75a4c0a31e082180bd473206f4dd",
     "loss_sha256": "84f8a0008798915467b95e681a52cb9777f3679e81b74f9dc15a2b14bcfb0e59",
-    "protocol_sha256": "ad6988688f8dc70ac5bb07228cab8de2cc73c4fdcb5e5ea2b2a74abe103a3b1c",
+    "protocol_sha256": "d47da1f7bdd9fe4a1696e0e57202d43ea82d62eb9e4e3aeedf8c306fa4230099",
     "same_weights_and_loss_across_two_runs": true,
     "val": {
       "violation": 24,

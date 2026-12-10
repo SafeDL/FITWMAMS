@@ -12,8 +12,8 @@ from ads.carl.repair_objective import CaRLActionSampler,actor,configure,loss
 from ads.carl.repair_protocol import (KEEP,OFFICIAL,OUTPUT,SEED,SUBSETS,WORK,read,reference,save_once,verify)
 from ads.carl.repair_samples import Samples,collate,native
 from ads.common.instances import json_hash
-from ads.diffusion_planner.constraints import constrain_step,flatten_gradients
-from ads.diffusion_planner.sampling import BalancedSampler
+from ads.common.constraints import constrain_step,flatten_gradients
+from ads.common.sampling import BalancedSampler
 
 
 def variant_name(interaction, balanced_retention=False, road_edge=False, relative_steering=False):

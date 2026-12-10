@@ -1,11 +1,11 @@
 {
-  "original_audit": "01df3f59aaef82c2a6f4c199024e6c6acbae1c168cb896dcf57b89c2e91aca30",
+  "original_audit": "e1ff0826b352954a4fa822fc320752e0b1bba3dc4495b1ebf6bc1ffcea290ea9",
   "changed_sources": [
     "hierarchical_world_model/src/influence_graph.py",
     "hierarchical_world_model/src/stochastic_drivers/mobil_response.py",
     "hierarchical_world_model/src/stochastic_drivers/online.py",
     "hierarchical_world_model/src/stochastic_drivers/lane_choice.py",
-    "hierarchical_world_model/scripts/audit_contribution2.py"
+    "hierarchical_world_model/highD/audit_contribution2.py"
   ],
   "six_vehicle_parity": {
     "takeover": {
@@ -63,14 +63,14 @@
       "vehicle_width_m": true
     }
   },
-  "prior_204_rollout_migration_verification": "1fef84464ed51b8c4e1783946d82df4f00285b2d5f8257c210f8c5e8cf822e49",
+  "prior_204_rollout_migration_verification": "ff9b0c0d56cb415435910c4781787577e556390ef883a69afe03f9f6a2497c51",
   "historical_scope": "Full-Test population retains its original geometry and composite execution provenance; current short trials use current geometry.",
   "sources": {
-    "results/hierarchical_world_model/bridge/verification.json": "1fef84464ed51b8c4e1783946d82df4f00285b2d5f8257c210f8c5e8cf822e49",
-    "results/hierarchical_world_model/bridge/provenance.json": "cccdf175bf789e20cc5fb6665a788ac5c544a3e4e78cb34f470e17be2f925b26",
-    "results/hierarchical_world_model/bridge/intervention_traces.npz": "9df83cdacdd97353a8bdf154ee35c1e13c17595baeed3adfa87bbc004440c041",
-    "results/hierarchical_world_model/bridge/natural_records.json.gz": "5680d6f253abef0f4cdbae0afa5f0b49772074155344f811e6b92608ba3e2391",
-    "results/hierarchical_world_model/bridge/contribution2_audit/summary.json": "e55c741afd7c2574d8e7c5a1a1d0b459c804193e7b6aacfcd72cd36f263404fa",
-    "results/hierarchical_world_model/bridge/contribution2_audit/protocol.json": "01df3f59aaef82c2a6f4c199024e6c6acbae1c168cb896dcf57b89c2e91aca30"
+    "results/hierarchical_world_model/highD/bridge/verification.json": "ff9b0c0d56cb415435910c4781787577e556390ef883a69afe03f9f6a2497c51",
+    "results/hierarchical_world_model/highD/bridge/provenance.json": "09d8601a573d038d7919afa5c7cf1b30854ede4efcc78b4051678ee1b86b0781",
+    "results/hierarchical_world_model/highD/bridge/intervention_traces.npz": "9df83cdacdd97353a8bdf154ee35c1e13c17595baeed3adfa87bbc004440c041",
+    "results/hierarchical_world_model/highD/bridge/natural_records.json.gz": "5680d6f253abef0f4cdbae0afa5f0b49772074155344f811e6b92608ba3e2391",
+    "results/hierarchical_world_model/highD/bridge/reference_handover_audit/summary.json": "e55c741afd7c2574d8e7c5a1a1d0b459c804193e7b6aacfcd72cd36f263404fa",
+    "results/hierarchical_world_model/highD/bridge/reference_handover_audit/protocol.json": "e1ff0826b352954a4fa822fc320752e0b1bba3dc4495b1ebf6bc1ffcea290ea9"
   }
 }

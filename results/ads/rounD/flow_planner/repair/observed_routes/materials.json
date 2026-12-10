@@ -14876,9 +14876,9 @@
     }
   },
   "scope": {
-    "panels_sha256": "f1b148e4f0fe7b2c15d3667853e05687549801e4761744eb310ea506d66326c1",
+    "panels_sha256": "3857a42b56a3c75d3eb88ff2d98bac5baaf05657aaedc87bd799afe83f6e44a2",
     "road_conflict_forecast": null,
-    "search_gate_sha256": "fce9c549e10ee5d96afbf56ccadb5b5babcd0ddf8ab9330c4457ce0b54531981",
+    "search_gate_sha256": "16ebdd4a38ebff02c6537064e25bd8ee33680686a2a152860dae9425378561a5",
     "seed": 20260926
   }
 }

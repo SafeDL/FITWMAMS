@@ -15,12 +15,12 @@ from ads.common.lanelet_planner import DECISION_FRAMES
 from ads.common.new_ads_adaptation_data import actor_slots
 from ads.common.new_ads_admission import evidence as window_evidence
 from ads.common.new_ads_admission import score, world_assets
-from ads.common.vector_world import observer, rollout
+from ads.vector_planner.inD.world import observer, rollout
 from ads.flow_planner.rounD.gate_a_adapters import TRACKER_CONFIG, NativeTracker
 from ads.vector_planner.inD import data, model, train
-from hierarchical_world_model.src.curved_world import CurvedWorld, tangent
-from process_dataset.src.recording_split import SEED, sha256
-from tools.artifact_paths import PROJECT_ROOT, relocated_source_digest
+from hierarchical_world_model.exid_ind.curved_world import CurvedWorld, tangent
+from process_dataset.shared.recording_split import SEED, sha256
+from tools.artifact_paths import PROJECT_ROOT, relocated_source_digest, resolve_artifact_path
 
 BATCH = 8
 
@@ -106,7 +106,7 @@ def run(device):
             or receipt["examples_sha256"] != sha256(train.OUT / "input_receipt.json")
             or receipt["loss_sha256"] != sha256(train.OUT / "training_loss.csv")
             or receipt["updates"] != train.UPDATES or not .50 <= receipt["perturbed_fraction"] <= .67
-            or any(sha256(PROJECT_ROOT / key) != relocated_source_digest(key, value, dataset="inD") for key, value in protocol["sources"].items())):
+            or any(sha256(resolve_artifact_path(key, base=PROJECT_ROOT)) != relocated_source_digest(key, value, dataset="inD") for key, value in protocol["sources"].items())):
         raise ValueError("Candidate is not the fully trained and strictly reloaded registered VectorPlanner")
     obs = data.Observations("inD", data.WORLD)
     expected = {

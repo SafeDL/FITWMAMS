@@ -25,18 +25,18 @@ from ads.flow_planner.rounD.search_allocation import CostBalancedRoots
 from ads.search.paired_subset import RiskSubsetPopulation
 from ads.search.terminal_operator_allocation import OperatorAllocation
 from ads.search.trajectory_diversity import RADII_M, cover_order, distance, representation
-from diffusion.src.curved_reference import ReferenceSampler
-from hierarchical_world_model.src.curved_calibration import load_train_assets
-from hierarchical_world_model.src.curved_qualification import (
+from diffusion.exid_ind.reference import ReferenceSampler
+from hierarchical_world_model.exid_ind.curved_calibration import load_train_assets
+from hierarchical_world_model.exid_ind.curved_qualification import (
     encode_scene, qualify_background, reference_envelope, supports_generated_ego,
 )
-from hierarchical_world_model.src.curved_world import Control
-from normalizing_flow.src.curved_conditions import C0_DIM, K_DIM, Observations, domain_run
-from normalizing_flow.src.curved_flow import ScenarioSampler
-from process_dataset.src.curved_slots import FRAMES, SLOTS
-from process_dataset.src.multi_topology_evt import envelope_score
-from process_dataset.src.recording_split import SEED, sha256
-from process_dataset.src.safety_envelope_risk import oriented_pair_intrusion
+from hierarchical_world_model.exid_ind.curved_world import Control
+from normalizing_flow.exid_ind.curved_conditions import C0_DIM, K_DIM, Observations, domain_run
+from normalizing_flow.exid_ind.curved_flow import ScenarioSampler
+from process_dataset.exid_ind.curved_slots import FRAMES, SLOTS
+from process_dataset.shared.multi_topology_evt import envelope_score
+from process_dataset.shared.recording_split import SEED, sha256
+from process_dataset.shared.safety_envelope_risk import oriented_pair_intrusion
 from tools.dataset_paths import MAPPED_EXIT_WORLD, NATIVE_TRACKER_REPAIR
 
 
@@ -94,7 +94,7 @@ def materialize(latent, flow, reference):
 def exposure(world):
     n = world.frame + 1
     traces = []
-    from hierarchical_world_model.src.curved_world import tangent
+    from hierarchical_world_model.exid_ind.curved_world import tangent
     trace = world.trace[:n]
     state = np.concatenate((trace[..., :3], trace[..., 3, None] * tangent(trace[..., 2])), axis=-1)
     for slot in range(1, world.count):
@@ -131,7 +131,7 @@ def save_case(folder, entry, official, result):
                         repaired_trace=verified.trace, repaired_present=verified.present, repaired_commands=verified.commands)
     labels = result["labels"]
     if labels and labels[0]["frame"] > 0:
-        from hierarchical_world_model.src.curved_world import CurvedWorld
+        from hierarchical_world_model.exid_ind.curved_world import CurvedWorld
         initial = CurvedWorld(scene, reference, verified.assets)
         observation = native_observation(initial, seed_history(scene))
         labels = execution_labels(verified, [(0, observation, None)]) + labels

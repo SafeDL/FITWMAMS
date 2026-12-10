@@ -16,18 +16,18 @@ from ads.carl.exiD.ramp_cohort import TASKS, WORLD, ramps
 from ads.carl.lanelet import CaRLLanelet
 from ads.common.cross_domain_admission import content_digest
 from ads.common.cross_domain_evaluate import assess_final_world
-from ads.common.native_contact_transitions import summarize as transitions
-from ads.common.native_interaction_strata import maneuver
+from ads.carl.exiD.native_contact_transitions import summarize as transitions
+from ads.carl.exiD.native_interaction_strata import maneuver
 from ads.common.native_policy_evaluation import ARMS, context, summarize, target_lane_context
 from ads.common.native_repair_world import execute, runtime_hash
-from ads.common.native_val_retention import predict
+from ads.carl.exiD.native_val_retention import predict
 from ads.common.new_ads_adaptation_data import recorded_inputs
 from ads.common.new_ads_admission import world_assets
 from ads.common.new_ads_cases import choose, freeze
 from ads.common.randomness import PolicyRandomContext
-from hierarchical_world_model.src.curved_world import DT, FRAMES
-from normalizing_flow.src.curved_conditions import Observations
-from process_dataset.src.recording_split import SEED, sha256
+from hierarchical_world_model.exid_ind.curved_world import DT, FRAMES
+from normalizing_flow.exid_ind.curved_conditions import Observations
+from process_dataset.shared.recording_split import SEED, sha256
 from tools.artifact_paths import recorded_protocol
 
 VAL_COHORT = ROOT / "repair/retention_cohort.json"
@@ -242,7 +242,7 @@ def finish(stage):
     tables = {arm: result_table(out, arm, read(out / "windows" / arm / "protocol.json")) for arm in ARMS}
     interaction_tables(out, tables)
     transitions(out)
-    from ads.common.native_paired_evidence import plot
+    from ads.carl.exiD.native_paired_evidence import plot
     plot(out, "exiD", "development")
 
 

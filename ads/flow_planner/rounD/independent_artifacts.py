@@ -25,7 +25,7 @@ from hierarchical_world_model.rounD.world import DT
 from tools.artifact_paths import read_artifact_json, resolve_artifact_path
 from tools.figure_paths import research_figure_directory, save_research_figure
 from tools.figure_qa import audit_manuscript_render
-from tools.plot_style import GENERATED_COLOR, REAL_COLOR, REFERENCE_COLOR, get_pyplot, style_axes
+from tools.plot_style import REFERENCE_COLOR, get_pyplot, style_axes
 
 FIGURES = research_figure_directory(DEST)
 PLAYBACKS = DEST / "playbacks"
@@ -35,6 +35,7 @@ LOW_REAR_SPEED_MPS = 4.
 ENDPOINTS = {"violation": "Combined violation", "collision": "Collision", "offroad": "Off-road",
              "front": "Front contact", "rear": "Rear contact", "side": "Side contact"}
 COHORTS = {"tail": "Long tail", "natural": "Natural", "recorded": "Recorded"}
+REFERENCE_COLORS = ("#4C78A8", "#F58518")
 
 
 def figure_style():
@@ -177,7 +178,7 @@ def plot_effects(table, arms, keys, name, title, subtitle, xlabel, scale, destin
     positions = np.arange(len(keys))
     index = table.set_index(["reference", "candidate", "cohort", "endpoint"])
     limits = []
-    for arm, color, offset in zip(arms[:2], (REAL_COLOR, GENERATED_COLOR), (-.14, .14), strict=True):
+    for arm, color, offset in zip(arms[:2], REFERENCE_COLORS, (-.14, .14), strict=True):
         subset = index.loc[[(arm, arms[2], g, e) for g, e in keys]]
         differences = subset.difference.to_numpy() * scale
         limits.extend(differences)
@@ -189,6 +190,7 @@ def plot_effects(table, arms, keys, name, title, subtitle, xlabel, scale, destin
     axis.set_yticks(positions, [f"{COHORTS[g]}  /  {ENDPOINTS[e]}" if e in ENDPOINTS else COHORTS[g]
                                 for g, e in keys])
     style_axes(axis, grid=False)
+    axis.tick_params(color="black", width=.7)
     axis.set_axisbelow(True)
     axis.xaxis.grid(True, color="#E7E7E7", lw=.6)
     fig.text(.31, 1-.13/height, title, fontsize=11, fontweight="bold", va="top")

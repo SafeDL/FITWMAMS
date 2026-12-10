@@ -1,5 +1,5 @@
 {
-  "checkpoint": "results/rounD/baselines/single_stage_flow/natural_flow.pt",
+  "checkpoint": "results/normalizing_flow/rounD/baselines/single_stage_flow/natural_flow.pt",
   "epochs": 35,
   "physical_features": [
     "lane_fraction",

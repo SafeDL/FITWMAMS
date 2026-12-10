@@ -10,8 +10,8 @@ from ads.flow_planner.rounD.gate_a_adapters import NativeTracker
 from ads.flow_planner.rounD.planner import DECISION_FRAMES
 from hierarchical_world_model.rounD.world import DT, FORECAST, autonomous, forward, leader_for, merge_gap, tangent
 from process_dataset.rounD.config import N
-from process_dataset.src.geometry import wrap
-from process_dataset.src.safety_envelope_risk import oriented_box_gap
+from process_dataset.shared.geometry import wrap
+from process_dataset.shared.safety_envelope_risk import oriented_box_gap
 
 
 @dataclass(frozen=True)

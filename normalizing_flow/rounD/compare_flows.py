@@ -19,12 +19,12 @@ from diffusion.rounD.reference import SAMPLES, curved_reference
 from normalizing_flow.rounD.conditions import CONTEXT_DIM, Scene, legal, observation, observed_frames, project
 from normalizing_flow.rounD.flow import FEATURES, TOTAL, ScenarioFlow
 from normalizing_flow.rounD.staged_flow import C0_DIM, K_DIM, OUTPUT, ROOT, SLOTS, BASELINES, ScenarioSampler, constrain_knots, populations
-from normalizing_flow.src.model import build_coupling_flow
-from process_dataset.rounD.config import RESULTS, EVT, HISTORY, K, N, SEED, WORK
+from normalizing_flow.shared.model import build_coupling_flow
+from process_dataset.rounD.config import RESULTS, EVT, HISTORY, K, N, SEED
 from process_dataset.rounD.road import RoundaboutRoadGraph
-from process_dataset.src.geometry import wrap
-from process_dataset.src.multi_topology_evt import envelope_score
-from process_dataset.src.safety_envelope_risk import oriented_box_gap, oriented_pair_intrusion
+from process_dataset.shared.geometry import wrap
+from process_dataset.shared.multi_topology_evt import envelope_score
+from process_dataset.shared.safety_envelope_risk import oriented_box_gap, oriented_pair_intrusion
 
 DRAWS = 3000
 RISK_FEATURES = ["risk", "peak_gap_m", "peak_heading_delta_rad", "intrusion_exposure_s", "actors"]

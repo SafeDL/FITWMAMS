@@ -10,10 +10,10 @@ import torch
 from threadpoolctl import threadpool_limits
 
 from ads.common.new_ads_admission import world_assets
-from hierarchical_world_model.src.curved_world import CurvedWorld
-from hierarchical_world_model.src.evaluation.replay.annotation_audit import tagged_areas
-from normalizing_flow.src.curved_conditions import Observations
-from process_dataset.src.geometry import corners
+from hierarchical_world_model.exid_ind.curved_world import CurvedWorld
+from hierarchical_world_model.exid_ind.replay.annotation_audit import tagged_areas
+from normalizing_flow.exid_ind.curved_conditions import Observations
+from process_dataset.shared.geometry import corners
 from ads.comparison.frozen_safety import LANELET_RUNS, PROJECT_ROOT, read_json, verify_hash
 from ads.comparison.recorded_offroad_attribution import attribution
 

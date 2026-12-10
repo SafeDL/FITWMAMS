@@ -25,8 +25,8 @@ from ads.common.native_repair_world import runtime_hash
 from ads.common.new_ads_admission import world_assets
 from ads.common.new_ads_cases import freeze
 from ads.common.reporting import paired_binary_difference_ci
-from normalizing_flow.src.curved_conditions import Observations
-from process_dataset.src.recording_split import SEED, sha256
+from normalizing_flow.exid_ind.curved_conditions import Observations
+from process_dataset.shared.recording_split import SEED, sha256
 from tools.artifact_paths import relocated_source_digest
 
 INDEPENDENT = ROOT / "independent"

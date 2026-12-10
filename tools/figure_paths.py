@@ -10,10 +10,9 @@ from contextlib import contextmanager
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from tools.artifact_paths import resolve_artifact_path
+from tools.artifact_paths import PROJECT_ROOT as ROOT, resolve_artifact_path
 from tools.plot_style import PAPER_FIGURE_DPI
 
-ROOT = Path(__file__).resolve().parents[1]
 FIGURES = ROOT / "figures"
 IMAGE_SUFFIXES = {".png", ".jpg", ".jpeg"}
 

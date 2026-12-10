@@ -25,7 +25,8 @@ def test_frozen_highd_plot_writes_to_its_diagnostic_directory():
                  "long_horizon_distribution_evolution"):
         filename = f"{stem}.png"
         expected = root / "supporting_diagnostics/long_horizon" / filename
-        assert figure_paths.research_figure_path(root / "natural_traffic" / filename) == expected
+        source = figure_paths.ROOT / "results/hierarchical_world_model/highD/supporting_diagnostics/long_horizon" / filename
+        assert figure_paths.research_figure_path(source) == expected
 
 
 def test_pdf_and_disguised_pdf_are_rejected_before_export():

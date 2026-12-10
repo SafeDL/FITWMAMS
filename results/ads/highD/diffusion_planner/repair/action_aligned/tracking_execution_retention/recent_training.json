@@ -1,10 +1,10 @@
 {
   "candidate": {
-    "path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/diffusion_planner_repair/action_aligned/tracking_execution_retention/training/recent/deployment/candidate.pth",
+    "path": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/repair/execution/action_aligned/tracking_execution_retention/training/recent/deployment/candidate.pth",
     "sha256": "615d305c85dce3661934efb9e598fa2b0a2b3698105ecc3172b059d3988f87db"
   },
   "checkpoint": {
-    "path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/diffusion_planner_repair/action_aligned/tracking_execution_retention/training/recent/partial.pth",
+    "path": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/repair/execution/action_aligned/tracking_execution_retention/training/recent/partial.pth",
     "sha256": "9f1325a35fff849361f54b3bd6b0419c2f7f4a634384318e42a0d5e015d38364"
   },
   "final_loss": {
@@ -45,8 +45,8 @@
   "objective": "dp_tracker_signals_reached_keep_projected_student_v1",
   "protective_braking_visits": 2000,
   "protocol": {
-    "path": "/home/hp/FITWMAMS/results/ads/diffusion_planner_repair/action_aligned/tracking_execution_retention/protocol.json",
-    "sha256": "5942b548d72dfc9f22c77abc5212ddaed447783d53c9f6c54d9d69b4e53783f7"
+    "path": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/repair/action_aligned/tracking_execution_retention/protocol.json",
+    "sha256": "aa3aac4b65e315f48552246c5f7964aa27660e21759a9bada1002a6c2e677e54"
   },
   "reached_keep_visits": 2000,
   "retention_samplers": {

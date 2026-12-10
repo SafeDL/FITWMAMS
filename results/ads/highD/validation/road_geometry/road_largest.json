@@ -10,7 +10,7 @@
   "full_generator_used": true,
   "id": "road_largest",
   "initial_geometry_valid": true,
-  "instance": "/media/hp/DATA/nuplan_workspace/exp/danger_knowledge/validity_retest/instances/road_largest.npz",
+  "instance": "/home/hp/FITWMAMS/results/ads/highD/validation/road_geometry/instances/road_largest.npz",
   "instance_hash": "099b745d01095b21d112813f2727d134f74e65c8776ef56857ff28de78ab4aac",
   "kind": "full_generator_original_policy",
   "npc_pair_before_ego": false,
@@ -48,6 +48,6 @@
     0.0
   ],
   "status": "completed",
-  "trace": "/media/hp/DATA/nuplan_workspace/exp/danger_knowledge/validity_retest/road_largest.npz",
+  "trace": "/home/hp/FITWMAMS/results/ads/highD/validation/road_geometry/road_largest.npz",
   "trace_sha256": "30d16075ce2d0231ebdd48b54a8ddeb9426b90f3472ea5b4259db8b2dd296aa0"
 }

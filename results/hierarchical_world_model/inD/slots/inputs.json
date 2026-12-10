@@ -1,7 +1,7 @@
 {
   "recording_split_sha256": "f07c191fab7f07a53bbe9e92b0c5b28d5f5cb015ebca258a09b0472916a85cc2",
   "population_evt_sha256": "b04801c2aaaff1a846ce83282a39915b76b8f8ae26c1a509fe2ed120f19dea32",
-  "slot_code_sha256": "e4fb54d46e0002d9d82974a9a966b2c9c209498ae333d3978ba4bcf35c913c02",
+  "slot_code_sha256": "0c6b92626e1fa692082fddc52c07702ab05fbb9e127691dcd58e6c9ae7c7a460",
   "lanelet_graph_code_sha256": "bfdec7977f9bff33f79d194d2920b76c556994712911b1a1be83b8b710bc2b93",
   "threshold": 0.6028290390968323,
   "slots": 9,

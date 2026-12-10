@@ -8,7 +8,7 @@ from typing import Any
 
 import numpy as np
 
-from diffusion.src.data import (
+from diffusion.highD.data import (
     DataBundle,
     load_data_bundle,
     split_rows,

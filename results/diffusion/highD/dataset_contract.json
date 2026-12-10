@@ -186,7 +186,7 @@
       0.022660542279481888
     ]
   },
-  "sequence_manifest": "/home/hp/FITWMAMS/results/highd_shared_training_data/highd_sequence_cache/sequence_cache/manifest.json",
+  "sequence_manifest": "/home/hp/FITWMAMS/natural_dataset/highD/prepared/sequence_cache/manifest.json",
   "sequence_manifest_mtime_ns": 1791109781097710974,
   "target": "149-frame joint six-background single-smoothed position residual",
   "target_dim": 12,

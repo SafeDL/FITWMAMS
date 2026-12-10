@@ -6,7 +6,7 @@ import numpy as np
 
 from hierarchical_world_model.rounD.world import DT, World, tangent
 from process_dataset.rounD.config import N
-from process_dataset.src.safety_envelope_risk import oriented_box_gap
+from process_dataset.shared.safety_envelope_risk import oriented_box_gap
 
 FIRST_WINDOW_STEPS = 5
 EARLY_DIAGNOSTIC_STEPS = 10

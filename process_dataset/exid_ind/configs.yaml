@@ -1,0 +1,6 @@
+exiD:
+  recordings: 93
+  context_radius_m: 60.0
+inD:
+  recordings: 33
+  context_radius_m: 30.0

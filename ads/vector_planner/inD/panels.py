@@ -12,11 +12,11 @@ from ads.common.cross_domain_admission import atomic_json, content_digest, exoge
 from ads.common.cross_domain_seal import assign_one_kind, proportions
 from ads.common.randomness import named_stream
 from ads.vector_planner.inD import data, isolation
-from diffusion.src.curved_reference import ReferenceSampler
-from hierarchical_world_model.src.curved_qualification import restore_scene
-from hierarchical_world_model.src.curved_world import Control
-from normalizing_flow.src.curved_flow import ScenarioSampler
-from process_dataset.src.recording_split import SEED, sha256
+from diffusion.exid_ind.reference import ReferenceSampler
+from hierarchical_world_model.exid_ind.curved_qualification import restore_scene
+from hierarchical_world_model.exid_ind.curved_world import Control
+from normalizing_flow.exid_ind.curved_flow import ScenarioSampler
+from process_dataset.shared.recording_split import SEED, sha256
 from tools.artifact_paths import installed_artifact_references, read_artifact_json
 from tools.dataset_paths import world_component
 

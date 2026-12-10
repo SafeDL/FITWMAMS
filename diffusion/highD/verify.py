@@ -1,27 +1,19 @@
-#!/usr/bin/env python3
 """Verify the published full-data diffusion result against saved evidence."""
 
 from __future__ import annotations
 
 import json
-import sys
 from pathlib import Path
 
 import numpy as np
 import torch
 
-ROOT = Path(__file__).resolve().parents[2]
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
-
+from diffusion.highD.data import load_data_bundle, output_directory
+from diffusion.highD.train import _model_config, load_checkpoint
+from hierarchical_world_model.src.core.utils import load_json, load_yaml
 from tools.figure_paths import research_figure_directory
 
-from diffusion.src.data import output_directory  # noqa: E402
-from diffusion.src.data import load_data_bundle  # noqa: E402
-from diffusion.src.train import _model_config, load_checkpoint  # noqa: E402
-from hierarchical_world_model.src.core.utils import load_json, load_yaml  # noqa: E402
-
-CONFIG = ROOT / "diffusion/config.yaml"
+CONFIG = Path(__file__).with_name("config.yaml")
 
 
 def _close(actual: float, expected: float, name: str) -> None:

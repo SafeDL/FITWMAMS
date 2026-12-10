@@ -8,11 +8,11 @@ import shapely
 import torch
 
 from ads.common.new_ads_admission import world_assets
-from ads.common.vector_world import rollout
+from ads.vector_planner.inD.world import rollout
 from ads.comparison.corridor_audit import Monitor, row_for
 from ads.vector_planner.inD import conditional, data, independent, independent_report, repair
-from process_dataset.src.geometry import corners
-from process_dataset.src.recording_split import SEED, sha256
+from process_dataset.shared.geometry import corners
+from process_dataset.shared.recording_split import SEED, sha256
 
 
 def geometry(world, expected):

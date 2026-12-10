@@ -40,4 +40,4 @@
 
 旧开发阶段、重复重放、过时计划及候选模型文件已清理，`archive/` 与已结束训练权重不再保留。开发摘要与候选训练记录保存在[开发证据](evidence/regression/development_evidence.json)；当前事实指标通过[输入清单](evidence/regression/maneuver_completion/input_files.json)读取必要轨迹及条件，旧身份清单中的路径与哈希仅记录当时执行。
 
-576次道路运行的原始轨迹保存在`evidence/regression/road/`下的工程实体目录；机动核查输入位于`evidence/regression/maneuver_completion/raw/`。冻结清单中的旧路径由`tools/artifact_paths.py`按`results/storage_migration.json`解析，不保留外盘兼容链接。重复的逐运行JSON和已被修正标签替代的旧机动CSV归档已删除，原汇总表继续保留。当前机动标签见`evidence/regression/maneuver_completion/road_maneuver_events.csv`，全部图的路径与哈希统一见`evidence/figures/figure_manifest.json`。
+576次道路运行的原始轨迹保存在`evidence/regression/road/`下的工程实体目录；机动核查输入位于`evidence/regression/maneuver_completion/raw/`。冻结清单中的路径已统一为当前目录路径，不保留外盘兼容链接。重复的逐运行JSON和已被修正标签替代的旧机动CSV归档已删除，原汇总表继续保留。当前机动标签见`evidence/regression/maneuver_completion/road_maneuver_events.csv`，全部图的路径与哈希统一见`evidence/figures/figure_manifest.json`。

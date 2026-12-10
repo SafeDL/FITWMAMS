@@ -26,7 +26,7 @@
     "map the annotated target vehicle to one of six anchor slots",
     "inherit canonical full-horizon background-slot stability"
   ],
-  "source_sequence_manifest": "/home/hp/FITWMAMS/results/highd_shared_training_data/highd_sequence_cache/sequence_cache/manifest.json",
+  "source_sequence_manifest": "/home/hp/FITWMAMS/natural_dataset/highD/prepared/sequence_cache/manifest.json",
   "storage": "index_only_no_trajectory_copy",
   "unmodeled_target_count": 456,
   "upstream_strict_segment_count": 1454,

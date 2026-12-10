@@ -9,7 +9,7 @@ import numpy as np
 import torch
 import yaml
 
-from ads.common.demonstrations import DemonstrationCache
+from ads.diffusion_planner.demonstrations import DemonstrationCache
 from ads.common.instances import GeneratedInstance, UsageLedger, file_hash
 from ads.common.reporting import write_json
 from ads.common.setup import REPO_ROOT

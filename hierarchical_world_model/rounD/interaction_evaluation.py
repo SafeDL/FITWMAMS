@@ -23,8 +23,8 @@ from hierarchical_world_model.rounD.world_evaluation import (WORLD_SOURCES, asse
 from normalizing_flow.rounD.conditions import Scene, observation, read_events
 from normalizing_flow.rounD.staged_flow import BASELINES
 from process_dataset.rounD.config import EVT, HISTORY, N, RESULTS, SEED, WORK
-from process_dataset.src.risk_construction import cluster_rate_interval
-from process_dataset.src.safety_envelope_risk import oriented_box_gap
+from process_dataset.shared.risk_construction import cluster_rate_interval
+from process_dataset.shared.safety_envelope_risk import oriented_box_gap
 from tools.artifact_paths import PROJECT_ROOT as ROOT
 
 
@@ -290,9 +290,9 @@ def select_tracking(device, workers):
                  *(FLOW_RESULTS / f"{kind}_staged_flow.pt" for kind in ("natural", "tail"))]
     artifacts.extend((EVT / "events.csv", EVT / "recording_split.json", selection, tracking,
                       qualification, reference_tracking))
-    sources = (*WORLD_SOURCES, "diffusion/rounD/ablation.py", "diffusion/src/masked_residual.py",
+    sources = (*WORLD_SOURCES, "diffusion/rounD/ablation.py", "diffusion/shared/masked_residual.py",
                "hierarchical_world_model/rounD/interaction_evaluation.py", "hierarchical_world_model/rounD/qualification.py",
-               "normalizing_flow/rounD/staged_flow.py", "normalizing_flow/src/conditional_stage.py",
+               "normalizing_flow/rounD/staged_flow.py", "normalizing_flow/shared/conditional_stage.py",
                "HighwayEnv/highway_env/road/road.py", "HighwayEnv/highway_env/vehicle/kinematics.py",
                "HighwayEnv/highway_env/vehicle/objects.py", "natural_dataset/rounD/maps/lanelets/0_neuweiler/location0.osm")
     write_json(frozen, {"seed": SEED, "control": asdict(control),

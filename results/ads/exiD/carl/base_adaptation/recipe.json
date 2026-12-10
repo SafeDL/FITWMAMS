@@ -95,13 +95,13 @@
     15,
     16
   ],
-  "anchors": "One random factual and one curvature-weighted factual anchor; paired near-boundary 0.5\u20131.0 m position and yaw perturbation where a legal five-step recovery exists",
+  "anchors": "One random factual and one curvature-weighted factual anchor; paired near-boundary 0.5–1.0 m position and yaw perturbation where a legal five-step recovery exists",
   "sampling": "Three windows per maneuver each update, cover every source once by update 467; later devote two of each maneuver's three slots to eligible recovery examples, one to factual examples",
   "loss": "native normalized-action Huber and 0.65 times 25 Hz five-step execution alignment",
   "optimizer": "AdamW lr=1e-4, wd=1e-4, clip 5, cosine to 10% over 1200 updates",
   "source": {
-    "examples": "30213601c812525c31b7dd4843440209619e6cf937ad762afcdc10c78c809e55",
+    "examples": "29396daf94dc4388a8c349dc8ce2b47e94eee78c28ae45519aa0959db7348a08",
     "objective": "089c74468f9da376f6e908b48bc2571682dfa3c8573b8f3994eb810c9e2aca98",
-    "register": "8bdeb9c4a1528705b46c2a9901fd6b0bd2b8518a9786c4e625e2b1c6e79214e3"
+    "register": "c44bab7d8ba01f721bd8596c0c76dc4804deb9c88ffbdf2b3cecab765b1d4939"
   }
 }

@@ -3,19 +3,17 @@
 from __future__ import annotations
 
 import json
-import sys
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
-ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT))
-
 from ads.common.instances import GeneratedInstance, file_hash
 from process_dataset.highD.run_risk_construction import load_sources
-from process_dataset.src.risk_construction import METHODS, RESULTS, write_json
+from process_dataset.shared.risk_construction import METHODS, RESULTS, write_json
 from tools.artifact_paths import resolve_artifact_path
+
+ROOT = Path(__file__).resolve().parents[2]
 
 
 def audit():

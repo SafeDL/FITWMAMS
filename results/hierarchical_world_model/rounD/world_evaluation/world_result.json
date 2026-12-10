@@ -1,7 +1,7 @@
 {
   "status": "pass",
   "candidate": "all_roles_actor_effect + anchored_supported050",
-  "world_freeze_sha256": "098040c6b837ff58e706e1d55126229a5e25ca35b1997706a01c9e740cbba8af",
+  "world_freeze_sha256": "7d961f8ce54becf2e7352da4248b61d18493c4c77ebc8bd263ca7b102e48d170",
   "paired_factual": {
     "windows": 3154,
     "reference_held": 14141,
@@ -81,12 +81,12 @@
     "The four held-out recordings were previously used for diagnostics. These tests are fixed regression and describe the sampled recordings."
   ],
   "evidence_sha256": {
-    "world_evaluation/causal_response_fixed/paired_interaction_audit.json": "58aeb4b8a5b5060eebd0efcc2a9392d7c1c713313bf58fef2290a108fa191f0c",
+    "world_evaluation/causal_response_fixed/paired_interaction_audit.json": "d44ec9f6ccbba9b37d9fd017bffee53fd629c70a19b79d2a0ebfe2ca9a15a31e",
     "world_evaluation/causal_response_fixed/factual_summary.csv": "478db041610b31f51bd65b00b90f41420f27dd6a3e4dc1e98323170246d90dbe",
-    "world_evaluation/causal_response_val_protocol.json": "ede0b13ffe1c16c08c4269eae526c16fcfe06bcfadd0f3cde1bda1a18bf4173d",
-    "diffusion/anchored_test_summary.csv": "35e63ec6ca0ff3e9d80a89a4029cc08bd118b73c0a407b8a0a0a59fbfaf2a68c",
-    "diffusion/directional_test_paired_effects.json": "680cceb59721eff49dd9810183911d7c014fd951605d70b90f215e893fa6f88f",
-    "world_assets/causal_response_frozen.json": "098040c6b837ff58e706e1d55126229a5e25ca35b1997706a01c9e740cbba8af",
-    "world_evaluation/qualified_generated/sealed.json": "abd36bd0ce7225c463697788aafd8a0029dcc42078f45d839fbae04b07e3144d"
+    "world_evaluation/causal_response_val_protocol.json": "2ded16acb3ae82960afea4108c1044968e8e34589fdccf500e9984fefd02e8ba",
+    "results/diffusion/rounD/anchored_test_summary.csv": "35e63ec6ca0ff3e9d80a89a4029cc08bd118b73c0a407b8a0a0a59fbfaf2a68c",
+    "results/diffusion/rounD/directional_test_paired_effects.json": "680cceb59721eff49dd9810183911d7c014fd951605d70b90f215e893fa6f88f",
+    "world_assets/causal_response_frozen.json": "7d961f8ce54becf2e7352da4248b61d18493c4c77ebc8bd263ca7b102e48d170",
+    "world_evaluation/qualified_generated/sealed.json": "8863d346dee5ab943881be4551e2f92d4ced8d3f4bbdc0077f40fddfcde978aa"
   }
 }

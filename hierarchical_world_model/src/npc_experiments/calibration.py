@@ -48,19 +48,6 @@ def compact_mobil(mobil):
     return result
 
 
-def compact_population(population):
-    return {
-        key: np.asarray(population[key])
-        for key in (
-            "log_mean",
-            "log_cov",
-            "residual_std",
-            "fit_driver_count",
-            "regularization",
-        )
-    }
-
-
 def lane_inputs(data, population, parameters=None):
     """Resolve exact IDM incentives using the same current physical neighbors."""
     theta = np.exp(population["log_mean"]) if parameters is None else parameters["own"]

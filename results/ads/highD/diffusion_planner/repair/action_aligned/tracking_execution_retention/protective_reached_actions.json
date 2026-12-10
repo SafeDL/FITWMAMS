@@ -1,6 +1,6 @@
 {
   "input": {
-    "path": "/home/hp/FITWMAMS/results/ads/diffusion_planner_repair/action_aligned/reached_state_retention/reached_action_regressions.json",
+    "path": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/repair/action_aligned/reached_state_retention/reached_action_regressions.json",
     "sha256": "d36f73ae8162112fbe71f380b2525e2788f12fc32aea75cba1df5afe9a754ef8"
   },
   "mean_acceleration_mps2": {
@@ -9,7 +9,7 @@
     "reference": -8.0
   },
   "model": {
-    "path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/diffusion_planner_repair/action_aligned/tracking_execution_retention/training/conservative/deployment/candidate.pth",
+    "path": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/repair/execution/action_aligned/tracking_execution_retention/training/conservative/deployment/candidate.pth",
     "sha256": "d7c20f14619f6e9dab036ce6af4d7952f18d07c3f9f73e556264941ad0b5c750"
   },
   "observations": [

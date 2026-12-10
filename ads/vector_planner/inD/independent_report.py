@@ -16,12 +16,14 @@ from ads.common.cross_domain_admission import (
 from ads.common.cross_domain_playback import frame_table, render
 from ads.common.new_ads_admission import world_assets
 from ads.common.reporting import cluster_difference_ci
-from ads.common.vector_world import rollout
+from ads.vector_planner.inD.world import rollout
 from ads.vector_planner.inD import conditional, data, development, independent, repair
-from process_dataset.src.recording_split import SEED, sha256
+from process_dataset.shared.recording_split import SEED, sha256
 from tools.artifact_paths import PROJECT_ROOT, resolve_artifact_path
 from tools.figure_paths import research_figure_directory
 from tools.plot_style import GENERATED_COLOR, REAL_COLOR
+
+BASE_TABLE = f"{repair.ARMS[0]}.csv"
 
 
 def load_tables(seed, step, cohorts):
@@ -154,9 +156,15 @@ def finish():
                                         mcnemar_exact_two_sided_p=evidence["mcnemar_exact_two_sided_p"],
                                         common_safe=progress["n"], common_safe_progress_m=progress["change_m"]))
         output = independent.ROOT / str(seed)
-        files = {f"{arm}.csv": table.reset_index() for arm, table in tables.items()}
+        files = {
+            f"{arm}.csv": table.reset_index()
+            for arm, table in tables.items()
+            if arm != repair.ARMS[0] or seed == SEED
+        }
         files.update({"paired_strata.csv": pd.DataFrame(strata), "per_recording.csv": pd.DataFrame(recordings)})
         hashes = {}
+        if seed != SEED:
+            hashes[BASE_TABLE] = sha256(independent.ROOT / str(SEED) / BASE_TABLE)
         for name, frame in files.items():
             path = output / name
             stage = path.with_suffix(".part")
@@ -215,7 +223,8 @@ def verify_completion():
         if sha256(path) != digest:
             raise ValueError(f"Paired statistics changed for seed {seed}")
         for name, expected in data.read(path)["tables"].items():
-            if sha256(path.parent / name) != expected:
+            source = root / str(SEED) / name if name == BASE_TABLE else path.parent / name
+            if sha256(source) != expected:
                 raise ValueError(f"Paired summary changed: {seed}/{name}")
     main = data.read(root / str(SEED) / "paired_results.json")
     acceptance, collision = acceptance_checks(main["statistics"])

@@ -4,21 +4,27 @@ import argparse
 
 import numpy as np
 import pandas as pd
+import torch
 from scipy.interpolate import PchipInterpolator
 from scipy.ndimage import gaussian_filter1d
-import torch
 from torch import nn
 
 from ads.common.instances import file_hash
 from ads.common.reporting import write_json
-from diffusion.src.masked_residual import MaskedResidualDiffusion
-from normalizing_flow.rounD.conditions import CONTEXT_DIM, DIM, KNOTS, observation, observed_frames, read_events
-from normalizing_flow.src.utils import set_seed
-from process_dataset.rounD.config import HISTORY, K, N, RESULTS, SEED, WORK
-from tools.dataset_paths import world_component
+from diffusion.shared.masked_residual import MaskedResidualDiffusion
+from normalizing_flow.rounD.conditions import (
+    CONTEXT_DIM,
+    DIM,
+    KNOTS,
+    observation,
+    observed_frames,
+    read_events,
+)
+from normalizing_flow.shared.utils import set_seed
+from process_dataset.rounD.config import HISTORY, RESULTS, SEED, K, N
 from process_dataset.rounD.road import RoundaboutRoadGraph, fit_corridor
-from process_dataset.src.geometry import wrap
-
+from process_dataset.shared.geometry import wrap
+from tools.dataset_paths import world_component
 
 DIFFUSION_RESULTS = world_component(RESULTS, "diffusion")
 

@@ -19,17 +19,17 @@ from ads.common.cross_domain_admission import content_digest
 from ads.common.cross_domain_gate_a import initial_observed_legal, pack_recorded_reference
 from ads.common.cross_domain_playback import frame_table, render
 from ads.common.lanelet_native import logged_past
-from ads.common.native_contact_transitions import summarize as contact_transitions
-from ads.common.native_paired_evidence import paired_examples, plot
+from ads.carl.exiD.native_contact_transitions import summarize as contact_transitions
+from ads.carl.exiD.native_paired_evidence import paired_examples, plot
 from ads.common.native_policy_evaluation import ARMS, REGRESSION_COUNT, summarize
 from ads.common.new_ads_adaptation_data import actor_slots
 from ads.common.new_ads_admission import world_assets
 from ads.common.new_ads_cases import freeze
-from hierarchical_world_model.src.curved_evaluation import scene_identity
-from hierarchical_world_model.src.curved_qualification import restore_scene
-from hierarchical_world_model.src.curved_world import DT
-from normalizing_flow.src.curved_conditions import Observations
-from process_dataset.src.recording_split import sha256
+from hierarchical_world_model.exid_ind.curved_evaluation import scene_identity
+from hierarchical_world_model.exid_ind.curved_qualification import restore_scene
+from hierarchical_world_model.exid_ind.curved_world import DT
+from normalizing_flow.exid_ind.curved_conditions import Observations
+from process_dataset.shared.recording_split import sha256
 from tools.artifact_paths import recorded_protocol
 from tools.figure_paths import research_figure_directory
 from tools.plot_style import GENERATED_COLOR, REAL_COLOR

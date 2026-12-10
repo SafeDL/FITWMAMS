@@ -3,7 +3,7 @@
 import json
 
 from ads.carl.exiD.highway_base import ROOT
-from process_dataset.src.recording_split import sha256
+from process_dataset.shared.recording_split import sha256
 
 ARCHIVE = ROOT / "base_admission/historical_exclusions.json"
 HISTORY_RECEIPT = ARCHIVE.with_name("historical_exclusions_receipt.json")

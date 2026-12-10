@@ -1,7 +1,7 @@
 {
   "gate_passed": true,
   "model": {
-    "path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/diffusion_planner_repair/action_aligned/tracking_execution_retention/training/conservative/deployment/candidate.pth",
+    "path": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/repair/execution/action_aligned/tracking_execution_retention/training/conservative/deployment/candidate.pth",
     "sha256": "d7c20f14619f6e9dab036ce6af4d7952f18d07c3f9f73e556264941ad0b5c750"
   },
   "rows": [

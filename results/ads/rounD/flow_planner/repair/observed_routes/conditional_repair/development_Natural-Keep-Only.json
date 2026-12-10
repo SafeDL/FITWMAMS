@@ -1,7 +1,7 @@
 {
   "arm": "Natural-Keep-Only",
   "outcomes_sha256": "26941e3e05e3320aff455f070c251d9fe8ccecf4ab8520f0f7af44981cc74522",
-  "panels_sha256": "f1b148e4f0fe7b2c15d3667853e05687549801e4761744eb310ea506d66326c1",
+  "panels_sha256": "3857a42b56a3c75d3eb88ff2d98bac5baaf05657aaedc87bd799afe83f6e44a2",
   "road_conflict_forecast": null,
   "seed": 1887663155,
   "updates": 1000,

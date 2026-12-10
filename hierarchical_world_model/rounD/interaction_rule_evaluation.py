@@ -19,7 +19,7 @@ from hierarchical_world_model.rounD.world import Control, World
 from hierarchical_world_model.rounD.world_evaluation import assets, graph, initial_stimuli
 from normalizing_flow.rounD.conditions import observation, observed_frames, read_events
 from normalizing_flow.rounD.staged_flow import BASELINES
-from process_dataset.rounD.config import RESULTS, HISTORY, N, SEED, WORK
+from process_dataset.rounD.config import HISTORY, N, SEED, WORK
 
 ORIGINAL = (1.85, 2.5)
 EARLIER = (1.25, 1.75)
@@ -27,11 +27,6 @@ ARMS = {"always_reference": (ORIGINAL, None), "original": (ORIGINAL, None),
         "directed_roles": (ORIGINAL, InteractionRule(False)),
         "paired_response": (ORIGINAL, InteractionRule(True)),
         "paired_response_earlier": (EARLIER, InteractionRule(True))}
-
-from tools.dataset_paths import world_component
-
-
-DIFFUSION_RESULTS = world_component(RESULTS, "diffusion")
 
 
 def execute(scene, reference, state, installed, mode, rule, script=None):

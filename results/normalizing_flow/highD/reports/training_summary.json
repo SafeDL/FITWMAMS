@@ -1,7 +1,7 @@
 {
   "model": "tail_scenario_flow",
-  "checkpoint": "results/flow/checkpoints/scenario_flow.pt",
-  "dataset": "results/highd_shared_training_data/scenario_conditions/dataset.npz",
+  "checkpoint": "results/normalizing_flow/highD/checkpoints/scenario_flow.pt",
+  "dataset": "natural_dataset/highD/prepared/scenario_conditions/dataset.npz",
   "evt_tail_events": 2964,
   "fit_events": 2964,
   "fit_recordings": 60,
@@ -17,5 +17,5 @@
   "fit_scope": "all_evt_tail_events",
   "num_fit_events": 2964,
   "epochs": 20,
-  "cross_validation": "results/flow/cross_validation.json"
+  "cross_validation": "results/normalizing_flow/highD/cross_validation.json"
 }

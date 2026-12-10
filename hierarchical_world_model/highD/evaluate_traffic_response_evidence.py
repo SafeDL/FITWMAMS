@@ -2,17 +2,12 @@
 
 import argparse
 import json
-import sys
-import zipfile
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 import torch
-
-ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT))
 
 from hierarchical_world_model.src.evaluation.frozen_assets import (
     REFERENCE_ASSETS,
@@ -25,6 +20,8 @@ from hierarchical_world_model.src.evaluation.response.data import (
     sha,
 )
 from hierarchical_world_model.src.evaluation.response.execution import run_event
+
+ROOT = Path(__file__).resolve().parents[2]
 
 
 def freeze():
@@ -53,12 +50,6 @@ def freeze():
     if destination.exists() and json.loads(destination.read_text()) != record:
         raise ValueError("Frozen evaluation changed; do not mix runs")
     save_json(destination, record)
-    with zipfile.ZipFile(
-        OUT / "execution_sources.zip", "w", zipfile.ZIP_DEFLATED
-    ) as archive:
-        for p in paths:
-            if p.exists():
-                archive.write(p, str(p.relative_to(ROOT)))
 
 
 def check_sources():

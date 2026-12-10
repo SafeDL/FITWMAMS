@@ -26,9 +26,9 @@ from ads.carl.repair_samples import collate, native
 from ads.common.native_policy_evaluation import ARMS
 from ads.common.new_ads_admission import world_assets
 from ads.common.new_ads_cases import freeze
-from ads.diffusion_planner.constraints import constrain_step, flatten_gradients
-from normalizing_flow.src.curved_conditions import Observations
-from process_dataset.src.recording_split import SEED, sha256
+from ads.common.constraints import constrain_step, flatten_gradients
+from normalizing_flow.exid_ind.curved_conditions import Observations
+from process_dataset.shared.recording_split import SEED, sha256
 from tools.artifact_paths import recorded_protocol, relocated_source_digest, resolve_artifact_path
 
 UPDATES = 250

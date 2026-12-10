@@ -5,7 +5,7 @@
   "new_training_or_world_executions": 0,
   "export_contract": "300 dpi PNG only; genuine Times New Roman, no titles or explanatory paragraphs.",
   "plotting_source": "process_dataset/highD/plot_risk_construction.py",
-  "support_source": "process_dataset/src/risk_figure_data.py",
+  "support_source": "process_dataset/highD/risk_figure_data.py",
   "style": {
     "titles": false,
     "explanatory_paragraphs": false,

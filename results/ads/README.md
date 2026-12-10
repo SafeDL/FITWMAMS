@@ -1,6 +1,6 @@
 # ADS 搜索、修复与评价结果
 
-highD 的 Diffusion Planner 与 CaRL 实验按研究环节查阅。rounD 通过 `5,000 + 5,000 + 2,338` 三臂独立验收，exiD 通过 `5,000 + 5,000 + 23,703` 纯权重独立验收。inD 的 VectorPlanner 在 250 步冻结后完成三种子独立评价，主种子通过 20/20 项判据。[rounD 独立结果](rounD/flow_planner/independent/README.md) · [exiD 独立结果](exiD/carl/independent/README.md) · [inD 结果](inD/README.md) · [nuPlan 保持数据协议](nuplan/data_protocol/README.md) · [四域跨拓扑安全比较](dataset_comparison/README.md)
+highD 的 Diffusion Planner 与 CaRL 实验按研究环节查阅。rounD 通过 `5,000 + 5,000 + 2,338` 三臂独立验收，exiD 通过 `5,000 + 5,000 + 23,703` 纯权重独立验收。inD 的 VectorPlanner 在 250 步冻结后完成三种子独立评价，主种子通过 20/20 项判据。[rounD 独立结果](rounD/flow_planner/independent/README.md) · [exiD 独立结果](exiD/carl/independent/README.md) · [inD 结果](inD/README.md) · [四域跨拓扑安全比较](dataset_comparison/README.md)
 
 | 位置 | 内容 |
 | --- | --- |
@@ -9,7 +9,6 @@ highD 的 Diffusion Planner 与 CaRL 实验按研究环节查阅。rounD 通过 
 | [highD/training_inputs](highD/training_inputs/README.md) | 基础和满预算搜索材料、保持池、已用终测身份与开发和训练输入 |
 | [highD/evaluation](highD/evaluation/paired_effects.csv) | 同口径配对统计、[绘图源表](highD/evaluation/figure_evidence/source_data/)和[图注与版式核验](highD/evaluation/figure_evidence/figure_contract.json) |
 | [highD/validation/whole_traffic.json](highD/validation/whole_traffic.json) · [highD/validation/road_geometry](highD/validation/road_geometry/README.md) | 第一、二部分共用的整车交通审计、场景有效性与道路投影复测 |
-| [nuplan/data_protocol](nuplan/data_protocol/README.md) | `highD` `Diffusion-Planner` 保持特征所需的数据协议、清单及外部工作区依赖。[工作区说明](../../external_resources/nuplan_workspace/README.md) |
 
 ## 三个训练子集的修复一致性
 
@@ -43,4 +42,4 @@ highD 的 Diffusion Planner 与 CaRL 实验按研究环节查阅。rounD 通过 
 
 在 `tread` 环境运行 `python -m ads.comparison.highD.plot_search_and_repair` 可从冻结统计重绘两张 highD 论文图。搜索图源表记录合格失效产量、五尺度覆盖和单根集中度，修复图源表记录碰撞和纯越界计数，率差和区间见配对表。[等费用搜索图](../../figures/ads/highD/equal_cost_failure_search.png) · [独立修复图](../../figures/ads/highD/independent_safety_repair.png) · [配对率差与区间](highD/evaluation/paired_effects.csv)
 
-各域权重与训练材料保存在项目内。nuPlan 大规模原始数据与地图位于外盘工作区，纯原生 nuPlan 闭环仿真评测已退出。冻结清单中的历史路径由 `tools/artifact_paths.py` 按 `results/storage_migration.json` 解析。
+各域权重与训练材料保存在项目内。nuPlan 大规模原始数据与地图位于外盘工作区，纯原生 nuPlan 闭环仿真评测及协议归档已退出本仓库。冻结清单中的路径与数据/权重摘要由 `tools/artifact_paths.py` 校验。

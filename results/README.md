@@ -12,6 +12,6 @@
 
 在 ADS 结果中，`search/` 保存费用和失效账本，`repair/` 保存复验示范与权重，独立评价目录包含封存清单和逐例结果。GIF 与同名逐帧 CSV 分别位于图件和结果树。[四域配对结果](ads/dataset_comparison/paired_safety.csv) · [回放索引](../figures/README.md)
 
-冻结协议沿用采集时的路径和哈希。读取既有证据的代码用 `read_experiment_json` 或 `resolve_artifact_path` 定位搬迁后的原始文件。新实验直接使用各阶段的本地路径。[路径映射](storage_migration.json) · [解析实现](../tools/artifact_paths.py)
+冻结协议已统一为当前目录路径与数据/权重摘要。[路径解析实现](../tools/artifact_paths.py)
 
-`results/ads/nuplan/data_protocol/` 保留 `highD` `Diffusion-Planner` 所需的原生保持数据协议及来源清单。[数据协议](ads/nuplan/data_protocol/)
+纯原生 `nuPlan` 闭环仿真评测及协议归档已退出本仓库。

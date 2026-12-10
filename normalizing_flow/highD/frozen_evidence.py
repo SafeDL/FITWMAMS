@@ -6,18 +6,18 @@ import json
 
 import numpy as np
 
-from diffusion.src.data import prepare_flow_condition
+from diffusion.highD.data import prepare_flow_condition
 from hierarchical_world_model.src.core.utils import file_sha256
-from normalizing_flow.src.data import (
+from normalizing_flow.highD.data import (
     dataset_dir_from_config,
     evt_tail_indices,
     load_scenario_dataset,
     output_dir_from_config,
 )
-from normalizing_flow.src.metrics import physical_validity_flags
-from normalizing_flow.src.sampling import load_checkpoint_and_dataset
-from normalizing_flow.src.scenario import project_physical_c0
-from normalizing_flow.src.utils import load_json
+from normalizing_flow.highD.metrics import physical_validity_flags
+from normalizing_flow.highD.sampling import load_checkpoint_and_dataset
+from normalizing_flow.highD.scenario import project_physical_c0
+from normalizing_flow.shared.utils import load_json
 from tools.artifact_paths import PROJECT_ROOT as ROOT, resolve_artifact_path
 
 DIFFUSION_CONTRACT = ROOT / "results/diffusion/highD/dataset_contract.json"

@@ -58,14 +58,14 @@
   "paired_reference_control": true,
   "files": {
     "diffusion/assets.json": "d826c4c64c5a342a974096d4fb8756abaf99ebfde0d400afc3acd1f59432745b",
-    "world_assets/npc_train_fit.json": "5164f5941d2216f1291e3c3ff14d07767f6ed38939ee34c8e0c3165a22c9a103",
+    "world_assets/npc_train_fit.json": "6f3c295458f62a53059080efbd4370c28d4b259ed167a906faaf01e9d48fbcc0",
     "recording_split.json": "c14bd358a8b7213e1a0a44bd8e305091ec5b80d3ff54feb8514487b330d3301d",
     "world_evaluation/val_calibration/val_candidates.json": "98fc5f4ab32559b236ee2d2ce106f17687a2ec146d70a1da816e13d419511d47",
     "world_evaluation/val_calibration/val_controlled.csv": "7f660f3f1616df28114729c601a814471aa621db7ca26f3f4ab658b840a5451d"
   },
   "source_sha256": {
-    "curved_evaluation.py": "4832721abc7933c070d0cd2f2809d1772ed644037e9c9fc87473be655f182600",
-    "curved_world.py": "fa5a64d13a26a4054218b7b861025aeb1e35ac51066e23d8c3fb3c9f484c308b",
-    "curved_support.py": "3e8825a6dd1893fb209dc821ecd7f02567770e630424cec103e9a3da09d3c89e"
+    "curved_evaluation.py": "dbe7d5213243fcbb3a19a005a90c5d58d2d55333e7583694336607a43efc36aa",
+    "curved_world.py": "76d65f880a8adfea657348b08fab7d44a3653732548afabca250dd4fcc7d65c8",
+    "curved_support.py": "ef6f0acbd29a122a5e0360cd75dcf8169d8c1c1be2a90cf505ea45a8aeaba097"
   }
 }

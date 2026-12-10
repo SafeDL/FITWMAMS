@@ -3,7 +3,7 @@
   "stage": "repair",
   "decision": "release_for_independent",
   "focus": null,
-  "rationale": "\u5f00\u53d1\u957f\u5c3e\u7efc\u5408\u8fdd\u89c4\u76f8\u5bf9 Base \u7531 162 \u964d\u81f3 135\uff08\u6d88\u9664 30\u3001\u65b0\u589e 3\uff09\uff0c\u78b0\u649e\u7531 83 \u964d\u81f3 78\uff08\u6d88\u9664 6\u3001\u65b0\u589e 1\uff09\uff1b\u5e38\u89c4\u7efc\u5408\u8fdd\u89c4\u7531 37 \u964d\u81f3 34\uff08\u6d88\u9664 8\u3001\u65b0\u589e 5\uff09\uff0c\u78b0\u649e\u7531 11 \u964d\u81f3 10\uff08\u6d88\u9664 3\u3001\u65b0\u589e 2\uff09\u3002\u957f\u5c3e\u540c\u9884\u7b97\u4fdd\u6301\u81c2\u4e3a 160 \u9879\u7efc\u5408\u8fdd\u89c4\u300181 \u9879\u78b0\u649e\uff0c\u5c3e\u4fee\u5206\u522b\u964d\u81f3 135\u300178\uff1b\u76f8\u5bf9\u4fdd\u6301\u81c2\u6d88\u9664\u591a\u4e8e\u65b0\u589e\u3002\u5e38\u89c4\u5171\u540c\u5b89\u5168\u7a97\u76f8\u5bf9 Base \u8fdb\u5ea6\u589e\u52a0 0.39 m\u3001\u5747\u901f\u589e\u52a0 0.067 m/s\uff1b\u72ec\u7acb\u7559\u51fa Val \u7684 1.5 s \u5355\u8d77\u70b9 ADE \u589e\u52a0 0.0072 m\u3002\u957f\u5c3e\u51c0\u6539\u5584\u4ee5\u8d8a\u754c\u51cf\u5c11 22 \u9879\u4e3a\u4e3b\uff0c\u524d\u5411\u78b0\u649e\u51cf\u5c11 4 \u9879\u3001\u4fa7\u5411\u51cf\u5c11 1 \u9879\u3001\u540e\u5411\u6301\u5e73\uff1b0.8 s \u5185\u63a5\u89e6\u4e24\u5c42\u5747\u540c\u5bf9\u4fdd\u7559\u3002\u78b0\u649e\u4e0e\u5e38\u89c4\u6548\u679c\u5728\u5f00\u53d1\u6837\u672c\u4e0a\u4ecd\u6709\u4e0d\u786e\u5b9a\u6027\uff0c\u6309\u5b9e\u6d4b\u914d\u5bf9\u6548\u5e94\u89c4\u5212\u72ec\u7acb\u9762\u677f\u3002",
+  "rationale": "开发长尾综合违规相对 Base 由 162 降至 135（消除 30、新增 3），碰撞由 83 降至 78（消除 6、新增 1）；常规综合违规由 37 降至 34（消除 8、新增 5），碰撞由 11 降至 10（消除 3、新增 2）。长尾同预算保持臂为 160 项综合违规、81 项碰撞，尾修分别降至 135、78；相对保持臂消除多于新增。常规共同安全窗相对 Base 进度增加 0.39 m、均速增加 0.067 m/s；独立留出 Val 的 1.5 s 单起点 ADE 增加 0.0072 m。长尾净改善以越界减少 22 项为主，前向碰撞减少 4 项、侧向减少 1 项、后向持平；0.8 s 内接触两层均同对保留。碰撞与常规效果在开发样本上仍有不确定性，按实测配对效应规划独立面板。",
   "weights": {
     "Base": "16c5f47aa1b9aa520ff911b1456b4a055ec89c5785581f9ba006f45d3325432a",
     "Natural-Keep-Only": "d296890cf2e6fd8850d8d44e3d2040071b6acc9d78d32a717d1875ce2d538df9",
@@ -26,7 +26,7 @@
     "origin_action/Base.json": "ee8cbea35b593b40895ddf51535522efb97ecdbef3184121b3bc05f1e11da904",
     "origin_action/Natural-Keep-Only.json": "480ef17252bf8a2f0506f0ea2e94b01aeeefd9d46963c49767be0b5a6441f02b",
     "origin_action/Pure-Weight Tail-Repaired.json": "fa690a7ffe523253370cb87ef1ad49eec56cd1b9776fcdabe331fe80bdbedaaf",
-    "frozen_weights.json": "e8f5c30c2b25a9fc3ae34000543a9e6706b6fc5dccd9d10df386c1cea001cebb"
+    "frozen_weights.json": "bf37fe9ed4bc30415da67c06b23fa6222dbf4cb94d066b26f2378f3fbea9f4e4"
   },
   "held_out_ade_m": {
     "Base": 0.3438846742766891,

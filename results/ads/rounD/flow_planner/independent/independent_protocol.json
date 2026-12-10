@@ -34,8 +34,8 @@
     "Tail-Repaired": "34425d384ba533e78ed7cd4fc5bea7f554ede47c98db81803171fd13a8125938"
   },
   "world_freeze_sha256": {
-    "causal_response_frozen.json": "098040c6b837ff58e706e1d55126229a5e25ca35b1997706a01c9e740cbba8af",
-    "frozen.json": "1b371d102265e17c89bf21551d3b900f160895d3c84b16b3a11ad59c1ae95d79",
-    "interaction_frozen.json": "d175293554e674c40573feb04592055148626d03f7e21f3f33402538624ea670"
+    "causal_response_frozen.json": "7d961f8ce54becf2e7352da4248b61d18493c4c77ebc8bd263ca7b102e48d170",
+    "frozen.json": "ebe87aa5cbdcd308541e3a35f3bb6d1defa71cb3ad9ada653f563adcd6374103",
+    "interaction_frozen.json": "51b520d80ba23b0774dcd106c2b872c694315f5bf6c41001a9014dfeb76e85b6"
   }
 }

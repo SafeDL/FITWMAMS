@@ -12,10 +12,10 @@ from ads.common.new_ads_cases import freeze
 from ads.carl.exiD.highway_materials import REPAIR, read
 from ads.carl.exiD.highway_search import ROOT
 from ads.carl.exiD.ramp_cohort import WORLD
-from hierarchical_world_model.src.curved_qualification import restore_scene
-from hierarchical_world_model.src.curved_world import CurvedWorld
-from normalizing_flow.src.curved_conditions import Observations
-from process_dataset.src.recording_split import sha256
+from hierarchical_world_model.exid_ind.curved_qualification import restore_scene
+from hierarchical_world_model.exid_ind.curved_world import CurvedWorld
+from normalizing_flow.exid_ind.curved_conditions import Observations
+from process_dataset.shared.recording_split import sha256
 from tools.figure_paths import research_figure_directory
 from tools.plot_style import GENERATED_COLOR, REAL_COLOR
 

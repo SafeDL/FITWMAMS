@@ -13,7 +13,7 @@ import pandas as pd
 from ads.carl.exiD import base_training as trainer
 from ads.carl.exiD.highway_base import ADAPTATION, ADMISSION, BASE_SHA
 from ads.common.new_ads_cases import freeze
-from process_dataset.src.recording_split import sha256
+from process_dataset.shared.recording_split import sha256
 from tools.artifact_paths import relocated_source_digest
 
 OLD_RUNS = (

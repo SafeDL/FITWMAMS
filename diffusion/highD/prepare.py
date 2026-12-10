@@ -1,29 +1,22 @@
-#!/usr/bin/env python3
 """Prepare Train normalization and the mandatory cut-in evaluation index."""
 
 from __future__ import annotations
 
-import sys
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
-ROOT = Path(__file__).resolve().parents[2]
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
-
-from diffusion.src.data import output_directory  # noqa: E402
-from diffusion.src.data import DataBundle  # noqa: E402
-from diffusion.src.train import prepare_training_data  # noqa: E402
-from hierarchical_world_model.src.core.utils import (  # noqa: E402
+from diffusion.highD.data import DataBundle, output_directory
+from diffusion.highD.train import prepare_training_data
+from hierarchical_world_model.src.core.utils import (
     ensure_dir,
     load_yaml,
     save_json,
     setup_logging,
 )
 
-CONFIG = ROOT / "diffusion/config.yaml"
+CONFIG = Path(__file__).with_name("config.yaml")
 PRE_CROSS_STEPS = (15, 20, 25, 30, 35, 45, 50)
 WINDOW_STEPS = 100
 
@@ -99,7 +92,7 @@ def build_cutin_cohort(bundle: DataBundle, output: Path) -> dict:
             "map the annotated target vehicle to one of six anchor slots",
             "inherit canonical full-horizon background-slot stability",
         ],
-        "upstream_strict_segment_count": int(len(strict)),
+        "upstream_strict_segment_count": len(strict),
         "missing_sequence_count": int(missing_sequence),
         "unmodeled_target_count": int(unmodeled_target),
         "event_count": len(events),

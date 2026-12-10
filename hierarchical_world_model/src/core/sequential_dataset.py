@@ -10,15 +10,15 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
-from normalizing_flow.src.features import SLOT_NAMES
-from process_dataset.src.lane_utils import parse_lane_markings
-from process_dataset.src.natural_segments import (
+from normalizing_flow.highD.features import SLOT_NAMES
+from process_dataset.highD.lane_utils import parse_lane_markings
+from process_dataset.highD.natural_segments import (
     _build_vehicle_cache,
     _position_at,
     _slice_range,
     _values,
 )
-from process_dataset.src.preprocess import prepare_recording
+from process_dataset.highD.preprocess import prepare_recording
 
 from .utils import ensure_dir, load_json, save_json
 
@@ -358,7 +358,7 @@ def prepare_sequential_dataset(
         raise FileNotFoundError(
             f"sequence construction requires raw highD data: {raw_dir}"
         )
-    from process_dataset.src.io_utils import load_config as load_highd_config
+    from process_dataset.shared.io_utils import load_config as load_highd_config
 
     highd_config_value = paths.get("highd_preprocessing_config")
     if not highd_config_value:

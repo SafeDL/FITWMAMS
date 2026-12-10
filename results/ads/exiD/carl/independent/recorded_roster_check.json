@@ -22,7 +22,7 @@
   },
   "roster_sha256": "eda98ce47cc2fc43cec1729cabee9f7109c7ad2db7b4e5b0b1cef37ff5e6f58a",
   "source_window_metadata_sha256": "5ef6093bdadff0c6751128a4969e959f3e06e4cd94160324d448a04027c4b657",
-  "combined_exclusion_sha256": "8c641be44e34b714d5890171261cc4e0004f8565381539062acb474a4ac7048a",
+  "combined_exclusion_sha256": "469255425c1a8d9583490bdddd1a14c1543c01f9a7324093e3662283ac075094",
   "overlap_history_roots": 0,
   "overlap_history_streams": 0,
   "evidence": "Metadata-only checks and identity matching before any ADS evaluation on the Test recordings."

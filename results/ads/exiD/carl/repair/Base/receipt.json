@@ -1,8 +1,8 @@
 {
   "arm": "Base",
-  "protocol_sha256": "22960343de5563fdf5ed7eb03b1e04b674c6a4117a4e9649b28b9a4b0048a957",
-  "keep_stream": "42effe63a6fb7f6b62039dbf7ef1d1a6c8bdbc04324fc90d8044d40799a6fc40",
-  "weights": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/exiD/carl_highway_repair/base_adaptation/base.pth",
+  "protocol_sha256": "3cce4a1ee7ebbe3e292d260cff9795ff5a7e7170421539256d9d3280af0eac2c",
+  "keep_stream": "9fe1d15140c20b10938e8956f3c9c6f4ccea2480239bc27ae63ba730b7d5301c",
+  "weights": "/home/hp/FITWMAMS/results/ads/exiD/carl/base_adaptation/base.pth",
   "weights_sha256": "16c5f47aa1b9aa520ff911b1456b4a055ec89c5785581f9ba006f45d3325432a",
   "updates": 0
 }

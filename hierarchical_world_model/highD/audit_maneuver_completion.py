@@ -11,12 +11,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
 from hierarchical_world_model.src.evaluation.frozen_assets import verify_frozen_assets
-from hierarchical_world_model.src.evaluation.maneuver_completion import (
-    OUT,
-    collect_metrics,
-    run,
-    run_roads,
-)
+from hierarchical_world_model.src.evaluation.maneuver_completion import OUT, collect_metrics
 from hierarchical_world_model.src.evaluation.response.data import sha
 from tools.artifact_paths import resolve_artifact_path
 
@@ -25,13 +20,18 @@ def verify():
     """Check retained source identities, metric denominators and published figures."""
     assets = json.loads((OUT / "asset_freeze.json").read_text())["assets"]
     assert len(assets) == 10
-    migrated = verify_frozen_assets(assets)
+    verify_frozen_assets(assets)
     labels = pd.read_csv(OUT / "event_labels.csv", low_memory=False)
     assert len(labels) == 19659
     assert (labels.completed == labels.old_completed).all()
+    missing_traces = []
     for path, group in labels.groupby("raw_path"):
         assert group.raw_sha256.nunique() == 1
-        assert sha(Path(path)) == group.raw_sha256.iloc[0], path
+        current = resolve_artifact_path(path, base=ROOT)
+        if current.is_file():
+            assert sha(current) == group.raw_sha256.iloc[0], current
+        else:
+            missing_traces.append(current)
     short = labels[
         labels.scope.eq("new_short")
         & labels.reference.eq("diffusion")
@@ -71,21 +71,17 @@ def verify():
     ).items():
         if name.startswith(str(OUT.relative_to(ROOT)) + "/"):
             assert sha(ROOT / name) == digest, name
+    if missing_traces:
+        directories = ", ".join(sorted({str(path.parent) for path in missing_traces}))
+        raise FileNotFoundError(f"{len(missing_traces):,} factual trace files are missing from {directories}")
     print("PASS: retained metric evidence, raw hashes, assets and 26 figures verified")
-    if migrated:
-        print("Frozen assets verified across documented path migrations: "
-              + ", ".join(migrated))
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("phase", choices=["factual", "road", "summarize", "verify"])
+    parser.add_argument("phase", choices=["summarize", "verify"])
     args = parser.parse_args()
-    if args.phase == "factual":
-        run()
-    elif args.phase == "road":
-        run_roads()
-    elif args.phase == "summarize":
+    if args.phase == "summarize":
         collect_metrics()
     else:
         verify()

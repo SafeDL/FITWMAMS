@@ -127,11 +127,8 @@ def render():
                          aspect=36, ticks=[-extent, 0, extent], format="%+.1f")
     scale.set_label("Paired rate difference (percentage points)", labelpad=3)
     stem = "four_topology_comparison"
-    audit = audit_manuscript_render(fig, stem)
+    audit_manuscript_render(fig, stem)
     path = save_research_figure(fig, DIRECTORY / f"{stem}.png")
-    (DIRECTORY / "four_topology_figure_qa.json").write_text(
-        json.dumps({"rendered": audit}, indent=2) + "\n"
-    )
     plt.close(fig)
     return path
 
@@ -171,9 +168,8 @@ def render_failure_enrichment():
     ax.set(ylabel="Unrepaired policy violations (%)", ylim=(0, 1.23 * cases.rate_percent.max()))
     style_axes(ax, grid=False)
     fig.legend(*ax.get_legend_handles_labels(), loc="upper center", bbox_to_anchor=(.54, .975), ncols=2)
-    path, qa = save_audited_panels(fig, [ax], DIRECTORY / "four_topology_failure_enrichment.png")
+    path, _ = save_audited_panels(fig, [ax], DIRECTORY / "four_topology_failure_enrichment.png")
     cases.to_csv(DIRECTORY / "generated_panel_failure_enrichment.csv")
-    (DIRECTORY / "failure_enrichment_figure_qa.json").write_text(json.dumps(qa, indent=2) + "\n")
     plt.close(fig)
     return path
 

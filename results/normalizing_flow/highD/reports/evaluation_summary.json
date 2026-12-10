@@ -36,7 +36,7 @@
       "diagonal_gaussian_continuous_nll": 1.324841161746729,
       "diagonal_gmm8_continuous_nll": 0.8904887165301666
     },
-    "report": "results/flow/cross_validation.json"
+    "report": "results/normalizing_flow/highD/cross_validation.json"
   },
   "method_comparison": {
     "flow": {
@@ -499,7 +499,7 @@
     "k_projection_p95_m": 0.0,
     "k_projection_max_m": 3.681065082550049
   },
-  "generated_samples": "results/flow/samples/generated_samples.npz",
+  "generated_samples": "results/normalizing_flow/highD/samples/generated_samples.npz",
   "sample_seed": 20261006,
   "sampling_device": "cuda"
 }

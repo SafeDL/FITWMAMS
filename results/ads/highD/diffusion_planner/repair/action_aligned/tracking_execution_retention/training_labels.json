@@ -3,74 +3,74 @@
     {
       "instance_path": "/media/hp/DATA/nuplan_workspace/FITWMAMS_results/domain_repair_verified/search/diffusion_planner/20260926/guided/round_1/search_instances/dc7b96d7d41e59977c94cdf12fda3d733542bdfc6dfed7cb4d9be05ba36bd046.npz",
       "instance_sha256": "6da96072f6a23973814b069be9a3af29d1c9e7538dfe17d8a6a380b626e2fe97",
-      "report_path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/diffusion_planner_repair/action_aligned/tracking_execution_retention/training_labels/dc7b96d7d41e59977c94cdf12fda3d733542bdfc6dfed7cb4d9be05ba36bd046/report.json",
-      "report_sha256": "c83a1eb9c766678a7681c28cf55ed7ab7c1dc04f3b0b9702fd048584c591ebfb"
+      "report_path": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/repair/execution/action_aligned/tracking_execution_retention/training_labels/dc7b96d7d41e59977c94cdf12fda3d733542bdfc6dfed7cb4d9be05ba36bd046/report.json",
+      "report_sha256": "46f999826c2a6d27097d0dbe2d36dbad000778a984dca785f6c241d2e7d3556f"
     },
     {
       "instance_path": "/media/hp/DATA/nuplan_workspace/FITWMAMS_results/domain_repair_verified/search/diffusion_planner/20260926/guided/round_1/search_instances/3edb74116bce00bd6d8ff72eb7325c6ffd1194964ff721a05f86c16415e1ca6f.npz",
       "instance_sha256": "4dd7f7368e3b1c4716aede2130e4d9098d624f46b9afc8796f855128444b1f8d",
-      "report_path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/diffusion_planner_repair/action_aligned/tracking_execution_retention/training_labels/3edb74116bce00bd6d8ff72eb7325c6ffd1194964ff721a05f86c16415e1ca6f/report.json",
-      "report_sha256": "f670b92442621360c018bed430cb236f3bcc90152a991bf0e983dabf0c361f34"
+      "report_path": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/repair/execution/action_aligned/tracking_execution_retention/training_labels/3edb74116bce00bd6d8ff72eb7325c6ffd1194964ff721a05f86c16415e1ca6f/report.json",
+      "report_sha256": "d95ea00ccc76bb3f05ccc1a5e38ee0936d70448b1336a409bc64ea144ca80822"
     },
     {
-      "instance_path": "/media/hp/DATA/nuplan_workspace/FITWMAMS_results/comparison/search/diffusion_planner/20260926/monte_carlo/round_1/search_instances/67e5b7600aa6d990f2240e2690d1ce39f93d7c3a8ca67f594fcd12892346cc8d.npz",
+      "instance_path": "/home/hp/FITWMAMS/results/ads/highD/training_inputs/retention_reference/search/diffusion_planner/20260926/monte_carlo/round_1/search_instances/67e5b7600aa6d990f2240e2690d1ce39f93d7c3a8ca67f594fcd12892346cc8d.npz",
       "instance_sha256": "8f0d18076dacdfe8a8d75ecfb4891eded986dae7a26a2b902c22d9ec67694424",
-      "report_path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/diffusion_planner_repair/action_aligned/tracking_execution_retention/training_labels/67e5b7600aa6d990f2240e2690d1ce39f93d7c3a8ca67f594fcd12892346cc8d/report.json",
-      "report_sha256": "5816338fc2d9a513bcc175f43205e543525dc9ad92ea47038bc3b5b934a64121"
+      "report_path": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/repair/execution/action_aligned/tracking_execution_retention/training_labels/67e5b7600aa6d990f2240e2690d1ce39f93d7c3a8ca67f594fcd12892346cc8d/report.json",
+      "report_sha256": "862084a33c41b24c481a14ac911cbdd1d6d52f00b17fd0294226693618522cdc"
     },
     {
-      "instance_path": "/media/hp/DATA/nuplan_workspace/FITWMAMS_results/comparison/search/diffusion_planner/20260926/monte_carlo/round_1/search_instances/8254c5733f285f5769ca2f6ece97e392d797c45748f7b74377474cb1bca303f2.npz",
+      "instance_path": "/home/hp/FITWMAMS/results/ads/highD/training_inputs/retention_reference/search/diffusion_planner/20260926/monte_carlo/round_1/search_instances/8254c5733f285f5769ca2f6ece97e392d797c45748f7b74377474cb1bca303f2.npz",
       "instance_sha256": "6246045f26a31f92bf303236a55bea18069671ccf882ca5b953389f415ca1ba2",
-      "report_path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/diffusion_planner_repair/action_aligned/tracking_execution_retention/training_labels/8254c5733f285f5769ca2f6ece97e392d797c45748f7b74377474cb1bca303f2/report.json",
-      "report_sha256": "0fd8ca97237316b648cab67b40943cfa93eabb261e1054bfc5566e6cc9a02219"
+      "report_path": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/repair/execution/action_aligned/tracking_execution_retention/training_labels/8254c5733f285f5769ca2f6ece97e392d797c45748f7b74377474cb1bca303f2/report.json",
+      "report_sha256": "5af97aa75994abd7c498a84c6a7c87a903803685db3684162379479cab976c95"
     },
     {
       "instance_path": "/media/hp/DATA/nuplan_workspace/FITWMAMS_results/search/search/diffusion_planner/20260926/guided/round_1/search_instances/31480433fa2dda291659f80c3eeb54f2f255d0a229edec58c6a6a865475ee3f2.npz",
       "instance_sha256": "5ea22c61812c13104c6e8990c483c08693e7f9bc18caa1dd6bda17d6158207ee",
-      "report_path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/diffusion_planner_repair/action_aligned/tracking_execution_retention/training_labels/31480433fa2dda291659f80c3eeb54f2f255d0a229edec58c6a6a865475ee3f2/report.json",
-      "report_sha256": "7e34cf04d908d363a2c95eb6dc10d597cd0f0e97f0d529f9f091cfe6585bf1ae"
+      "report_path": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/repair/execution/action_aligned/tracking_execution_retention/training_labels/31480433fa2dda291659f80c3eeb54f2f255d0a229edec58c6a6a865475ee3f2/report.json",
+      "report_sha256": "a252f06aca5890406f4bcc6a7cb14b5a64aa6b4f010db80820658b7316dc37cc"
     },
     {
       "instance_path": "/media/hp/DATA/nuplan_workspace/FITWMAMS_results/domain_repair_verified/search/diffusion_planner/20260926/guided/round_1/search_instances/69b9498bd8fdf577d91468ca1bfb4e947cb31019084bbf1f896ab72c01722812.npz",
       "instance_sha256": "ca243f4861a5cf66606dd150ba62cbdb3e1b840d6d56c7ad4ee70664e1b5f968",
-      "report_path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/diffusion_planner_repair/action_aligned/tracking_execution_retention/training_labels/69b9498bd8fdf577d91468ca1bfb4e947cb31019084bbf1f896ab72c01722812/report.json",
-      "report_sha256": "025b848c1a973ab4b537be2bd12009bc14ea8236c3e97e9e129e8c161776fdcb"
+      "report_path": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/repair/execution/action_aligned/tracking_execution_retention/training_labels/69b9498bd8fdf577d91468ca1bfb4e947cb31019084bbf1f896ab72c01722812/report.json",
+      "report_sha256": "d9be0f11fe69a4040ac9ddd12b7191b7541c2c3e179bf4e7d2bda89b6db10e43"
     },
     {
-      "instance_path": "/media/hp/DATA/nuplan_workspace/FITWMAMS_results/comparison/search/diffusion_planner/20260926/monte_carlo/round_1/search_instances/8adb6a9ab3380eaa5618a72c00e62460ad007499f3a20f0fae21edf4894e0ea1.npz",
+      "instance_path": "/home/hp/FITWMAMS/results/ads/highD/training_inputs/retention_reference/search/diffusion_planner/20260926/monte_carlo/round_1/search_instances/8adb6a9ab3380eaa5618a72c00e62460ad007499f3a20f0fae21edf4894e0ea1.npz",
       "instance_sha256": "bf5310f82f3840c67f38f40bb0d8eb4f250ef6a8b31c119c32682d8d14f552b9",
-      "report_path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/diffusion_planner_repair/action_aligned/tracking_execution_retention/training_labels/8adb6a9ab3380eaa5618a72c00e62460ad007499f3a20f0fae21edf4894e0ea1/report.json",
-      "report_sha256": "397e0bb73ac42ba6b893672f4987581e545c46d3fd8b1f4bf1b23b3edcd3ed6f"
+      "report_path": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/repair/execution/action_aligned/tracking_execution_retention/training_labels/8adb6a9ab3380eaa5618a72c00e62460ad007499f3a20f0fae21edf4894e0ea1/report.json",
+      "report_sha256": "4fb00950cc228ae197cf4bca211f6bd318e311ae68f909a79c8caef87496531d"
     },
     {
-      "instance_path": "/media/hp/DATA/nuplan_workspace/FITWMAMS_results/comparison/search/diffusion_planner/20260926/monte_carlo/round_1/search_instances/efba8f10aeae246a0ee17e52718463d461ca6a5fd4a1e87bcd064191f3d8ccc1.npz",
+      "instance_path": "/home/hp/FITWMAMS/results/ads/highD/training_inputs/retention_reference/search/diffusion_planner/20260926/monte_carlo/round_1/search_instances/efba8f10aeae246a0ee17e52718463d461ca6a5fd4a1e87bcd064191f3d8ccc1.npz",
       "instance_sha256": "1b0cf8c9d327f5ed76ed48aefd60b81e22618eff4fcd137e7e931f7010b91bde",
-      "report_path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/diffusion_planner_repair/action_aligned/tracking_execution_retention/training_labels/efba8f10aeae246a0ee17e52718463d461ca6a5fd4a1e87bcd064191f3d8ccc1/report.json",
-      "report_sha256": "88d4c1ed7fd73504d9c3649c6ed1aa112095b3c86cea0f451afbaf61c900c0b3"
+      "report_path": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/repair/execution/action_aligned/tracking_execution_retention/training_labels/efba8f10aeae246a0ee17e52718463d461ca6a5fd4a1e87bcd064191f3d8ccc1/report.json",
+      "report_sha256": "184858d902be61b04ff71395e15ad0903582dc0ea79345b6029421a12b60e7a9"
     },
     {
       "instance_path": "/media/hp/DATA/nuplan_workspace/FITWMAMS_results/search/search/diffusion_planner/20260926/guided/round_1/search_instances/fea2ba6f598ecd7b8cc1945486e8a54f24f6b9b41ac40ce42f6b0968539d3f4a.npz",
       "instance_sha256": "3bcb7cfbb704df2c4d7a1d50ae52aebe58953f310a0424fb3c28e18f0301b448",
-      "report_path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/diffusion_planner_repair/action_aligned/tracking_execution_retention/training_labels/fea2ba6f598ecd7b8cc1945486e8a54f24f6b9b41ac40ce42f6b0968539d3f4a/report.json",
-      "report_sha256": "53af86987615b799f8d3b2de1a700ab85121ca01da7201ed957fb43bf8b3de8e"
+      "report_path": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/repair/execution/action_aligned/tracking_execution_retention/training_labels/fea2ba6f598ecd7b8cc1945486e8a54f24f6b9b41ac40ce42f6b0968539d3f4a/report.json",
+      "report_sha256": "f2a30bc6042d9b9174a464217213a04cd8ec2ca63b9ddb3140c5ae4a082c9214"
     },
     {
       "instance_path": "/media/hp/DATA/nuplan_workspace/FITWMAMS_results/search/search/diffusion_planner/20260926/guided/round_1/search_instances/a8e2c2a1338514451e0151469b8bd0058b9bbf274275270757b60f8c88860a35.npz",
       "instance_sha256": "092a98f5d1d7af7eced5d5add93e631c43b26cc93cc326929bc31d064f650cf6",
-      "report_path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/diffusion_planner_repair/action_aligned/tracking_execution_retention/training_labels/a8e2c2a1338514451e0151469b8bd0058b9bbf274275270757b60f8c88860a35/report.json",
-      "report_sha256": "7c44fcf22dd9b5bc6ea9ae59c4b66cb1bb713b65716eb0cca345d10cbe0bf0a8"
+      "report_path": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/repair/execution/action_aligned/tracking_execution_retention/training_labels/a8e2c2a1338514451e0151469b8bd0058b9bbf274275270757b60f8c88860a35/report.json",
+      "report_sha256": "67435b06e2eaeaa0eb39779df745b191ca5aad82c531eb4dfe2608326e7461b1"
     },
     {
       "instance_path": "/media/hp/DATA/nuplan_workspace/FITWMAMS_results/search/search/diffusion_planner/20260926/guided/round_1/search_instances/a2dc22313e80d543752d109941acda03090d1284ae25344c82acf6127558f76b.npz",
       "instance_sha256": "89b88c9f0b92d6895b6611e955d51c8210a19858673e25adcca1223510d7ab48",
-      "report_path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/diffusion_planner_repair/action_aligned/tracking_execution_retention/training_labels/a2dc22313e80d543752d109941acda03090d1284ae25344c82acf6127558f76b/report.json",
-      "report_sha256": "c8e14a75aaf4c601d012227f8399d6db563c9bb343b71711071502e0458f6460"
+      "report_path": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/repair/execution/action_aligned/tracking_execution_retention/training_labels/a2dc22313e80d543752d109941acda03090d1284ae25344c82acf6127558f76b/report.json",
+      "report_sha256": "c6260f1609b1c966676893c1160d5d2824eafc7f5134e57d61b09f8c79ce5b48"
     },
     {
-      "instance_path": "/media/hp/DATA/nuplan_workspace/FITWMAMS_results/comparison/search/diffusion_planner/20260926/subset/round_1/search_instances/d473128f7a9ff3a961865d07d2cb59431a0d7d0e6cd9a6eb620c578951b3bf51.npz",
+      "instance_path": "/home/hp/FITWMAMS/results/ads/highD/training_inputs/retention_reference/search/diffusion_planner/20260926/subset/round_1/search_instances/d473128f7a9ff3a961865d07d2cb59431a0d7d0e6cd9a6eb620c578951b3bf51.npz",
       "instance_sha256": "08ae39ef1a5fe0288e9b9a6210f0631d6cfa26967599b40c0ddf8212ca4d6eb6",
-      "report_path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/diffusion_planner_repair/action_aligned/tracking_execution_retention/training_labels/d473128f7a9ff3a961865d07d2cb59431a0d7d0e6cd9a6eb620c578951b3bf51/report.json",
-      "report_sha256": "81a2e3d606ba15216c8ee6a21c8b1155513ad195be5c7891c99bd3c2f8b2a401"
+      "report_path": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/repair/execution/action_aligned/tracking_execution_retention/training_labels/d473128f7a9ff3a961865d07d2cb59431a0d7d0e6cd9a6eb620c578951b3bf51/report.json",
+      "report_sha256": "ed2bbe6afb01ff6103e29b1858df9c8c1ec4573e0591db152bd5b725955e810a"
     }
   ],
   "implementation": {
@@ -79,11 +79,11 @@
   },
   "independent_policy_executions": 0,
   "original": {
-    "path": "/home/hp/FITWMAMS/results/ads/diffusion_planner_repair/action_aligned/following_preservation/reached_training/materials.json",
+    "path": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/repair/action_aligned/following_preservation/reached_training/materials.json",
     "sha256": "7396bc542217cf5ef5230e1cdf5b461bd8dcfc7b5ad34c1e61d4a75ab0808fe4"
   },
   "original_collection": {
-    "path": "/home/hp/FITWMAMS/results/ads/diffusion_planner_repair/action_aligned/following_preservation/reached_training/protocol.json",
+    "path": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/repair/action_aligned/following_preservation/reached_training/protocol.json",
     "sha256": "8af5d2b574868841a51047f480929a004137d7ebf5486ae418fc3a80031a13bc"
   },
   "roots": 12,

@@ -41,7 +41,7 @@
       ]
     }
   },
-  "decoder_manifest_sha256": "146a7c2b465e2bca7f0e7a02e4c0fbb15aca6a315d519aab51ef1747867a0ead",
+  "decoder_manifest_sha256": "b09d92b690114d8b26a6c8155f2eb162fe346e22a3a551cb7740970092a40fdd",
   "npc_sha256": "943afc60870c508205660ffd7493b6a18a27a8daa8ec3659be9d83299597d95d",
   "seed": 20260926,
   "selected": "paired_response",

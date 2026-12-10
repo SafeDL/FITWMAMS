@@ -1,10 +1,10 @@
 {
   "anchors": {
-    "path": "/home/hp/FITWMAMS/results/ads/carl_repair/three_source/development/fixed_anchors.json",
-    "sha256": "1de5a661611c7da2cad9c4968b1cd3715c3d687a5f855fbc3fdf82e2ddd71b95"
+    "path": "/home/hp/FITWMAMS/results/ads/highD/carl/repair/development/fixed_anchors.json",
+    "sha256": "5c450bb3a127d141c16ef466795b5747c946dce42314dac1ee5304c4557a89f6"
   },
   "candidate": {
-    "path": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/carl_repair/three_source/training/final/interaction_projection_balanced_retention/carl_adaptive_expanded_tail/candidate.pth",
+    "path": "/home/hp/FITWMAMS/results/ads/highD/carl/repair/execution/training/final/interaction_projection_balanced_retention/carl_adaptive_expanded_tail/candidate.pth",
     "sha256": "69a7baba5f395dd267ca470cd4205549c3509040d789edcfef5f740142a3d683"
   },
   "rows": [

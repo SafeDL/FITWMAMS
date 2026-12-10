@@ -1,8 +1,8 @@
 {
   "gate_passed": true,
   "protocol": {
-    "path": "/home/hp/FITWMAMS/results/ads/diffusion_planner_repair/action_aligned/front_braking_preservation/replay_protocol.json",
-    "sha256": "b4f9011279cb8c29756874120ac41754ea3994e9899f6c6c23a9e311d94bca37"
+    "path": "/home/hp/FITWMAMS/results/ads/highD/diffusion_planner/repair/action_aligned/front_braking_preservation/replay_protocol.json",
+    "sha256": "4b39fbd88d76caa64e1d4378051c4506767ce7b2b05aaf61d8c6d2ee6ecc1ac0"
   },
   "results": {
     "dangerous_conservative": {

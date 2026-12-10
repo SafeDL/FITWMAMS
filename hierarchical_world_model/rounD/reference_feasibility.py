@@ -8,8 +8,8 @@ from diffusion.rounD.reference import curved_reference
 from hierarchical_world_model.rounD.world import DT, constrained_tracking, tangent, track_reference
 from normalizing_flow.rounD.conditions import Scene
 from process_dataset.rounD.config import N
-from process_dataset.src.geometry import wrap
-from process_dataset.src.safety_envelope_risk import oriented_box_gap
+from process_dataset.shared.geometry import wrap
+from process_dataset.shared.safety_envelope_risk import oriented_box_gap
 
 
 def preview_actor(scene, slot, reference, control, *, stop_on_failure=False):

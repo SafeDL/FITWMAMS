@@ -4,7 +4,7 @@
   "policy_hz": 10,
   "deployment": {
     "source_commit": "2677d1477193ecb5eb41ad8d7e4eda78057fd8a9",
-    "checkpoint": "/media/hp/DATA1/nuplan_workspace/FITWMAMS_models/ads/exiD/carl_highway_repair/base_adaptation/base.pth",
+    "checkpoint": "/home/hp/FITWMAMS/results/ads/exiD/carl/base_adaptation/base.pth",
     "checkpoint_sha256": "16c5f47aa1b9aa520ff911b1456b4a055ec89c5785581f9ba006f45d3325432a",
     "official_checkpoint_sha256": "b3d7c9f687743dd3a9b2377b177ada37dc4ae7c9a563a853c18b3158b8d2954d",
     "actor": "deterministic official beta mode",
@@ -100,5 +100,5 @@
       "visible_slots": 2
     }
   },
-  "world_sha256": "49904a0561ebd22ecce55da316851f9bf1fd2a8fb420c2f6367cf2855ebcb5d0"
+  "world_sha256": "9ba8addcb1c91cdb1392be62b09496dbbf69943699348d2570610bf5967039d9"
 }

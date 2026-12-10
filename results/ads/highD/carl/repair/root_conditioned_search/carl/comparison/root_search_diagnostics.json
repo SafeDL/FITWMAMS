@@ -1,19 +1,19 @@
 {
   "common_cost_report": {
-    "path": "/home/hp/FITWMAMS/results/ads/carl_repair/three_source/root_conditioned_search/carl/comparison/report.json",
-    "sha256": "be594006514295bbb2511a20d6019746bb239c9de3a95e25bc424d0604f52d94"
+    "path": "/home/hp/FITWMAMS/results/ads/highD/carl/repair/root_conditioned_search/carl/comparison/report.json",
+    "sha256": "0f2d96c6fe996c6145eaf98ec321f64c534a3b7554fc13c92ed5624f9ed629ed"
   },
   "new_policy_or_simulator_calls": 0,
   "probe_definition": "Nonfailed qualified parent while the recorded global operator phase is terminal.",
   "root_table": {
-    "path": "/home/hp/FITWMAMS/results/ads/carl_repair/three_source/root_conditioned_search/carl/comparison/root_search_diagnostics.csv",
+    "path": "/home/hp/FITWMAMS/results/ads/highD/carl/repair/root_conditioned_search/carl/comparison/root_search_diagnostics.csv",
     "sha256": "bc6635afd8abb9272b7dfbfa24d25f0fbe789ac6d580e5060082a4900de5fae7"
   },
   "scope": "Saved common-cost prefixes only; qualified executions include physical repeats, unique outputs do not.",
   "summaries": [
     {
       "attempts": {
-        "path": "/home/hp/FITWMAMS/results/ads/carl_repair/three_source/root_conditioned_search/carl/repeat_0/allocated/search/attempts.jsonl",
+        "path": "/home/hp/FITWMAMS/results/ads/highD/carl/repair/root_conditioned_search/carl/repeat_0/allocated/search/attempts.jsonl",
         "sha256": "a963b8cbce7969977e362ff1f64149e160ad985c8672bca2c74a79f991b31c21"
       },
       "first_output_roles": {
@@ -62,7 +62,7 @@
     },
     {
       "attempts": {
-        "path": "/home/hp/FITWMAMS/results/ads/carl_repair/three_source/root_conditioned_search/carl/repeat_0/uniform/search/attempts.jsonl",
+        "path": "/home/hp/FITWMAMS/results/ads/highD/carl/repair/root_conditioned_search/carl/repeat_0/uniform/search/attempts.jsonl",
         "sha256": "c90f3f7ec92b85deca8ae9e1a823933636ce5bda9e2f3c5bf916afc7272a8bcf"
       },
       "first_output_roles": {
@@ -93,7 +93,7 @@
     },
     {
       "attempts": {
-        "path": "/home/hp/FITWMAMS/results/ads/carl_repair/three_source/root_conditioned_search/carl/repeat_1/allocated/search/attempts.jsonl",
+        "path": "/home/hp/FITWMAMS/results/ads/highD/carl/repair/root_conditioned_search/carl/repeat_1/allocated/search/attempts.jsonl",
         "sha256": "40e11961658f724f95b0406529de46ff7de067619fe4d16de4c7330e036b3538"
       },
       "first_output_roles": {
@@ -143,7 +143,7 @@
     },
     {
       "attempts": {
-        "path": "/home/hp/FITWMAMS/results/ads/carl_repair/three_source/root_conditioned_search/carl/repeat_1/uniform/search/attempts.jsonl",
+        "path": "/home/hp/FITWMAMS/results/ads/highD/carl/repair/root_conditioned_search/carl/repeat_1/uniform/search/attempts.jsonl",
         "sha256": "bac3631a249a8e01c37e2f67fae478965ace6c2bc40eedbe708cff1f776915ba"
       },
       "first_output_roles": {
@@ -174,7 +174,7 @@
     },
     {
       "attempts": {
-        "path": "/home/hp/FITWMAMS/results/ads/carl_repair/three_source/root_conditioned_search/carl/repeat_2/allocated/search/attempts.jsonl",
+        "path": "/home/hp/FITWMAMS/results/ads/highD/carl/repair/root_conditioned_search/carl/repeat_2/allocated/search/attempts.jsonl",
         "sha256": "43b7514d865cedbc9ba247b5744e9b3f08cc980bb5b7c4a82a748b422ce8edbf"
       },
       "first_output_roles": {
@@ -223,7 +223,7 @@
     },
     {
       "attempts": {
-        "path": "/home/hp/FITWMAMS/results/ads/carl_repair/three_source/root_conditioned_search/carl/repeat_2/uniform/search/attempts.jsonl",
+        "path": "/home/hp/FITWMAMS/results/ads/highD/carl/repair/root_conditioned_search/carl/repeat_2/uniform/search/attempts.jsonl",
         "sha256": "30eab7d820304cd034bb39ffca50ab1dbe4e30cbe729ce5a75a64a1cd3e7068d"
       },
       "first_output_roles": {

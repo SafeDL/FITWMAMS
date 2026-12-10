@@ -10,8 +10,8 @@ from ads.common.lanelet_native import WorldInput, due
 from ads.common.lanelet_witness import RESPONSE_FAMILIES, command_plan, validate_duplicate, verified_world
 from ads.common.new_ads_admission import physical_command
 from ads.common.randomness import PolicyRandomContext
-from hierarchical_world_model.src.curved_world import CurvedWorld, FRAMES
-from process_dataset.src.recording_split import SEED, sha256
+from hierarchical_world_model.exid_ind.curved_world import CurvedWorld, FRAMES
+from process_dataset.shared.recording_split import SEED, sha256
 
 
 def runtime_hash(dataset):

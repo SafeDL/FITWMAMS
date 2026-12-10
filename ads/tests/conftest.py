@@ -113,3 +113,18 @@ def collision_factory(world_factory):
         return world
 
     return make_world
+
+
+class ConstantPlan:
+    def predict(self, observation, deterministic=True):
+        speed = float(np.linalg.norm(observation["scene"].states[0, 2:4]))
+        return np.column_stack(
+            (np.arange(1, 81) * 0.1 * speed, np.zeros((80, 2)))
+        ).astype(np.float32), None
+
+
+class AcceleratingPlan:
+    def predict(self, observation, deterministic=True):
+        return np.column_stack((np.arange(1, 81) * 0.1 * 45, np.zeros((80, 2)))).astype(
+            np.float32
+        ), None

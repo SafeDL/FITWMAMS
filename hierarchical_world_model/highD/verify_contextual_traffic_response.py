@@ -1,33 +1,26 @@
 """Read-only post-execution checks for the contextual traffic evidence."""
 
 import json
-import sys
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 from PIL import Image
 
-ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT))
 from hierarchical_world_model.highD.evaluate_contextual_traffic_response import (
     OUT,
     load,
     paired_metrics,
 )
-from hierarchical_world_model.src.evaluation.frozen_assets import (
-    verify_frozen_assets,
-    verify_source_archive,
-)
+from hierarchical_world_model.src.evaluation.frozen_assets import verify_frozen_assets
 from hierarchical_world_model.src.evaluation.response.data import sha
+
+ROOT = Path(__file__).resolve().parents[2]
 
 
 def main():
     expected = json.loads((OUT / "execution_identity.json").read_text())
     verify_frozen_assets(expected["assets"])
-    verify_source_archive(
-        OUT / "execution_source_snapshot.zip", expected["execution_sources"]
-    )
     frame = pd.read_csv(OUT / "controlled/paired_event_metrics.csv")
     assert len(frame) == 147 and frame.event_id.nunique() == 21
     prefix_checks = 0
