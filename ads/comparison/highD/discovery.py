@@ -20,8 +20,7 @@ from ads.comparison.highD.reference_risk import probe_risk
 from ads.comparison.highD.safety_stream import cohort_settings, physical
 from ads.comparison.physical_budget import Exhausted, Meter
 from ads.comparison.protocol import SEED, seed, sha256
-from ads.failure_search.paired_behavior import precontact_states
-from ads.failure_search.trajectory_diversity import representation
+from ads.failure_search.trajectory_diversity import precontact_states, representation
 from hierarchical_world_model.src.core.dynamics import KinematicTrafficDynamics
 from hierarchical_world_model.src.highway import HighwayEnvClosedLoopWorld
 from hierarchical_world_model.src.randomness import WorldExogenousState

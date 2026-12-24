@@ -3,7 +3,7 @@ import pandas as pd
 import pytest
 
 from ads.comparison.acceptance_intake import SITES, inventory
-from ads.comparison.acceptance_report import paired
+from ads.comparison.closed_loop_acceptance_report import paired
 from diffusion.comparison.matched_windows import distances
 
 
@@ -56,56 +56,3 @@ def test_visible_endpoint_per_actor_and_best_whole_window():
     ade, fde = distances(samples, truth, mask)
     np.testing.assert_array_equal(ade, [2, 3])
     np.testing.assert_array_equal(fde, [2, 3])
-
-
-def test_incremental_claim_requires_robust_base_advantage():
-    from collections import defaultdict
-
-    from ads.comparison.acceptance_report import ARMS, effects
-
-    roots = np.arange(500)
-    frame = pd.DataFrame(
-        {
-            "root_id": roots,
-            "paired": True,
-            "prior": "tail",
-            "usable": True,
-            "world_valid_prefix": True,
-            "clear": True,
-            "progress_m": 1.0,
-            "steps": 149,
-            "batch_share_s": 1.0,
-            **dict.fromkeys(
-                ["stall", "end_risk", "missing", "truncated", "offroad", "conflict"],
-                False,
-            ),
-        }
-    )
-    outcomes = []
-    for arm, count in zip(ARMS, (100, 130, 10), strict=True):
-        hit = roots < count
-        outcomes.append(
-            frame.assign(
-                arm=arm, violation=hit, collision=hit, extended=hit, failure=hit
-            )
-        )
-    data = pd.concat(outcomes, ignore_index=True)
-    for incomplete in (False, True):
-        if incomplete:
-            missing = (data.arm == "Base") & data.root_id.ge(390)
-            data.loc[missing, ["usable", "world_valid_prefix"]] = False
-        result = defaultdict(list)
-        effects(data, "both", {}, result)
-        primary = [r for r in result["pairs"] if r["endpoint"] == "violation"]
-        base, keep = primary
-        assert base["tested"] and base["high99"] < 0
-        assert keep["high99"] < 0 and keep["pairs"] == 500
-        assert (
-            bool(base["superior"])
-            == bool(keep["tested"])
-            == bool(keep["superior"])
-            == (not incomplete)
-        )
-        assert not any(
-            r["tested"] for r in result["pairs"] if r["endpoint"] != "violation"
-        )

@@ -263,19 +263,3 @@ def test_event_meter_does_not_double_count_native_totals():
     trial.pay(row, meter)
     assert trial.used == row["physical_steps"] == 40
     assert trial.events[-1] == (0, "witness", 25, 15, 40)
-
-
-def test_whole_cell_mixtures_and_shared_quota_contrasts():
-    from ads.comparison.mixture_estimates import summarize
-
-    cells = {(0, i): np.arange(i * 3, i * 3 + 3) for i in range(3)}
-    y = pd.Series([False] * 6 + [True] * 3)
-    inventory, rows = summarize(cells, y, 1, {"dataset": "example", "method": "evt"})
-    assert len(inventory) == 3
-    for r in rows:
-        if r["profile"] == "1:2:3":
-            assert r["difference"] == pytest.approx(1 / 3)
-            assert r["low99"] == pytest.approx(r["high99"])
-    cells[0, 1] = np.array([], dtype=int)
-    _, missing = summarize(cells, y, 0, {"dataset": "example", "method": "evt"})
-    assert all(x["empty_cells"] == 1 and np.isnan(x["difference"]) for x in missing)

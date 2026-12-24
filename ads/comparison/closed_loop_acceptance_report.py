@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 
 from ads.common import counterfactual_world as traffic
-from ads.comparison import acceptance_power, acceptance_report
+from ads.comparison import acceptance_power
 from ads.comparison import closed_loop_acceptance as study
 from ads.comparison.closed_loop_supply import CANDIDATES, read_csv
 from ads.comparison.protocol import ADS, SEED, sha256
@@ -34,6 +34,37 @@ def outcome(data):
     }
 
 
+def paired(control, candidate, usable):
+    """在完整独立种子分母上计算有效配对区间与最坏敏感性界。"""
+    if not control.index.is_unique or not all(
+        control.index.equals(x.index) for x in (candidate, usable)
+    ):
+        raise ValueError("Unpaired independent roots")
+    n = len(control)
+    a = control[usable]
+    b = candidate[usable]
+    add = int((~a & b).sum())
+    remove = int((a & ~b).sum())
+    m = n - len(a)
+    assert int(b.sum() - a.sum()) == add - remove
+    lo, hi = acceptance_power.paired_bounds(add, remove, len(a)) if len(a) else (np.nan, np.nan)
+    return {
+        "roots": n,
+        "pairs": len(a),
+        "missing_pairs": m,
+        "before": a.sum(),
+        "after": b.sum(),
+        "added": add,
+        "eliminated": remove,
+        "difference": b.mean() - a.mean(),
+        "low99": lo,
+        "high99": hi,
+        "best": (add - remove - m) / n,
+        "worst": (add - remove + m) / n,
+        "worst_high99": acceptance_power.paired_bounds(add + m, remove, n)[1],
+    }
+
+
 def paired_effect(control, candidate, endpoint):
     """两侧背景无效与截尾取并集。共同安全进度始终按综合违规筛选。"""
     invalid = ~control.world_valid_prefix | ~candidate.world_valid_prefix
@@ -43,7 +74,7 @@ def paired_effect(control, candidate, endpoint):
     progress = candidate.progress_m - control.progress_m
     if len(control):
         # paired 内部对有效配对和最坏情况分别调用 paired_bounds。
-        stats = acceptance_report.paired(control[endpoint], candidate[endpoint], valid)
+        stats = paired(control[endpoint], candidate[endpoint], valid)
     else:
         # 预设分层可能为空。保留零分母，禁止将未观测效应记为零。
         stats = {

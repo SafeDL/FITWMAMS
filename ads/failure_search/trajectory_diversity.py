@@ -4,17 +4,9 @@ This reads the original common-cost output lists, never reruns a policy, and
 does not alter historical identities, classification rules or acceptance gates.
 """
 
-from pathlib import Path
-from types import SimpleNamespace
-
 import numpy as np
 import pandas as pd
 from scipy.optimize import linear_sum_assignment
-
-from ads.common.instances import GeneratedInstance, file_hash
-from ads.common.physical_identity import physical_hash
-from ads.failure_search.paired_audit import checked_trace
-from ads.failure_search.paired_behavior import precontact_states
 
 RADII_M = (0.25, 0.5, 1.0, 2.0, 4.0)
 CONTRACT = {
@@ -88,78 +80,16 @@ def cover_order(distances, keys):
     return selected, radii
 
 
-def load_output(row):
-    directory = Path(row.source_attempt)
-    instance = GeneratedInstance.load(directory / "instance.npz")
-    metadata, states, controls, diagnostics = checked_trace(directory, "original", instance)
-    if physical_hash(instance, states, controls) != row.physical_hash:
-        raise ValueError("common-cost output no longer matches its original trace")
-    prefix = precontact_states(SimpleNamespace(
-        states=states, diagnostics=diagnostics, record=metadata["record"]
-    ))
-    return representation(prefix, instance.event.valid), {
-        "instance_sha256": file_hash(directory / "instance.npz"),
-        "trace_sha256": metadata["sha256"],
-        "observed_frames": len(prefix),
-    }
-
-
-def analyze(stage, table_path, methods, output):
-    frame = pd.read_csv(table_path)
-    frame = frame[frame.method.isin(methods)].copy()
-    summaries, comparisons, provenance = [], [], []
-    for repetition in range(3):
-        group = frame[frame.repetition == repetition].reset_index(drop=True)
-        if group.duplicated(["method", "physical_hash"]).any():
-            raise ValueError("output table duplicates physical executions")
-        values = []
-        for row in group.itertuples():
-            value, identity = load_output(row)
-            values.append(value)
-            provenance.append({"stage": stage, "repetition": repetition,
-                               "method": row.method, "physical_hash": row.physical_hash,
-                               "source_attempt": row.source_attempt, **identity})
-        matrix = np.zeros((len(values), len(values)), dtype=np.float64)
-        for i, a in enumerate(values):
-            for j in range(i):
-                matrix[i, j] = matrix[j, i] = distance(a, values[j])
-        np.savez_compressed(output / f"{stage}_repeat_{repetition}_distances.npz",
-                            distance_m=matrix, method=group.method.to_numpy(dtype=str),
-                            physical_hash=group.physical_hash.to_numpy(dtype=str))
-        indices = {}
-        for method in methods:
-            idx = np.flatnonzero(group.method.eq(method))
-            indices[method] = idx
-            within = matrix[np.ix_(idx, idx)].copy()
-            np.fill_diagonal(within, np.inf)
-            nearest = within.min(1) if len(idx) else np.empty(0)
-            _, radii = cover_order(matrix[np.ix_(idx, idx)], group.iloc[idx].physical_hash.tolist())
-            finite = nearest[np.isfinite(nearest)]
-            for radius in RADII_M:
-                summaries.append({
-                    "stage": stage, "repetition": repetition, "method": method,
-                    "radius_m": radius, "outputs": len(idx),
-                    "cover_representatives": sum(r > radius for r in radii),
-                    "has_neighbor_within_radius": int((nearest <= radius).sum()),
-                    "near_fraction": float((nearest <= radius).mean()) if len(idx) else None,
-                    "median_nearest_m": float(np.median(finite)) if len(finite) else None,
-                    "no_same_actor_count_neighbor": int(np.isinf(nearest).sum()),
-                    "roots": int(group.iloc[idx].root_id.nunique()),
-                })
-        candidate = methods[0]
-        for baseline in methods[1:]:
-            cross = matrix[np.ix_(indices[candidate], indices[baseline])]
-            for radius in RADII_M:
-                comparisons.append({
-                    "stage": stage, "repetition": repetition, "baseline": baseline,
-                    "candidate": candidate, "radius_m": radius,
-                    "baseline_covered_by_candidate": int((cross.min(0, initial=np.inf) <= radius).sum()),
-                    "baseline_outputs": cross.shape[1],
-                    "candidate_covered_by_baseline": int((cross.min(1, initial=np.inf) <= radius).sum()),
-                    "candidate_outputs": cross.shape[0],
-                })
-        print(f"{stage} repeat {repetition}: {len(values)} saved outputs analyzed", flush=True)
-    return summaries, comparisons, provenance
+def precontact_states(result):
+    """Collision labels select the truncation boundary, never the event class."""
+    for tick, row in enumerate(result.diagnostics):
+        pairs = np.asarray(row.get("collision_pairs", np.zeros((7, 7), bool)))
+        crashed = np.asarray(row.get("crashed", np.zeros(7, bool)))
+        if pairs[0].any() or crashed[0]:
+            return result.states[: tick + 1]
+    return (
+        result.states[:-1] if result.record.get("collision", False) else result.states
+    )
 
 
 def coverage(events, shapes):
