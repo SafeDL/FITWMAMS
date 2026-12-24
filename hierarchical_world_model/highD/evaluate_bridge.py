@@ -14,17 +14,17 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
-from hierarchical_world_model.src.evaluation import bridge as experiment
-from hierarchical_world_model.src.evaluation.bridge import (
-    REASONS,
-    AuditedTakeover,
-    records_from_trace,
-)
 from hierarchical_world_model.src.core.utils import (
     file_sha256,
     load_json,
     load_yaml,
     save_json,
+)
+from hierarchical_world_model.src.evaluation import bridge as experiment
+from hierarchical_world_model.src.evaluation.bridge import (
+    REASONS,
+    AuditedTakeover,
+    records_from_trace,
 )
 from hierarchical_world_model.src.shared_evaluation import (
     highway_rollout,

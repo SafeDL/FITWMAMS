@@ -93,7 +93,7 @@ def train_style(domain, data):
     base = ref_curve[ref_curve.is_best].iloc[-1]
     baseline = base.val_motion + base.val_bce
     for weight in LAMBDAS:
-        def regularized(dataset, theta, history, labels):
+        def regularized(dataset, theta, history, labels, weight=weight):
             motion, bce = rollout(dataset, theta, history, labels)
             return motion + weight * models.seam_loss(theta, history), bce
 
@@ -766,7 +766,7 @@ def forced_batch(task):
         for variant in STYLE_METHODS:
             base = policy.V1 if variant==dc.RULE else policy.V2
             with (patch.object(policy,"encoder_for",selected_encoder if variant==FULL else frozen_style),
-                  patch.object(pilot,"variants",lambda _:(base,)),
+                  patch.object(pilot,"variants",lambda _, b=base:(b,)),
                   cascade.round_ramp() if domain=="rounD" and variant in (RAMP,FULL) else nullcontext()):
                 outputs = simulate(*args,variants=(base,)) if domain=="highD" else simulate(*args)
                 for batch,actual,*values in outputs:

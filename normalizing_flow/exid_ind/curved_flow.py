@@ -1,8 +1,8 @@
 """Fit and sample all three condition factors for the same multi-topology scene."""
 
 import argparse
-from dataclasses import replace
 import json
+from dataclasses import replace
 from pathlib import Path
 
 import numpy as np
@@ -10,20 +10,27 @@ import pandas as pd
 import torch
 from torch import nn
 
-from normalizing_flow.shared.conditional_stage import ConditionalStage
 from normalizing_flow.exid_ind.curved_conditions import (
-    C0_DIM, CONTEXT_DIM, K_DIM, Observations, Scene, anchor_range, constrain_knots, context, legal,
+    C0_DIM,
+    CONTEXT_DIM,
+    K_DIM,
+    Observations,
+    Scene,
+    anchor_range,
+    constrain_knots,
+    context,
+    legal,
     project_initial,
 )
 from normalizing_flow.exid_ind.prepare_curved_flow import prepare
 from normalizing_flow.exid_ind.relational_coordinates import decode_start, encode_start
 from normalizing_flow.exid_ind.scene_structure import SceneStructure
+from normalizing_flow.shared.conditional_stage import ConditionalStage
 from normalizing_flow.shared.utils import select_device, set_seed
 from process_dataset.exid_ind.curved_slots import CLASSES, SLOTS, decode_route
 from process_dataset.shared.recording_split import SEED, sha256
 from tools.artifact_paths import PROJECT_ROOT, relocated_source_digest
 from tools.dataset_paths import world_component, world_directory
-
 
 KINDS = ("tail", "natural")
 EPOCHS = 35

@@ -12,22 +12,36 @@ import pandas as pd
 
 from ads.common.instances import file_hash
 from ads.common.reporting import write_json
-from diffusion.rounD.ablation import OUTPUT as DIFFUSION_RESULTS, conditioned_residual
+from diffusion.rounD.ablation import OUTPUT as DIFFUSION_RESULTS
+from diffusion.rounD.ablation import conditioned_residual
 from diffusion.rounD.reference import References
-from hierarchical_world_model.rounD.handover_calibration import OUTPUT, anchored_reference
+from hierarchical_world_model.rounD.handover_calibration import (
+    OUTPUT,
+    anchored_reference,
+)
 from hierarchical_world_model.rounD.interaction_evaluation import (
-    MODES, compare_fact, extra_negative, known_context, measured_geometry, paired_stimulus, recorded_motion, simulate,
+    MODES,
+    compare_fact,
+    extra_negative,
+    known_context,
+    measured_geometry,
+    paired_stimulus,
+    recorded_motion,
+    simulate,
 )
 from hierarchical_world_model.rounD.interaction_handover import InteractionRule
 from hierarchical_world_model.rounD.interaction_rule_evaluation import execute
 from hierarchical_world_model.rounD.world import Control, WorldAssets
-from hierarchical_world_model.rounD.world_evaluation import assets, graph, initial_stimuli, verify_frozen
+from hierarchical_world_model.rounD.world_evaluation import (
+    assets,
+    graph,
+    initial_stimuli,
+    verify_frozen,
+)
 from normalizing_flow.rounD.conditions import observation, observed_frames, read_events
 from process_dataset.rounD.config import HISTORY, RESULTS, SEED, WORK
 from tools.artifact_paths import PROJECT_ROOT as ROOT
 from tools.artifact_paths import read_experiment_json
-
-
 
 EVIDENCE = OUTPUT / "causal_response_fixed"
 FREEZE = RESULTS / "world_assets/interaction_frozen.json"
@@ -152,7 +166,9 @@ def run(device, workers):
     cache = WORK / "interaction_fixed_batches"
     cache.mkdir(exist_ok=True)
     if (EVIDENCE / "paired_interaction_audit.json").is_file():
-        from hierarchical_world_model.rounD.followup_interaction_regression import freeze
+        from hierarchical_world_model.rounD.followup_interaction_regression import (
+            freeze,
+        )
 
         freeze()
         return

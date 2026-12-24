@@ -339,10 +339,11 @@ def test_repair_overlay_retains_only_braking_at_reached_front_constraint():
 def test_action_sampler_balances_maneuvers_and_retains_critical_quota():
     from ads.carl.repair_objective import CaRLActionSampler
     class Data:
-        metadata=[dict(instance_id=f'{a}_{r}',scene_id=f'{a}_{r}',frame_id=f,
-                       action=a,stage=str(f//10),critical_window=f<20,purpose='repair')
-                  for a in ('active_braking','lateral_avoidance_or_centering','speed_maintenance')
-                  for r in range(3) for f in range(30)]
+        def __init__(self):
+            self.metadata=[dict(instance_id=f'{a}_{r}',scene_id=f'{a}_{r}',frame_id=f,
+                               action=a,stage=str(f//10),critical_window=f<20,purpose='repair')
+                          for a in ('active_braking','lateral_avoidance_or_centering','speed_maintenance')
+                          for r in range(3) for f in range(30)]
         def __getitem__(self,i):
             return self.metadata[i]
     sampler=CaRLActionSampler(Data(),17)

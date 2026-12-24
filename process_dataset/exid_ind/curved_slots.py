@@ -332,7 +332,7 @@ def run(dataset, run_name, workers, limit=None):
         "risk_window_sha256": {n: sha256(source / f"{int(n):02d}.csv") for n in assignment},
     }
     manifest = output / "inputs.json"
-    jobs = list(sorted(map(int, assignment)))
+    jobs = sorted(map(int, assignment))
     if limit is not None:
         jobs = jobs[:limit]
     if manifest.is_file():

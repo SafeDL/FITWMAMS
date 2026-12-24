@@ -6,6 +6,7 @@ from types import SimpleNamespace
 
 import numpy as np
 import pytest
+from highway_env.utils import are_polygons_intersecting
 
 from hierarchical_world_model.rounD import world_evaluation as world
 from hierarchical_world_model.rounD.causal_response_validation import (
@@ -31,7 +32,6 @@ from hierarchical_world_model.rounD.qualification import (
     swept_pair_gap,
 )
 from hierarchical_world_model.rounD.world import DT, Control, World, tangent
-from highway_env.utils import are_polygons_intersecting
 from normalizing_flow.rounD.conditions import DIM, Scene
 from process_dataset.rounD.config import N
 from process_dataset.rounD.road import Route

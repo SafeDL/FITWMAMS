@@ -105,8 +105,7 @@ def calibrate_curvature_b2():
         )
         del values, groups
         test_data = upgrades.pair_split(d, "test", partitions[d]["test"], upgrades.folder(d, "dual_scale"))
-        for row in upgrades.coverage(d, "test", "M2-Final（B2+B3）", test_data, cal.q, True):
-            rows.append(row)
+        rows.extend(upgrades.coverage(d, "test", "M2-Final（B2+B3）", test_data, cal.q, True))
         # Append existing single-hop, B2, B3 Test overall/stratum rows for direct side-by-side table
         for src_df, keep_m in ((b3_cov, ("M2-A", "B3")), (b2_cov, ("B2",))):
             sub = src_df[(src_df.domain == d) & (src_df.split == "test") & (src_df.method.isin(keep_m))]

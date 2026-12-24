@@ -2,8 +2,6 @@
 
 import argparse
 import json
-from tools.dataset_paths import world_component
-
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import asdict
 from types import SimpleNamespace
@@ -15,18 +13,33 @@ from ads.common.instances import file_hash
 from ads.common.reporting import write_json
 from diffusion.rounD.ablation import conditioned_residual
 from diffusion.rounD.reference import References, curved_reference
-from hierarchical_world_model.rounD.world import (DT, INTERVAL, Control, World, forward, leader_for,
-                                                   merge_gap, newly_conflicting_arrivals, newly_unsafe_following,
-                                                   track_reference)
-from hierarchical_world_model.rounD.world_evaluation import (WORLD_SOURCES, assets, graph, npc_fit,
-                                                              pick_threshold, verify_frozen)
+from hierarchical_world_model.rounD.world import (
+    DT,
+    INTERVAL,
+    Control,
+    World,
+    forward,
+    leader_for,
+    merge_gap,
+    newly_conflicting_arrivals,
+    newly_unsafe_following,
+    track_reference,
+)
+from hierarchical_world_model.rounD.world_evaluation import (
+    WORLD_SOURCES,
+    assets,
+    graph,
+    npc_fit,
+    pick_threshold,
+    verify_frozen,
+)
 from normalizing_flow.rounD.conditions import Scene, observation, read_events
 from normalizing_flow.rounD.staged_flow import BASELINES
-from process_dataset.rounD.config import EVT, HISTORY, N, RESULTS, SEED, WORK
+from process_dataset.rounD.config import EVT, HISTORY, RESULTS, SEED, WORK, N
 from process_dataset.shared.risk_construction import cluster_rate_interval
 from process_dataset.shared.safety_envelope_risk import oriented_box_gap
 from tools.artifact_paths import PROJECT_ROOT as ROOT
-
+from tools.dataset_paths import world_component
 
 DIFFUSION_RESULTS = world_component(RESULTS, "diffusion")
 FLOW_RESULTS = world_component(RESULTS, "normalizing_flow")

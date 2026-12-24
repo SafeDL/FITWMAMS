@@ -167,7 +167,9 @@ def test_int64_mass_guard_on_highd_counts():
     shifted = np.zeros((2, 1, 3))
     shifted[1, 0, 0] = 100.0
 
-    def at(x, counts, errors=np.zeros((2, 1, 3))):
+    def at(x, counts, errors=None):
+        if errors is None:
+            errors = np.zeros((2, 1, 3))
         path = np.array([[x, 0.0, 0.0]])
         return Forecast(path, np.array([2.0, 1.0]), errors, np.array(counts))
 

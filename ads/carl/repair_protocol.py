@@ -5,7 +5,7 @@ from ads.diffusion_planner.repair_cohorts import (
     cohort_settings,
     read,
     reference,
-    save_once,
+    save_once as save_once,
     verify,
 )
 

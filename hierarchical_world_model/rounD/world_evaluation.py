@@ -7,7 +7,13 @@ from functools import lru_cache
 import numpy as np
 
 from ads.common.instances import file_hash
-from hierarchical_world_model.rounD.world import NPC, Control, WorldAssets, leader_for, merge_gap
+from hierarchical_world_model.rounD.world import (
+    NPC,
+    Control,
+    WorldAssets,
+    leader_for,
+    merge_gap,
+)
 from normalizing_flow.rounD.conditions import observed_frames
 from process_dataset.rounD.config import HISTORY, RESULTS, SEED, WORK
 from process_dataset.rounD.road import road_graph

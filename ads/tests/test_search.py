@@ -1456,9 +1456,9 @@ def test_population_qualifications_threshold_and_rejected_chain_hold():
     population = StratumPopulation(capacity=4, minimum=4, batch=4)
     rng = np.random.default_rng(3)
     scores = {str(i): i / 10 for i in range(4)}
-    for i in scores:
+    for i, val in scores.items():
         population.observe(
-            i, score=scores[i], parent=None, executed=True, scores=scores, rng=rng
+            i, score=val, parent=None, executed=True, scores=scores, rng=rng
         )
     assert population.threshold == pytest.approx(0.225)
     assert population.parent() == "3"

@@ -57,7 +57,7 @@ def visible_successors(graph, pose, speed, accel, *, branch_limit=4):
                 value[0] = pose
                 branches.append(value)
             else:
-                prefixes.extend(tuple((*key, i)) for i in successors)
+                prefixes.extend((*key, i) for i in successors)
     if not branches:
         line = pose[:2] + advance[:, None] * tangent(pose[2])
         branches.append(np.column_stack((line, np.full(len(line), pose[2]))))

@@ -9,12 +9,21 @@ import pandas as pd
 import torch
 from torch.nn import functional as F
 
+from ads.common.constraints import constrain_step
 from ads.common.cross_domain_admission import atomic_json, locked
 from ads.common.curved_execution_loss import advance, flow_commands, masked_mean
 from ads.common.new_ads_admission import world_assets
 from ads.common.randomness import named_stream
-from ads.common.constraints import constrain_step
-from ads.vector_planner.inD import conditional, data, materials, model, panels, recovery, search, train
+from ads.vector_planner.inD import (
+    conditional,
+    data,
+    materials,
+    model,
+    panels,
+    recovery,
+    search,
+    train,
+)
 from process_dataset.shared.recording_split import SEED, sha256
 from tools.artifact_paths import recorded_protocol
 
@@ -458,7 +467,9 @@ def train_arm(arm, directory, seed, protocol, bank, order, tail_labels, assets, 
     resume.unlink()
 
 
-def run(seed, device, settings=Settings()):
+def run(seed, device, settings=None):
+    if settings is None:
+        settings = Settings()
     torch.set_num_threads(1)
     torch.manual_seed(seed)
     base = search.frozen_base()

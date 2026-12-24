@@ -21,7 +21,11 @@ from process_dataset.exid_ind.curved_slots import CLASSES, FRAMES
 from process_dataset.shared.geometry import wrap
 from process_dataset.shared.recording_split import SEED, sha256
 from process_dataset.shared.safety_envelope_risk import oriented_box_gap
-from tools.artifact_paths import PROJECT_ROOT, read_artifact_json, relocated_source_digest
+from tools.artifact_paths import (
+    PROJECT_ROOT,
+    read_artifact_json,
+    relocated_source_digest,
+)
 from tools.dataset_paths import MAPPED_EXIT_WORLD
 
 

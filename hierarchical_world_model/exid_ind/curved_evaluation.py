@@ -36,8 +36,8 @@ from normalizing_flow.exid_ind.curved_conditions import (
 )
 from normalizing_flow.shared.utils import select_device
 from process_dataset.exid_ind.curved_slots import FRAMES, decode_route
-from process_dataset.shared.geometry import wrap
 from process_dataset.exid_ind.lanelet_graph import load_graph
+from process_dataset.shared.geometry import wrap
 from process_dataset.shared.recording_split import SEED, sha256
 from tools.artifact_paths import (
     PROJECT_ROOT,

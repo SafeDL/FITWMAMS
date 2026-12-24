@@ -11,14 +11,34 @@ from ads.common.instances import file_hash
 from ads.common.reporting import write_json
 from diffusion.rounD.ablation import conditioned_residual
 from diffusion.rounD.reference import References
-from hierarchical_world_model.rounD.fixed_interaction_evaluation import configuration, freeze_or_verify
-from hierarchical_world_model.rounD.handover_calibration import OUTPUT, anchored_reference, target_outcome, validation_summary
-from hierarchical_world_model.rounD.interaction_evaluation import extra_negative, recorded_motion, script_command
+from hierarchical_world_model.rounD.fixed_interaction_evaluation import (
+    configuration,
+    freeze_or_verify,
+)
+from hierarchical_world_model.rounD.handover_calibration import (
+    OUTPUT,
+    anchored_reference,
+    target_outcome,
+    validation_summary,
+)
+from hierarchical_world_model.rounD.interaction_evaluation import (
+    extra_negative,
+    recorded_motion,
+    script_command,
+)
 from hierarchical_world_model.rounD.interaction_handover import InteractionWorld
-from hierarchical_world_model.rounD.world import FORECAST_FRAMES, forward, reference_future
-from hierarchical_world_model.rounD.world_evaluation import assets, graph, initial_stimuli
+from hierarchical_world_model.rounD.world import (
+    FORECAST_FRAMES,
+    forward,
+    reference_future,
+)
+from hierarchical_world_model.rounD.world_evaluation import (
+    assets,
+    graph,
+    initial_stimuli,
+)
 from normalizing_flow.rounD.conditions import observation, observed_frames, read_events
-from process_dataset.rounD.config import HISTORY, N, SEED
+from process_dataset.rounD.config import HISTORY, SEED, N
 from process_dataset.shared.safety_envelope_risk import oriented_box_gap
 
 

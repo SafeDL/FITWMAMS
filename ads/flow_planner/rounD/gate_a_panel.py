@@ -12,13 +12,27 @@ import pandas as pd
 from ads.common.instances import file_hash
 from ads.common.reporting import write_json
 from ads.flow_planner.rounD.cohorts import physical_key
-from hierarchical_world_model.rounD.fixed_interaction_evaluation import configuration, freeze_or_verify
-from hierarchical_world_model.rounD.followup_interaction_regression import FROZEN, freeze
+from hierarchical_world_model.rounD.fixed_interaction_evaluation import (
+    configuration,
+    freeze_or_verify,
+)
+from hierarchical_world_model.rounD.followup_interaction_regression import (
+    FROZEN,
+    freeze,
+)
 from hierarchical_world_model.rounD.generated_panel import OUTPUT as GENERATED
-from hierarchical_world_model.rounD.interaction_evaluation import measured_geometry, recorded_motion
+from hierarchical_world_model.rounD.interaction_evaluation import (
+    measured_geometry,
+    recorded_motion,
+)
 from hierarchical_world_model.rounD.qualification import qualify
 from hierarchical_world_model.rounD.world_evaluation import graph
-from normalizing_flow.rounD.conditions import Scene, observation, observed_frames, read_events
+from normalizing_flow.rounD.conditions import (
+    Scene,
+    observation,
+    observed_frames,
+    read_events,
+)
 from process_dataset.rounD.config import HISTORY, RESULTS, SEED, WORK, N
 from tools.artifact_paths import PROJECT_ROOT as ROOT
 from tools.artifact_paths import read_experiment_json, resolve_artifact_path
@@ -91,7 +105,7 @@ def load_entry(item):
         scene = Scene(routes, data["anchors"], data["physical"], graph(), data["activity"])
         if physical_key(scene) != item["physical_key"]:
             raise ValueError(f"Gate A root identity changed: {path}")
-        history = data["history"] if "history" in data else None
+        history = data.get("history", None)
         return dict(item, policy_mode="development", policy_seed=SEED, history=history), scene, data["reference"]
 
 

@@ -13,12 +13,11 @@ from types import SimpleNamespace
 
 import numpy as np
 
-from tools.artifact_paths import resolve_artifact_path
-
 from ads.common.instances import file_hash, json_hash
-from ads.common.reporting import write_json
 from ads.common.nuplan.prepare_data import DATA_PROTOCOL, SEED, WORKSPACE, session_id
 from ads.common.nuplan.verify_data import REPORT
+from ads.common.reporting import write_json
+from tools.artifact_paths import resolve_artifact_path
 
 ROOT = DATA_PROTOCOL / "nuplan-v1.1/retention"
 MANIFEST = DATA_PROTOCOL / "nuplan-v1.1/retention/scenes.json"

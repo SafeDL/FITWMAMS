@@ -1,13 +1,13 @@
 """Paired development comparison on a separate stream of exiD tail proposals."""
 
-from collections import Counter
 import gzip
 import hashlib
 import json
-from pathlib import Path
 import pickle
 import re
 import sys
+from collections import Counter
+from pathlib import Path
 from time import perf_counter
 
 import numpy as np

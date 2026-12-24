@@ -14,7 +14,11 @@ from process_dataset.exid_ind.lanelet_graph import load_graph, recording_map
 from process_dataset.shared.geometry import wrap
 from process_dataset.shared.recording_split import sha256
 from process_dataset.shared.safety_envelope_risk import oriented_box_gap
-from tools.artifact_paths import PROJECT_ROOT, relocated_source_digest, resolve_artifact_path
+from tools.artifact_paths import (
+    PROJECT_ROOT,
+    relocated_source_digest,
+    resolve_artifact_path,
+)
 
 KNOTS = np.array([0, 50, 100, 149])
 C0_DIM, K_DIM, CONTEXT_DIM = 4, 6, 17

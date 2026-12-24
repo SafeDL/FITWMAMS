@@ -15,16 +15,39 @@ from ads.common.reporting import write_json
 from diffusion.rounD.ablation import conditioned_residual
 from diffusion.rounD.reference import References
 from hierarchical_world_model.rounD.causal_response_validation import execute
-from hierarchical_world_model.rounD.fixed_interaction_evaluation import EVIDENCE, configuration, freeze_or_verify, write_batch
-from hierarchical_world_model.rounD.handover_calibration import OUTPUT, anchored_reference
-from hierarchical_world_model.rounD.interaction_evaluation import compare_fact, contrast, paired_stimulus, recorded_motion, summarize_factual, summarize_stimuli
-from hierarchical_world_model.rounD.interaction_evidence import ABLATION, CANDIDATE, KEYS, handover_readout, no_prior_contact, paired_collision
+from hierarchical_world_model.rounD.fixed_interaction_evaluation import (
+    EVIDENCE,
+    configuration,
+    freeze_or_verify,
+    write_batch,
+)
+from hierarchical_world_model.rounD.handover_calibration import (
+    OUTPUT,
+    anchored_reference,
+)
+from hierarchical_world_model.rounD.interaction_evaluation import (
+    compare_fact,
+    contrast,
+    paired_stimulus,
+    recorded_motion,
+    summarize_factual,
+    summarize_stimuli,
+)
+from hierarchical_world_model.rounD.interaction_evidence import (
+    ABLATION,
+    CANDIDATE,
+    KEYS,
+    handover_readout,
+    no_prior_contact,
+    paired_collision,
+)
 from hierarchical_world_model.rounD.interaction_support import first_switch
 from hierarchical_world_model.rounD.world import WorldAssets
 from hierarchical_world_model.rounD.world_evaluation import assets, graph
 from normalizing_flow.rounD.conditions import observation, observed_frames, read_events
 from process_dataset.rounD.config import HISTORY, RESULTS, WORK
-from tools.artifact_paths import PROJECT_ROOT as ROOT, relocated_source_digest
+from tools.artifact_paths import PROJECT_ROOT as ROOT
+from tools.artifact_paths import relocated_source_digest
 
 PROTOCOL = OUTPUT / "causal_response_val_protocol.json"
 FROZEN = RESULTS / "world_assets/causal_response_frozen.json"

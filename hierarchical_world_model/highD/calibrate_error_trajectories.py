@@ -46,9 +46,9 @@ from hierarchical_world_model.src.tracking import (
     tracking_actions,
     tracking_reference,
 )
-from process_dataset.shared.io_utils import load_config, resolve_data_path
 from process_dataset.highD.lane_utils import parse_lane_markings
 from process_dataset.highD.preprocess import prepare_recording
+from process_dataset.shared.io_utils import load_config, resolve_data_path
 
 OUTPUT = ROOT / "results/hierarchical_world_model/highD/bridge"
 CACHE = OUTPUT / ".cache" / "error_trajectories"

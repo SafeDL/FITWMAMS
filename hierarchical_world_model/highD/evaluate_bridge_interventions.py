@@ -9,13 +9,13 @@ import torch
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
-from hierarchical_world_model.src.evaluation import bridge as experiment
 from hierarchical_world_model.src.core.utils import (
     file_sha256,
     load_yaml,
     save_json,
 )
 from hierarchical_world_model.src.data import ego_controls
+from hierarchical_world_model.src.evaluation import bridge as experiment
 from hierarchical_world_model.src.scene_geometry import torch_map_lane_geometry
 from hierarchical_world_model.src.shared_evaluation import (
     highway_rollout,

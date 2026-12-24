@@ -9,6 +9,7 @@ import numpy as np
 import pandas as pd
 import pytest
 import torch
+from highway_env.vehicle.kinematics import Vehicle
 
 from ads.common.curved_execution_loss import diffusion_commands, flow_commands
 from ads.common.lanelet_witness import execution_labels
@@ -51,7 +52,6 @@ from hierarchical_world_model.rounD.world import (
     tangent,
 )
 from hierarchical_world_model.rounD.world_evaluation import graph
-from highway_env.vehicle.kinematics import Vehicle
 from normalizing_flow.rounD.conditions import Scene
 from process_dataset.exid_ind.curved_slots import FRAMES
 from process_dataset.exid_ind.lanelet_graph import load_graph, recording_map
@@ -206,7 +206,8 @@ def test_late_actor_enters_road_and_causal_history_at_its_boundary():
 
     class StraightRoad:
         circulating = frozenset()
-        lanes = {}
+        def __init__(self):
+            self.lanes = {}
 
         def route(self, ids):
             return path

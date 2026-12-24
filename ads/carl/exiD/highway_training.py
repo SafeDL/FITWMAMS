@@ -14,7 +14,13 @@ from torch.nn import functional as F
 from ads.carl.base_adaptation import aligned
 from ads.carl.exiD.highway_action_forecast import scores as origin_scores
 from ads.carl.exiD.highway_base import arm_weight
-from ads.carl.exiD.highway_development import ROOT, STAGES, read, val_scores, validate_cohort
+from ads.carl.exiD.highway_development import (
+    ROOT,
+    STAGES,
+    read,
+    val_scores,
+    validate_cohort,
+)
 from ads.carl.exiD.highway_review import before_seal
 from ads.carl.exiD.ramp_cohort import TASKS, WORLD
 from ads.carl.exiD.training_inputs import load_batch
@@ -23,13 +29,17 @@ from ads.carl.repair_objective import actor, configure
 from ads.carl.repair_objective import loss as native_loss
 from ads.carl.repair_protocol import native_manifest
 from ads.carl.repair_samples import collate, native
+from ads.common.constraints import constrain_step, flatten_gradients
 from ads.common.native_policy_evaluation import ARMS
 from ads.common.new_ads_admission import world_assets
 from ads.common.new_ads_cases import freeze
-from ads.common.constraints import constrain_step, flatten_gradients
 from normalizing_flow.exid_ind.curved_conditions import Observations
 from process_dataset.shared.recording_split import SEED, sha256
-from tools.artifact_paths import recorded_protocol, relocated_source_digest, resolve_artifact_path
+from tools.artifact_paths import (
+    recorded_protocol,
+    relocated_source_digest,
+    resolve_artifact_path,
+)
 
 UPDATES = 250
 STABILITY_SEEDS = (SEED + 1, SEED + 2)

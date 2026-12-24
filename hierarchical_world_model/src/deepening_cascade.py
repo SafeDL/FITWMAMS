@@ -176,9 +176,12 @@ def curved_gate(domain,cfg,limit,quantiles):
 
 @contextmanager
 def gate(domain,cfg,limit=1,quantiles=None):
-    with patch.object(cp,"predictor",predictor), cp.gate(domain,cfg):
-        with (high_gate(cfg,limit) if domain=="highD" else curved_gate(domain,cfg,limit,quantiles)):
-            yield
+    with (
+        patch.object(cp,"predictor",predictor),
+        cp.gate(domain,cfg),
+        high_gate(cfg,limit) if domain=="highD" else curved_gate(domain,cfg,limit,quantiles),
+    ):
+        yield
 
 
 @contextmanager

@@ -405,7 +405,9 @@ def pairwise_safety_envelope_intrusion(
     return pair_score, components
 
 
-def oriented_pair_intrusion(ego, ego_size, other, other_size, *, options=SafetyEnvelopeRiskOptions()):
+def oriented_pair_intrusion(ego, ego_size, other, other_size, *, options=None):
+    if options is None:
+        options = SafetyEnvelopeRiskOptions()
     """Vectorized SEI for co-observed (x, y, yaw, vx, vy) states and fixed sizes."""
     ego, other = np.asarray(ego), np.asarray(other)
     valid = np.ones(len(ego), dtype=bool)

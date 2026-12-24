@@ -9,7 +9,7 @@ neighbor slots assigned at the anchor frame.
 from __future__ import annotations
 
 from collections import Counter
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any
 
 import numpy as np
@@ -46,7 +46,7 @@ class NaturalSegmentOptions:
     lateral_pre_cross_steps: int = 25
     lateral_post_cross_steps: int = 50
     lateral_stable_steps: int = 5
-    sei: SafetyEnvelopeRiskOptions = SafetyEnvelopeRiskOptions()
+    sei: SafetyEnvelopeRiskOptions = field(default_factory=SafetyEnvelopeRiskOptions)
 
     @property
     def total_steps(self) -> int:
