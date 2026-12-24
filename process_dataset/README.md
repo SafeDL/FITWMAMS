@@ -29,7 +29,7 @@ python -m process_dataset.highD build-event-bank
 
 - exiD、inD：`python -m process_dataset.exid_ind.calibrate_topology_evt exiD` / `inD`；rounD：`python -m process_dataset.rounD.events`。
 - `python -m process_dataset.exid_ind.calibrate_topology_evt summary` 汇合四域标定和源交互构成。总图用 `python -m process_dataset.comparison.plot_cross_topology_evt_calibration`，逐域诊断用 `python -m process_dataset.comparison.plot_topology_evt_diagnostics`。[源交互构成](../results/evt/dataset_comparison/interaction_counts.csv)
-- `python -m process_dataset.highD.audit_risk_construction` 核对独立源事件实验，执行与重绘入口为 `run_risk_construction` 与 `plot_risk_construction`。[实验报告](../results/evt/highD/risk_validation/README.md)
+- `python -m process_dataset.highD.run_risk_construction` 执行独立源事件实验。[实验报告](../results/evt/highD/risk_validation/README.md)
 - `python -m process_dataset.highD.audit_data_usage` 核对 highD 录像划分、Flow 和 Diffusion 训练统计。单元测试：`python -m pytest -q process_dataset/tests`。
 
 ### 逐域拟合与录像留出
