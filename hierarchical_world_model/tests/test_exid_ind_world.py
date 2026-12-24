@@ -21,7 +21,6 @@ from hierarchical_world_model.exid_ind.curved_world import (
     CurvedWorld,
     newly_constrained,
 )
-from hierarchical_world_model.exid_ind.replay.map_audit import exit_check
 from normalizing_flow.exid_ind.curved_conditions import Scene
 from process_dataset.exid_ind.lanelet_graph import Route, load_graph, recording_map
 from process_dataset.shared.geometry import corners
@@ -145,14 +144,3 @@ def test_legal_exit_retires_ego_after_rear_clearance_in_highway_env():
     assert not gate.state(off_axis, size[0])[0]
     confluence = load_graph(recording_map("exiD", 0, 5, revised_geometry=True))
     assert all(confluence.lanes[key].role != "onramp" for key in confluence.exits)
-
-
-@pytest.mark.parametrize(("site", "recording", "lane"), [(3, 30, 1120), (4, 4, 1026)])
-def test_distant_road_boundaries_do_not_close_valid_short_map_exits(site, recording, lane):
-    graph = load_graph(recording_map("inD", site, recording, revised_geometry=True))
-    gate = graph.exits[lane]
-    assert not gate.outside_obstacles.is_empty
-    clearance = exit_check(graph, lane, gate)
-    assert clearance["passed"]
-    assert clearance["clearance_frame"] > 0
-    assert min(clearance["left_offroad_frame"], clearance["right_offroad_frame"]) > 0

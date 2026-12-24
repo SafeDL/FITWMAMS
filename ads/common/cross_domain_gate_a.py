@@ -300,10 +300,6 @@ def run(dataset, run, device, *, batch_size=24, qualified_panel=None, recorded_p
     if revised:
         job.update(tracker="NativeTracker", long_lanelets_segmented=True)
     (output / "read_only_comparison.json").write_text(json.dumps(job, indent=2) + "\n")
-    if revised:
-        from ads.common.cross_domain_playback import development_playbacks
-
-        development_playbacks(observations, None, None, device, batch_size, stage="gate-a")
 
 
 def main(dataset):

@@ -136,41 +136,6 @@ def audit_log_replay(observations):
               "ego_corridor_sha256": sha256(path), "passed": False}
     report = output / "report.json"
     report.write_text(json.dumps(result, indent=2) + "\n")
-
-    from hierarchical_world_model.exid_ind.replay.annotation_audit import (
-        run as check_annotations,
-    )
-    from hierarchical_world_model.exid_ind.replay.map_audit import check_maps
-    from hierarchical_world_model.exid_ind.replay.opendrive_check import (
-        main as check_opendrive,
-    )
-
-    maps = check_maps(observations, output)
-    annotations = check_annotations(observations.dataset, run_name=observations.run.name)
-    companion = check_opendrive(observations.dataset, run_name=observations.run.name)
-    moving = annotations["moving_windows"]
-    center_outside = annotations["moving_center_over_0p25m_outside_windows"]
-    center_rate = center_outside / moving if moving else 1.
-    checks = {
-        "geometry_and_seams": maps["map_seams_only"] and not result["new_offroad_frames"],
-        "source_annotations_and_maps": bool(
-            annotations["max_slot_raw_position_delta_m"] < .001
-            and annotations["same_annotated_dimensions_to_mm_windows"] == result["windows"]
-            and not annotations["sealed_offroad_raw_legal_windows"]
-            and not annotations["sealed_legal_raw_offroad_windows"]
-            and annotations["orthophoto_samples_in_image"]
-            and companion.slot_windows.sum() == result["windows"]
-            and companion.remaining_lanelet_windows.sum() == result["revised_offroad"]),
-        "moving_center": bool(moving and center_rate <= LOG_REPLAY_MOVING_CENTER_LIMIT),
-        "highway_env_exits": maps["all_exits_verified"],
-    }
-    result.update(**maps, moving_windows=moving, moving_center_outside_windows=center_outside,
-                  moving_center_outside_rate=center_rate, moving_center_outside_limit=LOG_REPLAY_MOVING_CENTER_LIMIT,
-                  checks=checks, passed=all(checks.values()),
-                  evidence_sha256={name: sha256(output / name) for name in LOG_REPLAY_EVIDENCE})
-    pending = report.with_suffix(".tmp")
-    pending.write_text(json.dumps(result, indent=2) + "\n")
-    pending.replace(report)
     return result
 
 

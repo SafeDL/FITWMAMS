@@ -6,7 +6,7 @@
 | | [dataset_paths.py](dataset_paths.py) | 分域资产、评价输出及具名运行目录 |
 | | [upstream_source.py](upstream_source.py) | 核对上游源码工作树与安装来源 |
 | | [external_workspace.py](external_workspace.py) | 查找原生 nuPlan 大体积数据所在的工作区 |
-| 绘图与回放 | [plot_style.py](plot_style.py) · [playback_style.py](playback_style.py) | 科研图与场景回放的字体、配色、道路和坐标样式 |
+| 绘图 | [plot_style.py](plot_style.py) | 科研图的字体、配色和坐标样式 |
 | | [figure_paths.py](figure_paths.py) · [figure_qa.py](figure_qa.py) | 统一 300 dpi 栅格存储，核查字体、排版与图元碰撞 |
 | 统计与常量 | [evt.py](evt.py) | POT–GPD 尾部拟合和概率变换 |
 | | [idm_ego.py](idm_ego.py) | 固定 HighwayEnv IDM 自车参数键集合 |

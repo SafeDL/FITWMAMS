@@ -23,7 +23,7 @@ python -m process_dataset.highD prepare-sequences
 python -m process_dataset.highD build-event-bank
 ```
 
-流程依次保存自然窗口、EVT 标定、场景条件、时序缓存和完整尾部事件库。重建时序缓存用 `python -m process_dataset.highD prepare-sequences --rebuild`，原始实测轨迹 GIF 用 `python -m process_dataset.highD render-playbacks`。[共享缓存](../natural_dataset/highD/prepared/README.md) · [highD 风险结果](../results/evt/highD/README.md)
+流程依次保存自然窗口、EVT 标定、场景条件、时序缓存和完整尾部事件库。重建时序缓存用 `python -m process_dataset.highD prepare-sequences --rebuild`。[共享缓存](../natural_dataset/highD/prepared/README.md) · [highD 风险结果](../results/evt/highD/README.md)
 
 ## 其他数据集与标定汇总
 
