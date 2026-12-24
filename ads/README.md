@@ -16,7 +16,7 @@
 | 子目录 | 内容 | 入口 / 产物 |
 | --- | --- | --- |
 | [common/](common/) | 25 Hz HighwayEnv 闭环、观测与动作接口、可避免失效复验和交通响应 | [仿真环境](common/environment.py) · [反事实交通世界](common/counterfactual_world.py) |
-| [failure_search/](failure_search/) | 闭环失效发现、场景筛选、搜索预算分配、复验与配对统计 | [paired_engine.py](failure_search/paired_engine.py) · [paired_audit.py](failure_search/paired_audit.py) |
+| [failure_search/](failure_search/) | 闭环失效发现、场景筛选、搜索预算分配、复验与配对统计 | [submodular_coverage.py](failure_search/submodular_coverage.py) · [trajectory_diversity.py](failure_search/trajectory_diversity.py) |
 | [comparison/](comparison/) | 从冻结回执复算四域主表、等预算搜索对照、独立安全配对统计与出图 | [发现](comparison/discovery_alignment.py) · [配对](comparison/natural_repair_eval.py) |
 | [configs/](configs/) | 运行主种子（`20260926`）、并发与世界资产路径配置 | [highd.yaml](configs/highd.yaml) |
 | [tests/](tests/) | 分域单元测试与公共夹具，守护数据隔离、因果边界与执行一致性 | [conftest.py](tests/conftest.py) |
