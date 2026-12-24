@@ -2,9 +2,13 @@
 
 from functools import lru_cache
 
-from hierarchical_world_model.rounD.causal_response_validation import CausalResponseWorld
+from hierarchical_world_model.rounD.causal_response_validation import (
+    CausalResponseWorld,
+)
 from hierarchical_world_model.rounD.fixed_interaction_evaluation import configuration
-from hierarchical_world_model.rounD.followup_interaction_regression import selected_roles
+from hierarchical_world_model.rounD.followup_interaction_regression import (
+    selected_roles,
+)
 from hierarchical_world_model.rounD.world_evaluation import assets
 
 

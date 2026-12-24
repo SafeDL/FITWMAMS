@@ -10,17 +10,15 @@ import urllib.parse
 import urllib.request
 import zipfile
 import zlib
-from tools.artifact_paths import PROJECT_ROOT
-
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import yaml
 
+from tools.artifact_paths import PROJECT_ROOT
 from tools.external_workspace import nuplan_workspace
 
-PROJECT_ROOT = PROJECT_ROOT
 WORKSPACE = nuplan_workspace()
 SPLITTER = PROJECT_ROOT / "external_resources/upstream_code/nuplan-devkit/nuplan/planning/script/config/common/splitter/nuplan.yaml"
 DATA_PROTOCOL = PROJECT_ROOT / "results/ads/nuplan/data_protocol"

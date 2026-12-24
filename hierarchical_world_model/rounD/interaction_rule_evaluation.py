@@ -10,16 +10,33 @@ import pandas as pd
 
 from ads.common.instances import file_hash
 from ads.common.reporting import write_json
-from diffusion.rounD.ablation import OUTPUT as DIFFUSION_RESULTS, conditioned_residual
+from diffusion.rounD.ablation import OUTPUT as DIFFUSION_RESULTS
+from diffusion.rounD.ablation import conditioned_residual
 from diffusion.rounD.reference import References
-from hierarchical_world_model.rounD.handover_calibration import OUTPUT, anchored_reference, target_outcome, validation_summary
-from hierarchical_world_model.rounD.interaction_evaluation import extra_negative, recorded_motion, script_command
-from hierarchical_world_model.rounD.interaction_handover import InteractionRule, InteractionWorld
+from hierarchical_world_model.rounD.handover_calibration import (
+    OUTPUT,
+    anchored_reference,
+    target_outcome,
+    validation_summary,
+)
+from hierarchical_world_model.rounD.interaction_evaluation import (
+    extra_negative,
+    recorded_motion,
+    script_command,
+)
+from hierarchical_world_model.rounD.interaction_handover import (
+    InteractionRule,
+    InteractionWorld,
+)
 from hierarchical_world_model.rounD.world import Control, World
-from hierarchical_world_model.rounD.world_evaluation import assets, graph, initial_stimuli
+from hierarchical_world_model.rounD.world_evaluation import (
+    assets,
+    graph,
+    initial_stimuli,
+)
 from normalizing_flow.rounD.conditions import observation, observed_frames, read_events
 from normalizing_flow.rounD.staged_flow import BASELINES
-from process_dataset.rounD.config import HISTORY, N, SEED, WORK
+from process_dataset.rounD.config import HISTORY, SEED, WORK, N
 
 ORIGINAL = (1.85, 2.5)
 EARLIER = (1.25, 1.75)

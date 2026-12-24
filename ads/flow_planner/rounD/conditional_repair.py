@@ -72,7 +72,9 @@ class ConditionalFlowPlanner(FlowPlannerCandidate):
 
     def native_sample(self, samples, contexts, *, track_grad=False, route_labels=None):
         from flow_matching.solver.ode_solver import ODESolver
-        from flow_planner.model.flow_planner_model.flow_utils.velocity_model import VelocityModel
+        from flow_planner.model.flow_planner_model.flow_utils.velocity_model import (
+            VelocityModel,
+        )
         from flow_planner.model.model_utils.traj_tool import assemble_actions
 
         if route_labels is not None and not track_grad:

@@ -10,10 +10,12 @@ from unittest.mock import patch
 import numpy as np
 import torch
 
-from hierarchical_world_model.comparison import conformal_pilot as cp
+from hierarchical_world_model.comparison import conformal_evaluation as cp
 from hierarchical_world_model.comparison import deepening_convergence as dc
 from hierarchical_world_model.rounD import world as ring
-from hierarchical_world_model.rounD.causal_response_validation import CausalResponseWorld
+from hierarchical_world_model.rounD.causal_response_validation import (
+    CausalResponseWorld,
+)
 from hierarchical_world_model.src import deepening_models as models
 from hierarchical_world_model.src import frenet_conformal as fc
 from hierarchical_world_model.src import style_autonomous as policy

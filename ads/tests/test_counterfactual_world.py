@@ -20,7 +20,7 @@ from ads.comparison.protocol import SEED
 from ads.comparison.quota_scale import scales
 from hierarchical_world_model.comparison import deepening_final as fin
 from hierarchical_world_model.comparison import style_benchmark_b as bench
-from hierarchical_world_model.comparison import style_pilot
+from hierarchical_world_model.comparison import style_evaluation
 
 
 @pytest.fixture
@@ -53,7 +53,7 @@ def test_frozen_integrated_scenarios(panel_runtime, group):
             key = expected.instance
             item = bench.mech.source.load(domain, cases[key], expected.root)
             if domain == "highD":
-                with style_pilot.fixed_inference_batch(panel.joint.high.s):
+                with style_evaluation.fixed_inference_batch(panel.joint.high.s):
                     (out,) = bench.mech.straight([item], "Base")
             else:
                 (out,) = bench.mech.curved([item])

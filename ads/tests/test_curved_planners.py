@@ -505,7 +505,7 @@ def test_base_admission_gate_checks_all_four_criteria(violation, site_3_right, f
     rows.loc[:violation - 1, "violation"] = True
     if fallbacks:
         rows.loc[0, "official_fallbacks"] = fallbacks
-    progress = dict.fromkeys(("right", "through", "left"), {"unconstrained_metric": {"passed": True}})
+    progress = {side: {"unconstrained_metric": {"passed": True}} for side in ("right", "through", "left")}
     assert all(checks(rows, progress).values()) is expected
 
 

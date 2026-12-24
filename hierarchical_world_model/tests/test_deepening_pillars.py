@@ -1,4 +1,4 @@
-"""Contracts for M2-D four-pillar metrics (JSD, WOSAC NLL, rank correlation)."""
+"""Contracts for four-pillar metrics (JSD, WOSAC NLL, rank correlation)."""
 
 import numpy as np
 import pytest

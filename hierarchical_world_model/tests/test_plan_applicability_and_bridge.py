@@ -8,6 +8,7 @@ from dataclasses import replace
 import numpy as np
 import pytest
 import torch
+from highway_env.utils import are_polygons_intersecting
 
 from hierarchical_world_model.src.error_trajectories import ErrorTrajectoryBank
 from hierarchical_world_model.src.influence_graph import (
@@ -29,7 +30,6 @@ from hierarchical_world_model.tests.traffic_context import (
     change_context,
     context,
 )
-from highway_env.utils import are_polygons_intersecting
 
 # --- test_plan_applicability ---
 

@@ -9,7 +9,7 @@ Flow 采样车辆槽位、初态与交互结点，Diffusion 生成约 6 s 的背
 | [highD/](highD/) | `highD` 误差轨迹／驾驶模型／桥接标定、事实回归与受控干预脚本 | [事实评价](highD/evaluate_bridge.py) · [受控干预](highD/evaluate_bridge_interventions.py) |
 | [exid_ind/](exid_ind/) | `exiD` 与 `inD` 共用 Lanelet2 执行层、走廊预检、NPC 标定、回放核查、评价与准入 | [参数配置](exid_ind/configs.yaml) · [匝道与交叉口执行](exid_ind/curved_world.py) · [走廊预检](exid_ind/curved_support.py) · [回放核查](exid_ind/replay/) |
 | [rounD/](rounD/) | `rounD` 环岛路由世界、标定、交接、事实／受控评价与准入 | [rounD 世界](rounD/world.py) · [rounD 结果](../results/hierarchical_world_model/rounD/README.md) |
-| [comparison/](comparison/) | 四域移交判据与接管效果 | [共形移交](comparison/conformal_pilot.py) · [强制接管](comparison/style_pilot.py) · [自然首次接管](comparison/style_benchmark_b.py) · [四域汇总](comparison/style_consolidate.py) |
+| [comparison/](comparison/) | 四域移交判据与接管效果 | [共形移交](comparison/conformal_evaluation.py) · [强制接管](comparison/style_evaluation.py) · [自然首次接管](comparison/style_benchmark_b.py) · [四域汇总](comparison/style_consolidate.py) |
 | [tests/](tests/) | 跟踪、交接、随机性、道路走廊与包布局单元测试 | [布局与几何测试](tests/test_layout_and_geometry.py) |
 
 | 任务 | 命令或入口（项目根目录 `tread` 环境） |
@@ -41,7 +41,7 @@ Flow 采样车辆槽位、初态与交互结点，Diffusion 生成约 6 s 的背
 
 [接管汇总](comparison/style_consolidate.py)读取各域源表。[自然首次移交复核](comparison/style_benchmark_b.py)按场景身份 `instance` 将 `style_takeover/*_benchmark_b.csv.gz` 中的完整场景与 `*_handover_events.csv` 中的逐事件连续性数据配对。无移交的场景只在前表出现。
 
-首轮[共形移交](comparison/conformal_pilot.py)的逐策略明细和空间负对照分别保存在各域 `conformal_handover/<planner>.csv.gz` 和 `spatial.csv.gz`。未完成的实验用数字批次文件续算，归集后可以从合并表复核首批结果。四域当前源码摘要与首轮冻结协议不符，历史结果见[封存表](../results/hierarchical_world_model/dataset_comparison/conformal_handover/)。
+首轮[共形移交](comparison/conformal_evaluation.py)的逐策略明细和空间负对照分别保存在各域 `conformal_handover/<planner>.csv.gz` 和 `spatial.csv.gz`。未完成的实验用数字批次文件续算，归集后可以从合并表复核首批结果。四域当前源码摘要与首轮冻结协议不符，历史结果见[封存表](../results/hierarchical_world_model/dataset_comparison/conformal_handover/)。
 
 ### 冻结 16 对经验误差移交基线
 

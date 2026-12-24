@@ -22,15 +22,23 @@ def native_api():
     if str(DEVKIT) not in sys.path:
         sys.path.insert(0, str(DEVKIT))
     from nuplan.common.actor_state.ego_state import EgoState
-    from nuplan.common.actor_state.state_representation import StateSE2, StateVector2D, TimePoint
+    from nuplan.common.actor_state.state_representation import (
+        StateSE2,
+        StateVector2D,
+        TimePoint,
+    )
     from nuplan.common.actor_state.vehicle_parameters import VehicleParameters
     from nuplan.planning.simulation.controller.tracker.lqr import LQRTracker
     from nuplan.planning.simulation.controller.tracker.tracker_utils import (
         get_interpolated_reference_trajectory_poses,
         get_velocity_curvature_profiles_with_derivatives_from_poses,
     )
-    from nuplan.planning.simulation.simulation_time_controller.simulation_iteration import SimulationIteration
-    from nuplan.planning.simulation.trajectory.interpolated_trajectory import InterpolatedTrajectory
+    from nuplan.planning.simulation.simulation_time_controller.simulation_iteration import (
+        SimulationIteration,
+    )
+    from nuplan.planning.simulation.trajectory.interpolated_trajectory import (
+        InterpolatedTrajectory,
+    )
 
     from ads.diffusion_planner.upstream.data_process.map_process import (
         _lane_polyline_process,

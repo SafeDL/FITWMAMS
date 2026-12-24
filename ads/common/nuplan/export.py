@@ -7,9 +7,9 @@ from pathlib import Path
 import torch
 
 from ads.common.instances import file_hash
+from ads.common.nuplan.assets import PUBLISHED, official_path
 from ads.common.reporting import write_json
 from ads.common.setup import load_policy
-from ads.common.nuplan.assets import PUBLISHED, official_path
 
 
 def export_policy(algorithm, source, destination):
@@ -38,13 +38,13 @@ def export_policy(algorithm, source, destination):
 
 def export_verified(source, destination, sample, *, device="cpu"):
     """Export DP weights and verify compatibility with the official Config and loader."""
+    from ads.common.nuplan.policy import collate
     from ads.diffusion_planner.features import speed_condition
     from ads.diffusion_planner.policy import DiffusionPlannerPolicy
     from ads.diffusion_planner.upstream.model.diffusion_planner import (
         Diffusion_Planner,
     )
     from ads.diffusion_planner.upstream.utils.config import Config
-    from ads.common.nuplan.policy import collate
 
     source, destination = Path(source), Path(destination)
     policy = DiffusionPlannerPolicy.load(source, device=device)

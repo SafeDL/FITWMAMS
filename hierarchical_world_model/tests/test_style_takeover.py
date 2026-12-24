@@ -65,7 +65,7 @@ def test_reject_mislabeled_style_table(tmp_path, monkeypatch):
 def test_style_evaluation_paths(monkeypatch, tmp_path):
     import pandas as pd
 
-    from hierarchical_world_model.comparison import style_pilot as pilot
+    from hierarchical_world_model.comparison import style_evaluation as pilot
 
     pilot_dir = tmp_path / "dataset_comparison/style_takeover_pilot"
     transfer_dir = tmp_path / "dataset_comparison/style_takeover"
@@ -387,7 +387,7 @@ def test_braking_envelope(monkeypatch, base, leader, expected):
 
 
 def test_split_guard():
-    from hierarchical_world_model.comparison.style_pilot import data
+    from hierarchical_world_model.comparison.style_evaluation import data
 
     for domain in style.BOUNDS:
         with pytest.raises(AssertionError):
@@ -397,14 +397,14 @@ def test_split_guard():
 def test_pilot_validation_outputs(tmp_path, monkeypatch):
     import pandas as pd
 
-    from hierarchical_world_model.comparison import style_pilot
+    from hierarchical_world_model.comparison import style_evaluation
 
     local = tmp_path / "highD/style_takeover"
     local.mkdir(parents=True)
-    monkeypatch.setattr(style_pilot, "ROOT", tmp_path)
-    monkeypatch.setattr(style_pilot, "OUT", tmp_path)
+    monkeypatch.setattr(style_evaluation, "ROOT", tmp_path)
+    monkeypatch.setattr(style_evaluation, "OUT", tmp_path)
     for name in ("benchmark_a", "observability_audit", "seam"):
-        style_pilot.save_summary(f"{name}_val", pd.DataFrame({"domain": ["highD"]}))
+        style_evaluation.save_summary(f"{name}_val", pd.DataFrame({"domain": ["highD"]}))
         assert (local / f"{name}_val.csv").exists()
         assert not (local / f"{name}.csv").exists()
     assert list(tmp_path.glob("*.csv")) == [tmp_path / "benchmark_a_val.csv"]
@@ -490,7 +490,7 @@ def test_shield_and_corridor():
 
 
 def test_first_handover():
-    from hierarchical_world_model.comparison.style_pilot import prefix_difference
+    from hierarchical_world_model.comparison.style_evaluation import prefix_difference
 
     base = dict(states=np.zeros((6, 3, 4)), handover=[(2, 1), (4, 2)])
     other = dict(base, states=base["states"].copy())
@@ -504,7 +504,7 @@ def test_first_handover():
 def test_shift_prefix(monkeypatch):
     import pandas as pd
 
-    from hierarchical_world_model.comparison import style_pilot as pilot
+    from hierarchical_world_model.comparison import style_evaluation as pilot
 
     if not (style.ROOT / "highD/style_takeover/residual_policy.pt").exists():
         mean, sigma = style.prior("highD", np.full((2, 6), 0.3))

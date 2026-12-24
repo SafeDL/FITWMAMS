@@ -9,8 +9,8 @@ import pandas as pd
 import torch
 
 from hierarchical_world_model.comparison import compliant_mechanism as mech
-from hierarchical_world_model.comparison import conformal_pilot as locked
-from hierarchical_world_model.comparison import style_pilot as pilot
+from hierarchical_world_model.comparison import conformal_evaluation as locked
+from hierarchical_world_model.comparison import style_evaluation as pilot
 from hierarchical_world_model.src import style_autonomous as policy
 from process_dataset.shared.recording_split import SEED
 

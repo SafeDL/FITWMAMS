@@ -6,7 +6,7 @@ from copy import deepcopy
 import numpy as np
 import torch
 
-from ads.common.control import CARL_MAX_STEERING, PHYSICS_DT, CARL_CONTROL_DT
+from ads.common.control import CARL_CONTROL_DT, CARL_MAX_STEERING, PHYSICS_DT
 
 TRAINABLE = ("features_extractor.cnn.18.", "features_extractor.cnn.19.",
              "features_extractor.state_linear.", "features_extractor.linear.",

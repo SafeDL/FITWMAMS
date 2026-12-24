@@ -11,7 +11,11 @@ from PIL import Image
 
 from ads.common import policy_directory
 from ads.common.cross_domain_admission import ARMS, exact_align
-from ads.common.cross_domain_evaluate import independent_entries, load_arm, read_protocol
+from ads.common.cross_domain_evaluate import (
+    independent_entries,
+    load_arm,
+    read_protocol,
+)
 from ads.common.cross_domain_gate_a import assess_world, generated_cases
 from ads.common.cross_domain_materials import load_panel
 from ads.common.lanelet_planner import published_policy, rollout
@@ -22,7 +26,13 @@ from process_dataset.shared.geometry import corners
 from process_dataset.shared.recording_split import sha256
 from tools.artifact_paths import PROJECT_ROOT, resolve_artifact_path
 from tools.dataset_paths import MAPPED_EXIT_WORLD
-from tools.playback_style import CONTACT_COLOR, EGO_COLOR, ROAD_COLOR, SLOT_COLOR, TARGET_COLOR
+from tools.playback_style import (
+    CONTACT_COLOR,
+    EGO_COLOR,
+    ROAD_COLOR,
+    SLOT_COLOR,
+    TARGET_COLOR,
+)
 from tools.plot_style import get_pyplot
 
 OUTCOME_NAMES = {

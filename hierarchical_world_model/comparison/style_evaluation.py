@@ -12,7 +12,7 @@ import pandas as pd
 import torch
 
 from ads.common.new_ads_admission import world_assets
-from hierarchical_world_model.comparison import conformal_pilot as locked
+from hierarchical_world_model.comparison import conformal_evaluation as locked
 from hierarchical_world_model.comparison import style_train as train
 from hierarchical_world_model.rounD import fixed_interaction_evaluation as round_data
 from hierarchical_world_model.src import style_autonomous as policy

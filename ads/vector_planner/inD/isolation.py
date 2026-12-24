@@ -4,7 +4,12 @@ import argparse
 
 import pandas as pd
 
-from ads.common.cross_domain_admission import atomic_json, content_digest, locked, root_digest
+from ads.common.cross_domain_admission import (
+    atomic_json,
+    content_digest,
+    locked,
+    root_digest,
+)
 from ads.vector_planner.inD.data import COHORTS, PRIOR, RUN, WORLD, Observations, read
 from hierarchical_world_model.exid_ind.curved_qualification import encode_scene
 from process_dataset.shared.recording_split import sha256

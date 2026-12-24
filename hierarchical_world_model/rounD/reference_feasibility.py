@@ -5,7 +5,12 @@ from types import SimpleNamespace
 import numpy as np
 
 from diffusion.rounD.reference import curved_reference
-from hierarchical_world_model.rounD.world import DT, constrained_tracking, tangent, track_reference
+from hierarchical_world_model.rounD.world import (
+    DT,
+    constrained_tracking,
+    tangent,
+    track_reference,
+)
 from normalizing_flow.rounD.conditions import Scene
 from process_dataset.rounD.config import N
 from process_dataset.shared.geometry import wrap

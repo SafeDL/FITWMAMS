@@ -1,4 +1,4 @@
-"""Causality, exact reductions and scoped physical controllers for M2-B."""
+"""Causality, exact reductions and scoped physical controllers of the single-factor upgrades."""
 
 from types import SimpleNamespace
 from unittest.mock import patch

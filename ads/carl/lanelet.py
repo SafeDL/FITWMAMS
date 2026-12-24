@@ -16,12 +16,19 @@ from tools.upstream_source import verify_upstream_checkout
 SOURCE = vendor_path("carl")
 vendor_path("carl/nuPlan")
 
-from carl_nuplan.planning.gym.environment.helper.environment_area import RectangleEnvironmentArea
-from carl_nuplan.planning.gym.environment.helper.environment_cache import DetectionCache, MapCache
+from carl_nuplan.planning.gym.environment.helper.environment_area import (
+    RectangleEnvironmentArea,
+)
+from carl_nuplan.planning.gym.environment.helper.environment_cache import (
+    DetectionCache,
+    MapCache,
+)
 from carl_nuplan.planning.gym.environment.observation_builder.default.default_observation_builder import (
     DefaultObservationBuilder,
 )
-from carl_nuplan.planning.gym.environment.observation_builder.default.default_renderer import DefaultRenderer
+from carl_nuplan.planning.gym.environment.observation_builder.default.default_renderer import (
+    DefaultRenderer,
+)
 from carl_nuplan.planning.gym.environment.trajectory_builder.action_trajectory_builder import (
     ActionTrajectoryBuilder,
 )

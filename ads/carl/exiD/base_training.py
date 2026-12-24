@@ -11,7 +11,12 @@ import torch
 from ads.carl.base_adaptation import objective
 from ads.carl.exiD.highway_base import ADAPTATION, ADMISSION
 from ads.carl.exiD.ramp_cohort import TASKS, WORLD
-from ads.carl.exiD.training_inputs import BalancedBatches, coverage_pass, load_batch, material_inputs
+from ads.carl.exiD.training_inputs import (
+    BalancedBatches,
+    coverage_pass,
+    load_batch,
+    material_inputs,
+)
 from ads.carl.lanelet import CaRLLanelet
 from ads.carl.recovery_examples import examples
 from ads.carl.repair_objective import configure

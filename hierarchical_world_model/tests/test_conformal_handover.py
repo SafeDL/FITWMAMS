@@ -207,7 +207,7 @@ def test_preexisting_overlap_triggers_only_when_ego_deviates():
 def test_highd_causal_interaction_filter_blocks_unowned_npc_chain(monkeypatch):
     from types import SimpleNamespace
 
-    from hierarchical_world_model.comparison import conformal_pilot as pilot
+    from hierarchical_world_model.comparison import conformal_evaluation as pilot
 
     takeover = pilot.straight.takeover
     influence = torch.tensor([[[0, 1, 2, -1]]]).repeat(2, 1, 1)
@@ -275,7 +275,7 @@ def test_conflict_arrival_deterioration():
 def test_online_adapter_cannot_read_future_actions_or_realized_states(monkeypatch):
     from types import SimpleNamespace
 
-    from hierarchical_world_model.comparison import conformal_pilot as pilot
+    from hierarchical_world_model.comparison import conformal_evaluation as pilot
 
     class Observed:
         def __init__(self, values):
@@ -325,7 +325,7 @@ def test_online_adapter_cannot_read_future_actions_or_realized_states(monkeypatc
 def test_predict_targets_matches_full_slice_and_online_gate_avoids_static_bank(monkeypatch):
     from pathlib import Path
 
-    from hierarchical_world_model.comparison import conformal_pilot as pilot
+    from hierarchical_world_model.comparison import conformal_evaluation as pilot
 
     rng = np.random.default_rng(20260926)
     model = fc.Predictor().eval()

@@ -1,15 +1,23 @@
 """Fit freezeable NPC and empirical trajectory support from Train observations."""
 
 from concurrent.futures import ProcessPoolExecutor
+
 import numpy as np
 import pandas as pd
 from scipy.optimize import least_squares
 
-from hierarchical_world_model.rounD.world import FORECAST_FRAMES, forward, leader_for, merge_gap, tangent
+from hierarchical_world_model.rounD.world import (
+    FORECAST_FRAMES,
+    forward,
+    leader_for,
+    merge_gap,
+    tangent,
+)
 from normalizing_flow.rounD.conditions import observation, observed_frames, read_events
-from process_dataset.rounD.config import HISTORY, N, RESULTS, SEED, WORK
+from process_dataset.rounD.config import HISTORY, RESULTS, SEED, WORK, N
 from process_dataset.rounD.road import RoundaboutRoadGraph
 from process_dataset.shared.geometry import wrap
+
 
 def extract(recording, rows):
     graph = RoundaboutRoadGraph()

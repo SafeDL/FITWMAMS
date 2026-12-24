@@ -10,7 +10,13 @@ from importlib.metadata import version
 
 import yaml
 
-from ads.common.nuplan.prepare_data import DATA_PROTOCOL, MANIFEST, SPLITTER, WORKSPACE, session_id
+from ads.common.nuplan.prepare_data import (
+    DATA_PROTOCOL,
+    MANIFEST,
+    SPLITTER,
+    WORKSPACE,
+    session_id,
+)
 
 REPORT = DATA_PROTOCOL / "nuplan-v1.1/manifests/nuplan_train_verification.json"
 TABLES = {

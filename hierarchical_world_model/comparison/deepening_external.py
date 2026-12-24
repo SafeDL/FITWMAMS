@@ -1,4 +1,4 @@
-"""Stage M2-C training, Benchmark A (4x500), Benchmark B BC-NPC (5x1024), and Diffusion-NPC probe."""
+"""Pure data-driven external NPC training, Benchmark A (4x500), Benchmark B BC-NPC (5x1024), and Diffusion-NPC probe."""
 
 import math
 import time
@@ -16,7 +16,7 @@ from hierarchical_world_model.comparison import deepening_convergence as dc
 from hierarchical_world_model.comparison import deepening_final as fin
 from hierarchical_world_model.comparison import deepening_upgrades as upgrades
 from hierarchical_world_model.comparison import style_benchmark_b as bench
-from hierarchical_world_model.comparison import style_pilot as pilot
+from hierarchical_world_model.comparison import style_evaluation as pilot
 from hierarchical_world_model.comparison import style_train as st
 from hierarchical_world_model.src import deepening_external_npc as ext
 from hierarchical_world_model.src import style_autonomous as policy
@@ -420,7 +420,7 @@ def run_benchmark_a(workers=16):
             assert len(data) == 500
             frames.append(data)
             print(d, mode, "bench_a done ade4s=", round(data.ade_4s.mean(), 4), "col=", round(data.collision_rate.mean(), 4), "off=", round(data.offroad_rate.mean(), 4), flush=True)
-        # Merge with B4-Full (M2-Final) and Rule base for exact paired bootstrap CIs
+        # Merge with the converged handover world (B4-Full) and Rule base for exact paired bootstrap CIs
         b4 = pd.read_csv(upgrades.folder(d, "seam_smooth") / "benchmark_a_windows.csv")
         rule = b4[b4.variant == dc.RULE].copy()
         final_w = b4[b4.variant == upgrades.FULL].copy()
@@ -574,7 +574,7 @@ def consolidate():
                 )
             )
     table("benchmark_b_diffusion_probe", diff_rows)
-    print("M2-C CONSOLIDATION COMPLETE", flush=True)
+    print("External NPC consolidation complete", flush=True)
 
 
 if __name__ == "__main__":

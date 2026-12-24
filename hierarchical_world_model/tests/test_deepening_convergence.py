@@ -1,4 +1,4 @@
-"""M2-A split, checkpoint, objective and evidence contracts."""
+"""Convergence split, checkpoint, objective and evidence contracts."""
 
 import json
 import math

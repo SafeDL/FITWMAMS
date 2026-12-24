@@ -5,8 +5,8 @@ from hierarchical_world_model.src.core.dynamics import (
     DynamicsConfig,
     KinematicTrafficDynamics,
 )
-from hierarchical_world_model.src.paired_straight import integrate
 from hierarchical_world_model.src.paired_feasibility import Rule
+from hierarchical_world_model.src.paired_straight import integrate
 from hierarchical_world_model.src.paired_trajectory import evaluate
 
 

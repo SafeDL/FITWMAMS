@@ -13,7 +13,6 @@ from ads.common.lanelet_planner import native_observation
 from ads.common.observations import to_local
 from process_dataset.shared.geometry import read_lanelet2
 
-
 WIDTH = 128
 POINTS_PER_TOKEN = 8
 ROUTE_STEP = .5

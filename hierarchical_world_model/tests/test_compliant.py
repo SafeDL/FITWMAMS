@@ -448,14 +448,14 @@ def test_micro_kinematics_and_local_stats():
 def test_display_names_cover_every_world_without_bare_codes():
     import re
 
+    import pandas as pd
+
     from hierarchical_world_model.comparison import compliant_factual as factual
     from hierarchical_world_model.comparison.compliant_report import (
         DISPLAY_NAMES,
         DISPLAY_NAMES_ZH,
         annotate_names,
     )
-
-    import pandas as pd
 
     for mode in (*factual.MODES, *ARMS, "Nom"):
         assert mode in DISPLAY_NAMES and mode in DISPLAY_NAMES_ZH

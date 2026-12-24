@@ -1,4 +1,4 @@
-"""M2-A. Train-only predictor selection, deterministic style validation and frozen regression."""
+"""Train-only predictor selection, deterministic style validation and frozen regression."""
 
 import argparse
 import json
@@ -15,7 +15,7 @@ import pandas as pd
 import torch
 
 from hierarchical_world_model.comparison import conformal_train as ct
-from hierarchical_world_model.comparison import style_pilot as pilot
+from hierarchical_world_model.comparison import style_evaluation as pilot
 from hierarchical_world_model.comparison import style_train as st
 from hierarchical_world_model.src import frenet_conformal as fc
 from hierarchical_world_model.src import style_autonomous as policy
@@ -1055,7 +1055,7 @@ if __name__ == "__main__":
     parser.add_argument(
         "--refresh-predictors",
         action="store_true",
-        help="Refresh Predictor checkpoints and audits using the frozen M2-A splits",
+        help="Refresh Predictor checkpoints and audits using the frozen splits",
     )
     if parser.parse_args().refresh_predictors:
         refresh_predictors()

@@ -5,11 +5,11 @@ from functools import lru_cache
 from itertools import pairwise
 
 import numpy as np
-
-from hierarchical_world_model.src.highway import _highway_classes
 from highway_env.road.lane import AbstractLane
 from highway_env.road.road import RoadNetwork
 from highway_env.vehicle.kinematics import Vehicle
+
+from hierarchical_world_model.src.highway import _highway_classes
 from process_dataset.rounD.config import HISTORY, N
 from process_dataset.rounD.road import Route
 from process_dataset.shared.geometry import wrap

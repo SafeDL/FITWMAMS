@@ -1,4 +1,4 @@
-"""Causality, exact degeneration, and merge contracts for Stage M2-Final."""
+"""Causality, exact degeneration, and merge contracts for the converged handover world."""
 
 from unittest.mock import patch
 

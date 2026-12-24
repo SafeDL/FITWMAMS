@@ -28,7 +28,11 @@ from tools.artifact_paths import PROJECT_ROOT, resolve_artifact_path
 
 from .config import WorldModelConfig
 from .data import artifact_identity
-from .evaluation.frozen_assets import REFERENCE_ASSETS, WORLD_SELECTION, verify_frozen_assets
+from .evaluation.frozen_assets import (
+    REFERENCE_ASSETS,
+    WORLD_SELECTION,
+    verify_frozen_assets,
+)
 from .highway import HighwayEnvClosedLoopWorld
 from .qualification import reference_qualification
 from .randomness import WorldExogenousState

@@ -1,7 +1,11 @@
 """Exclude historical materials and the sealed test instances from new search."""
 
 from ads.flow_planner.rounD.independent_panel import PANEL
-from ads.flow_planner.rounD.independent_reservations import EXCLUSIONS, IDENTITY_FIELDS, build
+from ads.flow_planner.rounD.independent_reservations import (
+    EXCLUSIONS,
+    IDENTITY_FIELDS,
+    build,
+)
 from tools.artifact_paths import read_artifact_json
 
 

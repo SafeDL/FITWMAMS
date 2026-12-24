@@ -3,7 +3,7 @@
 import pandas as pd
 
 from hierarchical_world_model.comparison import style_benchmark_b as benchmark
-from hierarchical_world_model.comparison import style_pilot as pilot
+from hierarchical_world_model.comparison import style_evaluation as pilot
 from hierarchical_world_model.src import style_autonomous as policy
 
 OUT = pilot.TRANSFER_OUT

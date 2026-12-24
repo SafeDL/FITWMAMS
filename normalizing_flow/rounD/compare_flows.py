@@ -15,7 +15,14 @@ from scipy.stats import ks_2samp, wasserstein_distance
 from ads.common.instances import file_hash
 from ads.common.reporting import write_json
 from diffusion.rounD.reference import SAMPLES, curved_reference
-from normalizing_flow.rounD.conditions import CONTEXT_DIM, Scene, legal, observation, observed_frames, project
+from normalizing_flow.rounD.conditions import (
+    CONTEXT_DIM,
+    Scene,
+    legal,
+    observation,
+    observed_frames,
+    project,
+)
 from normalizing_flow.rounD.flow import FEATURES, TOTAL, ScenarioFlow
 from normalizing_flow.rounD.staged_flow import (
     BASELINES,
@@ -33,7 +40,10 @@ from process_dataset.rounD.config import EVT, HISTORY, RESULTS, SEED, K, N
 from process_dataset.rounD.road import road_graph
 from process_dataset.shared.geometry import wrap
 from process_dataset.shared.multi_topology_evt import envelope_score
-from process_dataset.shared.safety_envelope_risk import oriented_box_gap, oriented_pair_intrusion
+from process_dataset.shared.safety_envelope_risk import (
+    oriented_box_gap,
+    oriented_pair_intrusion,
+)
 from tools.dataset_paths import world_component
 
 FLOW_RESULTS = world_component(RESULTS, "normalizing_flow")

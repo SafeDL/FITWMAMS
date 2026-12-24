@@ -8,7 +8,6 @@ from torch.nn import functional as F
 
 from ads.vector_planner.inD import model
 
-
 ARCHITECTURE = "conditional_vector_planner"
 EXPERT_NAMES = ("brake", "pace", "road")
 EXPERT_CHANNELS = dict(brake=1, pace=1, road=3)

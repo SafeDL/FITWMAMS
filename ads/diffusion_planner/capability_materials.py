@@ -7,8 +7,6 @@ import time
 import numpy as np
 import torch
 
-from tools.artifact_paths import relocate_artifact_references, resolve_artifact_path
-
 from ads.common.instances import (
     GeneratedInstance,
     GeneratedSource,
@@ -17,12 +15,13 @@ from ads.common.instances import (
     array_hash,
     file_hash,
 )
+from ads.common.nuplan.features import rear_offset
+from ads.common.nuplan.teacher import demonstration
 from ads.common.randomness import named_stream
 from ads.common.reporting import write_json
 from ads.common.setup import REPO_ROOT, load_world
-from ads.common.nuplan.features import rear_offset
-from ads.common.nuplan.teacher import demonstration
 from hierarchical_world_model.src.qualification import execution_qualification
+from tools.artifact_paths import relocate_artifact_references, resolve_artifact_path
 
 
 def check_used_holdout(instance, used):

@@ -1,12 +1,11 @@
-"""Stage M2-Final. Merge B1 (H_hop=2), B2 (DualScale), B3 (Curvature+PET), and B4-Full (Ramp+Seam=0.25)."""
+"""Converged handover deepening. Merge B1 (H_hop=2), B2 (DualScale), B3 (Curvature+PET), and B4-Full (Ramp+Seam=0.25)."""
 
 import json
-from contextlib import contextmanager, nullcontext
 from concurrent.futures import ProcessPoolExecutor
+from contextlib import contextmanager, nullcontext
 from dataclasses import replace
 from functools import lru_cache
 from itertools import islice
-from pathlib import Path
 from time import perf_counter
 from unittest.mock import patch
 
@@ -14,17 +13,16 @@ import numpy as np
 import pandas as pd
 import torch
 
-from hierarchical_world_model.comparison import conformal_pilot as cp
+from hierarchical_world_model.comparison import conformal_evaluation as cp
 from hierarchical_world_model.comparison import conformal_train as ct
 from hierarchical_world_model.comparison import deepening_convergence as dc
 from hierarchical_world_model.comparison import deepening_upgrades as upgrades
 from hierarchical_world_model.comparison import style_benchmark_b as bench
-from hierarchical_world_model.comparison import style_pilot as pilot
+from hierarchical_world_model.comparison import style_evaluation as pilot
 from hierarchical_world_model.src import deepening_cascade as cascade
 from hierarchical_world_model.src import deepening_models as models
 from hierarchical_world_model.src import frenet_conformal as fc
 from hierarchical_world_model.src import style_autonomous as policy
-from hierarchical_world_model.src import style_encoder as style
 from process_dataset.shared.recording_split import SEED
 
 DOMAINS = dc.DOMAINS
@@ -109,7 +107,7 @@ def calibrate_curvature_b2():
         test_data = upgrades.pair_split(d, "test", partitions[d]["test"], upgrades.folder(d, "dual_scale"))
         for row in upgrades.coverage(d, "test", "M2-Final（B2+B3）", test_data, cal.q, True):
             rows.append(row)
-        # Append existing M2-A, B2, B3 Test overall/stratum rows for direct side-by-side table
+        # Append existing single-hop, B2, B3 Test overall/stratum rows for direct side-by-side table
         for src_df, keep_m in ((b3_cov, ("M2-A", "B3")), (b2_cov, ("B2",))):
             sub = src_df[(src_df.domain == d) & (src_df.split == "test") & (src_df.method.isin(keep_m))]
             for rec in sub.to_dict("records"):
@@ -247,7 +245,7 @@ def _high_dual_forecast(context, controller, n, active):
 
 @contextmanager
 def dual_gate(domain, cfg=None, limit=2, quantiles=None):
-    """Combined M2-Final gate: B1(H_hop=2) + B2(DualScale) + B3(Curvature+PET)."""
+    """Combined converged-handover gate: B1(H_hop=2) + B2(DualScale) + B3(Curvature+PET)."""
     cfg = final_config(domain) if cfg is None else cfg
     quantiles = final_quantiles(domain) if quantiles is None else quantiles
     if domain != "highD":
@@ -351,7 +349,7 @@ def dual_gate(domain, cfg=None, limit=2, quantiles=None):
 
 
 def extract_post_handover_features(trace):
-    """Extract compact post-handover NPC kinematic & interactive samples for M2-D Pillar 1."""
+    """Extract compact post-handover NPC kinematic & interactive samples for four-pillar Pillar 1."""
     states = trace["states"]  # (T, N, 6): x, y, heading, speed, accel, ...
     visible = trace["visible"]
     events = trace["handover"]
@@ -622,7 +620,7 @@ def run_factual(domain, workers=10):
 
 
 def verify_bench_a_parity():
-    """Confirm M2-Final forced-switch post-handover equals B4-Full on 10 windows per domain."""
+    """Confirm converged-handover forced-switch post-handover equals B4-Full on 10 windows per domain."""
     rows = []
     for d in DOMAINS:
         roster = pd.read_csv(ct.folder(d).parent / "style_takeover/forced_switch_roster_test.csv").iloc[:10]
@@ -650,7 +648,7 @@ def verify_bench_a_parity():
 
 
 def consolidate():
-    # 1. Spatial + factual comparison (Stage 8 / M2-A / M2-Final)
+    # 1. Spatial + factual comparison (Stage 8 / single-hop / converged handover)
     sf_rows = []
     b3_sf = pd.read_csv(upgrades.OUT / "curvature_spatial_factual.csv")
     for d in DOMAINS:
@@ -737,7 +735,7 @@ def consolidate():
         )
     table("spatial_factual", sf_rows)
 
-    # 2. Benchmark B + attribution (Stage 8 -> M2-A -> M2-Final)
+    # 2. Benchmark B + attribution (Stage 8 -> single-hop -> converged handover)
     b1_sum = pd.read_csv(upgrades.OUT / "cascade_summary.csv")
     bb_rows, attr_rows = [], []
     for group in WIDTH:
@@ -767,7 +765,7 @@ def consolidate():
             wallclock_ratio_vs_emp=float(old_v2["batch_share_s"].mean()) / emp_mean_s,
         )
         bb_rows.append(s8_row)
-        # M2-A H_hop=1
+        # single-hop H_hop=1
         m2a_r = b1_sum[(b1_sum.group == group) & (b1_sum.method == upgrades.HOP_LABELS["hop1"])].iloc[0]
         m2a_row = dict(
             domain=domain, group=group, planner=pl_lbl, method="M2-A（单跳全局校准）",
@@ -787,7 +785,7 @@ def consolidate():
             wallclock_ratio_vs_emp=float(m2a_r.wallclock_ratio_vs_emp),
         )
         bb_rows.append(m2a_row)
-        # M2-Final
+        # converged handover
         sub = bench.locked.mechanism_csv(folder(domain) / f"{group}_scenarios.csv.gz")
         assert len(sub) == 1024
         mean_s = float(sub["batch_share_s"].mean())
@@ -838,7 +836,7 @@ def consolidate():
         for lbl, pat in (("Emp", r"\bEmp\b"), ("Det", r"\bDet\b"), ("Nom", r"\bNom\b"), ("臂", r"臂")):
             if re.search(pat, text):
                 raise AssertionError(f"Forbidden term {lbl} in {path.name}")
-    print("M2-FINAL CONSOLIDATION COMPLETE", flush=True)
+    print("Converged handover consolidation complete", flush=True)
 
 
 if __name__ == "__main__":

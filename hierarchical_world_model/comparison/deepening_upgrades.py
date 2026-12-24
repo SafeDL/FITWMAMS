@@ -1,4 +1,4 @@
-"""Independent M2-B regressions against the frozen refreshed checkpoints."""
+"""Independent single-factor upgrade regressions against the frozen refreshed checkpoints."""
 
 import json
 import math
@@ -20,7 +20,7 @@ from hierarchical_world_model.comparison import compliant_spatial as spatial
 from hierarchical_world_model.comparison import conformal_train as ct
 from hierarchical_world_model.comparison import deepening_convergence as dc
 from hierarchical_world_model.comparison import style_benchmark_b as bench
-from hierarchical_world_model.comparison import style_pilot as pilot
+from hierarchical_world_model.comparison import style_evaluation as pilot
 from hierarchical_world_model.src import deepening_cascade as cascade
 from hierarchical_world_model.src import deepening_models as models
 from hierarchical_world_model.src import frenet_conformal as fc
@@ -157,7 +157,7 @@ def fit_styles():
 
 @lru_cache(None)
 def config(domain):
-    from hierarchical_world_model.comparison.conformal_pilot import Config
+    from hierarchical_world_model.comparison.conformal_evaluation import Config
     cfg = json.loads((ct.folder(domain)/"rule.json").read_text())["config"]
     assert (cfg["alpha_pct"],cfg["eta"]) == (5 if domain=="exiD" else 1,.35)
     dest = dc.folder(domain)

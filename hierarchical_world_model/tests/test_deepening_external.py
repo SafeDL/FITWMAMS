@@ -1,4 +1,4 @@
-"""Causality, zero-IDM, and bounded-action contracts for M2-C external NPC baselines."""
+"""Causality, zero-IDM, and bounded-action contracts for external NPC baselines."""
 
 import ast
 import inspect

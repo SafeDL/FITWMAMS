@@ -1,4 +1,4 @@
-"""Stage M2-D. International four-pillar indirect verification (WOSAC, NuPlan-R, SimNet/ProSim aligned).
+"""International four-pillar indirect verification (WOSAC, NuPlan-R, SimNet/ProSim aligned).
 
 Pillar 1: Distributional realism (5-dim marginal JSD + WOSAC-style composite negative log-likelihood)
           on Benchmark A 4 s continuations and Benchmark B post-handover autonomous sub-segments.
@@ -28,7 +28,7 @@ from hierarchical_world_model.comparison import deepening_external as ext_study
 from hierarchical_world_model.comparison import deepening_final as fin
 from hierarchical_world_model.comparison import deepening_upgrades as upgrades
 from hierarchical_world_model.comparison import style_benchmark_b as bench
-from hierarchical_world_model.comparison import style_pilot as pilot
+from hierarchical_world_model.comparison import style_evaluation as pilot
 from hierarchical_world_model.exid_ind import curved_world as curved
 from hierarchical_world_model.rounD import world as ring
 from hierarchical_world_model.src import deepening_cascade as cascade
@@ -191,7 +191,7 @@ def _capture_domain_bench_a_features(domain, workers=8, *, external_only=False):
 
 
 def _capture_rule_post_features(group):
-    """Capture Benchmark B post-handover features for 既有规则基座 (256-scenario deterministic sample)."""
+    """Capture Benchmark B post-handover features for the rule-based microscopic driver baseline (256-scenario deterministic sample)."""
     cases, roster, _ = upgrades.panel_inputs(group)
     domain = bench.mech.panel.GROUPS[group][0]
     limit_n = 256

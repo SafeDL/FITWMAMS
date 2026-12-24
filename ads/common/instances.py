@@ -11,8 +11,6 @@ from pathlib import Path
 
 import numpy as np
 
-from tools.artifact_paths import resolve_artifact_path
-
 from ads.common.world import WorldEvent
 from hierarchical_world_model.src.qualification import scenario_qualification
 from hierarchical_world_model.src.randomness import (
@@ -20,6 +18,7 @@ from hierarchical_world_model.src.randomness import (
     WorldExogenousState,
 )
 from hierarchical_world_model.src.scene_geometry import InvalidScene
+from tools.artifact_paths import resolve_artifact_path
 
 PURPOSES = {"development": 11, "search": 23, "repair": 37, "final_test": 101}
 SCHEMA = "ads_world_instance_v2"

@@ -7,6 +7,12 @@ from types import SimpleNamespace
 import numpy as np
 import torch
 
+from ads.common.nuplan.policy import (
+    NativePlannerPolicy,
+    collate,
+    prefixed_state,
+    strip_module,
+)
 from ads.diffusion_planner.features import speed_condition
 from ads.diffusion_planner.upstream.model.diffusion_planner import (
     Diffusion_Planner,
@@ -15,7 +21,6 @@ from ads.diffusion_planner.upstream.utils.normalizer import (
     ObservationNormalizer,
     StateNormalizer,
 )
-from ads.common.nuplan.policy import NativePlannerPolicy, collate, prefixed_state, strip_module
 
 
 class DiffusionPlannerPolicy(NativePlannerPolicy):

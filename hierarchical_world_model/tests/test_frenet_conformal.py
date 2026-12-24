@@ -4,7 +4,7 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 
-from hierarchical_world_model.comparison import conformal_pilot as pilot
+from hierarchical_world_model.comparison import conformal_evaluation as pilot
 from hierarchical_world_model.comparison import conformal_train as train
 from hierarchical_world_model.src import frenet_conformal as fc
 

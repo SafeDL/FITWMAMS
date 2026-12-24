@@ -94,7 +94,9 @@ class FlowPlannerCandidate:
     def native_sample(self, samples, contexts, *, track_grad=False):
         """Use the official inference steps with independent, explicit initial noise per case."""
         from flow_matching.solver.ode_solver import ODESolver
-        from flow_planner.model.flow_planner_model.flow_utils.velocity_model import VelocityModel
+        from flow_planner.model.flow_planner_model.flow_utils.velocity_model import (
+            VelocityModel,
+        )
         from flow_planner.model.model_utils.traj_tool import assemble_actions
 
         self.network.eval()

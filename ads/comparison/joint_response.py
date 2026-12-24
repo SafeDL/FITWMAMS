@@ -8,7 +8,8 @@ import numpy as np
 
 from ads.common.expert import TeacherEnvironment, execution_qualification
 from ads.common.vector_witnesses import rear_closing
-from ads.comparison import end_risk, lane_mechanism as lane
+from ads.comparison import end_risk
+from ads.comparison import lane_mechanism as lane
 from ads.comparison.highD import traffic_modes as high
 from ads.flow_planner.rounD import observed_witness as ring
 from ads.flow_planner.rounD import traffic_modes as traffic

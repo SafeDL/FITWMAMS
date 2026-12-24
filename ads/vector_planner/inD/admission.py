@@ -20,7 +20,11 @@ from ads.vector_planner.inD import data, model, train
 from ads.vector_planner.inD.world import observer, rollout
 from hierarchical_world_model.exid_ind.curved_world import CurvedWorld, tangent
 from process_dataset.shared.recording_split import SEED, sha256
-from tools.artifact_paths import PROJECT_ROOT, relocated_source_digest, resolve_artifact_path
+from tools.artifact_paths import (
+    PROJECT_ROOT,
+    relocated_source_digest,
+    resolve_artifact_path,
+)
 
 BATCH = 8
 

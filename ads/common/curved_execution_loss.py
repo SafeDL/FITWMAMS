@@ -3,9 +3,9 @@
 import torch
 from torch.nn import functional as F
 
-from ads.flow_planner.rounD.flow_lqr import fit as lqr_fit, interpolated
+from ads.flow_planner.rounD.flow_lqr import fit as lqr_fit
+from ads.flow_planner.rounD.flow_lqr import interpolated
 from ads.flow_planner.rounD.flow_lqr_objective import system, wrap
-
 
 DT = .04
 OPEN_LOOP_STEPS = 5

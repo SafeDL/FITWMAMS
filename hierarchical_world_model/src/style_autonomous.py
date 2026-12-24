@@ -10,8 +10,8 @@ import torch
 from numba import njit
 
 from hierarchical_world_model.exid_ind import curved_world as curved
-from hierarchical_world_model.rounD import world as ring
 from hierarchical_world_model.exid_ind.curved_support import discrete_forecast
+from hierarchical_world_model.rounD import world as ring
 
 from . import style_encoder as style
 from .scene_geometry import SceneGeometry

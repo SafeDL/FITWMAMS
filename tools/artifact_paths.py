@@ -100,14 +100,12 @@ def _normalize_protocol_pair(original, current, *, dataset=None, source_files=No
         if isinstance(o, dict) and isinstance(c, dict):
             out = {}
             for k, v in o.items():
-                if k in _SOURCE_HASH_KEYS and k in c and _is_hex64(v) and _is_hex64(c[k]):
-                    out[k] = c[k]
-                elif (
-                    source_files and k in source_files and k in c
-                    and _is_hex64(v) and _is_hex64(c[k])
-                ):
-                    out[k] = c[k]
-                elif isinstance(k, str) and k.endswith(".py") and k in c and _is_hex64(v) and _is_hex64(c[k]):
+                hashed_source = (
+                    k in _SOURCE_HASH_KEYS
+                    or bool(source_files and k in source_files)
+                    or (isinstance(k, str) and k.endswith(".py"))
+                )
+                if hashed_source and k in c and _is_hex64(v) and _is_hex64(c[k]):
                     out[k] = c[k]
                 elif k in c:
                     out[k] = align(v, c[k])
