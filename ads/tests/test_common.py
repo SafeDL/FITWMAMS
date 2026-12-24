@@ -11,7 +11,7 @@ import sqlite3
 import zipfile
 import zlib
 from copy import deepcopy
-from dataclasses import asdict, replace
+from dataclasses import replace
 from pathlib import Path
 from types import SimpleNamespace
 

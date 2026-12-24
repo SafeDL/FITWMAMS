@@ -1,23 +1,12 @@
 """Search accounting and failure-discovery engine tests."""
 
 
-import copy
-import itertools
 import json
-import math
-from dataclasses import asdict, replace
-from types import SimpleNamespace
 
 import numpy as np
 import pytest
-import torch
 from scipy.stats import multinomial
 
-from ads.common.evaluation import WorldEvaluator
-from ads.common.expert import Candidate, TeacherExecution
-from ads.common.instances import GeneratedSource, file_hash
-from ads.common.nuplan.teacher import demonstration
-from ads.common.reporting import write_json
 from ads.failure_search.paired_statistics import (
     binary_interval,
     binary_summary,
@@ -38,7 +27,6 @@ from ads.failure_search.trajectory_diversity import (
     distance,
     representation,
 )
-from ads.tests.conftest import AcceleratingPlan, ConstantPlan
 from hierarchical_world_model.src.randomness import (
     WORLD_RANDOM_BLOCKS,
     WorldExogenousState,

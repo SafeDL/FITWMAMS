@@ -1,16 +1,14 @@
 from dataclasses import replace
 from itertools import islice
 
-import numpy as np
-import pandas as pd
 import pytest
 import torch
 
 from ads.carl.exiD import handback as native
+from ads.carl.exiD import highway_search
 from ads.common import handback_lqr
 from ads.common.anchored_handback import (
     ONLINE_HANDBACK_CAP,
-    SUPERVISIONS,
     AnchoredStudy,
     online_handback_gate,
     starts_at,
@@ -18,8 +16,9 @@ from ads.common.anchored_handback import (
 from ads.common.counterfactual_world import extract_causal_signals, integrated_world
 from ads.common.handback import HORIZON, Intervention, Result
 from ads.comparison import closed_loop_discovery as discovery
-from ads.comparison import closed_loop_handback as pilot
+from ads.comparison import route_challenge
 from ads.comparison.physical_budget import Meter
+from ads.comparison.protocol import SEED
 
 FRAMES = tuple(range(0, HORIZON, 5))
 
@@ -122,62 +121,15 @@ def test_local_refinement_rechecks_without_safe_full_teacher():
     assert censored.reason("minimal_k_star") == "budget_censored"
 
 
-def test_tracks_keep_entire_support_and_intersection():
-    rows = []
-    for i, label in enumerate(SUPERVISIONS):
-        for j in range(i + 2):
-            for key in ("one", "two"):
-                rows.append(
-                    {
-                        "root_id": j,
-                        "instance_id": f"{j}_{key}",
-                        "supervision": label,
-                        "found": True,
-                        "mode_selection": "anchored",
-                        "Q_hb": True,
-                    }
-                )
-    rows.append(dict(rows[0], root_id=100, instance_id="not_verified", Q_hb=False))
-    rows.append(
-        dict(rows[0], root_id=101, instance_id="control", mode_selection="unanchored")
-    )
-    roster = pilot.select_tracks(pd.DataFrame(rows))
-    assert not roster.duplicated(["model", "root_id"]).any()
-    assert roster.model.nunique() == 9
-    for i, label in enumerate(SUPERVISIONS):
-        pool = roster[roster.model == "full_coverage_" + label]
-        assert set(pool.root_id) == set(range(i + 2))
-        shared = roster[roster.model == "common_support_" + label]
-        assert set(shared.root_id) == {0, 1}
-    normal = roster[roster.model == "full_coverage_minimal_k_star"]
-    seam = roster[roster.model == "full_coverage_minimal_k_star_seam"]
-    assert seam.instance_id.tolist() == normal.instance_id.tolist()
-
-
-def test_seam_term_keeps_post_return_draw(monkeypatch):
-    calls = []
-
-    def loss(net, pool, samples, assets):
-        calls.append(samples)
-        return 2.0
-
-    monkeypatch.setattr(pilot.training, "loss", loss)
-    pool = [({"actor": np.zeros((9, 2))}, 4), ({"actor": np.zeros((6, 2))}, 1)]
-    samples = [(0, 2, 7), (1, 0, 4)]
-    value = pilot.correction_loss(None, pool, samples, None, seam=True)
-    assert value == 2.0 + 2.0 * pilot.SEAM_WEIGHT
-    assert calls == [samples, [(0, 4, -1), (1, 1, -1)]]
-
-
 def test_real_exid_bitwise_replay_with_physical_meter():
-    search = pilot.search
+    search = highway_search
     threads = torch.get_num_threads()
     try:
         torch.set_num_threads(1)
         obs = search.Observations("exiD", search.WORLD)
         assets = search.world_assets(obs)
         student = search.CaRLLanelet("cpu", checkpoint=search.frozen_weights())
-        item = next(islice(pilot.route_challenge.entries("exiD"), 1, 2))
+        item = next(islice(route_challenge.entries("exiD"), 1, 2))
         meter = Meter(3 * HORIZON)
         with integrated_world("exiD"), meter.monitor(native.CurvedWorld):
             meter.stage = "ads"
@@ -206,59 +158,6 @@ def test_real_exid_bitwise_replay_with_physical_meter():
         torch.set_num_threads(threads)
 
 
-def test_pilot_breakdown_counts_only_valid_pairs_and_uncensored_diagnostics():
-    model = "full_coverage_minimal_k_star"
-    rows = []
-    for name in ("Base", "full_coverage_fixed_k1", model):
-        for i in range(4):
-            collision = i in (0, 1) and name != model
-            offroad = i == 2 and name == model
-            rows.append(
-                {
-                    "model": name,
-                    "instance_id": i,
-                    "diagnostic_steps": 100 if name == "Base" else 0,
-                    "diagnostic_count": 2 if name == "Base" and i < 2 else 0,
-                    "diagnostic_censored": i == 1,
-                    "world_valid_prefix": i != 1 or name != model,
-                    "physical_steps": 149,
-                    "progress_m": 35 if name == model else 31,
-                    "violation": collision or offroad,
-                    "collision": collision,
-                    "offroad": offroad,
-                }
-            )
-    roster = pd.DataFrame([{"model": model, "root_id": "training"}])
-    row = pilot.summarize(pd.DataFrame(rows), roster).set_index("model").loc[model]
-    assert row.background_invalid == 1 and row.valid_pairs == 3
-    assert (
-        row.multistep_interaction_collisions
-        == row.multistep_safe_while_single_collides
-        == 1
-    )
-    assert row.common_safe == 1 and row.progress_delta_m == 4
-    assert row.collision_net == -1 and row.offroad_net == 1 and row.violation_net == 0
-
-
-def test_anchor_yield_is_per_unique_seed_and_cost_includes_unsolved_cases():
-    choices = pd.DataFrame(
-        {
-            "mode_selection": ["anchored"] * 3,
-            "supervision": ["minimal_k_star"] * 3,
-            "physical_steps": [2500, 2500, 5000],
-            "root_id": ["same", "same", "other"],
-            "found": [True, True, False],
-            "failure_reason": ["qualified", "qualified", "post_handback_relapse"],
-            "collision": [True, True, False],
-            "offroad": [False, False, True],
-        }
-    )
-    result = pilot.ablation(choices).set_index("failure")
-    assert result.loc["all", "physical_steps"] == 10000
-    assert result.loc["all", "roots_per_10000_steps"] == 1
-    assert result.loc["offroad", "post_handback_relapse"] == 1
-
-
 @pytest.mark.parametrize("collision_frame", [None, 48])
 def test_ring_replay_stops_on_collision_or_final_physical_step(
     monkeypatch, collision_frame
@@ -274,7 +173,7 @@ def test_ring_replay_stops_on_collision_or_final_physical_step(
 
     meta = {
         "policy_mode": "development",
-        "policy_seed": pilot.SEED,
+        "policy_seed": SEED,
         "policy_random_id": "ring",
     }
     monkeypatch.setattr(handback_lqr.Experiment, "world", lambda self: World())

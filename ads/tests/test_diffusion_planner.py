@@ -17,11 +17,9 @@ from ads.common.instances import UsageLedger, file_hash
 from ads.common.nuplan.assets import official_path
 from ads.common.nuplan.losses import OBJECTIVES, targets
 from ads.common.nuplan.teacher import demonstration
-from ads.common.randomness import PolicyRandomContext
 from ads.common.reporting import write_json
 from ads.common.sampling import BalancedSampler
 from ads.common.setup import load_policy
-from ads.common.world import FrozenWorldFactory
 from ads.diffusion_planner import prepare_data
 from ads.diffusion_planner.features import speed_condition
 from ads.diffusion_planner.repair import (
@@ -607,7 +605,6 @@ def test_world_history_window_preserves_full_policy_history(instance):
 
     from conftest import SmallWorld
 
-    from ads.common.environment import PolicyEnvironment
 
     class HistoryWorld(SmallWorld):
         cfg = SimpleNamespace(history_frames=25)
@@ -999,7 +996,6 @@ def test_tracker_loss_matches_its_own_rear_axle_labels_on_a_turn():
 
 
 def test_successful_keep_supplies_the_tracker_offset_from_the_instance(tmp_path, instance):
-    from ads.common.instances import file_hash
     from ads.common.nuplan.features import rear_offset
     from ads.diffusion_planner.capability_materials import KeepSamples
 

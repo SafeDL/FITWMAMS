@@ -29,8 +29,6 @@ from hierarchical_world_model.exid_ind.curved_world import (
     track_reference,
 )
 from normalizing_flow.exid_ind.curved_conditions import (
-    LOG_REPLAY_EVIDENCE,
-    LOG_REPLAY_MOVING_CENTER_LIMIT,
     Observations,
     domain_run,
 )

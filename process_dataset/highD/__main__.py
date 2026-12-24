@@ -23,13 +23,9 @@ from process_dataset.highD.evt_pipeline import (
     fit_evt,
     load_evt_context,
 )
-from process_dataset.highD.natural_segments import validate_lateral_integrity
 from process_dataset.highD.preprocessing_pipeline import (
     build_natural_segments_dataset,
-    natural_output_paths,
 )
-from process_dataset.shared.io_utils import load_config
-from tools.figure_paths import research_figure_directory
 
 DEFAULT_CONFIG_PATH = Path(__file__).resolve().with_name("config.yaml")
 

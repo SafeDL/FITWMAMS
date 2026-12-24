@@ -1,5 +1,4 @@
 import numpy as np
-import pandas as pd
 import pytest
 
 from ads.failure_search.risk_quota import capacity, risk_pools, select

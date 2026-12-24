@@ -1,6 +1,7 @@
 """Verify native handbacks on every valid failure from the separate supply stream."""
 
 import argparse
+import json
 from multiprocessing import get_context
 from pathlib import Path
 
@@ -10,7 +11,6 @@ import torch
 
 from ads.carl.exiD import handback as carl
 from ads.common import handback, handback_lqr
-from ads.comparison import matching_report as report
 from ads.comparison import matching_search as study
 from ads.comparison.highD import handback as straight
 from ads.comparison.protocol import ADS, SEED, TABLES, freeze, seed, sha256
@@ -36,6 +36,47 @@ COLUMNS = (
 )
 
 
+def _read_supply(job):
+    limit = study.trial.LIMIT
+    sig = "outcome_sha256"
+    path = study.path(*job)
+    receipt = json.loads((path / "receipt.json").read_text())
+    assert all(sha256(path / f) == value for f, value in receipt.items())
+    protocol = json.loads((path / "protocol.json").read_text())
+    assert json.loads((path / "isolation.json").read_text())["design"] == sha256(
+        study.DESIGN
+    )
+    data = pd.read_csv(
+        path / "attempts.csv.gz", low_memory=False, dtype=study.IDENTITY_TYPES
+    )
+    events = pd.read_csv(path / "events.csv.gz")
+    paid = ["background_steps", "ads_steps", "witness_steps"]
+    assert len(data) > 0 and np.array_equal(data.attempt, np.arange(len(data)))
+    assert data.physical_steps.sum() == events.paid.sum() == protocol["limit"] == limit
+    assert data[paid].sum(axis=1).eq(data.physical_steps).all()
+    assert (
+        events.start.eq(events.end.shift(fill_value=0)).all()
+        and events.paid.eq(events.end - events.start).all()
+    )
+    by_run = events.groupby(["attempt", "phase"]).paid.sum().unstack(fill_value=0)
+    by_run = by_run.reindex(
+        index=data.attempt, columns=["background", "ads", "witness"], fill_value=0
+    )
+    assert np.array_equal(data[paid], by_run)
+    assert not (data.Q & ~data.F).any()
+    assert data.loc[data.admitted, "instance_id"].is_unique
+    assert data.loc[data.F, sig].notna().all() and data.f_at.notna().equals(data.F)
+    assert data.q_at.notna().equals(data.Q)
+    assert data.loc[data.F, "f_at"].eq((data.before + data.ads_steps)[data.F]).all()
+    assert data.loc[data.Q, "q_at"].eq(data.loc[data.Q, "after"]).all()
+    for label in ("f_at", "q_at"):
+        assert data[label].dropna().le(limit).all()
+    eligible = data[data.eligible]
+    assert eligible.violation.eq(eligible.collision | eligible.offroad).all()
+    assert eligible.F.eq(eligible.violation & eligible.world_valid_prefix).all()
+    return protocol, data
+
+
 def folder(group):
     return ADS.joinpath(*study.GROUPS[group], "handback", "supply")
 
@@ -57,7 +98,7 @@ def register(group):
         _, _, index, arm = job
         path = study.path(*job)
         files.append(path / "receipt.json")
-        spec, ledger = report.read(job)
+        spec, ledger = _read_supply(job)
         assert spec["stage"] == "matching/supply" and not spec["shield"]
         cases = ledger.loc[ledger.F, list(COLUMNS)].copy()
         cases["run"] = index
