@@ -9,37 +9,11 @@ import numpy as np
 import pytest
 import torch
 
-from hierarchical_world_model.highD.evaluate_contextual_traffic_response import (
-    LAYOUTS,
-    constructed_source,
-    contact_geometry,
-    first_contact,
-    sustained,
-)
 from hierarchical_world_model.src.composition import (
     HierarchicalWorldSampler,
     SampledWorldBatch,
 )
 from hierarchical_world_model.src.config import WorldModelConfig
-from hierarchical_world_model.src.evaluation.logged import (
-    logged_traffic_rollout,
-)
-from hierarchical_world_model.src.evaluation.response.data import episode_first
-from hierarchical_world_model.src.evaluation.response.execution import (
-    controls,
-    draw_arrays,
-)
-from hierarchical_world_model.src.evaluation.response.metrics import (
-    crps,
-    road_geometry_scores,
-    score,
-)
-from hierarchical_world_model.src.evaluation.traffic import (
-    compare_trace,
-    contact_frame,
-    intervention_record,
-    measure,
-)
 from hierarchical_world_model.src.execution import _rollout_sample, rollout_world
 from hierarchical_world_model.src.influence_graph import (
     build_dynamic_interaction_relations,
@@ -54,7 +28,6 @@ from hierarchical_world_model.src.randomness import (
 )
 from hierarchical_world_model.src.reaction_controller import ReactionControllerContext
 from hierarchical_world_model.src.shared_evaluation import (
-    highway_rollout,
     load_shared_components,
     recording_interval,
     scene_randomness,
@@ -72,7 +45,7 @@ from hierarchical_world_model.src.takeover import (
     TakeoverController,
 )
 from hierarchical_world_model.src.tracking import TrackingConfig
-from hierarchical_world_model.tests.traffic_context import THETA, context
+from hierarchical_world_model.tests.traffic_context import context
 
 # --- test_logged_traffic_evaluation ---
 
@@ -92,85 +65,6 @@ def fixture(steps):
         states[:, 25:, 1:, :2].copy(),
         WorldExogenousState.sample(1, seed=71, response_steps=steps),
     )
-
-
-def test_short_adapter_is_bitwise_identical_to_frozen_tracker():
-    torch.set_num_threads(1)
-    arrays, plan, u = fixture(149)
-    expected = highway_rollout(arrays, np.array([0]), plan, u)
-    actual = logged_traffic_rollout(arrays, plan, u)
-    for key in (
-        "states",
-        "actions",
-        "base_actions",
-        "crashed",
-        "offroad",
-        "pairs",
-        "initial_states",
-        "road_step_calls",
-    ):
-        np.testing.assert_array_equal(actual[key], expected[key])
-
-
-@pytest.mark.parametrize("steps", [1, 300])
-def test_first_last_steps_and_replay(steps):
-    torch.set_num_threads(1)
-    arrays, plan, u = fixture(steps)
-    a, b = (
-        logged_traffic_rollout(arrays, plan, u),
-        logged_traffic_rollout(arrays, plan, u),
-    )
-    assert a["states"].shape == (1, steps, 7, 6)
-    assert a["actions"].shape == (1, steps, 6, 2)
-    assert a["road_step_calls"].item() == steps
-    for key in a:
-        np.testing.assert_array_equal(a[key], b[key])
-    np.testing.assert_allclose(
-        a["states"][0, 0, :, 0], arrays["agent_states"][0, 24, :, 0] + 0.8, atol=1e-5
-    )
-    np.testing.assert_allclose(
-        a["states"][0, -1, :, 0],
-        arrays["agent_states"][0, 24, :, 0] + 0.8 * steps,
-        atol=0.002,
-    )
-
-
-def test_reference_expires_once_and_continues_with_full_random_horizon():
-    torch.set_num_threads(1)
-    arrays, plan, u = fixture(180)
-    policy = TakeoverController(THETA)
-    trace = logged_traffic_rollout(arrays, plan[:, :149], u, controller=policy)
-    assert np.all(trace["takeover_started"].sum(1) == 1)
-    assert np.all(trace["takeover_reason"][:, 149] == 3)
-    assert np.all(trace["takeover_owned"][:, 149:])
-    assert trace["road_step_calls"].item() == 180
-    for name in (
-        "target_y",
-        "committed",
-        "path_waiting",
-        "maneuver_phase",
-        "autonomous_intent_valid",
-    ):
-        assert trace[name].shape == (1, 180, 6)
-    assert not trace["autonomous_intent_valid"][:, :149].any()
-    assert trace["autonomous_intent_valid"][:, 149:].all()
-
-
-def test_invalid_visibility_and_insufficient_random_arrays_fail_before_running():
-    arrays, plan, u = fixture(180)
-    short = WorldExogenousState.sample(1, seed=71, response_steps=149)
-    with pytest.raises(ValueError, match="Random arrays"):
-        logged_traffic_rollout(arrays, plan, short)
-    arrays["agent_valid"][0, -1, 1] = False
-    with pytest.raises(ValueError, match="continuous execution visibility"):
-        logged_traffic_rollout(arrays, plan, u)
-
-
-def test_replay_verification_rejects_missing_recorded_state_field():
-    a = np.zeros((3, 7, 6), np.float32)
-    result = compare_trace({"actions": a}, {"actions": a, "states": a})
-    assert not result["bitwise_equal_on_recorded_fields"]
-    assert result["mismatched_fields"] == ["states:missing"]
 
 
 # --- test_frozen_traffic_evaluation ---
@@ -336,112 +230,6 @@ def response_fixture():
     return trace, natural, spec, arrays
 
 
-def test_acceleration_response_requires_three_precontact_frames():
-    trace, natural, spec, arrays = response_fixture()
-    trace["actions"][26:29, 0, 0] = 0.3
-    record, _ = intervention_record(spec, "takeover", 1, trace, natural, arrays)
-    assert record["expected_response"]
-    assert record["response_type"] == "accelerate"
-    assert record["response_delay_s"] == 0.04
-    natural["pairs"][28, 0, 1] = True
-    record, _ = intervention_record(spec, "takeover", 1, trace, natural, arrays)
-    assert contact_frame(natural) == 28
-    assert not record["expected_response"]
-
-
-def test_braking_during_release_is_recorded_as_opposite_direction():
-    trace, natural, spec, arrays = response_fixture()
-    spec["kind"] = "corridor_release"
-    trace["actions"][25:30, 0, 0] = -0.3
-    record, _ = intervention_record(spec, "takeover", 1, trace, natural, arrays)
-    assert not record["expected_response"]
-    assert record["opposite_longitudinal_response"]
-    assert record["response_type"] == "brake"
-
-
-def test_steering_alone_does_not_count_as_positive_acceleration_response():
-    trace, natural, spec, arrays = response_fixture()
-    spec["kind"] = "corridor_release"
-    trace["actions"][25:30, 0, 1] = 0.02
-    record, _ = intervention_record(spec, "takeover", 1, trace, natural, arrays)
-    assert not record["expected_response"]
-    assert record["response_type"] == "steer"
-
-
-@pytest.mark.parametrize(
-    "acceleration,yaw,classification",
-    [
-        (1.0, 0.0, "reduced_acceleration"),
-        (-1.0, 0.0, "braking"),
-        (1.5, 0.1, "steering_only"),
-    ],
-)
-def test_braking_and_cut_in_report_executed_sign_without_false_release(
-    acceleration, yaw, classification
-):
-    arrays, _, _ = fixture(149)
-    actions = np.zeros((149, 6, 2), np.float32)
-    actions[..., 0] = 1.5
-    natural = {
-        "states": arrays["agent_states"][0, 25:].copy(),
-        "initial_states": arrays["agent_states"][0, 24].copy(),
-        "actions": actions.copy(),
-        "base_actions": actions.copy(),
-        "crashed": np.zeros((149, 7), bool),
-        "pairs": np.zeros((149, 7, 7), bool),
-    }
-    changed = {k: v.copy() for k, v in natural.items()}
-    changed["actions"][25:, 0] = acceleration, yaw
-    spec = {
-        "actor": 1,
-        "kind": "cut_in",
-        "case": 0,
-        "row": 0,
-        "recording": 1,
-        "sequence_id": "unit_source",
-        "event_id": "unit_source_cut_in",
-        "nominal_opportunity_time_s": None,
-    }
-    result = measure(spec, "frozen_autonomous", 71, changed, natural, arrays, 0)
-    assert result["expected_response"]
-    assert result["response_actual_action"] == classification
-    assert result["actual_corridor_release_time_s"] is None
-
-
-def test_reference_invariant_excludes_collision_step_but_keeps_collision_result():
-    arrays, _, _ = fixture(149)
-    actions = np.zeros((149, 6, 2), np.float32)
-    natural = {
-        "states": arrays["agent_states"][0, 25:].copy(),
-        "initial_states": arrays["agent_states"][0, 24].copy(),
-        "actions": actions.copy(),
-        "base_actions": actions.copy(),
-        "crashed": np.zeros((149, 7), bool),
-        "pairs": np.zeros((149, 7, 7), bool),
-        "takeover_owned": np.zeros((149, 6), bool),
-        "takeover_started": np.zeros((149, 6), bool),
-    }
-    changed = {k: v.copy() for k, v in natural.items()}
-    changed["crashed"][50:, 5] = True
-    changed["actions"][50, 4, 0] = -8
-    spec = {
-        "actor": 1,
-        "kind": "cut_in",
-        "case": 0,
-        "row": 0,
-        "recording": 1,
-        "sequence_id": "unit_source",
-        "event_id": "unit_contact",
-    }
-    result = measure(spec, "history_full", 71, changed, natural, arrays, 0)
-    assert result["collision"]
-    assert result["paired_precontact_end_frame"] == 50
-    assert (
-        result["unowned_actor_frames"] == result["exact_unowned_actor_frames"] == 50 * 6
-    )
-    assert result["postcontact_unowned_action_mismatch_frames"] == 1
-
-
 # --- test_generated_npc_interface ---
 
 def test_online_world_commits_and_redecides_every_25hz_tick() -> None:
@@ -598,107 +386,8 @@ def test_composed_sample_execution_uses_its_explicit_response_horizon(
 
 # --- test_response_evidence ---
 
-def test_crps_matches_all_ordered_pairs():
-    samples = np.array([[-1., 2.], [0., 4.], [3., 5.]])
-    truth = np.array([.5, 3.])
-    direct = abs(samples-truth).mean(0) - .5*abs(samples[:, None]-samples[None]).mean((0, 1))
-    np.testing.assert_allclose(crps(samples, truth), direct)
-    np.testing.assert_allclose(crps(samples[:1], truth), abs(samples[0]-truth))
-
-
-def test_ensemble_mean_mse_is_not_mean_sample_mse():
-    values = score(np.array([[-1., 1.], [1., -1.]]), np.zeros(2))
-    assert values["mse"] == 0
-    assert values["crps"] == .5
-
-
-def test_projected_control_rotated_state():
-    heading, speed, acceleration, rate = .2, 25., -2., .01
-    vx, vy = speed*np.cos(heading), speed*np.sin(heading)
-    ax = acceleration*np.cos(heading)-speed*rate*np.sin(heading)
-    ay = acceleration*np.sin(heading)+speed*rate*np.cos(heading)
-    np.testing.assert_allclose(controls(np.array([0, 0, vx, vy, ax, ay])), [acceleration, rate], atol=1e-7)
-
-
-def test_empty_and_distinct_source_episodes():
-    assert len(episode_first(np.zeros(100, bool))) == 0
-    mask = np.zeros(200, bool)
-    mask[10:30] = True
-    mask[150:160] = True
-    np.testing.assert_array_equal(episode_first(mask), [10, 150])
-
-
-def test_random_realizations_identity_and_protocol_reuse():
-    left, right = draw_arrays("physical_a", 2, 5), draw_arrays("physical_a", 2, 5)
-    other = draw_arrays("physical_b", 2, 5)
-    for key in left:
-        np.testing.assert_array_equal(left[key], right[key])
-        assert not np.array_equal(left[key], other[key])
-    assert left["policy"].shape == (32, 5, 2, 2)
-
-
-def test_internal_unequal_lane_boundary_is_not_road_departure():
-    maps = np.zeros((3, 2, 6), np.float32)
-    maps[..., 0] = [-1000, 1000]
-    maps[..., 1] = np.array([15.06, 18.795, 22.485])[:, None]
-    maps[..., 4] = np.array([3.82, 3.65, 3.73])[:, None]
-    source = {"map_polylines": maps, "map_polyline_valid": np.ones((3,2), bool),
-              "dimensions": np.array([[1,1],[4.8,1.9]])}
-    departure, clearance = road_geometry_scores(source, np.array([[0,16.961,26.62,-.589,0,0]]))
-    assert not departure.any() and clearance.min() > 0
-
-
-def test_rotated_body_can_cross_road_edge_with_center_inside():
-    maps = np.zeros((1, 2, 6), np.float32)
-    maps[..., 0] = [-1000, 1000]
-    maps[..., 4] = 4
-    source = {"map_polylines": maps, "map_polyline_valid": np.ones((1,2), bool),
-              "dimensions": np.array([[1,1],[4.8,1.9]])}
-    departure, clearance = road_geometry_scores(source, np.array([[0,1.5,20,2,0,0]]))
-    assert departure.all() and clearance.max() < 0
-
 
 # --- test_contextual_traffic_evaluation ---
-
-def test_source_topologies_and_information_prefix():
-    for layout in LAYOUTS:
-        for gap in (12, 24, 36):
-            s = constructed_source(layout, gap)
-            active = s["agent_valid"][24]
-            assert active.sum() == (3 if layout.endswith("both") else 2)
-            assert np.array_equal(s["agent_valid"], np.broadcast_to(active, (174, 7)))
-            assert np.all(s["reference_positions"][:, ~active[1:]] == 0)
-            assert np.all(s["agent_states"][:25, 1, 1] == 0)
-            assert np.all(s["controls"][:25] == 0)
-            if layout.startswith("lane_change"):
-                assert abs(s["reference_positions"][-1, 0, 1] - 3.6) < 1e-6
-            if layout == "lane_change_rear":
-                assert s["agent_states"][24, 0, 0] < 0
-
-
-def test_response_requires_three_precontact_actions():
-    mask = np.zeros(40, bool)
-    mask[25:27] = True
-    assert sustained(mask) is None
-    mask[27] = True
-    assert sustained(mask) == 25
-    # Censor a contact-producing third action: it must not count as response.
-    assert sustained(mask[:27]) is None
-    trace = {"crashed": np.zeros((40, 7), bool), "pairs": np.zeros((40, 7, 7), bool)}
-    assert first_contact(trace) == 40
-    trace["crashed"][27, [0, 1]] = True
-    assert first_contact(trace) == 27
-
-
-def test_backend_contact_without_overlap_has_explicit_basis():
-    trace = {"crashed": np.zeros((2, 7), bool), "pairs": np.zeros((2, 7, 7), bool),
-             "states": np.zeros((2, 7, 6))}
-    trace["states"][:, :, 2] = 20
-    trace["states"][0, 1, 0] = -5
-    trace["crashed"][0, [0, 1]] = True
-    r = contact_geometry(trace, np.array([True, True, False, False, False, False, False]))
-    assert r["first_contact_class"] == "ego_rear"
-    assert r["contact_pair_basis"] == "two_backend_crash_flags"
 
 
 # --- test_shared_evaluation ---

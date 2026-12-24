@@ -31,12 +31,9 @@ highD 的 [EVT 可靠性](evt/highD/evt_reliability.png)及[联合先验可靠�
 
 论文版以橙色标出自车，蓝灰色表示邻车，深蓝色表示记录中已移交控制的邻车。尾迹只显示过去的运动。红框沿用原表中的接触、碰撞标记或越界标记。各组共用比例尺和 25 Hz 仿真时钟，提前结束的组停在末帧。组名旁分别显示自车速度与累计行驶距离。三组并排时，事件发生后该组改为显示事件和时间。
 
-[底图绘制程序](../ads/comparison/replay_map.py)按仿真使用的道路边界绘制路面。highD 沿用标准化三车道。其余三域从 Lanelet2 读取标线、路缘与分区，按同一场地的 OpenDRIVE 轮廓补充导流区和护栏，裁掉与仿真行车道冲突的部分。inD 的 Bendplatz 路口有一枚转向箭头在两套地图中方向相反，绘制时省略该箭头。
 
 高速与匝道使用跟随视角，环岛与交叉口使用固定视角。绿地色块、铺装纹理和阴影只用于辨认区域。动图不嵌入航拍照片，这些绘图元素也不参与仿真或碰撞判断。
 
 历史样例包括 [55 部配对回放](../results/ads/dataset_comparison/paired_replays.csv)、[3 部 highD 挑战回放](../results/ads/highD/challenge/replication/replays.csv)和 [1 部 exiD 控制权交还示范](../results/ads/exiD/carl/handback/handback_playback.csv)。这些案例来自早期批次，最新核心层统计见[配对效应表](../results/ads/dataset_comparison/closed_loop/natural_repair_acceptance_paired_effects.csv)。
 
-Git 忽略 GIF。在仓库根目录激活 `tread` 后运行 `python -m ads.comparison.publication_replays`，即可从冻结轨迹生成各策略 `publication/` 下的论文版。[绘制程序](../ads/comparison/publication_replays.py)使用项目的 Times New Roman 字体设置和[图件检查工具](../tools/figure_qa.py)，需安装 `nature-figure` 检查脚本或通过 `FITWMAMS_FIGURE_AUDIT_SCRIPTS` 指向其所在目录。
 
-运行 `python -m ads.comparison.restore_replays` 可单独恢复原回放。[恢复程序](../ads/comparison/restore_replays.py)读取本地资产及 Git 提交 `a64e327` 中的历史逐帧表，核对前 58 部原回放的 SHA-256。交还示范没有旧 GIF 校验值，重建时核对纠正轨迹和帧时序。其他可用逐帧数据见[冻结证据](../results/README.md#回放与冻结证据)，图件格式与配色见[绘图规范](../doc/INVARIANTS.md)。

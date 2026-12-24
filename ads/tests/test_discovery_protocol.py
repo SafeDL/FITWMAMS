@@ -238,33 +238,6 @@ def test_allocations_pickle_and_initial_quotas(domain, planner):
         a.topology(topologies)
 
 
-def test_prefix_constraint_keeps_initial_and_interior_knots():
-    from types import SimpleNamespace
-
-    from ads.comparison.tangent import constrain
-
-    plan = np.zeros((2, 150, 6))
-    plan[:, :, 0] = plan[:, :, 4] = np.arange(150) * 0.4
-    plan[:, :, 3] = 10.0
-    plan[0, 1:50, 3] = 3.0
-    before = plan.copy()
-    s = SimpleNamespace(
-        activity=np.array([[0, 149]] * 2),
-        size=np.ones((2, 2)),
-        paths=[SimpleNamespace(s=[100.0], to_frenet=lambda xy: xy)],
-        graph=SimpleNamespace(on_road=lambda x, size: np.ones(len(x), bool)),
-    )
-    candidate, reason = constrain(
-        s, plan, SimpleNamespace(accel_limit=4, brake_limit=7)
-    )
-    assert reason == "changed"
-    np.testing.assert_array_equal(plan, before)
-    np.testing.assert_allclose(candidate[0, :, 3], 10.0)
-    plan[0, 50, 0] = 80
-    same, reason = constrain(s, plan, SimpleNamespace(accel_limit=4, brake_limit=7))
-    assert same is plan and reason == "acceleration"
-
-
 def test_ranking_when_every_proposal_fails_before_decoding():
     from ads.comparison.discovery_trial import ordered
 

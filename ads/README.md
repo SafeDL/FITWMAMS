@@ -42,6 +42,4 @@ python -m ads.comparison.natural_repair_eval acceptance --summarize-only
 python -m ads.comparison.natural_repair_eval cross_world --summarize-only
 ```
 
-[早期配对复核程序](comparison/frozen_safety.py)依赖[历史输入清单](../results/ads/dataset_comparison/method_freeze.json)。当前缺少部分搜索记录与实测历史回执，仅可查阅[已发布配对表](../results/ads/dataset_comparison/paired_safety.csv)。
-
 依赖安装见 [requirements.txt](requirements.txt)，另需 `pip install --no-deps -e external_resources/upstream_code/nuplan-devkit`。Diffusion Planner 从权重配置读取标准化参数，[加载和导出](common/nuplan/export.py)保留官方模型接口。CaRL 上游协议见 [LICENSE](carl/upstream/LICENSE)。[四域策略结果](../results/ads/dataset_comparison/application.csv)

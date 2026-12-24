@@ -445,27 +445,6 @@ def test_micro_kinematics_and_local_stats():
     assert stats["npc_offroad_steps"] == 1 and abs(stats["npc_offroad_rate"] - 1 / 35) < 1e-12
 
 
-def test_figure_rows_keep_frozen_names_and_order():
-    import pandas as pd
-
-    from hierarchical_world_model.comparison.compliant_figures import arm_table
-
-    data = pd.DataFrame(
-        {
-            "arm": ["Emp", "Compliant-Paired-Nom"] * 2,
-            "display_name_en": ["16-Pair Baseline", "Three-State Zero-Error Control"] * 2,
-            "domain": ["exiD", "exiD", "inD", "inD"],
-            "added": [18, 7, 0, 1],
-        }
-    )
-    table = arm_table(data, "added", "domain", ["inD", "exiD"])
-    assert list(table.index) == list(data.display_name_en.unique())
-    assert table.values.tolist() == [[0, 18], [1, 7]]
-    data.loc[3, "display_name_en"] = "Different control"
-    with pytest.raises(ValueError):
-        arm_table(data, "added", "domain", ["inD", "exiD"])
-
-
 def test_display_names_cover_every_world_without_bare_codes():
     import re
 

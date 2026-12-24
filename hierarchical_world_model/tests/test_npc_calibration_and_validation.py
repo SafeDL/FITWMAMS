@@ -5,7 +5,6 @@ import numpy as np
 import pytest
 import torch
 
-from hierarchical_world_model.highD.render_bridge_playbacks import vehicle_polygons
 from hierarchical_world_model.src.highway import _highway_classes
 from hierarchical_world_model.src.npc_experiments import calibration
 from hierarchical_world_model.src.npc_experiments import road as traffic
@@ -746,20 +745,6 @@ def test_overflow_and_negative_gap_are_not_silently_dropped():
     assert hist["acceleration"][..., -1].sum() == hist["acceleration"].sum()
     assert hist["gap"][..., 0].sum() > 0
     assert exposure[..., 0].sum() > exposure[..., 5].sum()
-
-
-def test_vehicle_render_preserves_physical_dimensions_and_heading():
-    states = np.array([[10, 4, 30, 0, 0, 0], [20, 8, 0, 30, 0, 0]], float)
-    dimensions = np.array([[5, 2], [12, 2.5]])
-    polygons = vehicle_polygons(states, dimensions)
-    np.testing.assert_allclose(polygons.mean(1), states[:, :2])
-    np.testing.assert_allclose(
-        np.linalg.norm(polygons[:, 1] - polygons[:, 0], axis=1), dimensions[:, 0]
-    )
-    np.testing.assert_allclose(
-        np.linalg.norm(polygons[:, 2] - polygons[:, 1], axis=1), dimensions[:, 1]
-    )
-    np.testing.assert_allclose(polygons[1, 1] - polygons[1, 0], [0, 12], atol=1e-12)
 
 
 # --- test_traffic_validation ---

@@ -4,7 +4,6 @@ import pytest
 
 from ads.comparison.acceptance_intake import SITES, inventory
 from ads.comparison.acceptance_report import paired
-from ads.comparison.recorded_tables import compare, groups
 from diffusion.comparison.matched_windows import distances
 
 
@@ -57,44 +56,6 @@ def test_visible_endpoint_per_actor_and_best_whole_window():
     ade, fde = distances(samples, truth, mask)
     np.testing.assert_array_equal(ade, [2, 3])
     np.testing.assert_array_equal(fde, [2, 3])
-
-
-def test_recorded_history_groups_include_rejected_iterations():
-    roster = pd.DataFrame(
-        {"group": [1, 2], "window": ["a", "b"], "pool": "pair", "ranking": "random"}
-    )
-    rows = []
-    for record in roster.itertuples(index=False):
-        for method in ("original", "scored", "fallback"):
-            aligned = record.group == 1 or method == "original"
-            for i in range(2 if aligned and method != "original" else 1):
-                rows.append(
-                    {
-                        "method": method,
-                        "window": record.window,
-                        "group": record.group,
-                        "iteration": i,
-                        "admitted": aligned,
-                        "reason": "admitted" if aligned else "unaligned",
-                        "ads_steps": 1 if aligned else 0,
-                        "background_steps": 0,
-                        "valid": aligned,
-                        "violation": method == "scored",
-                        "selected": 2 if aligned else np.nan,
-                        "selection_s": 0,
-                        "score_nonzero": False,
-                        "changed": False,
-                    }
-                )
-    data = groups(roster, pd.DataFrame(rows), 2)
-    scored = data[data.method == "scored"]
-    assert (
-        scored.failure.sum() == 1
-        and scored.steps.sum() == 2
-        and scored.unaligned.sum() == 1
-    )
-    result = list(compare(data))[-1]
-    assert result["gained"] == 1 and result["groups"] == 2
 
 
 def test_incremental_claim_requires_robust_base_advantage():

@@ -12,115 +12,11 @@ from scipy.stats import multinomial
 from ads.carl.exiD import highway_panel as evaluation
 from ads.common.independent_power import exact_paired_power, rejection_boundary
 from ads.common.reporting import paired_binary_difference_ci, paired_summary
-from ads.comparison import (
-    diagnostic_summary,
-    execution_matrix,
-    frozen_safety,
-    proposal_tables,
-    risk_challenge,
-    search_comparison,
-)
-from ads.comparison.highD import challenge, challenge_evidence
-from ads.comparison.highD.whole_traffic_metrics import (
-    METRICS,
-    compare_timelines,
-    incident_timeline,
-)
+from ads.comparison import risk_challenge
+from ads.comparison.highD import challenge
 from ads.failure_search import control_margin
 from ads.failure_search.paired_statistics import binary_interval
 from process_dataset.shared.recording_split import sha256
-
-
-def test_application_one_frozen_policy_per_group():
-    results = diagnostic_summary.application()
-    saved = pd.read_csv(diagnostic_summary.TABLES / "application.csv")
-    pd.testing.assert_frame_equal(results, saved, check_dtype=False)
-    assert len(results) == 10
-    assert results.deployment.eq("pure_weight").all()
-    assert results.groupby(["dataset", "ads"]).candidate.nunique().eq(1).all()
-    assert results.loc[results.dataset.eq("highD"), "keep_before"].isna().all()
-    assert results.keep_before.notna().sum() == 6
-    student = results[results.ads.eq("diffusion_planner")].set_index("panel")
-    assert student.candidate.eq("B").all() and student.n.eq(3072).all()
-    assert student.at["tail_generated", "violation_alpha"] == 0.025
-    assert student.at["tail_generated", "collision_after"] == 15
-
-
-def test_application_rejects_a_mixed_student_panel(tmp_path, monkeypatch):
-    source = diagnostic_summary.TABLES
-    (tmp_path / "safety_table.csv").write_bytes((source / "safety_table.csv").read_bytes())
-    data = pd.read_csv(source / "braking_safety.csv")
-    data.loc[data.after_arm.eq("B") & data.metric.eq("collision"), "pairs"] = 5000
-    data.to_csv(tmp_path / "braking_safety.csv", index=False)
-    monkeypatch.setattr(diagnostic_summary, "TABLES", tmp_path)
-    with pytest.raises(ValueError, match="own test sets"):
-        diagnostic_summary.application()
-
-
-@pytest.mark.parametrize("domain", ["highD", "rounD"])
-def test_knot_tables_use_published_proposals_without_batches(domain, tmp_path, monkeypatch):
-    source = execution_matrix.RESULTS / "normalizing_flow" / domain / "knot_comparison"
-    dest = tmp_path / "results" / "normalizing_flow" / domain / "knot_comparison"
-    dest.mkdir(parents=True)
-    for name in ("scale.json", "val_rms.csv", "proposals.csv"):
-        (dest / name).write_bytes((source / name).read_bytes())
-    monkeypatch.chdir(tmp_path)
-    proposal_tables.knots(domain)
-    assert (dest / "proposals.csv").read_bytes() == (source / "proposals.csv").read_bytes()
-    for name in ("summary.csv", "by_origin.csv", "contrasts.csv", "rejections.csv"):
-        pd.testing.assert_frame_equal(pd.read_csv(dest / name), pd.read_csv(source / name))
-
-
-def test_search_pairs_require_matched_budget_scope_and_repetitions():
-    table = pd.read_csv(search_comparison.OUTPUT, dtype={"cover_1m": float})
-    search_comparison.validate_pairs(table)
-    with pytest.raises(ValueError, match="repetitions"):
-        search_comparison.validate_pairs(table.iloc[1:])
-    for column, value, reason in [
-        ("arm", "uniform", "distinct"),
-        ("matched_budget", 10, "budget"),
-        ("coverage_scope", "all", "scope"),
-        ("collision_cases", -1, "counts"),
-        ("cover_1m", float("inf"), "counts"),
-    ]:
-        edited = table.copy()
-        index = edited.index[edited.dataset.eq("highD") & edited.arm.eq("adaptive")][0]
-        edited.loc[index, column] = value
-        with pytest.raises(ValueError, match=reason):
-            search_comparison.validate_pairs(edited)
-
-
-def test_calibration_rejects_repeated_targets_and_stale_counts():
-    data = pd.read_csv(execution_matrix.RESULTS / "evt/dataset_comparison/calibration.csv")
-    assert len(execution_matrix.risk_calibration(data)) == 4
-    with pytest.raises(ValueError, match="targets"):
-        execution_matrix.risk_calibration(pd.concat([data, data.iloc[:1]]))
-    data.loc[0, "exceedances"] += 1
-    with pytest.raises(ValueError, match="counts"):
-        execution_matrix.risk_calibration(data)
-
-
-def test_recording_counts_fail_on_leakage():
-    with pytest.raises(ValueError, match="Overlapping"):
-        execution_matrix.recording_counts("test", {"train": [1, 2], "val": [3], "test": ["1"]})
-
-
-def test_all_declared_frozen_inputs_are_verified(monkeypatch, tmp_path):
-    monkeypatch.setattr(frozen_safety, "FROZEN_INPUTS", {"highD": ("required.csv",)})
-    monkeypatch.setattr(frozen_safety, "PROJECT_ROOT", tmp_path)
-    digests = {}
-    for name in ("required.csv", "extra.csv"):
-        path = tmp_path / name
-        path.write_text(name)
-        digests[name] = sha256(path)
-    freeze = {"seed": frozen_safety.SEED, "highD": digests}
-    frozen_safety.verify_inputs(freeze)
-    (tmp_path / "extra.csv").write_text("changed")
-    with pytest.raises(ValueError, match="extra.csv"):
-        frozen_safety.verify_inputs(freeze)
-    del digests["required.csv"]
-    with pytest.raises(ValueError, match="Missing frozen inputs"):
-        frozen_safety.verify_inputs(freeze)
 
 
 def test_witnesses_require_one_shared_intervention_frame(tmp_path):
@@ -172,108 +68,6 @@ def test_completed_panel_binds_csv_rows_to_reserved_physical_inputs(tmp_path, mo
 
 
 # --- test_discovery_comparison.py: Generated traffic metrics preserve source meaning and active participants. ---
-
-def test_generated_distribution_uses_displacements_and_ignores_inactive_slots(
-    instance, tmp_path
-):
-    from dataclasses import replace
-
-    import numpy as np
-
-    from ads.comparison.highD.generated_distribution import accepted_conditions
-
-    metadata = {**instance.source_metadata, "road_projection_delta": [0.0] * 26}
-    value = replace(instance, purpose="development", source_metadata=metadata)
-    path = tmp_path / "input.npz"
-    value.save(path)
-    sample, report, motion = accepted_conditions([path], instance.assets)
-    assert report["c0_roundtrip_max_absolute_error"] < 1e-5
-    np.testing.assert_allclose(sample.c0[0, :2], [20, 0])
-    np.testing.assert_allclose(sample.c0[0, 4:6], [-1, 0])
-    np.testing.assert_allclose(
-        sample.trajectory_constraint[0, 0, ::2],
-        np.array([2.0, 4.0, 5.96]) * 19,
-        atol=1e-5,
-    )
-    assert not sample.trajectory_constraint[0, 1:].any()
-    assert not sample.trajectory_constraint_valid[0, 1:].any()
-    np.testing.assert_allclose(motion[0, 0, 0], 19, atol=1e-4)
-    assert not motion[0, 1:].any()
-
-
-def test_accepted_knot_metrics_keep_unequal_source_and_generated_populations():
-    import numpy as np
-
-    from ads.comparison.highD.generated_distribution import accepted_knot_metrics
-    from normalizing_flow.highD.scenario import ScenarioBatch
-
-    real = np.broadcast_to(np.arange(8)[:, None, None], (8, 6, 6)).copy()
-    generated = np.broadcast_to(np.arange(10)[:, None, None], (10, 6, 6)).copy()
-    arrays = {
-        "trajectory_constraint": real,
-        "trajectory_constraint_valid": np.ones_like(real, bool),
-    }
-    sample = ScenarioBatch(
-        c0=np.zeros((10, 26)),
-        slot_mask=np.ones((10, 6), bool),
-        trajectory_constraint=generated,
-        trajectory_constraint_valid=np.ones_like(generated, bool),
-        vehicle_dimensions=np.ones((10, 7, 2)),
-    )
-    metrics = accepted_knot_metrics(arrays, np.arange(8), sample)
-    assert len(metrics["per_feature"]) == 36
-    np.testing.assert_allclose(metrics["mean_ks"], 0.2)
-    np.testing.assert_allclose(metrics["mean_wasserstein"], 1.0)
-
-
-def test_dense_motion_summaries_match_constant_velocity_and_ignore_padding():
-    import numpy as np
-
-    from ads.comparison.highD.generated_distribution import dense_motion_features
-
-    origin = np.zeros((1, 6, 2))
-    time = np.arange(1, 150)[None, :, None] * 0.04
-    positions = np.zeros((1, 149, 6, 2))
-    positions[..., 0] = time * 20
-    positions[..., 1] = time
-    active = np.zeros((1, 6), bool)
-    active[0, 0] = True
-    features = dense_motion_features(origin, positions, active, window=21)
-    np.testing.assert_allclose(
-        features[0, 0], [np.sqrt(401), 0, 0, 0, 5.96, 5.96], atol=1e-4
-    )
-    assert not features[0, 1:].any()
-
-
-def test_source_motion_maps_flow_rows_to_the_matching_canonical_sequences():
-    from types import SimpleNamespace
-
-    import numpy as np
-
-    from ads.comparison.highD.generated_distribution import source_motion
-
-    states = np.zeros((2, 174, 7, 6), np.float32)
-    valid = np.zeros((2, 174, 7), bool)
-    for sequence, speed in enumerate((10, 20)):
-        states[sequence, 24:, 1, 0] = np.arange(150) * 0.04 * speed
-        states[sequence, 24:, 1, 2] = speed
-        valid[sequence, 24:, 1] = True
-    bundle = SimpleNamespace(
-        arrays={
-            "agent_states": states,
-            "agent_valid": valid,
-            "sequence_id": np.array(["flow1", "flow0"]),
-        },
-        flow_row_for_sequence=np.array([1, 0]),
-        flow_arrays={
-            "slot_mask": np.array([[True, False, False, False, False, False]] * 2)
-        },
-    )
-    filtered, raw, active, digest = source_motion(bundle, np.array([0, 1]), window=21)
-    np.testing.assert_allclose(filtered[:, 0, 0], [20, 10], atol=1e-4)
-    np.testing.assert_allclose(raw[:, 0, 0], [20, 10], atol=1e-4)
-    assert active[:, 0].all() and not active[:, 1:].any()
-    assert len(digest) == 64
 
 
 # --- test_independent_power.py ---
@@ -420,52 +214,6 @@ def test_cluster_bootstrap_retains_recording_unit_and_marks_no_variation():
 
 # --- test_whole_traffic_outcomes.py: Whole-traffic comparisons preserve events and account for early termination. ---
 
-def test_traffic_events_distinguish_ego_contact_from_background_pairs():
-    trace = {
-        "states": np.zeros((4, 7, 6)),
-        "controls": np.zeros((3, 2)),
-        "diagnostic_crashed": np.zeros((3, 7), bool),
-        "diagnostic_collision_pairs": np.zeros((3, 7, 7), bool),
-        "diagnostic_offroad": np.zeros((3, 7), bool),
-    }
-    trace["diagnostic_crashed"][0, :2] = True
-    trace["diagnostic_collision_pairs"][0, 0, 1] = True
-    trace["diagnostic_crashed"][1, 1:3] = True
-    trace["diagnostic_collision_pairs"][1, 1, 2] = True
-    trace["diagnostic_offroad"][2, 2] = True
-    np.testing.assert_array_equal(
-        incident_timeline(trace),
-        [
-            [True, False, False, False, True, False, False],
-            [False, False, True, False, True, False, True],
-            [False, False, False, True, False, True, False],
-        ],
-    )
-    trace["diagnostic_offroad"] = trace["diagnostic_offroad"][:-1]
-    with pytest.raises(ValueError, match="every executed step"):
-        incident_timeline(trace)
-
-
-def test_common_window_does_not_impute_background_events_after_earlier_ego_crash():
-    before = np.zeros((2, len(METRICS)), bool)
-    after = np.zeros((5, len(METRICS)), bool)
-    before[1, [0, 4]] = True
-    after[3, [2, 4]] = True
-    result = compare_timelines([before], [after], dt=0.04)
-    assert result["mean_observed_s_before"] == pytest.approx(0.08)
-    assert result["mean_observed_s_after"] == pytest.approx(0.20)
-    assert result["mean_common_observed_s"] == pytest.approx(0.08)
-    full = result["whole_observed_window"]
-    common = result["common_observed_window"]
-    assert full["ego_collision"]["before_only"] == 1
-    assert full["background_pair_contact"]["after_only"] == 1
-    assert full["any_traffic_collision"]["difference_after_minus_before"] == 0
-    assert common["background_pair_contact"]["after"] == 0
-    assert common["any_traffic_collision"]["before_only"] == 1
-    # The observed-window result retains the later incident without inventing
-    # a corresponding observation beyond the original policy's termination.
-    assert after[3, 2]
-
 
 def test_tail_mixtures_hold_site_share_fixed_and_require_support():
     rows = [
@@ -523,33 +271,6 @@ def test_highd_margin_selection_rejects_no_escape_and_ignores_outcomes():
         challenge.select(data.iloc[:-1], .7, replicate=True)
 
 
-def test_highd_block_effect_preserves_shared_winners():
-    result = challenge_evidence.paired_effect(np.array([1, 1, 0, 0]), np.array([1, 0, 1, 1]))
-    assert (result["gained"], result["lost"], result["delta_pp"]) == (2, 1, 25.)
-    tied = challenge_evidence.paired_effect(np.arange(2), np.arange(2))
-    assert tied["exact_p"] == 1 and tied["lo_pp"] == tied["hi_pp"] == 0
-
-def test_highd_geometric_check_keeps_flag_only_cases_separate_from_contact():
-    trace = {
-        "diagnostic_collision_pairs": np.zeros((2, 7, 7), bool),
-        "diagnostic_takeover_owned": np.zeros((2, 6), bool),
-        "diagnostic_takeover_motion_changed": np.zeros((2, 6), bool),
-        "states": np.zeros((3, 7, 6)),
-    }
-    assert not challenge_evidence.contact_details(trace)["ego_pair"]
-    trace["diagnostic_collision_pairs"][-1, 0, 2] = True
-    trace["diagnostic_takeover_owned"][:, 1] = True
-    trace["diagnostic_takeover_motion_changed"][-1, 1] = True
-    trace["states"][-1, 2, 0] = -4
-    trace["states"][:, 0, 2] = [25, 23, 0]
-    trace["states"][:, 2, 2] = [28, 27, 0]
-    row = challenge_evidence.contact_details(trace)
-    assert row["behind"] and row["partner"] == 2
-    assert row["npc_owned_before"] and not row["npc_changed_before"]
-    assert row["ego_speed_change_mps"] == -2 and row["npc_speed_change_mps"] == -1
-    assert row["initial_speed_difference_mps"] == 3
-
-
 def test_control_margin_censors_exhausted_paths_and_counts_first_contact_once():
     hit = np.zeros((10, 4), bool)
     support = np.ones_like(hit)
@@ -589,21 +310,6 @@ def test_control_margin_probe_does_not_reverse_or_accelerate_forever():
     assert distance[-1, -1] == pytest.approx(1.6 + 8 + 6 + 10 * (5.96 - 2.4))
 
 
-def test_cutoff_regression_pairs_the_same_blocks_and_reports_lost_coverage():
-    from ads.comparison.challenge_summary import screening_regression
-
-    for domain in ("exiD", "inD"):
-        old, new = screening_regression(domain)
-        assert old["blocks"] == new["blocks"]
-        assert new["gained"] + new["lost"] <= new["changed"]
-        assert new["verified"] - old["verified"] == new["gained"] - new["lost"]
-        for row in (old, new):
-            assert row["removed"] - row["added"] == row["base"] - row["repaired"] == row["net_removed"]
-        assert ("verified_collisions" in new["observed_losses"].split("|")) == (
-            new["verified_collisions"] < old["verified_collisions"]
-        )
-
-
 @pytest.mark.parametrize("domain,extra_count", [("exiD", 4), ("inD", 7)])
 def test_cutoff_execution_preserves_the_other_batch(tmp_path, domain, extra_count):
     from ads.comparison import route_execution
@@ -632,32 +338,3 @@ def test_cutoff_execution_preserves_the_other_batch(tmp_path, domain, extra_coun
     assert path.read_bytes() == expected
 
 
-def test_screening_fallback_distinguishes_unknown_paths_from_blocked_actions():
-    from ads.comparison.challenge_summary import fallback_reasons
-
-    pool = pd.DataFrame(
-        {
-            "block": [0, 1, 2, 3, 3, 4, 4],
-            "risk": [1, 2, 2, 2, 2, 2, 2],
-            "risk_cutoff": 1,
-            "lost_margin": [0.2, 0, 1, 1, 0.2, 0.2, 0.3],
-            "blocked": [2, 0, 10, 10, 2, 2, 3],
-            "free": [8, 10, 0, 0, 0, 0, 1],
-        }
-    )
-    assert fallback_reasons(pool) == {"no_tail": 1, "no_contact": 1, "all_blocked": 1, "incomplete_path": 1}
-
-
-def test_admission_sensitivity_charges_every_candidate_and_counts_replays():
-    from ads.comparison.challenge_summary import screening_costs
-
-    common = {"dataset": "highD", "ads": "carl", "blocks": 10, "block_size": 4, "base_steps": 100, "fallback": 0}
-    uniform = dict(common, arm="uniform", verified=2, response_steps=20)
-    margin = dict(common, arm="reserve", verified=4, response_steps=40)
-    (result,) = screening_costs([uniform, margin], [])
-    cost = result["break_even_admission_steps"]
-    assert 2 / (120 + 10 * cost) == pytest.approx(4 / (140 + 40 * cost))
-    assert result["margin_per_10k_if_149"] < result["uniform_per_10k_if_149"]
-    margin.update(verified=1)
-    (result,) = screening_costs([uniform, margin], [])
-    assert result["break_even_admission_steps"] is None

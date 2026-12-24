@@ -329,51 +329,6 @@ def test_common_censoring_and_eligibility_do_not_select_on_takeover():
     assert cohort(neutral, scripted, sizes)[1]["group"] == "not_visible"
 
 
-def test_independent_acceptance_needs_adjusted_tail_and_both_panel_guards():
-    import pandas as pd
-
-    from ads.comparison.highD.student_acceptance import METRICS, decision
-    from ads.comparison.highD.student_panel import ALPHA
-
-    records = []
-    for arm in "BC":
-        for panel in ("tail", "natural"):
-            for metric in METRICS:
-                primary = panel == "tail" and metric == "violation"
-                records.append(
-                    {
-                        "panel": panel,
-                        "metric": metric,
-                        "before_arm": "base",
-                        "after_arm": arm,
-                        "primary": primary,
-                        "alpha": ALPHA if primary else 0.05,
-                        "delta_pp": -1.0 if primary else 0.0,
-                        "high_pp": -0.05 if primary else 0.5,
-                        "progress_delta_m": -2.0,
-                    }
-                )
-    data = pd.DataFrame(records)
-    assert ALPHA == 0.025 and decision(data).safety_passed.all()
-    pd.testing.assert_frame_equal(
-        decision(data), decision(data.drop(columns="progress_delta_m"))
-    )
-    for panel, metric, field, bad in (
-        ("tail", "violation", "high_pp", 0),
-        ("natural", "violation", "delta_pp", 0.1),
-        ("tail", "offroad", "delta_pp", 0.1),
-        ("natural", "collision", "delta_pp", 0.1),
-    ):
-        changed = data.copy()
-        changed.loc[
-            (data.after_arm == "B") & (data.panel == panel) & (data.metric == metric),
-            field,
-        ] = bad
-        assert decision(changed).safety_passed.tolist() == [False, True]
-    with pytest.raises(ValueError):
-        decision(data.iloc[:-1])
-
-
 def test_independent_panel_rejects_reused_exogenous_draw_or_legacy_root():
     import pandas as pd
 

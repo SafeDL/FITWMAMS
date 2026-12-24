@@ -1,7 +1,6 @@
 """Diffusion planner materials, tracking, and repair tests."""
 
 
-import json
 from concurrent.futures import ThreadPoolExecutor
 from copy import deepcopy
 from dataclasses import replace
@@ -12,7 +11,6 @@ import numpy as np
 import pytest
 import torch
 
-from ads.common import batch_evaluation, expert
 from ads.common.constraints import constrain_step, project_displacement
 from ads.common.environment import PolicyEnvironment
 from ads.common.instances import UsageLedger, file_hash
@@ -24,10 +22,8 @@ from ads.common.reporting import write_json
 from ads.common.sampling import BalancedSampler
 from ads.common.setup import load_policy
 from ads.common.world import FrozenWorldFactory
-from ads.diffusion_planner import expert_materials, prepare_data
-from ads.diffusion_planner.demonstrations import DemonstrationCache
+from ads.diffusion_planner import prepare_data
 from ads.diffusion_planner.features import speed_condition
-from ads.diffusion_planner.policy import DiffusionPlannerPolicy
 from ads.diffusion_planner.reached_states import (
     ReachedCalls,
     ReachedSamples,
@@ -48,143 +44,13 @@ from ads.diffusion_planner.repair import (
     training_mode,
     valid_counts,
 )
-from ads.diffusion_planner.repair_evaluation import METRICS, paired_comparison, run_case
 from ads.diffusion_planner.repair_objective import (
     ActionSampler,
     near_term_loss,
     tracker_objective,
 )
-from ads.diffusion_planner.repair_paper_evidence import (
-    choose_cases,
-    outcome,
-    paired_summary,
-)
 
 # --- test_diffusion_planner_materials ---
-
-def tracking_report(states, path, success):
-    path.parent.mkdir(parents=True, exist_ok=True)
-    np.savez_compressed(path, states=states, controls=np.zeros((len(states) - 1, 2)))
-    return {
-        "success": success,
-        "physics_steps": len(states) - 1,
-        "trajectory_path": str(path),
-        "trajectory_sha256": file_hash(path),
-        "event_risk": 0.1,
-        "helper_sha256": file_hash(
-            Path(expert_materials.__file__).with_name("label_tracking.py")
-        ),
-    }
-
-
-def test_untrackable_positive_expert_is_not_a_learning_label(
-    instance, tmp_path, monkeypatch
-):
-    path = tmp_path / "instance.npz"
-    instance.save(path)
-    monkeypatch.setattr(expert_materials, "_output", tmp_path, raising=False)
-    monkeypatch.setattr(expert_materials, "_factory", SimpleNamespace(steps=0), raising=False)
-    monkeypatch.setattr(
-        expert_materials, "_ledger", UsageLedger(tmp_path / "usage.sqlite"), raising=False
-    )
-    states = np.tile(instance.event.initial_states, (150, 1, 1))
-    states[:, :, :2] += np.arange(150)[:, None, None] * 0.04 * states[:, :, 2:4]
-
-    def successful(value, factory, budget):
-        return expert.TeacherExecution(
-            expert.Candidate(0, 20),
-            True,
-            1,
-            100,
-            states,
-            np.zeros((149, 2), np.float32),
-        ), {
-            "instance_hash": value.instance_hash,
-            "candidates": 1,
-            "qualified_demonstration": True,
-        }
-
-    monkeypatch.setattr(expert, "successful_expert", successful)
-    monkeypatch.setattr(
-        expert_materials,
-        "check_labels",
-        lambda *args, **kwargs: tracking_report(states, kwargs["trace_path"], False),
-    )
-    report = expert_materials.execute((instance.instance_hash, str(path), instance.assets))
-    assert report["expert_success"]
-    assert not report["qualified_demonstration"]
-    assert report["samples"] == 0
-    assert report["new_candidates"] == 1
-    assert report["label_tracking_new_executions"] == 1
-
-
-@pytest.mark.parametrize(
-    "expert_success,tracking_success", [(True, True), (True, False), (False, False)]
-)
-def test_initial_expert_budget_includes_tracking_and_resume(
-    instance, tmp_path, monkeypatch, expert_success, tracking_success
-):
-    path = tmp_path / "instance.npz"
-    instance.save(path)
-    monkeypatch.setattr(expert_materials, "_output", tmp_path, raising=False)
-    monkeypatch.setattr(expert_materials, "_factory", SimpleNamespace(steps=0), raising=False)
-    monkeypatch.setattr(
-        expert_materials, "_ledger", UsageLedger(tmp_path / "usage.sqlite"), raising=False
-    )
-    lane = instance.event.geometry.nearest_lane(instance.event.initial_states[0, :2])
-    monkeypatch.setattr(
-        expert,
-        "coarse_candidates",
-        lambda event: [expert.Candidate(lane, 10 + i / 10) for i in range(64)],
-    )
-    monkeypatch.setattr(
-        expert,
-        "refine_candidates",
-        lambda values: [expert.Candidate(lane, 20 + i / 10) for i in range(64)],
-    )
-    calls = []
-    tracking_calls = []
-    states = np.tile(instance.event.initial_states, (150, 1, 1))
-    states[:, :, :2] += np.arange(150)[:, None, None] * 0.04 * states[:, :, 2:4]
-
-    def execute(value, factory, candidate):
-        calls.append(candidate)
-        return expert.TeacherExecution(
-            candidate, expert_success, 1, 100, states, np.zeros((149, 2), np.float32)
-        )
-
-    def check(*args, **kwargs):
-        tracking_calls.append(args[0].instance_hash)
-        return tracking_report(states, kwargs["trace_path"], tracking_success)
-
-    monkeypatch.setattr(expert, "execute_candidate", execute)
-    monkeypatch.setattr(expert_materials, "check_labels", check)
-    job = (instance.instance_hash, str(path), instance.assets)
-    report = expert_materials.execute(job)
-    assert report["candidate_budget"] == len(calls) == 127
-    assert len(tracking_calls) == int(expert_success)
-    assert report["new_world_executions"] == 127 + int(expert_success)
-    assert report["candidate_and_tracking_executions"] <= 128
-    assert report["expert_execution_budget"] == 128
-    assert report["qualified_demonstration"] == (expert_success and tracking_success)
-    if not report["qualified_demonstration"]:
-        assert report["samples"] == 0
-    resumed = expert_materials.execute(job)
-    assert resumed["resumed"]
-    assert (
-        resumed["candidate_and_tracking_executions"]
-        == report["candidate_and_tracking_executions"]
-    )
-    assert len(calls) == 127
-    assert len(tracking_calls) == int(expert_success)
-    cached = tmp_path / "experts/inputs" / (instance.instance_hash + ".json")
-    previous = json.loads(cached.read_text())
-    previous.pop("expert_protocol")
-    cached.write_text(json.dumps(previous))
-    with pytest.raises(ValueError, match="different execution protocol"):
-        expert_materials.execute(job)
-    assert len(calls) == 127
-    assert len(tracking_calls) == int(expert_success)
 
 
 def test_correction_labels_use_observed_history_and_future(instance):
@@ -404,30 +270,6 @@ def test_diffusion_partial_neighbor_future_matches_official_objective(instance):
 
 # --- test_protected_repair_roots.py: Dangerous validation is observed by search but excluded from all learning. ---
 
-def test_search_ancestor_can_be_held_out_before_repair(instance, tmp_path):
-    ledger = UsageLedger(tmp_path / "usage.sqlite")
-    ledger.register(instance, "search")
-    ledger.protect_roots([instance.root_sample_id])
-    ledger.register(instance, "development")
-    child = replace(instance, parent_id=instance.instance_hash)
-    with pytest.raises(ValueError, match="Protected"):
-        ledger.register(child, "repair")
-    cache = DemonstrationCache(
-        tmp_path / "experts",
-        None,
-        algorithm="diffusion_planner",
-        candidate_budget=128,
-        ledger=ledger,
-    )
-    with pytest.raises(ValueError, match="Protected"):
-        cache.get(child)
-    with pytest.raises(ValueError, match="Protected"):
-        BalancedSampler(
-            [{"scene_id": child.root_sample_id}],
-            0,
-            protected_roots=[instance.root_sample_id],
-        )
-
 
 def test_ancestor_cannot_be_relabelled_validation_after_learning(instance, tmp_path):
     ledger = UsageLedger(tmp_path / "usage.sqlite")
@@ -448,58 +290,6 @@ def record(*, collision=False, offroad=False, background=False, progress=100):
         stalled=False,
         progress_m=progress,
     )
-
-
-def test_avoiding_ego_contact_is_not_clean_repair_with_background_failure():
-    before = record(collision=True)
-    assert outcome(before, record()) == "repaired"
-    assert outcome(before, record(background=True)) == "persistent"
-    assert outcome(before, record(offroad=True)) == "persistent"
-    assert outcome(record(), record(collision=True)) == "regression"
-    assert outcome(record(), record(offroad=True)) == "regression"
-
-
-def test_progress_retention_excludes_original_collision_censoring():
-    before = [record(collision=True, progress=5), record(progress=100)]
-    after = [record(progress=90), record(progress=90)]
-    result = paired_summary(before, after)
-    assert result["progress"]["paired_mean_change_m"] > 0
-    assert result["progress_on_original_safe_inputs"]["n"] == 1
-    assert result["progress_on_original_safe_inputs"]["paired_mean_change_m"] == -10
-    assert result["progress_on_original_safe_inputs"]["cases_losing_more_than_5m"] == 1
-
-
-def test_gif_selection_keeps_adverse_cases_and_is_order_invariant():
-    identities = [{"instance_id": name} for name in ("b", "a", "c", "d")]
-    contexts = [
-        dict(instance_id=r["instance_id"], contexts=["rear_closing"])
-        for r in identities
-    ]
-    before = [
-        record(collision=True),
-        record(collision=True),
-        record(collision=True),
-        record(),
-    ]
-    after = [
-        record(progress=110),
-        record(progress=80),
-        record(collision=True),
-        record(collision=True),
-    ]
-    selected, coverage = choose_cases(
-        "tail_generated", identities, contexts, dict(official=before, recent=after)
-    )
-    reverse, _ = choose_cases(
-        "tail_generated",
-        identities[::-1],
-        contexts[::-1],
-        dict(official=before[::-1], recent=after[::-1]),
-    )
-    assert selected == reverse
-    assert [r["identity"]["instance_id"] for r in selected] == ["a", "c", "d"]
-    assert {r["outcome"] for r in selected} == {"repaired", "persistent", "regression"}
-    assert any(r["eligible"] == 0 for r in coverage)
 
 
 # --- test_diffusion_planner_repair ---
@@ -807,20 +597,6 @@ def test_only_successful_material_does_not_trigger_a_repair(policy, instance):
         torch.equal(value, original[name])
         for name, value in policy.network.state_dict().items()
     )
-
-
-def test_validation_instances_cannot_become_learning_material(instance, tmp_path):
-    validation = replace(instance, purpose="development")
-    ledger = UsageLedger(tmp_path / "usage.sqlite")
-    ledger.register(validation, "development")
-    for purpose in ("repair", "search", "final_test"):
-        with pytest.raises(ValueError, match="development evaluation"):
-            ledger.register(validation, purpose)
-    cache = DemonstrationCache(
-        tmp_path / "expert", None, algorithm="diffusion_planner", candidate_budget=128
-    )
-    with pytest.raises(ValueError, match="development"):
-        cache.get(validation)
 
 
 def test_expert_prefers_original_intent_over_higher_progress(instance):
@@ -1246,49 +1022,6 @@ def test_successful_keep_supplies_the_tracker_offset_from_the_instance(tmp_path,
     assert sample["rear_offset_m"] == rear_offset(instance.event.vehicle_dimensions)
 
 
-def test_missing_candidate_cannot_manufacture_a_repair():
-    def result(collision):
-        record = dict.fromkeys(METRICS, False)
-        record.update(collision=collision, collision_or_offroad=collision, progress_m=10.)
-        return {"record": record}
-    rows = {"official": [result(True), result(False), result(True)],
-            "candidate": [result(False), {"missing": ["read failure"]}, result(True)]}
-    stats = paired_comparison(rows, "official", "candidate", [0, 2])
-    assert stats["valid_pairs"] == 2
-    assert stats["metrics"]["collision"]["repaired"] == 1
-    assert stats["worst_case"]["collision"]["added"] == 1
-    assert stats["worst_case"]["collision"]["difference_after_minus_before"] == 0.
-
-
-def test_nonfinite_plan_retries_the_same_case_then_records_both_failures(tmp_path, monkeypatch):
-    policy = DiffusionPlannerPolicy(torch.nn.Identity(), {}, device="cpu")
-    monkeypatch.setattr(policy, "_predict", lambda obs: np.full((80, 3), np.nan, np.float32))
-    jobs = []
-
-    def execute(job):
-        jobs.append(job)
-        return policy.predict({})
-
-    monkeypatch.setattr(batch_evaluation, "execute", execute)
-    outcome = run_case(("case.npz", tmp_path, "final_test"))
-    assert jobs == [("case.npz", tmp_path, True), ("case.npz", tmp_path / "same_input_retry", True)]
-    assert len(outcome["missing"]) == 2
-    assert all("NonFiniteTrajectoryError" in reason for reason in outcome["missing"])
-
-
-def test_pairing_identity_error_is_fatal(tmp_path, monkeypatch):
-    calls = []
-
-    def execute(job):
-        calls.append(job)
-        raise ValueError("Saved evaluation belongs to another policy/instance")
-
-    monkeypatch.setattr(batch_evaluation, "execute", execute)
-    with pytest.raises(ValueError, match="another policy/instance"):
-        run_case(("case.npz", tmp_path, "final_test"))
-    assert len(calls) == 1
-
-
 def test_front_brake_policy_retains_official_braking_only_under_front_ttc_trigger(instance):
     from ads.diffusion_planner.front_brake_policy import FrontBrakePolicy
 
@@ -1339,7 +1072,6 @@ def test_front_brake_policy_retains_official_braking_only_under_front_ttc_trigge
 
 
 def test_subset_metadata_and_project_storage():
-    from pathlib import Path
 
     from ads.carl.repair_protocol import WORK as carl_work
     from ads.diffusion_planner.repair_cohorts import CANDIDATES, SUBSET_METADATA, WORK

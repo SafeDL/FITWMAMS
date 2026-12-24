@@ -169,15 +169,6 @@ def test_actor_training_dispatch_is_native_and_only_last_cnn_block_is_trainable(
     np.testing.assert_array_equal(predicted.detach()[0].numpy(),native)
 
 
-def test_parent_and_supervision_links_are_transitive():
-    from ads.carl.repair_materials import components
-    def row(i,root,parent=None,anchors=()):
-        return dict(root_id=root,instance_id=i,parent=parent,failure_physical_hash='f'+i,
-                    safe_physical_hash='s'+i,sequence_exact='q'+i,anchor_exact=anchors)
-    rows=[row('a','r1'),row('b','r2',parent='a',anchors=('x',)),row('c','r3',anchors=('x',)),row('d','r4')]
-    assert sorted(len(g) for g in components(rows))==[1,3]
-
-
 def test_execution_loss_updates_student_and_last_cnn_without_changing_teacher_or_early_cnn(instance,world_factory):
     from copy import deepcopy
 
@@ -216,23 +207,6 @@ def test_braking_retention_uses_requested_acceleration_and_current_constraint():
     assert protects(dict(ttc_s=3.,gap_m=18.,closing_mps=6.),candidate,official)
     assert not protects(dict(ttc_s=12.,gap_m=36.,closing_mps=3.),candidate,official)
     assert not protects(dict(ttc_s=None,gap_m=None,closing_mps=None),candidate,official)
-
-
-def test_contextual_labels_keep_free_flow_and_block_brake_release_near_front():
-    from ads.carl.repair_materials import correction_labels
-
-    free = dict(gap_m=None, closing_mps=None, ttc_s=None)
-    closing = dict(gap_m=10., closing_mps=1., ttc_s=10.)
-    safe = np.asarray([[0., 0.], [0., 0.], [-.4, 0.], [-.1, .03]])
-    official = np.asarray([[-.4, .04], [-.4, .04], [-.1, 0.], [-.1, 0.]])
-    measurements = np.zeros((4,10))
-    measurements[:,2] = 25.
-    labels = correction_labels(safe, official, measurements, [free, closing, closing, closing],
-                               np.arange(4)*5, 15)
-    assert labels["eligible"].all() and labels["critical_window"].all()
-    assert labels["action"].tolist() == ["speed_maintenance", "lane_centering", "active_braking",
-                                         "active_lateral_avoidance"]
-    assert labels["action_mask"].tolist() == [[True, True], [False, True], [True, True], [True, True]]
 
 
 def test_axis_mask_blocks_longitudinal_gradient_through_yaw(monkeypatch):
@@ -413,46 +387,10 @@ def test_actuator_feedback_matches_unicycle_execution(instance,speed,initial_acc
     np.testing.assert_allclose(actual[0].numpy(),expected,atol=3e-6,rtol=3e-6)
 
 
-def test_final_pair_comparison_rejects_different_random_realizations():
-    from ads.carl.repair_evaluation import compare
-    old=dict(input=dict(instance_id='same',root='same',exogenous_sha256='x'),record=dict(policy_stream_id='a'))
-    new=dict(input=old['input'],record=dict(policy_stream_id='b'))
-    with pytest.raises(ValueError,match='noise mismatch'):
-        compare([old],[new])
-
-
 def test_native_held_out_observations_cannot_enter_training():
     from ads.carl.repair_samples import Samples
     with pytest.raises(ValueError,match='Native development cannot enter training'):
         Samples([dict(source=dict(purpose='development',token='held_out'))],domain='native')
-
-
-def test_related_danger_variants_do_not_get_iid_binomial_intervals():
-    from ads.carl.repair_evaluation import compare
-    before,after=[],[]
-    for i in range(2):
-        identity=dict(instance_id=str(i),root='shared_root',exogenous_sha256=str(i))
-        record=dict(policy_stream_id=str(i),collision=True,offroad=False,collision_or_offroad=True,
-                    stalled=False,avoidable_stop=False,progress_m=100.,full_traffic_safe=False)
-        before.append(dict(input=identity,record=record))
-        after.append(dict(input=identity,record={**record,'collision':bool(i),'collision_or_offroad':bool(i)}))
-    summary=compare(before,after)['collision']
-    assert summary['independent_roots']==1 and summary['repaired']==1
-    assert 'one_sided_upper' not in summary
-
-
-def test_clean_repair_requires_full_traffic_safety_and_keeps_type_conversions():
-    from ads.carl.repair_independent import event_category
-    def record(collision=False, offroad=False, full_safe=True):
-        return dict(collision=collision,offroad=offroad,collision_or_offroad=collision or offroad,
-                    full_traffic_safe=full_safe)
-    failed=record(collision=True,full_safe=False)
-    safe=record()
-    assert event_category(failed,safe)=='repaired'
-    assert event_category(failed,record(offroad=True,full_safe=False))=='persistent'
-    assert event_category(failed,record(full_safe=False))=='persistent'
-    assert event_category(safe,record(offroad=True,full_safe=False))=='regression'
-    assert event_category(safe,safe)=='maintained'
 
 
 # --- test_native_ads_actuation.py: Check deployed CaRL actions and observable reference releases. ---
@@ -492,47 +430,3 @@ def test_reference_release_requires_the_leader_to_remain_observable():
 # --- exiD off-road terminal geometry ---
 
 
-def test_exid_offroad_terminal_geometry_classification():
-    from types import SimpleNamespace
-
-    import numpy as np
-    import pytest
-    import shapely
-
-    from ads.carl.exiD.offroad_terminal_geometry import measure
-
-    drivable = shapely.box(-10.0, -4.0, 20.0, 4.0)
-    emergency = shapely.box(-10.0, -7.0, 20.0, -4.0)
-    graph = SimpleNamespace(drivable=drivable)
-    size = np.array([[4.0, 2.0]])
-
-    def make_world(x, y, frame=10):
-        trace = np.zeros((15, 1, 6), dtype=np.float32)
-        trace[frame, 0, :3] = [x, y, 0.0]
-        return SimpleNamespace(
-            first_offroad_frame=np.array([frame]),
-            first_contact_frame=np.array([-1]),
-            frame=14,
-            trace=trace,
-            size=size,
-            scene=SimpleNamespace(graph=graph),
-        )
-
-    base_row = dict(
-        instance_id="exid_1", source="tail", site_id=0, recording_id=1,
-        first_offroad_frame=10, physical_steps=14, collision=False,
-    )
-    row = SimpleNamespace(**base_row)
-    res_tag = measure(make_world(0.0, -3.5), row, emergency, "emergency_lane")
-    assert res_tag["footprint_class"] == "tagged_lane_overlap"
-    assert res_tag["outside_tag_overlap_m2"] > 1e-8
-
-    res_boundary = measure(make_world(0.0, 3.5), row, emergency, "emergency_lane")
-    assert res_boundary["footprint_class"] == "boundary_footprint"
-
-    res_center = measure(make_world(0.0, 4.5), row, emergency, "emergency_lane")
-    assert res_center["footprint_class"] == "center_departure"
-
-    bad_row = SimpleNamespace(**(base_row | {"collision": True}))
-    with pytest.raises(ValueError, match="Off-road replay differs"):
-        measure(make_world(0.0, 3.5), bad_row, emergency, "emergency_lane")

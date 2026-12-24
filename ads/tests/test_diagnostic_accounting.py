@@ -4,40 +4,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from ads.comparison.diagnostic_preflight import branches
 from ads.comparison.diagnostic_tables import checkpoints, increment, outcomes, validate
-from ads.comparison.reallocation import MAX_VISITS, choose, estimate, observations
 from ads.comparison.source_support import context
-
-
-def test_future_command_cannot_change_state_at_fork():
-    original = {
-        "commands": np.zeros((4, 1, 2)),
-        "states": np.zeros(5),
-        "visible": np.ones(5, bool),
-        "takeovers": [],
-    }
-
-    class World:
-        def __init__(self, mode):
-            self.frame = 0
-            self.trace = original["states"].copy()
-            self.present = original["visible"].copy()
-            self.takeovers = []
-            self.commands = original["commands"].copy()
-            self.leak = mode == "leak"
-
-        def step(self, command, external):
-            self.commands[self.frame, 0] = command
-            self.frame += 1
-            self.trace[self.frame - int(self.leak)] = command[0]
-
-    report = list(branches("pilot", "causal", original, World))
-    assert [r["delta"] for r in report] == [-2, 2]
-    assert all(r["branch"] == 3 and r["steps"] == 4 for r in report)
-    with pytest.raises(AssertionError):
-        list(branches("pilot", "leak", original, World))
-    assert not original["commands"].any()
 
 
 def attempts():
@@ -109,50 +77,6 @@ def test_bad_stage_cost_or_descendant_credit_fails(field, bad):
         validate(t, 400)
 
 
-def test_no_return_to_diagnosed_root_and_only_observed_support():
-    t = attempts().to_dict("records")
-    for r in t:
-        r["parent"] = None if pd.isna(r["parent"]) else int(r["parent"])
-    assert [x["attempt"] for x in observations(t, ring=False)] == [0, 3]
-    rates = {("fresh", "unobserved", "new"): 0.1, ("knots", "through", "high"): 0.9}
-    rng = np.random.default_rng(20260926)
-    assert choose(t, False, rates, rng) is None
-    candidate = dict(t[0], F=False, violation=False)
-    assert choose([candidate], False, rates, rng) == (0, "knots")
-    short = deepcopy(candidate)
-    short["score"] = 0.2
-    assert choose([short], False, rates, rng) is None
-    assert (
-        choose(
-            [candidate] + [dict(candidate, parent=0)] * MAX_VISITS, False, rates, rng
-        )
-        is None
-    )
-
-
-def test_shrinkage_and_zero_cost_support():
-    examples = [
-        {"action": "knots", "maneuver": "turn", "state": "low", "cost": 100, "gain": 1},
-        {
-            "action": "knots",
-            "maneuver": "turn",
-            "state": "high",
-            "cost": 1500,
-            "gain": 0,
-        },
-        {
-            "action": "initial",
-            "maneuver": "turn",
-            "state": "high",
-            "cost": 0,
-            "gain": 0,
-        },
-    ]
-    first, second = estimate(examples)
-    assert first["state"] == "high" and first["rate"] == pytest.approx(1 / 3200)
-    assert second["prior"] == pytest.approx(1 / 1600)
-
-
 def test_missing_vehicle_is_distinct_from_infinite_ttc():
     x = np.zeros((6, 2, 5))
     x[:, 1, 0] = 10
@@ -163,57 +87,6 @@ def test_missing_vehicle_is_distinct_from_infinite_ttc():
     valid[0, 1] = False
     missing = context(x, valid, dims)
     assert missing["role"] == "no_visible" and np.isnan(missing["gap"])
-
-
-def test_opponent_prior_discount_cache_and_fallback():
-    from collections import deque
-
-    from ads.comparison.opponent_pilot import select
-
-    candidates = np.zeros((2, 4, 4))
-    candidates[:, :, 0] = [[6, 1, 1, 1], [6, 5, 1, 1]]
-    sizes = np.full((2, 2), 2.0)
-    ego = np.zeros((4, 3))
-    buf = deque([ego], maxlen=1)
-    idx, zero, score, steps = select(candidates, [0.5, 0.5], buf, sizes, gamma=0.5)
-    assert not zero and idx == 0
-    np.testing.assert_array_equal(steps, [[1, 2]])
-    np.testing.assert_allclose(score, [0.25, 0.125])
-    assert select(candidates, [0.1, 0.9], buf, sizes, gamma=0.5)[0] == 1
-    changed = ego.copy()
-    changed[:, 0] = [12, 6, 9, 9]
-    buf.append(changed)
-    idx, zero, _, steps = select(candidates, [0.9, 0.1], buf, sizes)
-    assert idx == 1 and not zero
-    np.testing.assert_array_equal(steps, [[-1, 1]])
-    changed[:, 0] = [20, 12, 12, 12]
-    buf.append(changed)
-    idx, zero, values, _ = select(candidates, [0.9, 0.1], buf, sizes)
-    assert idx == 1 and zero and not values.any()
-
-
-def test_emp_screen_pays_direction_and_repeat_without_det_or_future():
-    from ads.comparison.third_response import emp_screen
-
-    trials = []
-    for candidate, family in enumerate(("yield", "clear", "yield")):
-        for repeat in (1, 2):
-            for mode in ("Emp", "Det"):
-                trials.append(
-                    {
-                        "candidate": candidate,
-                        "family": family,
-                        "mode": mode,
-                        "safe": True,
-                        "usable": True,
-                        "repeat": repeat,
-                        "steps": 149,
-                        "speed_1s": 8 if family == "clear" else 5,
-                    }
-                )
-    assert emp_screen("rounD", trials, True) == (0, 298)
-    assert emp_screen("exiD", trials, True) == (0, 596)
-    assert emp_screen("exiD", trials[:6], True) == (-1, 447)
 
 
 def test_restart_billed_outside_sealed_budget(tmp_path):

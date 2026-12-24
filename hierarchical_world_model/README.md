@@ -6,7 +6,7 @@ Flow 采样车辆槽位、初态与交互结点，Diffusion 生成约 6 s 的背
 | --- | --- | --- |
 | [config.yaml](config.yaml) | `highD` 世界、跟踪与交接默认配置 | [highD 配置](config.yaml) |
 | [src/](src/) | 共享 `core/` 与 `highD` 跟踪、交接、`stochastic_drivers/`、`npc_experiments/`、`evaluation/` | [跟踪](src/tracking.py) · [接管](src/takeover.py) · [自主交通](src/npc_experiments/road.py) |
-| [highD/](highD/) | `highD` 误差轨迹／驾驶模型／桥接标定、事实回归、受控干预与回放脚本 | [事实评价](highD/evaluate_bridge.py) · [受控干预](highD/evaluate_bridge_interventions.py) · [GIF 回放](highD/render_bridge_playbacks.py) |
+| [highD/](highD/) | `highD` 误差轨迹／驾驶模型／桥接标定、事实回归与受控干预脚本 | [事实评价](highD/evaluate_bridge.py) · [受控干预](highD/evaluate_bridge_interventions.py) |
 | [exid_ind/](exid_ind/) | `exiD` 与 `inD` 共用 Lanelet2 执行层、走廊预检、NPC 标定、回放核查、评价与准入 | [参数配置](exid_ind/configs.yaml) · [匝道与交叉口执行](exid_ind/curved_world.py) · [走廊预检](exid_ind/curved_support.py) · [回放核查](exid_ind/replay/) |
 | [rounD/](rounD/) | `rounD` 环岛路由世界、标定、交接、事实／受控评价与准入 | [rounD 世界](rounD/world.py) · [rounD 结果](../results/hierarchical_world_model/rounD/README.md) |
 | [comparison/](comparison/) | 四域移交判据与接管效果 | [共形移交](comparison/conformal_pilot.py) · [强制接管](comparison/style_pilot.py) · [自然首次接管](comparison/style_benchmark_b.py) · [四域汇总](comparison/style_consolidate.py) |
@@ -14,10 +14,9 @@ Flow 采样车辆槽位、初态与交互结点，Diffusion 生成约 6 s 的背
 
 | 任务 | 命令或入口（项目根目录 `tread` 环境） |
 | --- | --- |
-| `highD` 误差轨迹、驾驶模型与桥接标定 | 依次运行 `python -m hierarchical_world_model.highD.calibrate_error_trajectories`、`calibrate_drivers`、`calibrate_bridge` |
+| `highD` 误差轨迹、驾驶模型与桥接标定 | 依次运行 `python -m hierarchical_world_model.highD.calibrate_error_trajectories`、`calibrate_drivers` |
 | `exiD`、`inD` 标定、评价与准入 | `python -m hierarchical_world_model.exid_ind exiD --help` / `inD --help`（`calibrate_npc`、`evaluate`、`qualify`） |
 | `rounD` 闭环评价与交接验证 | [世界评价](rounD/world_evaluation.py) · [交接验证](rounD/causal_response_validation.py) |
-| 四域事实保持与空间负对照绘图 | `python -m hierarchical_world_model.comparison.plot_topology_evidence` |
 | 四域移交与接管图 | [绘图入口](comparison/conformal_style_figures.py)只读取汇总表，运行 `python -m hierarchical_world_model.comparison.conformal_style_figures` 会更新对应 PNG |
 | 单元测试 | `python -m pytest -q hierarchical_world_model/tests` |
 
@@ -61,7 +60,6 @@ $I_i$ 为归一化跟驰压力和约束释放信号的最大值。车辆进入�
 
 highD 以 Train 整段带符号的位置和航向误差划分 8 组，每组 32 个带频数权重的代表。两车配对枚举有 1,024 种组合。冻结基线用固定种子的二维 Sobol 点分别经两组权重的逆累积分布挑出 16 对。$16=2^4$ 符合 [Sobol 序列的平衡采样条件](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.qmc.Sobol.html)。其余三个数据集取 16 个经验分位代表并固定置换配对。16 决定抽样成本和单票分辨率，无法推出统计最优，也不能把一票解释为 6.25% 的真实碰撞概率。检验样本数时保持阈值 1/16 不动，另记任意一票触发的结果，避免同时改变两个因素。
 
-[提前停止诊断](highD/support_resolution.py)对固定经验乘积分布提供一种可选的提前停止判据。将各组合按频数乘积 $w_k$ 递减排序，令 $W=\sum w_k$，$L=\sum_{\mathrm{已查}}w_k h_k$，$U=L+\sum_{\mathrm{未查}}w_k$。若 $16L\ge W$ 则触发，若 $16U<W$ 则排除，其余情况增加检查数。等号归入触发。先按包络排除所有时刻都不可能接触的车对，余下按 16、32、64 至 1,024 逐步扩大。该诊断只在几何网格上运行。[边界与控制结果](../results/hierarchical_world_model/highD/bridge/README.md#交接支持度的数值检验) · [Lean 4 规约](../lean4/CertifiedTail.lean)
 
 ## 四域同前缀分叉
 

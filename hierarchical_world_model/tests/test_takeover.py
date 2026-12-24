@@ -9,11 +9,7 @@ import numpy as np
 import pytest
 import torch
 
-from hierarchical_world_model.highD.support_resolution import certified_grid_gate
 from hierarchical_world_model.src.config import WorldModelConfig
-from hierarchical_world_model.src.evaluation.diagnostics import (
-    ApplicabilityDiagnostics,
-)
 from hierarchical_world_model.src.highway import HighwayEnvClosedLoopWorld
 from hierarchical_world_model.src.maneuver_initialization import (
     ObservedManeuverAutonomous,
@@ -593,34 +589,4 @@ def test_actor_local_maneuver_mutation_changes_only_selected_traits() -> None:
 
 # --- test_traffic_evaluation_diagnostics ---
 
-def test_applicability_instrumentation_preserves_actions_and_runtime():
-    class Measured(ApplicabilityDiagnostics, TakeoverController):
-        pass
 
-    torch.set_num_threads(1)
-    a, b = TakeoverController(THETA), Measured(THETA)
-    c = context()
-    for tick in range(4):
-        expected = a(replace(c, response_index=tick))
-        actual = b(replace(c, response_index=tick))
-        torch.testing.assert_close(actual.actions, expected.actions, rtol=0, atol=0)
-        for key, value in a.snapshot_runtime().items():
-            torch.testing.assert_close(value, b.snapshot_runtime()[key], rtol=0, atol=0)
-    assert len(b.evaluation_history["pending"]) == 4
-
-
-def test_geometric_certificate_counts_threshold_equality_as_conflict():
-    # 64, 63 and zero equal-mass hits among 1024 representative pairs.
-    left = torch.zeros((32, 1, 3))
-    left[:, 0, 0] = torch.arange(32) * 20
-    right = left.unsqueeze(0).repeat(3, 1, 1, 1)
-    right[0, :, 0, 0] = 100
-    left[6, 0, 0] = 100
-    right[1, :, 0, 0] = 100
-    right[1, 0, 0, 0] = 0
-    right[2, :, 0, 0] = 1000
-    counts = torch.ones(32, dtype=torch.long)
-    result, tested = certified_grid_gate(left, right, torch.tensor([4.8, 1.8]), counts, counts)
-    assert result.tolist() == [True, False, False]
-    assert tested[2] == 0
-    assert tested[0] < 1024

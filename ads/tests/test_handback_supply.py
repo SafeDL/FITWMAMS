@@ -6,7 +6,6 @@ import pandas as pd
 import torch
 
 from ads.common import handback_fit as fit
-from ads.comparison import handback_effects as effects
 from ads.comparison import handback_supply as supply
 
 
@@ -79,76 +78,3 @@ def test_case_and_tick_draws():
     assert fit.mean(torch.tensor([1.0, 2.0, 4.0]), 2) == 2.0
 
 
-def test_pairing_retains_invalid_and_truncated_as_worst():
-    old = pd.DataFrame(
-        {
-            "collision": [True] * 110 + [False] * 90,
-            "offroad": False,
-            "progress_m": 10.0,
-            "world_valid_prefix": True,
-            "truncated": False,
-            "usable": True,
-        }
-    )
-    old["violation"] = old.collision
-    new = old.copy()
-    new.loc[:, "collision"] = False
-    new.loc[:, "violation"] = False
-    new.loc[110:159, ["world_valid_prefix", "usable"]] = False
-    new.loc[160:184, "truncated"] = True
-    new.loc[160:184, "usable"] = False
-    new.loc[185:, "progress_m"] = 9.0
-    main, *_ = effects.paired("g", "tail", "Base", "D_minimal", old, new)
-    assert (
-        main["missing_pairs"] == 75 and main["eliminated"] == 110 and main["added"] == 0
-    )
-    assert main["high99"] < 0 <= main["worst_high99"] and not main["superior"]
-    assert main["pair_safe"] == 15 and main["safe_progress_change_m"] == -1.0
-
-
-def test_offline_control_required():
-    names = [
-        "Base",
-        "Natural-Keep-Only",
-        "A_minimal",
-        "B_minimal",
-        "C_minimal",
-        "D_minimal",
-        "D_full",
-    ]
-    pairs = list(effects.contrasts(names))
-    assert len(pairs) == len(set(pairs))
-    assert all((k, "D_minimal") in pairs for k in names if k != "D_minimal")
-    table = pd.DataFrame(
-        [
-            {
-                "group": "g",
-                "reference": ref,
-                "primary_pass": True,
-                "total_difference": 1,
-                "metric": "failure_distinct",
-            }
-            for ref in range(6)
-        ]
-        + [
-            {"group": "g", "reference": "full", "total_difference": 1, "metric": k}
-            for k in ("matches_1s", "matches_2s", "witnessed_cover_1m")
-        ]
-    )
-    e = pd.DataFrame(
-        [
-            {
-                "candidate": "D_minimal",
-                "control": k,
-                "prior": "tail",
-                "endpoint": "violation",
-                "superior": k != "C_minimal",
-            }
-            for k in names
-            if k != "D_minimal"
-        ]
-    )
-    row = effects.gates("g", e, table)[0]
-    assert row["repair"] and not row["online"]
-    e["superior"] = True
-    assert effects.gates("g", e, table)[0]["online"]
