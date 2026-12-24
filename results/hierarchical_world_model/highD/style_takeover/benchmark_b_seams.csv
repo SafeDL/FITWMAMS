@@ -1,0 +1,5 @@
+domain,planner,method,events,max_c0_jump_m,mean_da_switch,max_da_switch,mean_dsteer_or_yaw_switch,prefix_bitwise_equal
+highD,CaRL,路线 Frenet 定向共形移交加既有规则基座,375,0.0,0.1299285291101333,0.48017502,0.00139317195168,1.0
+highD,CaRL,路线 Frenet 定向共形移交加变分因果风格编码器,375,0.0,0.09994998147733335,0.48017502,0.0010507872334533333,1.0
+highD,Diffusion Planner,路线 Frenet 定向共形移交加既有规则基座,390,0.0,0.2023430773391282,0.48017502,0.001494838502615385,1.0
+highD,Diffusion Planner,路线 Frenet 定向共形移交加变分因果风格编码器,390,0.0,0.1485873245025641,0.4802227,0.0011365716040128205,1.0

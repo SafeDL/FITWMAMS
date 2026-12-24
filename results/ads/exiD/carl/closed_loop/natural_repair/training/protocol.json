@@ -1,0 +1,21 @@
+{
+  "master": 20260926,
+  "group": "exiD",
+  "domain": "exiD",
+  "planner": "carl",
+  "world": "integrated_conformal_counterfactual",
+  "shield": false,
+  "base_sha256": "16c5f47aa1b9aa520ff911b1456b4a055ec89c5785581f9ba006f45d3325432a",
+  "updates": 250,
+  "batch": 12,
+  "selection_protocol_sha256": "53089f59bd32bf624847f0134812faa926e9b810576deff1abc7ba650e8526e2",
+  "roster_sha256": "9ccb91d0fc40ee8dca78e2768202263128900a59e1bccfae2f7095ad794a9d20",
+  "supply_protocol_sha256": "3b1068dd051dd6512ac5fd47a372a23bd2787e89fcdf919f6abd7d1ffea64519",
+  "targets": [
+    [
+      "minimal_k_star_natural",
+      "minimal"
+    ]
+  ],
+  "recipe": "aligned_5step_pose_rollout_two_tick_10hz"
+}

@@ -1,0 +1,23 @@
+{
+  "settings": {
+    "master_seed": 20260926,
+    "runtime": {
+      "device": "cuda",
+      "world_device": "cpu",
+      "torch_threads": 1,
+      "generation_batch_size": 32,
+      "workers": 8,
+      "expert_workers": 16
+    },
+    "world_config": "hierarchical_world_model/config.yaml",
+    "evt_model": "results/evt/highD/evt_model.json",
+    "ddim_steps": 20,
+    "evaluation": {
+      "natural_flow_checkpoint": "results/normalizing_flow/highD/natural/checkpoints/scenario_flow.pt"
+    },
+    "run_kind": "highD_safety"
+  },
+  "adapter": "5740d2d701d6d3b4965e42bbc783539ab27fd1718be2e4eeceb90bc2be9da4a7",
+  "generator": "5b220bf5bcc450686bb2513e780ef42728754f5a3f5f4fa8e4a27e1cb2fddeb0",
+  "runner": "f2ea7e71bc835449f72c1b2262f2bfc10a9bd14868b281ab0671078b63173fff"
+}

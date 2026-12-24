@@ -2,6 +2,8 @@
 
 ## 分层交通世界与因果交接
 
+**离场接触复核。** 对 [37,698 次事实与脚本执行](response/exit_replay/coverage.csv.gz)中可能出现离场的 23,898 次按原输入复跑。在 [29,924 个车辆离场步](response/exit_replay/departures.csv.gz)直接读取后端接触对，发现 242 条离场背景接触记录，未涉及自车。4 个窗口共 32 次执行的有效前缀缩短。按新截止点重算[事实误差](response/exit_replay/factual.csv)、[分层结果](response/exit_replay/strata.csv)和[方向一致的动作检出](response/exit_replay/responses.csv)。Emp 与 Det 配对的 3,357 次机会中，Det 由 237 次降至 236 次，Emp 仍为 65 次。计数反映脚本下的响应，不能解释为人类反应时间。原始逐帧记录保留。
+
 冻结世界使用 Val 选出的全角色因果交接，以及带地图可行性回退的结点平滑残差参考。IDM、残差和完整经验误差轨迹使用 Train 拟合。16 组误差轨迹保留多时刻的车辆位置与航向，交接根据当前可见的约束变化以及屏蔽自车前后的响应差异触发。[世界验证](world_evaluation/world_result.json) · [因果响应冻结](world_assets/causal_response_frozen.json) · [参考、动力学与误差库](world_assets/frozen.json)
 
 四段留出录像的 3,154 个事实窗中，选择性交接保留 14,141 / 14,211 辆背景车的参考行为。始终参考、选择性交接、始终自主的观测 ADE 依次约为 0.650、0.653、5.590 m。ADE/FDE 的比较范围为事实观测与参考保持。对同一前缀的受控脚本分别记录刺激、可见约束变化、交接和动作检出。遗漏与尚未入场的邻车单列，具体方位按决策时可见状态记录。[事实比较](world_evaluation/causal_response_fixed/four_modes_factual.csv) · [受控情境](world_evaluation/causal_response_fixed/controlled_by_context.csv)
@@ -29,11 +31,6 @@
 费用表记录原始抽样、残差推断、地图内参考调整、背景物理预演和筛后重跑。筛前每个样本的串行生成和参考构造费用为长尾 0.338 s、常规 0.268 s。筛后将所有拒收计入，对应的串行累计费用为 1.274 s、0.828 s。耗时为运行实测，跨硬件可用物理步和候选数复核。
 
 主要拒收原因是背景预测撞击包络、背景互撞和背景越界。长尾依次涉及 378、377、157 次，常规依次涉及 221、219、86 次。原因可重叠。初态投影失败计入原始抽样次数和生成费用。[完整数值](qualification/qualification_comparison.json) · [长尾拒绝原因](qualification/tail_rejected_reasons.csv) · [常规拒绝原因](qualification/natural_rejected_reasons.csv)
-
-```bash
-conda activate tread
-FITWMAMS_ROUND_RUN=traffic_world python -m hierarchical_world_model.rounD.qualification_experiment
-```
 
 ## 官方 Flow Planner 部署
 

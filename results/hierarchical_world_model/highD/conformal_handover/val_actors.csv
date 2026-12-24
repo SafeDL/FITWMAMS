@@ -1,0 +1,633 @@
+dataset,window,maneuver,context,offset_m,mode,slot,group,prefix_equal,stimulus,prefix_frames,constraint,ownership,extra_ownership,action,first_contact,first_offroad,baseline_first_offroad,baseline_ego_offroad,baseline_npc_offroad,exit_by_contact,baseline_contact,offroad,ego_offroad,post_frames,max_step_error_m,max_abs_accel,switch_error_m,switch_accel,fixed_group,fixed_constraint,arm,horizon_s
+highD,nat_01_000380_007804,free,unknown,0.0,selective,1,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.0001320839,0.16608238,,,other,,冻结 16 对经验误差移交基线,1.48
+highD,nat_03_000350_009176,free,unknown,0.0,selective,1,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.0002527833,0.3150463,,,other,,冻结 16 对经验误差移交基线,1.48
+highD,nat_01_000576_011760,following,unknown,0.0,selective,1,local_changed,True,25,26,28.0,,,,,,,False,False,False,,False,False,124,0.0005828142,0.7283211,,,local_changed,28.0,冻结 16 对经验误差移交基线,1.48
+highD,nat_01_000576_011760,following,unknown,0.0,selective,2,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00032824278,0.40926933,,,other,,冻结 16 对经验误差移交基线,1.48
+highD,nat_56_000985_012931,following,unknown,0.0,selective,1,local_changed,True,25,26,28.0,,,,,,,False,False,False,,False,False,124,0.00038433075,0.47807693,,,local_changed,28.0,冻结 16 对经验误差移交基线,1.48
+highD,nat_56_000985_012931,following,unknown,0.0,selective,2,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00015282631,0.19202232,,,other,,冻结 16 对经验误差移交基线,1.48
+highD,nat_20_000269_004917,following,unknown,0.0,selective,1,local_changed,True,25,26,28.0,,,,,,,False,False,False,,False,False,124,0.0005040169,0.62828064,,,local_changed,28.0,冻结 16 对经验误差移交基线,1.48
+highD,nat_20_000269_004917,following,unknown,0.0,selective,2,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00017011166,0.20675659,,,other,,冻结 16 对经验误差移交基线,1.48
+highD,nat_27_001717_019701,free,unknown,0.0,selective,1,other,True,25,26,,,,,,,,False,False,False,,False,False,124,6.681681e-05,0.067567825,,,other,,冻结 16 对经验误差移交基线,1.48
+highD,nat_01_000889_018887,cut_in,unknown,-3.5,selective,1,local_changed,True,25,26,37.0,,,,142.0,,,False,False,False,,False,False,117,7.843971e-05,0.09326935,,,local_changed,37.0,冻结 16 对经验误差移交基线,1.48
+highD,nat_01_000889_018887,cut_in,unknown,-3.5,selective,2,local_changed,True,25,26,37.0,54.0,54.0,66.0,142.0,,,False,False,False,,False,False,117,0.0010530949,1.3166428,0.00028324127197265625,0.3566741943359375,local_changed,37.0,冻结 16 对经验误差移交基线,1.48
+highD,nat_01_000889_018887,cut_in,unknown,-3.5,selective,3,local_changed,True,25,26,46.0,,,,142.0,,,False,False,False,,False,False,117,9.36389e-05,0.11200905,,,local_changed,46.0,冻结 16 对经验误差移交基线,1.48
+highD,nat_01_000889_018887,cut_in,unknown,-3.5,selective,4,local_changed,True,25,26,44.0,,,,142.0,,,False,False,False,,False,False,117,0.00026977062,0.3376484,,,local_changed,44.0,冻结 16 对经验误差移交基线,1.48
+highD,nat_41_001463_016867,cut_in,unknown,-3.5,selective,1,local_changed,True,25,26,37.0,,,,,148.0,,False,False,False,,False,True,124,0.0002143383,0.26459694,,,local_changed,37.0,冻结 16 对经验误差移交基线,1.48
+highD,nat_41_001463_016867,cut_in,unknown,-3.5,selective,2,far,True,25,26,,,,,,148.0,,False,False,False,,False,True,124,0.00034868717,0.43559074,,,far,,冻结 16 对经验误差移交基线,1.48
+highD,nat_41_001463_016867,cut_in,unknown,-3.5,selective,3,far,True,25,26,,,,,,148.0,,False,False,False,,False,True,124,0.00063979626,0.7949829,,,far,,冻结 16 对经验误差移交基线,1.48
+highD,nat_41_001463_016867,cut_in,unknown,-3.5,selective,4,local_changed,True,25,26,45.0,,,,,148.0,,False,False,False,,False,True,124,0.00011074543,0.13155937,,,local_changed,45.0,冻结 16 对经验误差移交基线,1.48
+highD,nat_20_000272_005094,cut_in,unknown,-3.5,selective,1,local_changed,True,25,26,37.0,,,,,0.0,0.0,False,False,False,,False,False,124,0.000528574,0.66080093,,,local_changed,37.0,冻结 16 对经验误差移交基线,1.48
+highD,nat_20_000272_005094,cut_in,unknown,-3.5,selective,2,local_changed,True,25,26,37.0,,,,,0.0,0.0,False,False,False,,False,False,124,0.00045776367,0.56905746,,,local_changed,37.0,冻结 16 对经验误差移交基线,1.48
+highD,nat_20_000272_005094,cut_in,unknown,-3.5,selective,3,far,True,25,26,,,,,,0.0,0.0,False,False,False,,False,False,124,0.00026220083,0.32696724,,,far,,冻结 16 对经验误差移交基线,1.48
+highD,nat_20_000272_005094,cut_in,unknown,-3.5,selective,4,separated,True,25,26,,,,,,0.0,0.0,False,True,False,,True,False,124,5.733967e-05,0.070381165,,,separated,,冻结 16 对经验误差移交基线,1.48
+highD,nat_47_002091_021510,release,unknown,3.5,selective,1,local_changed,True,25,26,37.0,,,,,,,False,False,False,,False,False,124,0.00033569336,0.41894913,,,local_changed,37.0,冻结 16 对经验误差移交基线,1.48
+highD,nat_47_002091_021510,release,unknown,3.5,selective,2,separated,True,25,26,,,,,,,,False,False,False,,False,False,124,0.0004118681,0.51584244,,,separated,,冻结 16 对经验误差移交基线,1.48
+highD,nat_47_002091_021510,release,unknown,3.5,selective,3,separated,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00057017803,0.7136345,,,separated,,冻结 16 对经验误差移交基线,1.48
+highD,nat_47_002091_021510,release,unknown,3.5,selective,4,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00029933453,0.3674507,,,other,,冻结 16 对经验误差移交基线,1.48
+highD,nat_27_000422_004483,release,unknown,3.5,selective,1,local_changed,True,25,26,37.0,,,,,,,False,False,False,,False,False,124,0.00034344196,0.4284382,,,local_changed,37.0,冻结 16 对经验误差移交基线,1.48
+highD,nat_27_000422_004483,release,unknown,3.5,selective,2,local_changed,True,25,26,37.0,,,,,,,False,False,False,,False,False,124,0.00032037497,0.4014969,,,local_changed,37.0,冻结 16 对经验误差移交基线,1.48
+highD,nat_27_000422_004483,release,unknown,3.5,selective,3,separated,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00045329332,0.5663872,,,separated,,冻结 16 对经验误差移交基线,1.48
+highD,nat_27_000422_004483,release,unknown,3.5,selective,4,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00032699108,0.40869713,,,other,,冻结 16 对经验误差移交基线,1.48
+highD,nat_47_002374_024541,release,unknown,3.5,selective,1,local_changed,True,25,26,37.0,,,,,,,False,False,False,,False,False,124,0.0006611347,0.82674026,,,local_changed,37.0,冻结 16 对经验误差移交基线,1.48
+highD,nat_47_002374_024541,release,unknown,3.5,selective,2,local_changed,True,25,26,37.0,,,,,,,False,False,False,,False,False,124,0.0002862215,0.34956932,,,local_changed,37.0,冻结 16 对经验误差移交基线,1.48
+highD,nat_47_002374_024541,release,unknown,3.5,selective,3,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00042009354,0.5250931,,,other,,冻结 16 对经验误差移交基线,1.48
+highD,nat_47_002374_024541,release,unknown,3.5,selective,4,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00019598007,0.24080276,,,other,,冻结 16 对经验误差移交基线,1.48
+highD,nat_20_001053_022073,free,none,0.0,selective,1,other,True,25,26,,,,,,32.0,32.0,False,True,False,,True,False,124,0.00013965368,0.1636982,,,other,,冻结 16 对经验误差移交基线,1.48
+highD,nat_56_001241_016048,free,none,0.0,selective,1,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00025737286,0.31795502,,,other,,冻结 16 对经验误差移交基线,1.48
+highD,nat_50_001561_019896,following,front,0.0,selective,1,separated,True,25,26,,,,,,,,False,False,False,,False,False,124,0.0003117323,0.38518906,,,separated,,冻结 16 对经验误差移交基线,1.48
+highD,nat_50_001561_019896,following,front,0.0,selective,2,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00026261806,0.3173828,,,other,,冻结 16 对经验误差移交基线,1.48
+highD,nat_03_000529_014261,following,both,0.0,selective,1,local_changed,True,25,26,32.0,,,,,,,False,False,False,,False,False,124,7.778406e-05,0.09775162,,,local_changed,32.0,冻结 16 对经验误差移交基线,1.48
+highD,nat_03_000529_014261,following,both,0.0,selective,2,local_changed,True,25,26,56.0,,,,,,,False,False,False,,False,False,124,0.0002605915,0.32525063,,,local_changed,56.0,冻结 16 对经验误差移交基线,1.48
+highD,nat_03_000529_014261,following,both,0.0,selective,3,separated,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00012469292,0.15716553,,,separated,,冻结 16 对经验误差移交基线,1.48
+highD,nat_03_000529_014261,following,both,0.0,selective,4,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.000101327896,0.12731552,,,other,,冻结 16 对经验误差移交基线,1.48
+highD,nat_27_000896_009617,following,front,0.0,selective,1,local_changed,True,25,26,28.0,,,,,,,False,False,False,,False,False,124,0.00028586388,0.34618378,,,local_changed,28.0,冻结 16 对经验误差移交基线,1.48
+highD,nat_27_000896_009617,following,front,0.0,selective,2,far,True,25,26,,,,,,,,False,False,False,,False,False,124,0.0008380413,1.0437965,,,far,,冻结 16 对经验误差移交基线,1.48
+highD,nat_27_000896_009617,following,front,0.0,selective,3,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00012338161,0.14796257,,,other,,冻结 16 对经验误差移交基线,1.48
+highD,nat_01_000247_005280,free,none,0.0,selective,1,far,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00014972687,0.18692017,,,far,,冻结 16 对经验误差移交基线,1.48
+highD,nat_03_000533_014318,following,both,0.0,selective,1,local_changed,True,25,26,28.0,,,,,,,False,False,False,,False,False,124,0.00018292665,0.22716522,,,local_changed,28.0,冻结 16 对经验误差移交基线,1.48
+highD,nat_03_000533_014318,following,both,0.0,selective,2,local_changed,True,25,26,28.0,62.0,62.0,62.0,,,,False,False,False,,False,False,124,0.005929172,7.409239,0.000392913818359375,0.4909515380859375,local_changed,28.0,冻结 16 对经验误差移交基线,1.48
+highD,nat_03_000533_014318,following,both,0.0,selective,3,far,True,25,26,,,,,,,,False,False,False,,False,False,124,8.440018e-05,0.097846985,,,far,,冻结 16 对经验误差移交基线,1.48
+highD,nat_01_000107_002165,cut_in,both,-3.5,selective,1,local_changed,True,25,26,43.0,57.0,,,50.0,58.0,,False,False,False,,True,True,25,2.9683113e-05,0.03595352,,,local_changed,43.0,冻结 16 对经验误差移交基线,1.48
+highD,nat_01_000107_002165,cut_in,both,-3.5,selective,2,local_changed,True,25,26,48.0,71.0,,,50.0,58.0,,False,False,False,,False,True,25,0.00027942657,0.34956932,,,local_changed,48.0,冻结 16 对经验误差移交基线,1.48
+highD,nat_01_000725_015508,cut_in,both,3.5,selective,1,far,True,25,26,,,,,55.0,,,False,False,False,,False,False,30,9.596348e-05,0.117731094,,,far,,冻结 16 对经验误差移交基线,1.48
+highD,nat_01_000725_015508,cut_in,both,3.5,selective,2,local_changed,True,25,26,41.0,,,,55.0,,,False,False,False,,False,False,30,0.00012564659,0.152874,,,local_changed,41.0,冻结 16 对经验误差移交基线,1.48
+highD,nat_01_000725_015508,cut_in,both,3.5,selective,3,local_changed,True,25,26,44.0,30.0,30.0,30.0,55.0,,,False,False,False,,False,False,30,0.0014292002,1.7870903,0.0003497600555419922,0.4378318786621094,local_changed,45.0,冻结 16 对经验误差移交基线,1.48
+highD,nat_20_000759_015732,following,front,0.0,selective,1,local_changed,True,25,26,28.0,,,,,,,False,False,False,,False,False,124,0.00024795532,0.2963066,,,local_changed,28.0,冻结 16 对经验误差移交基线,1.48
+highD,nat_20_000759_015732,following,front,0.0,selective,2,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00014072657,0.17361641,,,other,,冻结 16 对经验误差移交基线,1.48
+highD,nat_27_000204_001989,cut_in,rear,-3.5,selective,1,local_changed,True,25,26,37.0,,,,,,,False,False,False,,False,False,124,0.00014281273,0.1794815,,,local_changed,37.0,冻结 16 对经验误差移交基线,1.48
+highD,nat_27_000204_001989,cut_in,rear,-3.5,selective,2,local_changed,True,25,26,44.0,,,,,,,False,False,False,,False,False,124,0.00011533499,0.14424324,,,local_changed,44.0,冻结 16 对经验误差移交基线,1.48
+highD,nat_56_001534_020365,cut_in,rear,3.5,selective,1,far,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00032138824,0.39834976,,,far,,冻结 16 对经验误差移交基线,1.48
+highD,nat_56_001534_020365,cut_in,rear,3.5,selective,2,local_changed,True,25,26,47.0,87.0,87.0,87.0,,,,False,False,False,,False,False,124,0.006411195,8.000088,4.696846008300781e-05,0.06580352783203125,local_changed,47.0,冻结 16 对经验误差移交基线,1.48
+highD,nat_56_001534_020365,cut_in,rear,3.5,selective,3,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00011277199,0.13446808,,,separated,,冻结 16 对经验误差移交基线,1.48
+highD,nat_56_001534_020365,cut_in,rear,3.5,selective,4,far,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00027954578,0.34942627,,,far,,冻结 16 对经验误差移交基线,1.48
+highD,nat_50_000940_012482,cut_in,rear,3.5,selective,1,local_changed,True,25,26,46.0,31.0,31.0,51.0,55.0,,,False,False,False,,False,False,30,0.0008401871,1.0499954,3.814697265625e-05,0.04925727844238281,local_changed,46.0,冻结 16 对经验误差移交基线,1.48
+highD,nat_20_000628_013070,following,both,0.0,selective,1,local_changed,True,25,26,28.0,,,,,,,False,False,False,,False,False,124,0.00022566319,0.28133392,,,local_changed,28.0,冻结 16 对经验误差移交基线,1.48
+highD,nat_20_000628_013070,following,both,0.0,selective,2,local_changed,True,25,26,55.0,,,,,,,False,False,False,,False,False,124,0.00042283535,0.52747726,,,local_changed,55.0,冻结 16 对经验误差移交基线,1.48
+highD,nat_01_000584_012207,free,rear,0.0,selective,1,local_changed,True,25,26,29.0,48.0,48.0,48.0,,,,False,False,False,,False,False,124,0.001172781,1.4670372,0.00033974647521972656,0.42324066162109375,local_changed,29.0,冻结 16 对经验误差移交基线,1.48
+highD,nat_01_000584_012207,free,rear,0.0,selective,2,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00035130978,0.43888092,,,other,,冻结 16 对经验误差移交基线,1.48
+highD,nat_03_000493_012997,release,none,-3.5,selective,1,local_changed,True,25,26,37.0,,,,,44.0,,False,False,False,,False,True,124,3.7014484e-05,0.04196167,,,local_changed,37.0,冻结 16 对经验误差移交基线,1.48
+highD,nat_03_000493_012997,release,none,-3.5,selective,2,local_changed,True,25,26,129.0,,,,,44.0,,False,False,False,,False,True,124,0.00014221668,0.17819405,,,local_changed,129.0,冻结 16 对经验误差移交基线,1.48
+highD,nat_03_000493_012997,release,none,-3.5,selective,3,other,True,25,26,,,,,,44.0,,False,False,False,,False,True,124,0.00010955334,0.13618469,,,other,,冻结 16 对经验误差移交基线,1.48
+highD,nat_01_000790_016695,free,rear,0.0,selective,1,local_changed,True,25,26,114.0,,,,,74.0,74.0,False,False,False,,False,False,124,0.0003670454,0.45785904,,,local_changed,114.0,冻结 16 对经验误差移交基线,1.48
+highD,nat_01_000790_016695,free,rear,0.0,selective,2,other,True,25,26,,,,,,74.0,74.0,False,True,False,,True,False,124,0.0002719164,0.33025742,,,other,,冻结 16 对经验误差移交基线,1.48
+highD,nat_01_000790_016695,free,rear,0.0,selective,3,far,True,25,26,,,,,,74.0,74.0,False,False,False,,False,False,124,0.00012248755,0.14567375,,,far,,冻结 16 对经验误差移交基线,1.48
+highD,nat_20_000346_006812,release,none,-3.5,selective,1,local_changed,True,25,26,37.0,,,,,78.0,,False,False,False,,False,True,124,0.00015515089,0.19569397,,,local_changed,37.0,冻结 16 对经验误差移交基线,1.48
+highD,nat_20_000346_006812,release,none,-3.5,selective,2,separated,True,25,26,,,,,,78.0,,False,False,False,,False,True,124,0.0001603365,0.19655228,,,separated,,冻结 16 对经验误差移交基线,1.48
+highD,nat_20_000346_006812,release,none,-3.5,selective,3,separated,True,25,26,,,,,,78.0,,False,False,False,,False,True,124,0.001606226,2.009201,,,separated,,冻结 16 对经验误差移交基线,1.48
+highD,nat_03_000344_009099,cut_in,both,-3.5,selective,1,local_changed,True,25,26,37.0,,,,138.0,,,False,False,False,,False,False,113,7.414818e-05,0.07920265,,,local_changed,37.0,冻结 16 对经验误差移交基线,1.48
+highD,nat_03_000344_009099,cut_in,both,-3.5,selective,2,local_changed,True,25,26,37.0,,,,138.0,,,False,False,False,,False,False,113,8.21352e-05,0.09508133,,,local_changed,37.0,冻结 16 对经验误差移交基线,1.48
+highD,nat_03_000344_009099,cut_in,both,-3.5,selective,3,local_changed,True,25,26,42.0,,,,138.0,,,False,False,False,,False,False,113,5.596876e-05,0.06494522,,,local_changed,42.0,冻结 16 对经验误差移交基线,1.48
+highD,nat_03_000344_009099,cut_in,both,-3.5,selective,4,local_changed,True,25,26,42.0,,,,138.0,,,False,False,False,,False,False,113,0.00015860796,0.1917839,,,local_changed,42.0,冻结 16 对经验误差移交基线,1.48
+highD,nat_01_000380_007804,free,unknown,0.0,selective,1,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.0001320839,0.16608238,,,other,,静态码本逐步耦合二态移交,1.48
+highD,nat_03_000350_009176,free,unknown,0.0,selective,1,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.0002527833,0.3150463,,,other,,静态码本逐步耦合二态移交,1.48
+highD,nat_01_000576_011760,following,unknown,0.0,selective,1,local_changed,True,25,26,28.0,,,,,,,False,False,False,,False,False,124,0.0005828142,0.7283211,,,local_changed,28.0,静态码本逐步耦合二态移交,1.48
+highD,nat_01_000576_011760,following,unknown,0.0,selective,2,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00032824278,0.40926933,,,other,,静态码本逐步耦合二态移交,1.48
+highD,nat_56_000985_012931,following,unknown,0.0,selective,1,local_changed,True,25,26,28.0,,,,,,,False,False,False,,False,False,124,0.00038433075,0.47807693,,,local_changed,28.0,静态码本逐步耦合二态移交,1.48
+highD,nat_56_000985_012931,following,unknown,0.0,selective,2,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00015282631,0.19202232,,,other,,静态码本逐步耦合二态移交,1.48
+highD,nat_20_000269_004917,following,unknown,0.0,selective,1,local_changed,True,25,26,28.0,,,,,,,False,False,False,,False,False,124,0.0005040169,0.62828064,,,local_changed,28.0,静态码本逐步耦合二态移交,1.48
+highD,nat_20_000269_004917,following,unknown,0.0,selective,2,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00017011166,0.20675659,,,other,,静态码本逐步耦合二态移交,1.48
+highD,nat_27_001717_019701,free,unknown,0.0,selective,1,other,True,25,26,,,,,,,,False,False,False,,False,False,124,6.681681e-05,0.067567825,,,other,,静态码本逐步耦合二态移交,1.48
+highD,nat_01_000889_018887,cut_in,unknown,-3.5,selective,1,local_changed,True,25,26,37.0,,,,143.0,,,False,False,False,,False,False,118,7.843971e-05,0.09326935,,,local_changed,37.0,静态码本逐步耦合二态移交,1.48
+highD,nat_01_000889_018887,cut_in,unknown,-3.5,selective,2,local_changed,True,25,26,37.0,54.0,54.0,66.0,143.0,,,False,False,False,,False,False,118,0.0010530949,1.3166428,0.00028324127197265625,0.3566741943359375,local_changed,37.0,静态码本逐步耦合二态移交,1.48
+highD,nat_01_000889_018887,cut_in,unknown,-3.5,selective,3,local_changed,True,25,26,46.0,105.0,105.0,105.0,143.0,,,False,False,False,,False,False,118,0.00015366077,0.18606186,8.797645568847656e-05,0.10919570922851562,local_changed,46.0,静态码本逐步耦合二态移交,1.48
+highD,nat_01_000889_018887,cut_in,unknown,-3.5,selective,4,local_changed,True,25,26,44.0,,,,143.0,,,False,False,False,,False,False,118,0.00026977062,0.3376484,,,local_changed,44.0,静态码本逐步耦合二态移交,1.48
+highD,nat_41_001463_016867,cut_in,unknown,-3.5,selective,1,local_changed,True,25,26,37.0,,,,,148.0,,False,False,False,,False,True,124,0.0002143383,0.26459694,,,local_changed,37.0,静态码本逐步耦合二态移交,1.48
+highD,nat_41_001463_016867,cut_in,unknown,-3.5,selective,2,far,True,25,26,,,,,,148.0,,False,False,False,,False,True,124,0.00034868717,0.43559074,,,far,,静态码本逐步耦合二态移交,1.48
+highD,nat_41_001463_016867,cut_in,unknown,-3.5,selective,3,far,True,25,26,,,,,,148.0,,False,False,False,,False,True,124,0.00063979626,0.7949829,,,far,,静态码本逐步耦合二态移交,1.48
+highD,nat_41_001463_016867,cut_in,unknown,-3.5,selective,4,local_changed,True,25,26,45.0,,,,,148.0,,False,False,False,,False,True,124,0.00011074543,0.13155937,,,local_changed,45.0,静态码本逐步耦合二态移交,1.48
+highD,nat_20_000272_005094,cut_in,unknown,-3.5,selective,1,local_changed,True,25,26,37.0,,,,,0.0,0.0,False,False,False,,False,False,124,0.000528574,0.66080093,,,local_changed,37.0,静态码本逐步耦合二态移交,1.48
+highD,nat_20_000272_005094,cut_in,unknown,-3.5,selective,2,local_changed,True,25,26,37.0,,,,,0.0,0.0,False,False,False,,False,False,124,0.00045776367,0.56905746,,,local_changed,37.0,静态码本逐步耦合二态移交,1.48
+highD,nat_20_000272_005094,cut_in,unknown,-3.5,selective,3,far,True,25,26,,,,,,0.0,0.0,False,False,False,,False,False,124,0.00026220083,0.32696724,,,far,,静态码本逐步耦合二态移交,1.48
+highD,nat_20_000272_005094,cut_in,unknown,-3.5,selective,4,separated,True,25,26,,,,,,0.0,0.0,False,True,False,,True,False,124,5.733967e-05,0.070381165,,,separated,,静态码本逐步耦合二态移交,1.48
+highD,nat_47_002091_021510,release,unknown,3.5,selective,1,local_changed,True,25,26,37.0,,,,,,,False,False,False,,False,False,124,0.00033569336,0.41894913,,,local_changed,37.0,静态码本逐步耦合二态移交,1.48
+highD,nat_47_002091_021510,release,unknown,3.5,selective,2,separated,True,25,26,,,,,,,,False,False,False,,False,False,124,0.0004118681,0.51584244,,,separated,,静态码本逐步耦合二态移交,1.48
+highD,nat_47_002091_021510,release,unknown,3.5,selective,3,separated,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00057017803,0.7136345,,,separated,,静态码本逐步耦合二态移交,1.48
+highD,nat_47_002091_021510,release,unknown,3.5,selective,4,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00029933453,0.3674507,,,other,,静态码本逐步耦合二态移交,1.48
+highD,nat_27_000422_004483,release,unknown,3.5,selective,1,local_changed,True,25,26,37.0,,,,,,,False,False,False,,False,False,124,0.00034344196,0.4284382,,,local_changed,37.0,静态码本逐步耦合二态移交,1.48
+highD,nat_27_000422_004483,release,unknown,3.5,selective,2,local_changed,True,25,26,37.0,,,,,,,False,False,False,,False,False,124,0.00032037497,0.4014969,,,local_changed,37.0,静态码本逐步耦合二态移交,1.48
+highD,nat_27_000422_004483,release,unknown,3.5,selective,3,separated,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00045329332,0.5663872,,,separated,,静态码本逐步耦合二态移交,1.48
+highD,nat_27_000422_004483,release,unknown,3.5,selective,4,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00032699108,0.40869713,,,other,,静态码本逐步耦合二态移交,1.48
+highD,nat_47_002374_024541,release,unknown,3.5,selective,1,local_changed,True,25,26,37.0,,,,,,,False,False,False,,False,False,124,0.0006611347,0.82674026,,,local_changed,37.0,静态码本逐步耦合二态移交,1.48
+highD,nat_47_002374_024541,release,unknown,3.5,selective,2,local_changed,True,25,26,37.0,,,,,,,False,False,False,,False,False,124,0.0002862215,0.34956932,,,local_changed,37.0,静态码本逐步耦合二态移交,1.48
+highD,nat_47_002374_024541,release,unknown,3.5,selective,3,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00042009354,0.5250931,,,other,,静态码本逐步耦合二态移交,1.48
+highD,nat_47_002374_024541,release,unknown,3.5,selective,4,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00019598007,0.24080276,,,other,,静态码本逐步耦合二态移交,1.48
+highD,nat_20_001053_022073,free,none,0.0,selective,1,other,True,25,26,,,,,,32.0,32.0,False,True,False,,True,False,124,0.00013965368,0.1636982,,,other,,静态码本逐步耦合二态移交,1.48
+highD,nat_56_001241_016048,free,none,0.0,selective,1,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00025737286,0.31795502,,,other,,静态码本逐步耦合二态移交,1.48
+highD,nat_50_001561_019896,following,front,0.0,selective,1,separated,True,25,26,,,,,,,,False,False,False,,False,False,124,0.0003117323,0.38518906,,,separated,,静态码本逐步耦合二态移交,1.48
+highD,nat_50_001561_019896,following,front,0.0,selective,2,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00026261806,0.3173828,,,other,,静态码本逐步耦合二态移交,1.48
+highD,nat_03_000529_014261,following,both,0.0,selective,1,local_changed,True,25,26,32.0,,,,,,,False,False,False,,False,False,124,7.778406e-05,0.09775162,,,local_changed,32.0,静态码本逐步耦合二态移交,1.48
+highD,nat_03_000529_014261,following,both,0.0,selective,2,local_changed,True,25,26,56.0,,,,,,,False,False,False,,False,False,124,0.0002605915,0.32525063,,,local_changed,56.0,静态码本逐步耦合二态移交,1.48
+highD,nat_03_000529_014261,following,both,0.0,selective,3,separated,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00012469292,0.15716553,,,separated,,静态码本逐步耦合二态移交,1.48
+highD,nat_03_000529_014261,following,both,0.0,selective,4,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.000101327896,0.12731552,,,other,,静态码本逐步耦合二态移交,1.48
+highD,nat_27_000896_009617,following,front,0.0,selective,1,local_changed,True,25,26,28.0,,,,,,,False,False,False,,False,False,124,0.00028586388,0.34618378,,,local_changed,28.0,静态码本逐步耦合二态移交,1.48
+highD,nat_27_000896_009617,following,front,0.0,selective,2,far,True,25,26,,,,,,,,False,False,False,,False,False,124,0.0008380413,1.0437965,,,far,,静态码本逐步耦合二态移交,1.48
+highD,nat_27_000896_009617,following,front,0.0,selective,3,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00012338161,0.14796257,,,other,,静态码本逐步耦合二态移交,1.48
+highD,nat_01_000247_005280,free,none,0.0,selective,1,far,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00014972687,0.18692017,,,far,,静态码本逐步耦合二态移交,1.48
+highD,nat_03_000533_014318,following,both,0.0,selective,1,local_changed,True,25,26,28.0,,,,,,,False,False,False,,False,False,124,0.00018292665,0.22716522,,,local_changed,28.0,静态码本逐步耦合二态移交,1.48
+highD,nat_03_000533_014318,following,both,0.0,selective,2,local_changed,True,25,26,28.0,62.0,62.0,62.0,,,,False,False,False,,False,False,124,0.005929172,7.409239,0.000392913818359375,0.4909515380859375,local_changed,28.0,静态码本逐步耦合二态移交,1.48
+highD,nat_03_000533_014318,following,both,0.0,selective,3,far,True,25,26,,,,,,,,False,False,False,,False,False,124,8.440018e-05,0.097846985,,,far,,静态码本逐步耦合二态移交,1.48
+highD,nat_01_000107_002165,cut_in,both,-3.5,selective,1,local_changed,True,25,26,43.0,30.0,30.0,34.0,49.0,60.0,,False,False,False,,True,True,24,8.672476e-05,0.10895729,7.623434066772461e-05,0.09531974792480469,local_changed,43.0,静态码本逐步耦合二态移交,1.48
+highD,nat_01_000107_002165,cut_in,both,-3.5,selective,2,local_changed,True,25,26,48.0,,,,49.0,60.0,,False,False,False,,False,True,24,0.00027942657,0.34956932,,,local_changed,48.0,静态码本逐步耦合二态移交,1.48
+highD,nat_01_000725_015508,cut_in,both,3.5,selective,1,far,True,25,26,,,,,55.0,,,False,False,False,,False,False,30,9.596348e-05,0.117731094,,,far,,静态码本逐步耦合二态移交,1.48
+highD,nat_01_000725_015508,cut_in,both,3.5,selective,2,local_changed,True,25,26,41.0,,,,55.0,,,False,False,False,,False,False,30,0.00012564659,0.152874,,,local_changed,41.0,静态码本逐步耦合二态移交,1.48
+highD,nat_01_000725_015508,cut_in,both,3.5,selective,3,local_changed,True,25,26,44.0,30.0,30.0,30.0,55.0,,,False,False,False,,False,False,30,0.0014292002,1.7870903,0.0003497600555419922,0.4378318786621094,local_changed,45.0,静态码本逐步耦合二态移交,1.48
+highD,nat_20_000759_015732,following,front,0.0,selective,1,local_changed,True,25,26,28.0,,,,,,,False,False,False,,False,False,124,0.00024795532,0.2963066,,,local_changed,28.0,静态码本逐步耦合二态移交,1.48
+highD,nat_20_000759_015732,following,front,0.0,selective,2,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00014072657,0.17361641,,,other,,静态码本逐步耦合二态移交,1.48
+highD,nat_27_000204_001989,cut_in,rear,-3.5,selective,1,local_changed,True,25,26,37.0,,,,,,,False,False,False,,False,False,124,0.00014281273,0.1794815,,,local_changed,37.0,静态码本逐步耦合二态移交,1.48
+highD,nat_27_000204_001989,cut_in,rear,-3.5,selective,2,local_changed,True,25,26,44.0,,,,,,,False,False,False,,False,False,124,0.00011533499,0.14424324,,,local_changed,44.0,静态码本逐步耦合二态移交,1.48
+highD,nat_56_001534_020365,cut_in,rear,3.5,selective,1,far,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00032138824,0.39834976,,,far,,静态码本逐步耦合二态移交,1.48
+highD,nat_56_001534_020365,cut_in,rear,3.5,selective,2,local_changed,True,25,26,47.0,87.0,87.0,87.0,,,,False,False,False,,False,False,124,0.006411195,8.000088,4.696846008300781e-05,0.06580352783203125,local_changed,47.0,静态码本逐步耦合二态移交,1.48
+highD,nat_56_001534_020365,cut_in,rear,3.5,selective,3,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00011277199,0.13446808,,,separated,,静态码本逐步耦合二态移交,1.48
+highD,nat_56_001534_020365,cut_in,rear,3.5,selective,4,far,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00027954578,0.34942627,,,far,,静态码本逐步耦合二态移交,1.48
+highD,nat_50_000940_012482,cut_in,rear,3.5,selective,1,local_changed,True,25,26,46.0,31.0,31.0,51.0,55.0,,,False,False,False,,False,False,30,0.0008401871,1.0499954,3.814697265625e-05,0.04925727844238281,local_changed,46.0,静态码本逐步耦合二态移交,1.48
+highD,nat_20_000628_013070,following,both,0.0,selective,1,local_changed,True,25,26,28.0,,,,,,,False,False,False,,False,False,124,0.00022566319,0.28133392,,,local_changed,28.0,静态码本逐步耦合二态移交,1.48
+highD,nat_20_000628_013070,following,both,0.0,selective,2,local_changed,True,25,26,55.0,,,,,,,False,False,False,,False,False,124,0.00042283535,0.52747726,,,local_changed,55.0,静态码本逐步耦合二态移交,1.48
+highD,nat_01_000584_012207,free,rear,0.0,selective,1,local_changed,True,25,26,29.0,48.0,48.0,48.0,,,,False,False,False,,False,False,124,0.001172781,1.4670372,0.00033974647521972656,0.42324066162109375,local_changed,29.0,静态码本逐步耦合二态移交,1.48
+highD,nat_01_000584_012207,free,rear,0.0,selective,2,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00035130978,0.43888092,,,other,,静态码本逐步耦合二态移交,1.48
+highD,nat_03_000493_012997,release,none,-3.5,selective,1,local_changed,True,25,26,37.0,,,,,44.0,,False,False,False,,False,True,124,3.7014484e-05,0.04196167,,,local_changed,37.0,静态码本逐步耦合二态移交,1.48
+highD,nat_03_000493_012997,release,none,-3.5,selective,2,local_changed,True,25,26,129.0,,,,,44.0,,False,False,False,,False,True,124,0.00014221668,0.17819405,,,local_changed,129.0,静态码本逐步耦合二态移交,1.48
+highD,nat_03_000493_012997,release,none,-3.5,selective,3,other,True,25,26,,,,,,44.0,,False,False,False,,False,True,124,0.00010955334,0.13618469,,,other,,静态码本逐步耦合二态移交,1.48
+highD,nat_01_000790_016695,free,rear,0.0,selective,1,local_changed,True,25,26,114.0,,,,,74.0,74.0,False,False,False,,False,False,124,0.0003670454,0.45785904,,,local_changed,114.0,静态码本逐步耦合二态移交,1.48
+highD,nat_01_000790_016695,free,rear,0.0,selective,2,other,True,25,26,,,,,,74.0,74.0,False,True,False,,True,False,124,0.0002719164,0.33025742,,,other,,静态码本逐步耦合二态移交,1.48
+highD,nat_01_000790_016695,free,rear,0.0,selective,3,far,True,25,26,,,,,,74.0,74.0,False,False,False,,False,False,124,0.00012248755,0.14567375,,,far,,静态码本逐步耦合二态移交,1.48
+highD,nat_20_000346_006812,release,none,-3.5,selective,1,local_changed,True,25,26,37.0,,,,,78.0,,False,False,False,,False,True,124,0.00015515089,0.19569397,,,local_changed,37.0,静态码本逐步耦合二态移交,1.48
+highD,nat_20_000346_006812,release,none,-3.5,selective,2,separated,True,25,26,,,,,,78.0,,False,False,False,,False,True,124,0.0001603365,0.19655228,,,separated,,静态码本逐步耦合二态移交,1.48
+highD,nat_20_000346_006812,release,none,-3.5,selective,3,separated,True,25,26,,,,,,78.0,,False,False,False,,False,True,124,0.001606226,2.009201,,,separated,,静态码本逐步耦合二态移交,1.48
+highD,nat_03_000344_009099,cut_in,both,-3.5,selective,1,local_changed,True,25,26,37.0,,,,137.0,,,False,False,False,,False,False,112,7.414818e-05,0.07920265,,,local_changed,37.0,静态码本逐步耦合二态移交,1.48
+highD,nat_03_000344_009099,cut_in,both,-3.5,selective,2,local_changed,True,25,26,37.0,,,,137.0,,,False,False,False,,False,False,112,8.21352e-05,0.09508133,,,local_changed,37.0,静态码本逐步耦合二态移交,1.48
+highD,nat_03_000344_009099,cut_in,both,-3.5,selective,3,local_changed,True,25,26,42.0,101.0,101.0,101.0,137.0,,,False,False,False,,False,False,112,0.00013196468,0.1531601,0.00011789798736572266,0.15316009521484375,local_changed,42.0,静态码本逐步耦合二态移交,1.48
+highD,nat_03_000344_009099,cut_in,both,-3.5,selective,4,local_changed,True,25,26,42.0,,,,137.0,,,False,False,False,,False,False,112,0.00015860796,0.1917839,,,local_changed,42.0,静态码本逐步耦合二态移交,1.48
+highD,nat_01_000380_007804,free,unknown,0.0,selective,1,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.0001320839,0.16608238,,,other,,零误差标称配对对照,1.48
+highD,nat_03_000350_009176,free,unknown,0.0,selective,1,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.0002527833,0.3150463,,,other,,零误差标称配对对照,1.48
+highD,nat_01_000576_011760,following,unknown,0.0,selective,1,local_changed,True,25,26,28.0,,,,,,,False,False,False,,False,False,124,0.0005828142,0.7283211,,,local_changed,28.0,零误差标称配对对照,1.48
+highD,nat_01_000576_011760,following,unknown,0.0,selective,2,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00032824278,0.40926933,,,other,,零误差标称配对对照,1.48
+highD,nat_56_000985_012931,following,unknown,0.0,selective,1,local_changed,True,25,26,28.0,,,,,,,False,False,False,,False,False,124,0.00038433075,0.47807693,,,local_changed,28.0,零误差标称配对对照,1.48
+highD,nat_56_000985_012931,following,unknown,0.0,selective,2,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00015282631,0.19202232,,,other,,零误差标称配对对照,1.48
+highD,nat_20_000269_004917,following,unknown,0.0,selective,1,local_changed,True,25,26,28.0,,,,,,,False,False,False,,False,False,124,0.0005040169,0.62828064,,,local_changed,28.0,零误差标称配对对照,1.48
+highD,nat_20_000269_004917,following,unknown,0.0,selective,2,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00017011166,0.20675659,,,other,,零误差标称配对对照,1.48
+highD,nat_27_001717_019701,free,unknown,0.0,selective,1,other,True,25,26,,,,,,,,False,False,False,,False,False,124,6.681681e-05,0.067567825,,,other,,零误差标称配对对照,1.48
+highD,nat_01_000889_018887,cut_in,unknown,-3.5,selective,1,local_changed,True,25,26,37.0,,,,143.0,,,False,False,False,,False,False,118,7.843971e-05,0.09326935,,,local_changed,37.0,零误差标称配对对照,1.48
+highD,nat_01_000889_018887,cut_in,unknown,-3.5,selective,2,local_changed,True,25,26,37.0,54.0,54.0,66.0,143.0,,,False,False,False,,False,False,118,0.0010530949,1.3166428,0.00028324127197265625,0.3566741943359375,local_changed,37.0,零误差标称配对对照,1.48
+highD,nat_01_000889_018887,cut_in,unknown,-3.5,selective,3,local_changed,True,25,26,46.0,105.0,105.0,105.0,143.0,,,False,False,False,,False,False,118,0.00015366077,0.18606186,8.797645568847656e-05,0.10919570922851562,local_changed,46.0,零误差标称配对对照,1.48
+highD,nat_01_000889_018887,cut_in,unknown,-3.5,selective,4,local_changed,True,25,26,44.0,,,,143.0,,,False,False,False,,False,False,118,0.00026977062,0.3376484,,,local_changed,44.0,零误差标称配对对照,1.48
+highD,nat_41_001463_016867,cut_in,unknown,-3.5,selective,1,local_changed,True,25,26,37.0,,,,,148.0,,False,False,False,,False,True,124,0.0002143383,0.26459694,,,local_changed,37.0,零误差标称配对对照,1.48
+highD,nat_41_001463_016867,cut_in,unknown,-3.5,selective,2,far,True,25,26,,,,,,148.0,,False,False,False,,False,True,124,0.00034868717,0.43559074,,,far,,零误差标称配对对照,1.48
+highD,nat_41_001463_016867,cut_in,unknown,-3.5,selective,3,far,True,25,26,,,,,,148.0,,False,False,False,,False,True,124,0.00063979626,0.7949829,,,far,,零误差标称配对对照,1.48
+highD,nat_41_001463_016867,cut_in,unknown,-3.5,selective,4,local_changed,True,25,26,45.0,,,,,148.0,,False,False,False,,False,True,124,0.00011074543,0.13155937,,,local_changed,45.0,零误差标称配对对照,1.48
+highD,nat_20_000272_005094,cut_in,unknown,-3.5,selective,1,local_changed,True,25,26,37.0,,,,,0.0,0.0,False,False,False,,False,False,124,0.000528574,0.66080093,,,local_changed,37.0,零误差标称配对对照,1.48
+highD,nat_20_000272_005094,cut_in,unknown,-3.5,selective,2,local_changed,True,25,26,37.0,,,,,0.0,0.0,False,False,False,,False,False,124,0.00045776367,0.56905746,,,local_changed,37.0,零误差标称配对对照,1.48
+highD,nat_20_000272_005094,cut_in,unknown,-3.5,selective,3,far,True,25,26,,,,,,0.0,0.0,False,False,False,,False,False,124,0.00026220083,0.32696724,,,far,,零误差标称配对对照,1.48
+highD,nat_20_000272_005094,cut_in,unknown,-3.5,selective,4,separated,True,25,26,,,,,,0.0,0.0,False,True,False,,True,False,124,5.733967e-05,0.070381165,,,separated,,零误差标称配对对照,1.48
+highD,nat_47_002091_021510,release,unknown,3.5,selective,1,local_changed,True,25,26,37.0,,,,,,,False,False,False,,False,False,124,0.00033569336,0.41894913,,,local_changed,37.0,零误差标称配对对照,1.48
+highD,nat_47_002091_021510,release,unknown,3.5,selective,2,separated,True,25,26,,,,,,,,False,False,False,,False,False,124,0.0004118681,0.51584244,,,separated,,零误差标称配对对照,1.48
+highD,nat_47_002091_021510,release,unknown,3.5,selective,3,separated,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00057017803,0.7136345,,,separated,,零误差标称配对对照,1.48
+highD,nat_47_002091_021510,release,unknown,3.5,selective,4,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00029933453,0.3674507,,,other,,零误差标称配对对照,1.48
+highD,nat_27_000422_004483,release,unknown,3.5,selective,1,local_changed,True,25,26,37.0,,,,,,,False,False,False,,False,False,124,0.00034344196,0.4284382,,,local_changed,37.0,零误差标称配对对照,1.48
+highD,nat_27_000422_004483,release,unknown,3.5,selective,2,local_changed,True,25,26,37.0,,,,,,,False,False,False,,False,False,124,0.00032037497,0.4014969,,,local_changed,37.0,零误差标称配对对照,1.48
+highD,nat_27_000422_004483,release,unknown,3.5,selective,3,separated,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00045329332,0.5663872,,,separated,,零误差标称配对对照,1.48
+highD,nat_27_000422_004483,release,unknown,3.5,selective,4,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00032699108,0.40869713,,,other,,零误差标称配对对照,1.48
+highD,nat_47_002374_024541,release,unknown,3.5,selective,1,local_changed,True,25,26,37.0,,,,,,,False,False,False,,False,False,124,0.0006611347,0.82674026,,,local_changed,37.0,零误差标称配对对照,1.48
+highD,nat_47_002374_024541,release,unknown,3.5,selective,2,local_changed,True,25,26,37.0,,,,,,,False,False,False,,False,False,124,0.0002862215,0.34956932,,,local_changed,37.0,零误差标称配对对照,1.48
+highD,nat_47_002374_024541,release,unknown,3.5,selective,3,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00042009354,0.5250931,,,other,,零误差标称配对对照,1.48
+highD,nat_47_002374_024541,release,unknown,3.5,selective,4,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00019598007,0.24080276,,,other,,零误差标称配对对照,1.48
+highD,nat_20_001053_022073,free,none,0.0,selective,1,other,True,25,26,,,,,,32.0,32.0,False,True,False,,True,False,124,0.00013965368,0.1636982,,,other,,零误差标称配对对照,1.48
+highD,nat_56_001241_016048,free,none,0.0,selective,1,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00025737286,0.31795502,,,other,,零误差标称配对对照,1.48
+highD,nat_50_001561_019896,following,front,0.0,selective,1,separated,True,25,26,,,,,,,,False,False,False,,False,False,124,0.0003117323,0.38518906,,,separated,,零误差标称配对对照,1.48
+highD,nat_50_001561_019896,following,front,0.0,selective,2,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00026261806,0.3173828,,,other,,零误差标称配对对照,1.48
+highD,nat_03_000529_014261,following,both,0.0,selective,1,local_changed,True,25,26,32.0,,,,,,,False,False,False,,False,False,124,7.778406e-05,0.09775162,,,local_changed,32.0,零误差标称配对对照,1.48
+highD,nat_03_000529_014261,following,both,0.0,selective,2,local_changed,True,25,26,56.0,,,,,,,False,False,False,,False,False,124,0.0002605915,0.32525063,,,local_changed,56.0,零误差标称配对对照,1.48
+highD,nat_03_000529_014261,following,both,0.0,selective,3,separated,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00012469292,0.15716553,,,separated,,零误差标称配对对照,1.48
+highD,nat_03_000529_014261,following,both,0.0,selective,4,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.000101327896,0.12731552,,,other,,零误差标称配对对照,1.48
+highD,nat_27_000896_009617,following,front,0.0,selective,1,local_changed,True,25,26,28.0,,,,,,,False,False,False,,False,False,124,0.00028586388,0.34618378,,,local_changed,28.0,零误差标称配对对照,1.48
+highD,nat_27_000896_009617,following,front,0.0,selective,2,far,True,25,26,,,,,,,,False,False,False,,False,False,124,0.0008380413,1.0437965,,,far,,零误差标称配对对照,1.48
+highD,nat_27_000896_009617,following,front,0.0,selective,3,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00012338161,0.14796257,,,other,,零误差标称配对对照,1.48
+highD,nat_01_000247_005280,free,none,0.0,selective,1,far,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00014972687,0.18692017,,,far,,零误差标称配对对照,1.48
+highD,nat_03_000533_014318,following,both,0.0,selective,1,local_changed,True,25,26,28.0,,,,,,,False,False,False,,False,False,124,0.00018292665,0.22716522,,,local_changed,28.0,零误差标称配对对照,1.48
+highD,nat_03_000533_014318,following,both,0.0,selective,2,local_changed,True,25,26,28.0,63.0,63.0,63.0,,,,False,False,False,,False,False,124,0.0061516166,7.688236,0.00038927793502807617,0.4882335662841797,local_changed,28.0,零误差标称配对对照,1.48
+highD,nat_03_000533_014318,following,both,0.0,selective,3,far,True,25,26,,,,,,,,False,False,False,,False,False,124,8.440018e-05,0.097846985,,,far,,零误差标称配对对照,1.48
+highD,nat_01_000107_002165,cut_in,both,-3.5,selective,1,local_changed,True,25,26,43.0,31.0,31.0,35.0,49.0,60.0,,False,False,False,,True,True,24,9.101629e-05,0.11024475,8.851289749145508e-05,0.10981559753417969,local_changed,43.0,零误差标称配对对照,1.48
+highD,nat_01_000107_002165,cut_in,both,-3.5,selective,2,local_changed,True,25,26,48.0,,,,49.0,60.0,,False,False,False,,False,True,24,0.00027942657,0.34956932,,,local_changed,48.0,零误差标称配对对照,1.48
+highD,nat_01_000725_015508,cut_in,both,3.5,selective,1,far,True,25,26,,,,,55.0,,,False,False,False,,False,False,30,9.596348e-05,0.117731094,,,far,,零误差标称配对对照,1.48
+highD,nat_01_000725_015508,cut_in,both,3.5,selective,2,local_changed,True,25,26,41.0,,,,55.0,,,False,False,False,,False,False,30,0.00012564659,0.152874,,,local_changed,41.0,零误差标称配对对照,1.48
+highD,nat_01_000725_015508,cut_in,both,3.5,selective,3,local_changed,True,25,26,44.0,31.0,31.0,31.0,55.0,,,False,False,False,,False,False,30,0.0014313459,1.7895699,0.0003489255905151367,0.4364013671875,local_changed,45.0,零误差标称配对对照,1.48
+highD,nat_20_000759_015732,following,front,0.0,selective,1,local_changed,True,25,26,28.0,,,,,,,False,False,False,,False,False,124,0.00024795532,0.2963066,,,local_changed,28.0,零误差标称配对对照,1.48
+highD,nat_20_000759_015732,following,front,0.0,selective,2,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00014072657,0.17361641,,,other,,零误差标称配对对照,1.48
+highD,nat_27_000204_001989,cut_in,rear,-3.5,selective,1,local_changed,True,25,26,37.0,,,,,,,False,False,False,,False,False,124,0.00014281273,0.1794815,,,local_changed,37.0,零误差标称配对对照,1.48
+highD,nat_27_000204_001989,cut_in,rear,-3.5,selective,2,local_changed,True,25,26,44.0,,,,,,,False,False,False,,False,False,124,0.00011533499,0.14424324,,,local_changed,44.0,零误差标称配对对照,1.48
+highD,nat_56_001534_020365,cut_in,rear,3.5,selective,1,far,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00032138824,0.39834976,,,far,,零误差标称配对对照,1.48
+highD,nat_56_001534_020365,cut_in,rear,3.5,selective,2,local_changed,True,25,26,47.0,87.0,87.0,87.0,,,,False,False,False,,False,False,124,0.006411195,8.000088,4.696846008300781e-05,0.06580352783203125,local_changed,47.0,零误差标称配对对照,1.48
+highD,nat_56_001534_020365,cut_in,rear,3.5,selective,3,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00011277199,0.13446808,,,separated,,零误差标称配对对照,1.48
+highD,nat_56_001534_020365,cut_in,rear,3.5,selective,4,far,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00027954578,0.34942627,,,far,,零误差标称配对对照,1.48
+highD,nat_50_000940_012482,cut_in,rear,3.5,selective,1,local_changed,True,25,26,46.0,31.0,31.0,51.0,55.0,,,False,False,False,,False,False,30,0.0008401871,1.0499954,3.814697265625e-05,0.04925727844238281,local_changed,46.0,零误差标称配对对照,1.48
+highD,nat_20_000628_013070,following,both,0.0,selective,1,local_changed,True,25,26,28.0,,,,,,,False,False,False,,False,False,124,0.00022566319,0.28133392,,,local_changed,28.0,零误差标称配对对照,1.48
+highD,nat_20_000628_013070,following,both,0.0,selective,2,local_changed,True,25,26,55.0,,,,,,,False,False,False,,False,False,124,0.00042283535,0.52747726,,,local_changed,55.0,零误差标称配对对照,1.48
+highD,nat_01_000584_012207,free,rear,0.0,selective,1,local_changed,True,25,26,29.0,48.0,48.0,48.0,,,,False,False,False,,False,False,124,0.001172781,1.4670372,0.00033974647521972656,0.42324066162109375,local_changed,29.0,零误差标称配对对照,1.48
+highD,nat_01_000584_012207,free,rear,0.0,selective,2,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00035130978,0.43888092,,,other,,零误差标称配对对照,1.48
+highD,nat_03_000493_012997,release,none,-3.5,selective,1,local_changed,True,25,26,37.0,,,,,44.0,,False,False,False,,False,True,124,3.7014484e-05,0.04196167,,,local_changed,37.0,零误差标称配对对照,1.48
+highD,nat_03_000493_012997,release,none,-3.5,selective,2,local_changed,True,25,26,129.0,,,,,44.0,,False,False,False,,False,True,124,0.00014221668,0.17819405,,,local_changed,129.0,零误差标称配对对照,1.48
+highD,nat_03_000493_012997,release,none,-3.5,selective,3,other,True,25,26,,,,,,44.0,,False,False,False,,False,True,124,0.00010955334,0.13618469,,,other,,零误差标称配对对照,1.48
+highD,nat_01_000790_016695,free,rear,0.0,selective,1,local_changed,True,25,26,114.0,,,,,74.0,74.0,False,False,False,,False,False,124,0.0003670454,0.45785904,,,local_changed,114.0,零误差标称配对对照,1.48
+highD,nat_01_000790_016695,free,rear,0.0,selective,2,other,True,25,26,,,,,,74.0,74.0,False,True,False,,True,False,124,0.0002719164,0.33025742,,,other,,零误差标称配对对照,1.48
+highD,nat_01_000790_016695,free,rear,0.0,selective,3,far,True,25,26,,,,,,74.0,74.0,False,False,False,,False,False,124,0.00012248755,0.14567375,,,far,,零误差标称配对对照,1.48
+highD,nat_20_000346_006812,release,none,-3.5,selective,1,local_changed,True,25,26,37.0,,,,,78.0,,False,False,False,,False,True,124,0.00015515089,0.19569397,,,local_changed,37.0,零误差标称配对对照,1.48
+highD,nat_20_000346_006812,release,none,-3.5,selective,2,separated,True,25,26,,,,,,78.0,,False,False,False,,False,True,124,0.0001603365,0.19655228,,,separated,,零误差标称配对对照,1.48
+highD,nat_20_000346_006812,release,none,-3.5,selective,3,separated,True,25,26,,,,,,78.0,,False,False,False,,False,True,124,0.001606226,2.009201,,,separated,,零误差标称配对对照,1.48
+highD,nat_03_000344_009099,cut_in,both,-3.5,selective,1,local_changed,True,25,26,37.0,,,,137.0,,,False,False,False,,False,False,112,7.414818e-05,0.07920265,,,local_changed,37.0,零误差标称配对对照,1.48
+highD,nat_03_000344_009099,cut_in,both,-3.5,selective,2,local_changed,True,25,26,37.0,,,,137.0,,,False,False,False,,False,False,112,8.21352e-05,0.09508133,,,local_changed,37.0,零误差标称配对对照,1.48
+highD,nat_03_000344_009099,cut_in,both,-3.5,selective,3,local_changed,True,25,26,42.0,102.0,102.0,102.0,137.0,,,False,False,False,,False,False,112,0.00012123585,0.15149117,0.00011980533599853516,0.1514911651611328,local_changed,42.0,零误差标称配对对照,1.48
+highD,nat_03_000344_009099,cut_in,both,-3.5,selective,4,local_changed,True,25,26,42.0,,,,137.0,,,False,False,False,,False,False,112,0.00015860796,0.1917839,,,local_changed,42.0,零误差标称配对对照,1.48
+highD,nat_01_000380_007804,free,unknown,0.0,selective,1,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.0001320839,0.16608238,,,other,,单分支无配对定向共形移交,1.6
+highD,nat_03_000350_009176,free,unknown,0.0,selective,1,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.0002527833,0.3150463,,,other,,单分支无配对定向共形移交,1.6
+highD,nat_01_000576_011760,following,unknown,0.0,selective,1,local_changed,True,25,26,28.0,,,,,,,False,False,False,,False,False,124,0.0005828142,0.7283211,,,local_changed,28.0,单分支无配对定向共形移交,1.6
+highD,nat_01_000576_011760,following,unknown,0.0,selective,2,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00032824278,0.40926933,,,other,,单分支无配对定向共形移交,1.6
+highD,nat_56_000985_012931,following,unknown,0.0,selective,1,local_changed,True,25,26,28.0,,,,,,,False,False,False,,False,False,124,0.00038433075,0.47807693,,,local_changed,28.0,单分支无配对定向共形移交,1.6
+highD,nat_56_000985_012931,following,unknown,0.0,selective,2,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00015282631,0.19202232,,,other,,单分支无配对定向共形移交,1.6
+highD,nat_20_000269_004917,following,unknown,0.0,selective,1,local_changed,True,25,26,28.0,,,,,,,False,False,False,,False,False,124,0.0005040169,0.62828064,,,local_changed,28.0,单分支无配对定向共形移交,1.6
+highD,nat_20_000269_004917,following,unknown,0.0,selective,2,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00017011166,0.20675659,,,other,,单分支无配对定向共形移交,1.6
+highD,nat_27_001717_019701,free,unknown,0.0,selective,1,other,True,25,26,,,,,,,,False,False,False,,False,False,124,6.681681e-05,0.067567825,,,other,,单分支无配对定向共形移交,1.6
+highD,nat_01_000889_018887,cut_in,unknown,-3.5,selective,1,local_changed,True,25,26,37.0,,,,143.0,,,False,False,False,,False,False,118,7.843971e-05,0.09326935,,,local_changed,37.0,单分支无配对定向共形移交,1.6
+highD,nat_01_000889_018887,cut_in,unknown,-3.5,selective,2,local_changed,True,25,26,37.0,54.0,54.0,66.0,143.0,,,False,False,False,,False,False,118,0.0010530949,1.3166428,0.00028324127197265625,0.3566741943359375,local_changed,37.0,单分支无配对定向共形移交,1.6
+highD,nat_01_000889_018887,cut_in,unknown,-3.5,selective,3,local_changed,True,25,26,46.0,101.0,101.0,101.0,143.0,,,False,False,False,,False,False,118,0.00015032291,0.18424988,8.624792098999023e-05,0.11310577392578125,local_changed,46.0,单分支无配对定向共形移交,1.6
+highD,nat_01_000889_018887,cut_in,unknown,-3.5,selective,4,local_changed,True,25,26,44.0,,,,143.0,,,False,False,False,,False,False,118,0.00026977062,0.3376484,,,local_changed,44.0,单分支无配对定向共形移交,1.6
+highD,nat_41_001463_016867,cut_in,unknown,-3.5,selective,1,local_changed,True,25,26,37.0,,,,,148.0,,False,False,False,,False,True,124,0.0002143383,0.26459694,,,local_changed,37.0,单分支无配对定向共形移交,1.6
+highD,nat_41_001463_016867,cut_in,unknown,-3.5,selective,2,far,True,25,26,,,,,,148.0,,False,False,False,,False,True,124,0.00034868717,0.43559074,,,far,,单分支无配对定向共形移交,1.6
+highD,nat_41_001463_016867,cut_in,unknown,-3.5,selective,3,far,True,25,26,,,,,,148.0,,False,False,False,,False,True,124,0.00063979626,0.7949829,,,far,,单分支无配对定向共形移交,1.6
+highD,nat_41_001463_016867,cut_in,unknown,-3.5,selective,4,local_changed,True,25,26,45.0,,,,,148.0,,False,False,False,,False,True,124,0.00011074543,0.13155937,,,local_changed,45.0,单分支无配对定向共形移交,1.6
+highD,nat_20_000272_005094,cut_in,unknown,-3.5,selective,1,local_changed,True,25,26,37.0,,,,,0.0,0.0,False,False,False,,False,False,124,0.000528574,0.66080093,,,local_changed,37.0,单分支无配对定向共形移交,1.6
+highD,nat_20_000272_005094,cut_in,unknown,-3.5,selective,2,local_changed,True,25,26,37.0,,,,,0.0,0.0,False,False,False,,False,False,124,0.00045776367,0.56905746,,,local_changed,37.0,单分支无配对定向共形移交,1.6
+highD,nat_20_000272_005094,cut_in,unknown,-3.5,selective,3,far,True,25,26,,,,,,0.0,0.0,False,False,False,,False,False,124,0.00026220083,0.32696724,,,far,,单分支无配对定向共形移交,1.6
+highD,nat_20_000272_005094,cut_in,unknown,-3.5,selective,4,separated,True,25,26,,,,,,0.0,0.0,False,True,False,,True,False,124,5.733967e-05,0.070381165,,,separated,,单分支无配对定向共形移交,1.6
+highD,nat_47_002091_021510,release,unknown,3.5,selective,1,local_changed,True,25,26,37.0,,,,,,,False,False,False,,False,False,124,0.00033569336,0.41894913,,,local_changed,37.0,单分支无配对定向共形移交,1.6
+highD,nat_47_002091_021510,release,unknown,3.5,selective,2,separated,True,25,26,,,,,,,,False,False,False,,False,False,124,0.0004118681,0.51584244,,,separated,,单分支无配对定向共形移交,1.6
+highD,nat_47_002091_021510,release,unknown,3.5,selective,3,separated,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00057017803,0.7136345,,,separated,,单分支无配对定向共形移交,1.6
+highD,nat_47_002091_021510,release,unknown,3.5,selective,4,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00029933453,0.3674507,,,other,,单分支无配对定向共形移交,1.6
+highD,nat_27_000422_004483,release,unknown,3.5,selective,1,local_changed,True,25,26,37.0,,,,,,,False,False,False,,False,False,124,0.00034344196,0.4284382,,,local_changed,37.0,单分支无配对定向共形移交,1.6
+highD,nat_27_000422_004483,release,unknown,3.5,selective,2,local_changed,True,25,26,37.0,,,,,,,False,False,False,,False,False,124,0.00032037497,0.4014969,,,local_changed,37.0,单分支无配对定向共形移交,1.6
+highD,nat_27_000422_004483,release,unknown,3.5,selective,3,separated,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00045329332,0.5663872,,,separated,,单分支无配对定向共形移交,1.6
+highD,nat_27_000422_004483,release,unknown,3.5,selective,4,other,True,25,26,,55.0,55.0,55.0,,,,False,False,False,,False,False,124,0.00032699108,0.40869713,6.765127182006836e-05,0.08778572082519531,other,,单分支无配对定向共形移交,1.6
+highD,nat_47_002374_024541,release,unknown,3.5,selective,1,local_changed,True,25,26,37.0,,,,,,,False,False,False,,False,False,124,0.0006611347,0.82674026,,,local_changed,37.0,单分支无配对定向共形移交,1.6
+highD,nat_47_002374_024541,release,unknown,3.5,selective,2,local_changed,True,25,26,37.0,,,,,,,False,False,False,,False,False,124,0.0002862215,0.34956932,,,local_changed,37.0,单分支无配对定向共形移交,1.6
+highD,nat_47_002374_024541,release,unknown,3.5,selective,3,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00042009354,0.5250931,,,other,,单分支无配对定向共形移交,1.6
+highD,nat_47_002374_024541,release,unknown,3.5,selective,4,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00019598007,0.24080276,,,other,,单分支无配对定向共形移交,1.6
+highD,nat_20_001053_022073,free,none,0.0,selective,1,other,True,25,26,,,,,,32.0,32.0,False,True,False,,True,False,124,0.00013965368,0.1636982,,,other,,单分支无配对定向共形移交,1.6
+highD,nat_56_001241_016048,free,none,0.0,selective,1,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00025737286,0.31795502,,,other,,单分支无配对定向共形移交,1.6
+highD,nat_50_001561_019896,following,front,0.0,selective,1,separated,True,25,26,,,,,,,,False,False,False,,False,False,124,0.0003117323,0.38518906,,,separated,,单分支无配对定向共形移交,1.6
+highD,nat_50_001561_019896,following,front,0.0,selective,2,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00026261806,0.3173828,,,other,,单分支无配对定向共形移交,1.6
+highD,nat_03_000529_014261,following,both,0.0,selective,1,local_changed,True,25,26,32.0,,,,,,,False,False,False,,False,False,124,7.778406e-05,0.09775162,,,local_changed,32.0,单分支无配对定向共形移交,1.6
+highD,nat_03_000529_014261,following,both,0.0,selective,2,local_changed,True,25,26,56.0,,,,,,,False,False,False,,False,False,124,0.0002605915,0.32525063,,,local_changed,56.0,单分支无配对定向共形移交,1.6
+highD,nat_03_000529_014261,following,both,0.0,selective,3,separated,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00012469292,0.15716553,,,separated,,单分支无配对定向共形移交,1.6
+highD,nat_03_000529_014261,following,both,0.0,selective,4,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.000101327896,0.12731552,,,other,,单分支无配对定向共形移交,1.6
+highD,nat_27_000896_009617,following,front,0.0,selective,1,local_changed,True,25,26,28.0,,,,,,,False,False,False,,False,False,124,0.00028586388,0.34618378,,,local_changed,28.0,单分支无配对定向共形移交,1.6
+highD,nat_27_000896_009617,following,front,0.0,selective,2,far,True,25,26,,,,,,,,False,False,False,,False,False,124,0.0008380413,1.0437965,,,far,,单分支无配对定向共形移交,1.6
+highD,nat_27_000896_009617,following,front,0.0,selective,3,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00012338161,0.14796257,,,other,,单分支无配对定向共形移交,1.6
+highD,nat_01_000247_005280,free,none,0.0,selective,1,far,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00014972687,0.18692017,,,far,,单分支无配对定向共形移交,1.6
+highD,nat_03_000533_014318,following,both,0.0,selective,1,local_changed,True,25,26,28.0,,,,,,,False,False,False,,False,False,124,0.00018292665,0.22716522,,,local_changed,28.0,单分支无配对定向共形移交,1.6
+highD,nat_03_000533_014318,following,both,0.0,selective,2,local_changed,True,25,26,28.0,57.0,57.0,57.0,,,,False,False,False,,False,False,124,0.005006373,6.257725,0.0003979802131652832,0.4977226257324219,local_changed,28.0,单分支无配对定向共形移交,1.6
+highD,nat_03_000533_014318,following,both,0.0,selective,3,far,True,25,26,,,,,,,,False,False,False,,False,False,124,8.440018e-05,0.097846985,,,far,,单分支无配对定向共形移交,1.6
+highD,nat_01_000107_002165,cut_in,both,-3.5,selective,1,local_changed,True,25,26,43.0,28.0,28.0,32.0,49.0,60.0,,False,False,False,,True,True,24,8.827448e-05,0.11267662,8.827447891235352e-05,0.11267662048339844,local_changed,43.0,单分支无配对定向共形移交,1.6
+highD,nat_01_000107_002165,cut_in,both,-3.5,selective,2,local_changed,True,25,26,48.0,,,,49.0,60.0,,False,False,False,,False,True,24,0.00027942657,0.34956932,,,local_changed,48.0,单分支无配对定向共形移交,1.6
+highD,nat_01_000725_015508,cut_in,both,3.5,selective,1,far,True,25,26,,,,,55.0,,,False,False,False,,False,False,30,9.596348e-05,0.117731094,,,far,,单分支无配对定向共形移交,1.6
+highD,nat_01_000725_015508,cut_in,both,3.5,selective,2,local_changed,True,25,26,41.0,,,,55.0,,,False,False,False,,False,False,30,0.00012564659,0.152874,,,local_changed,41.0,单分支无配对定向共形移交,1.6
+highD,nat_01_000725_015508,cut_in,both,3.5,selective,3,local_changed,True,25,26,44.0,28.0,28.0,28.0,55.0,,,False,False,False,,False,False,30,0.0014233589,1.7814636,0.00035309791564941406,0.4410743713378906,local_changed,45.0,单分支无配对定向共形移交,1.6
+highD,nat_20_000759_015732,following,front,0.0,selective,1,local_changed,True,25,26,28.0,,,,,,,False,False,False,,False,False,124,0.00024795532,0.2963066,,,local_changed,28.0,单分支无配对定向共形移交,1.6
+highD,nat_20_000759_015732,following,front,0.0,selective,2,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00014072657,0.17361641,,,other,,单分支无配对定向共形移交,1.6
+highD,nat_27_000204_001989,cut_in,rear,-3.5,selective,1,local_changed,True,25,26,37.0,,,,,,,False,False,False,,False,False,124,0.00014281273,0.1794815,,,local_changed,37.0,单分支无配对定向共形移交,1.6
+highD,nat_27_000204_001989,cut_in,rear,-3.5,selective,2,local_changed,True,25,26,43.0,29.0,29.0,33.0,,,,False,False,False,,False,False,124,0.0016114116,2.0156384,8.147954940795898e-05,0.10037422180175781,local_changed,44.0,单分支无配对定向共形移交,1.6
+highD,nat_56_001534_020365,cut_in,rear,3.5,selective,1,far,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00032138824,0.39834976,,,far,,单分支无配对定向共形移交,1.6
+highD,nat_56_001534_020365,cut_in,rear,3.5,selective,2,local_changed,True,25,26,47.0,84.0,84.0,84.0,,,,False,False,False,,False,False,124,0.006410122,8.000088,5.6862831115722656e-05,0.07905960083007812,local_changed,47.0,单分支无配对定向共形移交,1.6
+highD,nat_56_001534_020365,cut_in,rear,3.5,selective,3,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00011277199,0.13446808,,,separated,,单分支无配对定向共形移交,1.6
+highD,nat_56_001534_020365,cut_in,rear,3.5,selective,4,far,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00027954578,0.34942627,,,far,,单分支无配对定向共形移交,1.6
+highD,nat_50_000940_012482,cut_in,rear,3.5,selective,1,local_changed,True,25,26,45.0,29.0,29.0,51.0,55.0,,,False,False,False,,False,False,30,0.0008403063,1.0479927,4.553794860839844e-05,0.05779266357421875,local_changed,46.0,单分支无配对定向共形移交,1.6
+highD,nat_20_000628_013070,following,both,0.0,selective,1,local_changed,True,25,26,28.0,,,,,,,False,False,False,,False,False,124,0.00022566319,0.28133392,,,local_changed,28.0,单分支无配对定向共形移交,1.6
+highD,nat_20_000628_013070,following,both,0.0,selective,2,local_changed,True,25,26,55.0,,,,,,,False,False,False,,False,False,124,0.00042283535,0.52747726,,,local_changed,55.0,单分支无配对定向共形移交,1.6
+highD,nat_01_000584_012207,free,rear,0.0,selective,1,local_changed,True,25,26,29.0,50.0,50.0,50.0,,,,False,False,False,,False,False,124,0.0011665821,1.4564037,0.0003342628479003906,0.4150390625,local_changed,29.0,单分支无配对定向共形移交,1.6
+highD,nat_01_000584_012207,free,rear,0.0,selective,2,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00035130978,0.43888092,,,other,,单分支无配对定向共形移交,1.6
+highD,nat_03_000493_012997,release,none,-3.5,selective,1,local_changed,True,25,26,37.0,,,,,44.0,,False,False,False,,False,True,124,3.7014484e-05,0.04196167,,,local_changed,37.0,单分支无配对定向共形移交,1.6
+highD,nat_03_000493_012997,release,none,-3.5,selective,2,local_changed,True,25,26,129.0,,,,,44.0,,False,False,False,,False,True,124,0.00014221668,0.17819405,,,local_changed,129.0,单分支无配对定向共形移交,1.6
+highD,nat_03_000493_012997,release,none,-3.5,selective,3,other,True,25,26,,,,,,44.0,,False,False,False,,False,True,124,0.00010955334,0.13618469,,,other,,单分支无配对定向共形移交,1.6
+highD,nat_01_000790_016695,free,rear,0.0,selective,1,local_changed,True,25,26,114.0,,,,,74.0,74.0,False,False,False,,False,False,124,0.0003670454,0.45785904,,,local_changed,114.0,单分支无配对定向共形移交,1.6
+highD,nat_01_000790_016695,free,rear,0.0,selective,2,other,True,25,26,,,,,,74.0,74.0,False,True,False,,True,False,124,0.0002719164,0.33025742,,,other,,单分支无配对定向共形移交,1.6
+highD,nat_01_000790_016695,free,rear,0.0,selective,3,far,True,25,26,,,,,,74.0,74.0,False,False,False,,False,False,124,0.00012248755,0.14567375,,,far,,单分支无配对定向共形移交,1.6
+highD,nat_20_000346_006812,release,none,-3.5,selective,1,local_changed,True,25,26,37.0,,,,,78.0,,False,False,False,,False,True,124,0.00015515089,0.19569397,,,local_changed,37.0,单分支无配对定向共形移交,1.6
+highD,nat_20_000346_006812,release,none,-3.5,selective,2,separated,True,25,26,,,,,,78.0,,False,False,False,,False,True,124,0.0001603365,0.19655228,,,separated,,单分支无配对定向共形移交,1.6
+highD,nat_20_000346_006812,release,none,-3.5,selective,3,separated,True,25,26,,,,,,78.0,,False,False,False,,False,True,124,0.001606226,2.009201,,,separated,,单分支无配对定向共形移交,1.6
+highD,nat_03_000344_009099,cut_in,both,-3.5,selective,1,local_changed,True,25,26,37.0,,,,137.0,,,False,False,False,,False,False,112,7.414818e-05,0.07920265,,,local_changed,37.0,单分支无配对定向共形移交,1.6
+highD,nat_03_000344_009099,cut_in,both,-3.5,selective,2,local_changed,True,25,26,37.0,,,,137.0,,,False,False,False,,False,False,112,8.21352e-05,0.09508133,,,local_changed,37.0,单分支无配对定向共形移交,1.6
+highD,nat_03_000344_009099,cut_in,both,-3.5,selective,3,local_changed,True,25,26,42.0,98.0,98.0,98.0,137.0,,,False,False,False,,False,False,112,0.00013816357,0.17819405,0.0001334547996520996,0.1781940460205078,local_changed,42.0,单分支无配对定向共形移交,1.6
+highD,nat_03_000344_009099,cut_in,both,-3.5,selective,4,local_changed,True,25,26,42.0,,,,137.0,,,False,False,False,,False,False,112,0.00015860796,0.1917839,,,local_changed,42.0,单分支无配对定向共形移交,1.6
+highD,nat_01_000380_007804,free,unknown,0.0,selective,1,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.0001320839,0.16608238,,,other,,点预测配对对照,1.6
+highD,nat_03_000350_009176,free,unknown,0.0,selective,1,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.0002527833,0.3150463,,,other,,点预测配对对照,1.6
+highD,nat_01_000576_011760,following,unknown,0.0,selective,1,local_changed,True,25,26,28.0,,,,,,,False,False,False,,False,False,124,0.0005828142,0.7283211,,,local_changed,28.0,点预测配对对照,1.6
+highD,nat_01_000576_011760,following,unknown,0.0,selective,2,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00032824278,0.40926933,,,other,,点预测配对对照,1.6
+highD,nat_56_000985_012931,following,unknown,0.0,selective,1,local_changed,True,25,26,28.0,,,,,,,False,False,False,,False,False,124,0.00038433075,0.47807693,,,local_changed,28.0,点预测配对对照,1.6
+highD,nat_56_000985_012931,following,unknown,0.0,selective,2,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00015282631,0.19202232,,,other,,点预测配对对照,1.6
+highD,nat_20_000269_004917,following,unknown,0.0,selective,1,local_changed,True,25,26,28.0,,,,,,,False,False,False,,False,False,124,0.0005040169,0.62828064,,,local_changed,28.0,点预测配对对照,1.6
+highD,nat_20_000269_004917,following,unknown,0.0,selective,2,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00017011166,0.20675659,,,other,,点预测配对对照,1.6
+highD,nat_27_001717_019701,free,unknown,0.0,selective,1,other,True,25,26,,,,,,,,False,False,False,,False,False,124,6.681681e-05,0.067567825,,,other,,点预测配对对照,1.6
+highD,nat_01_000889_018887,cut_in,unknown,-3.5,selective,1,local_changed,True,25,26,37.0,,,,143.0,,,False,False,False,,False,False,118,7.843971e-05,0.09326935,,,local_changed,37.0,点预测配对对照,1.6
+highD,nat_01_000889_018887,cut_in,unknown,-3.5,selective,2,local_changed,True,25,26,37.0,54.0,54.0,66.0,143.0,,,False,False,False,,False,False,118,0.0010530949,1.3166428,0.00028324127197265625,0.3566741943359375,local_changed,37.0,点预测配对对照,1.6
+highD,nat_01_000889_018887,cut_in,unknown,-3.5,selective,3,local_changed,True,25,26,46.0,103.0,103.0,103.0,143.0,,,False,False,False,,False,False,118,0.00016087294,0.18529892,8.398294448852539e-05,0.11138916015625,local_changed,46.0,点预测配对对照,1.6
+highD,nat_01_000889_018887,cut_in,unknown,-3.5,selective,4,local_changed,True,25,26,44.0,,,,143.0,,,False,False,False,,False,False,118,0.00026977062,0.3376484,,,local_changed,44.0,点预测配对对照,1.6
+highD,nat_41_001463_016867,cut_in,unknown,-3.5,selective,1,local_changed,True,25,26,37.0,,,,,148.0,,False,False,False,,False,True,124,0.0002143383,0.26459694,,,local_changed,37.0,点预测配对对照,1.6
+highD,nat_41_001463_016867,cut_in,unknown,-3.5,selective,2,far,True,25,26,,,,,,148.0,,False,False,False,,False,True,124,0.00034868717,0.43559074,,,far,,点预测配对对照,1.6
+highD,nat_41_001463_016867,cut_in,unknown,-3.5,selective,3,far,True,25,26,,,,,,148.0,,False,False,False,,False,True,124,0.00063979626,0.7949829,,,far,,点预测配对对照,1.6
+highD,nat_41_001463_016867,cut_in,unknown,-3.5,selective,4,local_changed,True,25,26,45.0,,,,,148.0,,False,False,False,,False,True,124,0.00011074543,0.13155937,,,local_changed,45.0,点预测配对对照,1.6
+highD,nat_20_000272_005094,cut_in,unknown,-3.5,selective,1,local_changed,True,25,26,37.0,,,,,0.0,0.0,False,False,False,,False,False,124,0.000528574,0.66080093,,,local_changed,37.0,点预测配对对照,1.6
+highD,nat_20_000272_005094,cut_in,unknown,-3.5,selective,2,local_changed,True,25,26,37.0,,,,,0.0,0.0,False,False,False,,False,False,124,0.00045776367,0.56905746,,,local_changed,37.0,点预测配对对照,1.6
+highD,nat_20_000272_005094,cut_in,unknown,-3.5,selective,3,far,True,25,26,,,,,,0.0,0.0,False,False,False,,False,False,124,0.00026220083,0.32696724,,,far,,点预测配对对照,1.6
+highD,nat_20_000272_005094,cut_in,unknown,-3.5,selective,4,separated,True,25,26,,,,,,0.0,0.0,False,True,False,,True,False,124,5.733967e-05,0.070381165,,,separated,,点预测配对对照,1.6
+highD,nat_47_002091_021510,release,unknown,3.5,selective,1,local_changed,True,25,26,37.0,,,,,,,False,False,False,,False,False,124,0.00033569336,0.41894913,,,local_changed,37.0,点预测配对对照,1.6
+highD,nat_47_002091_021510,release,unknown,3.5,selective,2,separated,True,25,26,,,,,,,,False,False,False,,False,False,124,0.0004118681,0.51584244,,,separated,,点预测配对对照,1.6
+highD,nat_47_002091_021510,release,unknown,3.5,selective,3,separated,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00057017803,0.7136345,,,separated,,点预测配对对照,1.6
+highD,nat_47_002091_021510,release,unknown,3.5,selective,4,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00029933453,0.3674507,,,other,,点预测配对对照,1.6
+highD,nat_27_000422_004483,release,unknown,3.5,selective,1,local_changed,True,25,26,37.0,,,,,,,False,False,False,,False,False,124,0.00034344196,0.4284382,,,local_changed,37.0,点预测配对对照,1.6
+highD,nat_27_000422_004483,release,unknown,3.5,selective,2,local_changed,True,25,26,37.0,,,,,,,False,False,False,,False,False,124,0.00032037497,0.4014969,,,local_changed,37.0,点预测配对对照,1.6
+highD,nat_27_000422_004483,release,unknown,3.5,selective,3,separated,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00045329332,0.5663872,,,separated,,点预测配对对照,1.6
+highD,nat_27_000422_004483,release,unknown,3.5,selective,4,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00032699108,0.40869713,,,other,,点预测配对对照,1.6
+highD,nat_47_002374_024541,release,unknown,3.5,selective,1,local_changed,True,25,26,37.0,,,,,,,False,False,False,,False,False,124,0.0006611347,0.82674026,,,local_changed,37.0,点预测配对对照,1.6
+highD,nat_47_002374_024541,release,unknown,3.5,selective,2,local_changed,True,25,26,37.0,,,,,,,False,False,False,,False,False,124,0.0002862215,0.34956932,,,local_changed,37.0,点预测配对对照,1.6
+highD,nat_47_002374_024541,release,unknown,3.5,selective,3,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00042009354,0.5250931,,,other,,点预测配对对照,1.6
+highD,nat_47_002374_024541,release,unknown,3.5,selective,4,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00019598007,0.24080276,,,other,,点预测配对对照,1.6
+highD,nat_20_001053_022073,free,none,0.0,selective,1,other,True,25,26,,,,,,32.0,32.0,False,True,False,,True,False,124,0.00013965368,0.1636982,,,other,,点预测配对对照,1.6
+highD,nat_56_001241_016048,free,none,0.0,selective,1,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00025737286,0.31795502,,,other,,点预测配对对照,1.6
+highD,nat_50_001561_019896,following,front,0.0,selective,1,separated,True,25,26,,,,,,,,False,False,False,,False,False,124,0.0003117323,0.38518906,,,separated,,点预测配对对照,1.6
+highD,nat_50_001561_019896,following,front,0.0,selective,2,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00026261806,0.3173828,,,other,,点预测配对对照,1.6
+highD,nat_03_000529_014261,following,both,0.0,selective,1,local_changed,True,25,26,32.0,,,,,,,False,False,False,,False,False,124,7.778406e-05,0.09775162,,,local_changed,32.0,点预测配对对照,1.6
+highD,nat_03_000529_014261,following,both,0.0,selective,2,local_changed,True,25,26,56.0,,,,,,,False,False,False,,False,False,124,0.0002605915,0.32525063,,,local_changed,56.0,点预测配对对照,1.6
+highD,nat_03_000529_014261,following,both,0.0,selective,3,separated,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00012469292,0.15716553,,,separated,,点预测配对对照,1.6
+highD,nat_03_000529_014261,following,both,0.0,selective,4,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.000101327896,0.12731552,,,other,,点预测配对对照,1.6
+highD,nat_27_000896_009617,following,front,0.0,selective,1,local_changed,True,25,26,28.0,,,,,,,False,False,False,,False,False,124,0.00028586388,0.34618378,,,local_changed,28.0,点预测配对对照,1.6
+highD,nat_27_000896_009617,following,front,0.0,selective,2,far,True,25,26,,,,,,,,False,False,False,,False,False,124,0.0008380413,1.0437965,,,far,,点预测配对对照,1.6
+highD,nat_27_000896_009617,following,front,0.0,selective,3,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00012338161,0.14796257,,,other,,点预测配对对照,1.6
+highD,nat_01_000247_005280,free,none,0.0,selective,1,far,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00014972687,0.18692017,,,far,,点预测配对对照,1.6
+highD,nat_03_000533_014318,following,both,0.0,selective,1,local_changed,True,25,26,28.0,,,,,,,False,False,False,,False,False,124,0.00018292665,0.22716522,,,local_changed,28.0,点预测配对对照,1.6
+highD,nat_03_000533_014318,following,both,0.0,selective,2,local_changed,True,25,26,28.0,63.0,63.0,63.0,,,,False,False,False,,False,False,124,0.0061516166,7.688236,0.00038927793502807617,0.4882335662841797,local_changed,28.0,点预测配对对照,1.6
+highD,nat_03_000533_014318,following,both,0.0,selective,3,far,True,25,26,,,,,,,,False,False,False,,False,False,124,8.440018e-05,0.097846985,,,far,,点预测配对对照,1.6
+highD,nat_01_000107_002165,cut_in,both,-3.5,selective,1,local_changed,True,25,26,43.0,28.0,28.0,32.0,49.0,60.0,,False,False,False,,True,True,24,8.827448e-05,0.11267662,8.827447891235352e-05,0.11267662048339844,local_changed,43.0,点预测配对对照,1.6
+highD,nat_01_000107_002165,cut_in,both,-3.5,selective,2,local_changed,True,25,26,48.0,,,,49.0,60.0,,False,False,False,,False,True,24,0.00027942657,0.34956932,,,local_changed,48.0,点预测配对对照,1.6
+highD,nat_01_000725_015508,cut_in,both,3.5,selective,1,far,True,25,26,,,,,55.0,,,False,False,False,,False,False,30,9.596348e-05,0.117731094,,,far,,点预测配对对照,1.6
+highD,nat_01_000725_015508,cut_in,both,3.5,selective,2,local_changed,True,25,26,41.0,,,,55.0,,,False,False,False,,False,False,30,0.00012564659,0.152874,,,local_changed,41.0,点预测配对对照,1.6
+highD,nat_01_000725_015508,cut_in,both,3.5,selective,3,local_changed,True,25,26,44.0,28.0,28.0,28.0,55.0,,,False,False,False,,False,False,30,0.0014233589,1.7814636,0.00035309791564941406,0.4410743713378906,local_changed,45.0,点预测配对对照,1.6
+highD,nat_20_000759_015732,following,front,0.0,selective,1,local_changed,True,25,26,28.0,,,,,,,False,False,False,,False,False,124,0.00024795532,0.2963066,,,local_changed,28.0,点预测配对对照,1.6
+highD,nat_20_000759_015732,following,front,0.0,selective,2,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00014072657,0.17361641,,,other,,点预测配对对照,1.6
+highD,nat_27_000204_001989,cut_in,rear,-3.5,selective,1,local_changed,True,25,26,37.0,,,,,,,False,False,False,,False,False,124,0.00014281273,0.1794815,,,local_changed,37.0,点预测配对对照,1.6
+highD,nat_27_000204_001989,cut_in,rear,-3.5,selective,2,local_changed,True,25,26,44.0,,,,,,,False,False,False,,False,False,124,0.00011533499,0.14424324,,,local_changed,44.0,点预测配对对照,1.6
+highD,nat_56_001534_020365,cut_in,rear,3.5,selective,1,far,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00032138824,0.39834976,,,far,,点预测配对对照,1.6
+highD,nat_56_001534_020365,cut_in,rear,3.5,selective,2,local_changed,True,25,26,47.0,84.0,84.0,84.0,,,,False,False,False,,False,False,124,0.006410122,8.000088,5.6862831115722656e-05,0.07905960083007812,local_changed,47.0,点预测配对对照,1.6
+highD,nat_56_001534_020365,cut_in,rear,3.5,selective,3,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00011277199,0.13446808,,,separated,,点预测配对对照,1.6
+highD,nat_56_001534_020365,cut_in,rear,3.5,selective,4,far,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00027954578,0.34942627,,,far,,点预测配对对照,1.6
+highD,nat_50_000940_012482,cut_in,rear,3.5,selective,1,local_changed,True,25,26,45.0,29.0,29.0,51.0,55.0,,,False,False,False,,False,False,30,0.0008403063,1.0479927,4.553794860839844e-05,0.05779266357421875,local_changed,46.0,点预测配对对照,1.6
+highD,nat_20_000628_013070,following,both,0.0,selective,1,local_changed,True,25,26,28.0,,,,,,,False,False,False,,False,False,124,0.00022566319,0.28133392,,,local_changed,28.0,点预测配对对照,1.6
+highD,nat_20_000628_013070,following,both,0.0,selective,2,local_changed,True,25,26,55.0,,,,,,,False,False,False,,False,False,124,0.00042283535,0.52747726,,,local_changed,55.0,点预测配对对照,1.6
+highD,nat_01_000584_012207,free,rear,0.0,selective,1,local_changed,True,25,26,29.0,50.0,50.0,50.0,,,,False,False,False,,False,False,124,0.0011665821,1.4564037,0.0003342628479003906,0.4150390625,local_changed,29.0,点预测配对对照,1.6
+highD,nat_01_000584_012207,free,rear,0.0,selective,2,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00035130978,0.43888092,,,other,,点预测配对对照,1.6
+highD,nat_03_000493_012997,release,none,-3.5,selective,1,local_changed,True,25,26,37.0,,,,,44.0,,False,False,False,,False,True,124,3.7014484e-05,0.04196167,,,local_changed,37.0,点预测配对对照,1.6
+highD,nat_03_000493_012997,release,none,-3.5,selective,2,local_changed,True,25,26,129.0,,,,,44.0,,False,False,False,,False,True,124,0.00014221668,0.17819405,,,local_changed,129.0,点预测配对对照,1.6
+highD,nat_03_000493_012997,release,none,-3.5,selective,3,other,True,25,26,,,,,,44.0,,False,False,False,,False,True,124,0.00010955334,0.13618469,,,other,,点预测配对对照,1.6
+highD,nat_01_000790_016695,free,rear,0.0,selective,1,local_changed,True,25,26,114.0,,,,,74.0,74.0,False,False,False,,False,False,124,0.0003670454,0.45785904,,,local_changed,114.0,点预测配对对照,1.6
+highD,nat_01_000790_016695,free,rear,0.0,selective,2,other,True,25,26,,,,,,74.0,74.0,False,True,False,,True,False,124,0.0002719164,0.33025742,,,other,,点预测配对对照,1.6
+highD,nat_01_000790_016695,free,rear,0.0,selective,3,far,True,25,26,,,,,,74.0,74.0,False,False,False,,False,False,124,0.00012248755,0.14567375,,,far,,点预测配对对照,1.6
+highD,nat_20_000346_006812,release,none,-3.5,selective,1,local_changed,True,25,26,37.0,,,,,78.0,,False,False,False,,False,True,124,0.00015515089,0.19569397,,,local_changed,37.0,点预测配对对照,1.6
+highD,nat_20_000346_006812,release,none,-3.5,selective,2,separated,True,25,26,,,,,,78.0,,False,False,False,,False,True,124,0.0001603365,0.19655228,,,separated,,点预测配对对照,1.6
+highD,nat_20_000346_006812,release,none,-3.5,selective,3,separated,True,25,26,,,,,,78.0,,False,False,False,,False,True,124,0.001606226,2.009201,,,separated,,点预测配对对照,1.6
+highD,nat_03_000344_009099,cut_in,both,-3.5,selective,1,local_changed,True,25,26,37.0,,,,137.0,,,False,False,False,,False,False,112,7.414818e-05,0.07920265,,,local_changed,37.0,点预测配对对照,1.6
+highD,nat_03_000344_009099,cut_in,both,-3.5,selective,2,local_changed,True,25,26,37.0,,,,137.0,,,False,False,False,,False,False,112,8.21352e-05,0.09508133,,,local_changed,37.0,点预测配对对照,1.6
+highD,nat_03_000344_009099,cut_in,both,-3.5,selective,3,local_changed,True,25,26,42.0,99.0,99.0,99.0,137.0,,,False,False,False,,False,False,112,0.00013333559,0.16651154,0.00013333559036254883,0.16651153564453125,local_changed,42.0,点预测配对对照,1.6
+highD,nat_03_000344_009099,cut_in,both,-3.5,selective,4,local_changed,True,25,26,42.0,,,,137.0,,,False,False,False,,False,False,112,0.00015860796,0.1917839,,,local_changed,42.0,点预测配对对照,1.6
+highD,nat_01_000380_007804,free,unknown,0.0,selective,1,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.0001320839,0.16608238,,,other,,路线 Frenet 定向共形反事实移交,1.6
+highD,nat_03_000350_009176,free,unknown,0.0,selective,1,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.0002527833,0.3150463,,,other,,路线 Frenet 定向共形反事实移交,1.6
+highD,nat_01_000576_011760,following,unknown,0.0,selective,1,local_changed,True,25,26,28.0,,,,,,,False,False,False,,False,False,124,0.0005828142,0.7283211,,,local_changed,28.0,路线 Frenet 定向共形反事实移交,1.6
+highD,nat_01_000576_011760,following,unknown,0.0,selective,2,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00032824278,0.40926933,,,other,,路线 Frenet 定向共形反事实移交,1.6
+highD,nat_56_000985_012931,following,unknown,0.0,selective,1,local_changed,True,25,26,28.0,,,,,,,False,False,False,,False,False,124,0.00038433075,0.47807693,,,local_changed,28.0,路线 Frenet 定向共形反事实移交,1.6
+highD,nat_56_000985_012931,following,unknown,0.0,selective,2,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00015282631,0.19202232,,,other,,路线 Frenet 定向共形反事实移交,1.6
+highD,nat_20_000269_004917,following,unknown,0.0,selective,1,local_changed,True,25,26,28.0,,,,,,,False,False,False,,False,False,124,0.0005040169,0.62828064,,,local_changed,28.0,路线 Frenet 定向共形反事实移交,1.6
+highD,nat_20_000269_004917,following,unknown,0.0,selective,2,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00017011166,0.20675659,,,other,,路线 Frenet 定向共形反事实移交,1.6
+highD,nat_27_001717_019701,free,unknown,0.0,selective,1,other,True,25,26,,,,,,,,False,False,False,,False,False,124,6.681681e-05,0.067567825,,,other,,路线 Frenet 定向共形反事实移交,1.6
+highD,nat_01_000889_018887,cut_in,unknown,-3.5,selective,1,local_changed,True,25,26,37.0,,,,143.0,,,False,False,False,,False,False,118,7.843971e-05,0.09326935,,,local_changed,37.0,路线 Frenet 定向共形反事实移交,1.6
+highD,nat_01_000889_018887,cut_in,unknown,-3.5,selective,2,local_changed,True,25,26,37.0,54.0,54.0,66.0,143.0,,,False,False,False,,False,False,118,0.0010530949,1.3166428,0.00028324127197265625,0.3566741943359375,local_changed,37.0,路线 Frenet 定向共形反事实移交,1.6
+highD,nat_01_000889_018887,cut_in,unknown,-3.5,selective,3,local_changed,True,25,26,46.0,101.0,101.0,101.0,143.0,,,False,False,False,,False,False,118,0.00015032291,0.18424988,8.624792098999023e-05,0.11310577392578125,local_changed,46.0,路线 Frenet 定向共形反事实移交,1.6
+highD,nat_01_000889_018887,cut_in,unknown,-3.5,selective,4,local_changed,True,25,26,44.0,,,,143.0,,,False,False,False,,False,False,118,0.00026977062,0.3376484,,,local_changed,44.0,路线 Frenet 定向共形反事实移交,1.6
+highD,nat_41_001463_016867,cut_in,unknown,-3.5,selective,1,local_changed,True,25,26,37.0,,,,,148.0,,False,False,False,,False,True,124,0.0002143383,0.26459694,,,local_changed,37.0,路线 Frenet 定向共形反事实移交,1.6
+highD,nat_41_001463_016867,cut_in,unknown,-3.5,selective,2,far,True,25,26,,,,,,148.0,,False,False,False,,False,True,124,0.00034868717,0.43559074,,,far,,路线 Frenet 定向共形反事实移交,1.6
+highD,nat_41_001463_016867,cut_in,unknown,-3.5,selective,3,far,True,25,26,,,,,,148.0,,False,False,False,,False,True,124,0.00063979626,0.7949829,,,far,,路线 Frenet 定向共形反事实移交,1.6
+highD,nat_41_001463_016867,cut_in,unknown,-3.5,selective,4,local_changed,True,25,26,45.0,,,,,148.0,,False,False,False,,False,True,124,0.00011074543,0.13155937,,,local_changed,45.0,路线 Frenet 定向共形反事实移交,1.6
+highD,nat_20_000272_005094,cut_in,unknown,-3.5,selective,1,local_changed,True,25,26,37.0,,,,,0.0,0.0,False,False,False,,False,False,124,0.000528574,0.66080093,,,local_changed,37.0,路线 Frenet 定向共形反事实移交,1.6
+highD,nat_20_000272_005094,cut_in,unknown,-3.5,selective,2,local_changed,True,25,26,37.0,,,,,0.0,0.0,False,False,False,,False,False,124,0.00045776367,0.56905746,,,local_changed,37.0,路线 Frenet 定向共形反事实移交,1.6
+highD,nat_20_000272_005094,cut_in,unknown,-3.5,selective,3,far,True,25,26,,,,,,0.0,0.0,False,False,False,,False,False,124,0.00026220083,0.32696724,,,far,,路线 Frenet 定向共形反事实移交,1.6
+highD,nat_20_000272_005094,cut_in,unknown,-3.5,selective,4,separated,True,25,26,,,,,,0.0,0.0,False,True,False,,True,False,124,5.733967e-05,0.070381165,,,separated,,路线 Frenet 定向共形反事实移交,1.6
+highD,nat_47_002091_021510,release,unknown,3.5,selective,1,local_changed,True,25,26,37.0,,,,,,,False,False,False,,False,False,124,0.00033569336,0.41894913,,,local_changed,37.0,路线 Frenet 定向共形反事实移交,1.6
+highD,nat_47_002091_021510,release,unknown,3.5,selective,2,separated,True,25,26,,,,,,,,False,False,False,,False,False,124,0.0004118681,0.51584244,,,separated,,路线 Frenet 定向共形反事实移交,1.6
+highD,nat_47_002091_021510,release,unknown,3.5,selective,3,separated,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00057017803,0.7136345,,,separated,,路线 Frenet 定向共形反事实移交,1.6
+highD,nat_47_002091_021510,release,unknown,3.5,selective,4,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00029933453,0.3674507,,,other,,路线 Frenet 定向共形反事实移交,1.6
+highD,nat_27_000422_004483,release,unknown,3.5,selective,1,local_changed,True,25,26,37.0,,,,,,,False,False,False,,False,False,124,0.00034344196,0.4284382,,,local_changed,37.0,路线 Frenet 定向共形反事实移交,1.6
+highD,nat_27_000422_004483,release,unknown,3.5,selective,2,local_changed,True,25,26,37.0,,,,,,,False,False,False,,False,False,124,0.00032037497,0.4014969,,,local_changed,37.0,路线 Frenet 定向共形反事实移交,1.6
+highD,nat_27_000422_004483,release,unknown,3.5,selective,3,separated,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00045329332,0.5663872,,,separated,,路线 Frenet 定向共形反事实移交,1.6
+highD,nat_27_000422_004483,release,unknown,3.5,selective,4,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00032699108,0.40869713,,,other,,路线 Frenet 定向共形反事实移交,1.6
+highD,nat_47_002374_024541,release,unknown,3.5,selective,1,local_changed,True,25,26,37.0,,,,,,,False,False,False,,False,False,124,0.0006611347,0.82674026,,,local_changed,37.0,路线 Frenet 定向共形反事实移交,1.6
+highD,nat_47_002374_024541,release,unknown,3.5,selective,2,local_changed,True,25,26,37.0,,,,,,,False,False,False,,False,False,124,0.0002862215,0.34956932,,,local_changed,37.0,路线 Frenet 定向共形反事实移交,1.6
+highD,nat_47_002374_024541,release,unknown,3.5,selective,3,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00042009354,0.5250931,,,other,,路线 Frenet 定向共形反事实移交,1.6
+highD,nat_47_002374_024541,release,unknown,3.5,selective,4,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00019598007,0.24080276,,,other,,路线 Frenet 定向共形反事实移交,1.6
+highD,nat_20_001053_022073,free,none,0.0,selective,1,other,True,25,26,,,,,,32.0,32.0,False,True,False,,True,False,124,0.00013965368,0.1636982,,,other,,路线 Frenet 定向共形反事实移交,1.6
+highD,nat_56_001241_016048,free,none,0.0,selective,1,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00025737286,0.31795502,,,other,,路线 Frenet 定向共形反事实移交,1.6
+highD,nat_50_001561_019896,following,front,0.0,selective,1,separated,True,25,26,,,,,,,,False,False,False,,False,False,124,0.0003117323,0.38518906,,,separated,,路线 Frenet 定向共形反事实移交,1.6
+highD,nat_50_001561_019896,following,front,0.0,selective,2,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00026261806,0.3173828,,,other,,路线 Frenet 定向共形反事实移交,1.6
+highD,nat_03_000529_014261,following,both,0.0,selective,1,local_changed,True,25,26,32.0,,,,,,,False,False,False,,False,False,124,7.778406e-05,0.09775162,,,local_changed,32.0,路线 Frenet 定向共形反事实移交,1.6
+highD,nat_03_000529_014261,following,both,0.0,selective,2,local_changed,True,25,26,56.0,,,,,,,False,False,False,,False,False,124,0.0002605915,0.32525063,,,local_changed,56.0,路线 Frenet 定向共形反事实移交,1.6
+highD,nat_03_000529_014261,following,both,0.0,selective,3,separated,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00012469292,0.15716553,,,separated,,路线 Frenet 定向共形反事实移交,1.6
+highD,nat_03_000529_014261,following,both,0.0,selective,4,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.000101327896,0.12731552,,,other,,路线 Frenet 定向共形反事实移交,1.6
+highD,nat_27_000896_009617,following,front,0.0,selective,1,local_changed,True,25,26,28.0,,,,,,,False,False,False,,False,False,124,0.00028586388,0.34618378,,,local_changed,28.0,路线 Frenet 定向共形反事实移交,1.6
+highD,nat_27_000896_009617,following,front,0.0,selective,2,far,True,25,26,,,,,,,,False,False,False,,False,False,124,0.0008380413,1.0437965,,,far,,路线 Frenet 定向共形反事实移交,1.6
+highD,nat_27_000896_009617,following,front,0.0,selective,3,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00012338161,0.14796257,,,other,,路线 Frenet 定向共形反事实移交,1.6
+highD,nat_01_000247_005280,free,none,0.0,selective,1,far,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00014972687,0.18692017,,,far,,路线 Frenet 定向共形反事实移交,1.6
+highD,nat_03_000533_014318,following,both,0.0,selective,1,local_changed,True,25,26,28.0,,,,,,,False,False,False,,False,False,124,0.00018292665,0.22716522,,,local_changed,28.0,路线 Frenet 定向共形反事实移交,1.6
+highD,nat_03_000533_014318,following,both,0.0,selective,2,local_changed,True,25,26,28.0,57.0,57.0,57.0,,,,False,False,False,,False,False,124,0.005006373,6.257725,0.0003979802131652832,0.4977226257324219,local_changed,28.0,路线 Frenet 定向共形反事实移交,1.6
+highD,nat_03_000533_014318,following,both,0.0,selective,3,far,True,25,26,,,,,,,,False,False,False,,False,False,124,8.440018e-05,0.097846985,,,far,,路线 Frenet 定向共形反事实移交,1.6
+highD,nat_01_000107_002165,cut_in,both,-3.5,selective,1,local_changed,True,25,26,43.0,28.0,28.0,32.0,49.0,60.0,,False,False,False,,True,True,24,8.827448e-05,0.11267662,8.827447891235352e-05,0.11267662048339844,local_changed,43.0,路线 Frenet 定向共形反事实移交,1.6
+highD,nat_01_000107_002165,cut_in,both,-3.5,selective,2,local_changed,True,25,26,48.0,,,,49.0,60.0,,False,False,False,,False,True,24,0.00027942657,0.34956932,,,local_changed,48.0,路线 Frenet 定向共形反事实移交,1.6
+highD,nat_01_000725_015508,cut_in,both,3.5,selective,1,far,True,25,26,,,,,55.0,,,False,False,False,,False,False,30,9.596348e-05,0.117731094,,,far,,路线 Frenet 定向共形反事实移交,1.6
+highD,nat_01_000725_015508,cut_in,both,3.5,selective,2,local_changed,True,25,26,41.0,,,,55.0,,,False,False,False,,False,False,30,0.00012564659,0.152874,,,local_changed,41.0,路线 Frenet 定向共形反事实移交,1.6
+highD,nat_01_000725_015508,cut_in,both,3.5,selective,3,local_changed,True,25,26,44.0,28.0,28.0,28.0,55.0,,,False,False,False,,False,False,30,0.0014233589,1.7814636,0.00035309791564941406,0.4410743713378906,local_changed,45.0,路线 Frenet 定向共形反事实移交,1.6
+highD,nat_20_000759_015732,following,front,0.0,selective,1,local_changed,True,25,26,28.0,,,,,,,False,False,False,,False,False,124,0.00024795532,0.2963066,,,local_changed,28.0,路线 Frenet 定向共形反事实移交,1.6
+highD,nat_20_000759_015732,following,front,0.0,selective,2,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00014072657,0.17361641,,,other,,路线 Frenet 定向共形反事实移交,1.6
+highD,nat_27_000204_001989,cut_in,rear,-3.5,selective,1,local_changed,True,25,26,37.0,,,,,,,False,False,False,,False,False,124,0.00014281273,0.1794815,,,local_changed,37.0,路线 Frenet 定向共形反事实移交,1.6
+highD,nat_27_000204_001989,cut_in,rear,-3.5,selective,2,local_changed,True,25,26,43.0,29.0,29.0,33.0,,,,False,False,False,,False,False,124,0.0016114116,2.0156384,8.147954940795898e-05,0.10037422180175781,local_changed,44.0,路线 Frenet 定向共形反事实移交,1.6
+highD,nat_56_001534_020365,cut_in,rear,3.5,selective,1,far,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00032138824,0.39834976,,,far,,路线 Frenet 定向共形反事实移交,1.6
+highD,nat_56_001534_020365,cut_in,rear,3.5,selective,2,local_changed,True,25,26,47.0,84.0,84.0,84.0,,,,False,False,False,,False,False,124,0.006410122,8.000088,5.6862831115722656e-05,0.07905960083007812,local_changed,47.0,路线 Frenet 定向共形反事实移交,1.6
+highD,nat_56_001534_020365,cut_in,rear,3.5,selective,3,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00011277199,0.13446808,,,separated,,路线 Frenet 定向共形反事实移交,1.6
+highD,nat_56_001534_020365,cut_in,rear,3.5,selective,4,far,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00027954578,0.34942627,,,far,,路线 Frenet 定向共形反事实移交,1.6
+highD,nat_50_000940_012482,cut_in,rear,3.5,selective,1,local_changed,True,25,26,45.0,29.0,29.0,51.0,55.0,,,False,False,False,,False,False,30,0.0008403063,1.0479927,4.553794860839844e-05,0.05779266357421875,local_changed,46.0,路线 Frenet 定向共形反事实移交,1.6
+highD,nat_20_000628_013070,following,both,0.0,selective,1,local_changed,True,25,26,28.0,,,,,,,False,False,False,,False,False,124,0.00022566319,0.28133392,,,local_changed,28.0,路线 Frenet 定向共形反事实移交,1.6
+highD,nat_20_000628_013070,following,both,0.0,selective,2,local_changed,True,25,26,55.0,,,,,,,False,False,False,,False,False,124,0.00042283535,0.52747726,,,local_changed,55.0,路线 Frenet 定向共形反事实移交,1.6
+highD,nat_01_000584_012207,free,rear,0.0,selective,1,local_changed,True,25,26,29.0,50.0,50.0,50.0,,,,False,False,False,,False,False,124,0.0011665821,1.4564037,0.0003342628479003906,0.4150390625,local_changed,29.0,路线 Frenet 定向共形反事实移交,1.6
+highD,nat_01_000584_012207,free,rear,0.0,selective,2,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00035130978,0.43888092,,,other,,路线 Frenet 定向共形反事实移交,1.6
+highD,nat_03_000493_012997,release,none,-3.5,selective,1,local_changed,True,25,26,37.0,,,,,44.0,,False,False,False,,False,True,124,3.7014484e-05,0.04196167,,,local_changed,37.0,路线 Frenet 定向共形反事实移交,1.6
+highD,nat_03_000493_012997,release,none,-3.5,selective,2,local_changed,True,25,26,129.0,,,,,44.0,,False,False,False,,False,True,124,0.00014221668,0.17819405,,,local_changed,129.0,路线 Frenet 定向共形反事实移交,1.6
+highD,nat_03_000493_012997,release,none,-3.5,selective,3,other,True,25,26,,,,,,44.0,,False,False,False,,False,True,124,0.00010955334,0.13618469,,,other,,路线 Frenet 定向共形反事实移交,1.6
+highD,nat_01_000790_016695,free,rear,0.0,selective,1,local_changed,True,25,26,114.0,,,,,74.0,74.0,False,False,False,,False,False,124,0.0003670454,0.45785904,,,local_changed,114.0,路线 Frenet 定向共形反事实移交,1.6
+highD,nat_01_000790_016695,free,rear,0.0,selective,2,other,True,25,26,,,,,,74.0,74.0,False,True,False,,True,False,124,0.0002719164,0.33025742,,,other,,路线 Frenet 定向共形反事实移交,1.6
+highD,nat_01_000790_016695,free,rear,0.0,selective,3,far,True,25,26,,,,,,74.0,74.0,False,False,False,,False,False,124,0.00012248755,0.14567375,,,far,,路线 Frenet 定向共形反事实移交,1.6
+highD,nat_20_000346_006812,release,none,-3.5,selective,1,local_changed,True,25,26,37.0,,,,,78.0,,False,False,False,,False,True,124,0.00015515089,0.19569397,,,local_changed,37.0,路线 Frenet 定向共形反事实移交,1.6
+highD,nat_20_000346_006812,release,none,-3.5,selective,2,separated,True,25,26,,,,,,78.0,,False,False,False,,False,True,124,0.0001603365,0.19655228,,,separated,,路线 Frenet 定向共形反事实移交,1.6
+highD,nat_20_000346_006812,release,none,-3.5,selective,3,separated,True,25,26,,,,,,78.0,,False,False,False,,False,True,124,0.001606226,2.009201,,,separated,,路线 Frenet 定向共形反事实移交,1.6
+highD,nat_03_000344_009099,cut_in,both,-3.5,selective,1,local_changed,True,25,26,37.0,,,,137.0,,,False,False,False,,False,False,112,7.414818e-05,0.07920265,,,local_changed,37.0,路线 Frenet 定向共形反事实移交,1.6
+highD,nat_03_000344_009099,cut_in,both,-3.5,selective,2,local_changed,True,25,26,37.0,,,,137.0,,,False,False,False,,False,False,112,8.21352e-05,0.09508133,,,local_changed,37.0,路线 Frenet 定向共形反事实移交,1.6
+highD,nat_03_000344_009099,cut_in,both,-3.5,selective,3,local_changed,True,25,26,42.0,98.0,98.0,98.0,137.0,,,False,False,False,,False,False,112,0.00013816357,0.17819405,0.0001334547996520996,0.1781940460205078,local_changed,42.0,路线 Frenet 定向共形反事实移交,1.6
+highD,nat_03_000344_009099,cut_in,both,-3.5,selective,4,local_changed,True,25,26,42.0,,,,137.0,,,False,False,False,,False,False,112,0.00015860796,0.1917839,,,local_changed,42.0,路线 Frenet 定向共形反事实移交,1.6
+highD,nat_01_000380_007804,free,unknown,0.0,selective,1,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.0001320839,0.16608238,,,other,,路线 Frenet 定向共形反事实移交,1.0
+highD,nat_03_000350_009176,free,unknown,0.0,selective,1,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.0002527833,0.3150463,,,other,,路线 Frenet 定向共形反事实移交,1.0
+highD,nat_01_000576_011760,following,unknown,0.0,selective,1,local_changed,True,25,26,28.0,,,,,,,False,False,False,,False,False,124,0.0005828142,0.7283211,,,local_changed,28.0,路线 Frenet 定向共形反事实移交,1.0
+highD,nat_01_000576_011760,following,unknown,0.0,selective,2,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00032824278,0.40926933,,,other,,路线 Frenet 定向共形反事实移交,1.0
+highD,nat_56_000985_012931,following,unknown,0.0,selective,1,local_changed,True,25,26,28.0,,,,,,,False,False,False,,False,False,124,0.00038433075,0.47807693,,,local_changed,28.0,路线 Frenet 定向共形反事实移交,1.0
+highD,nat_56_000985_012931,following,unknown,0.0,selective,2,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00015282631,0.19202232,,,other,,路线 Frenet 定向共形反事实移交,1.0
+highD,nat_20_000269_004917,following,unknown,0.0,selective,1,local_changed,True,25,26,28.0,,,,,,,False,False,False,,False,False,124,0.0005040169,0.62828064,,,local_changed,28.0,路线 Frenet 定向共形反事实移交,1.0
+highD,nat_20_000269_004917,following,unknown,0.0,selective,2,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00017011166,0.20675659,,,other,,路线 Frenet 定向共形反事实移交,1.0
+highD,nat_27_001717_019701,free,unknown,0.0,selective,1,other,True,25,26,,,,,,,,False,False,False,,False,False,124,6.681681e-05,0.067567825,,,other,,路线 Frenet 定向共形反事实移交,1.0
+highD,nat_01_000889_018887,cut_in,unknown,-3.5,selective,1,local_changed,True,25,26,37.0,,,,142.0,,,False,False,False,,False,False,117,7.843971e-05,0.09326935,,,local_changed,37.0,路线 Frenet 定向共形反事实移交,1.0
+highD,nat_01_000889_018887,cut_in,unknown,-3.5,selective,2,local_changed,True,25,26,37.0,54.0,54.0,66.0,142.0,,,False,False,False,,False,False,117,0.0010530949,1.3166428,0.00028324127197265625,0.3566741943359375,local_changed,37.0,路线 Frenet 定向共形反事实移交,1.0
+highD,nat_01_000889_018887,cut_in,unknown,-3.5,selective,3,local_changed,True,25,26,46.0,117.0,117.0,121.0,142.0,,,False,False,False,,False,False,117,0.00012683868,0.17046928,7.528066635131836e-05,0.08993148803710938,local_changed,46.0,路线 Frenet 定向共形反事实移交,1.0
+highD,nat_01_000889_018887,cut_in,unknown,-3.5,selective,4,local_changed,True,25,26,44.0,,,,142.0,,,False,False,False,,False,False,117,0.00026977062,0.3376484,,,local_changed,44.0,路线 Frenet 定向共形反事实移交,1.0
+highD,nat_41_001463_016867,cut_in,unknown,-3.5,selective,1,local_changed,True,25,26,37.0,,,,,148.0,,False,False,False,,False,True,124,0.0002143383,0.26459694,,,local_changed,37.0,路线 Frenet 定向共形反事实移交,1.0
+highD,nat_41_001463_016867,cut_in,unknown,-3.5,selective,2,far,True,25,26,,,,,,148.0,,False,False,False,,False,True,124,0.00034868717,0.43559074,,,far,,路线 Frenet 定向共形反事实移交,1.0
+highD,nat_41_001463_016867,cut_in,unknown,-3.5,selective,3,far,True,25,26,,,,,,148.0,,False,False,False,,False,True,124,0.00063979626,0.7949829,,,far,,路线 Frenet 定向共形反事实移交,1.0
+highD,nat_41_001463_016867,cut_in,unknown,-3.5,selective,4,local_changed,True,25,26,45.0,,,,,148.0,,False,False,False,,False,True,124,0.00011074543,0.13155937,,,local_changed,45.0,路线 Frenet 定向共形反事实移交,1.0
+highD,nat_20_000272_005094,cut_in,unknown,-3.5,selective,1,local_changed,True,25,26,37.0,,,,,0.0,0.0,False,False,False,,False,False,124,0.000528574,0.66080093,,,local_changed,37.0,路线 Frenet 定向共形反事实移交,1.0
+highD,nat_20_000272_005094,cut_in,unknown,-3.5,selective,2,local_changed,True,25,26,37.0,,,,,0.0,0.0,False,False,False,,False,False,124,0.00045776367,0.56905746,,,local_changed,37.0,路线 Frenet 定向共形反事实移交,1.0
+highD,nat_20_000272_005094,cut_in,unknown,-3.5,selective,3,far,True,25,26,,,,,,0.0,0.0,False,False,False,,False,False,124,0.00026220083,0.32696724,,,far,,路线 Frenet 定向共形反事实移交,1.0
+highD,nat_20_000272_005094,cut_in,unknown,-3.5,selective,4,separated,True,25,26,,,,,,0.0,0.0,False,True,False,,True,False,124,5.733967e-05,0.070381165,,,separated,,路线 Frenet 定向共形反事实移交,1.0
+highD,nat_47_002091_021510,release,unknown,3.5,selective,1,local_changed,True,25,26,37.0,,,,,,,False,False,False,,False,False,124,0.00033569336,0.41894913,,,local_changed,37.0,路线 Frenet 定向共形反事实移交,1.0
+highD,nat_47_002091_021510,release,unknown,3.5,selective,2,separated,True,25,26,,,,,,,,False,False,False,,False,False,124,0.0004118681,0.51584244,,,separated,,路线 Frenet 定向共形反事实移交,1.0
+highD,nat_47_002091_021510,release,unknown,3.5,selective,3,separated,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00057017803,0.7136345,,,separated,,路线 Frenet 定向共形反事实移交,1.0
+highD,nat_47_002091_021510,release,unknown,3.5,selective,4,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00029933453,0.3674507,,,other,,路线 Frenet 定向共形反事实移交,1.0
+highD,nat_27_000422_004483,release,unknown,3.5,selective,1,local_changed,True,25,26,37.0,,,,,,,False,False,False,,False,False,124,0.00034344196,0.4284382,,,local_changed,37.0,路线 Frenet 定向共形反事实移交,1.0
+highD,nat_27_000422_004483,release,unknown,3.5,selective,2,local_changed,True,25,26,37.0,,,,,,,False,False,False,,False,False,124,0.00032037497,0.4014969,,,local_changed,37.0,路线 Frenet 定向共形反事实移交,1.0
+highD,nat_27_000422_004483,release,unknown,3.5,selective,3,separated,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00045329332,0.5663872,,,separated,,路线 Frenet 定向共形反事实移交,1.0
+highD,nat_27_000422_004483,release,unknown,3.5,selective,4,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00032699108,0.40869713,,,other,,路线 Frenet 定向共形反事实移交,1.0
+highD,nat_47_002374_024541,release,unknown,3.5,selective,1,local_changed,True,25,26,37.0,,,,,,,False,False,False,,False,False,124,0.0006611347,0.82674026,,,local_changed,37.0,路线 Frenet 定向共形反事实移交,1.0
+highD,nat_47_002374_024541,release,unknown,3.5,selective,2,local_changed,True,25,26,37.0,,,,,,,False,False,False,,False,False,124,0.0002862215,0.34956932,,,local_changed,37.0,路线 Frenet 定向共形反事实移交,1.0
+highD,nat_47_002374_024541,release,unknown,3.5,selective,3,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00042009354,0.5250931,,,other,,路线 Frenet 定向共形反事实移交,1.0
+highD,nat_47_002374_024541,release,unknown,3.5,selective,4,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00019598007,0.24080276,,,other,,路线 Frenet 定向共形反事实移交,1.0
+highD,nat_20_001053_022073,free,none,0.0,selective,1,other,True,25,26,,,,,,32.0,32.0,False,True,False,,True,False,124,0.00013965368,0.1636982,,,other,,路线 Frenet 定向共形反事实移交,1.0
+highD,nat_56_001241_016048,free,none,0.0,selective,1,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00025737286,0.31795502,,,other,,路线 Frenet 定向共形反事实移交,1.0
+highD,nat_50_001561_019896,following,front,0.0,selective,1,separated,True,25,26,,,,,,,,False,False,False,,False,False,124,0.0003117323,0.38518906,,,separated,,路线 Frenet 定向共形反事实移交,1.0
+highD,nat_50_001561_019896,following,front,0.0,selective,2,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00026261806,0.3173828,,,other,,路线 Frenet 定向共形反事实移交,1.0
+highD,nat_03_000529_014261,following,both,0.0,selective,1,local_changed,True,25,26,32.0,,,,,,,False,False,False,,False,False,124,7.778406e-05,0.09775162,,,local_changed,32.0,路线 Frenet 定向共形反事实移交,1.0
+highD,nat_03_000529_014261,following,both,0.0,selective,2,local_changed,True,25,26,56.0,,,,,,,False,False,False,,False,False,124,0.0002605915,0.32525063,,,local_changed,56.0,路线 Frenet 定向共形反事实移交,1.0
+highD,nat_03_000529_014261,following,both,0.0,selective,3,separated,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00012469292,0.15716553,,,separated,,路线 Frenet 定向共形反事实移交,1.0
+highD,nat_03_000529_014261,following,both,0.0,selective,4,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.000101327896,0.12731552,,,other,,路线 Frenet 定向共形反事实移交,1.0
+highD,nat_27_000896_009617,following,front,0.0,selective,1,local_changed,True,25,26,28.0,,,,,,,False,False,False,,False,False,124,0.00028586388,0.34618378,,,local_changed,28.0,路线 Frenet 定向共形反事实移交,1.0
+highD,nat_27_000896_009617,following,front,0.0,selective,2,far,True,25,26,,,,,,,,False,False,False,,False,False,124,0.0008380413,1.0437965,,,far,,路线 Frenet 定向共形反事实移交,1.0
+highD,nat_27_000896_009617,following,front,0.0,selective,3,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00012338161,0.14796257,,,other,,路线 Frenet 定向共形反事实移交,1.0
+highD,nat_01_000247_005280,free,none,0.0,selective,1,far,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00014972687,0.18692017,,,far,,路线 Frenet 定向共形反事实移交,1.0
+highD,nat_03_000533_014318,following,both,0.0,selective,1,local_changed,True,25,26,28.0,,,,,,,False,False,False,,False,False,124,0.00018292665,0.22716522,,,local_changed,28.0,路线 Frenet 定向共形反事实移交,1.0
+highD,nat_03_000533_014318,following,both,0.0,selective,2,local_changed,True,25,26,28.0,87.0,87.0,87.0,,,,False,False,False,,False,False,124,0.0064056516,8.00004,0.00038051605224609375,0.4752635955810547,local_changed,28.0,路线 Frenet 定向共形反事实移交,1.0
+highD,nat_03_000533_014318,following,both,0.0,selective,3,far,True,25,26,,,,,,,,False,False,False,,False,False,124,8.440018e-05,0.097846985,,,far,,路线 Frenet 定向共形反事实移交,1.0
+highD,nat_01_000107_002165,cut_in,both,-3.5,selective,1,local_changed,True,25,26,43.0,28.0,28.0,32.0,49.0,60.0,,False,False,False,,True,True,24,8.827448e-05,0.11267662,8.827447891235352e-05,0.11267662048339844,local_changed,43.0,路线 Frenet 定向共形反事实移交,1.0
+highD,nat_01_000107_002165,cut_in,both,-3.5,selective,2,local_changed,True,25,26,48.0,,,,49.0,60.0,,False,False,False,,False,True,24,0.00027942657,0.34956932,,,local_changed,48.0,路线 Frenet 定向共形反事实移交,1.0
+highD,nat_01_000725_015508,cut_in,both,3.5,selective,1,far,True,25,26,,,,,55.0,,,False,False,False,,False,False,30,9.596348e-05,0.117731094,,,far,,路线 Frenet 定向共形反事实移交,1.0
+highD,nat_01_000725_015508,cut_in,both,3.5,selective,2,local_changed,True,25,26,41.0,,,,55.0,,,False,False,False,,False,False,30,0.00012564659,0.152874,,,local_changed,41.0,路线 Frenet 定向共形反事实移交,1.0
+highD,nat_01_000725_015508,cut_in,both,3.5,selective,3,local_changed,True,25,26,44.0,36.0,36.0,36.0,55.0,,,False,False,False,,False,False,30,0.0014436245,1.8050194,0.00034737586975097656,0.4349708557128906,local_changed,45.0,路线 Frenet 定向共形反事实移交,1.0
+highD,nat_20_000759_015732,following,front,0.0,selective,1,local_changed,True,25,26,28.0,,,,,,,False,False,False,,False,False,124,0.00024795532,0.2963066,,,local_changed,28.0,路线 Frenet 定向共形反事实移交,1.0
+highD,nat_20_000759_015732,following,front,0.0,selective,2,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00014072657,0.17361641,,,other,,路线 Frenet 定向共形反事实移交,1.0
+highD,nat_27_000204_001989,cut_in,rear,-3.5,selective,1,local_changed,True,25,26,37.0,,,,,,,False,False,False,,False,False,124,0.00014281273,0.1794815,,,local_changed,37.0,路线 Frenet 定向共形反事实移交,1.0
+highD,nat_27_000204_001989,cut_in,rear,-3.5,selective,2,local_changed,True,25,26,43.0,29.0,29.0,33.0,,,,False,False,False,,False,False,124,0.0016114116,2.0156384,8.147954940795898e-05,0.10037422180175781,local_changed,44.0,路线 Frenet 定向共形反事实移交,1.0
+highD,nat_56_001534_020365,cut_in,rear,3.5,selective,1,far,True,25,26,,,,,130.0,,,False,False,False,,False,False,105,0.00032138824,0.39834976,,,far,,路线 Frenet 定向共形反事实移交,1.0
+highD,nat_56_001534_020365,cut_in,rear,3.5,selective,2,local_changed,True,25,26,47.0,99.0,99.0,99.0,130.0,,,False,False,False,,False,False,105,0.0064105988,8.000088,2.014636993408203e-05,0.0278472900390625,local_changed,47.0,路线 Frenet 定向共形反事实移交,1.0
+highD,nat_56_001534_020365,cut_in,rear,3.5,selective,3,separated,True,25,26,,,,,130.0,,,False,False,False,,False,False,105,0.00011277199,0.13446808,,,separated,,路线 Frenet 定向共形反事实移交,1.0
+highD,nat_56_001534_020365,cut_in,rear,3.5,selective,4,far,True,25,26,,,,,130.0,,,False,False,False,,False,False,105,0.00027954578,0.34942627,,,far,,路线 Frenet 定向共形反事实移交,1.0
+highD,nat_50_000940_012482,cut_in,rear,3.5,selective,1,local_changed,True,25,26,46.0,37.0,37.0,51.0,55.0,,,False,False,False,,False,False,30,0.00084745884,1.0586739,3.981590270996094e-05,0.0518798828125,local_changed,46.0,路线 Frenet 定向共形反事实移交,1.0
+highD,nat_20_000628_013070,following,both,0.0,selective,1,local_changed,True,25,26,28.0,,,,,,,False,False,False,,False,False,124,0.00022566319,0.28133392,,,local_changed,28.0,路线 Frenet 定向共形反事实移交,1.0
+highD,nat_20_000628_013070,following,both,0.0,selective,2,local_changed,True,25,26,55.0,,,,,,,False,False,False,,False,False,124,0.00042283535,0.52747726,,,local_changed,55.0,路线 Frenet 定向共形反事实移交,1.0
+highD,nat_01_000584_012207,free,rear,0.0,selective,1,local_changed,True,25,26,29.0,,,,,,,False,False,False,,False,False,124,9.441376e-05,0.1183033,,,local_changed,29.0,路线 Frenet 定向共形反事实移交,1.0
+highD,nat_01_000584_012207,free,rear,0.0,selective,2,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00035130978,0.43888092,,,other,,路线 Frenet 定向共形反事实移交,1.0
+highD,nat_03_000493_012997,release,none,-3.5,selective,1,local_changed,True,25,26,37.0,,,,,44.0,,False,False,False,,False,True,124,3.7014484e-05,0.04196167,,,local_changed,37.0,路线 Frenet 定向共形反事实移交,1.0
+highD,nat_03_000493_012997,release,none,-3.5,selective,2,local_changed,True,25,26,129.0,,,,,44.0,,False,False,False,,False,True,124,0.00014221668,0.17819405,,,local_changed,129.0,路线 Frenet 定向共形反事实移交,1.0
+highD,nat_03_000493_012997,release,none,-3.5,selective,3,other,True,25,26,,,,,,44.0,,False,False,False,,False,True,124,0.00010955334,0.13618469,,,other,,路线 Frenet 定向共形反事实移交,1.0
+highD,nat_01_000790_016695,free,rear,0.0,selective,1,local_changed,True,25,26,114.0,,,,,74.0,74.0,False,False,False,,False,False,124,0.0003670454,0.45785904,,,local_changed,114.0,路线 Frenet 定向共形反事实移交,1.0
+highD,nat_01_000790_016695,free,rear,0.0,selective,2,other,True,25,26,,,,,,74.0,74.0,False,True,False,,True,False,124,0.0002719164,0.33025742,,,other,,路线 Frenet 定向共形反事实移交,1.0
+highD,nat_01_000790_016695,free,rear,0.0,selective,3,far,True,25,26,,,,,,74.0,74.0,False,False,False,,False,False,124,0.00012248755,0.14567375,,,far,,路线 Frenet 定向共形反事实移交,1.0
+highD,nat_20_000346_006812,release,none,-3.5,selective,1,local_changed,True,25,26,37.0,,,,,78.0,,False,False,False,,False,True,124,0.00015515089,0.19569397,,,local_changed,37.0,路线 Frenet 定向共形反事实移交,1.0
+highD,nat_20_000346_006812,release,none,-3.5,selective,2,separated,True,25,26,,,,,,78.0,,False,False,False,,False,True,124,0.0001603365,0.19655228,,,separated,,路线 Frenet 定向共形反事实移交,1.0
+highD,nat_20_000346_006812,release,none,-3.5,selective,3,separated,True,25,26,,,,,,78.0,,False,False,False,,False,True,124,0.001606226,2.009201,,,separated,,路线 Frenet 定向共形反事实移交,1.0
+highD,nat_03_000344_009099,cut_in,both,-3.5,selective,1,local_changed,True,25,26,37.0,,,,138.0,,,False,False,False,,False,False,113,7.414818e-05,0.07920265,,,local_changed,37.0,路线 Frenet 定向共形反事实移交,1.0
+highD,nat_03_000344_009099,cut_in,both,-3.5,selective,2,local_changed,True,25,26,37.0,,,,138.0,,,False,False,False,,False,False,113,8.21352e-05,0.09508133,,,local_changed,37.0,路线 Frenet 定向共形反事实移交,1.0
+highD,nat_03_000344_009099,cut_in,both,-3.5,selective,3,local_changed,True,25,26,42.0,113.0,113.0,,138.0,,,False,False,False,,False,False,113,7.671118e-05,0.093746185,7.671117782592773e-05,0.09374618530273438,local_changed,42.0,路线 Frenet 定向共形反事实移交,1.0
+highD,nat_03_000344_009099,cut_in,both,-3.5,selective,4,local_changed,True,25,26,42.0,,,,138.0,,,False,False,False,,False,False,113,0.00015860796,0.1917839,,,local_changed,42.0,路线 Frenet 定向共形反事实移交,1.0
+highD,nat_01_000380_007804,free,unknown,0.0,selective,1,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.0001320839,0.16608238,,,other,,路线 Frenet 定向共形反事实移交,2.0
+highD,nat_03_000350_009176,free,unknown,0.0,selective,1,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.0002527833,0.3150463,,,other,,路线 Frenet 定向共形反事实移交,2.0
+highD,nat_01_000576_011760,following,unknown,0.0,selective,1,local_changed,True,25,26,28.0,,,,,,,False,False,False,,False,False,124,0.0005828142,0.7283211,,,local_changed,28.0,路线 Frenet 定向共形反事实移交,2.0
+highD,nat_01_000576_011760,following,unknown,0.0,selective,2,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00032824278,0.40926933,,,other,,路线 Frenet 定向共形反事实移交,2.0
+highD,nat_56_000985_012931,following,unknown,0.0,selective,1,local_changed,True,25,26,28.0,,,,,,,False,False,False,,False,False,124,0.00038433075,0.47807693,,,local_changed,28.0,路线 Frenet 定向共形反事实移交,2.0
+highD,nat_56_000985_012931,following,unknown,0.0,selective,2,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00015282631,0.19202232,,,other,,路线 Frenet 定向共形反事实移交,2.0
+highD,nat_20_000269_004917,following,unknown,0.0,selective,1,local_changed,True,25,26,28.0,,,,,,,False,False,False,,False,False,124,0.0005040169,0.62828064,,,local_changed,28.0,路线 Frenet 定向共形反事实移交,2.0
+highD,nat_20_000269_004917,following,unknown,0.0,selective,2,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00017011166,0.20675659,,,other,,路线 Frenet 定向共形反事实移交,2.0
+highD,nat_27_001717_019701,free,unknown,0.0,selective,1,other,True,25,26,,,,,,,,False,False,False,,False,False,124,6.681681e-05,0.067567825,,,other,,路线 Frenet 定向共形反事实移交,2.0
+highD,nat_01_000889_018887,cut_in,unknown,-3.5,selective,1,local_changed,True,25,26,37.0,,,,143.0,,,False,False,False,,False,False,118,7.843971e-05,0.09326935,,,local_changed,37.0,路线 Frenet 定向共形反事实移交,2.0
+highD,nat_01_000889_018887,cut_in,unknown,-3.5,selective,2,local_changed,True,25,26,37.0,54.0,54.0,66.0,143.0,,,False,False,False,,False,False,118,0.0010530949,1.3166428,0.00028324127197265625,0.3566741943359375,local_changed,37.0,路线 Frenet 定向共形反事实移交,2.0
+highD,nat_01_000889_018887,cut_in,unknown,-3.5,selective,3,local_changed,True,25,26,46.0,90.0,90.0,94.0,143.0,,,False,False,False,,False,False,118,0.00013673306,0.16703606,7.283687591552734e-05,0.09655952453613281,local_changed,46.0,路线 Frenet 定向共形反事实移交,2.0
+highD,nat_01_000889_018887,cut_in,unknown,-3.5,selective,4,local_changed,True,25,26,44.0,97.0,97.0,97.0,143.0,,,False,False,False,,False,False,118,0.00026977062,0.3376484,0.0002446174621582031,0.3086566925048828,local_changed,44.0,路线 Frenet 定向共形反事实移交,2.0
+highD,nat_41_001463_016867,cut_in,unknown,-3.5,selective,1,local_changed,True,25,26,37.0,,,,,148.0,,False,False,False,,False,True,124,0.0002143383,0.26459694,,,local_changed,37.0,路线 Frenet 定向共形反事实移交,2.0
+highD,nat_41_001463_016867,cut_in,unknown,-3.5,selective,2,far,True,25,26,,,,,,148.0,,False,False,False,,False,True,124,0.00034868717,0.43559074,,,far,,路线 Frenet 定向共形反事实移交,2.0
+highD,nat_41_001463_016867,cut_in,unknown,-3.5,selective,3,far,True,25,26,,,,,,148.0,,False,False,False,,False,True,124,0.00063979626,0.7949829,,,far,,路线 Frenet 定向共形反事实移交,2.0
+highD,nat_41_001463_016867,cut_in,unknown,-3.5,selective,4,local_changed,True,25,26,45.0,52.0,52.0,52.0,,148.0,,False,False,False,,False,True,124,0.0007736087,0.9652138,0.00039511919021606445,0.4977226257324219,local_changed,45.0,路线 Frenet 定向共形反事实移交,2.0
+highD,nat_20_000272_005094,cut_in,unknown,-3.5,selective,1,local_changed,True,25,26,37.0,,,,,0.0,0.0,False,False,False,,False,False,124,0.000528574,0.66080093,,,local_changed,37.0,路线 Frenet 定向共形反事实移交,2.0
+highD,nat_20_000272_005094,cut_in,unknown,-3.5,selective,2,local_changed,True,25,26,37.0,,,,,0.0,0.0,False,False,False,,False,False,124,0.00045776367,0.56905746,,,local_changed,37.0,路线 Frenet 定向共形反事实移交,2.0
+highD,nat_20_000272_005094,cut_in,unknown,-3.5,selective,3,far,True,25,26,,,,,,0.0,0.0,False,False,False,,False,False,124,0.00026220083,0.32696724,,,far,,路线 Frenet 定向共形反事实移交,2.0
+highD,nat_20_000272_005094,cut_in,unknown,-3.5,selective,4,separated,True,25,26,,,,,,0.0,0.0,False,True,False,,True,False,124,5.733967e-05,0.070381165,,,separated,,路线 Frenet 定向共形反事实移交,2.0
+highD,nat_47_002091_021510,release,unknown,3.5,selective,1,local_changed,True,25,26,37.0,,,,,,,False,False,False,,False,False,124,0.00033569336,0.41894913,,,local_changed,37.0,路线 Frenet 定向共形反事实移交,2.0
+highD,nat_47_002091_021510,release,unknown,3.5,selective,2,separated,True,25,26,,,,,,,,False,False,False,,False,False,124,0.0004118681,0.51584244,,,separated,,路线 Frenet 定向共形反事实移交,2.0
+highD,nat_47_002091_021510,release,unknown,3.5,selective,3,separated,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00057017803,0.7136345,,,separated,,路线 Frenet 定向共形反事实移交,2.0
+highD,nat_47_002091_021510,release,unknown,3.5,selective,4,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00029933453,0.3674507,,,other,,路线 Frenet 定向共形反事实移交,2.0
+highD,nat_27_000422_004483,release,unknown,3.5,selective,1,local_changed,True,25,26,37.0,,,,,,,False,False,False,,False,False,124,0.00034344196,0.4284382,,,local_changed,37.0,路线 Frenet 定向共形反事实移交,2.0
+highD,nat_27_000422_004483,release,unknown,3.5,selective,2,local_changed,True,25,26,37.0,,,,,,,False,False,False,,False,False,124,0.00032037497,0.4014969,,,local_changed,37.0,路线 Frenet 定向共形反事实移交,2.0
+highD,nat_27_000422_004483,release,unknown,3.5,selective,3,separated,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00045329332,0.5663872,,,separated,,路线 Frenet 定向共形反事实移交,2.0
+highD,nat_27_000422_004483,release,unknown,3.5,selective,4,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00032699108,0.40869713,,,other,,路线 Frenet 定向共形反事实移交,2.0
+highD,nat_47_002374_024541,release,unknown,3.5,selective,1,local_changed,True,25,26,37.0,,,,,,,False,False,False,,False,False,124,0.0006611347,0.82674026,,,local_changed,37.0,路线 Frenet 定向共形反事实移交,2.0
+highD,nat_47_002374_024541,release,unknown,3.5,selective,2,local_changed,True,25,26,37.0,,,,,,,False,False,False,,False,False,124,0.0002862215,0.34956932,,,local_changed,37.0,路线 Frenet 定向共形反事实移交,2.0
+highD,nat_47_002374_024541,release,unknown,3.5,selective,3,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00042009354,0.5250931,,,other,,路线 Frenet 定向共形反事实移交,2.0
+highD,nat_47_002374_024541,release,unknown,3.5,selective,4,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00019598007,0.24080276,,,other,,路线 Frenet 定向共形反事实移交,2.0
+highD,nat_20_001053_022073,free,none,0.0,selective,1,other,True,25,26,,,,,,32.0,32.0,False,True,False,,True,False,124,0.00013965368,0.1636982,,,other,,路线 Frenet 定向共形反事实移交,2.0
+highD,nat_56_001241_016048,free,none,0.0,selective,1,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00025737286,0.31795502,,,other,,路线 Frenet 定向共形反事实移交,2.0
+highD,nat_50_001561_019896,following,front,0.0,selective,1,separated,True,25,26,,,,,,,,False,False,False,,False,False,124,0.0003117323,0.38518906,,,separated,,路线 Frenet 定向共形反事实移交,2.0
+highD,nat_50_001561_019896,following,front,0.0,selective,2,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00026261806,0.3173828,,,other,,路线 Frenet 定向共形反事实移交,2.0
+highD,nat_03_000529_014261,following,both,0.0,selective,1,local_changed,True,25,26,32.0,,,,,,,False,False,False,,False,False,124,7.778406e-05,0.09775162,,,local_changed,32.0,路线 Frenet 定向共形反事实移交,2.0
+highD,nat_03_000529_014261,following,both,0.0,selective,2,local_changed,True,25,26,56.0,,,,,,,False,False,False,,False,False,124,0.0002605915,0.32525063,,,local_changed,56.0,路线 Frenet 定向共形反事实移交,2.0
+highD,nat_03_000529_014261,following,both,0.0,selective,3,separated,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00012469292,0.15716553,,,separated,,路线 Frenet 定向共形反事实移交,2.0
+highD,nat_03_000529_014261,following,both,0.0,selective,4,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.000101327896,0.12731552,,,other,,路线 Frenet 定向共形反事实移交,2.0
+highD,nat_27_000896_009617,following,front,0.0,selective,1,local_changed,True,25,26,28.0,,,,,,,False,False,False,,False,False,124,0.00028586388,0.34618378,,,local_changed,28.0,路线 Frenet 定向共形反事实移交,2.0
+highD,nat_27_000896_009617,following,front,0.0,selective,2,far,True,25,26,,,,,,,,False,False,False,,False,False,124,0.0008380413,1.0437965,,,far,,路线 Frenet 定向共形反事实移交,2.0
+highD,nat_27_000896_009617,following,front,0.0,selective,3,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00012338161,0.14796257,,,other,,路线 Frenet 定向共形反事实移交,2.0
+highD,nat_01_000247_005280,free,none,0.0,selective,1,far,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00014972687,0.18692017,,,far,,路线 Frenet 定向共形反事实移交,2.0
+highD,nat_03_000533_014318,following,both,0.0,selective,1,local_changed,True,25,26,28.0,,,,,,,False,False,False,,False,False,124,0.00018292665,0.22716522,,,local_changed,28.0,路线 Frenet 定向共形反事实移交,2.0
+highD,nat_03_000533_014318,following,both,0.0,selective,2,local_changed,True,25,26,28.0,52.0,52.0,52.0,,,,False,False,False,,False,False,124,0.005419612,6.7747593,0.0003883838653564453,0.4856586456298828,local_changed,28.0,路线 Frenet 定向共形反事实移交,2.0
+highD,nat_03_000533_014318,following,both,0.0,selective,3,far,True,25,26,,,,,,,,False,False,False,,False,False,124,8.440018e-05,0.097846985,,,far,,路线 Frenet 定向共形反事实移交,2.0
+highD,nat_01_000107_002165,cut_in,both,-3.5,selective,1,local_changed,True,25,26,43.0,27.0,27.0,31.0,49.0,60.0,,False,False,False,,True,True,24,9.614229e-05,0.12140274,9.614229202270508e-05,0.12140274047851562,local_changed,43.0,路线 Frenet 定向共形反事实移交,2.0
+highD,nat_01_000107_002165,cut_in,both,-3.5,selective,2,local_changed,True,25,26,48.0,92.0,,,49.0,60.0,,False,False,False,,False,True,24,0.00027942657,0.34956932,,,local_changed,48.0,路线 Frenet 定向共形反事实移交,2.0
+highD,nat_01_000725_015508,cut_in,both,3.5,selective,1,far,True,25,26,,,,,55.0,,,False,False,False,,False,False,30,9.596348e-05,0.117731094,,,far,,路线 Frenet 定向共形反事实移交,2.0
+highD,nat_01_000725_015508,cut_in,both,3.5,selective,2,local_changed,True,25,26,41.0,,,,55.0,,,False,False,False,,False,False,30,0.00012564659,0.152874,,,local_changed,41.0,路线 Frenet 定向共形反事实移交,2.0
+highD,nat_01_000725_015508,cut_in,both,3.5,selective,3,local_changed,True,25,26,44.0,28.0,28.0,28.0,55.0,,,False,False,False,,False,False,30,0.0014233589,1.7814636,0.00035309791564941406,0.4410743713378906,local_changed,45.0,路线 Frenet 定向共形反事实移交,2.0
+highD,nat_20_000759_015732,following,front,0.0,selective,1,local_changed,True,25,26,28.0,,,,,,,False,False,False,,False,False,124,0.00024795532,0.2963066,,,local_changed,28.0,路线 Frenet 定向共形反事实移交,2.0
+highD,nat_20_000759_015732,following,front,0.0,selective,2,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00014072657,0.17361641,,,other,,路线 Frenet 定向共形反事实移交,2.0
+highD,nat_27_000204_001989,cut_in,rear,-3.5,selective,1,local_changed,True,25,26,37.0,,,,,,,False,False,False,,False,False,124,0.00014281273,0.1794815,,,local_changed,37.0,路线 Frenet 定向共形反事实移交,2.0
+highD,nat_27_000204_001989,cut_in,rear,-3.5,selective,2,local_changed,True,25,26,43.0,29.0,29.0,33.0,,,,False,False,False,,False,False,124,0.0016114116,2.0156384,8.147954940795898e-05,0.10037422180175781,local_changed,44.0,路线 Frenet 定向共形反事实移交,2.0
+highD,nat_56_001534_020365,cut_in,rear,3.5,selective,1,far,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00032138824,0.39834976,,,far,,路线 Frenet 定向共形反事实移交,2.0
+highD,nat_56_001534_020365,cut_in,rear,3.5,selective,2,local_changed,True,25,26,47.0,74.0,74.0,74.0,,,,False,False,False,,False,False,124,0.006406665,8.000088,0.00010979175567626953,0.13828277587890625,local_changed,47.0,路线 Frenet 定向共形反事实移交,2.0
+highD,nat_56_001534_020365,cut_in,rear,3.5,selective,3,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00011277199,0.13446808,,,separated,,路线 Frenet 定向共形反事实移交,2.0
+highD,nat_56_001534_020365,cut_in,rear,3.5,selective,4,far,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00027954578,0.34942627,,,far,,路线 Frenet 定向共形反事实移交,2.0
+highD,nat_50_000940_012482,cut_in,rear,3.5,selective,1,local_changed,True,25,26,45.0,28.0,28.0,51.0,55.0,,,False,False,False,,False,False,30,0.00083875656,1.0471821,4.684925079345703e-05,0.0579833984375,local_changed,46.0,路线 Frenet 定向共形反事实移交,2.0
+highD,nat_20_000628_013070,following,both,0.0,selective,1,local_changed,True,25,26,28.0,,,,,,,False,False,False,,False,False,124,0.00022566319,0.28133392,,,local_changed,28.0,路线 Frenet 定向共形反事实移交,2.0
+highD,nat_20_000628_013070,following,both,0.0,selective,2,local_changed,True,25,26,55.0,,,,,,,False,False,False,,False,False,124,0.00042283535,0.52747726,,,local_changed,55.0,路线 Frenet 定向共形反事实移交,2.0
+highD,nat_01_000584_012207,free,rear,0.0,selective,1,local_changed,True,25,26,29.0,41.0,41.0,41.0,,,,False,False,False,,False,False,124,0.0011758804,1.4727592,0.00033462047576904297,0.4184246063232422,local_changed,29.0,路线 Frenet 定向共形反事实移交,2.0
+highD,nat_01_000584_012207,free,rear,0.0,selective,2,other,True,25,26,,,,,,,,False,False,False,,False,False,124,0.00035130978,0.43888092,,,other,,路线 Frenet 定向共形反事实移交,2.0
+highD,nat_03_000493_012997,release,none,-3.5,selective,1,local_changed,True,25,26,37.0,,,,,44.0,,False,False,False,,False,True,124,3.7014484e-05,0.04196167,,,local_changed,37.0,路线 Frenet 定向共形反事实移交,2.0
+highD,nat_03_000493_012997,release,none,-3.5,selective,2,local_changed,True,25,26,129.0,,,,,44.0,,False,False,False,,False,True,124,0.00014221668,0.17819405,,,local_changed,129.0,路线 Frenet 定向共形反事实移交,2.0
+highD,nat_03_000493_012997,release,none,-3.5,selective,3,other,True,25,26,,,,,,44.0,,False,False,False,,False,True,124,0.00010955334,0.13618469,,,other,,路线 Frenet 定向共形反事实移交,2.0
+highD,nat_01_000790_016695,free,rear,0.0,selective,1,local_changed,True,25,26,114.0,61.0,61.0,61.0,,74.0,74.0,False,False,False,,False,False,124,0.0014674664,1.8328667,2.0503997802734375e-05,0.02727508544921875,local_changed,114.0,路线 Frenet 定向共形反事实移交,2.0
+highD,nat_01_000790_016695,free,rear,0.0,selective,2,other,True,25,26,,,,,,74.0,74.0,False,True,False,,True,False,124,0.0002719164,0.33025742,,,other,,路线 Frenet 定向共形反事实移交,2.0
+highD,nat_01_000790_016695,free,rear,0.0,selective,3,far,True,25,26,,,,,,74.0,74.0,False,False,False,,False,False,124,0.00012248755,0.14567375,,,far,,路线 Frenet 定向共形反事实移交,2.0
+highD,nat_20_000346_006812,release,none,-3.5,selective,1,local_changed,True,25,26,37.0,,,,,78.0,,False,False,False,,False,True,124,0.00015515089,0.19569397,,,local_changed,37.0,路线 Frenet 定向共形反事实移交,2.0
+highD,nat_20_000346_006812,release,none,-3.5,selective,2,separated,True,25,26,,,,,,78.0,,False,False,False,,False,True,124,0.0001603365,0.19655228,,,separated,,路线 Frenet 定向共形反事实移交,2.0
+highD,nat_20_000346_006812,release,none,-3.5,selective,3,separated,True,25,26,,,,,,78.0,,False,False,False,,False,True,124,0.001606226,2.009201,,,separated,,路线 Frenet 定向共形反事实移交,2.0
+highD,nat_03_000344_009099,cut_in,both,-3.5,selective,1,local_changed,True,25,26,37.0,,,,137.0,,,False,False,False,,False,False,112,7.414818e-05,0.07920265,,,local_changed,37.0,路线 Frenet 定向共形反事实移交,2.0
+highD,nat_03_000344_009099,cut_in,both,-3.5,selective,2,local_changed,True,25,26,37.0,,,,137.0,,,False,False,False,,False,False,112,8.21352e-05,0.09508133,,,local_changed,37.0,路线 Frenet 定向共形反事实移交,2.0
+highD,nat_03_000344_009099,cut_in,both,-3.5,selective,3,local_changed,True,25,26,42.0,87.0,87.0,87.0,137.0,,,False,False,False,,False,False,112,0.00021076202,0.2576828,0.00018286705017089844,0.2406597137451172,local_changed,42.0,路线 Frenet 定向共形反事实移交,2.0
+highD,nat_03_000344_009099,cut_in,both,-3.5,selective,4,local_changed,True,25,26,42.0,,,,137.0,,,False,False,False,,False,False,112,0.00015860796,0.1917839,,,local_changed,42.0,路线 Frenet 定向共形反事实移交,2.0

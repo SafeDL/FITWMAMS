@@ -1,0 +1,119 @@
+{
+  "domain": "exiD",
+  "seed": 20260926,
+  "arms": [
+    "Emp",
+    "Single-Fixed",
+    "Paired-Emp",
+    "Paired-Emp-GateOnly",
+    "Compliant-Paired-Emp",
+    "Compliant-Paired-Nom"
+  ],
+  "grid": [
+    {
+      "arm": "Compliant-Paired-Emp",
+      "alpha_pct": 1,
+      "delta": 0.5
+    },
+    {
+      "arm": "Compliant-Paired-Emp",
+      "alpha_pct": 1,
+      "delta": 1.0
+    },
+    {
+      "arm": "Compliant-Paired-Emp",
+      "alpha_pct": 5,
+      "delta": 0.5
+    },
+    {
+      "arm": "Compliant-Paired-Emp",
+      "alpha_pct": 5,
+      "delta": 1.0
+    },
+    {
+      "arm": "Compliant-Paired-Emp",
+      "alpha_pct": 10,
+      "delta": 0.5
+    },
+    {
+      "arm": "Compliant-Paired-Emp",
+      "alpha_pct": 10,
+      "delta": 1.0
+    }
+  ],
+  "actions": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      -0.5,
+      0.0
+    ],
+    [
+      0.5,
+      0.0
+    ],
+    [
+      -1.0,
+      0.0
+    ],
+    [
+      1.0,
+      0.0
+    ],
+    [
+      -1.5,
+      0.0
+    ],
+    [
+      1.5,
+      0.0
+    ]
+  ],
+  "scales": [
+    1.0
+  ],
+  "baseline": "nominal",
+  "calibration": [
+    "absolute neutral handover difference",
+    "neutral ADE",
+    "grid order"
+  ],
+  "verification": "first following window, all decisions and both scripts",
+  "promotion": {
+    "ade": "<= Emp",
+    "neutral_rate": "<= Emp + 0.01",
+    "prefix": true,
+    "residual_lt": 0.0004,
+    "val_convergence_ge": 0.99,
+    "wall_le": 1.5,
+    "exiD_lt": 18,
+    "rounD_inD_eq": 0,
+    "collision": "no count increase over Emp, zero missed collisions per planner",
+    "superiority": "fewer mechanism handovers than Paired-Emp without collision increase, and fewer collisions or fewer late handovers than Paired-Emp-GateOnly"
+  },
+  "budgets": {
+    "spatial": [
+      804,
+      1130,
+      218
+    ],
+    "mechanism": 1024
+  },
+  "sources": {
+    "hierarchical_world_model/src/weighted_feasibility.py": "1e412b479a345816f91c5579965479222614001d4a72f02988e02bcba2423bbd",
+    "hierarchical_world_model/src/compliant_straight.py": "d77ca2a93ea38b034b6b2468cd936fdcd18e45f0697419babf6649d9637e11d1",
+    "hierarchical_world_model/exid_ind/compliant_control.py": "ceace968da6b9ccd6ea7e0cffd2fc721d997e5c471472b3b7c929a91b6e12f2f",
+    "hierarchical_world_model/exid_ind/paired_control.py": "554a3d0b4d25933deabac2e991e0ac02e1ea475983ee6e6b2a829b38d0cdf909",
+    "hierarchical_world_model/comparison/paired_validation.py": "497cc20dc900542b5f3528d3ffafcc076edd2143a63e12955ded43098de7c7c0",
+    "hierarchical_world_model/comparison/branches.py": "f1379107148525f80d1e66c5dbbac043b5350c36034ff559502300c1f01398d1",
+    "hierarchical_world_model/src/plan_applicability.py": "96f2fa22eba1f465ffe81806bc04caad17e891300abe8c0e0621defbd936af3e",
+    "hierarchical_world_model/src/takeover.py": "9b5bfabee125c6f2544c801f6c61ccf0fea71a75612468c7e2b144f4524119c6",
+    "hierarchical_world_model/exid_ind/curved_world.py": "76d65f880a8adfea657348b08fab7d44a3653732548afabca250dd4fcc7d65c8",
+    "hierarchical_world_model/rounD/world.py": "b5c8f5e0db94a167f1dd5aefe00cdf61ca79e43339844da4583fcc86bf4de051",
+    "hierarchical_world_model/comparison/compliant_validation.py": "3318c2766db8c213c2321be1b0d1bdd586dc31a93e20c526e97b9b4d2c8d3b2a",
+    "results/hierarchical_world_model/exiD/m2/paired_error_bank.npz": "81a28c4dd49e9c6ecf55df2ea992780810bd9a9ef0550527b9e19bddb603f8c0",
+    "results/hierarchical_world_model/exiD/branches/roster.csv": "049c8d8eab02131a28433c2aaed39369cef235b8437cc97150cda4c375bc5372"
+  }
+}

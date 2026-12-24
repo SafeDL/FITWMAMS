@@ -1,0 +1,3 @@
+domain,group,count,e_soc,sigma,prior_sigma,abs_mu_change
+rounD,e_soc==0,87,0,0.7332960737,0.7332960737,0
+rounD,e_soc>0,413,0.7694915266,0.3838759662,0.7335639087,1.391217522

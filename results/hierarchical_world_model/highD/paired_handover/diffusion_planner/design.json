@@ -1,0 +1,54 @@
+{
+  "seed": 20260926,
+  "group": "diffusion_planner",
+  "batch": 16,
+  "roots": 1024,
+  "rule": "a007315432b92dba601262072c3a85cc22bf6b6c424c528a590dd044f93e4645",
+  "source": "7a65e919418f399ccb989dca249a16bb3718e4c0999fd077de500dc5cdd7c25a",
+  "roster": "cebe85100facee33df1c904802b1e73426ead772cd140d5f8fd6f9b030356509",
+  "original": "e5e9d7a7e2c18d65fa91daafd4150e8414f898cb26ccf2cbf0b35f36fbd84926",
+  "policies": [
+    [
+      "Emp",
+      "Base"
+    ],
+    [
+      "Single-Fixed",
+      "Base"
+    ],
+    [
+      "Paired-Emp",
+      "Base"
+    ],
+    [
+      "Paired-Emp-GateOnly",
+      "Base"
+    ],
+    [
+      "Compliant-Paired-Emp",
+      "Base"
+    ],
+    [
+      "Compliant-Paired-Nom",
+      "Base"
+    ],
+    [
+      "Compliant-Paired-Emp",
+      "conservative"
+    ],
+    [
+      "Compliant-Paired-Emp",
+      "B"
+    ]
+  ],
+  "late": "new collision with later handover to same actor than Emp",
+  "missed": "new collision without prior handover to collision actor",
+  "denominator": "visible untransferred neighbour decisions including transfer tick",
+  "u": 0.5346742868423462,
+  "limits": [
+    0.781993143913047,
+    1.1004011266882396,
+    1.3825095891952517,
+    1.4573580689871186
+  ]
+}

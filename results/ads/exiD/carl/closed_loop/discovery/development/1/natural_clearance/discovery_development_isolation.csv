@@ -1,0 +1,8 @@
+domain,run,method,source,identities,excluded,overlap
+exiD,1,natural_clearance,history,4376,344164,0
+exiD,1,natural_clearance,held_out_tail,4376,22500,0
+exiD,1,natural_clearance,held_out_natural,4376,22500,0
+exiD,1,natural_clearance,quota,4376,45064,0
+exiD,1,natural_clearance,development_448,4376,1344,0
+exiD,1,natural_clearance,pilot_failures,4376,1575,0
+exiD,1,natural_clearance,native_history,4376,192170,0

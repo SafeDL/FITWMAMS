@@ -1,0 +1,18 @@
+{
+  "domain": "exiD",
+  "model": "carl",
+  "seed": 20260926,
+  "start": 0,
+  "mode_order": [
+    "Emp",
+    "Det"
+  ],
+  "step_cap": 8940,
+  "implementation": "7862feec253407402052fa8b102218014520d6932618dc709a2f1531a6b79129",
+  "execution": "4cfb79269bd0a652ccebc4167173cfe32571ec65260aed6223f2588f615a6560",
+  "inputs": "a117717e49ba3d6fc36e921a3874b9e10214d45e1033581a578aecc55de243a3",
+  "end_risk": "55ad6f2a2f2dccb86bde6f9d210439ab0d56b3fb7c97ec1d36cc12bb0de43998",
+  "minimum_screening_loss_pct": 5,
+  "full_steps": 149,
+  "duplicate_on_safe": true
+}

@@ -1,0 +1,21 @@
+{
+  "master": 20260926,
+  "rounds": 14,
+  "steps": 450000,
+  "total": 126000000,
+  "selected": "adaptive",
+  "arms": [
+    "full",
+    "natural_gap",
+    "fresh",
+    "highest_risk"
+  ],
+  "primary": "failure_distinct",
+  "alpha": 0.01,
+  "claim": "all_three_opponents_per_group",
+  "pilot": "53cb909c7615f910c0a4e172f15fe958da6ff8ee5c70d0e567d5cc16aac79e25",
+  "source": "57c083189ffcbf51d91a15e4c2a65a500b38b282e511458d37c348e4e1ec1aef",
+  "report": "2afdbd490b6936165bc5009d28af673e952bc96ce32b193f31659e0e083407c8",
+  "decision": "95b9c1274bda82f66305d19c508be47b19bbbbedf4ad88fbf267c3a93a4256c0",
+  "allocation": "54cdf9d87ac55ed17a5f40bdf86403003e4e6171eea331e7c0667dcdaf1c66f3"
+}

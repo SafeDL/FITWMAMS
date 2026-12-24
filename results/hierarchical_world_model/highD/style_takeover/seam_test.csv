@@ -1,0 +1,5 @@
+domain,variant,source,events,max_c0_jump_m,mean_da_switch,max_da_switch,mean_dsteer_or_yaw_switch,prefix_bitwise_equal
+highD,既有规则基座,test_forced,500,0,0.08183181978,0.48000002,0.00110898965,1
+highD,变分因果风格编码器加原物理基座,test_forced,500,0,0.07197204567,0.48000002,0.0008992313295,1
+highD,风格条件紧凑平滑 Frenet 走廊网格规划器,test_forced,500,0,0.0716455289,0.48000002,0.0008974945938,1
+highD,风格条件可微物理基座加走廊限幅神经残差,test_forced,500,0,0.07275052585,0.528052,0.0008806223965,1

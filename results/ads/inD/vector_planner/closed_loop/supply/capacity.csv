@@ -1,0 +1,6 @@
+group,domain,planner,candidate,pool_mode,pool_size,pool_roots,eligible,eligible_roots,selected,unique_roots,max_single_root_share,shortfall,covered_cells_12,utility_F,full_pool_ratio_lower_bound,k_eq_1,k_gt_1,total_refine_steps,overlap_roots_vs_adaptive_min,overlap_instances_vs_adaptive_min
+inD,inD,vector_planner,adaptive_full_teacher,witnessed_Q,818,91,313,46,32,16,0.1875,0,8,30.197285421513694,0.9101820439631212,0,0,4904944,10,13
+inD,inD,vector_planner,adaptive_fixed_k1,witnessed_Q,818,91,363,67,32,23,0.09375,0,8,34.523974940077345,0.9101820439631212,32,0,4904944,20,22
+inD,inD,vector_planner,adaptive_fixed_k4,witnessed_Q,818,91,500,81,32,26,0.09375,0,9,35.473064175784906,0.9101820439631212,0,32,4904944,25,31
+inD,inD,vector_planner,adaptive_minimal_k_star,witnessed_Q,818,91,602,83,32,26,0.09375,0,9,35.473064175784906,0.9101820439631212,22,10,4904944,26,32
+inD,inD,vector_planner,offline_submodular_minimal_k_star,witnessed_Q,818,91,602,83,32,27,0.09375,0,11,47.12314120045675,0.9101820439631212,21,11,4904944,19,16

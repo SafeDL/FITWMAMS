@@ -1,0 +1,5 @@
+domain,source,tail,with_neighbor,tail_no_pair,tail_lost_with_pair,tail_retained,highD_untracked_higher_tail,test,ranked,groups
+highD,96055,2964,94396,0,0,2964,62.0,10151,9841,5037
+exiD,157559,2005,157293,6,6,1993,,23741,23665,5388
+rounD,16861,1663,16650,17,325,1321,,3169,3154,943
+inD,79989,2734,11283,1937,47,750,,12735,1702,539

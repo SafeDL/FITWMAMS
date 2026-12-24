@@ -1,0 +1,6 @@
+domain,run,method,source,identities,excluded,overlap
+rounD,2,natural_clearance,history,3080,376953,0
+rounD,2,natural_clearance,held_out_tail,3080,37500,0
+rounD,2,natural_clearance,held_out_natural,3080,37500,0
+rounD,2,natural_clearance,quota,3080,75064,0
+rounD,2,natural_clearance,native_history,3080,328431,0

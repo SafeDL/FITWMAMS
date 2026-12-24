@@ -1,0 +1,8 @@
+{
+  "protocol": "cf63e4acf6132e15d6e1634486eab24e9129730efeb0b901db2d0fb841106b0b",
+  "rule": {
+    "arm": "Compliant-Paired-Emp",
+    "alpha_pct": 5,
+    "delta": 0.5
+  }
+}

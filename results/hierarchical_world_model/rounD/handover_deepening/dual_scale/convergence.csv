@@ -1,0 +1,2 @@
+domain,batch_size,best_epoch,total_epochs,best_loss,final_train_loss,last5_rel_improv_pct,extended,converged_pass,params,steps,es_crps,protocol_scope
+rounD,1024,62,62,0.12032164519602695,1.420776974124463,0.10994535679606807,False,True,30232,7998,0.11831479516532396,新一轮迭代冻结回归

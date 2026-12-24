@@ -1,0 +1,18 @@
+{
+  "protocol": "182cff6100b3c83120fb6733805dc8e5d1376c9f145fe135f6fb40c3cc102e2b",
+  "weight": "6b26fceb8e7ae7b6d5f0530f03257f5779c9f9cd7b58469e35a1261f614c3b4f",
+  "updates": 250,
+  "shield": false,
+  "group": "diffusion_planner",
+  "domain": "highD",
+  "planner": "diffusion_planner",
+  "candidate": "offline_submodular_minimal_k_star",
+  "weight_sha256": "6b26fceb8e7ae7b6d5f0530f03257f5779c9f9cd7b58469e35a1261f614c3b4f",
+  "selected": 32,
+  "unique_roots": 12,
+  "train_seconds": 30.567649869946763,
+  "final_loss": 2.533883810043335,
+  "all_finite": true,
+  "curve_sha256": "2f346eb83bc121e0356445676adc6a2f65a6f9139c984e2050bbbbeab402800c",
+  "draws_sha256": "1034441b1bf4bcdb7a91ed5a8b7cef15929e29311a76907d08575ae3811f80d3"
+}

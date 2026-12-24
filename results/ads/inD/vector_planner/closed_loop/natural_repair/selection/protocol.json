@@ -1,0 +1,19 @@
+{
+  "group": "inD",
+  "rule": "marginal_gain_gt_zero",
+  "pool_mode": "witnessed_Q",
+  "supply_protocol_sha256": "ea31826c230e59836a0639f931b9b3fcecba3f577e7688532d4ac4a6cf97aa03",
+  "choices_sha256": "714f3b6cfe9681aa5287f06e4934834b03c46f31b4e2deceed22dd37eeaf3b1a",
+  "roster_sha256": "d5fb95a61e063f8274b47e92fe1ec60188033320995a6768648589133dac201a",
+  "capacity_sha256": "aa803f9b49ca34ec8f45923c93d8ccdc21e13b8e26fd2ff5071465227d1d1f0d",
+  "targets": [
+    [
+      "minimal_k_star_natural",
+      "minimal"
+    ],
+    [
+      "full_teacher_natural",
+      "full"
+    ]
+  ]
+}

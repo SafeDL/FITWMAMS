@@ -1,0 +1,16 @@
+{
+  "n": 7500,
+  "power_table": "724b2da2b2cbd971eabf18716dd18c95b88a025cca3b4d2b53d0d53f303e2f23",
+  "target": 0.85,
+  "alpha": 0.01,
+  "claims": {
+    "carl": "both",
+    "diffusion_planner": "both",
+    "exiD": "both",
+    "inD": "both",
+    "rounD": "both"
+  },
+  "master": 20260926,
+  "primary": "tail_composite",
+  "retention_margin": null
+}

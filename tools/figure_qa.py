@@ -11,6 +11,7 @@ from pathlib import Path
 
 from tools.figure_paths import save_research_figure, temporary_geometry_pdf
 
+
 def _audit_scripts_dir() -> Path:
     env_dir = os.environ.get("FITWMAMS_FIGURE_AUDIT_SCRIPTS")
     if env_dir:
@@ -25,17 +26,8 @@ def _audit_scripts_dir() -> Path:
     return candidates[0]
 
 
-_DEFAULT_AUDIT_SCRIPTS = _audit_scripts_dir()
-AUDIT_SCRIPTS = _DEFAULT_AUDIT_SCRIPTS
-
-
 def audit_script(name):
-    if os.environ.get("FITWMAMS_FIGURE_AUDIT_SCRIPTS"):
-        base = _audit_scripts_dir()
-    elif AUDIT_SCRIPTS != _DEFAULT_AUDIT_SCRIPTS:
-        base = Path(AUDIT_SCRIPTS).expanduser()
-    else:
-        base = _audit_scripts_dir()
+    base = _audit_scripts_dir()
     script = base / name
     if not script.is_file():
         raise FileNotFoundError(
@@ -46,8 +38,12 @@ def audit_script(name):
 
 
 @lru_cache(maxsize=1)
+def _load_auditor(script: Path):
+    return runpy.run_path(str(script))
+
+
 def _alignment_auditor():
-    return runpy.run_path(str(audit_script("audit_panel_alignment.py")))
+    return _load_auditor(audit_script("audit_panel_alignment.py").resolve())
 
 
 def require_panel_alignment(figure, **options):

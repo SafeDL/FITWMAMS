@@ -1,0 +1,9 @@
+domain,prior,mechanism,held,direct_overlap,fields,archived_development_search_repair_overlap,source
+exiD,quota,1024,7500,0,instance_id root_sha256 exogenous_sha256,0,results/ads/dataset_comparison/m1/quota_design.json
+highD,quota,1024,7500,0,instance root exogenous physical stream carl_stream,0,results/ads/dataset_comparison/m1/quota_design.json
+inD,quota,1024,7500,0,instance_id root_sha256 exogenous_sha256,0,results/ads/dataset_comparison/m1/quota_design.json
+rounD,quota,1024,7500,0,instance_id root_id physical_key reference_identity,0,results/ads/dataset_comparison/m1/quota_design.json
+exiD,natural,1024,7500,0,instance_id root_sha256 exogenous_sha256,0,results/ads/dataset_comparison/m1/natural_design.json
+highD,natural,1024,7500,0,instance root exogenous physical stream carl_stream,0,results/ads/dataset_comparison/m1/natural_design.json
+inD,natural,1024,7500,0,instance_id root_sha256 exogenous_sha256,0,results/ads/dataset_comparison/m1/natural_design.json
+rounD,natural,1024,7500,0,instance_id root_id physical_key reference_identity,0,results/ads/dataset_comparison/m1/natural_design.json

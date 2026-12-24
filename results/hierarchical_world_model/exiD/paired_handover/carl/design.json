@@ -1,0 +1,46 @@
+{
+  "seed": 20260926,
+  "group": "exiD",
+  "batch": 1,
+  "roots": 1024,
+  "rule": "1738c5f066c63965b9ad67e06e26fdaa8ec01fb23b4dab84cf0da425f60cab12",
+  "source": "7a65e919418f399ccb989dca249a16bb3718e4c0999fd077de500dc5cdd7c25a",
+  "roster": "a117717e49ba3d6fc36e921a3874b9e10214d45e1033581a578aecc55de243a3",
+  "original": "4cfb79269bd0a652ccebc4167173cfe32571ec65260aed6223f2588f615a6560",
+  "policies": [
+    [
+      "Emp",
+      "Base"
+    ],
+    [
+      "Single-Fixed",
+      "Base"
+    ],
+    [
+      "Paired-Emp",
+      "Base"
+    ],
+    [
+      "Paired-Emp-GateOnly",
+      "Base"
+    ],
+    [
+      "Compliant-Paired-Emp",
+      "Base"
+    ],
+    [
+      "Compliant-Paired-Nom",
+      "Base"
+    ]
+  ],
+  "late": "new collision with later handover to same actor than Emp",
+  "missed": "new collision without prior handover to collision actor",
+  "denominator": "visible untransferred neighbour decisions including transfer tick",
+  "u": 0.8465257287025452,
+  "limits": [
+    0.8744803408001577,
+    1.094983026581445,
+    1.4237189292907717,
+    1.6100251517492195
+  ]
+}

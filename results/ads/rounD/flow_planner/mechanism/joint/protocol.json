@@ -1,0 +1,18 @@
+{
+  "domain": "rounD",
+  "model": "flow_planner",
+  "seed": 20260926,
+  "start": 0,
+  "mode_order": [
+    "Emp",
+    "Det"
+  ],
+  "step_cap": 8940,
+  "implementation": "7862feec253407402052fa8b102218014520d6932618dc709a2f1531a6b79129",
+  "execution": "e50a915222e8a166c15ff83742e08fe20133bdf808998fa748172e6a19f76d00",
+  "inputs": "efc49bf6a9c3a394ee70778e0041bde94ba1d1a688af730d8c04636bc2a2c872",
+  "end_risk": "55ad6f2a2f2dccb86bde6f9d210439ab0d56b3fb7c97ec1d36cc12bb0de43998",
+  "minimum_screening_loss_pct": 5,
+  "full_steps": 149,
+  "duplicate_on_safe": true
+}

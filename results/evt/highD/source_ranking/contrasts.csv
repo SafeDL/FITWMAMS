@@ -1,0 +1,11 @@
+domain,algorithm,pool,contrast,shared_windows,shared_groups,per100_delta,lo,hi,finite
+highD,carl,main,sei-distance,6,11,-2.5,-5.812897934024851,0.2150297724056979,2000
+highD,carl,main,sei-front,23,28,-2.0,-4.128263312853124,0.0,2000
+highD,carl,main,sei-jiao,18,30,-4.0,-8.03380051678371,-0.7189346773151424,2000
+highD,carl,main,sei-peak,172,176,-0.5,-1.8402808548702088,0.16837785752259454,2000
+highD,carl,main,sei-random,4,10,0.5,-1.3250095632997276,1.921283732419579,2000
+highD,diffusion_planner,main,sei-distance,6,11,-2.0,-7.944544720885452,4.752809076780387,2000
+highD,diffusion_planner,main,sei-front,23,28,0.5,-2.837437279661369,5.536916351441414,2000
+highD,diffusion_planner,main,sei-jiao,18,30,-1.0,-6.220395187188215,4.282686335403726,2000
+highD,diffusion_planner,main,sei-peak,172,176,-0.5,-2.1748502121116147,1.353918346143684,2000
+highD,diffusion_planner,main,sei-random,4,10,3.5,-0.5500212776705421,7.755096676584737,2000

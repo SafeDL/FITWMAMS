@@ -1,0 +1,12 @@
+{
+  "source": "adaf51a8468b0dee5bfd813d361bfc4af1e62e64a5cee503ba64068d72490471",
+  "plan": "e3ab640d8e76b1e6b687852ed22819af715922443eeef34798d8c0a49501917f",
+  "val": "66dfd20967a27ced3341985e7961eb9152c73f157e1e5a317f6c56004a45fb3f",
+  "covariance": "97df5590e7edbd837144a0b0a2058db7986a931db0f567680b6cc6894f4f1d92",
+  "train_slots": 58334,
+  "latent": 0.2,
+  "physical": 0.13227901549343032,
+  "tolerance": 0.05,
+  "weight": "equal origins and draws, equal active knots within draw",
+  "metric": "RMS displacement in road longitudinal/lateral meters before projection and rejection"
+}

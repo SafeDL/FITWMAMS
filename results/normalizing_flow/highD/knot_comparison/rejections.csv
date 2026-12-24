@@ -1,0 +1,11 @@
+arm,reason,0
+latent,initial_state,44
+latent,nominal_tracking_npc_overlap,5
+latent,nominal_tracking_offroad,3
+latent,reference_acceleration,5
+latent,reference_offroad,55
+latent,,1936
+physical,initial_state,48
+physical,nominal_tracking_npc_overlap,3
+physical,reference_acceleration,2
+physical,,1995

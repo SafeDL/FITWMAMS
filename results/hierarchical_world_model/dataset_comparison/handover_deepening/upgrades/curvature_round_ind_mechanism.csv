@@ -1,0 +1,7 @@
+domain,group,planner,method,scenarios,ego_collisions,missed_handovers,ego_offroad,npc_npc_collisions,background_invalid,handovers,cf_triggers,wallclock_ratio_vs_emp,protocol_scope
+rounD,rounD,Flow-Planner,阶段 8 冻结 16 对经验误差移交基线,1024,336,0,37,,24,207,0,1.0,新一轮迭代冻结回归
+rounD,rounD,Flow-Planner,M2-A（单跳全局校准）,1024,337,0,37,20.0,22,206,171,0.45375224032186984,新一轮迭代冻结回归
+rounD,rounD,Flow-Planner,B3（曲率分层与空间PET联合共形）,1024,338,0,37,20.0,22,207,173,0.4541304812916833,新一轮迭代冻结回归
+inD,inD,VectorPlanner,阶段 8 冻结 16 对经验误差移交基线,1024,239,0,220,,41,635,0,1.0,新一轮迭代冻结回归
+inD,inD,VectorPlanner,M2-A（单跳全局校准）,1024,237,0,215,33.0,35,568,415,0.9737637963219256,新一轮迭代冻结回归
+inD,inD,VectorPlanner,B3（曲率分层与空间PET联合共形）,1024,239,0,216,35.0,37,583,445,0.9748125082856399,新一轮迭代冻结回归

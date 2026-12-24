@@ -1,0 +1,6 @@
+domain,m,decisions,agreement_vs_64,neutral,neutral_match_64,selected
+exiD,4,1685,0.9881305637982196,4,True,False
+exiD,8,1687,0.9875518672199171,4,True,False
+exiD,16,1684,0.9893111638954869,4,True,False
+exiD,32,1687,0.9875518672199171,4,True,True
+exiD,64,1666,1.0,4,True,False

@@ -1,0 +1,15 @@
+mode,definition,n,extra_before_cutoff,action_before_cutoff,domain
+A,route,43,,0,inD
+A,distance,198,,0,inD
+Det,route,43,0.0,0,inD
+Det,distance,198,0.0,0,inD
+Det_s,route,43,0.0,0,inD
+Det_s,distance,198,0.0,0,inD
+Emp,route,43,0.0,0,inD
+Emp,distance,198,0.0,0,inD
+Nom,route,43,0.0,0,inD
+Nom,distance,198,0.0,0,inD
+R,route,43,,0,inD
+R,distance,198,,0,inD
+Route-IDM,route,43,,0,inD
+Route-IDM,distance,198,,0,inD

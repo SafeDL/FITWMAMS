@@ -1,0 +1,3 @@
+domain,planner,method,events,max_c0_jump_m,mean_da_switch,max_da_switch,mean_dsteer_or_yaw_switch,prefix_bitwise_equal
+exiD,CaRL,路线 Frenet 定向共形移交加既有规则基座,424,0.0,2.897488547236805,11.0,0.04122781956058321,1.0
+exiD,CaRL,路线 Frenet 定向共形移交加变分因果风格编码器,424,0.0,2.8787690028487707,11.0,0.03834724652360989,1.0

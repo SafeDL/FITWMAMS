@@ -1,0 +1,25 @@
+{
+  "master": 20260926,
+  "group": "inD",
+  "domain": "inD",
+  "planner": "vector_planner",
+  "world": "integrated_conformal_counterfactual",
+  "shield": false,
+  "base_sha256": "c2416ec286012f3f96e77ad0f07af17f1df0e0e2d11bd4fb89a7d7dbcbbb959a",
+  "updates": 250,
+  "batch": 32,
+  "selection_protocol_sha256": "40f3d534dfa230110e8ad35f9e061b0fe8e398f888e291ea18bc436000a3c9e6",
+  "roster_sha256": "d5fb95a61e063f8274b47e92fe1ec60188033320995a6768648589133dac201a",
+  "supply_protocol_sha256": "ea31826c230e59836a0639f931b9b3fcecba3f577e7688532d4ac4a6cf97aa03",
+  "targets": [
+    [
+      "minimal_k_star_natural",
+      "minimal"
+    ],
+    [
+      "full_teacher_natural",
+      "full"
+    ]
+  ],
+  "recipe": "native_executed_loss_5cmd_5state_15corridor"
+}

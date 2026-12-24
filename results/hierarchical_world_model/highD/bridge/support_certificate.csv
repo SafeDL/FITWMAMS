@@ -1,0 +1,4 @@
+condition,pairs,mismatches,nominal_missed,nominal_extra,mean_sat_pairs,exhaustive_sat_pairs,total_sat_pairs,stop_0,stop_16,stop_32,stop_64,stop_128,stop_256,stop_512,stop_1024
+following,2400,0,27,0,27.64666666666667,1024,66352,755,1557,3,2,6,0,75,2
+braking,2400,0,23,0,28.32,1024,67968,467,1840,8,4,7,3,71,0
+merging,2400,0,26,0,40.72666666666667,1024,97744,752,1549,14,7,5,3,2,68

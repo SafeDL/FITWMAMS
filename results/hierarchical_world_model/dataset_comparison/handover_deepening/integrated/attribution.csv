@@ -1,0 +1,6 @@
+domain,group,planner,s8_ego_col,m2a_ego_col,final_ego_col,s8_missed,m2a_missed,final_missed,m2a_npc_npc,final_npc_npc,s8_bg_inv,m2a_bg_inv,final_bg_inv,final_wallclock_ratio_vs_emp,within_1p5x,protocol_scope
+highD,carl,CaRL,5,5,5,0,0,0,0,0,0,0,0,1.2427289523407161,True,新一轮迭代冻结回归
+highD,diffusion_planner,Diffusion Planner,30,28,29,0,0,0,0,0,0,0,0,1.2451105950821824,True,新一轮迭代冻结回归
+exiD,exiD,CaRL,188,187,187,0,0,0,16,4,16,17,5,1.0489834572964714,True,新一轮迭代冻结回归
+rounD,rounD,Flow-Planner,338,337,340,1,0,0,20,11,21,22,14,0.45159090626899767,True,新一轮迭代冻结回归
+inD,inD,VectorPlanner,239,237,239,0,0,0,33,20,37,35,22,1.0662766346574373,True,新一轮迭代冻结回归

@@ -1,0 +1,14 @@
+arm,reason,0
+latent,background_collision|background_predicted_impact,130
+latent,background_offroad,143
+latent,background_offroad|background_collision|background_predicted_impact,34
+latent,background_offroad|background_predicted_impact,1
+latent,background_predicted_impact,3
+latent,,1737
+physical,background_collision,1
+physical,background_collision|background_predicted_impact,113
+physical,background_offroad,138
+physical,background_offroad|background_collision,1
+physical,background_offroad|background_collision|background_predicted_impact,37
+physical,background_predicted_impact,5
+physical,,1753

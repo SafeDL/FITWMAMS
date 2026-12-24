@@ -1,0 +1,33 @@
+{
+  "domain": "highD",
+  "alpha_pct": 1,
+  "q_global": 3.826018018835776,
+  "predictor_weights": "31fbde943fea305694ab2720fe33e8ec784f2bfbe1dd05275d54961bb6e8e141",
+  "cells": [
+    {
+      "stratum": "S0",
+      "n": 21679222,
+      "weight": 0.9999907746617968,
+      "q_raw": 3.826018018835776,
+      "q": 3.826018018835776,
+      "sparse_fallback": false
+    },
+    {
+      "stratum": "S1",
+      "n": 0,
+      "weight": 0.0,
+      "q_raw": null,
+      "q": 3.826018018835776,
+      "sparse_fallback": true
+    },
+    {
+      "stratum": "S2",
+      "n": 0,
+      "weight": 0.0,
+      "q_raw": null,
+      "q": 3.826018018835776,
+      "sparse_fallback": true
+    }
+  ],
+  "protocol_scope": "新一轮迭代冻结回归"
+}

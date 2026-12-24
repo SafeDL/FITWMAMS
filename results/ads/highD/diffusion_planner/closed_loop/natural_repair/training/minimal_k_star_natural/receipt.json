@@ -1,0 +1,17 @@
+{
+  "protocol": "62931cfa7d57d432e2c3bc1892fd8e7755d2afb308d6e864e962fb2ffe02e99e",
+  "weight": "d33dba9bb3fc9853b3c86f0348f4aad8ad44adc99b4903c8abcdaf185c8c28d0",
+  "updates": 250,
+  "shield": false,
+  "group": "diffusion_planner",
+  "domain": "highD",
+  "planner": "diffusion_planner",
+  "candidate": "minimal_k_star_natural",
+  "weight_sha256": "d33dba9bb3fc9853b3c86f0348f4aad8ad44adc99b4903c8abcdaf185c8c28d0",
+  "selected": 309,
+  "unique_roots": 14,
+  "train_seconds": 30.81652817000213,
+  "final_loss": 2.7192811965942383,
+  "all_finite": true,
+  "curve_sha256": "d674aa640f069a983df84278cea41730010218039a17111006102c824f993b7f"
+}

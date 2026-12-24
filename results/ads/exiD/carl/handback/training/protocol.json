@@ -1,0 +1,17 @@
+{
+  "master": 20260926,
+  "files": {
+    "/home/hp/FITWMAMS/ads/carl/exiD/handback_training.py": "21873fd03a7ecb54abd8c5320c28307f73ffdda9ab069277c2fe535c18a149ec",
+    "/home/hp/FITWMAMS/ads/carl/exiD/highway_training.py": "0e65bae1eb024255d3417b9bc2e75aa48ffa4fc9e965d50dbb6be0e701ac78e7",
+    "/home/hp/FITWMAMS/results/ads/exiD/carl/repair/paired_training.json": "3cce4a1ee7ebbe3e292d260cff9795ff5a7e7170421539256d9d3280af0eac2c",
+    "/home/hp/FITWMAMS/results/ads/exiD/carl/handback/protocol.json": "df24ee1b32e23dd3414259e1eb1c2016113169836e0bc93d68e7c4641e14fec3",
+    "/home/hp/FITWMAMS/results/ads/exiD/carl/handback/handback_choices.csv": "754e4b20e7b11fe446b6dc10068d1117d0171786a28ad882948c608e6f849079",
+    "/home/hp/FITWMAMS/results/ads/exiD/carl/handback/training/roster.csv": "5f5d047357f67c99cfd6b96fd5ac1ee87093e4ba8776a230e80592585eec5d6b"
+  },
+  "updates": 250,
+  "batch": 12,
+  "correction_weight": 0.25,
+  "post_weight": 0.25,
+  "shield": false,
+  "sampling": "fixed cyclic unique ancestor draws, cyclic supervised ticks, uniform post-return tick"
+}

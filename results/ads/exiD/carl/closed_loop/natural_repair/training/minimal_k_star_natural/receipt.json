@@ -1,0 +1,17 @@
+{
+  "protocol": "a699c6ec9eb1d7da802b3789450b350501bf3c47049a3f0145db639db34215e4",
+  "weight": "fc7830edd8a82195885ae0649457320a6bff504b637478c5c481146991453c41",
+  "updates": 250,
+  "shield": false,
+  "group": "exiD",
+  "domain": "exiD",
+  "planner": "carl",
+  "candidate": "minimal_k_star_natural",
+  "weight_sha256": "fc7830edd8a82195885ae0649457320a6bff504b637478c5c481146991453c41",
+  "selected": 343,
+  "unique_roots": 41,
+  "train_seconds": 17.439217775001453,
+  "final_loss": 0.1436395347118377,
+  "all_finite": true,
+  "curve_sha256": "aa8fe82759fa8098e2507b0b9d98767af31e583e9fdbf4bb2b3b71b16e753b1a"
+}

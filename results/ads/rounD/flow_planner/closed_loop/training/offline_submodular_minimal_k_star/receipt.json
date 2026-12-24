@@ -1,0 +1,18 @@
+{
+  "protocol": "6190bc31384ca5ae47558215cef0602c38f62b7ee2e0da76c3d9cd1f99f81f7c",
+  "weight": "199e7e769c18a248c5dda6a120631638cf07b02c5f00c40a4d699ec939d8b989",
+  "updates": 1000,
+  "shield": false,
+  "group": "rounD",
+  "domain": "rounD",
+  "planner": "flow_planner",
+  "candidate": "offline_submodular_minimal_k_star",
+  "weight_sha256": "199e7e769c18a248c5dda6a120631638cf07b02c5f00c40a4d699ec939d8b989",
+  "selected": 32,
+  "unique_roots": 23,
+  "train_seconds": 572.3048141510226,
+  "final_loss": 0.2389188408851623,
+  "all_finite": true,
+  "curve_sha256": "2d802cc5ad980edfd79fde46c1fd76894f47f49846570d2faf3bf33d038b7fb5",
+  "draws_sha256": "dff00b90d213b4005a79b3bf62d60700710712d71ff16adf49715d47e169bcee"
+}

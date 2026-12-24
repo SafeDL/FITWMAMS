@@ -1,0 +1,21 @@
+{
+  "domain": "exiD",
+  "weights": "018da0bf8a6103f27715eb3d4daf5df324a4e00d87ebdda60a7d87176f96004f",
+  "quantiles": [
+    {
+      "alpha_pct": 1,
+      "q": 3.057689688689841,
+      "pairs": 926938
+    },
+    {
+      "alpha_pct": 5,
+      "q": 1.8757484486720206,
+      "pairs": 926938
+    },
+    {
+      "alpha_pct": 10,
+      "q": 1.4130747370830306,
+      "pairs": 926938
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "group": "diffusion_planner",
+  "rule": "marginal_gain_gt_zero",
+  "pool_mode": "witnessed_Q",
+  "supply_protocol_sha256": "b1cc3064e156e78bacd47cf13b2cbcaf026e762aa3d22c762350128adcf4e69a",
+  "choices_sha256": "e923f346eb35de7d6bd10f8f0507ed13f32e8e21ef71a935a7ef6d9c30c75b00",
+  "roster_sha256": "e94b1005ffdf672b4f6c1a7c19c8bfaf4eccefe67ceff5f8bf5d2f3c8da1fa14",
+  "capacity_sha256": "e7ad137cb515c47ad3155002697a88bf9b6d78676d2eba5190a2fde684e74791",
+  "targets": [
+    [
+      "minimal_k_star_natural",
+      "minimal"
+    ]
+  ]
+}

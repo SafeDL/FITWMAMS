@@ -1,0 +1,10 @@
+{
+  "rule": {
+    "votes": 16,
+    "delta": 0.05,
+    "baseline": "previous",
+    "branch": "paired",
+    "empirical": true
+  },
+  "protocol": "685fc7f7b6f61393e830e0427b03e5fcacd04c7e699b9741838c5de923b4cda0"
+}

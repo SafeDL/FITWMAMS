@@ -1,0 +1,33 @@
+{
+  "domain": "exiD",
+  "alpha_pct": 5,
+  "q_global": 1.8757484486720206,
+  "predictor_weights": "018da0bf8a6103f27715eb3d4daf5df324a4e00d87ebdda60a7d87176f96004f",
+  "cells": [
+    {
+      "stratum": "S0",
+      "n": 869848,
+      "weight": 0.9997701276251425,
+      "q_raw": 1.823003129613637,
+      "q": 1.8230152543053917,
+      "sparse_fallback": false
+    },
+    {
+      "stratum": "S1",
+      "n": 50551,
+      "weight": 0.9960591909519024,
+      "q_raw": 2.3194687030683783,
+      "q": 2.317720086275029,
+      "sparse_fallback": false
+    },
+    {
+      "stratum": "S2",
+      "n": 6539,
+      "weight": 0.9703220062323787,
+      "q_raw": 6.214760539895569,
+      "q": 6.085987366094603,
+      "sparse_fallback": false
+    }
+  ],
+  "protocol_scope": "新一轮迭代冻结回归"
+}

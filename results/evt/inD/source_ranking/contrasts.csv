@@ -1,0 +1,12 @@
+domain,algorithm,pool,contrast,shared_windows,shared_groups,per100_delta,lo,hi,finite
+inD,inD,main,sei-distance,37,94,5.0,0.8170229005312315,13.320463320463318,2000
+inD,inD,main,sei-front,67,130,-3.5,-11.084314559984868,4.640718562874252,2000
+inD,inD,main,sei-jiao,75,128,-1.0,-5.478144684100018,3.739972436987618,2000
+inD,inD,main,sei-peak,185,199,-0.5,-1.4150197628458479,1.1899614690044173,2000
+inD,inD,main,sei-random,20,71,-5.0,-15.010648007301489,8.105615127406896,2000
+inD,inD,pet,sei-distance,4,4,0.0,0.0,0.0,2000
+inD,inD,pet,sei-front,3,4,0.0,0.0,0.0,2000
+inD,inD,pet,sei-jiao,4,4,0.0,0.0,0.0,2000
+inD,inD,pet,sei-peak,4,4,0.0,0.0,0.0,2000
+inD,inD,pet,sei-pet,4,4,0.0,0.0,0.0,2000
+inD,inD,pet,sei-random,4,4,0.0,0.0,0.0,2000

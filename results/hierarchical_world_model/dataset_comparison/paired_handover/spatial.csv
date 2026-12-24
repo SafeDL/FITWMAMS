@@ -1,0 +1,19 @@
+domain,arm,display_name_en,display_name_zh,proposed,eligible,excluded,added,rate,physical_steps,archived,emp_archive_differences
+exiD,Emp,Empirical-Error Selective Handover (16-Pair Baseline),冻结 16 对经验误差移交基线,968,804,164,18,0.022388059701492536,239592,18,0
+exiD,Single-Fixed,Single-Branch Unpaired Control,单分支无配对对照,968,804,164,11,0.013681592039800995,239592,18,0
+exiD,Paired-Emp,Step-Wise Coupled Two-State Handover,逐步耦合二态纯移交对照,968,804,164,11,0.013681592039800995,239592,18,0
+exiD,Paired-Emp-GateOnly,Gate-Only Two-State Paired Control,仅门控二态配对对照,968,804,164,11,0.013681592039800995,239592,18,0
+exiD,Compliant-Paired-Emp,Three-State Compliant Coupled Counterfactual Response,三态顺应式耦合反事实响应,968,804,164,11,0.013681592039800995,239592,18,0
+exiD,Compliant-Paired-Nom,Three-State Zero-Error Nominal Paired Control,三态零误差标称配对对照,968,804,164,7,0.008706467661691543,239592,18,0
+rounD,Emp,Empirical-Error Selective Handover (16-Pair Baseline),冻结 16 对经验误差移交基线,1130,1130,0,0,0.0,336740,0,0
+rounD,Single-Fixed,Single-Branch Unpaired Control,单分支无配对对照,1130,1130,0,0,0.0,336740,0,0
+rounD,Paired-Emp,Step-Wise Coupled Two-State Handover,逐步耦合二态纯移交对照,1130,1130,0,0,0.0,336740,0,0
+rounD,Paired-Emp-GateOnly,Gate-Only Two-State Paired Control,仅门控二态配对对照,1130,1130,0,0,0.0,336740,0,0
+rounD,Compliant-Paired-Emp,Three-State Compliant Coupled Counterfactual Response,三态顺应式耦合反事实响应,1130,1130,0,0,0.0,336740,0,0
+rounD,Compliant-Paired-Nom,Three-State Zero-Error Nominal Paired Control,三态零误差标称配对对照,1130,1130,0,0,0.0,336740,0,0
+inD,Emp,Empirical-Error Selective Handover (16-Pair Baseline),冻结 16 对经验误差移交基线,579,218,361,0,0.0,64964,0,0
+inD,Single-Fixed,Single-Branch Unpaired Control,单分支无配对对照,579,218,361,0,0.0,64964,0,0
+inD,Paired-Emp,Step-Wise Coupled Two-State Handover,逐步耦合二态纯移交对照,579,218,361,0,0.0,64964,0,0
+inD,Paired-Emp-GateOnly,Gate-Only Two-State Paired Control,仅门控二态配对对照,579,218,361,0,0.0,64964,0,0
+inD,Compliant-Paired-Emp,Three-State Compliant Coupled Counterfactual Response,三态顺应式耦合反事实响应,579,218,361,0,0.0,64964,0,0
+inD,Compliant-Paired-Nom,Three-State Zero-Error Nominal Paired Control,三态零误差标称配对对照,579,218,361,0,0.0,64964,0,0

@@ -1,0 +1,53 @@
+{
+  "master": 20260926,
+  "group": "inD",
+  "domain": "inD",
+  "planner": "vector_planner",
+  "world": "M2-Final",
+  "shield": false,
+  "base_sha256": "c2416ec286012f3f96e77ad0f07af17f1df0e0e2d11bd4fb89a7d7dbcbbb959a",
+  "updates": 250,
+  "batch": 32,
+  "candidates": {
+    "adaptive_full_teacher": "full",
+    "adaptive_fixed_k1": "single",
+    "adaptive_fixed_k4": "fixed",
+    "adaptive_minimal_k_star": "minimal",
+    "offline_submodular_minimal_k_star": "minimal"
+  },
+  "files": {
+    "/home/hp/FITWMAMS/ads/comparison/closed_loop_training.py": "359711f980511b5070473c7f41867fc9e16296d028e80ce6272f0ad4e16e0766",
+    "/home/hp/FITWMAMS/ads/comparison/closed_loop_supply.py": "7c6462200a754a35bf77bfab8333812e556219ace99e658fdbd3e910a77b46e4",
+    "results/ads/inD/vector_planner/closed_loop/supply/protocol.json": "ea31826c230e59836a0639f931b9b3fcecba3f577e7688532d4ac4a6cf97aa03",
+    "results/ads/inD/vector_planner/closed_loop/supply/roster.csv": "63cbc2f6308d21379b623a29cf995e3428fc20478282e49122faf07b6b34e37c",
+    "/home/hp/FITWMAMS/ads/common/handback_fit.py": "2a8f20ff0a82671a8c2e99af899dd84b0887e60a4a2d73d791c1939482ca6d01",
+    "/home/hp/FITWMAMS/ads/common/handback_plan.py": "9800758d8c1f74102462d4e6af2c2ae0db9508b0baed5c685c06cef3ded775dd",
+    "/home/hp/FITWMAMS/ads/vector_planner/inD/handback_training.py": "6114c55296a58c68ddb6a8d04d4512d1874b3d37c9747ddf8b4bf05d020d3214",
+    "/home/hp/FITWMAMS/ads/vector_planner/inD/repair.py": "7fa6226b8489df66f2ee736709a1594fe8962c9d99e52c3f01736e519694e999"
+  },
+  "retention_source": {
+    "source": "\u5b9e\u5f55\u8bad\u7ec3\u3001\u81ea\u7136\u5148\u9a8c\u4e0e\u5b89\u5168\u957f\u5c3e\u4e09\u8def\u51bb\u7ed3\u4fdd\u6301\u5e93",
+    "files": {
+      "/home/hp/FITWMAMS/results/ads/inD/vector_planner/repair/20260926/protocol.json": "527001d82aca46ad722fbd7d035785ddb050fcf03e1f6e8f03a8717743459664",
+      "/home/hp/FITWMAMS/results/ads/inD/vector_planner/base_adaptation/input_receipt.json": "027fd74be3336ed8c745e2e10aeceae5aa2a59e35707556a0a2e4069269f2733",
+      "/home/hp/FITWMAMS/results/ads/inD/vector_planner/base_adaptation/training_examples.csv": "40beb116dcbb612bba6a6f68d076af6b8536b8b3744488da0ead4a855ee39592",
+      "/home/hp/FITWMAMS/results/ads/inD/vector_planner/repair/keep/materials.json": "721d42e1c5c48ca0a22bc34527107d1284149622032312c97757e2a6fa7161f2",
+      "/home/hp/FITWMAMS/results/ads/inD/vector_planner/repair/keep/panel.json": "6ed47352c8c70dad1e4eb53cc391b2af8fbce86618492da59316df83bf0f0315",
+      "/home/hp/FITWMAMS/results/ads/inD/vector_planner/repair/keep/natural_anchors.csv": "f72273d60a58ce1bc7c3238fab19bfdd528ac8dab2efa63d9404062d9d366700",
+      "/home/hp/FITWMAMS/results/ads/inD/vector_planner/repair/tail_keep/materials.json": "69bd78cd7af491c7ecad70691b53ec7ef8d9a6b4dfce08b477426109bde35094",
+      "/home/hp/FITWMAMS/results/ads/inD/vector_planner/repair/tail_keep/panel.json": "11c6694195a5846fe606ec955cdfd496c902eb1f80f0a2ac1715730735fdb1ff",
+      "/home/hp/FITWMAMS/results/ads/inD/vector_planner/repair/tail_keep/tail_safe_anchors.csv": "d0ebbe4c0d63a1da956a6a3f0e04eda07d7e7d7f864a55d0378df93d371c9abf"
+    },
+    "identities": 4979,
+    "identity_sha256": "78dcd5ca7d120cf6c488508a9d94121da5aa940688338e3fc9fa480e7b48c701",
+    "overlap": {
+      "held_out_tail": 0,
+      "held_out_natural": 0,
+      "quota": 0,
+      "development": 0,
+      "supply": 0
+    }
+  },
+  "loss": "\u6bcf\u4e2a\u539f\u751f\u51b3\u7b56\u9996\u6b21\u6267\u884c\u9650\u5e45\u6307\u4ee4\uff0c\u4ea4\u8fd8\u540e\u5b89\u5168\u6bb5\u6743\u91cd 0.25",
+  "final_loss": "tail_loss"
+}

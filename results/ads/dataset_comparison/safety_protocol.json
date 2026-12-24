@@ -1,0 +1,134 @@
+{
+  "seed": 20260926,
+  "environment": [
+    "3.10.20",
+    "2.6.0+cu124",
+    "1.26.4",
+    "2.3.3",
+    "12.4"
+  ],
+  "inputs": {
+    "results/ads/dataset_comparison/execution_matrix.csv": "a061025f8fc53a052ef0a9b11deee5384ddf209f6b47269eb821ab85c03d271c",
+    "results/ads/dataset_comparison/denominators.csv": "8023c66a9b711b6c549abfd42c628af519a772ce44647f631fdafa9a77a405bf",
+    "/home/hp/FITWMAMS/ads/comparison/protocol.py": "f5770a977bd84c81733d274b00f964cee7d5e9093aaee88fe8ef06ce8277987f",
+    "ads/common/independent_power.py": "8874069cf98700192731ac2aeb33d7e76cb0707818c3e874c2c741b38dad22c5",
+    "results/hierarchical_world_model/exiD/slots/windows.csv": "5ef6093bdadff0c6751128a4969e959f3e06e4cd94160324d448a04027c4b657",
+    "results/hierarchical_world_model/inD/slots/windows.csv": "6544d09862d7b045f13c29db0a89c6fe20c93d5af22a599aa931bae2d9b10553"
+  },
+  "domains": [
+    "highD",
+    "exiD",
+    "rounD",
+    "inD"
+  ],
+  "primary": "all paired roots, ego collision OR offroad; tail and natural separate; no inference shield",
+  "enrollment": "reject reused roots, physical and exogenous identities before policy rollout; absent historical tensors limit audit to archived identities",
+  "mechanisms": {
+    "roots_per_domain": 1024,
+    "base": [
+      "R",
+      "A",
+      "Route-IDM",
+      "Det",
+      "Emp"
+    ],
+    "repaired": [
+      "Det",
+      "Emp"
+    ],
+    "diagnostic": "highD correction_off subject to identity check",
+    "bootstrap": 2000
+  },
+  "source": {
+    "groups": 200,
+    "replacement": false,
+    "decode": 1,
+    "bootstrap_recording": 2000
+  },
+  "knots": {
+    "roots": 256,
+    "draws": 8,
+    "relative_rms_tolerance": 0.05,
+    "visible_gap_m": 0.5,
+    "coverage_m": 1
+  },
+  "search": {
+    "rounds": 3,
+    "roots": 80,
+    "attempt_limit": 20000,
+    "budget": 450000,
+    "arms": [
+      "uniform_subset",
+      "equal_cost_adaptive",
+      "cem"
+    ]
+  },
+  "exiD": {
+    "arms": [
+      "Base",
+      "Natural-Keep-Only",
+      "Raw-Tail-BC",
+      "Action-Only",
+      "Full"
+    ],
+    "updates": 250,
+    "slots": 12,
+    "cases": 500,
+    "raw": "Train only; last due before peak [5,142], one per recording/ego; proportional site/interaction quotas by largest remainder",
+    "family": [
+      "Full minus Raw-Tail-BC",
+      "Full minus Action-Only"
+    ],
+    "minimum_pp": [
+      1.0,
+      0.5
+    ],
+    "rationale": "one fewer violation per 100 for acquisition; per 200 for loss alone without new acquisition",
+    "alpha": 0.05,
+    "upper_lt_zero": true,
+    "discount": 0.7,
+    "joint_lower": 0.85,
+    "n": [
+      3000,
+      4000,
+      5000
+    ],
+    "fallback": "first only then descriptive at 5000",
+    "development": 448
+  },
+  "bias": {
+    "calibration": 256,
+    "n": 1024,
+    "grid_mps2": [
+      0,
+      0.25,
+      0.5,
+      0.75,
+      1.0,
+      1.25,
+      1.5,
+      1.75,
+      2.0,
+      2.5,
+      3.0,
+      4.0
+    ],
+    "tolerance_pp": 0.5,
+    "min_calibration": 200,
+    "min_evaluation": 800,
+    "selection": "minimum absolute median percent residual on triple safe positive-progress pairs, ties lower bias; no tail tuning"
+  },
+  "diagnostics": {
+    "near_zero_m": 5,
+    "near_m": 2,
+    "closing_mps": 0,
+    "ttc_s": 1.5,
+    "boundary_m": 0.25,
+    "outward_mps": 0,
+    "last_s": 0.2,
+    "reason": "one car length denominator; short-horizon Det preview; near-body and edge flags for sensitivity only",
+    "safety": "pause if natural OR either component increases; uncertainty never establishes noninferiority",
+    "usability": "check existing highD avoidable_stop and report low speed <2 m/s for 90% of last 2 s separately by observable opportunity; no cross-domain deployment threshold justified",
+    "admission": "none: no validated stall or minimum progress limits for new deployments; effects only"
+  }
+}

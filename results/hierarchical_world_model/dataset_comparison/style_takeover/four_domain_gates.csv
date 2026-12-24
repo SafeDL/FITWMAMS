@@ -1,0 +1,16 @@
+gate,passed,failures,domain,protocol_scope
+Gate_A_Test_Fidelity,True,,highD+exiD,修改后的冻结回归
+Gate_B_Seam_Continuity,True,,highD+exiD,修改后的冻结回归
+Gate_C_Mechanism_Ordering,True,,highD+exiD,修改后的冻结回归
+Gate_D_Runtime_Budget,True,,highD+exiD,修改后的冻结回归
+Gate_E_Prefix_Observability,True,,highD+exiD,修改后的冻结回归
+Gate_A_Test_Fidelity,True,,rounD,跨拓扑零泄露盲测
+Gate_B_Seam_Continuity,False,forced,rounD,跨拓扑零泄露盲测
+Gate_C_Mechanism_Ordering,False,missed,rounD,跨拓扑零泄露盲测
+Gate_D_Runtime_Budget,True,,rounD,跨拓扑零泄露盲测
+Gate_E_Prefix_Observability,True,,rounD,跨拓扑零泄露盲测
+Gate_A_Test_Fidelity,True,,inD,跨拓扑零泄露盲测
+Gate_B_Seam_Continuity,False,forced,inD,跨拓扑零泄露盲测
+Gate_C_Mechanism_Ordering,True,,inD,跨拓扑零泄露盲测
+Gate_D_Runtime_Budget,True,,inD,跨拓扑零泄露盲测
+Gate_E_Prefix_Observability,True,,inD,跨拓扑零泄露盲测

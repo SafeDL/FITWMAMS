@@ -1,0 +1,101 @@
+{
+  "domain": "rounD",
+  "seed": 20260926,
+  "commit": "a64e327fee5fe69f517a1aa56898e91bc23cafb7",
+  "gate_sha256": "77cd90f8b88905da1f822344e57241db273bf482caca52d9e2b6680906068383",
+  "sources": {
+    "results/hierarchical_world_model/rounD/m2_conformal/training.json": "92f3799c34cca9ab66951aad4ffdd191f9f40c895c139c9d6eb3eba8400d88c1",
+    "results/hierarchical_world_model/rounD/m2_conformal/predictor.pt": "720689ce3e702e711cfca3b45dafa0c96392763f6bb783765235698d7c4ad98b",
+    "results/hierarchical_world_model/rounD/m2_conformal/calibration.json": "56700fe358742d2c7feaadc5865d7049be59f7d26dc97d61b647110293e48587",
+    "results/hierarchical_world_model/rounD/branches/roster.csv": "e4451fe1e9fdf8a64c07b1af6ffe3e151658905ba0a3635510f4c4334848361a",
+    "hierarchical_world_model/src/frenet_conformal.py": "1f006b5619770365bbcaff79055e83091b79187b649e4c360231fd799b73f9ea",
+    "hierarchical_world_model/comparison/conformal_train.py": "db8fa2b94a83403aa33782a4722826e1e7ffee10d315b3679be5f7cfb6e30851",
+    "hierarchical_world_model/src/compliant_straight.py": "d77ca2a93ea38b034b6b2468cd936fdcd18e45f0697419babf6649d9637e11d1",
+    "hierarchical_world_model/exid_ind/compliant_control.py": "ceace968da6b9ccd6ea7e0cffd2fc721d997e5c471472b3b7c929a91b6e12f2f",
+    "hierarchical_world_model/comparison/compliant_validation.py": "158f2067c9ba3b7996fa9b1968f92e33f5a531efe9b177e85405daba5d4b1d37",
+    "hierarchical_world_model/comparison/paired_validation.py": "497cc20dc900542b5f3528d3ffafcc076edd2143a63e12955ded43098de7c7c0",
+    "hierarchical_world_model/comparison/branches.py": "f1379107148525f80d1e66c5dbbac043b5350c36034ff559502300c1f01398d1",
+    "hierarchical_world_model/src/takeover.py": "9b5bfabee125c6f2544c801f6c61ccf0fea71a75612468c7e2b144f4524119c6",
+    "hierarchical_world_model/exid_ind/curved_world.py": "76d65f880a8adfea657348b08fab7d44a3653732548afabca250dd4fcc7d65c8"
+  },
+  "grid": [
+    [
+      1,
+      0.15
+    ],
+    [
+      1,
+      0.25
+    ],
+    [
+      1,
+      0.35
+    ],
+    [
+      5,
+      0.15
+    ],
+    [
+      5,
+      0.25
+    ],
+    [
+      5,
+      0.35
+    ],
+    [
+      10,
+      0.15
+    ],
+    [
+      10,
+      0.25
+    ],
+    [
+      10,
+      0.35
+    ]
+  ],
+  "selection": [
+    "Val spatial_added",
+    "excess neutral transfers vs 16-pair baseline",
+    "no neutral ADE increase",
+    "negative timely Val scripted responses",
+    "lower alpha_pct",
+    "larger eta",
+    "grid order"
+  ],
+  "auxiliary_rule": "unified single-ego following and arrival-release without static codebook; highD auxiliary following/release restricted to causal chains from ego",
+  "steps": 40,
+  "sensitivity_steps": [
+    25,
+    40,
+    50
+  ],
+  "extension": "last node slope after 1.6 seconds, frozen q",
+  "test": "\u8de8\u62d3\u6251\u96f6\u6cc4\u9732\u76f2\u6d4b",
+  "budgets": {
+    "validation": 36,
+    "spatial": 1130,
+    "mechanism_per_planner": 1024,
+    "factual": 3154,
+    "repeats": 1
+  },
+  "gates": {
+    "coverage_pp": 2,
+    "margin": "same forecast centers, static single-actor envelope radius, matched empirical coverage diagnostic only, recording bootstrap upper difference < 0",
+    "adjacent": "at most 1 pp increase vs point, no more than isotropic box, up to 512 adjacent pairs per recording",
+    "prefix": "bitwise",
+    "seam_lt_m": 0.0004,
+    "spatial_max": 11,
+    "uncertainty_only_max": 3,
+    "attribution": "counterfactual first, separate paired nominal discordances and auxiliary-only",
+    "steady": "tracking ADE <=1 m, strictly fewer switches than static two-state in each domain",
+    "error": "ADE and FDE <= static, NPC exits <= max(16-pair, tracking), both strata",
+    "jsd": "mean of five marginal divergences below both autonomous and route IDM",
+    "collisions": "<= static two-state per group, no new missed collision beyond preexisting reference conflicts",
+    "ordering": "conservative > Base > Continuation B by violation count",
+    "wall": 1.2,
+    "hard_stop": 1.5
+  }
+}

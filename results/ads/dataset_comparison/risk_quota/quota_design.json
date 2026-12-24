@@ -1,0 +1,183 @@
+{
+  "master": 20260926,
+  "commit": "a64e327fee5fe69f517a1aa56898e91bc23cafb7",
+  "world": "Emp",
+  "shield": false,
+  "purpose": "final_test",
+  "batch": 10,
+  "per_domain": 7500,
+  "device": "NVIDIA GeForce RTX 4090 D",
+  "torch": "2.6.0+cu124",
+  "selection": "acceptance.paired tail: 5000 core + 2500 extension, common observed support for all quotas",
+  "scales": {
+    "highD": {
+      "evt": [
+        0.781993143913047,
+        1.1004011266882396,
+        1.3825095891952517,
+        1.4573580689871186
+      ],
+      "empirical": [
+        0.7846737229824077,
+        1.0980414774417868,
+        1.3825095891952517,
+        1.4573580689871186
+      ]
+    },
+    "exiD": {
+      "evt": [
+        0.8744803408001577,
+        1.094983026581445,
+        1.4237189292907717,
+        1.6100251517492195
+      ],
+      "empirical": [
+        0.8767295706272129,
+        1.0904869711399097,
+        1.4237189292907717,
+        1.6100251517492195
+      ]
+    },
+    "rounD": {
+      "evt": [
+        0.9135854628266864,
+        1.1233424020477285,
+        1.4729644060134888,
+        2.3454581154352736
+      ],
+      "empirical": [
+        0.9174318909645085,
+        1.1063371014595023,
+        1.4729644060134888,
+        2.3454581154352736
+      ]
+    },
+    "inD": {
+      "evt": [
+        0.7285058882951961,
+        1.014801344226689,
+        1.3295533657073977,
+        null
+      ],
+      "empirical": [
+        0.7223717069625848,
+        1.0469500861167922,
+        1.3295533657073977,
+        null
+      ]
+    }
+  },
+  "isolation": {
+    "highD": {
+      "groups": {
+        "carl": {
+          "stage_3_2": 5000,
+          "overlap": {
+            "instance_id": 0,
+            "root": 0,
+            "exogenous_sha256": 0,
+            "policy_stream_id": 0
+          },
+          "prior_quota_instances": 561
+        },
+        "diffusion_planner": {
+          "stage_3_2": 5000,
+          "overlap": {
+            "instance_id": 0,
+            "root": 0,
+            "exogenous_sha256": 0,
+            "policy_stream_id": 0
+          },
+          "prior_quota_instances": 561
+        }
+      },
+      "identities": 30000,
+      "reserved": 30000,
+      "development_search_repair_overlap": 0
+    },
+    "exiD": {
+      "groups": {
+        "exiD": {
+          "stage_3_2": 5000,
+          "overlap": {
+            "instance_id": 0,
+            "root_sha256": 0,
+            "exogenous_sha256": 0
+          },
+          "prior_quota_instances": 493
+        }
+      },
+      "identities": 22500,
+      "reserved": 22500,
+      "development_search_repair_overlap": 0
+    },
+    "rounD": {
+      "groups": {
+        "rounD": {
+          "stage_3_2": 5000,
+          "overlap": {
+            "instance_id": 0,
+            "root_id": 0,
+            "physical_key": 0,
+            "reference_identity": 0
+          },
+          "prior_quota_instances": 612
+        }
+      },
+      "identities": 37500,
+      "reserved": 37500,
+      "development_search_repair_overlap": 0
+    },
+    "inD": {
+      "groups": {
+        "inD": {
+          "stage_3_2": 5000,
+          "overlap": {
+            "instance_id": 0,
+            "root_sha256": 0,
+            "exogenous_sha256": 0
+          },
+          "prior_quota_instances": 211
+        }
+      },
+      "identities": 22500,
+      "reserved": 22500,
+      "development_search_repair_overlap": 0
+    }
+  },
+  "primary": "all seeds, collision OR offroad; B3/B1, one-sided Fisher greater, nominal alpha 0.01 per ADS",
+  "oos": "OOS vs B3 Fisher less, descriptive; empty denominators undefined",
+  "quota": "largest remainder by shared site capacity, nested common random prefixes",
+  "budget": "minimum full cost within ADS and size including all intake, ADS and replay steps",
+  "qualified": "verified valid failure divided by all assigned seeds",
+  "weights": {
+    "carl": "b3d7c9f687743dd3a9b2377b177ada37dc4ae7c9a563a853c18b3158b8d2954d",
+    "diffusion_planner": "7a441df91ebe1c912d8262010c40486da24f425f757e2b4228072e251ab67d45",
+    "exiD": "16c5f47aa1b9aa520ff911b1456b4a055ec89c5785581f9ba006f45d3325432a",
+    "inD": "c2416ec286012f3f96e77ad0f07af17f1df0e0e2d11bd4fb89a7d7dbcbbb959a",
+    "rounD": "9231b4c02968c9e42dd2881ad3e7dd4bd362796f7b2c0158e0458c4ab3bde88e"
+  },
+  "files": {
+    "results/ads/dataset_comparison/m1/quota_pool.csv": "d7d5eb8405f6e3f7cab7f79328c072d843276560ad4ac6307fd794ea8354dca3",
+    "results/ads/dataset_comparison/m1/quota_admission.csv": "7e794398b3cc16acc717728a79d89c3ddb7f27bd689aa30921b6b268eed7a689",
+    "results/ads/dataset_comparison/m1/quota_cells.csv": "fff23c6743744543b1f867894456f3bb8c5a8ea73055bea4641a11efa631d6a4",
+    "results/ads/dataset_comparison/m1/quota_roster.csv": "14daec03415487d5d8ed10c1b678fd8c95ec340547cce8e992b9707b7a608e8b",
+    "results/ads/dataset_comparison/acceptance_design.json": "7855cbc1d02d13da8dd4b7f77b395726922c209f15f918709484723149bd5ca1",
+    "/home/hp/FITWMAMS/ads/comparison/quota_study.py": "46b6c0d17e2f80442eb7d2a8b155970bdd8d380502a03f266ba9a0520cf8f01d",
+    "/home/hp/FITWMAMS/ads/comparison/quota_report.py": "e03e8ae3bb3bf646398c81a7ae2551b2320ed745c01e166a7abe4ac41bdafd64",
+    "/home/hp/FITWMAMS/ads/comparison/acceptance.py": "101547b260acb7645066870d84e02a151665eb7122d4faa683d663546bf5567a",
+    "/home/hp/FITWMAMS/ads/comparison/acceptance_intake.py": "16e82534ac3c6c24e70818e9aa3b3f1b69005be11412fcd64f827fc804fe8729",
+    "/home/hp/FITWMAMS/ads/comparison/acceptance_execution.py": "c8bf71c0931e754ac39c0bf5a096a1c71d46fd37420e66920195f3f0d2665863",
+    "/home/hp/FITWMAMS/ads/comparison/end_risk.py": "55ad6f2a2f2dccb86bde6f9d210439ab0d56b3fb7c97ec1d36cc12bb0de43998",
+    "/home/hp/FITWMAMS/ads/comparison/highD/retention.py": "8c0f13de3a48c1b503598f3c014b847aa28586fab797b1e03c7a5f9dee32244b",
+    "/home/hp/FITWMAMS/ads/comparison/lane_mechanism.py": "80c65cc077cfeffa69bca17776a2452ba6ddec20da8f90d86e61f9c6109169b4",
+    "/home/hp/FITWMAMS/ads/common/native_repair_world.py": "8010cf4899b8a41dc92dc703256580bf38e19f2c5ecab6eaf8610a73d7d9f055",
+    "/home/hp/FITWMAMS/ads/vector_planner/inD/world.py": "fb71eac34a6beff8b4b4c10b1735cda689acacfa826ad7ed7fc4316acbe5b3b2",
+    "/home/hp/FITWMAMS/ads/comparison/prior_controls.py": "a1307698889bfb7a38ce4d2065a91c031fb70b03f762bd0b9cbd4ccd51f54898",
+    "/home/hp/FITWMAMS/ads/flow_planner/rounD/diagnostic_search.py": "ee45acb44037fdbb9292ab940706e2cb0d3a609626a2341b0fa0578a85eeeaf5",
+    "/home/hp/FITWMAMS/ads/search/risk_quota.py": "bde1d2b063ababae86fea76a295b076de15e20ec1a4b12ff2a58bbce9ebcc0c5",
+    "/home/hp/FITWMAMS/ads/comparison/quota_scale.py": "1850274606ae3d7a3874607a7db3b437635f8e433bf70d8d201d4c5bfaa414ee",
+    "/home/hp/FITWMAMS/ads/comparison/quota_isolation.py": "9192ca3a96fe81f219671c53d8af22c124f7542d9f1d621413b30e9dfddaa5a4",
+    "/home/hp/FITWMAMS/process_dataset/shared/risk_bands.py": "8138404f1d97c07561605d730c1094212d6d201aa843e827320e32ef7c7265a4"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "protocol": "23b10f641b8f5686ec2a5afa32a78113142c5bc0203a0d6ebabe2a0c277d4617",
+  "config": {
+    "alpha_pct": 1,
+    "eta": 0.35,
+    "q": 4.005603399833771,
+    "steps": 40,
+    "single": false
+  }
+}

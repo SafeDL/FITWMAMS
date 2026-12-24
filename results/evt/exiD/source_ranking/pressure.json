@@ -1,0 +1,14 @@
+{
+  "quantile": 0.1,
+  "split": "val",
+  "interpolation": "lower",
+  "windows": 20755,
+  "source": "a27c7cbbe77a53f347dbf09f5842a8002f380d98686801404e34a393c010d1d0",
+  "threshold": {
+    "distance": 1.513932750478093,
+    "jiao": 3.763085603713989
+  },
+  "overlap": 0,
+  "include_all_ties": true,
+  "include_infinite": false
+}

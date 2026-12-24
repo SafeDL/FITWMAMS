@@ -93,3 +93,28 @@ def test_first_party_matplotlib_exports_use_the_shared_contract():
                 ):
                     violations.append(str(path.relative_to(root)))
     assert not violations
+
+
+def test_paper_tables_cannot_be_embedded_in_figures(tmp_path, monkeypatch):
+    from matplotlib.figure import Figure
+
+    monkeypatch.setattr(figure_paths, "FIGURES", tmp_path)
+    fig = Figure()
+    plot, table = fig.subplots(1, 2)
+    plot.bar([0], [1])
+    table.table(cellText=[["1"]], loc="center")
+    with pytest.raises(ValueError, match="论文表格"):
+        figure_paths.save_research_figure(fig, tmp_path / "mixed.png")
+    assert not (tmp_path / "mixed.png").exists()
+
+
+def test_missing_pairs_are_distinct_from_zero_changes():
+    from matplotlib.figure import Figure
+
+    from tools.plot_style import signed_heatmap
+
+    ax = Figure().subplots()
+    image = signed_heatmap(ax, [[0., float("nan")]], ["highD"], ["B1", "B2"], 1)
+    assert image.get_array().mask.tolist() == [[False, True]]
+    assert len(ax.patches) == 1 and ax.patches[0].get_hatch()
+    assert not ax.texts and not ax.tables

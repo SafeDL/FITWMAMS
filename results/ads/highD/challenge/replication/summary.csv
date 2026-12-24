@@ -1,0 +1,7 @@
+ads,arm,blocks,fallback,rate_pct,mean_progress,violation,collision,offroad,rear_context,flag_only,strict,strict_excluding_behind,first_tick,verified,screened,npc_collision,stalled,physics_steps
+carl,uniform,256,0,1.5625,157.53587839007378,4,2,2,0,2,2,2,0,4,4,0,0,37990
+carl,risk_only,256,0,5.46875,161.48052030918188,14,5,9,1,0,11,11,3,12,11,0,0,36654
+carl,reserve,256,0,8.984375,138.7419133260846,23,7,16,0,2,21,21,0,23,23,0,0,36086
+diffusion_planner,uniform,256,0,2.34375,102.64449921250343,6,6,0,6,1,5,0,0,6,6,0,0,37726
+diffusion_planner,risk_only,256,0,7.03125,102.47523999609984,18,18,0,16,3,12,0,3,16,15,0,0,36069
+diffusion_planner,reserve,256,0,14.84375,91.05683677643538,38,38,0,38,4,34,0,0,38,38,0,0,34298

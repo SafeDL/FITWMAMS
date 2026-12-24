@@ -1,0 +1,21 @@
+{
+  "domain": "inD",
+  "weights": "80bb204ca29cdfe6215b3e405d1971e1532ad7bca6ff37658145a1607dcdb469",
+  "quantiles": [
+    {
+      "alpha_pct": 1,
+      "q": 4.564318261400341,
+      "pairs": 60920
+    },
+    {
+      "alpha_pct": 5,
+      "q": 2.2927648878158746,
+      "pairs": 60920
+    },
+    {
+      "alpha_pct": 10,
+      "q": 1.6424609577262468,
+      "pairs": 60920
+    }
+  ]
+}

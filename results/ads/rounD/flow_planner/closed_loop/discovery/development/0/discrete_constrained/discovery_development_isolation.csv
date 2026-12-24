@@ -1,0 +1,6 @@
+domain,run,method,source,identities,excluded,overlap
+rounD,0,discrete_constrained,history,1682,376953,0
+rounD,0,discrete_constrained,held_out_tail,1682,37500,0
+rounD,0,discrete_constrained,held_out_natural,1682,37500,0
+rounD,0,discrete_constrained,quota,1682,75064,0
+rounD,0,discrete_constrained,native_history,1682,328431,0

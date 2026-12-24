@@ -1,0 +1,12 @@
+{
+  "master": 20260926,
+  "batches": "4ab8116ece9b5d04e7e38e6910a6c0fa5d908e4c4ca0970b77ccb4b889e6ea07",
+  "roster": "d4b94a4dadc21f139f4cc50e0cd728c8680551c80a6defa18b969f9acd776a53",
+  "source": "d6a04b6ef942b601eb8e9fd600d70143aa089fe25d2cdb54714a5b35db0a2a7e",
+  "processor": "a65a72571d1af4dc07ab3bae361b5af6f33b679b8f871bd67ad9379a74f664bb",
+  "configuration": "7e62b89a50953f133d55484777e54490f7f24e58feec1efcf696bcc7b91bdf10",
+  "splits": "a99cd33056e5855a1cf07914879304716dc761388740bbcb2d8f00312921d3e1",
+  "inputs": "00b5c7442e2198f7e513b338703f2d3d4d18ad026e3ac5060e4cbca9ddbf4a1b",
+  "replay": 1148,
+  "scope": "regenerated from recorded Train IDs; original encoded bytes unavailable for comparison"
+}

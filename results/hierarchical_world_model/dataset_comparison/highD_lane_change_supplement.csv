@@ -1,0 +1,4 @@
+dataset,mode,ade_m,windows,source,scope
+highD,always_reference,0.0746550153743678,27,results/hierarchical_world_model/highD/evidence/figures/source_data/factual_estimates.csv,highD_lane_change_short_windows
+highD,selective_handover,0.0746550153743678,27,results/hierarchical_world_model/highD/evidence/figures/source_data/factual_estimates.csv,highD_lane_change_short_windows
+highD,always_autonomous,2.226405722449557,27,results/hierarchical_world_model/highD/evidence/figures/source_data/factual_estimates.csv,highD_lane_change_short_windows

@@ -1,0 +1,8 @@
+domain,ads,cohort,pairs,no_split,split_at_zero,split_median_if_any,mismatch,max_pos_m,mismatch_after_exit,mismatch_diff_violation,replay_steps,prefix_steps,prefix_pct
+highD,carl,joint_first_trials,37,23,0,43.5,0,0.0,NA,NA,7025,2867,40.811387900355875
+highD,diffusion_planner,joint_first_trials,36,21,0,57.0,0,0.0,NA,NA,7927,2984,37.64349690929734
+highD,diffusion_planner,Base,1024,761,2,16.0,727,2.2888261810294352e-05,727.0,5.0,289316,14587,5.041891910575288
+highD,diffusion_planner,B,1024,768,2,26.0,403,4.581364191835746e-05,403.0,5.0,301146,64934,21.56229868568734
+exiD,carl,joint_first_trials,3045,1580,418,20.0,0,0.0,NA,NA,405539,128438,31.67093670399148
+inD,vector_planner,joint_first_trials,5826,2761,1142,5.0,0,0.0,NA,NA,803567,239630,29.82078656789042
+rounD,flow_planner,joint_first_trials,2083,344,824,5.0,0,0.0,NA,NA,272031,63279,23.261687087133453

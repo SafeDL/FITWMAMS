@@ -1,0 +1,21 @@
+domain,group,planner,checkpoint,world_mode,scenarios,violation_rate,collision_rate,offroad_rate,collisions,offroad,violations,mean_progress_m,npc_npc_collisions,background_invalid,handovers,elapsed_s,protocol_scope
+highD,diffusion_planner,Diffusion Planner,Base,全程参考轨迹跟踪,256,0.33203125,0.33203125,0.0,85,0,85,87.08428678521886,0,0,0,45.35402758105192,新一轮迭代冻结回归
+highD,diffusion_planner,Diffusion Planner,Base,全程自主背景交通,256,0.01171875,0.01171875,0.0,3,0,3,101.80340368160978,0,1,721,197.65448145603293,新一轮迭代冻结回归
+highD,diffusion_planner,Diffusion Planner,Base,类 LitSim 确定性冲突触发移交,256,0.17578125,0.17578125,0.0,45,0,45,93.53794308612125,0,0,92,144.08145068993326,新一轮迭代冻结回归
+highD,diffusion_planner,Diffusion Planner,Base,M2-Final（融合深化移交与风格接管）,256,0.0390625,0.0390625,0.0,10,0,10,100.65189706394447,0,0,155,268.0700591610512,新一轮迭代冻结回归
+highD,diffusion_planner,Diffusion Planner,conservative,全程参考轨迹跟踪,256,0.140625,0.140625,0.0,36,0,36,121.73536748299377,0,0,0,47.16871692298446,新一轮迭代冻结回归
+highD,diffusion_planner,Diffusion Planner,conservative,全程自主背景交通,256,0.1171875,0.1171875,0.0,30,0,30,123.5538253695704,0,1,721,189.41713979502677,新一轮迭代冻结回归
+highD,diffusion_planner,Diffusion Planner,conservative,类 LitSim 确定性冲突触发移交,256,0.09765625,0.09765625,0.0,25,0,25,123.71111228177324,0,0,45,143.48532514693215,新一轮迭代冻结回归
+highD,diffusion_planner,Diffusion Planner,conservative,M2-Final（融合深化移交与风格接管）,256,0.09375,0.09375,0.0,24,0,24,124.3090148777701,0,0,137,249.85760791506615,新一轮迭代冻结回归
+highD,diffusion_planner,Diffusion Planner,early,全程参考轨迹跟踪,256,0.11328125,0.11328125,0.0,29,0,29,124.1834220807068,0,0,0,49.76565722795203,新一轮迭代冻结回归
+highD,diffusion_planner,Diffusion Planner,early,全程自主背景交通,256,0.1171875,0.1171875,0.0,30,0,30,125.27446054620668,0,1,721,184.73829627397936,新一轮迭代冻结回归
+highD,diffusion_planner,Diffusion Planner,early,类 LitSim 确定性冲突触发移交,256,0.08203125,0.08203125,0.0,21,0,21,125.98064618511124,0,0,44,143.06164309894666,新一轮迭代冻结回归
+highD,diffusion_planner,Diffusion Planner,early,M2-Final（融合深化移交与风格接管）,256,0.0859375,0.0859375,0.0,22,0,22,126.223045356106,0,0,121,249.4900017529726,新一轮迭代冻结回归
+highD,diffusion_planner,Diffusion Planner,recent,全程参考轨迹跟踪,256,0.10546875,0.10546875,0.0,27,0,27,119.01776516297832,0,0,0,48.2964509309968,新一轮迭代冻结回归
+highD,diffusion_planner,Diffusion Planner,recent,全程自主背景交通,256,0.046875,0.046875,0.0,12,0,12,122.24440344283356,0,1,721,192.80616316501985,新一轮迭代冻结回归
+highD,diffusion_planner,Diffusion Planner,recent,类 LitSim 确定性冲突触发移交,256,0.046875,0.046875,0.0,12,0,12,121.94080541143194,0,0,36,144.86855245602783,新一轮迭代冻结回归
+highD,diffusion_planner,Diffusion Planner,recent,M2-Final（融合深化移交与风格接管）,256,0.0390625,0.0390625,0.0,10,0,10,122.30911519238724,0,0,138,252.97264389204796,新一轮迭代冻结回归
+highD,diffusion_planner,Diffusion Planner,Continuation B,全程参考轨迹跟踪,256,0.296875,0.296875,0.0,76,0,76,95.02911332855,0,0,0,47.45513451693114,新一轮迭代冻结回归
+highD,diffusion_planner,Diffusion Planner,Continuation B,全程自主背景交通,256,0.015625,0.015625,0.0,4,0,4,105.98856862494722,0,1,721,199.65917657408863,新一轮迭代冻结回归
+highD,diffusion_planner,Diffusion Planner,Continuation B,类 LitSim 确定性冲突触发移交,256,0.0546875,0.0546875,0.0,14,0,14,104.652232861612,0,0,88,165.41958002303727,新一轮迭代冻结回归
+highD,diffusion_planner,Diffusion Planner,Continuation B,M2-Final（融合深化移交与风格接管）,256,0.01171875,0.01171875,0.0,3,0,3,106.02489571878688,0,0,137,265.9362958810525,新一轮迭代冻结回归

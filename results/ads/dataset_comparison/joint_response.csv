@@ -1,0 +1,6 @@
+domain,ads,n,incomparable,emp_invalid,det_invalid,emp_f,det_f,neither,emp_only,det_only,both,type_changed,both_legacy_eligible,emp_rule,det_rule,separate,common,different_first,no_shared,no_rule,censored,executions,steps,worker_s,excluded_from_emp_f,excluded_from_both,excluded_from_emp_rule,excluded_from_separate
+highD,carl,1024,0,0,0,21,26,997,1,6,20,0,20,19,19,19,19,0,0,1,0,112,12687,100.35563680899213,2,1,0,0
+highD,diffusion_planner,1024,0,0,0,24,157,865,2,135,22,0,22,21,21,21,21,0,0,1,0,120,15079,202.5461830580025,3,1,0,0
+exiD,carl,1024,26,16,16,338,384,610,11,51,326,8,314,51,41,36,36,6,0,290,0,7428,604901,5311.78471448124,302,290,15,0
+inD,vector_planner,1024,54,41,28,452,482,481,20,40,429,4,418,150,149,133,130,12,3,296,0,14731,1261758,5340.774241355044,322,299,20,3
+rounD,flow_planner,1024,61,24,47,372,338,551,84,75,253,3,248,130,129,102,100,28,2,151,0,4910,382887,1824.1675893279025,272,153,30,2

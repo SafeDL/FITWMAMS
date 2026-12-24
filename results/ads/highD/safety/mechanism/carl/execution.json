@@ -1,0 +1,22 @@
+{
+  "arms": [
+    "R",
+    "A",
+    "Route-IDM",
+    "Det",
+    "Emp"
+  ],
+  "det_m": 0.0,
+  "deployments": {
+    "carl_adaptive_expanded_tail": "b6a8ccdf463d84d66bf07ee446a073f03cd27ad02247dbd45e33a9c1091c0752",
+    "carl_adaptive_matched_tail": "dbe53b91b91b54aa720bd83602bda4ad8e75deef071197352dd53200ff99aadd",
+    "carl_guided_tail": "eb3cb48d43a851ee0c17f0d8f041839a59007052b0804298f1d84c8693326cbd",
+    "official": "b3d7c9f687743dd3a9b2377b177ada37dc4ae7c9a563a853c18b3158b8d2954d",
+    "correction_off": "6eb5440fe63b285f4171ed9a1c1337e3be52dae820d4437968550ec434dad5f7"
+  },
+  "seal": "b704724ea025f45dc965e3a1e30d8877f1d9a6c105030241795e2078378f29d0",
+  "source": "e40ee888f0e55c3d06ce0469ca3319d9070fd882115b6e928a6bcffa944de250",
+  "shield": false,
+  "library": "challenge_evidence.check_response",
+  "duplicate": true
+}

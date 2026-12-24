@@ -1,0 +1,6 @@
+domain,run,method,source,identities,excluded,overlap
+rounD,1,cem,history,1143,376953,0
+rounD,1,cem,held_out_tail,1143,37500,0
+rounD,1,cem,held_out_natural,1143,37500,0
+rounD,1,cem,quota,1143,75064,0
+rounD,1,cem,native_history,1143,328431,0

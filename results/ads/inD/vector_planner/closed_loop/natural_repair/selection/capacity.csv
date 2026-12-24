@@ -1,0 +1,3 @@
+group,domain,planner,candidate,arm,eligible,eligible_roots,eligible_cells_12,selected,unique_roots,covered_cells_12,dropped_zero_gain,compression_pct,max_single_root_share,mean_exposure,utility_F,full_pool_utility_F,all_separated_upper_bound,ratio_lower_bound,k_eq_1,k_gt_1
+inD,inD,vector_planner,minimal_k_star_natural,minimal,602,83,11,435,83,11,167,27.740863787375414,0.06896551724137931,18.39080459770115,104.2884863679383,104.28848636793833,114.62611648611049,0.9098143561426089,260,175
+inD,inD,vector_planner,full_teacher_natural,full,313,46,11,229,46,11,84,26.837060702875405,0.12663755458515283,34.93449781659389,80.36482997255513,80.36482997255514,89.62359011375506,0.8966928223981184,0,0

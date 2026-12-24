@@ -1,0 +1,11 @@
+domain,ads,reference,roots,emp_steps,reference_steps,emp_violations,reference_violations,emp_invalid,reference_invalid,both_valid,valid_emp_only,valid_reference_only,emp_switched,reference_switched,different_gate,prefix_mismatch,mismatch_discordant,matched_valid_gate_change,matched_valid_action_change,matched_valid_changed_violation,matched_valid_emp_only,matched_valid_reference_only
+highD,carl,Nom,1024,150930,150820,21,23,0,0,1024,0,2,195,193,105,29,0,105,105,2,0,2
+highD,carl,Det,1024,150930,150722,21,26,0,0,1024,1,6,195,279,319,85,0,312,312,7,1,6
+highD,diffusion_planner,Nom,1024,150750,150696,24,25,0,0,1024,0,1,263,262,80,40,0,80,80,1,0,1
+highD,diffusion_planner,Det,1024,150750,138566,24,157,0,0,1024,2,135,263,265,263,727,5,223,223,132,2,130
+exiD,carl,Nom,1024,119042,118787,338,346,16,15,1006,5,13,551,434,280,0,0,271,271,18,5,13
+exiD,carl,Det,1024,119042,116014,338,385,16,16,998,11,51,551,447,609,0,0,583,583,62,11,51
+inD,vector_planner,Nom,1024,110056,108881,459,477,41,35,982,3,20,534,454,231,0,0,211,211,23,3,20
+inD,vector_planner,Det,1024,110056,108605,459,483,41,28,970,20,40,534,490,611,0,0,557,557,60,20,40
+rounD,flow_planner,Nom,1024,117864,117819,373,375,24,24,1000,0,2,203,191,25,12,0,24,24,2,0,2
+rounD,flow_planner,Det,1024,117864,122915,373,346,24,47,963,84,75,203,571,594,646,67,288,288,98,57,41

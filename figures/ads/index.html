@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADS 闭环回放 · FITWMAMS</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172f46;--blue:#3d6385;--pale:#e8eff5;--muted:#536a7c;--rule:#dce3ea;--orange:#b56e45}
+body{margin:0;color:var(--ink);background:#f4f6f8;font:15px/1.5 system-ui,"Noto Sans CJK SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1740px;margin:auto;padding:20px clamp(16px,3vw,56px)}
+header,.toolbar,.actions,.cases-head,footer,#outcomes{display:flex;align-items:center;gap:14px}
+header{margin-bottom:20px}
+.logo{width:37px;color:var(--blue)}
+h1,h2{margin:0;line-height:1.35}
+h1{font-size:21px}
+h2{font-size:18px}
+.brand{font-size:12px;letter-spacing:.12em;color:var(--blue);font-weight:700}
+.total{margin-left:auto;color:var(--muted);font-size:14px}
+button,select,a{font:inherit;color:inherit;cursor:pointer;text-decoration:none}
+button,select{background:white;border:1px solid var(--rule);border-radius:8px;padding:7px 12px}
+a:hover{text-decoration:underline}
+button:hover,select:hover{background:var(--pale)}
+:focus-visible{outline:3px solid var(--orange);outline-offset:1px}
+nav{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:18px}
+nav button{display:flex;align-items:center;text-align:left;gap:14px;padding:12px 15px;line-height:1.4}
+nav button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
+nav strong{font-size:17px}
+nav small{display:block;font-size:14px;opacity:.9}
+nav svg{width:38px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+nav em{margin-left:auto;font-size:13px;font-style:normal;opacity:.78}
+section{display:grid;grid-template-columns:minmax(0,1fr) 304px;gap:18px;align-items:stretch}
+article,aside{border:1px solid var(--rule);border-radius:12px;background:white;overflow:hidden}
+article{display:flex;flex-direction:column}
+.toolbar,.cases-head{padding:15px 18px;min-height:62px;border-bottom:1px solid var(--rule)}
+.toolbar{justify-content:space-between;flex-wrap:wrap;gap:8px}
+.actions{gap:7px;white-space:nowrap;font-size:14px}
+.actions a{margin-right:8px;color:var(--blue);font-weight:600}
+.actions button{padding:4px 10px;font-size:17px}
+#position{color:var(--muted);font-size:13px;min-width:49px;text-align:center}
+.stage{display:grid;place-items:center;flex:1;min-height:min(35vw,55vh);background:white}
+#screen{width:100%}
+#film{width:100%;max-height:69vh;display:block;object-fit:contain}
+#outcomes{flex-wrap:wrap;padding:14px 18px;border-top:1px solid var(--rule);gap:12px 24px}
+#outcomes span{padding-left:10px;border-left:4px solid var(--blue)}
+#outcomes span:nth-child(2){border-color:#778490}
+#outcomes span:last-of-type{border-color:var(--orange)}
+#outcomes b{margin-right:9px;font-weight:600}
+#outcomes small{margin-left:auto;color:var(--muted)}
+aside{position:relative}
+.cases-head{justify-content:space-between;padding:12px 16px}
+.cases-head h2{font-size:16px}
+select{font-size:14px}
+#list{position:absolute;inset:64px 0 0;overflow:auto;scrollbar-width:thin;scrollbar-color:#b6c3d0 white;padding:6px}
+#list button{display:grid;grid-template-columns:minmax(0,1fr) auto;text-align:left;gap:8px;align-items:center;width:100%;border:0;padding:11px 12px;font-size:14px;background:white}
+#list button:hover{background:#f3f6f9}
+#list button[aria-current=true]{background:var(--pale);box-shadow:inset 3px 0 var(--blue)}
+#list small{display:block;color:var(--muted);font-size:12px}
+#list strong{display:block;font-weight:550}
+#list em{font-size:12px;font-style:normal;color:var(--blue)}
+#list em.warn{color:#954c28}
+footer{justify-content:space-between;color:var(--muted);margin:14px 1px;font-size:13px;flex-wrap:wrap;gap:5px}
+footer a{color:var(--blue);font-weight:600}
+#notice{padding:20px}
+@media(max-width:1380px){nav button{padding:10px;gap:8px}nav svg{width:28px}nav small{font-size:13px}}
+@media(max-width:1200px){nav em{display:none}section{grid-template-columns:minmax(0,1fr) 270px}#outcomes{font-size:14px;gap:10px 14px}}
+@media(max-width:970px){section{grid-template-columns:1fr}.stage{min-height:46vw}#list{position:static;max-height:330px}nav svg{display:none}nav small{font-size:12px}nav button{padding:8px}#list em{white-space:nowrap}}
+@media(max-width:680px){main{padding:12px}header{gap:9px;margin-bottom:13px}.total{font-size:12px;max-width:90px;text-align:right}nav{grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:10px}nav strong{font-size:15px}nav button{padding:7px 6px}nav small{font-size:11px}h1{font-size:18px}h2{font-size:16px}.toolbar,#outcomes{padding:11px}.actions{justify-content:flex-end;width:100%}.actions a{margin-right:auto}#outcomes{font-size:13px}#outcomes small{margin-left:0}section{gap:10px}}
+@media(max-width:680px){.total{max-width:none}.total span{display:none}}
+@media(max-width:400px){.actions{gap:4px}.actions button,.actions select{padding:5px 6px}}
+@media(min-width:971px) and (max-height:820px){main{padding-top:10px}header{margin-bottom:10px}nav{margin-bottom:10px}nav button{padding-block:6px}.toolbar,#outcomes{min-height:0;padding-block:9px}#film{max-height:clamp(250px,100vh - 246px,69vh)}}
+</style>
+<main>
+<header>
+<svg class="logo" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#172f46"/><path d="M8 32 14 8M32 32 26 8" stroke="#e0ebf4" stroke-width="2.4"/><path d="M20 31V8" stroke="#cf9672" stroke-dasharray="6 4" stroke-width="3"/></svg>
+<div><div class="brand">FITWMAMS</div><h1>ADS 闭环回放</h1></div>
+<div class="total"><span>4 个数据集　5 套 ADS　</span>59 个案例</div>
+</header>
+<nav aria-label="数据集和被测策略"></nav>
+<section>
+<article>
+<div class="toolbar">
+<h2 id="title" aria-live="polite"></h2>
+<div class="actions">
+<select id="edition" aria-label="动图版本"><option value="publication">论文版</option><option value="archive">原回放</option></select>
+<a id="original" target="_blank" rel="noopener">打开 GIF ↗</a>
+<button id="prev" aria-label="上一例" title="上一例（←）">←</button><span id="position"></span><button id="next" aria-label="下一例" title="下一例（→）">→</button></div>
+</div>
+<div class="stage"><a id="screen" target="_blank" rel="noopener"><img id="film" alt=""></a><span id="notice" hidden>未找到动图。请在仓库根目录激活 tread 环境并运行 <code id="command"></code></span></div>
+<div id="outcomes"></div>
+</article>
+<aside>
+<div class="cases-head"><h2>场景列表</h2><select aria-label="按结果筛选" id="filter"></select></div>
+<div id="list"></div>
+</aside>
+</section>
+<footer>
+<span>各组按仿真时间同步，提前结束的组停在最后一帧。回放仅展示历史个例，整体效果见对应批次统计。</span>
+<span><a href="../../results/ads/dataset_comparison/paired_replays.csv">配对清单</a>　<a href="../../results/ads/highD/challenge/replication/replays.csv">挑战清单</a>　<a href="../../results/ads/exiD/carl/handback/handback_playback.csv">交还轨迹</a></span>
+</footer>
+</main>
+<script>
+const records = [
+    ["exiD/carl/paired_review/tail_eliminated.gif", "长尾条件", "车辆接触", "消除违规", ["2.76 s 接触", "完成"], 150],
+    ["exiD/carl/handback/handback_playback.gif", "交还示范", "短时接管与交还", "交还控制", ["4.80 s 接触", "3.20 s 接管，3.32 s 交还"], 150],
+    ["exiD/carl/paired_review/verified_response.gif", "纠正示范", "后向接触规避", "验证纠正", ["1.16 s 接触", "完成"], 150],
+    ["exiD/carl/paired_review/natural_eliminated.gif", "自然先验", "道路越界", "消除违规", ["4.16 s 越界", "完成"], 150],
+    ["exiD/carl/paired_review/recorded_eliminated.gif", "实录场景", "道路越界", "消除违规", ["4.32 s 越界", "完成"], 150],
+    ["exiD/carl/paired_review/tail_both_safe.gif", "长尾条件", "正常通行", "保持安全", ["完成", "完成"], 150],
+    ["exiD/carl/paired_review/natural_both_safe.gif", "自然先验", "正常通行", "保持安全", ["完成", "完成"], 150],
+    ["exiD/carl/paired_review/recorded_both_safe.gif", "实录场景", "正常通行", "保持安全", ["完成", "完成"], 150],
+    ["exiD/carl/paired_review/tail_persistent.gif", "长尾条件", "车辆接触", "持续失效", ["1.32 s 接触", "1.32 s 接触"], 34],
+    ["exiD/carl/paired_review/natural_persistent.gif", "自然先验", "车辆接触", "持续失效", ["1.80 s 接触", "1.80 s 接触"], 46],
+    ["exiD/carl/paired_review/recorded_persistent.gif", "实录场景", "道路越界", "持续失效", ["3.08 s 越界", "3.04 s 越界"], 78],
+    ["exiD/carl/paired_review/tail_added.gif", "长尾条件", "道路越界", "新增违规", ["完成", "3.64 s 越界"], 150],
+    ["exiD/carl/paired_review/natural_added.gif", "自然先验", "道路越界", "新增违规", ["完成", "4.60 s 越界"], 150],
+    ["exiD/carl/paired_review/recorded_added.gif", "实录场景", "道路越界", "新增违规", ["完成", "4.92 s 越界"], 150],
+    ["inD/vector_planner/paired_review/tail_eliminated_collision.gif", "长尾条件", "交叉口接触", "消除违规", ["4.68 s 接触", "4.68 s 接触", "完成"], 150],
+    ["inD/vector_planner/paired_review/tail_eliminated_offroad.gif", "长尾条件", "交叉口越界", "消除违规", ["4.28 s 越界", "4.32 s 越界", "完成"], 150],
+    ["inD/vector_planner/paired_review/tail_added_violation.gif", "长尾条件", "交叉口接触", "新增违规", ["完成", "完成", "3.36 s 接触"], 150],
+    ["inD/vector_planner/paired_review/natural_common_safe.gif", "自然先验", "交叉口通行", "保持安全", ["完成", "完成", "完成"], 150],
+    ["inD/vector_planner/paired_review/recorded_common_safe.gif", "实录场景", "交叉口通行", "保持安全", ["完成", "完成", "完成"], 150],
+    ["rounD/flow_planner/paired_review/tail_forward_conflict_repaired.gif", "长尾条件", "前向冲突", "消除违规", ["5.96 s 接触", "完成"], 150],
+    ["rounD/flow_planner/paired_review/tail_low_speed_rear_repaired.gif", "长尾条件", "低速后向冲突", "消除违规", ["5.96 s 接触", "完成"], 150],
+    ["rounD/flow_planner/paired_review/natural_both_safe.gif", "自然先验", "环岛通行", "保持安全", ["完成", "完成"], 150],
+    ["rounD/flow_planner/paired_review/tail_persistent.gif", "长尾条件", "环岛接触", "持续失效", ["5.76 s 接触", "5.72 s 接触"], 145],
+    ["rounD/flow_planner/paired_review/tail_added.gif", "长尾条件", "环岛接触", "新增违规", ["完成", "5.96 s 接触"], 150],
+    ["highD/carl/paired_review/tail_generated_carl_guided_tail_repaired_05604b4c8913.gif", "长尾条件", "基础搜索", "消除违规", ["5.60 s 碰撞标记", "完成"], 150],
+    ["highD/carl/paired_review/tail_generated_carl_adaptive_expanded_tail_repaired_05ef74d9bf42.gif", "长尾条件", "满预算自适应搜索", "消除违规", ["5.96 s 越界", "完成"], 150],
+    ["highD/carl/paired_review/tail_generated_carl_adaptive_matched_tail_maintained_00008e0c929e.gif", "长尾条件", "等预算自适应搜索", "保持安全", ["完成", "完成"], 150],
+    ["highD/carl/paired_review/tail_generated_carl_guided_tail_maintained_0009fc8e9215.gif", "长尾条件", "基础搜索", "保持安全", ["完成", "完成"], 150],
+    ["highD/carl/paired_review/tail_generated_carl_adaptive_expanded_tail_persistent_09a7735c926c.gif", "长尾条件", "满预算自适应搜索", "持续失效", ["3.68 s 碰撞标记", "1.08 s 碰撞标记"], 93],
+    ["highD/carl/paired_review/tail_generated_carl_adaptive_matched_tail_persistent_0a923ed8f2af.gif", "长尾条件", "等预算自适应搜索", "持续失效", ["1.00 s 碰撞标记", "1.24 s 碰撞标记"], 32],
+    ["highD/carl/paired_review/tail_generated_carl_guided_tail_regression_0d2dc0976d25.gif", "长尾条件", "基础搜索", "新增违规", ["完成", "3.48 s 碰撞标记"], 150],
+    ["highD/carl/paired_review/tail_generated_carl_adaptive_expanded_tail_regression_01d2dff3140b.gif", "长尾条件", "满预算自适应搜索", "新增违规", ["完成", "5.28 s 越界"], 150],
+    ["highD/carl/paired_review/natural_generated_carl_adaptive_matched_tail_repaired_04c7dd005aaa.gif", "自然先验", "等预算自适应搜索", "消除违规", ["5.88 s 越界", "完成"], 150],
+    ["highD/carl/paired_review/natural_generated_carl_guided_tail_repaired_0af15e417406.gif", "自然先验", "基础搜索", "消除违规", ["3.24 s 越界", "完成"], 150],
+    ["highD/carl/paired_review/natural_generated_carl_adaptive_expanded_tail_maintained_000237634501.gif", "自然先验", "满预算自适应搜索", "保持安全", ["完成", "完成"], 150],
+    ["highD/carl/paired_review/natural_generated_carl_adaptive_matched_tail_maintained_003e387992f4.gif", "自然先验", "等预算自适应搜索", "保持安全", ["完成", "完成"], 150],
+    ["highD/carl/paired_review/natural_generated_carl_guided_tail_persistent_038304f7f317.gif", "自然先验", "基础搜索", "持续失效", ["1.48 s 碰撞标记", "1.48 s 碰撞标记"], 38],
+    ["highD/carl/paired_review/natural_generated_carl_adaptive_expanded_tail_persistent_0b158fe50dff.gif", "自然先验", "满预算自适应搜索", "持续失效", ["5.48 s 越界", "5.76 s 越界"], 145],
+    ["highD/carl/paired_review/natural_generated_carl_adaptive_matched_tail_regression_462e75565b65.gif", "自然先验", "等预算自适应搜索", "新增违规", ["完成", "2.68 s 越界"], 150],
+    ["highD/carl/paired_review/natural_generated_carl_guided_tail_regression_40c78be9fcee.gif", "自然先验", "基础搜索", "新增违规", ["完成", "3.60 s 越界"], 150],
+    ["highD/carl/challenge/challenge_carl_collision.gif", "开发挑战", "碰撞规避", "验证纠正", ["2.36 s 碰撞标记", "完成"], 150],
+    ["highD/carl/challenge/challenge_carl_offroad.gif", "开发挑战", "越界纠正", "验证纠正", ["2.48 s 越界", "完成"], 150],
+    ["highD/diffusion_planner/paired_review/tail_generated_rear_closing_repaired.gif", "长尾条件", "后车接近", "消除违规", ["2.36 s 接触", "完成"], 150],
+    ["highD/diffusion_planner/paired_review/tail_generated_front_closing_repaired.gif", "长尾条件", "前车间距缩小", "消除违规", ["3.32 s 接触", "完成"], 150],
+    ["highD/diffusion_planner/paired_review/tail_generated_front_and_rear_repaired.gif", "长尾条件", "前后均有车", "消除违规", ["2.72 s 接触", "完成"], 150],
+    ["highD/diffusion_planner/paired_review/tail_generated_reference_entry_repaired.gif", "长尾条件", "参考轨迹进入本车道", "消除违规", ["2.56 s 接触", "完成"], 150],
+    ["highD/diffusion_planner/paired_review/tail_generated_adjacent_traffic_repaired.gif", "长尾条件", "邻道交通", "消除违规", ["2.24 s 接触", "完成"], 150],
+    ["highD/diffusion_planner/paired_review/tail_generated_front_closing_maintained.gif", "长尾条件", "前车间距缩小", "保持安全", ["完成", "完成"], 150],
+    ["highD/diffusion_planner/paired_review/tail_generated_reference_entry_maintained.gif", "长尾条件", "参考轨迹进入本车道", "保持安全", ["完成", "完成"], 150],
+    ["highD/diffusion_planner/paired_review/tail_generated_reference_front_braking_maintained.gif", "长尾条件", "参考前车制动", "保持安全", ["完成", "完成"], 150],
+    ["highD/diffusion_planner/paired_review/tail_generated_no_modeled_front_or_rear_maintained.gif", "长尾条件", "本车道前后无建模邻车", "保持安全", ["完成", "完成"], 150],
+    ["highD/diffusion_planner/paired_review/tail_generated_all_persistent.gif", "长尾条件", "全情境样例", "持续失效", ["0.92 s 接触", "0.92 s 接触"], 24],
+    ["highD/diffusion_planner/paired_review/tail_generated_all_regression.gif", "长尾条件", "全情境样例", "新增违规", ["完成", "4.76 s 接触"], 150],
+    ["highD/diffusion_planner/paired_review/natural_generated_all_repaired.gif", "自然先验", "全情境样例", "消除违规", ["5.16 s 接触", "完成"], 150],
+    ["highD/diffusion_planner/paired_review/natural_generated_front_closing_maintained.gif", "自然先验", "前车间距缩小", "保持安全", ["完成", "完成"], 150],
+    ["highD/diffusion_planner/paired_review/natural_generated_no_modeled_front_or_rear_maintained.gif", "自然先验", "本车道前后无建模邻车", "保持安全", ["完成", "完成"], 150],
+    ["highD/diffusion_planner/paired_review/natural_generated_all_persistent.gif", "自然先验", "全情境样例", "持续失效", ["2.32 s 接触", "5.76 s 接触"], 145],
+    ["highD/diffusion_planner/paired_review/natural_generated_all_regression.gif", "自然先验", "全情境样例", "新增违规", ["完成", "3.44 s 接触"], 150],
+    ["highD/diffusion_planner/challenge/challenge_diffusion_planner_collision.gif", "开发挑战", "碰撞规避", "验证纠正", ["1.72 s 碰撞标记", "完成"], 150]
+];
+const motorway = 'M5 8H35 M5 32H35 M5 20H11 M17 20H23 M29 20H35';
+const groups = [
+    ['highD/carl', 'CaRL', '高速公路', motorway],
+    ['highD/diffusion_planner', 'Diffusion Planner', '高速公路', motorway],
+    ['exiD/carl', 'CaRL', '高速匝道', 'M5 8H35 M5 19H11 M17 19H23 M29 19H35 M5 29H15Q23 29 30 36 M35 29H28'],
+    ['rounD/flow_planner', 'Flow-Planner', '环岛', 'M20 3V9 M20 31V37 M3 20H9 M31 20H37 M31 20a11 11 0 1 1-22 0a11 11 0 1 1 22 0 M24 20a4 4 0 1 1-8 0a4 4 0 1 1 8 0'],
+    ['inD/vector_planner', 'VectorPlanner', '交叉口', 'M13 4V13H4 M27 4V13H36 M4 27H13V36 M36 27H27V36']
+];
+const el = id => document.getElementById(id);
+const nav = document.querySelector('nav');
+function publicationPath(path) {
+    const [domain, model, , name] = path.split('/');
+    return [domain, model, 'publication', name.replace(/_[a-f0-9]{12}\.gif$/, '.gif')].join('/');
+}
+let group, visible, current;
+for (const [key, model, road, icon] of groups) {
+    const btn = document.createElement('button');
+    btn.title = road + ' · ' + model;
+    btn.innerHTML = '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="'+icon+'"/></svg><span><strong>'+key.split('/')[0]+'</strong><small>'+model+'</small></span><em>'+records.filter(r=>r[0].startsWith(key+'/')).length+'</em>';
+    btn.onclick = () => selectGroup(key);
+    nav.append(btn);
+}
+function selectGroup(key, initial) {
+    group = records.filter(r => r[0].startsWith(key+'/'));
+    groups.forEach(([k],i) => nav.children[i].setAttribute('aria-pressed', k===key));
+    el('filter').replaceChildren(new Option('全部结果',''), ...Array.from(new Set(group.map(r=>r[3])), x=>new Option(x,x)));
+    fillList(initial);
+}
+function fillList(initial) {
+    const filter = el('filter').value;
+    visible = group.filter(r=>!filter || r[3]===filter);
+    const list = el('list');
+    list.replaceChildren();
+    visible.forEach(([path,source,label,result], i) => {
+        const btn = document.createElement('button');
+        const warn = ['持续失效','新增违规'].includes(result);
+        btn.innerHTML = '<span><small>'+source+'</small><strong>'+label+'</strong></span><em class="'+(warn?'warn':'')+'">'+result+'</em>';
+        btn.onclick = () => show(i);
+        list.append(btn);
+    });
+    list.scrollTop = 0;
+    show(Math.max(0, visible.indexOf(initial)));
+}
+function show(index) {
+    current = (index + visible.length) % visible.length;
+    const [path,source,label,result,events,frames] = visible[current];
+    const rows = el('list').children;
+    Array.from(rows).forEach((btn,i)=>btn.setAttribute('aria-current',i===current));
+    const list = el('list');
+    const bounds = rows[current].getBoundingClientRect(), box = list.getBoundingClientRect();
+    if (bounds.top < box.top) list.scrollTop += bounds.top - box.top;
+    if (bounds.bottom > box.bottom) list.scrollTop += bounds.bottom - box.bottom;
+    const handback = result==='交还控制';
+    const names = handback ? ['原策略','交还示范'] : events.length===3 ? ['原策略','仅保持训练','微调后'] : ['原策略',result==='验证纠正'?'纠正示范':'微调后'];
+    const caption = [source,label,result].join(' · ');
+    el('title').textContent = caption;
+    el('position').textContent = (current+1)+' / '+visible.length;
+    const paper = el('edition').value === 'publication';
+    const file = paper ? publicationPath(path) : path;
+    el('command').textContent = 'python -m ads.comparison.' + (paper ? 'publication_replays' : 'restore_replays');
+    el('film').alt = path.split('/')[0]+' '+caption+'，点击打开 GIF';
+    el('film').src = el('original').href = el('screen').href = file;
+    el('outcomes').innerHTML = events.map((event,i)=>'<span><b>'+names[i]+'</b>'+event+'</span>').join('') + '<small>'+frames+' 帧　25 Hz</small>';
+    el('prev').disabled = el('next').disabled = visible.length===1;
+    const anchor = '#'+publicationPath(path);
+    if (location.hash !== anchor) history.replaceState(null,'',anchor);
+}
+el('film').onerror = () => {el('screen').hidden=true;el('notice').hidden=false};
+el('film').onload = () => {el('screen').hidden=false;el('notice').hidden=true};
+el('filter').onchange = () => fillList();
+el('edition').onchange = () => show(current);
+el('prev').onclick = () => show(current-1);
+el('next').onclick = () => show(current+1);
+document.addEventListener('keydown', e => {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.target.tagName==='SELECT') return;
+    if (e.key==='ArrowLeft' || e.key==='ArrowRight') {
+        e.preventDefault();
+        show(current+(e.key==='ArrowLeft'?-1:1));
+    }
+});
+const target = location.hash.slice(1);
+const start = records.find(r=>r[0]===target || publicationPath(r[0])===target) || records[0];
+selectGroup(start[0].split('/').slice(0,2).join('/'), start);
+</script>
+</html>

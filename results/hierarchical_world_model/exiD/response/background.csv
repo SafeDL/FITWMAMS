@@ -1,0 +1,13 @@
+mode,definition,n,extra_before_cutoff,action_before_cutoff,domain
+A,route,394,,0,exiD
+A,distance,945,,0,exiD
+Det,route,394,0.0,0,exiD
+Det,distance,945,2.0,2,exiD
+Emp,route,394,0.0,0,exiD
+Emp,distance,945,0.0,0,exiD
+Nom,route,394,0.0,0,exiD
+Nom,distance,945,0.0,0,exiD
+R,route,394,,0,exiD
+R,distance,945,,0,exiD
+Route-IDM,route,394,,0,exiD
+Route-IDM,distance,945,,2,exiD

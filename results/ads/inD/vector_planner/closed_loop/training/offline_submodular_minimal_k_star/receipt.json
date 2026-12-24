@@ -1,0 +1,18 @@
+{
+  "protocol": "a2c6655acd18a714d01d2f0df82667d5dd4519d0e32e87ac2ffda9ae47b9ea23",
+  "weight": "9c50b3d591fbcab211206afcd8ae73e4464433c4642608cd0c8b0f0471cb3db0",
+  "updates": 250,
+  "shield": false,
+  "group": "inD",
+  "domain": "inD",
+  "planner": "vector_planner",
+  "candidate": "offline_submodular_minimal_k_star",
+  "weight_sha256": "9c50b3d591fbcab211206afcd8ae73e4464433c4642608cd0c8b0f0471cb3db0",
+  "selected": 32,
+  "unique_roots": 27,
+  "train_seconds": 20.443545536953025,
+  "final_loss": 0.1375709027051925,
+  "all_finite": true,
+  "curve_sha256": "e802fdccb105853594be924385478890d68582eb3b50eb61991be94f499d8f4e",
+  "draws_sha256": "20479d743bd5ad0b0cc5f0bd5d39d72e6fb588f7973bf7aefffd58b76b73f065"
+}

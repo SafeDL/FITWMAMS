@@ -1,0 +1,6 @@
+domain,m,decisions,agreement_vs_64,neutral,neutral_match_64,selected
+highD,4,22765,0.9997364375137272,0,True,False
+highD,8,22763,0.9999121381188771,0,True,False
+highD,16,22763,0.9999121381188771,0,True,False
+highD,32,22763,0.9999121381188771,0,True,True
+highD,64,22762,1.0,0,True,False

@@ -1,0 +1,22 @@
+{
+  "seed": 20260926,
+  "group": "diffusion_planner",
+  "workers": 4,
+  "batch": 16,
+  "rule": "48d96079a55af3b4a209593cc13c56ca94c6653c8a48923cdbc4f64893269720",
+  "panel": "cebe85100facee33df1c904802b1e73426ead772cd140d5f8fd6f9b030356509",
+  "original": "e5e9d7a7e2c18d65fa91daafd4150e8414f898cb26ccf2cbf0b35f36fbd84926",
+  "runner": "7a65e919418f399ccb989dca249a16bb3718e4c0999fd077de500dc5cdd7c25a",
+  "roots": 1024,
+  "methods": [
+    "\u51bb\u7ed3 16 \u5bf9\u7ecf\u9a8c\u8bef\u5dee\u79fb\u4ea4\u57fa\u7ebf",
+    "\u9759\u6001\u7801\u672c\u9010\u6b65\u8026\u5408\u4e8c\u6001\u79fb\u4ea4",
+    "\u5355\u5206\u652f\u65e0\u914d\u5bf9\u5b9a\u5411\u5171\u5f62\u79fb\u4ea4",
+    "\u70b9\u9884\u6d4b\u914d\u5bf9\u5bf9\u7167",
+    "\u8def\u7ebf Frenet \u5b9a\u5411\u5171\u5f62\u53cd\u4e8b\u5b9e\u79fb\u4ea4"
+  ],
+  "additional": [
+    "conservative",
+    "Continuation B"
+  ]
+}

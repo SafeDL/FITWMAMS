@@ -1,0 +1,20 @@
+{
+  "seed": 20260926,
+  "training_stream": "highD_student_reached_training",
+  "shards": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "draws_per_shard": 512,
+  "purpose": "repair",
+  "shield": false,
+  "target": 500,
+  "selection": "first verified distinct roots in original then shard and draw order",
+  "initial": "d7c20f14619f6e9dab036ce6af4d7952f18d07c3f9f73e556264941ad0b5c750",
+  "teacher": "7a441df91ebe1c912d8262010c40486da24f425f757e2b4228072e251ab67d45",
+  "objective": "B: one-sided Huber after clipping, one shuffled pass, batch 8, Adam lr 1e-5"
+}

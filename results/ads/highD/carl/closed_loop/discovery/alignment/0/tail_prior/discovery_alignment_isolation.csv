@@ -1,0 +1,6 @@
+group,domain,planner,run,method,source,identities,excluded,overlap
+carl,highD,carl,0,tail_prior,history,7254,1425809,0
+carl,highD,carl,0,tail_prior,held_out_tail,7254,30000,0
+carl,highD,carl,0,tail_prior,held_out_natural,7254,30000,0
+carl,highD,carl,0,tail_prior,quota,7254,60064,0
+carl,highD,carl,0,tail_prior,development,7254,0,0

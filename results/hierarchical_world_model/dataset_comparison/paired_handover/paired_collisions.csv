@@ -1,0 +1,11 @@
+domain,planner,arm,display_name_en,display_name_zh,control,control_name_en,control_name_zh,roots,both_collision,neither_collision,added,removed,paired_invalid,valid_added,valid_removed
+highD,carl,Compliant-Paired-Emp,Three-State Compliant Coupled Counterfactual Response,三态顺应式耦合反事实响应,Paired-Emp,Step-Wise Coupled Two-State Handover,逐步耦合二态纯移交对照,1024,6,1018,0,0,1,0,0
+highD,carl,Compliant-Paired-Emp,Three-State Compliant Coupled Counterfactual Response,三态顺应式耦合反事实响应,Paired-Emp-GateOnly,Gate-Only Two-State Paired Control,仅门控二态配对对照,1024,6,1018,0,0,0,0,0
+highD,diffusion_planner,Compliant-Paired-Emp,Three-State Compliant Coupled Counterfactual Response,三态顺应式耦合反事实响应,Paired-Emp,Step-Wise Coupled Two-State Handover,逐步耦合二态纯移交对照,1024,23,1000,1,0,0,1,0
+highD,diffusion_planner,Compliant-Paired-Emp,Three-State Compliant Coupled Counterfactual Response,三态顺应式耦合反事实响应,Paired-Emp-GateOnly,Gate-Only Two-State Paired Control,仅门控二态配对对照,1024,24,998,0,2,0,0,2
+exiD,carl,Compliant-Paired-Emp,Three-State Compliant Coupled Counterfactual Response,三态顺应式耦合反事实响应,Paired-Emp,Step-Wise Coupled Two-State Handover,逐步耦合二态纯移交对照,1024,184,838,0,2,16,0,2
+exiD,carl,Compliant-Paired-Emp,Three-State Compliant Coupled Counterfactual Response,三态顺应式耦合反事实响应,Paired-Emp-GateOnly,Gate-Only Two-State Paired Control,仅门控二态配对对照,1024,184,839,0,1,16,0,1
+rounD,flow_planner,Compliant-Paired-Emp,Three-State Compliant Coupled Counterfactual Response,三态顺应式耦合反事实响应,Paired-Emp,Step-Wise Coupled Two-State Handover,逐步耦合二态纯移交对照,1024,336,688,0,0,23,0,0
+rounD,flow_planner,Compliant-Paired-Emp,Three-State Compliant Coupled Counterfactual Response,三态顺应式耦合反事实响应,Paired-Emp-GateOnly,Gate-Only Two-State Paired Control,仅门控二态配对对照,1024,336,688,0,0,23,0,0
+inD,vector_planner,Compliant-Paired-Emp,Three-State Compliant Coupled Counterfactual Response,三态顺应式耦合反事实响应,Paired-Emp,Step-Wise Coupled Two-State Handover,逐步耦合二态纯移交对照,1024,238,785,1,0,41,1,0
+inD,vector_planner,Compliant-Paired-Emp,Three-State Compliant Coupled Counterfactual Response,三态顺应式耦合反事实响应,Paired-Emp-GateOnly,Gate-Only Two-State Paired Control,仅门控二态配对对照,1024,238,785,1,0,41,1,0

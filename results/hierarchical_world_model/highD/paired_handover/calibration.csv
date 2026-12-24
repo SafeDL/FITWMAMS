@@ -1,0 +1,7 @@
+index,arm,alpha_pct,delta,neutral,ade_m,windows,emp_neutral,emp_ade_m,difference
+0,Compliant-Paired-Emp,1,0.5,0,0.03699243,31,0,0.03699243,0
+1,Compliant-Paired-Emp,1,1.0,0,0.03699243,31,0,0.03699243,0
+2,Compliant-Paired-Emp,5,0.5,0,0.03699243,31,0,0.03699243,0
+3,Compliant-Paired-Emp,5,1.0,0,0.03699243,31,0,0.03699243,0
+4,Compliant-Paired-Emp,10,0.5,0,0.03699243,31,0,0.03699243,0
+5,Compliant-Paired-Emp,10,1.0,0,0.03699243,31,0,0.03699243,0

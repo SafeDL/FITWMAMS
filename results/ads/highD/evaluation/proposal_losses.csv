@@ -1,0 +1,25 @@
+ads,panel,reasons,n
+carl,natural_generated,['nominal_tracking_npc_overlap'],61
+carl,natural_generated,"['nominal_tracking_offroad', 'nominal_tracking_npc_overlap']",2
+carl,natural_generated,['nominal_tracking_offroad'],13
+carl,natural_generated,['reference_acceleration'],1
+carl,natural_generated,['reference_offroad'],415
+carl,natural_generated,['vehicle footprint cannot fit the generated road'],3
+carl,tail_generated,['nominal_tracking_collision_envelope'],1
+carl,tail_generated,['nominal_tracking_npc_overlap'],171
+carl,tail_generated,"['nominal_tracking_offroad', 'nominal_tracking_npc_overlap']",2
+carl,tail_generated,['nominal_tracking_offroad'],16
+carl,tail_generated,['reference_acceleration'],6
+carl,tail_generated,"['reference_offroad', 'reference_acceleration']",3
+carl,tail_generated,['reference_offroad'],1140
+diffusion_planner,natural_generated,['nominal_tracking_collision_envelope'],1
+diffusion_planner,natural_generated,['nominal_tracking_npc_overlap'],70
+diffusion_planner,natural_generated,['nominal_tracking_offroad'],10
+diffusion_planner,natural_generated,['reference_acceleration'],5
+diffusion_planner,natural_generated,['reference_offroad'],411
+diffusion_planner,natural_generated,['reference_yaw_rate'],1
+diffusion_planner,tail_generated,['nominal_tracking_npc_overlap'],197
+diffusion_planner,tail_generated,"['nominal_tracking_offroad', 'nominal_tracking_npc_overlap']",2
+diffusion_planner,tail_generated,['nominal_tracking_offroad'],19
+diffusion_planner,tail_generated,['reference_acceleration'],7
+diffusion_planner,tail_generated,['reference_offroad'],1046

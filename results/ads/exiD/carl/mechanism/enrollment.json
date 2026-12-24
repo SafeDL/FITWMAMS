@@ -1,0 +1,32 @@
+{
+  "dataset": "exiD",
+  "n": 1024,
+  "kinds": [
+    "tail"
+  ],
+  "seed": 758965959,
+  "inputs": {
+    "/home/hp/FITWMAMS/ads/comparison/lane_panels.py": "79127e49ef82af5fac8e264ce1e8aa7ed3a3ab7dd9c4ce711743faf1308b61e7",
+    "/home/hp/FITWMAMS/ads/common/cross_domain_seal.py": "7ad95b19db847cc5464036c4a0fb2417b23fa7919b595de8cabd5e838a47bc40",
+    "results/ads/dataset_comparison/safety_protocol.json": "e3ab640d8e76b1e6b687852ed22819af715922443eeef34798d8c0a49501917f",
+    "/home/hp/FITWMAMS/results/hierarchical_world_model/exiD/world_assets/causal_response_frozen.json": "d073b3a36db976a7a108eef397ab53cf9c05f2a8847a81096e313f6edb7b2fc5",
+    "/home/hp/FITWMAMS/results/hierarchical_world_model/exiD/world_assets/frozen.json": "9ba8addcb1c91cdb1392be62b09496dbbf69943699348d2570610bf5967039d9",
+    "/home/hp/FITWMAMS/results/hierarchical_world_model/exiD/qualification/gate_a_qualification/tail.json": "692625bc0f45a20adb23048d635320da46a6643362f64784aa94e8acec520821",
+    "/home/hp/FITWMAMS/results/hierarchical_world_model/exiD/slots/inputs.json": "e58ac5b7897e862e6faa0a07ce804d7053d88e7325734558095c1b831b5bb13f",
+    "/home/hp/FITWMAMS/results/diffusion/exiD/reference_diffusion.pt": "18ba74fb5273dbd748e45f609fc9053a7a0d4c946d5ac423dddd2461be798f04",
+    "/home/hp/FITWMAMS/results/hierarchical_world_model/exiD/qualification/gate_a_qualification/heavy_share_calibration.json": "9509e087e1b2de33a4ce002913959f43c50d4f23bb474b8508948d4c4a5f1ad7",
+    "/home/hp/FITWMAMS/results/normalizing_flow/exiD/tail_staged_flow.pt": "9ee0c139b63e5fb63ff58012db1bfc46ea3cf81ebaf26db1d1e03f2013af5597"
+  },
+  "history_files": 7240,
+  "calibration": {
+    "heavy_share_calibration": {
+      "registered": "bd425979ff89cb0f9b4f69932a9024b0ba0ae11386db97f878fff7db971215cc",
+      "current": "9509e087e1b2de33a4ce002913959f43c50d4f23bb474b8508948d4c4a5f1ad7",
+      "strata": "786c1e852255e28451a9f559f5ed7a30383379df985c604c638effe294777b2b"
+    }
+  },
+  "history_hashes": 161685,
+  "history": "826eb061d8bf882a0b96cdfb2a7914e0b5a4132f69e662e538bb78ab1d455c10",
+  "identity_scope": "all archived SHA256 values including non-identity hashes",
+  "max_attempts": 50000
+}

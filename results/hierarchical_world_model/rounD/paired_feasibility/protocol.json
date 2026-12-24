@@ -1,0 +1,86 @@
+{
+  "domain": "rounD",
+  "master": 20260926,
+  "grid": [
+    {
+      "votes": 16,
+      "delta": 0.05,
+      "baseline": "nominal",
+      "branch": "paired",
+      "empirical": true
+    },
+    {
+      "votes": 16,
+      "delta": 0.1,
+      "baseline": "nominal",
+      "branch": "paired",
+      "empirical": true
+    },
+    {
+      "votes": 15,
+      "delta": 0.05,
+      "baseline": "nominal",
+      "branch": "paired",
+      "empirical": true
+    },
+    {
+      "votes": 15,
+      "delta": 0.1,
+      "baseline": "nominal",
+      "branch": "paired",
+      "empirical": true
+    },
+    {
+      "votes": 16,
+      "delta": 0.05,
+      "baseline": "previous",
+      "branch": "paired",
+      "empirical": true
+    },
+    {
+      "votes": 16,
+      "delta": 0.1,
+      "baseline": "previous",
+      "branch": "paired",
+      "empirical": true
+    },
+    {
+      "votes": 15,
+      "delta": 0.05,
+      "baseline": "previous",
+      "branch": "paired",
+      "empirical": true
+    },
+    {
+      "votes": 15,
+      "delta": 0.1,
+      "baseline": "previous",
+      "branch": "paired",
+      "empirical": true
+    }
+  ],
+  "files": {
+    "/home/hp/FITWMAMS/hierarchical_world_model/comparison/paired_validation.py": "497cc20dc900542b5f3528d3ffafcc076edd2143a63e12955ded43098de7c7c0",
+    "/home/hp/FITWMAMS/results/hierarchical_world_model/rounD/branches/roster.csv": "e4451fe1e9fdf8a64c07b1af6ffe3e151658905ba0a3635510f4c4334848361a",
+    "/home/hp/FITWMAMS/hierarchical_world_model/comparison/branches.py": "f1379107148525f80d1e66c5dbbac043b5350c36034ff559502300c1f01398d1",
+    "/home/hp/FITWMAMS/hierarchical_world_model/comparison/nominal.py": "8212832f1e4937917fc8ad9f8f48bd1910eb754191f5f0e6b7fc65ec48960f1c",
+    "/home/hp/FITWMAMS/hierarchical_world_model/exid_ind/paired_control.py": "554a3d0b4d25933deabac2e991e0ac02e1ea475983ee6e6b2a829b38d0cdf909",
+    "/home/hp/FITWMAMS/hierarchical_world_model/src/paired_straight.py": "2e0101a0429eeea3d6fba96d05718e20f1d4d26d134d1d3496d5f6e26079e2b4",
+    "/home/hp/FITWMAMS/hierarchical_world_model/src/paired_feasibility.py": "476904731357e3989601016b347a1248e7c9205cc378f624d1623a9b19853de7",
+    "/home/hp/FITWMAMS/hierarchical_world_model/src/paired_trajectory.py": "3f702eb58a2cdc9be43bd3dc7b0f621a2d4c44f54714caaf41aa618549bb74d3"
+  },
+  "arms": [
+    "Emp",
+    "Single",
+    "Paired-Nom",
+    "Paired-Emp"
+  ],
+  "calibration": "all neutral windows in fixed Val roster; scripted latency breaks ties",
+  "selection": [
+    "absolute neutral count difference",
+    "neutral ADE",
+    "negative timely responses",
+    "grid position"
+  ],
+  "promotion": "equal neutral count, strictly fewer spatial extras, no ADE increase, identical prefix, switch error <0.0004 m, <=1.5 times Emp"
+}

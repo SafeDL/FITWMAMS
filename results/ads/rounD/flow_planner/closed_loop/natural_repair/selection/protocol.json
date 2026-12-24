@@ -1,0 +1,19 @@
+{
+  "group": "rounD",
+  "rule": "marginal_gain_gt_zero",
+  "pool_mode": "witnessed_Q",
+  "supply_protocol_sha256": "72fa05a5ffd9722cc857ac2334ff62148efc2598bf8fe9dd9623a0ab07f6a243",
+  "choices_sha256": "b34eb27aee897d140646e5441cf9e92f70e1cccdd14403876a423db1725f82e7",
+  "roster_sha256": "ce2be47d66333877605a193992992a1787ff146f3f594d5afd59dfce50e6d14b",
+  "capacity_sha256": "5c1742b04929ee261930d92df1096de0f0afa5641a5f9f68dd7a8020d39e5ee4",
+  "targets": [
+    [
+      "minimal_k_star_natural",
+      "minimal"
+    ],
+    [
+      "fixed_k1_natural",
+      "single"
+    ]
+  ]
+}

@@ -1,0 +1,3 @@
+group,domain,planner,candidate,arm,eligible,eligible_roots,eligible_cells_12,selected,unique_roots,covered_cells_12,dropped_zero_gain,compression_pct,max_single_root_share,mean_exposure,utility_F,full_pool_utility_F,all_separated_upper_bound,ratio_lower_bound,k_eq_1,k_gt_1
+rounD,rounD,flow_planner,minimal_k_star_natural,minimal,664,103,9,463,103,9,201,30.271084337349397,0.056155507559395246,6.911447084233261,82.07513917627092,82.07513917627094,90.78495325735113,0.9040610390976331,89,374
+rounD,rounD,flow_planner,fixed_k1_natural,single,143,42,9,91,42,9,52,36.36363636363637,0.07692307692307693,35.16483516483517,55.670122365199035,55.670122365199035,63.31928446497945,0.8791969592769009,91,0

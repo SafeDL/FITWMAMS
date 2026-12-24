@@ -1,0 +1,2 @@
+domain,start,batch,workers,device,archive_differences
+inD,0,1,6,NVIDIA GeForce RTX 4090 D,0

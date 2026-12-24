@@ -1,0 +1,5 @@
+factor,passed,keep_for_m2_final,evidence,degeneration_and_identity,protocol_scope
+B1（多跳因果级联移交与风格迁移）,False,不纳入（保留 H_hop=1）,"H_hop=1/2/∞ NPC–NPC=69/37/35, bg_invalid=74/43/41, spatial_added=4/46/50, max_wallclock_vs_emp=1.239×/1.241×",zero_dev_identity_ok=True,新一轮迭代冻结回归
+B2（快慢双尺度因果历史编码器）,False,不纳入（保留单尺度 M2-A Predictor）,"rounD ADE=0.2524->0.2520, inD ADE=0.1514->0.1499, highD ADE=0.0415->0.0356, exiD ADE=0.0890->0.0878, all_converged=False, curved_ok=True, high_ok=True",zero-init slow residual exact init equivalence verified by pytest,新一轮迭代冻结回归
+B3（曲率分层共形校准与空间PET联合下界）,True,纳入,"rounD adj=133->122, inD adj=41->21, rounD missed=0, overall_cov_ok=True","highD exact S0 degeneration=True, zero_dev_identity_ok=True",新一轮迭代冻结回归
+B4（四域统一安全门控过渡与首帧加速度一致性正则）,False,不纳入（保留 M2-A；若仅 B4-RampOnly 有益请人工复核）,"lambda_seam=0.25, max_c0_ok=True, all_4domain_da_le_rule=False, rounD mean_da=0.7963 vs rule 0.9342, inD mean_da=0.8508 vs rule 0.8395",highD/exiD/inD B4-RampOnly bitwise identical to M2-A; e_soc==0 drift max=0.000000,新一轮迭代冻结回归

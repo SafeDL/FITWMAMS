@@ -1,0 +1,18 @@
+{
+  "domain": "inD",
+  "model": "vector_planner",
+  "seed": 20260926,
+  "start": 0,
+  "mode_order": [
+    "Emp",
+    "Det"
+  ],
+  "step_cap": 8940,
+  "implementation": "7862feec253407402052fa8b102218014520d6932618dc709a2f1531a6b79129",
+  "execution": "48d46db682788b115b1344c3f9701868ce48c811d4a108f692737278e3185c9e",
+  "inputs": "566f2f64e52881876095c50e09fb9b55a80a08a668c59294fe1e95d8334fa9d3",
+  "end_risk": "55ad6f2a2f2dccb86bde6f9d210439ab0d56b3fb7c97ec1d36cc12bb0de43998",
+  "minimum_screening_loss_pct": 5,
+  "full_steps": 149,
+  "duplicate_on_safe": true
+}

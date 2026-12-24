@@ -1,0 +1,21 @@
+{
+  "domain": "rounD",
+  "weights": "ea2b3c8db5aad395e76ca3176eb283e4505ea20d4b266e50dc1f43aaa79a692b",
+  "quantiles": [
+    {
+      "alpha_pct": 1,
+      "q": 4.410775032174234,
+      "pairs": 113294
+    },
+    {
+      "alpha_pct": 5,
+      "q": 2.554365410175158,
+      "pairs": 113294
+    },
+    {
+      "alpha_pct": 10,
+      "q": 1.9436885668735386,
+      "pairs": 113294
+    }
+  ]
+}

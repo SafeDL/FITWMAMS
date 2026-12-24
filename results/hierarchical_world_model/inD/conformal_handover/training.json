@@ -1,0 +1,77 @@
+{
+  "domain": "inD",
+  "seed": 20260926,
+  "recordings": {
+    "train": [
+      0,
+      1,
+      2,
+      3,
+      5,
+      9,
+      10,
+      12,
+      13,
+      14,
+      16,
+      17,
+      18,
+      21,
+      22,
+      23,
+      24,
+      25,
+      27,
+      29,
+      31
+    ],
+    "val": [
+      6,
+      8,
+      15,
+      20,
+      28,
+      32
+    ],
+    "test": [
+      4,
+      7,
+      11,
+      19,
+      26,
+      30
+    ]
+  },
+  "epochs": 16,
+  "history_frames": 10,
+  "route_frenet_context_dim": 12,
+  "nodes": [
+    5,
+    10,
+    15,
+    20,
+    25,
+    30,
+    35,
+    40
+  ],
+  "range_m": 72.0,
+  "train_stride": 15,
+  "evaluation_stride": 15,
+  "anchors": "all active slot pairs on curved_calibration grid, unique recording/frame/unordered ids",
+  "device": "RTX 4090 D",
+  "batch": 4096,
+  "lr": 0.003,
+  "weight_decay": 0.01,
+  "beta_nll": 0.5,
+  "factorized_kinematic_mean": true,
+  "single_sided_ordered_pairs": true,
+  "vel_cap": [
+    0.25,
+    0.15
+  ],
+  "accel_cap": [
+    2.5,
+    1.0
+  ]
+}

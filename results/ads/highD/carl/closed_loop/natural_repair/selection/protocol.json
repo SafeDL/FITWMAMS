@@ -1,0 +1,15 @@
+{
+  "group": "carl",
+  "rule": "marginal_gain_gt_zero",
+  "pool_mode": "witnessed_Q",
+  "supply_protocol_sha256": "7f91da85b5ad1eb9d1bcac87b9eaf9f0a5b138fa97a0e38b1d0bc070e7f0efcd",
+  "choices_sha256": "6c349bc3ff0f3c5000631956e8b6823dd58cfae7a6058faa33aff7a0e66ad38b",
+  "roster_sha256": "599ee55e9a395a2d84930c427a5d74ac0fac14c8aa8243b28cd4c40d13113cd7",
+  "capacity_sha256": "36e246ec33b42499ef793cda0e68f70108f2db1e0d8679f429a753512f8e5d11",
+  "targets": [
+    [
+      "minimal_k_star_natural",
+      "minimal"
+    ]
+  ]
+}

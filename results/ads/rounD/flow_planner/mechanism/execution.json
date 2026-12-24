@@ -1,0 +1,18 @@
+{
+  "arms": [
+    "R",
+    "A",
+    "Route-IDM",
+    "Det",
+    "Emp"
+  ],
+  "threshold": 0.0,
+  "panel": "35d8e03bceac4e5afecb4667bb895ecfa1e3eee63852eb98cdca98f0f8348668",
+  "runner": "af3e4191f1e918cbee0d468b69ff298480d6ee3d9189b3fd4d6db1c2ff735ded",
+  "release": {
+    "Official": "9231b4c02968c9e42dd2881ad3e7dd4bd362796f7b2c0158e0458c4ab3bde88e",
+    "Natural-Keep-Only": "c2fc82df949418fcbb4542b272c21e208bd9f267c05dde02a111134c54fcd5ac",
+    "Tail-Repaired": "34425d384ba533e78ed7cd4fc5bea7f554ede47c98db81803171fd13a8125938"
+  },
+  "budget": 3576
+}

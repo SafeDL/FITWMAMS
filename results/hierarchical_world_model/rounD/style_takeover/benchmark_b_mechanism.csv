@@ -1,0 +1,4 @@
+domain,planner,method,policy,scenarios,steps,invalid,collisions,offroad,violations,delta_vs_base_pp,added_violations,removed_violations,new_collisions,removed_collisions,missed,unknown_target,all_collisions_without_prior_transfer,late,handovers,conflict,auxiliary_only,archive_differences,seconds,wall_ratio_vs_emp,static_missed
+rounD,Flow-Planner,冻结 16 对经验误差移交基线,Base,1024,117864,24,336,37,373,,,,0,0,0,0,317,0,207,,,0.0,2.719820314786375,1.0,0.0
+rounD,Flow-Planner,路线 Frenet 定向共形移交加既有规则基座,Base,1024,117830,24,337,37,374,,,,1,0,1,0,319,0,205,181.0,24.0,,2.735205247512681,1.0056565989461383,0.0
+rounD,Flow-Planner,路线 Frenet 定向共形移交加变分因果风格编码器,Base,1024,117792,21,338,37,375,0.0,0.0,0.0,2,0,1,0,319,0,205,181.0,24.0,,2.730130527669303,1.0037907698633164,0.0

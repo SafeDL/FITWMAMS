@@ -1,0 +1,47 @@
+{
+  "master": 20260926,
+  "group": "carl",
+  "domain": "highD",
+  "planner": "carl",
+  "world": "M2-Final",
+  "shield": false,
+  "base_sha256": "b3d7c9f687743dd3a9b2377b177ada37dc4ae7c9a563a853c18b3158b8d2954d",
+  "updates": 250,
+  "batch": 8,
+  "candidates": {
+    "adaptive_full_teacher": "full",
+    "adaptive_fixed_k1": "single",
+    "adaptive_fixed_k4": "fixed",
+    "adaptive_minimal_k_star": "minimal",
+    "offline_submodular_minimal_k_star": "minimal"
+  },
+  "files": {
+    "/home/hp/FITWMAMS/ads/comparison/closed_loop_training.py": "359711f980511b5070473c7f41867fc9e16296d028e80ce6272f0ad4e16e0766",
+    "/home/hp/FITWMAMS/ads/comparison/closed_loop_supply.py": "7c6462200a754a35bf77bfab8333812e556219ace99e658fdbd3e910a77b46e4",
+    "results/ads/highD/carl/closed_loop/supply/protocol.json": "7f91da85b5ad1eb9d1bcac87b9eaf9f0a5b138fa97a0e38b1d0bc070e7f0efcd",
+    "results/ads/highD/carl/closed_loop/supply/roster.csv": "0243aa0b634259f3ea69b51aa9215723ca069dcdecdc14dcc3fd880d4ce1d082",
+    "/home/hp/FITWMAMS/ads/common/handback_fit.py": "2a8f20ff0a82671a8c2e99af899dd84b0887e60a4a2d73d791c1939482ca6d01",
+    "/home/hp/FITWMAMS/ads/common/handback_plan.py": "9800758d8c1f74102462d4e6af2c2ae0db9508b0baed5c685c06cef3ded775dd",
+    "/home/hp/FITWMAMS/ads/comparison/highD/handback_training.py": "090a79a740527566af57de1be40442b6e0b5c7bdb6ed0a8ab1b581e414bd2509",
+    "/home/hp/FITWMAMS/ads/comparison/highD/natural_keep.py": "28e51339a6aa2aa0a541d5b462196d8ed0e393d6420366355f39bbe3bf0b7037"
+  },
+  "retention_source": {
+    "source": "\u51bb\u7ed3\u81ea\u7136\u5148\u9a8c\u5b89\u5168\u8f68\u8ff9\u4e0e\u539f\u751f\u4fdd\u6301\u62bd\u6837\u5e8f\u5217",
+    "files": {
+      "/home/hp/FITWMAMS/results/ads/highD/safety/retention/carl/training.json": "999af54ff589052e5622f624fd63486f62b8e84c864bd421934414f6f5db29bc",
+      "/home/hp/FITWMAMS/results/ads/highD/safety/retention/carl/qualification.csv": "1a4eb89538df1a0eaabbf319d3227fa2e64c896879d6c3507523dbfdba8ea4e3",
+      "/home/hp/FITWMAMS/results/ads/highD/safety/retention/roots.csv": "79041004aa1429a53a21ac02c366b219e7bbd8d6920a273358265a545ccdbb30"
+    },
+    "identities": 5085,
+    "identity_sha256": "114a3c6f8cd49a13b31921cca059206a2ecaedcd5ea8033ee3d71b2fe2c8113b",
+    "overlap": {
+      "held_out_tail": 0,
+      "held_out_natural": 0,
+      "quota": 0,
+      "development": 0,
+      "supply": 0
+    }
+  },
+  "loss": "\u6bcf\u4e2a\u539f\u751f\u51b3\u7b56\u9996\u6b21\u6267\u884c\u9650\u5e45\u6307\u4ee4\uff0c\u4ea4\u8fd8\u540e\u5b89\u5168\u6bb5\u6743\u91cd 0.25",
+  "final_loss": "correction"
+}

@@ -1,0 +1,7 @@
+horizon,family,n,roots,open_only,closed_only,both,neither,short_plan,truncated,unresolved,execution_steps,replay_steps
+preview_pass,all,652,326,412,14,50,176,0,0,0,38579,6556
+preview_pass,yield,326,326,211,6,30,79,0,0,0,19664,4023
+preview_pass,clear,326,326,201,8,20,97,0,0,0,18915,2533
+full_pass,all,652,326,432,14,30,176,0,0,0,38579,6556
+full_pass,yield,326,326,220,6,21,79,0,0,0,19664,4023
+full_pass,clear,326,326,212,8,9,97,0,0,0,18915,2533

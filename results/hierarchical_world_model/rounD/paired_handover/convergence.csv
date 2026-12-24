@@ -1,0 +1,6 @@
+domain,m,decisions,agreement_vs_64,neutral,neutral_match_64,selected
+rounD,4,783,0.9731800766283525,1,True,False
+rounD,8,783,0.9821200510855683,1,True,False
+rounD,16,783,0.9910600255427842,1,True,False
+rounD,32,783,0.9974457215836526,1,True,True
+rounD,64,783,1.0,1,True,False

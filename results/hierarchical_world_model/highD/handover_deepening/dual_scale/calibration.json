@@ -1,0 +1,21 @@
+{
+  "domain": "highD",
+  "weights": "31fbde943fea305694ab2720fe33e8ec784f2bfbe1dd05275d54961bb6e8e141",
+  "quantiles": [
+    {
+      "alpha_pct": 1,
+      "q": 3.826018018835776,
+      "pairs": 21679222
+    },
+    {
+      "alpha_pct": 5,
+      "q": 2.385077527684159,
+      "pairs": 21679222
+    },
+    {
+      "alpha_pct": 10,
+      "q": 1.9019642591333814,
+      "pairs": 21679222
+    }
+  ]
+}

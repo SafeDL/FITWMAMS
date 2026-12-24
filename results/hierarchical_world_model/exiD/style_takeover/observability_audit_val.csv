@@ -1,0 +1,3 @@
+domain,group,count,e_soc,sigma,prior_sigma,abs_mu_change
+exiD,e_soc==0,272,0,0.6676183163,0.6676183163,0
+exiD,e_soc>0,228,0.6114035104,0.4711018337,0.6665179217,0.7948324246

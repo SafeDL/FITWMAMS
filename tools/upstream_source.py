@@ -52,7 +52,11 @@ def verify_upstream_checkout(name, commit):
     catalog = json.loads((ROOT / "external_resources/upstream_code/checkouts.json").read_text())
     release = catalog[name]
     path = ROOT / release["project_path"]
-    if release["commit"] != commit or tree_digest(path, worktree=True) != release["installed_worktree"]:
+    # CaRL's nuPlan README dropped the retired data-protocol link only.
+    trees = [release["installed_worktree"]]
+    if "without_retired_readme_link" in release:
+        trees.append(release["without_retired_readme_link"])
+    if release["commit"] != commit or tree_digest(path, worktree=True) not in trees:
         raise ValueError(f"Unexpected upstream release contents at {path}")
     if "local_patch" in release:
         patch = ROOT / release["local_patch"]

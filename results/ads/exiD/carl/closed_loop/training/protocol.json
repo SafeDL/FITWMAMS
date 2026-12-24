@@ -1,0 +1,50 @@
+{
+  "master": 20260926,
+  "group": "exiD",
+  "domain": "exiD",
+  "planner": "carl",
+  "world": "M2-Final",
+  "shield": false,
+  "base_sha256": "16c5f47aa1b9aa520ff911b1456b4a055ec89c5785581f9ba006f45d3325432a",
+  "updates": 250,
+  "batch": 12,
+  "candidates": {
+    "adaptive_full_teacher": "full",
+    "adaptive_fixed_k1": "single",
+    "adaptive_fixed_k4": "fixed",
+    "adaptive_minimal_k_star": "minimal",
+    "offline_submodular_minimal_k_star": "minimal"
+  },
+  "files": {
+    "/home/hp/FITWMAMS/ads/comparison/closed_loop_training.py": "359711f980511b5070473c7f41867fc9e16296d028e80ce6272f0ad4e16e0766",
+    "/home/hp/FITWMAMS/ads/comparison/closed_loop_supply.py": "7c6462200a754a35bf77bfab8333812e556219ace99e658fdbd3e910a77b46e4",
+    "results/ads/exiD/carl/closed_loop/supply/protocol.json": "3b1068dd051dd6512ac5fd47a372a23bd2787e89fcdf919f6abd7d1ffea64519",
+    "results/ads/exiD/carl/closed_loop/supply/roster.csv": "ebfb989d053d669d5cf134949aa5013642432010dcbab16cd262634631a34409",
+    "/home/hp/FITWMAMS/ads/common/handback_fit.py": "2a8f20ff0a82671a8c2e99af899dd84b0887e60a4a2d73d791c1939482ca6d01",
+    "/home/hp/FITWMAMS/ads/common/handback_plan.py": "9800758d8c1f74102462d4e6af2c2ae0db9508b0baed5c685c06cef3ded775dd",
+    "/home/hp/FITWMAMS/ads/carl/exiD/handback_training.py": "21873fd03a7ecb54abd8c5320c28307f73ffdda9ab069277c2fe535c18a149ec",
+    "/home/hp/FITWMAMS/ads/carl/exiD/highway_training.py": "0e65bae1eb024255d3417b9bc2e75aa48ffa4fc9e965d50dbb6be0e701ac78e7"
+  },
+  "retention_source": {
+    "source": "\u539f\u751f\u56de\u653e\u3001\u5b9e\u5f55\u4fdd\u6301\u4e0e\u5b89\u5168\u81ea\u7136\u751f\u6210\u4fdd\u6301\u6d41\uff0c\u4ec5\u53d6\u51bb\u7ed3\u62bd\u6837\u8868\u4e2d\u7684\u6837\u672c",
+    "files": {
+      "/home/hp/FITWMAMS/results/ads/exiD/carl/repair/paired_training.json": "3cce4a1ee7ebbe3e292d260cff9795ff5a7e7170421539256d9d3280af0eac2c",
+      "/home/hp/FITWMAMS/results/ads/exiD/carl/repair/keep_stream.json": "9fe1d15140c20b10938e8956f3c9c6f4ccea2480239bc27ae63ba730b7d5301c",
+      "/home/hp/FITWMAMS/results/ads/exiD/carl/repair/recorded_keep/roster.json": "1c8fabd09c58c276f68a91c510643ce18cdc1303c8d7ecad6c84a317872f0573",
+      "/home/hp/FITWMAMS/results/ads/highD/training_inputs/native_carl/materials.json": "54e13f7bfdd966d16887691f862ff22ef10fbcf69c2b6c1b8fa15d4e9f4e1226"
+    },
+    "identities": 3522,
+    "identity_sha256": "622872e7f2f461a8702779159bf17c1e3b7737a9b763c7cf180662399c2115a1",
+    "overlap": {
+      "held_out_tail": 0,
+      "held_out_natural": 0,
+      "quota": 0,
+      "development_448": 0,
+      "pilot_failures": 0,
+      "development": 0,
+      "supply": 0
+    }
+  },
+  "loss": "\u6bcf\u4e2a\u539f\u751f\u51b3\u7b56\u9996\u6b21\u6267\u884c\u9650\u5e45\u6307\u4ee4\uff0c\u4ea4\u8fd8\u540e\u5b89\u5168\u6bb5\u6743\u91cd 0.25",
+  "final_loss": "correction"
+}

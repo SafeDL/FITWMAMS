@@ -1,0 +1,7 @@
+domain,protocol_scope,check,passed,coverage,delta_hi,false_triggers,val_adjacent_nodes,seam_m,val_prefix,spatial_prefix,eligible,added,absent_nominal,conflict_absent_nominal
+rounD,跨拓扑零泄露盲测,Gate1_Calibration,False,0.9901482594672502,-0.2246530731407025,0,2360,5.218048215738236e-15,True,1130,1130,0,0,0.0
+rounD,跨拓扑零泄露盲测,Gate2_Identity_Seam,True,0.9901482594672502,-0.2246530731407025,0,2360,5.218048215738236e-15,True,1130,1130,0,0,0.0
+rounD,跨拓扑零泄露盲测,Gate3_Spatial,True,0.9901482594672502,-0.2246530731407025,0,2360,5.218048215738236e-15,True,1130,1130,0,0,0.0
+inD,跨拓扑零泄露盲测,Gate1_Calibration,False,0.9893476989079563,-0.5059472241135561,0,6544,1.3433698597964394e-14,True,218,218,0,0,0.0
+inD,跨拓扑零泄露盲测,Gate2_Identity_Seam,True,0.9893476989079563,-0.5059472241135561,0,6544,1.3433698597964394e-14,True,218,218,0,0,0.0
+inD,跨拓扑零泄露盲测,Gate3_Spatial,True,0.9893476989079563,-0.5059472241135561,0,6544,1.3433698597964394e-14,True,218,218,0,0,0.0

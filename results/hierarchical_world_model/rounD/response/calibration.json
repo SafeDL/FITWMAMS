@@ -1,0 +1,19 @@
+{
+  "val": 64,
+  "grid": [
+    0.0,
+    0.25,
+    0.5,
+    1.0,
+    2.0,
+    4.0
+  ],
+  "seed": 789456545,
+  "source": "92f79625f650b9d92841f348a5061d8a454ad0423b2a1c0cc3342ad22ad64541",
+  "control": "6995d3f35c735b864eef7420c6db084a8080a359903e16f53e7dede98cae0f2b",
+  "tie": [
+    "absolute neutral residual",
+    "absolute stimulus residual",
+    "smaller threshold"
+  ]
+}

@@ -1,0 +1,11 @@
+dataset,ads,risk_source,panel,windows,mean_risk,u,above_u,above_one_percent,above_observed_max,outside_support,violations,collisions,offroad
+exiD,carl,reference,natural,5000,0.251847892,0.8465257287,60,53,1,0,491,152,339
+exiD,carl,reference,tail,5000,1.070076316,0.8465257287,5000,4705,139,20,1731,837,895
+inD,vector_planner,reference,natural,5000,0.172013941,0.6028290391,326,290,8,0,1506,417,1090
+inD,vector_planner,reference,tail,5000,0.9025001891,0.6028290391,5000,4273,60,0,2154,1115,1041
+rounD,flow_planner,reference,natural,5000,0.5923184393,0.669418335,2474,1379,9,0,1307,1200,108
+rounD,flow_planner,reference,tail,5000,0.778496743,0.669418335,3556,2032,16,0,1854,1646,208
+highD,carl,straight_probe,natural,5000,0.1176679528,0.5346742868,478,290,14,2,53,18,35
+highD,carl,straight_probe,tail,5000,0.7880040891,0.5346742868,3660,2728,263,118,92,35,57
+highD,diffusion_planner,straight_probe,natural,5000,0.1151494086,0.5346742868,474,261,7,2,93,90,3
+highD,diffusion_planner,straight_probe,tail,5000,0.7917814344,0.5346742868,3688,2719,297,123,129,128,1

@@ -1,22 +1,26 @@
-# 交通世界模型结果
+# highD 交通世界模型结果
 
-当前结果保留五个一级目录。论文取数从 `evidence/` 进入；模型与参考缓存维持运行路径，无用开发归档已直接删除。方法定义见[方法与入口](../../../hierarchical_world_model/README.md)。
+[方法与代码入口](../../../hierarchical_world_model/README.md)说明默认控制器、四域移交实验与各自的适用范围。汇总对比见[跨数据集结果](../dataset_comparison/)。
 
 | 位置 | 内容 |
 | --- | --- |
-| `model_assets/` | 当前 IDM 人群、MOBIL／纵向修正、换道模型、经验误差库和发布选择；本目录的执行参数统一从这里读取。 |
-| `diffusion_plans/` | 冻结 Diffusion 的 Train／Val／Test 计划缓存，保留物理场景身份及顺序。 |
+| [模型资产](model_assets/) | IDM 人群参数、MOBIL、纵向修正、换道模型、经验误差库和发布选择。 |
+| [验证集参考](diffusion_plans/val/positions.npz) | 测试用标称参考轨迹。 |
 | `bridge/` | 当前桥接的标定、自然 Test、干预、耗时及诊断报告。 |
 | `npc_response/conditional_behavior/` | 高速公路 NPC 情境分层的行为统计。 |
-| `evidence/` | 当前论文证据：`figures/` 图件索引与源表，`interaction/` 情境交互，`regression/` 冻结回归，`reference/` 初始独立评价。 |
+| [历史评价](evidence/) | 图件源表、情境交互、冻结回归与初始独立评价。 |
+| [受控分叉](branches/response.csv) · [响应统计](response/responses.csv) | 同前缀干预、参考保持与响应时机。 |
+| [配对可行性](paired_feasibility/validation.csv) · [历史移交对照](paired_handover/validation.csv) | 固定误差库下的配对与消融结果。 |
+| [定向共形移交](conformal_handover/coverage.csv) | 自车预测器、校准分位数、净距覆盖与触发记录。 |
+| [风格接管](style_takeover/benchmark_a_test.csv) · [接管连续性](style_takeover/benchmark_b_seams.csv) | 强制接管后的轨迹误差与自然首次接管的动作变化。 |
 
-主要入口为[图件证据与正文取图](evidence/figures/README.md)、[情境交互](evidence/interaction/README.md)、[冻结回归](evidence/regression/README.md)和[初始独立评价](evidence/reference/README.md)。`regression/` 内保留 `factual/`、`response/`、`road/`、`checks/` 及独立的 `maneuver_completion/` 评价修正；汇总 CSV／JSON 直接放在该目录，不再按开发阶段建文件夹。[后端审计](bridge/README.md)并入 `bridge/`，七个受控干预 GIF 与相应逐帧数组通过同一清单定位。[干预回放](../../../figures/hierarchical_world_model/highD/bridge/intervention_playbacks/) · [回放清单](bridge/intervention_playbacks/manifest.json)
+[历史图件源表](evidence/figures/README.md) · [情境交互](evidence/interaction/README.md) · [冻结回归](evidence/regression/README.md) · [初始独立评价](evidence/reference/README.md) · [后端审计](bridge/README.md)
 
-写作与代码归属说明：历史机动承接回归与真实条件行为评分使用 `ObservedManeuverTakeover`／`ObservedManeuverAutonomous`，ADS 的 `FrozenWorldFactory` 加载发布的 `TakeoverController`。承接后的换道率与新增行为评分支撑对应评测变体，不能直接记为 ADS 所用发布策略的成绩；二者共享参考保持、交接与动力学机制，但不完全等同。[真实条件行为与时序](evidence/interaction/behavior_validation/README.md) · [机动评价修正](evidence/regression/maneuver_completion/README.md)
+历史机动承接回归与真实条件行为评分使用 `ObservedManeuverTakeover` 和 `ObservedManeuverAutonomous`。ADS 的 `FrozenWorldFactory` 加载发布的 `TakeoverController`。两者共享参考保持、移交和动力学机制，换道率与行为评分须按实际执行的策略分别报告。[真实条件行为与时序](evidence/interaction/behavior_validation/README.md)
 
-当前正式模型以约 6 s 窗内参考保持、情境交接和可执行响应为核心，长期自主层仅作辅助诊断，不追加长时平稳性及扩散／经验路径独立增益实验。机动复核入口已通过 19,659 条事实记录、576 次道路运行及 26 张图的数值与哈希检查。
+主要评价约 6 s 窗内的参考保持、情境移交和可执行响应。长期自主层只用于辅助诊断。
 
-## 当前方法证据
+## 冻结基线与诊断证据
 
 | 问题 | 原始报告与范围 |
 | --- | --- |
@@ -34,10 +38,6 @@
 
 ## 文件与复现
 
-`natural_records.json.gz` 保存完整自然评测的逐回合记录；`intervention_traces.npz` 将 204 个回合的逐帧数组合并为一个文件，GIF 从它生成。[来源记录](bridge/provenance.json)保存整理前的协议、源码哈希和场景复用依据；其中旧路径是历史标识，不是当前运行依赖。当前验证状态见 [verification.json](bridge/verification.json)。
+[自然评测记录](bridge/natural_records.json.gz)按回合保存。[干预轨迹](bridge/intervention_traces.npz)含 204 个回合的逐帧数组，用于生成回放。[来源记录](bridge/provenance.json)保存历史协议、源码哈希和场景复用依据。[桥接验证结果](bridge/verification.json)记录当次校验范围。
 
-标定和评测入口将临时缓存写入 `bridge/.cache/`；自然评测结束后合并逐回合记录并清理该阶段缓存。保留的报告、发布参数、计划缓存与轨迹支持现有结果复核和回放。
-
-旧开发阶段、重复重放、过时计划及候选模型文件已清理，`archive/` 与已结束训练权重不再保留。开发摘要与候选训练记录保存在[开发证据](evidence/regression/development_evidence.json)；当前事实指标通过[输入清单](evidence/regression/maneuver_completion/input_files.json)读取必要轨迹及条件，旧身份清单中的路径与哈希仅记录当时执行。
-
-576次道路运行的原始轨迹保存在`evidence/regression/road/`下的工程实体目录；机动核查输入位于`evidence/regression/maneuver_completion/raw/`。冻结清单中的路径已统一为当前目录路径，不保留外盘兼容链接。重复的逐运行JSON和已被修正标签替代的旧机动CSV归档已删除，原汇总表继续保留。当前机动标签见`evidence/regression/maneuver_completion/road_maneuver_events.csv`，全部图的路径与哈希统一见`evidence/figures/figure_manifest.json`。
+[开发证据](evidence/regression/development_evidence.json)保留候选训练记录。原机动识别的完整复核依赖外部轨迹和本地已清理的输入清单。长期自主层的[录像汇总](evidence/reference/long_summary.json)与[分布统计](evidence/reference/long_distribution_summary.csv)仅作辅助诊断。

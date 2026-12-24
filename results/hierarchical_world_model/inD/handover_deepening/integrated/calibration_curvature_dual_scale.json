@@ -1,0 +1,33 @@
+{
+  "domain": "inD",
+  "alpha_pct": 1,
+  "q_global": 4.564318261400341,
+  "predictor_weights": "80bb204ca29cdfe6215b3e405d1971e1532ad7bca6ff37658145a1607dcdb469",
+  "cells": [
+    {
+      "stratum": "S0",
+      "n": 37601,
+      "weight": 0.9947091346789767,
+      "q_raw": 3.186660166721822,
+      "q": 3.1939491701591836,
+      "sparse_fallback": false
+    },
+    {
+      "stratum": "S1",
+      "n": 10964,
+      "weight": 0.9820852740953063,
+      "q_raw": 4.385045944644041,
+      "q": 4.388257559061029,
+      "sparse_fallback": false
+    },
+    {
+      "stratum": "S2",
+      "n": 12355,
+      "weight": 0.9840700915969733,
+      "q_raw": 7.448957927699668,
+      "q": 7.403005882039783,
+      "sparse_fallback": false
+    }
+  ],
+  "protocol_scope": "新一轮迭代冻结回归"
+}

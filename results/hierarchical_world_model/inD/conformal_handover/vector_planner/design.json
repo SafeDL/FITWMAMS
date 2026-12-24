@@ -1,0 +1,19 @@
+{
+  "seed": 20260926,
+  "group": "inD",
+  "workers": 6,
+  "batch": 1,
+  "rule": "190825c5083fd3dad6d083a82f4015a7856d47ffa0dd9cb5f791c8ab1c79e85e",
+  "panel": "566f2f64e52881876095c50e09fb9b55a80a08a668c59294fe1e95d8334fa9d3",
+  "original": "48d46db682788b115b1344c3f9701868ce48c811d4a108f692737278e3185c9e",
+  "runner": "7a65e919418f399ccb989dca249a16bb3718e4c0999fd077de500dc5cdd7c25a",
+  "roots": 1024,
+  "methods": [
+    "\u51bb\u7ed3 16 \u5bf9\u7ecf\u9a8c\u8bef\u5dee\u79fb\u4ea4\u57fa\u7ebf",
+    "\u9759\u6001\u7801\u672c\u9010\u6b65\u8026\u5408\u4e8c\u6001\u79fb\u4ea4",
+    "\u5355\u5206\u652f\u65e0\u914d\u5bf9\u5b9a\u5411\u5171\u5f62\u79fb\u4ea4",
+    "\u70b9\u9884\u6d4b\u914d\u5bf9\u5bf9\u7167",
+    "\u8def\u7ebf Frenet \u5b9a\u5411\u5171\u5f62\u53cd\u4e8b\u5b9e\u79fb\u4ea4"
+  ],
+  "additional": []
+}

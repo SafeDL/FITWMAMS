@@ -1,0 +1,69 @@
+{
+  "master": 20260926,
+  "world": "M2-Final",
+  "shield": false,
+  "inputs": {
+    "results/ads/exiD/carl/closed_loop/discovery/development/0/natural_clearance/receipt.json": "cd3cf8a3ec6132c1c5ebf0aca98f69067fad2a60cf2e7eaaf68a76a7d22b3c39",
+    "results/ads/exiD/carl/closed_loop/discovery/development/0/tail_prior/receipt.json": "9fe8e12a8fed5e9f103cd58fa951ce37cf72e3fadc0e57db06964b03e0dedcaf",
+    "results/ads/exiD/carl/closed_loop/discovery/development/0/adaptive_default/receipt.json": "5dc448bc578094ac95b2b7fbbdf2851712bb9bcb26faa25a5d0e06b9640edfb9",
+    "results/ads/exiD/carl/closed_loop/discovery/development/0/adaptive_handback/receipt.json": "26bef437eabb3ec47d67cc251fbe8dbf53c3e7c34555bab6d6b9210233b46168",
+    "results/ads/exiD/carl/closed_loop/discovery/development/0/discrete_constrained/receipt.json": "178aa5293a774c66648a7b122b36b0fdeb0901af135a4f75241350191164211c",
+    "results/ads/exiD/carl/closed_loop/discovery/development/0/submodular_handback/receipt.json": "6fb40b5de048222d773c09466cad55fea9ad4241d8bc798cac290f36299ece88",
+    "results/ads/exiD/carl/closed_loop/discovery/development/0/cem/receipt.json": "fc6a10844cee91d395f2e8cd9abec5b3cc30263221937390e643787b5d00688e",
+    "results/ads/exiD/carl/closed_loop/discovery/development/1/natural_clearance/receipt.json": "578b8bbcd5c3e048172c98c3b9c20fb58d64e9a028a0579c84169972c1eac3e0",
+    "results/ads/exiD/carl/closed_loop/discovery/development/1/tail_prior/receipt.json": "d5f419c0af94b6e6459bcb61faeb389705e03a9bf500120f5059770a95a1edc3",
+    "results/ads/exiD/carl/closed_loop/discovery/development/1/adaptive_default/receipt.json": "6fd832b6c36dbe77b57b975dd545ab31201ec50f1b480f6b45b04676b0b529d1",
+    "results/ads/exiD/carl/closed_loop/discovery/development/1/adaptive_handback/receipt.json": "5364b2470a3bc121e37cd165bf3ddf3a909ceb21f603a11c290f73b104eb7ccd",
+    "results/ads/exiD/carl/closed_loop/discovery/development/1/discrete_constrained/receipt.json": "d50071e0738fece50764c547f4aebc8817895c8cbd1bd5ba988ec04ad46b3942",
+    "results/ads/exiD/carl/closed_loop/discovery/development/1/submodular_handback/receipt.json": "a396e72d7d71a2c30207c457b8a7f344035171bc8001993c37a5e9328a15a51b",
+    "results/ads/exiD/carl/closed_loop/discovery/development/1/cem/receipt.json": "63ef8e46e0ea7b0536ae00052e64ff5a206155c7fdddc3dc12e6c38ebc394b73",
+    "results/ads/exiD/carl/closed_loop/discovery/development/2/natural_clearance/receipt.json": "8eee3bf59435e9d381d92943c19bbf1ab155579c1a866e0b38bffd8eb15057de",
+    "results/ads/exiD/carl/closed_loop/discovery/development/2/tail_prior/receipt.json": "bb5e9ad17011a3b553f319c82d3709df469ab2325cd6431bcfee5ad3af48fd98",
+    "results/ads/exiD/carl/closed_loop/discovery/development/2/adaptive_default/receipt.json": "0dbc8bbbe6721e1e8765617d056bf5eaca13eb211be88a2cef7d50f759114aab",
+    "results/ads/exiD/carl/closed_loop/discovery/development/2/adaptive_handback/receipt.json": "6eeeeb91f12d7d9cff6cdd1bcd25c018445b141f9606ae35f8c0541ff6fc76b4",
+    "results/ads/exiD/carl/closed_loop/discovery/development/2/discrete_constrained/receipt.json": "2bffccae736ec885a6f0bc336f7451d067647b6d66f0d3770f8fba8ed3de667c",
+    "results/ads/exiD/carl/closed_loop/discovery/development/2/submodular_handback/receipt.json": "a47b55dc4496b98207d9a917ff301b398180c445a335a811949937bc8d1b2206",
+    "results/ads/exiD/carl/closed_loop/discovery/development/2/cem/receipt.json": "f582d2676982569b6b5280d7142d676c49abe31a6dce2f4316e253f08be7ed8f"
+  },
+  "sources": {
+    "/home/hp/FITWMAMS/ads/comparison/closed_loop_handback.py": "ae7b533321c9250694c966899c78990205ff2323239ab1708937764dc42e77f9",
+    "results/ads/exiD/challenge/selection.csv": "bec191566d2062fefc178e71231ed547030c929473772d0264ed0425a715633c",
+    "/home/hp/FITWMAMS/results/ads/exiD/carl/base_adaptation/base.pth": "16c5f47aa1b9aa520ff911b1456b4a055ec89c5785581f9ba006f45d3325432a",
+    "/home/hp/FITWMAMS/results/ads/exiD/carl/repair/keep_stream.json": "9fe1d15140c20b10938e8956f3c9c6f4ccea2480239bc27ae63ba730b7d5301c",
+    "/home/hp/FITWMAMS/ads/carl/exiD/handback_training.py": "21873fd03a7ecb54abd8c5320c28307f73ffdda9ab069277c2fe535c18a149ec",
+    "/home/hp/FITWMAMS/ads/carl/exiD/highway_training.py": "0e65bae1eb024255d3417b9bc2e75aa48ffa4fc9e965d50dbb6be0e701ac78e7",
+    "/home/hp/FITWMAMS/ads/carl/exiD/handback.py": "8ce82178687492ecd67e05153812e730437820f20d2873b3f3bde686f48c36dd",
+    "/home/hp/FITWMAMS/ads/common/counterfactual_world.py": "f5f1158deebd54eb194cb9780b0b8d9498935b76a5d6b5bc592495924ca8442c",
+    "/home/hp/FITWMAMS/ads/common/anchored_handback.py": "83ef98a9d689a331a2be0be118074e4c756e442b06b3e1eafd144cd9e216255a"
+  },
+  "physics_hz": 25,
+  "cap": 16688,
+  "modes": [
+    "anchored",
+    "unanchored"
+  ],
+  "population": "\u5bf9\u5168\u90e8\u552f\u4e00\u6709\u6548\u5931\u6548\u6bd4\u8f83\u951a\u5b9a\u6548\u7387\uff0c\u4ec5\u5728\u7ebf\u4ea4\u8fd8\u53cc\u6b21\u590d\u9a8c\u901a\u8fc7\u8005\u53ef\u5165\u8bad",
+  "tracks": {
+    "full_coverage": [
+      "full_teacher",
+      "fixed_k1",
+      "fixed_k4",
+      "minimal_k_star",
+      "minimal_k_star_seam"
+    ],
+    "common_support": [
+      "full_teacher",
+      "fixed_k1",
+      "fixed_k4",
+      "minimal_k_star"
+    ]
+  },
+  "updates": 250,
+  "batch": 12,
+  "learning_rate": 1e-05,
+  "correction_weight": 0.25,
+  "post_weight": 0.25,
+  "seam_weight": 0.25,
+  "seam": "\u7ea0\u6b63\u635f\u5931\u5185\u989d\u5916\u52a0\u5165\u4ea4\u8fd8\u9996\u6b65\u6267\u884c\u5bf9\u9f50\u635f\u5931\uff0c\u4fdd\u7559\u4ea4\u8fd8\u540e\u968f\u673a\u6b65",
+  "multistep": "\u6743\u91cd\u5c01\u5b58\u540e\uff0c\u4ec5\u5728\u57fa\u51c6\u6709\u6548\u78b0\u649e\u4e2d\u6309\u914d\u5bf9\u51fb\u7a7f\u3001\u7ea7\u8054\u6216\u793e\u4f1a\u8bc1\u636e\u7b5b\u67e5\uff0c\u518d\u72ec\u7acb\u590d\u9a8c\u672a\u622a\u5c3e\u4e14\u6700\u5c0f\u5145\u5206\u6b65\u6570\u5927\u4e8e\u4e00\u7684\u6848\u4f8b\uff0c\u8bca\u65ad\u6b65\u6570\u53e6\u8ba1"
+}

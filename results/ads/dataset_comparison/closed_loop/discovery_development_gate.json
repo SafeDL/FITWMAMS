@@ -1,0 +1,6387 @@
+{
+  "target": "submodular_handback",
+  "reference": "adaptive_default",
+  "handback_reference": "adaptive_handback",
+  "criteria": "两域各取三轮配对均值，全部行为去重有效失效按 1 米和 4 米分别比较轨迹覆盖数。",
+  "qualification": "效用与匹配使用各方法原生复验合格池。未运行快速交还门控的方法不参与可交还种子比较。",
+  "domains": {
+    "exiD": {
+      "retains_95pct_effective_failures": false,
+      "lower_max_single_seed_share": true,
+      "more_handback_roots": true,
+      "wider_1m_4m_coverage": true
+    },
+    "rounD": {
+      "retains_95pct_effective_failures": false,
+      "lower_max_single_seed_share": true,
+      "more_handback_roots": true,
+      "wider_1m_4m_coverage": false
+    }
+  },
+  "retains_95pct_effective_failures": false,
+  "lower_max_single_seed_share": true,
+  "more_handback_roots": true,
+  "wider_1m_4m_coverage": false,
+  "passed": false,
+  "root_comparison": {
+    "exiD": {
+      "submodular_handback_roots": 22.0,
+      "adaptive_handback_roots": 13.666666666666666,
+      "difference_vs_adaptive_handback_roots": 8.333333333333334,
+      "adaptive_default_qualified_roots": 13.0,
+      "difference_vs_default_qualified_roots": 9.0
+    },
+    "rounD": {
+      "submodular_handback_roots": 27.333333333333332,
+      "adaptive_handback_roots": 18.333333333333332,
+      "difference_vs_adaptive_handback_roots": 9.0,
+      "adaptive_default_qualified_roots": 38.0,
+      "difference_vs_default_qualified_roots": -10.666666666666668
+    }
+  },
+  "offline_bound": "按每轮原生复验合格全池，假设每个尺度全部轨迹分离，给出贪心顺序相对最优顺序的保守比值下界。空池不计算比值。",
+  "offline_submodular_select": [
+    {
+      "domain": "exiD",
+      "run": 0,
+      "method": "adaptive_default",
+      "pool_size": 228,
+      "utility": 53.454643165759556,
+      "all_separated_upper_bound": 65.09510693319747,
+      "full_pool_ratio_lower_bound": 0.8211775920518312,
+      "ranking": [
+        {
+          "attempt": 29,
+          "marginal_gain": 2.106356136556178
+        },
+        {
+          "attempt": 200,
+          "marginal_gain": 2.106356136556178
+        },
+        {
+          "attempt": 240,
+          "marginal_gain": 2.106356136556178
+        },
+        {
+          "attempt": 580,
+          "marginal_gain": 2.106356136556178
+        },
+        {
+          "attempt": 602,
+          "marginal_gain": 2.106356136556178
+        },
+        {
+          "attempt": 662,
+          "marginal_gain": 2.106356136556178
+        },
+        {
+          "attempt": 721,
+          "marginal_gain": 2.106356136556178
+        },
+        {
+          "attempt": 853,
+          "marginal_gain": 2.106356136556178
+        },
+        {
+          "attempt": 885,
+          "marginal_gain": 2.106356136556178
+        },
+        {
+          "attempt": 1118,
+          "marginal_gain": 2.106356136556178
+        },
+        {
+          "attempt": 1309,
+          "marginal_gain": 2.106356136556178
+        },
+        {
+          "attempt": 473,
+          "marginal_gain": 1.3726106082115974
+        },
+        {
+          "attempt": 712,
+          "marginal_gain": 1.3726106082115974
+        },
+        {
+          "attempt": 779,
+          "marginal_gain": 1.3726106082115974
+        },
+        {
+          "attempt": 846,
+          "marginal_gain": 1.3726106082115974
+        },
+        {
+          "attempt": 1022,
+          "marginal_gain": 1.3726106082115974
+        },
+        {
+          "attempt": 1194,
+          "marginal_gain": 1.3726106082115974
+        },
+        {
+          "attempt": 1358,
+          "marginal_gain": 1.3726106082115974
+        },
+        {
+          "attempt": 514,
+          "marginal_gain": 1.0200263068683697
+        },
+        {
+          "attempt": 787,
+          "marginal_gain": 1.0200263068683697
+        },
+        {
+          "attempt": 1125,
+          "marginal_gain": 1.0200263068683697
+        },
+        {
+          "attempt": 1328,
+          "marginal_gain": 1.0200263068683697
+        },
+        {
+          "attempt": 1345,
+          "marginal_gain": 1.0200263068683697
+        },
+        {
+          "attempt": 837,
+          "marginal_gain": 0.812052666517179
+        },
+        {
+          "attempt": 909,
+          "marginal_gain": 0.812052666517179
+        },
+        {
+          "attempt": 1366,
+          "marginal_gain": 0.812052666517179
+        },
+        {
+          "attempt": 900,
+          "marginal_gain": 0.6746903482643677
+        },
+        {
+          "attempt": 1010,
+          "marginal_gain": 0.6746903482643677
+        },
+        {
+          "attempt": 1045,
+          "marginal_gain": 0.6277213800284279
+        },
+        {
+          "attempt": 1036,
+          "marginal_gain": 0.5771443309826841
+        },
+        {
+          "attempt": 1147,
+          "marginal_gain": 0.5771443309826841
+        },
+        {
+          "attempt": 1456,
+          "marginal_gain": 0.542444330739798
+        },
+        {
+          "attempt": 1124,
+          "marginal_gain": 0.5042742213838094
+        },
+        {
+          "attempt": 1108,
+          "marginal_gain": 0.4947719786286963
+        },
+        {
+          "attempt": 1133,
+          "marginal_gain": 0.4477594230172582
+        },
+        {
+          "attempt": 930,
+          "marginal_gain": 0.42937455447194145
+        },
+        {
+          "attempt": 938,
+          "marginal_gain": 0.42937455447194145
+        },
+        {
+          "attempt": 1271,
+          "marginal_gain": 0.40264505515049703
+        },
+        {
+          "attempt": 1286,
+          "marginal_gain": 0.36579537553824554
+        },
+        {
+          "attempt": 1408,
+          "marginal_gain": 0.31728068788848274
+        },
+        {
+          "attempt": 761,
+          "marginal_gain": 0.3026390083868212
+        },
+        {
+          "attempt": 918,
+          "marginal_gain": 0.2813432094634012
+        },
+        {
+          "attempt": 1210,
+          "marginal_gain": 0.26284843228739907
+        },
+        {
+          "attempt": 949,
+          "marginal_gain": 0.24738598931434816
+        },
+        {
+          "attempt": 1246,
+          "marginal_gain": 0.24663598860584346
+        },
+        {
+          "attempt": 1263,
+          "marginal_gain": 0.2323078449071162
+        },
+        {
+          "attempt": 603,
+          "marginal_gain": 0.19942901700682053
+        },
+        {
+          "attempt": 778,
+          "marginal_gain": 0.18995644162191014
+        },
+        {
+          "attempt": 1226,
+          "marginal_gain": 0.18134307512313538
+        },
+        {
+          "attempt": 1311,
+          "marginal_gain": 0.1734770700807475
+        },
+        {
+          "attempt": 1019,
+          "marginal_gain": 0.17239629118006972
+        },
+        {
+          "attempt": 1061,
+          "marginal_gain": 0.17231628736441992
+        },
+        {
+          "attempt": 1364,
+          "marginal_gain": 0.16626518738257615
+        },
+        {
+          "attempt": 1475,
+          "marginal_gain": 0.15962908038830712
+        },
+        {
+          "attempt": 1087,
+          "marginal_gain": 0.15700794470235085
+        },
+        {
+          "attempt": 1280,
+          "marginal_gain": 0.1510771344519614
+        },
+        {
+          "attempt": 1299,
+          "marginal_gain": 0.1455781231640287
+        },
+        {
+          "attempt": 1447,
+          "marginal_gain": 0.1404654061277084
+        },
+        {
+          "attempt": 1080,
+          "marginal_gain": 0.13385606207419182
+        },
+        {
+          "attempt": 1162,
+          "marginal_gain": 0.11512682655183222
+        },
+        {
+          "attempt": 1418,
+          "marginal_gain": 0.11087156004562256
+        },
+        {
+          "attempt": 1183,
+          "marginal_gain": 0.10869296974917803
+        },
+        {
+          "attempt": 1177,
+          "marginal_gain": 0.10565487141836238
+        },
+        {
+          "attempt": 717,
+          "marginal_gain": 0.10363031945299966
+        },
+        {
+          "attempt": 1320,
+          "marginal_gain": 0.10293580022008554
+        },
+        {
+          "attempt": 1474,
+          "marginal_gain": 0.10035317761438307
+        },
+        {
+          "attempt": 1198,
+          "marginal_gain": 0.0910724381948363
+        },
+        {
+          "attempt": 1255,
+          "marginal_gain": 0.08016579994912836
+        },
+        {
+          "attempt": 1086,
+          "marginal_gain": 0.07932017197212068
+        },
+        {
+          "attempt": 834,
+          "marginal_gain": 0.07857095476671747
+        },
+        {
+          "attempt": 1473,
+          "marginal_gain": 0.07809904104981512
+        },
+        {
+          "attempt": 854,
+          "marginal_gain": 0.07295849674588697
+        },
+        {
+          "attempt": 864,
+          "marginal_gain": 0.07122622724177849
+        },
+        {
+          "attempt": 1336,
+          "marginal_gain": 0.06654787567781176
+        },
+        {
+          "attempt": 844,
+          "marginal_gain": 0.06506693345101548
+        },
+        {
+          "attempt": 1384,
+          "marginal_gain": 0.057979824208037475
+        },
+        {
+          "attempt": 1407,
+          "marginal_gain": 0.05746543039335657
+        },
+        {
+          "attempt": 1212,
+          "marginal_gain": 0.052961223169804506
+        },
+        {
+          "attempt": 873,
+          "marginal_gain": 0.04545320252046425
+        },
+        {
+          "attempt": 905,
+          "marginal_gain": 0.04414568939128833
+        },
+        {
+          "attempt": 566,
+          "marginal_gain": 0.04197979912657223
+        },
+        {
+          "attempt": 1387,
+          "marginal_gain": 0.0417643550956846
+        },
+        {
+          "attempt": 1292,
+          "marginal_gain": 0.04140009535216272
+        },
+        {
+          "attempt": 1363,
+          "marginal_gain": 0.040246047023505156
+        },
+        {
+          "attempt": 1370,
+          "marginal_gain": 0.036047731560025234
+        },
+        {
+          "attempt": 720,
+          "marginal_gain": 0.03456272706519309
+        },
+        {
+          "attempt": 1435,
+          "marginal_gain": 0.032321521112503256
+        },
+        {
+          "attempt": 1046,
+          "marginal_gain": 0.0316675374561252
+        },
+        {
+          "attempt": 1437,
+          "marginal_gain": 0.029311294650707784
+        },
+        {
+          "attempt": 975,
+          "marginal_gain": 0.028895370697478613
+        },
+        {
+          "attempt": 1423,
+          "marginal_gain": 0.023525096071201346
+        },
+        {
+          "attempt": 886,
+          "marginal_gain": 0.021818802353809147
+        },
+        {
+          "attempt": 1308,
+          "marginal_gain": 0.020046618899642973
+        },
+        {
+          "attempt": 958,
+          "marginal_gain": 0.01852497879862073
+        },
+        {
+          "attempt": 1099,
+          "marginal_gain": 0.01768532435371062
+        },
+        {
+          "attempt": 1042,
+          "marginal_gain": 0.016298280460410562
+        },
+        {
+          "attempt": 666,
+          "marginal_gain": 0.01619895409997942
+        },
+        {
+          "attempt": 973,
+          "marginal_gain": 0.016068791953084204
+        },
+        {
+          "attempt": 812,
+          "marginal_gain": 0.014900706875701492
+        },
+        {
+          "attempt": 1214,
+          "marginal_gain": 0.014161323372533393
+        },
+        {
+          "attempt": 880,
+          "marginal_gain": 0.011929263064936083
+        },
+        {
+          "attempt": 961,
+          "marginal_gain": 0.01178863172781251
+        },
+        {
+          "attempt": 573,
+          "marginal_gain": 0.010079238445943823
+        },
+        {
+          "attempt": 899,
+          "marginal_gain": 0.009859858225864417
+        },
+        {
+          "attempt": 1269,
+          "marginal_gain": 0.009763589841956999
+        },
+        {
+          "attempt": 881,
+          "marginal_gain": 0.009031080848428996
+        },
+        {
+          "attempt": 928,
+          "marginal_gain": 0.008381231121314269
+        },
+        {
+          "attempt": 1441,
+          "marginal_gain": 0.008174113978822058
+        },
+        {
+          "attempt": 1315,
+          "marginal_gain": 0.0073349095526094935
+        },
+        {
+          "attempt": 706,
+          "marginal_gain": 0.006516020187290314
+        },
+        {
+          "attempt": 1412,
+          "marginal_gain": 0.006473836390392741
+        },
+        {
+          "attempt": 888,
+          "marginal_gain": 0.005820410352385045
+        },
+        {
+          "attempt": 1306,
+          "marginal_gain": 0.005786729119774832
+        },
+        {
+          "attempt": 986,
+          "marginal_gain": 0.005253788608312911
+        },
+        {
+          "attempt": 1018,
+          "marginal_gain": 0.004808762742724432
+        },
+        {
+          "attempt": 1148,
+          "marginal_gain": 0.004431696709905215
+        },
+        {
+          "attempt": 1254,
+          "marginal_gain": 0.004108231896956463
+        },
+        {
+          "attempt": 1390,
+          "marginal_gain": 0.0038277758420682743
+        },
+        {
+          "attempt": 643,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 653,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 659,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 676,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 685,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 691,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 699,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 701,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 724,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 728,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 740,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 746,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 752,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 753,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 766,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 767,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 805,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 808,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 820,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 822,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 827,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 831,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 845,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 855,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 870,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 876,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 877,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 897,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 904,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 911,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 914,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 916,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 921,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 937,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 939,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 955,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 956,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 965,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 969,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 978,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 990,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 991,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 995,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1003,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1008,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1024,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1031,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1032,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1038,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1052,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1062,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1063,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1089,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1090,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1091,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1098,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1101,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1106,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1120,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1122,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1128,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1134,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1136,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1149,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1152,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1164,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1166,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1170,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1181,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1184,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1207,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1213,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1222,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1223,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1230,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1237,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1238,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1240,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1245,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1249,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1258,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1264,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1268,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1270,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1276,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1282,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1289,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1337,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1340,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1349,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1351,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1356,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1357,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1359,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1361,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1372,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1373,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1376,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1382,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1413,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1428,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1430,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1444,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1451,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1452,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1465,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1467,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1471,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1487,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1489,
+          "marginal_gain": 0.0
+        }
+      ]
+    },
+    {
+      "domain": "exiD",
+      "run": 1,
+      "method": "adaptive_default",
+      "pool_size": 207,
+      "utility": 48.42614947196569,
+      "all_separated_upper_bound": 54.326899354769196,
+      "full_pool_ratio_lower_bound": 0.8913843795083899,
+      "ranking": [
+        {
+          "attempt": 30,
+          "marginal_gain": 2.106356136556178
+        },
+        {
+          "attempt": 42,
+          "marginal_gain": 2.106356136556178
+        },
+        {
+          "attempt": 68,
+          "marginal_gain": 2.106356136556178
+        },
+        {
+          "attempt": 76,
+          "marginal_gain": 2.106356136556178
+        },
+        {
+          "attempt": 516,
+          "marginal_gain": 2.106356136556178
+        },
+        {
+          "attempt": 844,
+          "marginal_gain": 2.106356136556178
+        },
+        {
+          "attempt": 990,
+          "marginal_gain": 2.106356136556178
+        },
+        {
+          "attempt": 1159,
+          "marginal_gain": 2.106356136556178
+        },
+        {
+          "attempt": 1246,
+          "marginal_gain": 2.106356136556178
+        },
+        {
+          "attempt": 157,
+          "marginal_gain": 1.3726106082115974
+        },
+        {
+          "attempt": 517,
+          "marginal_gain": 1.3726106082115974
+        },
+        {
+          "attempt": 533,
+          "marginal_gain": 1.3726106082115974
+        },
+        {
+          "attempt": 739,
+          "marginal_gain": 1.3726106082115974
+        },
+        {
+          "attempt": 961,
+          "marginal_gain": 1.3726106082115974
+        },
+        {
+          "attempt": 505,
+          "marginal_gain": 1.0200263068683697
+        },
+        {
+          "attempt": 640,
+          "marginal_gain": 1.0200263068683697
+        },
+        {
+          "attempt": 652,
+          "marginal_gain": 1.0200263068683697
+        },
+        {
+          "attempt": 792,
+          "marginal_gain": 1.0200263068683697
+        },
+        {
+          "attempt": 1014,
+          "marginal_gain": 1.0200263068683697
+        },
+        {
+          "attempt": 601,
+          "marginal_gain": 0.8587491089438829
+        },
+        {
+          "attempt": 752,
+          "marginal_gain": 0.812052666517179
+        },
+        {
+          "attempt": 783,
+          "marginal_gain": 0.812052666517179
+        },
+        {
+          "attempt": 804,
+          "marginal_gain": 0.812052666517179
+        },
+        {
+          "attempt": 830,
+          "marginal_gain": 0.812052666517179
+        },
+        {
+          "attempt": 938,
+          "marginal_gain": 0.6746903482643677
+        },
+        {
+          "attempt": 1265,
+          "marginal_gain": 0.5771443309826841
+        },
+        {
+          "attempt": 1006,
+          "marginal_gain": 0.4947719786286963
+        },
+        {
+          "attempt": 528,
+          "marginal_gain": 0.40833647100568193
+        },
+        {
+          "attempt": 583,
+          "marginal_gain": 0.40833647100568193
+        },
+        {
+          "attempt": 644,
+          "marginal_gain": 0.40833647100568193
+        },
+        {
+          "attempt": 772,
+          "marginal_gain": 0.38539612445078586
+        },
+        {
+          "attempt": 562,
+          "marginal_gain": 0.3704859319917726
+        },
+        {
+          "attempt": 732,
+          "marginal_gain": 0.3704859319917726
+        },
+        {
+          "attempt": 916,
+          "marginal_gain": 0.3704859319917726
+        },
+        {
+          "attempt": 770,
+          "marginal_gain": 0.33906104345583654
+        },
+        {
+          "attempt": 776,
+          "marginal_gain": 0.33906104345583654
+        },
+        {
+          "attempt": 1012,
+          "marginal_gain": 0.33906104345583654
+        },
+        {
+          "attempt": 1223,
+          "marginal_gain": 0.33019038924124716
+        },
+        {
+          "attempt": 953,
+          "marginal_gain": 0.31255279764735416
+        },
+        {
+          "attempt": 638,
+          "marginal_gain": 0.3026390083868212
+        },
+        {
+          "attempt": 814,
+          "marginal_gain": 0.2813432094634012
+        },
+        {
+          "attempt": 861,
+          "marginal_gain": 0.26284843228739907
+        },
+        {
+          "attempt": 1237,
+          "marginal_gain": 0.24663598860584346
+        },
+        {
+          "attempt": 1318,
+          "marginal_gain": 0.2323078449071162
+        },
+        {
+          "attempt": 614,
+          "marginal_gain": 0.22424876114369194
+        },
+        {
+          "attempt": 1089,
+          "marginal_gain": 0.22424876114369194
+        },
+        {
+          "attempt": 895,
+          "marginal_gain": 0.21234148003689002
+        },
+        {
+          "attempt": 1180,
+          "marginal_gain": 0.21234148003689002
+        },
+        {
+          "attempt": 689,
+          "marginal_gain": 0.20782355134651276
+        },
+        {
+          "attempt": 847,
+          "marginal_gain": 0.19755710165011622
+        },
+        {
+          "attempt": 1224,
+          "marginal_gain": 0.18825740369127944
+        },
+        {
+          "attempt": 897,
+          "marginal_gain": 0.17878630545776014
+        },
+        {
+          "attempt": 642,
+          "marginal_gain": 0.1572765649256464
+        },
+        {
+          "attempt": 907,
+          "marginal_gain": 0.15700794470235085
+        },
+        {
+          "attempt": 1021,
+          "marginal_gain": 0.1510771344519614
+        },
+        {
+          "attempt": 1087,
+          "marginal_gain": 0.1455781231640287
+        },
+        {
+          "attempt": 758,
+          "marginal_gain": 0.14015640019718306
+        },
+        {
+          "attempt": 903,
+          "marginal_gain": 0.13541124308310487
+        },
+        {
+          "attempt": 1243,
+          "marginal_gain": 0.1309768973671182
+        },
+        {
+          "attempt": 730,
+          "marginal_gain": 0.12406664453775479
+        },
+        {
+          "attempt": 704,
+          "marginal_gain": 0.1179574236942348
+        },
+        {
+          "attempt": 955,
+          "marginal_gain": 0.1134943693644705
+        },
+        {
+          "attempt": 963,
+          "marginal_gain": 0.10937982936653624
+        },
+        {
+          "attempt": 1196,
+          "marginal_gain": 0.10646828214381542
+        },
+        {
+          "attempt": 781,
+          "marginal_gain": 0.10392109243598416
+        },
+        {
+          "attempt": 741,
+          "marginal_gain": 0.10197576836571937
+        },
+        {
+          "attempt": 1082,
+          "marginal_gain": 0.10128942133406334
+        },
+        {
+          "attempt": 957,
+          "marginal_gain": 0.0999059746918535
+        },
+        {
+          "attempt": 1264,
+          "marginal_gain": 0.09878775239397658
+        },
+        {
+          "attempt": 1215,
+          "marginal_gain": 0.08964661619508113
+        },
+        {
+          "attempt": 788,
+          "marginal_gain": 0.08628163532556009
+        },
+        {
+          "attempt": 1022,
+          "marginal_gain": 0.0828700716401896
+        },
+        {
+          "attempt": 802,
+          "marginal_gain": 0.08166162214081732
+        },
+        {
+          "attempt": 1100,
+          "marginal_gain": 0.08002776720801057
+        },
+        {
+          "attempt": 1291,
+          "marginal_gain": 0.0784580110142972
+        },
+        {
+          "attempt": 968,
+          "marginal_gain": 0.0745910285961196
+        },
+        {
+          "attempt": 765,
+          "marginal_gain": 0.0737529707123914
+        },
+        {
+          "attempt": 1156,
+          "marginal_gain": 0.06753719227822695
+        },
+        {
+          "attempt": 1026,
+          "marginal_gain": 0.06751864397454337
+        },
+        {
+          "attempt": 866,
+          "marginal_gain": 0.06674131266498608
+        },
+        {
+          "attempt": 1131,
+          "marginal_gain": 0.06564596323096766
+        },
+        {
+          "attempt": 833,
+          "marginal_gain": 0.058030214706209185
+        },
+        {
+          "attempt": 1319,
+          "marginal_gain": 0.057979824208037475
+        },
+        {
+          "attempt": 1126,
+          "marginal_gain": 0.05702289801801576
+        },
+        {
+          "attempt": 1097,
+          "marginal_gain": 0.05677022108358453
+        },
+        {
+          "attempt": 1160,
+          "marginal_gain": 0.05032890195772624
+        },
+        {
+          "attempt": 1099,
+          "marginal_gain": 0.04941402222091768
+        },
+        {
+          "attempt": 726,
+          "marginal_gain": 0.04917402870079757
+        },
+        {
+          "attempt": 1028,
+          "marginal_gain": 0.04778349682077892
+        },
+        {
+          "attempt": 1045,
+          "marginal_gain": 0.04716679419543013
+        },
+        {
+          "attempt": 1259,
+          "marginal_gain": 0.04446541125458527
+        },
+        {
+          "attempt": 828,
+          "marginal_gain": 0.04379943944992733
+        },
+        {
+          "attempt": 1179,
+          "marginal_gain": 0.0436904272240882
+        },
+        {
+          "attempt": 579,
+          "marginal_gain": 0.0428177096484569
+        },
+        {
+          "attempt": 610,
+          "marginal_gain": 0.040548892015620217
+        },
+        {
+          "attempt": 1249,
+          "marginal_gain": 0.039115441056842525
+        },
+        {
+          "attempt": 914,
+          "marginal_gain": 0.03888745010223245
+        },
+        {
+          "attempt": 630,
+          "marginal_gain": 0.03581356579981171
+        },
+        {
+          "attempt": 1236,
+          "marginal_gain": 0.035333069104799296
+        },
+        {
+          "attempt": 1302,
+          "marginal_gain": 0.032346273835763356
+        },
+        {
+          "attempt": 759,
+          "marginal_gain": 0.030924341235425437
+        },
+        {
+          "attempt": 715,
+          "marginal_gain": 0.030664471558702628
+        },
+        {
+          "attempt": 819,
+          "marginal_gain": 0.029996643098546754
+        },
+        {
+          "attempt": 655,
+          "marginal_gain": 0.029257457181897713
+        },
+        {
+          "attempt": 832,
+          "marginal_gain": 0.026187973597986032
+        },
+        {
+          "attempt": 1199,
+          "marginal_gain": 0.02610350240690739
+        },
+        {
+          "attempt": 1141,
+          "marginal_gain": 0.025565112922337492
+        },
+        {
+          "attempt": 1206,
+          "marginal_gain": 0.023858211529997796
+        },
+        {
+          "attempt": 1293,
+          "marginal_gain": 0.023326744037430826
+        },
+        {
+          "attempt": 585,
+          "marginal_gain": 0.0208764024409463
+        },
+        {
+          "attempt": 779,
+          "marginal_gain": 0.018870236243818107
+        },
+        {
+          "attempt": 1120,
+          "marginal_gain": 0.017326367535691237
+        },
+        {
+          "attempt": 603,
+          "marginal_gain": 0.01720310049923252
+        },
+        {
+          "attempt": 1062,
+          "marginal_gain": 0.017056388222018787
+        },
+        {
+          "attempt": 672,
+          "marginal_gain": 0.01566310872752983
+        },
+        {
+          "attempt": 734,
+          "marginal_gain": 0.011035620229761846
+        },
+        {
+          "attempt": 767,
+          "marginal_gain": 0.009769550497140272
+        },
+        {
+          "attempt": 1214,
+          "marginal_gain": 0.008756156535734345
+        },
+        {
+          "attempt": 1295,
+          "marginal_gain": 0.007927344715750857
+        },
+        {
+          "attempt": 633,
+          "marginal_gain": 0.007770697415879913
+        },
+        {
+          "attempt": 587,
+          "marginal_gain": 0.007180469541109409
+        },
+        {
+          "attempt": 746,
+          "marginal_gain": 0.007129277760915341
+        },
+        {
+          "attempt": 935,
+          "marginal_gain": 0.006623295275847632
+        },
+        {
+          "attempt": 506,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 538,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 544,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 547,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 555,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 557,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 565,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 580,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 607,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 611,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 626,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 628,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 629,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 634,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 647,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 656,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 665,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 670,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 674,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 680,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 684,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 691,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 713,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 716,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 721,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 736,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 754,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 775,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 796,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 797,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 799,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 821,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 825,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 827,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 834,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 837,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 840,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 843,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 852,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 853,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 857,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 867,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 883,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 890,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 924,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 929,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 942,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 973,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 984,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 986,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1009,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1025,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1032,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1037,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1039,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1050,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1056,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1057,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1068,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1083,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1092,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1098,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1110,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1123,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1127,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1147,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1161,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1166,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1170,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1175,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1178,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1185,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1189,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1191,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1209,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1210,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1211,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1216,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1217,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1239,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1244,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1271,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1286,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1320,
+          "marginal_gain": 0.0
+        }
+      ]
+    },
+    {
+      "domain": "exiD",
+      "run": 2,
+      "method": "adaptive_default",
+      "pool_size": 212,
+      "utility": 37.74000773324914,
+      "all_separated_upper_bound": 41.454272870173796,
+      "full_pool_ratio_lower_bound": 0.9104009097311401,
+      "ranking": [
+        {
+          "attempt": 13,
+          "marginal_gain": 2.106356136556178
+        },
+        {
+          "attempt": 616,
+          "marginal_gain": 2.106356136556178
+        },
+        {
+          "attempt": 695,
+          "marginal_gain": 2.106356136556178
+        },
+        {
+          "attempt": 1081,
+          "marginal_gain": 2.106356136556178
+        },
+        {
+          "attempt": 1192,
+          "marginal_gain": 2.106356136556178
+        },
+        {
+          "attempt": 1214,
+          "marginal_gain": 2.106356136556178
+        },
+        {
+          "attempt": 1338,
+          "marginal_gain": 2.106356136556178
+        },
+        {
+          "attempt": 40,
+          "marginal_gain": 1.3726106082115974
+        },
+        {
+          "attempt": 622,
+          "marginal_gain": 1.3726106082115974
+        },
+        {
+          "attempt": 747,
+          "marginal_gain": 1.3726106082115974
+        },
+        {
+          "attempt": 1233,
+          "marginal_gain": 1.3726106082115974
+        },
+        {
+          "attempt": 163,
+          "marginal_gain": 1.0200263068683697
+        },
+        {
+          "attempt": 820,
+          "marginal_gain": 1.0200263068683697
+        },
+        {
+          "attempt": 1328,
+          "marginal_gain": 1.0200263068683697
+        },
+        {
+          "attempt": 1307,
+          "marginal_gain": 0.8587491089438829
+        },
+        {
+          "attempt": 716,
+          "marginal_gain": 0.812052666517179
+        },
+        {
+          "attempt": 1159,
+          "marginal_gain": 0.812052666517179
+        },
+        {
+          "attempt": 934,
+          "marginal_gain": 0.6746903482643677
+        },
+        {
+          "attempt": 1499,
+          "marginal_gain": 0.6440618317079122
+        },
+        {
+          "attempt": 1242,
+          "marginal_gain": 0.6277213800284279
+        },
+        {
+          "attempt": 1106,
+          "marginal_gain": 0.5771443309826841
+        },
+        {
+          "attempt": 1429,
+          "marginal_gain": 0.542444330739798
+        },
+        {
+          "attempt": 1347,
+          "marginal_gain": 0.5042742213838094
+        },
+        {
+          "attempt": 654,
+          "marginal_gain": 0.40833647100568193
+        },
+        {
+          "attempt": 1431,
+          "marginal_gain": 0.38539612445078586
+        },
+        {
+          "attempt": 880,
+          "marginal_gain": 0.3710789839715222
+        },
+        {
+          "attempt": 1171,
+          "marginal_gain": 0.3704859319917726
+        },
+        {
+          "attempt": 1284,
+          "marginal_gain": 0.34463257472883985
+        },
+        {
+          "attempt": 1211,
+          "marginal_gain": 0.33906104345583654
+        },
+        {
+          "attempt": 623,
+          "marginal_gain": 0.2679654001576925
+        },
+        {
+          "attempt": 634,
+          "marginal_gain": 0.2511355903421986
+        },
+        {
+          "attempt": 1352,
+          "marginal_gain": 0.24825971455432597
+        },
+        {
+          "attempt": 974,
+          "marginal_gain": 0.23796051591636205
+        },
+        {
+          "attempt": 698,
+          "marginal_gain": 0.2362954548567416
+        },
+        {
+          "attempt": 693,
+          "marginal_gain": 0.22424876114369194
+        },
+        {
+          "attempt": 744,
+          "marginal_gain": 0.2231117616124899
+        },
+        {
+          "attempt": 958,
+          "marginal_gain": 0.21132177354679985
+        },
+        {
+          "attempt": 1375,
+          "marginal_gain": 0.20071553982438256
+        },
+        {
+          "attempt": 1363,
+          "marginal_gain": 0.19199413776733687
+        },
+        {
+          "attempt": 1271,
+          "marginal_gain": 0.1592561100276675
+        },
+        {
+          "attempt": 625,
+          "marginal_gain": 0.1406716047317006
+        },
+        {
+          "attempt": 641,
+          "marginal_gain": 0.13653887513042884
+        },
+        {
+          "attempt": 652,
+          "marginal_gain": 0.13203159073202714
+        },
+        {
+          "attempt": 701,
+          "marginal_gain": 0.12781240125510565
+        },
+        {
+          "attempt": 759,
+          "marginal_gain": 0.12385453845900515
+        },
+        {
+          "attempt": 1015,
+          "marginal_gain": 0.12013445093771068
+        },
+        {
+          "attempt": 1278,
+          "marginal_gain": 0.11657628157922789
+        },
+        {
+          "attempt": 1305,
+          "marginal_gain": 0.09744619835014853
+        },
+        {
+          "attempt": 1492,
+          "marginal_gain": 0.09412870184563972
+        },
+        {
+          "attempt": 679,
+          "marginal_gain": 0.09076058716786567
+        },
+        {
+          "attempt": 771,
+          "marginal_gain": 0.08874682422046165
+        },
+        {
+          "attempt": 1082,
+          "marginal_gain": 0.08682048630827197
+        },
+        {
+          "attempt": 1216,
+          "marginal_gain": 0.08497600100211963
+        },
+        {
+          "attempt": 1308,
+          "marginal_gain": 0.08340250719936723
+        },
+        {
+          "attempt": 1124,
+          "marginal_gain": 0.07007820009859153
+        },
+        {
+          "attempt": 1084,
+          "marginal_gain": 0.06811489198044558
+        },
+        {
+          "attempt": 1097,
+          "marginal_gain": 0.06697437677217431
+        },
+        {
+          "attempt": 1198,
+          "marginal_gain": 0.06587142698700583
+        },
+        {
+          "attempt": 1287,
+          "marginal_gain": 0.06482064726482072
+        },
+        {
+          "attempt": 1330,
+          "marginal_gain": 0.06480421670273322
+        },
+        {
+          "attempt": 1115,
+          "marginal_gain": 0.05843340158503174
+        },
+        {
+          "attempt": 950,
+          "marginal_gain": 0.05746543039335657
+        },
+        {
+          "attempt": 1125,
+          "marginal_gain": 0.05320797082503613
+        },
+        {
+          "attempt": 1164,
+          "marginal_gain": 0.05250943173294695
+        },
+        {
+          "attempt": 1218,
+          "marginal_gain": 0.05182899794237925
+        },
+        {
+          "attempt": 1364,
+          "marginal_gain": 0.05116597450113324
+        },
+        {
+          "attempt": 1311,
+          "marginal_gain": 0.046956854336268346
+        },
+        {
+          "attempt": 1139,
+          "marginal_gain": 0.04379901014637348
+        },
+        {
+          "attempt": 630,
+          "marginal_gain": 0.0434339448509899
+        },
+        {
+          "attempt": 1184,
+          "marginal_gain": 0.043324582004818916
+        },
+        {
+          "attempt": 1320,
+          "marginal_gain": 0.04286032240343559
+        },
+        {
+          "attempt": 1383,
+          "marginal_gain": 0.04240590786837349
+        },
+        {
+          "attempt": 1374,
+          "marginal_gain": 0.041547385417683505
+        },
+        {
+          "attempt": 1142,
+          "marginal_gain": 0.037035086134234174
+        },
+        {
+          "attempt": 1229,
+          "marginal_gain": 0.03669531046993228
+        },
+        {
+          "attempt": 1345,
+          "marginal_gain": 0.03636171301638082
+        },
+        {
+          "attempt": 1234,
+          "marginal_gain": 0.032437004993828226
+        },
+        {
+          "attempt": 1186,
+          "marginal_gain": 0.03224890239071007
+        },
+        {
+          "attempt": 1266,
+          "marginal_gain": 0.0319909683739135
+        },
+        {
+          "attempt": 1368,
+          "marginal_gain": 0.03173712789104258
+        },
+        {
+          "attempt": 1217,
+          "marginal_gain": 0.028494385314454352
+        },
+        {
+          "attempt": 1303,
+          "marginal_gain": 0.02829282717632951
+        },
+        {
+          "attempt": 1169,
+          "marginal_gain": 0.026674750680929896
+        },
+        {
+          "attempt": 635,
+          "marginal_gain": 0.025743508577687344
+        },
+        {
+          "attempt": 638,
+          "marginal_gain": 0.02568162365136109
+        },
+        {
+          "attempt": 1251,
+          "marginal_gain": 0.025325616711963633
+        },
+        {
+          "attempt": 1312,
+          "marginal_gain": 0.025166239341101886
+        },
+        {
+          "attempt": 1353,
+          "marginal_gain": 0.02509737919386469
+        },
+        {
+          "attempt": 1282,
+          "marginal_gain": 0.023011668514332517
+        },
+        {
+          "attempt": 1407,
+          "marginal_gain": 0.022880009743872578
+        },
+        {
+          "attempt": 647,
+          "marginal_gain": 0.022252139511906424
+        },
+        {
+          "attempt": 1329,
+          "marginal_gain": 0.020952009439308306
+        },
+        {
+          "attempt": 1467,
+          "marginal_gain": 0.020842797587116747
+        },
+        {
+          "attempt": 645,
+          "marginal_gain": 0.02073892232029473
+        },
+        {
+          "attempt": 1498,
+          "marginal_gain": 0.020317543566686178
+        },
+        {
+          "attempt": 682,
+          "marginal_gain": 0.019783309843480805
+        },
+        {
+          "attempt": 789,
+          "marginal_gain": 0.01965369970859535
+        },
+        {
+          "attempt": 1344,
+          "marginal_gain": 0.019120251607365107
+        },
+        {
+          "attempt": 1476,
+          "marginal_gain": 0.019029238869032628
+        },
+        {
+          "attempt": 1415,
+          "marginal_gain": 0.018023865780012617
+        },
+        {
+          "attempt": 1372,
+          "marginal_gain": 0.01771904018964943
+        },
+        {
+          "attempt": 689,
+          "marginal_gain": 0.01758736719092783
+        },
+        {
+          "attempt": 1221,
+          "marginal_gain": 0.017484859240666374
+        },
+        {
+          "attempt": 1193,
+          "marginal_gain": 0.01727224092159266
+        },
+        {
+          "attempt": 1425,
+          "marginal_gain": 0.01643098096062793
+        },
+        {
+          "attempt": 692,
+          "marginal_gain": 0.01593067681715784
+        },
+        {
+          "attempt": 1359,
+          "marginal_gain": 0.015846525253008663
+        },
+        {
+          "attempt": 1207,
+          "marginal_gain": 0.01459733619389968
+        },
+        {
+          "attempt": 1376,
+          "marginal_gain": 0.014526650331067634
+        },
+        {
+          "attempt": 1393,
+          "marginal_gain": 0.01346105046395014
+        },
+        {
+          "attempt": 1402,
+          "marginal_gain": 0.01340091833245978
+        },
+        {
+          "attempt": 1120,
+          "marginal_gain": 0.012481761738935428
+        },
+        {
+          "attempt": 1434,
+          "marginal_gain": 0.012430043789525148
+        },
+        {
+          "attempt": 1497,
+          "marginal_gain": 0.012378752669991146
+        },
+        {
+          "attempt": 1148,
+          "marginal_gain": 0.011581707393746636
+        },
+        {
+          "attempt": 615,
+          "marginal_gain": 0.010878723965236283
+        },
+        {
+          "attempt": 1149,
+          "marginal_gain": 0.010839416409264713
+        },
+        {
+          "attempt": 646,
+          "marginal_gain": 0.010217287833571058
+        },
+        {
+          "attempt": 1247,
+          "marginal_gain": 0.01018260723639122
+        },
+        {
+          "attempt": 1117,
+          "marginal_gain": 0.00962834296008195
+        },
+        {
+          "attempt": 1163,
+          "marginal_gain": 0.009547404632811014
+        },
+        {
+          "attempt": 1182,
+          "marginal_gain": 0.009101123949570546
+        },
+        {
+          "attempt": 1257,
+          "marginal_gain": 0.008652019876873265
+        },
+        {
+          "attempt": 1316,
+          "marginal_gain": 0.008244106341340636
+        },
+        {
+          "attempt": 1235,
+          "marginal_gain": 0.008127560436288503
+        },
+        {
+          "attempt": 674,
+          "marginal_gain": 0.00740159533769674
+        },
+        {
+          "attempt": 754,
+          "marginal_gain": 0.007374302409420254
+        },
+        {
+          "attempt": 1138,
+          "marginal_gain": 0.006927860631531125
+        },
+        {
+          "attempt": 1479,
+          "marginal_gain": 0.006903944016028774
+        },
+        {
+          "attempt": 1146,
+          "marginal_gain": 0.006508708128655272
+        },
+        {
+          "attempt": 983,
+          "marginal_gain": 0.006155258333432498
+        },
+        {
+          "attempt": 1309,
+          "marginal_gain": 0.0061363714406527
+        },
+        {
+          "attempt": 1026,
+          "marginal_gain": 0.005819493080281311
+        },
+        {
+          "attempt": 1475,
+          "marginal_gain": 0.00580260771198843
+        },
+        {
+          "attempt": 1072,
+          "marginal_gain": 0.005516983682056057
+        },
+        {
+          "attempt": 1107,
+          "marginal_gain": 0.005257520010337833
+        },
+        {
+          "attempt": 632,
+          "marginal_gain": 0.005020807934072979
+        },
+        {
+          "attempt": 1133,
+          "marginal_gain": 0.005008234333463093
+        },
+        {
+          "attempt": 668,
+          "marginal_gain": 0.004792002797201387
+        },
+        {
+          "attempt": 1220,
+          "marginal_gain": 0.0047805477782119155
+        },
+        {
+          "attempt": 684,
+          "marginal_gain": 0.004582287232979784
+        },
+        {
+          "attempt": 1208,
+          "marginal_gain": 0.004399438518301074
+        },
+        {
+          "attempt": 1279,
+          "marginal_gain": 0.004230286023080497
+        },
+        {
+          "attempt": 1342,
+          "marginal_gain": 0.004073358665521394
+        },
+        {
+          "attempt": 736,
+          "marginal_gain": 0.0031038711780742487
+        },
+        {
+          "attempt": 779,
+          "marginal_gain": 0.0029357479280921555
+        },
+        {
+          "attempt": 790,
+          "marginal_gain": 0.002784507085737836
+        },
+        {
+          "attempt": 612,
+          "marginal_gain": 0.002647745963617561
+        },
+        {
+          "attempt": 1141,
+          "marginal_gain": 0.00264075391402673
+        },
+        {
+          "attempt": 685,
+          "marginal_gain": 0.002516848756364331
+        },
+        {
+          "attempt": 1239,
+          "marginal_gain": 0.002510530128405752
+        },
+        {
+          "attempt": 1165,
+          "marginal_gain": 0.0023977744134506124
+        },
+        {
+          "attempt": 1450,
+          "marginal_gain": 0.0022944888610262836
+        },
+        {
+          "attempt": 985,
+          "marginal_gain": 0.002199537456679739
+        },
+        {
+          "attempt": 1033,
+          "marginal_gain": 0.0021119582246831303
+        },
+        {
+          "attempt": 1094,
+          "marginal_gain": 0.002030931200610107
+        },
+        {
+          "attempt": 1122,
+          "marginal_gain": 0.00195575321567012
+        },
+        {
+          "attempt": 976,
+          "marginal_gain": 0.0018858178620419805
+        },
+        {
+          "attempt": 1195,
+          "marginal_gain": 0.001882268245912703
+        },
+        {
+          "attempt": 1231,
+          "marginal_gain": 0.0018171789149608868
+        },
+        {
+          "attempt": 1327,
+          "marginal_gain": 0.0018138827645415674
+        },
+        {
+          "attempt": 1337,
+          "marginal_gain": 0.001753159779815796
+        },
+        {
+          "attempt": 1339,
+          "marginal_gain": 0.001696279635879143
+        },
+        {
+          "attempt": 1371,
+          "marginal_gain": 0.0016428915588502318
+        },
+        {
+          "attempt": 1477,
+          "marginal_gain": 0.0015926860406281008
+        },
+        {
+          "attempt": 555,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 593,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 613,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 649,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 658,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 659,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 661,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 663,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 675,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 678,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 700,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 730,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 768,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 977,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 997,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1016,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1035,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1112,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1130,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1143,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1144,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1151,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1158,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1166,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1179,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1183,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1185,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1201,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1206,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1223,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1228,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1253,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1260,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1276,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1317,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1319,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1325,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1334,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1378,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1381,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1386,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1394,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1405,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1426,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1452,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1456,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1482,
+          "marginal_gain": 0.0
+        }
+      ]
+    },
+    {
+      "domain": "rounD",
+      "run": 0,
+      "method": "adaptive_default",
+      "pool_size": 310,
+      "utility": 64.16666358035718,
+      "all_separated_upper_bound": 74.96879347941551,
+      "full_pool_ratio_lower_bound": 0.85591164806428,
+      "ranking": [
+        {
+          "attempt": 32,
+          "marginal_gain": 2.106356136556178
+        },
+        {
+          "attempt": 54,
+          "marginal_gain": 2.106356136556178
+        },
+        {
+          "attempt": 207,
+          "marginal_gain": 2.106356136556178
+        },
+        {
+          "attempt": 339,
+          "marginal_gain": 2.106356136556178
+        },
+        {
+          "attempt": 341,
+          "marginal_gain": 2.106356136556178
+        },
+        {
+          "attempt": 353,
+          "marginal_gain": 2.106356136556178
+        },
+        {
+          "attempt": 448,
+          "marginal_gain": 2.106356136556178
+        },
+        {
+          "attempt": 461,
+          "marginal_gain": 2.106356136556178
+        },
+        {
+          "attempt": 504,
+          "marginal_gain": 2.106356136556178
+        },
+        {
+          "attempt": 564,
+          "marginal_gain": 2.106356136556178
+        },
+        {
+          "attempt": 624,
+          "marginal_gain": 2.106356136556178
+        },
+        {
+          "attempt": 78,
+          "marginal_gain": 1.3726106082115974
+        },
+        {
+          "attempt": 81,
+          "marginal_gain": 1.3726106082115974
+        },
+        {
+          "attempt": 321,
+          "marginal_gain": 1.3726106082115974
+        },
+        {
+          "attempt": 354,
+          "marginal_gain": 1.3726106082115974
+        },
+        {
+          "attempt": 640,
+          "marginal_gain": 1.3726106082115974
+        },
+        {
+          "attempt": 1065,
+          "marginal_gain": 1.3726106082115974
+        },
+        {
+          "attempt": 111,
+          "marginal_gain": 1.0200263068683697
+        },
+        {
+          "attempt": 118,
+          "marginal_gain": 1.0200263068683697
+        },
+        {
+          "attempt": 360,
+          "marginal_gain": 1.0200263068683697
+        },
+        {
+          "attempt": 738,
+          "marginal_gain": 1.0200263068683697
+        },
+        {
+          "attempt": 928,
+          "marginal_gain": 1.0200263068683697
+        },
+        {
+          "attempt": 1071,
+          "marginal_gain": 1.0200263068683697
+        },
+        {
+          "attempt": 112,
+          "marginal_gain": 0.812052666517179
+        },
+        {
+          "attempt": 231,
+          "marginal_gain": 0.812052666517179
+        },
+        {
+          "attempt": 364,
+          "marginal_gain": 0.812052666517179
+        },
+        {
+          "attempt": 1051,
+          "marginal_gain": 0.812052666517179
+        },
+        {
+          "attempt": 1223,
+          "marginal_gain": 0.812052666517179
+        },
+        {
+          "attempt": 1233,
+          "marginal_gain": 0.812052666517179
+        },
+        {
+          "attempt": 152,
+          "marginal_gain": 0.6746903482643677
+        },
+        {
+          "attempt": 254,
+          "marginal_gain": 0.6746903482643677
+        },
+        {
+          "attempt": 370,
+          "marginal_gain": 0.6746903482643677
+        },
+        {
+          "attempt": 1142,
+          "marginal_gain": 0.6746903482643677
+        },
+        {
+          "attempt": 181,
+          "marginal_gain": 0.5771443309826841
+        },
+        {
+          "attempt": 266,
+          "marginal_gain": 0.5771443309826841
+        },
+        {
+          "attempt": 371,
+          "marginal_gain": 0.5771443309826841
+        },
+        {
+          "attempt": 296,
+          "marginal_gain": 0.5042742213838094
+        },
+        {
+          "attempt": 422,
+          "marginal_gain": 0.5042742213838094
+        },
+        {
+          "attempt": 611,
+          "marginal_gain": 0.5042742213838094
+        },
+        {
+          "attempt": 308,
+          "marginal_gain": 0.4477594230172582
+        },
+        {
+          "attempt": 424,
+          "marginal_gain": 0.4477594230172582
+        },
+        {
+          "attempt": 693,
+          "marginal_gain": 0.4477594230172582
+        },
+        {
+          "attempt": 536,
+          "marginal_gain": 0.42937455447194145
+        },
+        {
+          "attempt": 701,
+          "marginal_gain": 0.42937455447194145
+        },
+        {
+          "attempt": 389,
+          "marginal_gain": 0.40264505515049703
+        },
+        {
+          "attempt": 428,
+          "marginal_gain": 0.40264505515049703
+        },
+        {
+          "attempt": 730,
+          "marginal_gain": 0.40264505515049703
+        },
+        {
+          "attempt": 398,
+          "marginal_gain": 0.36579537553824554
+        },
+        {
+          "attempt": 489,
+          "marginal_gain": 0.36579537553824554
+        },
+        {
+          "attempt": 746,
+          "marginal_gain": 0.36579537553824554
+        },
+        {
+          "attempt": 502,
+          "marginal_gain": 0.3351286732054365
+        },
+        {
+          "attempt": 507,
+          "marginal_gain": 0.3351286732054365
+        },
+        {
+          "attempt": 820,
+          "marginal_gain": 0.3351286732054365
+        },
+        {
+          "attempt": 514,
+          "marginal_gain": 0.3092085274515015
+        },
+        {
+          "attempt": 554,
+          "marginal_gain": 0.3092085274515015
+        },
+        {
+          "attempt": 1024,
+          "marginal_gain": 0.3092085274515015
+        },
+        {
+          "attempt": 559,
+          "marginal_gain": 0.2870116574494366
+        },
+        {
+          "attempt": 584,
+          "marginal_gain": 0.2870116574494366
+        },
+        {
+          "attempt": 1230,
+          "marginal_gain": 0.2870116574494366
+        },
+        {
+          "attempt": 768,
+          "marginal_gain": 0.267789301656983
+        },
+        {
+          "attempt": 871,
+          "marginal_gain": 0.267789301656983
+        },
+        {
+          "attempt": 1260,
+          "marginal_gain": 0.267789301656983
+        },
+        {
+          "attempt": 1128,
+          "marginal_gain": 0.260719512705807
+        },
+        {
+          "attempt": 786,
+          "marginal_gain": 0.2509809179006641
+        },
+        {
+          "attempt": 892,
+          "marginal_gain": 0.2509809179006641
+        },
+        {
+          "attempt": 1290,
+          "marginal_gain": 0.2509809179006641
+        },
+        {
+          "attempt": 805,
+          "marginal_gain": 0.23615852233126913
+        },
+        {
+          "attempt": 918,
+          "marginal_gain": 0.23615852233126913
+        },
+        {
+          "attempt": 841,
+          "marginal_gain": 0.22298968255317275
+        },
+        {
+          "attempt": 1103,
+          "marginal_gain": 0.22298968255317275
+        },
+        {
+          "attempt": 459,
+          "marginal_gain": 0.21468727723597072
+        },
+        {
+          "attempt": 857,
+          "marginal_gain": 0.2112122554910998
+        },
+        {
+          "attempt": 903,
+          "marginal_gain": 0.20061673898115331
+        },
+        {
+          "attempt": 1003,
+          "marginal_gain": 0.19103368750974234
+        },
+        {
+          "attempt": 1161,
+          "marginal_gain": 0.18232457387048415
+        },
+        {
+          "attempt": 467,
+          "marginal_gain": 0.13983051262833066
+        },
+        {
+          "attempt": 698,
+          "marginal_gain": 0.1351070266821921
+        },
+        {
+          "attempt": 632,
+          "marginal_gain": 0.12846537481692863
+        },
+        {
+          "attempt": 539,
+          "marginal_gain": 0.12490088585499887
+        },
+        {
+          "attempt": 583,
+          "marginal_gain": 0.12111863176228271
+        },
+        {
+          "attempt": 762,
+          "marginal_gain": 0.11755872965297783
+        },
+        {
+          "attempt": 1048,
+          "marginal_gain": 0.11475915702080404
+        },
+        {
+          "attempt": 769,
+          "marginal_gain": 0.11420213060571414
+        },
+        {
+          "attempt": 907,
+          "marginal_gain": 0.11103190132144276
+        },
+        {
+          "attempt": 1109,
+          "marginal_gain": 0.10803293833267213
+        },
+        {
+          "attempt": 383,
+          "marginal_gain": 0.10292328803050446
+        },
+        {
+          "attempt": 407,
+          "marginal_gain": 0.10034128539751165
+        },
+        {
+          "attempt": 830,
+          "marginal_gain": 0.09801919502329087
+        },
+        {
+          "attempt": 537,
+          "marginal_gain": 0.09788566638468787
+        },
+        {
+          "attempt": 702,
+          "marginal_gain": 0.09554737291755704
+        },
+        {
+          "attempt": 863,
+          "marginal_gain": 0.09491767644132718
+        },
+        {
+          "attempt": 1037,
+          "marginal_gain": 0.09331819236775421
+        },
+        {
+          "attempt": 877,
+          "marginal_gain": 0.09200642889558036
+        },
+        {
+          "attempt": 1220,
+          "marginal_gain": 0.0911906611596111
+        },
+        {
+          "attempt": 1151,
+          "marginal_gain": 0.08939315272888007
+        },
+        {
+          "attempt": 1259,
+          "marginal_gain": 0.08926846318254905
+        },
+        {
+          "attempt": 1297,
+          "marginal_gain": 0.08915798127158354
+        },
+        {
+          "attempt": 397,
+          "marginal_gain": 0.07889379549311498
+        },
+        {
+          "attempt": 516,
+          "marginal_gain": 0.07687210460249197
+        },
+        {
+          "attempt": 1031,
+          "marginal_gain": 0.07210087924557512
+        },
+        {
+          "attempt": 631,
+          "marginal_gain": 0.06541046074789096
+        },
+        {
+          "attempt": 751,
+          "marginal_gain": 0.06401466374971639
+        },
+        {
+          "attempt": 767,
+          "marginal_gain": 0.06267719422538959
+        },
+        {
+          "attempt": 647,
+          "marginal_gain": 0.061763748476388214
+        },
+        {
+          "attempt": 840,
+          "marginal_gain": 0.061394470799458
+        },
+        {
+          "attempt": 602,
+          "marginal_gain": 0.05832911756661015
+        },
+        {
+          "attempt": 387,
+          "marginal_gain": 0.05663135543396591
+        },
+        {
+          "attempt": 981,
+          "marginal_gain": 0.05507185715134073
+        },
+        {
+          "attempt": 1076,
+          "marginal_gain": 0.05359595208927266
+        },
+        {
+          "attempt": 493,
+          "marginal_gain": 0.05243827135309384
+        },
+        {
+          "attempt": 600,
+          "marginal_gain": 0.05153740467360535
+        },
+        {
+          "attempt": 1149,
+          "marginal_gain": 0.050666968934499436
+        },
+        {
+          "attempt": 812,
+          "marginal_gain": 0.046659096183877105
+        },
+        {
+          "attempt": 1013,
+          "marginal_gain": 0.04559533057980555
+        },
+        {
+          "attempt": 1134,
+          "marginal_gain": 0.04457899063579177
+        },
+        {
+          "attempt": 405,
+          "marginal_gain": 0.04220813019353352
+        },
+        {
+          "attempt": 633,
+          "marginal_gain": 0.04162251778440875
+        },
+        {
+          "attempt": 671,
+          "marginal_gain": 0.04105293329079043
+        },
+        {
+          "attempt": 832,
+          "marginal_gain": 0.04049872757209701
+        },
+        {
+          "attempt": 993,
+          "marginal_gain": 0.039959286075455444
+        },
+        {
+          "attempt": 520,
+          "marginal_gain": 0.037174299193410774
+        },
+        {
+          "attempt": 421,
+          "marginal_gain": 0.03695384394710542
+        },
+        {
+          "attempt": 556,
+          "marginal_gain": 0.03649592480558761
+        },
+        {
+          "attempt": 570,
+          "marginal_gain": 0.03628341931248896
+        },
+        {
+          "attempt": 713,
+          "marginal_gain": 0.03584186595918831
+        },
+        {
+          "attempt": 908,
+          "marginal_gain": 0.035210838295147255
+        },
+        {
+          "attempt": 935,
+          "marginal_gain": 0.034601646345547785
+        },
+        {
+          "attempt": 490,
+          "marginal_gain": 0.03103732170419012
+        },
+        {
+          "attempt": 503,
+          "marginal_gain": 0.030563015262403504
+        },
+        {
+          "attempt": 1215,
+          "marginal_gain": 0.030102987413064948
+        },
+        {
+          "attempt": 924,
+          "marginal_gain": 0.026432839883130596
+        },
+        {
+          "attempt": 938,
+          "marginal_gain": 0.02608804437976977
+        },
+        {
+          "attempt": 997,
+          "marginal_gain": 0.025752128344661254
+        },
+        {
+          "attempt": 410,
+          "marginal_gain": 0.02535004874784925
+        },
+        {
+          "attempt": 854,
+          "marginal_gain": 0.025032753788682846
+        },
+        {
+          "attempt": 937,
+          "marginal_gain": 0.0247233036126999
+        },
+        {
+          "attempt": 390,
+          "marginal_gain": 0.023041605447043794
+        },
+        {
+          "attempt": 483,
+          "marginal_gain": 0.022779168273489636
+        },
+        {
+          "attempt": 498,
+          "marginal_gain": 0.02252264200552753
+        },
+        {
+          "attempt": 879,
+          "marginal_gain": 0.022271829166876117
+        },
+        {
+          "attempt": 1133,
+          "marginal_gain": 0.020797626570396282
+        },
+        {
+          "attempt": 1189,
+          "marginal_gain": 0.0205835798577421
+        },
+        {
+          "attempt": 607,
+          "marginal_gain": 0.018968604995520492
+        },
+        {
+          "attempt": 726,
+          "marginal_gain": 0.01879038993003021
+        },
+        {
+          "attempt": 811,
+          "marginal_gain": 0.018615492474332283
+        },
+        {
+          "attempt": 825,
+          "marginal_gain": 0.01844382084233755
+        },
+        {
+          "attempt": 961,
+          "marginal_gain": 0.0182752866028866
+        },
+        {
+          "attempt": 1029,
+          "marginal_gain": 0.0181098045278516
+        },
+        {
+          "attempt": 551,
+          "marginal_gain": 0.018015082141881838
+        },
+        {
+          "attempt": 1058,
+          "marginal_gain": 0.017947292448417015
+        },
+        {
+          "attempt": 983,
+          "marginal_gain": 0.017854258101074612
+        },
+        {
+          "attempt": 1043,
+          "marginal_gain": 0.017696280085173537
+        },
+        {
+          "attempt": 1248,
+          "marginal_gain": 0.01610236509553106
+        },
+        {
+          "attempt": 391,
+          "marginal_gain": 0.01602684149153334
+        },
+        {
+          "attempt": 890,
+          "marginal_gain": 0.01577402831403236
+        },
+        {
+          "attempt": 655,
+          "marginal_gain": 0.014840794776729184
+        },
+        {
+          "attempt": 755,
+          "marginal_gain": 0.01442963166369341
+        },
+        {
+          "attempt": 774,
+          "marginal_gain": 0.014326263263392501
+        },
+        {
+          "attempt": 897,
+          "marginal_gain": 0.01370267320730841
+        },
+        {
+          "attempt": 1077,
+          "marginal_gain": 0.013517445213897824
+        },
+        {
+          "attempt": 438,
+          "marginal_gain": 0.012066202140459814
+        },
+        {
+          "attempt": 1089,
+          "marginal_gain": 0.01203312727011499
+        },
+        {
+          "attempt": 439,
+          "marginal_gain": 0.011922343015064563
+        },
+        {
+          "attempt": 788,
+          "marginal_gain": 0.011781873829638856
+        },
+        {
+          "attempt": 798,
+          "marginal_gain": 0.01164467615581262
+        },
+        {
+          "attempt": 652,
+          "marginal_gain": 0.011045104538159283
+        },
+        {
+          "attempt": 705,
+          "marginal_gain": 0.010924441724023048
+        },
+        {
+          "attempt": 453,
+          "marginal_gain": 0.01036054222069275
+        },
+        {
+          "attempt": 1282,
+          "marginal_gain": 0.010254301159997307
+        },
+        {
+          "attempt": 872,
+          "marginal_gain": 0.009414753372926276
+        },
+        {
+          "attempt": 1176,
+          "marginal_gain": 0.00932694187290515
+        },
+        {
+          "attempt": 911,
+          "marginal_gain": 0.008392224988148896
+        },
+        {
+          "attempt": 985,
+          "marginal_gain": 0.008322381285456074
+        },
+        {
+          "attempt": 1283,
+          "marginal_gain": 0.008301014421378337
+        },
+        {
+          "attempt": 1086,
+          "marginal_gain": 0.008253690532633315
+        },
+        {
+          "attempt": 403,
+          "marginal_gain": 0.007818511407612038
+        },
+        {
+          "attempt": 909,
+          "marginal_gain": 0.007757856213721213
+        },
+        {
+          "attempt": 1285,
+          "marginal_gain": 0.007698134892891021
+        },
+        {
+          "attempt": 342,
+          "marginal_gain": 0.006693550295730815
+        },
+        {
+          "attempt": 416,
+          "marginal_gain": 0.006649044417440674
+        },
+        {
+          "attempt": 432,
+          "marginal_gain": 0.00662085992526205
+        },
+        {
+          "attempt": 557,
+          "marginal_gain": 0.00660512647737859
+        },
+        {
+          "attempt": 1295,
+          "marginal_gain": 0.006577312303781979
+        },
+        {
+          "attempt": 927,
+          "marginal_gain": 0.006561784901645755
+        },
+        {
+          "attempt": 999,
+          "marginal_gain": 0.006519008418149084
+        },
+        {
+          "attempt": 974,
+          "marginal_gain": 0.005765908064883907
+        },
+        {
+          "attempt": 575,
+          "marginal_gain": 0.0054787805432501445
+        },
+        {
+          "attempt": 1110,
+          "marginal_gain": 0.005448926993785762
+        },
+        {
+          "attempt": 1057,
+          "marginal_gain": 0.005129759670377482
+        },
+        {
+          "attempt": 345,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 351,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 367,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 372,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 374,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 377,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 381,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 386,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 396,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 413,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 418,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 442,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 444,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 445,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 465,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 466,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 471,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 474,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 476,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 497,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 501,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 511,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 521,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 528,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 530,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 531,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 533,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 546,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 548,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 553,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 563,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 568,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 590,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 599,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 601,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 605,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 620,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 621,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 622,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 623,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 626,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 629,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 637,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 638,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 650,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 653,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 664,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 689,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 691,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 695,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 711,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 715,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 739,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 750,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 773,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 782,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 787,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 791,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 792,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 803,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 804,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 808,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 816,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 818,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 823,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 826,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 831,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 850,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 852,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 864,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 867,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 868,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 878,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 904,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 915,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 919,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 920,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 925,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 944,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 959,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 962,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 964,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 973,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 980,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 987,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 996,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1000,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1006,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1016,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1034,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1040,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1050,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1073,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1079,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1082,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1090,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1091,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1100,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1101,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1102,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1105,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1112,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1119,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1163,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1172,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1178,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1179,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1190,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1193,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1201,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1209,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1224,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1234,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1245,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1250,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1262,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1271,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1281,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1284,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1294,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1299,
+          "marginal_gain": 0.0
+        }
+      ]
+    },
+    {
+      "domain": "rounD",
+      "run": 1,
+      "method": "adaptive_default",
+      "pool_size": 297,
+      "utility": 57.371321856241856,
+      "all_separated_upper_bound": 65.24918660443235,
+      "full_pool_ratio_lower_bound": 0.8792649355776743,
+      "ranking": [
+        {
+          "attempt": 16,
+          "marginal_gain": 2.106356136556178
+        },
+        {
+          "attempt": 88,
+          "marginal_gain": 2.106356136556178
+        },
+        {
+          "attempt": 114,
+          "marginal_gain": 2.106356136556178
+        },
+        {
+          "attempt": 147,
+          "marginal_gain": 2.106356136556178
+        },
+        {
+          "attempt": 208,
+          "marginal_gain": 2.106356136556178
+        },
+        {
+          "attempt": 386,
+          "marginal_gain": 2.106356136556178
+        },
+        {
+          "attempt": 452,
+          "marginal_gain": 2.106356136556178
+        },
+        {
+          "attempt": 564,
+          "marginal_gain": 2.106356136556178
+        },
+        {
+          "attempt": 572,
+          "marginal_gain": 2.106356136556178
+        },
+        {
+          "attempt": 55,
+          "marginal_gain": 1.3726106082115974
+        },
+        {
+          "attempt": 140,
+          "marginal_gain": 1.3726106082115974
+        },
+        {
+          "attempt": 223,
+          "marginal_gain": 1.3726106082115974
+        },
+        {
+          "attempt": 442,
+          "marginal_gain": 1.3726106082115974
+        },
+        {
+          "attempt": 1000,
+          "marginal_gain": 1.3726106082115974
+        },
+        {
+          "attempt": 84,
+          "marginal_gain": 1.0200263068683697
+        },
+        {
+          "attempt": 164,
+          "marginal_gain": 1.0200263068683697
+        },
+        {
+          "attempt": 396,
+          "marginal_gain": 1.0200263068683697
+        },
+        {
+          "attempt": 521,
+          "marginal_gain": 1.0200263068683697
+        },
+        {
+          "attempt": 1122,
+          "marginal_gain": 1.0200263068683697
+        },
+        {
+          "attempt": 104,
+          "marginal_gain": 0.812052666517179
+        },
+        {
+          "attempt": 165,
+          "marginal_gain": 0.812052666517179
+        },
+        {
+          "attempt": 560,
+          "marginal_gain": 0.812052666517179
+        },
+        {
+          "attempt": 820,
+          "marginal_gain": 0.812052666517179
+        },
+        {
+          "attempt": 1314,
+          "marginal_gain": 0.812052666517179
+        },
+        {
+          "attempt": 146,
+          "marginal_gain": 0.6746903482643677
+        },
+        {
+          "attempt": 191,
+          "marginal_gain": 0.6746903482643677
+        },
+        {
+          "attempt": 879,
+          "marginal_gain": 0.6746903482643677
+        },
+        {
+          "attempt": 1190,
+          "marginal_gain": 0.6746903482643677
+        },
+        {
+          "attempt": 778,
+          "marginal_gain": 0.6440618317079122
+        },
+        {
+          "attempt": 231,
+          "marginal_gain": 0.5771443309826841
+        },
+        {
+          "attempt": 253,
+          "marginal_gain": 0.5771443309826841
+        },
+        {
+          "attempt": 1170,
+          "marginal_gain": 0.5771443309826841
+        },
+        {
+          "attempt": 1318,
+          "marginal_gain": 0.5771443309826841
+        },
+        {
+          "attempt": 266,
+          "marginal_gain": 0.5042742213838094
+        },
+        {
+          "attempt": 340,
+          "marginal_gain": 0.5042742213838094
+        },
+        {
+          "attempt": 1282,
+          "marginal_gain": 0.5042742213838094
+        },
+        {
+          "attempt": 1325,
+          "marginal_gain": 0.5042742213838094
+        },
+        {
+          "attempt": 289,
+          "marginal_gain": 0.4477594230172582
+        },
+        {
+          "attempt": 362,
+          "marginal_gain": 0.4477594230172582
+        },
+        {
+          "attempt": 1313,
+          "marginal_gain": 0.4477594230172582
+        },
+        {
+          "attempt": 585,
+          "marginal_gain": 0.42937455447194145
+        },
+        {
+          "attempt": 290,
+          "marginal_gain": 0.40264505515049703
+        },
+        {
+          "attempt": 417,
+          "marginal_gain": 0.40264505515049703
+        },
+        {
+          "attempt": 329,
+          "marginal_gain": 0.36579537553824554
+        },
+        {
+          "attempt": 431,
+          "marginal_gain": 0.36579537553824554
+        },
+        {
+          "attempt": 361,
+          "marginal_gain": 0.3351286732054365
+        },
+        {
+          "attempt": 437,
+          "marginal_gain": 0.3351286732054365
+        },
+        {
+          "attempt": 495,
+          "marginal_gain": 0.3092085274515015
+        },
+        {
+          "attempt": 504,
+          "marginal_gain": 0.3092085274515015
+        },
+        {
+          "attempt": 512,
+          "marginal_gain": 0.2870116574494366
+        },
+        {
+          "attempt": 540,
+          "marginal_gain": 0.2870116574494366
+        },
+        {
+          "attempt": 611,
+          "marginal_gain": 0.267789301656983
+        },
+        {
+          "attempt": 616,
+          "marginal_gain": 0.267789301656983
+        },
+        {
+          "attempt": 953,
+          "marginal_gain": 0.25693074963385726
+        },
+        {
+          "attempt": 662,
+          "marginal_gain": 0.2509809179006641
+        },
+        {
+          "attempt": 692,
+          "marginal_gain": 0.2509809179006641
+        },
+        {
+          "attempt": 1203,
+          "marginal_gain": 0.24042239385005282
+        },
+        {
+          "attempt": 693,
+          "marginal_gain": 0.23615852233126913
+        },
+        {
+          "attempt": 695,
+          "marginal_gain": 0.23615852233126913
+        },
+        {
+          "attempt": 718,
+          "marginal_gain": 0.22298968255317275
+        },
+        {
+          "attempt": 759,
+          "marginal_gain": 0.22298968255317275
+        },
+        {
+          "attempt": 755,
+          "marginal_gain": 0.2112122554910998
+        },
+        {
+          "attempt": 961,
+          "marginal_gain": 0.2112122554910998
+        },
+        {
+          "attempt": 422,
+          "marginal_gain": 0.20416823550284097
+        },
+        {
+          "attempt": 631,
+          "marginal_gain": 0.20097405011826935
+        },
+        {
+          "attempt": 1011,
+          "marginal_gain": 0.20061673898115331
+        },
+        {
+          "attempt": 1177,
+          "marginal_gain": 0.20061673898115331
+        },
+        {
+          "attempt": 1027,
+          "marginal_gain": 0.19103368750974234
+        },
+        {
+          "attempt": 1204,
+          "marginal_gain": 0.19103368750974234
+        },
+        {
+          "attempt": 895,
+          "marginal_gain": 0.18835169275664898
+        },
+        {
+          "attempt": 1067,
+          "marginal_gain": 0.18232457387048415
+        },
+        {
+          "attempt": 1224,
+          "marginal_gain": 0.18232457387048415
+        },
+        {
+          "attempt": 1090,
+          "marginal_gain": 0.1743750437690189
+        },
+        {
+          "attempt": 1287,
+          "marginal_gain": 0.1743750437690189
+        },
+        {
+          "attempt": 1217,
+          "marginal_gain": 0.16708986279739266
+        },
+        {
+          "attempt": 1352,
+          "marginal_gain": 0.1603890802271637
+        },
+        {
+          "attempt": 720,
+          "marginal_gain": 0.12846537481692863
+        },
+        {
+          "attempt": 958,
+          "marginal_gain": 0.12681061977556488
+        },
+        {
+          "attempt": 647,
+          "marginal_gain": 0.09858652067180605
+        },
+        {
+          "attempt": 648,
+          "marginal_gain": 0.09621502731985111
+        },
+        {
+          "attempt": 1285,
+          "marginal_gain": 0.09479836288318982
+        },
+        {
+          "attempt": 699,
+          "marginal_gain": 0.09395495135941122
+        },
+        {
+          "attempt": 701,
+          "marginal_gain": 0.09179862075926491
+        },
+        {
+          "attempt": 436,
+          "marginal_gain": 0.09092421694485163
+        },
+        {
+          "attempt": 830,
+          "marginal_gain": 0.08973905209145727
+        },
+        {
+          "attempt": 473,
+          "marginal_gain": 0.08939315272888007
+        },
+        {
+          "attempt": 565,
+          "marginal_gain": 0.08890326688101871
+        },
+        {
+          "attempt": 725,
+          "marginal_gain": 0.08697020519672051
+        },
+        {
+          "attempt": 977,
+          "marginal_gain": 0.08511942047236087
+        },
+        {
+          "attempt": 1058,
+          "marginal_gain": 0.08334576904787074
+        },
+        {
+          "attempt": 1214,
+          "marginal_gain": 0.08164452727636605
+        },
+        {
+          "attempt": 1311,
+          "marginal_gain": 0.08111133065022211
+        },
+        {
+          "attempt": 891,
+          "marginal_gain": 0.07863727625255068
+        },
+        {
+          "attempt": 660,
+          "marginal_gain": 0.06753719227822695
+        },
+        {
+          "attempt": 607,
+          "marginal_gain": 0.06658846931467144
+        },
+        {
+          "attempt": 938,
+          "marginal_gain": 0.06582740622508543
+        },
+        {
+          "attempt": 1092,
+          "marginal_gain": 0.06441394965562743
+        },
+        {
+          "attempt": 1347,
+          "marginal_gain": 0.0630599192431545
+        },
+        {
+          "attempt": 465,
+          "marginal_gain": 0.060008512132060494
+        },
+        {
+          "attempt": 1312,
+          "marginal_gain": 0.05893530196052672
+        },
+        {
+          "attempt": 978,
+          "marginal_gain": 0.05883167327018632
+        },
+        {
+          "attempt": 984,
+          "marginal_gain": 0.05770010643430071
+        },
+        {
+          "attempt": 1205,
+          "marginal_gain": 0.056611248481320806
+        },
+        {
+          "attempt": 1268,
+          "marginal_gain": 0.05556272617789673
+        },
+        {
+          "attempt": 1343,
+          "marginal_gain": 0.054552338931193475
+        },
+        {
+          "attempt": 745,
+          "marginal_gain": 0.05450374432419481
+        },
+        {
+          "attempt": 606,
+          "marginal_gain": 0.05234594404950713
+        },
+        {
+          "attempt": 976,
+          "marginal_gain": 0.05166807341109653
+        },
+        {
+          "attempt": 1267,
+          "marginal_gain": 0.05141837633523315
+        },
+        {
+          "attempt": 985,
+          "marginal_gain": 0.05100757934628486
+        },
+        {
+          "attempt": 739,
+          "marginal_gain": 0.04573471210284952
+        },
+        {
+          "attempt": 477,
+          "marginal_gain": 0.04395123744675978
+        },
+        {
+          "attempt": 893,
+          "marginal_gain": 0.04331661991083853
+        },
+        {
+          "attempt": 905,
+          "marginal_gain": 0.04270006847306537
+        },
+        {
+          "attempt": 1071,
+          "marginal_gain": 0.0421008224973135
+        },
+        {
+          "attempt": 955,
+          "marginal_gain": 0.0391203729595862
+        },
+        {
+          "attempt": 678,
+          "marginal_gain": 0.0389014418351969
+        },
+        {
+          "attempt": 803,
+          "marginal_gain": 0.038159195027973346
+        },
+        {
+          "attempt": 965,
+          "marginal_gain": 0.037868102818820165
+        },
+        {
+          "attempt": 855,
+          "marginal_gain": 0.037444743132605346
+        },
+        {
+          "attempt": 1087,
+          "marginal_gain": 0.03675655354696988
+        },
+        {
+          "attempt": 597,
+          "marginal_gain": 0.0363681064393279
+        },
+        {
+          "attempt": 1310,
+          "marginal_gain": 0.03609320431457041
+        },
+        {
+          "attempt": 641,
+          "marginal_gain": 0.03593250214765367
+        },
+        {
+          "attempt": 1063,
+          "marginal_gain": 0.03550720949631416
+        },
+        {
+          "attempt": 1357,
+          "marginal_gain": 0.035091866617926515
+        },
+        {
+          "attempt": 1289,
+          "marginal_gain": 0.03357012753486055
+        },
+        {
+          "attempt": 592,
+          "marginal_gain": 0.032514965032890523
+        },
+        {
+          "attempt": 1266,
+          "marginal_gain": 0.03199479887606866
+        },
+        {
+          "attempt": 1094,
+          "marginal_gain": 0.03171765143789233
+        },
+        {
+          "attempt": 1139,
+          "marginal_gain": 0.03034040002316697
+        },
+        {
+          "attempt": 1044,
+          "marginal_gain": 0.03014634507794879
+        },
+        {
+          "attempt": 1248,
+          "marginal_gain": 0.030036031157784124
+        },
+        {
+          "attempt": 1363,
+          "marginal_gain": 0.029737720261590286
+        },
+        {
+          "attempt": 1137,
+          "marginal_gain": 0.02756476443062848
+        },
+        {
+          "attempt": 582,
+          "marginal_gain": 0.026183789241957054
+        },
+        {
+          "attempt": 680,
+          "marginal_gain": 0.025957184072344573
+        },
+        {
+          "attempt": 781,
+          "marginal_gain": 0.024500271387013755
+        },
+        {
+          "attempt": 1286,
+          "marginal_gain": 0.024339164726719275
+        },
+        {
+          "attempt": 1134,
+          "marginal_gain": 0.024203768278295616
+        },
+        {
+          "attempt": 1305,
+          "marginal_gain": 0.023914356022538615
+        },
+        {
+          "attempt": 1333,
+          "marginal_gain": 0.023631783256505848
+        },
+        {
+          "attempt": 484,
+          "marginal_gain": 0.0218593850996714
+        },
+        {
+          "attempt": 534,
+          "marginal_gain": 0.021623049489525977
+        },
+        {
+          "attempt": 832,
+          "marginal_gain": 0.021391769614275472
+        },
+        {
+          "attempt": 1226,
+          "marginal_gain": 0.02116538495946537
+        },
+        {
+          "attempt": 618,
+          "marginal_gain": 0.0204604942265909
+        },
+        {
+          "attempt": 712,
+          "marginal_gain": 0.020321723560935395
+        },
+        {
+          "attempt": 377,
+          "marginal_gain": 0.019900266645272235
+        },
+        {
+          "attempt": 899,
+          "marginal_gain": 0.017074894265693863
+        },
+        {
+          "attempt": 835,
+          "marginal_gain": 0.016521884297617917
+        },
+        {
+          "attempt": 599,
+          "marginal_gain": 0.01642001262214273
+        },
+        {
+          "attempt": 427,
+          "marginal_gain": 0.01596247463427978
+        },
+        {
+          "attempt": 449,
+          "marginal_gain": 0.015836082436560917
+        },
+        {
+          "attempt": 498,
+          "marginal_gain": 0.015711676092782907
+        },
+        {
+          "attempt": 751,
+          "marginal_gain": 0.015589209165390538
+        },
+        {
+          "attempt": 1345,
+          "marginal_gain": 0.01546863665350914
+        },
+        {
+          "attempt": 509,
+          "marginal_gain": 0.014713262117364487
+        },
+        {
+          "attempt": 1014,
+          "marginal_gain": 0.014605804980876467
+        },
+        {
+          "attempt": 1151,
+          "marginal_gain": 0.014499906181307661
+        },
+        {
+          "attempt": 1025,
+          "marginal_gain": 0.014094529582421609
+        },
+        {
+          "attempt": 1029,
+          "marginal_gain": 0.012550584149252128
+        },
+        {
+          "attempt": 1081,
+          "marginal_gain": 0.012472316465343332
+        },
+        {
+          "attempt": 1293,
+          "marginal_gain": 0.012269474163779243
+        },
+        {
+          "attempt": 583,
+          "marginal_gain": 0.012178006227620053
+        },
+        {
+          "attempt": 1165,
+          "marginal_gain": 0.012104298194532096
+        },
+        {
+          "attempt": 714,
+          "marginal_gain": 0.011109355791592659
+        },
+        {
+          "attempt": 398,
+          "marginal_gain": 0.010484849705606977
+        },
+        {
+          "attempt": 850,
+          "marginal_gain": 0.010430170197567706
+        },
+        {
+          "attempt": 750,
+          "marginal_gain": 0.010369334133516744
+        },
+        {
+          "attempt": 640,
+          "marginal_gain": 0.009819444673536463
+        },
+        {
+          "attempt": 1304,
+          "marginal_gain": 0.009101980353358533
+        },
+        {
+          "attempt": 795,
+          "marginal_gain": 0.00899126504687787
+        },
+        {
+          "attempt": 1344,
+          "marginal_gain": 0.008951024462714348
+        },
+        {
+          "attempt": 732,
+          "marginal_gain": 0.008881028049840088
+        },
+        {
+          "attempt": 1031,
+          "marginal_gain": 0.008451666488671492
+        },
+        {
+          "attempt": 979,
+          "marginal_gain": 0.008100683784542973
+        },
+        {
+          "attempt": 1049,
+          "marginal_gain": 0.00786224755251835
+        },
+        {
+          "attempt": 998,
+          "marginal_gain": 0.00744200523085571
+        },
+        {
+          "attempt": 1080,
+          "marginal_gain": 0.007006925754342416
+        },
+        {
+          "attempt": 1284,
+          "marginal_gain": 0.006317456819885522
+        },
+        {
+          "attempt": 394,
+          "marginal_gain": 0.006014763362267382
+        },
+        {
+          "attempt": 913,
+          "marginal_gain": 0.005978802174232824
+        },
+        {
+          "attempt": 634,
+          "marginal_gain": 0.005027265940204804
+        },
+        {
+          "attempt": 765,
+          "marginal_gain": 0.005023612184693628
+        },
+        {
+          "attempt": 877,
+          "marginal_gain": 0.005002118905504703
+        },
+        {
+          "attempt": 1073,
+          "marginal_gain": 0.004977222196604499
+        },
+        {
+          "attempt": 1038,
+          "marginal_gain": 0.004410288798219686
+        },
+        {
+          "attempt": 476,
+          "marginal_gain": 0.004291532381060478
+        },
+        {
+          "attempt": 1023,
+          "marginal_gain": 0.004273193803457178
+        },
+        {
+          "attempt": 675,
+          "marginal_gain": 0.003928723390940666
+        },
+        {
+          "attempt": 1245,
+          "marginal_gain": 0.003913348905859445
+        },
+        {
+          "attempt": 600,
+          "marginal_gain": 0.0037541266486341676
+        },
+        {
+          "attempt": 685,
+          "marginal_gain": 0.0037400858761497567
+        },
+        {
+          "attempt": 748,
+          "marginal_gain": 0.0035269101187521417
+        },
+        {
+          "attempt": 865,
+          "marginal_gain": 0.003333808838232971
+        },
+        {
+          "attempt": 1237,
+          "marginal_gain": 0.00320899101586034
+        },
+        {
+          "attempt": 997,
+          "marginal_gain": 0.003006252160233198
+        },
+        {
+          "attempt": 1211,
+          "marginal_gain": 0.0027366240344090767
+        },
+        {
+          "attempt": 369,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 380,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 388,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 392,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 393,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 407,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 418,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 423,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 441,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 443,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 446,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 447,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 455,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 467,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 472,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 491,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 501,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 511,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 524,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 529,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 536,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 543,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 554,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 567,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 569,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 576,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 590,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 595,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 617,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 619,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 644,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 654,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 657,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 658,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 659,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 669,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 686,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 690,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 707,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 717,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 728,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 737,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 753,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 761,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 768,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 785,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 790,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 793,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 811,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 825,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 856,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 868,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 885,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 886,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 888,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 890,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 920,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 928,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 943,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 950,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 959,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 960,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 964,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 968,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 980,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 981,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1003,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1005,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1009,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1015,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1016,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1039,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1047,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1048,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1050,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1062,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1091,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1106,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1135,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1141,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1143,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1156,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1193,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1206,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1207,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1229,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1243,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1260,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1271,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1279,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1308,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1320,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1324,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1346,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1356,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1359,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1364,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1370,
+          "marginal_gain": 0.0
+        }
+      ]
+    },
+    {
+      "domain": "rounD",
+      "run": 2,
+      "method": "adaptive_default",
+      "pool_size": 315,
+      "utility": 68.51984423135367,
+      "all_separated_upper_bound": 78.78327267980663,
+      "full_pool_ratio_lower_bound": 0.8697257920451478,
+      "ranking": [
+        {
+          "attempt": 5,
+          "marginal_gain": 2.106356136556178
+        },
+        {
+          "attempt": 18,
+          "marginal_gain": 2.106356136556178
+        },
+        {
+          "attempt": 22,
+          "marginal_gain": 2.106356136556178
+        },
+        {
+          "attempt": 101,
+          "marginal_gain": 2.106356136556178
+        },
+        {
+          "attempt": 346,
+          "marginal_gain": 2.106356136556178
+        },
+        {
+          "attempt": 446,
+          "marginal_gain": 2.106356136556178
+        },
+        {
+          "attempt": 519,
+          "marginal_gain": 2.106356136556178
+        },
+        {
+          "attempt": 569,
+          "marginal_gain": 2.106356136556178
+        },
+        {
+          "attempt": 684,
+          "marginal_gain": 2.106356136556178
+        },
+        {
+          "attempt": 1247,
+          "marginal_gain": 2.106356136556178
+        },
+        {
+          "attempt": 26,
+          "marginal_gain": 1.3726106082115974
+        },
+        {
+          "attempt": 49,
+          "marginal_gain": 1.3726106082115974
+        },
+        {
+          "attempt": 161,
+          "marginal_gain": 1.3726106082115974
+        },
+        {
+          "attempt": 328,
+          "marginal_gain": 1.3726106082115974
+        },
+        {
+          "attempt": 672,
+          "marginal_gain": 1.3726106082115974
+        },
+        {
+          "attempt": 687,
+          "marginal_gain": 1.3726106082115974
+        },
+        {
+          "attempt": 709,
+          "marginal_gain": 1.3726106082115974
+        },
+        {
+          "attempt": 984,
+          "marginal_gain": 1.3726106082115974
+        },
+        {
+          "attempt": 1189,
+          "marginal_gain": 1.3726106082115974
+        },
+        {
+          "attempt": 121,
+          "marginal_gain": 1.0200263068683697
+        },
+        {
+          "attempt": 212,
+          "marginal_gain": 1.0200263068683697
+        },
+        {
+          "attempt": 275,
+          "marginal_gain": 1.0200263068683697
+        },
+        {
+          "attempt": 834,
+          "marginal_gain": 1.0200263068683697
+        },
+        {
+          "attempt": 879,
+          "marginal_gain": 1.0200263068683697
+        },
+        {
+          "attempt": 1090,
+          "marginal_gain": 1.0200263068683697
+        },
+        {
+          "attempt": 167,
+          "marginal_gain": 0.812052666517179
+        },
+        {
+          "attempt": 283,
+          "marginal_gain": 0.812052666517179
+        },
+        {
+          "attempt": 355,
+          "marginal_gain": 0.812052666517179
+        },
+        {
+          "attempt": 835,
+          "marginal_gain": 0.812052666517179
+        },
+        {
+          "attempt": 1212,
+          "marginal_gain": 0.812052666517179
+        },
+        {
+          "attempt": 276,
+          "marginal_gain": 0.6746903482643677
+        },
+        {
+          "attempt": 379,
+          "marginal_gain": 0.6746903482643677
+        },
+        {
+          "attempt": 414,
+          "marginal_gain": 0.6746903482643677
+        },
+        {
+          "attempt": 983,
+          "marginal_gain": 0.6746903482643677
+        },
+        {
+          "attempt": 291,
+          "marginal_gain": 0.5771443309826841
+        },
+        {
+          "attempt": 397,
+          "marginal_gain": 0.5771443309826841
+        },
+        {
+          "attempt": 418,
+          "marginal_gain": 0.5771443309826841
+        },
+        {
+          "attempt": 1033,
+          "marginal_gain": 0.5771443309826841
+        },
+        {
+          "attempt": 322,
+          "marginal_gain": 0.5042742213838094
+        },
+        {
+          "attempt": 438,
+          "marginal_gain": 0.5042742213838094
+        },
+        {
+          "attempt": 448,
+          "marginal_gain": 0.5042742213838094
+        },
+        {
+          "attempt": 1055,
+          "marginal_gain": 0.5042742213838094
+        },
+        {
+          "attempt": 433,
+          "marginal_gain": 0.4477594230172582
+        },
+        {
+          "attempt": 456,
+          "marginal_gain": 0.4477594230172582
+        },
+        {
+          "attempt": 526,
+          "marginal_gain": 0.4477594230172582
+        },
+        {
+          "attempt": 1248,
+          "marginal_gain": 0.4477594230172582
+        },
+        {
+          "attempt": 434,
+          "marginal_gain": 0.40264505515049703
+        },
+        {
+          "attempt": 551,
+          "marginal_gain": 0.40264505515049703
+        },
+        {
+          "attempt": 571,
+          "marginal_gain": 0.40264505515049703
+        },
+        {
+          "attempt": 1331,
+          "marginal_gain": 0.40264505515049703
+        },
+        {
+          "attempt": 436,
+          "marginal_gain": 0.36579537553824554
+        },
+        {
+          "attempt": 562,
+          "marginal_gain": 0.36579537553824554
+        },
+        {
+          "attempt": 610,
+          "marginal_gain": 0.36579537553824554
+        },
+        {
+          "attempt": 444,
+          "marginal_gain": 0.3351286732054365
+        },
+        {
+          "attempt": 665,
+          "marginal_gain": 0.3351286732054365
+        },
+        {
+          "attempt": 703,
+          "marginal_gain": 0.3351286732054365
+        },
+        {
+          "attempt": 809,
+          "marginal_gain": 0.31386069001421396
+        },
+        {
+          "attempt": 585,
+          "marginal_gain": 0.3092085274515015
+        },
+        {
+          "attempt": 725,
+          "marginal_gain": 0.3092085274515015
+        },
+        {
+          "attempt": 1002,
+          "marginal_gain": 0.3092085274515015
+        },
+        {
+          "attempt": 658,
+          "marginal_gain": 0.2870116574494366
+        },
+        {
+          "attempt": 736,
+          "marginal_gain": 0.2870116574494366
+        },
+        {
+          "attempt": 1113,
+          "marginal_gain": 0.2870116574494366
+        },
+        {
+          "attempt": 705,
+          "marginal_gain": 0.267789301656983
+        },
+        {
+          "attempt": 771,
+          "marginal_gain": 0.267789301656983
+        },
+        {
+          "attempt": 1156,
+          "marginal_gain": 0.267789301656983
+        },
+        {
+          "attempt": 738,
+          "marginal_gain": 0.2509809179006641
+        },
+        {
+          "attempt": 800,
+          "marginal_gain": 0.2509809179006641
+        },
+        {
+          "attempt": 1256,
+          "marginal_gain": 0.2509809179006641
+        },
+        {
+          "attempt": 1427,
+          "marginal_gain": 0.24738598931434816
+        },
+        {
+          "attempt": 855,
+          "marginal_gain": 0.23615852233126913
+        },
+        {
+          "attempt": 939,
+          "marginal_gain": 0.23615852233126913
+        },
+        {
+          "attempt": 1426,
+          "marginal_gain": 0.23615852233126913
+        },
+        {
+          "attempt": 907,
+          "marginal_gain": 0.22298968255317275
+        },
+        {
+          "attempt": 1056,
+          "marginal_gain": 0.22298968255317275
+        },
+        {
+          "attempt": 991,
+          "marginal_gain": 0.2112122554910998
+        },
+        {
+          "attempt": 1187,
+          "marginal_gain": 0.2112122554910998
+        },
+        {
+          "attempt": 996,
+          "marginal_gain": 0.20061673898115331
+        },
+        {
+          "attempt": 1209,
+          "marginal_gain": 0.20061673898115331
+        },
+        {
+          "attempt": 1318,
+          "marginal_gain": 0.1961524634199708
+        },
+        {
+          "attempt": 1031,
+          "marginal_gain": 0.19103368750974234
+        },
+        {
+          "attempt": 1230,
+          "marginal_gain": 0.19103368750974234
+        },
+        {
+          "attempt": 1148,
+          "marginal_gain": 0.18232457387048415
+        },
+        {
+          "attempt": 1239,
+          "marginal_gain": 0.18232457387048415
+        },
+        {
+          "attempt": 1193,
+          "marginal_gain": 0.1743750437690189
+        },
+        {
+          "attempt": 1243,
+          "marginal_gain": 0.1743750437690189
+        },
+        {
+          "attempt": 1303,
+          "marginal_gain": 0.16708986279739266
+        },
+        {
+          "attempt": 1344,
+          "marginal_gain": 0.16708986279739266
+        },
+        {
+          "attempt": 405,
+          "marginal_gain": 0.16351123297258444
+        },
+        {
+          "attempt": 1404,
+          "marginal_gain": 0.1603890802271637
+        },
+        {
+          "attempt": 877,
+          "marginal_gain": 0.15693034500710698
+        },
+        {
+          "attempt": 1373,
+          "marginal_gain": 0.1550580068404338
+        },
+        {
+          "attempt": 1410,
+          "marginal_gain": 0.15420508091273807
+        },
+        {
+          "attempt": 700,
+          "marginal_gain": 0.1319446801121728
+        },
+        {
+          "attempt": 832,
+          "marginal_gain": 0.12773095525061068
+        },
+        {
+          "attempt": 966,
+          "marginal_gain": 0.12377805738702619
+        },
+        {
+          "attempt": 1150,
+          "marginal_gain": 0.12006249423459783
+        },
+        {
+          "attempt": 1206,
+          "marginal_gain": 0.09829067694332441
+        },
+        {
+          "attempt": 407,
+          "marginal_gain": 0.09460046034332399
+        },
+        {
+          "attempt": 432,
+          "marginal_gain": 0.09241474154884585
+        },
+        {
+          "attempt": 1178,
+          "marginal_gain": 0.09032774696694854
+        },
+        {
+          "attempt": 582,
+          "marginal_gain": 0.08752301949737716
+        },
+        {
+          "attempt": 594,
+          "marginal_gain": 0.08564888408927306
+        },
+        {
+          "attempt": 706,
+          "marginal_gain": 0.08385333087229466
+        },
+        {
+          "attempt": 867,
+          "marginal_gain": 0.08213151875820064
+        },
+        {
+          "attempt": 1072,
+          "marginal_gain": 0.08047899632005877
+        },
+        {
+          "attempt": 1312,
+          "marginal_gain": 0.07889166335933451
+        },
+        {
+          "attempt": 1317,
+          "marginal_gain": 0.07736573693396132
+        },
+        {
+          "attempt": 428,
+          "marginal_gain": 0.06692024693148484
+        },
+        {
+          "attempt": 1018,
+          "marginal_gain": 0.06624970148510118
+        },
+        {
+          "attempt": 1034,
+          "marginal_gain": 0.06481824804254917
+        },
+        {
+          "attempt": 1197,
+          "marginal_gain": 0.06344734721130493
+        },
+        {
+          "attempt": 542,
+          "marginal_gain": 0.06228880712926853
+        },
+        {
+          "attempt": 1308,
+          "marginal_gain": 0.06213323624063154
+        },
+        {
+          "attempt": 1275,
+          "marginal_gain": 0.06102177142099552
+        },
+        {
+          "attempt": 1343,
+          "marginal_gain": 0.05980525609227402
+        },
+        {
+          "attempt": 437,
+          "marginal_gain": 0.059035023709317444
+        },
+        {
+          "attempt": 532,
+          "marginal_gain": 0.058175222619126596
+        },
+        {
+          "attempt": 548,
+          "marginal_gain": 0.05692329094105911
+        },
+        {
+          "attempt": 845,
+          "marginal_gain": 0.05586328570932515
+        },
+        {
+          "attempt": 633,
+          "marginal_gain": 0.054877616596756
+        },
+        {
+          "attempt": 1081,
+          "marginal_gain": 0.05484203792865915
+        },
+        {
+          "attempt": 1091,
+          "marginal_gain": 0.05385746004669659
+        },
+        {
+          "attempt": 770,
+          "marginal_gain": 0.05341196639335636
+        },
+        {
+          "attempt": 1177,
+          "marginal_gain": 0.0520225720322368
+        },
+        {
+          "attempt": 653,
+          "marginal_gain": 0.05040795664843035
+        },
+        {
+          "attempt": 545,
+          "marginal_gain": 0.04454789086114076
+        },
+        {
+          "attempt": 1345,
+          "marginal_gain": 0.04325686764293797
+        },
+        {
+          "attempt": 912,
+          "marginal_gain": 0.04164746945266912
+        },
+        {
+          "attempt": 1408,
+          "marginal_gain": 0.0410772065183453
+        },
+        {
+          "attempt": 815,
+          "marginal_gain": 0.03797093504689837
+        },
+        {
+          "attempt": 579,
+          "marginal_gain": 0.03763446591199203
+        },
+        {
+          "attempt": 949,
+          "marginal_gain": 0.03726345016926298
+        },
+        {
+          "attempt": 842,
+          "marginal_gain": 0.037168191527219945
+        },
+        {
+          "attempt": 1052,
+          "marginal_gain": 0.03671332975614251
+        },
+        {
+          "attempt": 1008,
+          "marginal_gain": 0.036581847879788514
+        },
+        {
+          "attempt": 1076,
+          "marginal_gain": 0.03592473332413644
+        },
+        {
+          "attempt": 635,
+          "marginal_gain": 0.03560815091234291
+        },
+        {
+          "attempt": 1106,
+          "marginal_gain": 0.035290810109741395
+        },
+        {
+          "attempt": 664,
+          "marginal_gain": 0.03399556516063981
+        },
+        {
+          "attempt": 947,
+          "marginal_gain": 0.0334273606994008
+        },
+        {
+          "attempt": 1237,
+          "marginal_gain": 0.03287783843538371
+        },
+        {
+          "attempt": 1355,
+          "marginal_gain": 0.0323460918632198
+        },
+        {
+          "attempt": 728,
+          "marginal_gain": 0.02965254524782373
+        },
+        {
+          "attempt": 445,
+          "marginal_gain": 0.0271897466071971
+        },
+        {
+          "attempt": 1266,
+          "marginal_gain": 0.026970947529988985
+        },
+        {
+          "attempt": 710,
+          "marginal_gain": 0.0268250578035507
+        },
+        {
+          "attempt": 419,
+          "marginal_gain": 0.024433123628656014
+        },
+        {
+          "attempt": 970,
+          "marginal_gain": 0.024138233780326906
+        },
+        {
+          "attempt": 1118,
+          "marginal_gain": 0.0239202660456528
+        },
+        {
+          "attempt": 1045,
+          "marginal_gain": 0.023850377335896202
+        },
+        {
+          "attempt": 1342,
+          "marginal_gain": 0.023569305627852172
+        },
+        {
+          "attempt": 1279,
+          "marginal_gain": 0.023361428439164757
+        },
+        {
+          "attempt": 474,
+          "marginal_gain": 0.023287210138700016
+        },
+        {
+          "attempt": 1195,
+          "marginal_gain": 0.023107056052286676
+        },
+        {
+          "attempt": 458,
+          "marginal_gain": 0.022439733461702444
+        },
+        {
+          "attempt": 715,
+          "marginal_gain": 0.02219075358095233
+        },
+        {
+          "attempt": 864,
+          "marginal_gain": 0.021947238232470963
+        },
+        {
+          "attempt": 1160,
+          "marginal_gain": 0.021709009466526073
+        },
+        {
+          "attempt": 1194,
+          "marginal_gain": 0.02147589697694755
+        },
+        {
+          "attempt": 1425,
+          "marginal_gain": 0.021247737695086685
+        },
+        {
+          "attempt": 978,
+          "marginal_gain": 0.02115626774659875
+        },
+        {
+          "attempt": 677,
+          "marginal_gain": 0.020131790456568672
+        },
+        {
+          "attempt": 604,
+          "marginal_gain": 0.019398244631078622
+        },
+        {
+          "attempt": 654,
+          "marginal_gain": 0.01771971256125633
+        },
+        {
+          "attempt": 1246,
+          "marginal_gain": 0.01756409618435525
+        },
+        {
+          "attempt": 1325,
+          "marginal_gain": 0.017411189308329394
+        },
+        {
+          "attempt": 629,
+          "marginal_gain": 0.016426795447689036
+        },
+        {
+          "attempt": 501,
+          "marginal_gain": 0.01632696467672461
+        },
+        {
+          "attempt": 559,
+          "marginal_gain": 0.01619475832490002
+        },
+        {
+          "attempt": 1330,
+          "marginal_gain": 0.0160846744965212
+        },
+        {
+          "attempt": 847,
+          "marginal_gain": 0.01606467584837951
+        },
+        {
+          "attempt": 986,
+          "marginal_gain": 0.01593666647510553
+        },
+        {
+          "attempt": 1339,
+          "marginal_gain": 0.01583004792566509
+        },
+        {
+          "attempt": 1291,
+          "marginal_gain": 0.01581068103853628
+        },
+        {
+          "attempt": 1387,
+          "marginal_gain": 0.015686671914681028
+        },
+        {
+          "attempt": 980,
+          "marginal_gain": 0.01554716981531321
+        },
+        {
+          "attempt": 1143,
+          "marginal_gain": 0.014344826492236368
+        },
+        {
+          "attempt": 840,
+          "marginal_gain": 0.014096242525927217
+        },
+        {
+          "attempt": 1104,
+          "marginal_gain": 0.013871363978353514
+        },
+        {
+          "attempt": 535,
+          "marginal_gain": 0.012637448262374881
+        },
+        {
+          "attempt": 921,
+          "marginal_gain": 0.01255809298245927
+        },
+        {
+          "attempt": 1388,
+          "marginal_gain": 0.012479728137594813
+        },
+        {
+          "attempt": 525,
+          "marginal_gain": 0.011653472612683822
+        },
+        {
+          "attempt": 1296,
+          "marginal_gain": 0.010702151153439553
+        },
+        {
+          "attempt": 791,
+          "marginal_gain": 0.009987197191752013
+        },
+        {
+          "attempt": 636,
+          "marginal_gain": 0.009904261007607109
+        },
+        {
+          "attempt": 956,
+          "marginal_gain": 0.00970003522327138
+        },
+        {
+          "attempt": 1006,
+          "marginal_gain": 0.008768118696914188
+        },
+        {
+          "attempt": 692,
+          "marginal_gain": 0.008298076653769493
+        },
+        {
+          "attempt": 943,
+          "marginal_gain": 0.008229784879352924
+        },
+        {
+          "attempt": 599,
+          "marginal_gain": 0.008147611542324856
+        },
+        {
+          "attempt": 1044,
+          "marginal_gain": 0.008081764106487928
+        },
+        {
+          "attempt": 489,
+          "marginal_gain": 0.00774895751727101
+        },
+        {
+          "attempt": 1083,
+          "marginal_gain": 0.007459665731281559
+        },
+        {
+          "attempt": 837,
+          "marginal_gain": 0.006984003084204124
+        },
+        {
+          "attempt": 1363,
+          "marginal_gain": 0.0065081830003907324
+        },
+        {
+          "attempt": 1125,
+          "marginal_gain": 0.006334508842876099
+        },
+        {
+          "attempt": 541,
+          "marginal_gain": 0.006053951621382992
+        },
+        {
+          "attempt": 1146,
+          "marginal_gain": 0.0058095089571560815
+        },
+        {
+          "attempt": 641,
+          "marginal_gain": 0.005090104088030289
+        },
+        {
+          "attempt": 782,
+          "marginal_gain": 0.0037196789420067644
+        },
+        {
+          "attempt": 403,
+          "marginal_gain": 0.002608065974040366
+        },
+        {
+          "attempt": 450,
+          "marginal_gain": 0.0024219525285511445
+        },
+        {
+          "attempt": 555,
+          "marginal_gain": 0.0022602875536746185
+        },
+        {
+          "attempt": 951,
+          "marginal_gain": 0.002118570305409265
+        },
+        {
+          "attempt": 1047,
+          "marginal_gain": 0.0019933388281239937
+        },
+        {
+          "attempt": 1095,
+          "marginal_gain": 0.0018818869090720487
+        },
+        {
+          "attempt": 1277,
+          "marginal_gain": 0.0017820687439447642
+        },
+        {
+          "attempt": 402,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 440,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 441,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 442,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 479,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 490,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 502,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 527,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 528,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 529,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 533,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 552,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 557,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 576,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 583,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 598,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 606,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 609,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 616,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 619,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 623,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 627,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 628,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 645,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 661,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 670,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 683,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 695,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 698,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 701,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 702,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 708,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 718,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 743,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 751,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 756,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 768,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 772,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 778,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 783,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 785,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 795,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 802,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 822,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 846,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 862,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 873,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 878,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 914,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 917,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 922,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 924,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 928,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 930,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 931,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 942,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 952,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 972,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 977,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 989,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 999,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1023,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1038,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1042,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1043,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1065,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1066,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1067,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1087,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1096,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1100,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1110,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1117,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1122,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1123,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1154,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1158,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1166,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1174,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1191,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1200,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1204,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1205,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1207,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1211,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1218,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1232,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1233,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1236,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1238,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1265,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1272,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1282,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1347,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1350,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1362,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1381,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1394,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1400,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1401,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1413,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1424,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1429,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1434,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1435,
+          "marginal_gain": 0.0
+        },
+        {
+          "attempt": 1437,
+          "marginal_gain": 0.0
+        }
+      ]
+    }
+  ]
+}

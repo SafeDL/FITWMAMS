@@ -1,0 +1,5 @@
+panel,arm,n,common_safe,progress_delta_m,violation_base,violation,violation_added,violation_removed,collision_base,collision,collision_added,collision_removed,offroad_base,offroad,offroad_added,offroad_removed,passed
+tail,zero,1024,937,18.87592738954109,25,66,62,21,25,66,62,21,0,0,0,0,False
+tail,positive,1024,945,17.3836070973545,25,59,54,20,25,59,54,20,0,0,0,0,False
+natural,zero,1024,982,11.872138285132381,20,29,22,13,20,29,22,13,0,0,0,0,False
+natural,positive,1024,990,10.557143506060605,20,22,14,12,20,22,14,12,0,0,0,0,False

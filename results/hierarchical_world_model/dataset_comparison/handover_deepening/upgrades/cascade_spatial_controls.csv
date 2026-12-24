@@ -1,0 +1,10 @@
+domain,method,windows,triggers_total,triggers_hop1,triggers_hop2,triggers_hop3plus,paired_triggers,prefix_all_equal,protocol_scope
+exiD,H_hop=1（单跳基线）,804,4,4,0,0,0,True,新一轮迭代冻结回归
+exiD,H_hop=2（两跳级联）,804,8,3,5,0,2,True,新一轮迭代冻结回归
+exiD,H_hop=∞（无界级联）,804,10,3,5,2,3,True,新一轮迭代冻结回归
+rounD,H_hop=1（单跳基线）,1130,0,0,0,0,0,True,新一轮迭代冻结回归
+rounD,H_hop=2（两跳级联）,1130,36,0,36,0,30,True,新一轮迭代冻结回归
+rounD,H_hop=∞（无界级联）,1130,38,0,36,2,32,True,新一轮迭代冻结回归
+inD,H_hop=1（单跳基线）,218,0,0,0,0,0,True,新一轮迭代冻结回归
+inD,H_hop=2（两跳级联）,218,2,0,2,0,1,True,新一轮迭代冻结回归
+inD,H_hop=∞（无界级联）,218,2,0,2,0,1,True,新一轮迭代冻结回归

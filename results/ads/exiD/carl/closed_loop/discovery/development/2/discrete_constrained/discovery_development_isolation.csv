@@ -1,0 +1,8 @@
+domain,run,method,source,identities,excluded,overlap
+exiD,2,discrete_constrained,history,2118,344164,0
+exiD,2,discrete_constrained,held_out_tail,2118,22500,0
+exiD,2,discrete_constrained,held_out_natural,2118,22500,0
+exiD,2,discrete_constrained,quota,2118,45064,0
+exiD,2,discrete_constrained,development_448,2118,1344,0
+exiD,2,discrete_constrained,pilot_failures,2118,1575,0
+exiD,2,discrete_constrained,native_history,2118,192170,0

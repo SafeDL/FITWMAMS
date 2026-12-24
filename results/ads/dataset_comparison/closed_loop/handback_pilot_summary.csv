@@ -1,0 +1,11 @@
+model,total,training_roots,post_weight,seam_weight,valid_pairs,background_invalid,physical_steps,diagnostic_steps,common_safe,progress_m,progress_delta_m,diagnostic_censored,multistep_interaction_collisions,multistep_valid_pairs,multistep_collision_removed,multistep_collision_persisted,multistep_safe,multistep_safe_while_single_collides,collision_before,collision_after,collision_added,collision_removed,collision_net,offroad_before,offroad_after,offroad_added,offroad_removed,offroad_net,violation_before,violation_after,violation_added,violation_removed,violation_net
+Base,448,0,0.0,0.0,444,4,50731,225036,284,132.40758386728479,0.0,0,8,8,0,8,0,0,81,81,0,0,0,80,80,0,0,0,160,160,0,0,0
+common_support_fixed_k1,448,65,0.25,0.0,443,5,52306,0,277,130.60525706243544,-2.710465011754194,0,8,7,0,7,0,0,80,68,2,14,-12,80,74,8,14,-6,159,142,7,24,-17
+common_support_fixed_k4,448,65,0.25,0.0,444,4,52260,0,279,131.044034545223,-1.8704940793924045,0,8,8,1,7,1,0,81,76,2,7,-5,80,69,4,15,-11,160,145,5,20,-15
+common_support_full_teacher,448,65,0.0,0.0,444,4,50399,0,269,132.77678053640082,-1.0479269026740572,0,8,8,1,7,0,0,81,79,3,5,-2,80,86,14,8,6,160,164,15,11,4
+common_support_minimal_k_star,448,65,0.25,0.0,443,5,52306,0,277,130.60525706243544,-2.710465011754194,0,8,7,0,7,0,0,80,68,2,14,-12,80,74,8,14,-6,159,142,7,24,-17
+full_coverage_fixed_k1,448,71,0.25,0.0,443,5,52504,0,277,130.65923527416555,-2.4838799646017153,0,8,7,0,7,0,0,80,69,2,13,-11,80,72,7,15,-8,159,141,7,25,-18
+full_coverage_fixed_k4,448,78,0.25,0.0,443,5,51951,0,278,131.04671753935148,-2.0282766653143827,0,8,7,0,7,0,0,80,75,2,7,-5,80,74,6,12,-6,159,148,6,17,-11
+full_coverage_full_teacher,448,77,0.0,0.0,443,5,50515,0,270,133.04317611323168,-0.8304580839316151,0,8,7,0,7,0,0,80,78,4,6,-2,80,83,11,8,3,159,161,14,12,2
+full_coverage_minimal_k_star,448,81,0.25,0.0,443,5,52543,0,277,130.6274442592659,-2.515670979501366,0,8,7,0,7,0,0,80,69,2,13,-11,80,72,8,16,-8,159,140,7,26,-19
+full_coverage_minimal_k_star_seam,448,81,0.25,0.25,443,5,52196,0,277,130.81030001091113,-2.332815227856144,0,8,7,0,7,0,0,80,71,2,11,-9,80,73,7,14,-7,159,144,7,22,-15

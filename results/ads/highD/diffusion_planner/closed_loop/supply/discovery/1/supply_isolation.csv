@@ -1,0 +1,7 @@
+group,domain,planner,run,source,identities,excluded,overlap
+diffusion_planner,highD,diffusion_planner,1,history,3782,1425809,0
+diffusion_planner,highD,diffusion_planner,1,held_out_tail,3782,30000,0
+diffusion_planner,highD,diffusion_planner,1,held_out_natural,3782,30000,0
+diffusion_planner,highD,diffusion_planner,1,quota,3782,60064,0
+diffusion_planner,highD,diffusion_planner,1,development,3782,0,0
+diffusion_planner,highD,diffusion_planner,1,previous_runs,3782,4004,0

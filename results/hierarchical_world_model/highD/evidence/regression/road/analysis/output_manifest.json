@@ -1,9 +1,0 @@
-{
-  "recording_equal_metrics.csv": "81c7827acc9084a788f3eab744212cd4561617f6f5349c3810ad0ecb2c78a6eb",
-  "window_jsd_plot_data.csv": "0858845e2dceba4797d4059a68ce02eeb84e082dd25f43b9c8e1f64c6295f31d",
-  "paired_summary.json": "6378f90ed0746cf989f71355b8ce723189068501714a290fc88a89f7e4a9705a",
-  "execution_identity.json": "80ab4dacf0387dd60a8d37dbc6625f7aaad71d9c24923bfc6c33fbdcd0ee97e0",
-  "late_minus_early_jsd_runs.csv": "48f9cd4930c983d3b52a33c3b91eb3e6e7918fa9caed4056ac0a9951205d7308",
-  "source_snapshot.zip": "fa4f10912a0df2be4a2368125668bb9889aadc8423969b02aa7720d840eb899d",
-  "time_drift_summary.json": "edcba87b3618da872a32c527610bade24051de36180f8cfbe87c12c68225e469"
-}

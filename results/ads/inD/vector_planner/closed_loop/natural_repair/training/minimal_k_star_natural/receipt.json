@@ -1,0 +1,17 @@
+{
+  "protocol": "a0881b9dea5e02257240af64973bd4a5fca3110bb9550463b5157ad36e4b63cb",
+  "weight": "9db6278ca88cbb161f34bea613d969a848a60b9baf0f3a59ca4248757ec9a6eb",
+  "updates": 250,
+  "shield": false,
+  "group": "inD",
+  "domain": "inD",
+  "planner": "vector_planner",
+  "candidate": "minimal_k_star_natural",
+  "weight_sha256": "9db6278ca88cbb161f34bea613d969a848a60b9baf0f3a59ca4248757ec9a6eb",
+  "selected": 435,
+  "unique_roots": 83,
+  "train_seconds": 21.57394465700054,
+  "final_loss": 0.6253198981285095,
+  "all_finite": true,
+  "curve_sha256": "5ca53f92ffb27c36ae9f60fdfc9d35fb60b7b6ab41e6be0f06987f92e917b3bc"
+}

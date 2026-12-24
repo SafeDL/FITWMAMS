@@ -1,0 +1,8 @@
+group,domain,planner,run,source,identities,excluded,overlap
+inD,inD,vector_planner,1,history,1765,403854,0
+inD,inD,vector_planner,1,held_out_tail,1765,22500,0
+inD,inD,vector_planner,1,held_out_natural,1765,22500,0
+inD,inD,vector_planner,1,quota,1765,75064,0
+inD,inD,vector_planner,1,development,1765,0,0
+inD,inD,vector_planner,1,previous_runs,1765,1833,0
+inD,inD,vector_planner,1,native_history,1765,296445,0

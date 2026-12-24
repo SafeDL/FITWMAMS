@@ -25,14 +25,17 @@
       }
     },
     "colors": {
-      "observed": "#4C78A8",
-      "model": "#F58518",
-      "reference": "#333333"
+      "observed": "#3D6385",
+      "model": "#B56E45",
+      "reference": "#2B3540"
     },
     "panel_labels": "Bold lowercase, a–f",
     "statistics_detail": "External caption and source JSON",
     "layout": "Compact two-row three-column grid; square prior cells align 2-D and 3-D axes",
     "line_width_pt": 1.45,
+    "axis_label_size_pt": 9.5,
+    "tick_size_pt": 8.8,
+    "legend_size_pt": 9.0,
     "pca_marker_area_pt2": 4.5,
     "pca_box_zoom": 1.0
   },
@@ -79,8 +82,8 @@
         "ci_lower_min": 0.0,
         "zero_bound_handling": "The bounded-tail bootstrap band reaches zero near the upper endpoint. Zero cannot appear on a log axis; complete interval values retained in tail_survival_band.csv."
       },
-      "image": "figures/evt/highD/risk_validation/evt_reliability.png",
-      "sha256": "ff79e82d9296f160b6d4a3396e1b37c257378b3578c4cf3d466557387113fe50",
+      "image": "figures/evt/highD/evt_reliability.png",
+      "sha256": "ff5c7b4bcf4531dbb26905d55ac130fa4c2c995758b8236192fd73ef6927c7d7",
       "quality": {
         "alignment": {
           "schema_version": 1,
@@ -102,17 +105,17 @@
             "schema_version": 1,
             "backend": "python-matplotlib",
             "figure": {
-              "width_pt": 518.4,
-              "height_pt": 284.40000000000003
+              "width_pt": 515.52,
+              "height_pt": 309.59999999999997
             },
             "panels": [
               {
                 "id": "a",
                 "bbox_pt": [
-                  44.064,
-                  170.96905785123968,
-                  174.70080000000002,
-                  267.336
+                  45.88128,
+                  188.32632289156626,
+                  171.85562181818185,
+                  289.7856
                 ],
                 "grid_id": "matplotlib-grid-1",
                 "row_start": 0,
@@ -121,17 +124,17 @@
                 "col_stop": 2,
                 "panel_label": "a",
                 "panel_label_anchor_pt": [
-                  10.064000000000002,
-                  272.33599999999996
+                  12.88128,
+                  294.7856
                 ]
               },
               {
                 "id": "b",
                 "bbox_pt": [
-                  212.0256,
-                  170.96905785123968,
-                  342.6624,
-                  267.336
+                  213.84706909090912,
+                  188.32632289156626,
+                  339.8214109090909,
+                  289.7856
                 ],
                 "grid_id": "matplotlib-grid-1",
                 "row_start": 0,
@@ -140,17 +143,17 @@
                 "col_stop": 4,
                 "panel_label": "b",
                 "panel_label_anchor_pt": [
-                  178.02560000000003,
-                  272.33599999999996
+                  180.84706909090912,
+                  294.7856
                 ]
               },
               {
                 "id": "c",
                 "bbox_pt": [
-                  379.9872,
-                  170.96905785123968,
-                  510.6239999999999,
-                  267.336
+                  381.81285818181817,
+                  188.32632289156626,
+                  507.7872,
+                  289.7856
                 ],
                 "grid_id": "matplotlib-grid-1",
                 "row_start": 0,
@@ -159,17 +162,17 @@
                 "col_stop": 6,
                 "panel_label": "c",
                 "panel_label_anchor_pt": [
-                  345.9872,
-                  272.33599999999996
+                  348.8128581818182,
+                  294.7856
                 ]
               },
               {
                 "id": "d",
                 "bbox_pt": [
-                  44.064,
-                  34.128,
-                  174.70080000000002,
-                  130.49494214876034
+                  45.88128,
+                  37.151999999999994,
+                  171.85562181818185,
+                  138.6112771084337
                 ],
                 "grid_id": "matplotlib-grid-1",
                 "row_start": 1,
@@ -178,17 +181,17 @@
                 "col_stop": 2,
                 "panel_label": "d",
                 "panel_label_anchor_pt": [
-                  10.064000000000002,
-                  135.49494214876034
+                  12.88128,
+                  143.61127710843374
                 ]
               },
               {
                 "id": "e",
                 "bbox_pt": [
-                  212.0256,
-                  34.128,
-                  342.6624,
-                  130.49494214876034
+                  213.84706909090912,
+                  37.151999999999994,
+                  339.8214109090909,
+                  138.6112771084337
                 ],
                 "grid_id": "matplotlib-grid-1",
                 "row_start": 1,
@@ -197,17 +200,17 @@
                 "col_stop": 4,
                 "panel_label": "e",
                 "panel_label_anchor_pt": [
-                  178.02560000000003,
-                  135.49494214876034
+                  180.84706909090912,
+                  143.61127710843374
                 ]
               },
               {
                 "id": "f",
                 "bbox_pt": [
-                  379.9872,
-                  34.128,
-                  510.6239999999999,
-                  130.49494214876034
+                  381.81285818181817,
+                  37.151999999999994,
+                  507.7872,
+                  138.6112771084337
                 ],
                 "grid_id": "matplotlib-grid-1",
                 "row_start": 1,
@@ -216,8 +219,8 @@
                 "col_stop": 6,
                 "panel_label": "f",
                 "panel_label_anchor_pt": [
-                  345.9872,
-                  135.49494214876034
+                  348.8128581818182,
+                  143.61127710843374
                 ]
               }
             ],
@@ -271,7 +274,7 @@
           "backend": "Matplotlib Agg",
           "export": "PNG only, per user instruction",
           "pdf_generated": false,
-          "minimum_text_size_pt": 7.0,
+          "minimum_text_size_pt": 8.8,
           "clipped_text": [],
           "text_overlap_candidates": [],
           "resolved_text_font_families": [
@@ -280,15 +283,15 @@
           "rendered_math_glyph_font_families": [
             "Times New Roman"
           ],
-          "minimum_math_glyph_size_pt": 5.6,
+          "minimum_math_glyph_size_pt": 6.16,
           "axes_titles": [],
           "figure_title": false,
           "explanatory_figure_text": []
         }
       },
       "size_inches": [
-        7.2,
-        3.95
+        7.16,
+        4.3
       ],
       "dpi": 300
     },
@@ -635,8 +638,8 @@
       },
       "removed_panels": "Previous e/f (one-slot knot quantiles and acceptance bars) replaced; previous g/h representative layouts omitted. All pre-existing validity statistics and sample evidence retained.",
       "diffusion_plan_scope": "The plotted objects are Flow C0 and sparse K conditions, not generated continuous diffusion plans.",
-      "image": "figures/evt/highD/risk_validation/joint_prior_reliability.png",
-      "sha256": "6cb56e6fc56c090dc212315856270756b56a38a146a9b796767fc21cc256c33c",
+      "image": "figures/evt/highD/joint_prior_reliability.png",
+      "sha256": "0c26938621a9183a8fb83c3ae1585df2d7c0ab13d12c62a3eab52f0b57d8ae86",
       "quality": {
         "alignment": {
           "schema_version": 1,
@@ -658,17 +661,17 @@
             "schema_version": 1,
             "backend": "python-matplotlib",
             "figure": {
-              "width_pt": 518.4,
-              "height_pt": 309.59999999999997
+              "width_pt": 515.52,
+              "height_pt": 334.8
             },
             "panels": [
               {
                 "id": "a",
                 "bbox_pt": [
-                  44.064,
-                  182.9104615384615,
-                  153.7255384615385,
-                  292.57199999999995
+                  43.8192,
+                  211.05767512690352,
+                  149.14752487309644,
+                  316.38599999999997
                 ],
                 "grid_id": "matplotlib-grid-1",
                 "row_start": 0,
@@ -677,17 +680,17 @@
                 "col_stop": 1,
                 "panel_label": "a",
                 "panel_label_anchor_pt": [
-                  10.064000000000002,
-                  297.572
+                  10.819200000000004,
+                  321.38599999999997
                 ]
               },
               {
                 "id": "b",
                 "bbox_pt": [
-                  203.07323076923078,
-                  182.9104615384615,
-                  312.73476923076925,
-                  292.57199999999995
+                  198.65183756345178,
+                  211.05767512690352,
+                  303.9801624365482,
+                  316.38599999999997
                 ],
                 "grid_id": "matplotlib-grid-1",
                 "row_start": 0,
@@ -696,17 +699,17 @@
                 "col_stop": 2,
                 "panel_label": "b",
                 "panel_label_anchor_pt": [
-                  169.07323076923075,
-                  297.572
+                  165.6518375634518,
+                  321.38599999999997
                 ]
               },
               {
                 "id": "c",
                 "bbox_pt": [
-                  362.08246153846153,
-                  182.9104615384615,
-                  471.74399999999997,
-                  292.57199999999995
+                  353.4844751269035,
+                  211.05767512690352,
+                  458.8127999999999,
+                  316.38599999999997
                 ],
                 "grid_id": "matplotlib-grid-1",
                 "row_start": 0,
@@ -715,17 +718,17 @@
                 "col_stop": 3,
                 "panel_label": "c",
                 "panel_label_anchor_pt": [
-                  328.08246153846153,
-                  297.572
+                  320.4844751269035,
+                  321.38599999999997
                 ]
               },
               {
                 "id": "d",
                 "bbox_pt": [
-                  44.064,
-                  41.796000000000035,
-                  153.7255384615385,
-                  151.4575384615385
+                  43.8192,
+                  51.89400000000005,
+                  149.14752487309644,
+                  157.22232487309648
                 ],
                 "grid_id": "matplotlib-grid-1",
                 "row_start": 1,
@@ -734,17 +737,17 @@
                 "col_stop": 1,
                 "panel_label": "d",
                 "panel_label_anchor_pt": [
-                  10.064000000000002,
-                  156.45753846153852
+                  10.819200000000004,
+                  162.2223248730965
                 ]
               },
               {
                 "id": "e",
                 "bbox_pt": [
-                  203.07323076923078,
-                  41.79600000000004,
-                  312.73476923076925,
-                  151.4575384615385
+                  198.65183756345178,
+                  51.894000000000055,
+                  303.9801624365482,
+                  157.22232487309648
                 ],
                 "grid_id": "matplotlib-grid-1",
                 "row_start": 1,
@@ -753,17 +756,17 @@
                 "col_stop": 2,
                 "panel_label": "e",
                 "panel_label_anchor_pt": [
-                  169.07323076923075,
-                  156.45753846153852
+                  165.6518375634518,
+                  162.2223248730965
                 ]
               },
               {
                 "id": "f",
                 "bbox_pt": [
-                  362.08246153846153,
-                  41.796000000000035,
-                  471.74399999999997,
-                  151.4575384615385
+                  353.4844751269035,
+                  51.89400000000005,
+                  458.8127999999999,
+                  157.22232487309648
                 ],
                 "grid_id": "matplotlib-grid-1",
                 "row_start": 1,
@@ -772,8 +775,8 @@
                 "col_stop": 3,
                 "panel_label": "f",
                 "panel_label_anchor_pt": [
-                  328.08246153846153,
-                  156.45753846153852
+                  320.4844751269035,
+                  162.2223248730965
                 ]
               }
             ],
@@ -827,7 +830,7 @@
           "backend": "Matplotlib Agg",
           "export": "PNG only, per user instruction",
           "pdf_generated": false,
-          "minimum_text_size_pt": 7.5,
+          "minimum_text_size_pt": 8.4,
           "clipped_text": [],
           "text_overlap_candidates": [],
           "resolved_text_font_families": [
@@ -841,13 +844,13 @@
         }
       },
       "size_inches": [
-        7.2,
-        4.3
+        7.16,
+        4.65
       ],
       "dpi": 300
     }
   ],
-  "visual_review": "Both final PNGs were inspected. Temporary print-render checks found no blocking collisions. Legend label and PCA pane-edge warnings were visually reviewed and the text is clear.",
+  "visual_review": "Both final PNGs were inspected at double-column width. Temporary print-render checks found no text collisions or pane-edge warnings. All 12 panels, labels and legends are legible.",
   "source_files": [
     "results/evt/highD/risk_validation/evt_validation.json",
     "results/evt/highD/risk_validation/evaluation_threshold_scan.csv",

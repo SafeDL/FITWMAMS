@@ -1,0 +1,6 @@
+domain,arm,windows,actors,neutral,script,neutral_rate,ade_m,spatial,spatial_added,related,responses,early,delay_frames,max_switch_error_m,prefix_equal,window_s,decisions,audited,preexisting,entry_anomalies
+inD,Single-Fixed,1,1,0,0,0.0,0.6062832940609695,0,0,1,0,0,,0.0,True,0.06664847492356785,27,27,0,0
+inD,Paired-Emp,1,1,0,0,0.0,0.6062832940609695,0,0,1,0,0,,0.0,True,0.06598583856248297,27,27,0,0
+inD,Paired-Emp-GateOnly,1,1,0,0,0.0,0.6062832940609695,0,0,1,0,0,,0.0,True,0.06590907226200216,27,27,0,0
+inD,Compliant-Paired-Emp,1,1,0,0,0.0,0.6062832940609695,0,0,1,0,0,,0.0,True,0.06621297370293178,27,27,0,0
+inD,Compliant-Paired-Nom,1,1,0,0,0.0,0.6062832940609695,0,0,1,0,0,,0.0,True,0.06625965514103882,27,27,0,0

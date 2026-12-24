@@ -99,30 +99,13 @@ NPC 换道参考在 1–4.5 s 以五次曲线从 0 m 移到 3.6 m；其余 NPC �
 
 42 次重放的全部记录数组逐位一致。正式受控干预的 12,749 个接触前未接管 NPC—动作帧全部与参考跟踪动作相同；最大交接位置／速度积分残差分别为 3.815×10⁻⁶ m／1.637×10⁻⁶ m/s，仍存在有限动作步变。详细数据见 [全部格点](controlled/paired_event_metrics.csv)、[机动与绘图源表](../figures/source_data/controlled_all_metrics.csv)及[重放](controlled/replay.json)。
 
-## 5. 图件与论文表述
-
-| 图 | 用途 |
-| --- | --- |
-| [受控交通拓扑](../../../../../figures/hierarchical_world_model/highD/interactive_response/controlled_traffic_topologies.png) | 与分类实验对应的实际初始布局；把仅前车与仅后车分开 |
-| [拓扑响应汇总](../../../../../figures/hierarchical_world_model/highD/interactive_response/controlled_topology_response.png) | 三种模式的动作变化、自主控制范围、碰撞与进度，包含全部间距与不利结果 |
-| [同一机动的情境差异](../../../../../figures/hierarchical_world_model/highD/interactive_response/context_dependent_lane_change.png) | 无邻车、前方受阻、后车接近的实际横向运动和动作；保留超调与接触 |
-| [highD 选择性与进度](../../../../../figures/hierarchical_world_model/highD/interactive_response/selective_interaction_and_progress.png) | 将相关研究的控制比例、进度指标接到现有真实来源配对证据 |
-
-统一 300 dpi PNG、真实 Times New Roman、蓝橙灰风格。完整 [英文图注](../figures/captions.json)、[图像清单](../figures/figure_manifest.json)、[字体与对齐核查](../figures/figure_manifest.json)单列。本实验贡献 4 张图；当前统一图稿库为 26 张，完整清单见下述统一审查。图像现合并到事实与自然交通、情境响应、执行及组件诊断三个目录；本实验的 4 张图均在 `interactive_response/`，图片字节不变。论文 claim 对应关系与正文取图见[统一图件审查](../figures/README.md)。
+## 5. 证据范围
 
 论文可以据此陈述：参考引导执行在已测自然条件中保持事实与机动；约束改变后，一部分车辆从实际状态转入自主响应；控制范围、动作和进度随情境变化，固定条件可重复执行。不能升级为“识别了真实应响应车辆”“预测了正确的人类反事实”“四种真实道路拓扑均得到充分验证”或“任何 ADS 干预均合理安全”。实际 ADS 闭环的失效发现与策略增强仍由相应实验单独提供证据，本轮脚本刺激不替代它们。
 
-## 6. 复现、版本与维护
+## 6. 历史执行核查
 
-```bash
-python hierarchical_world_model/highD/evaluate_contextual_traffic_response.py --stage existing
-python hierarchical_world_model/highD/verify_contextual_traffic_response.py
-python hierarchical_world_model/highD/plot_contextual_traffic_response.py
-```
-
-原执行协议和资产指纹以冻结清单为准。读取历史结果时，`--stage existing` 回读已保存的轨迹。独立复核覆盖 147 份受控配对记录。[执行身份](execution_identity.json) · [资产核对](asset_verification.json)
-
-原执行时43项相关测试通过。[执行后独立回读](validation.json)核查 294 次起点与步数、294 项自然／干预公共前缀、756 项模式间参考及随机数组、882 项指标重算、379 个既有输入文件，以及全部 4 张 PNG；固定资产 10 项未变。渲染核查使用实际输出的字体、字形尺寸和面板几何；源码静态检查不跟踪共享绘图帮助函数，相关结果与解释见 `../figures/figure_contract.json` 的 `source_validation_scope` 字段。
+[执行身份](execution_identity.json) · [资产核对](asset_verification.json) · [验证记录](validation.json) · [原图源表](../figures/README.md)。验证记录覆盖原执行时的 147 份受控配对记录。
 
 ## 7. ADS 交接入口对照
 

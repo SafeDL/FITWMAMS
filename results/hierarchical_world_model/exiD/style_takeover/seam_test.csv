@@ -1,0 +1,5 @@
+domain,variant,source,events,max_c0_jump_m,mean_da_switch,max_da_switch,mean_dsteer_or_yaw_switch,prefix_bitwise_equal
+exiD,既有规则基座,test_forced,500,0,0.9844730011,9.895120089,0.03976207425,1
+exiD,变分因果风格编码器加原物理基座,test_forced,500,0,0.9646737423,9.895120089,0.03050320832,1
+exiD,风格条件紧凑平滑 Frenet 走廊网格规划器,test_forced,500,0,0.9608441692,10,0.03027165592,1
+exiD,风格条件可微物理基座加走廊限幅神经残差,test_forced,500,0,0.96296041,9.895120089,0.03253632321,1

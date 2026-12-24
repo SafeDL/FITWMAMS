@@ -1,0 +1,5 @@
+domain,arm,windows,actors,neutral,script,neutral_rate,ade_m,spatial,spatial_added,related,responses,early,delay_frames,max_switch_error_m,prefix_equal,window_s,decisions,audited,preexisting,entry_anomalies
+exiD,Emp,1,5,0,0,0.0,0.40110814678090256,2,0,1,0,0,,0.0,True,0.24708589908550493,0,0,0,0
+exiD,Single,1,5,0,1,0.0,0.40110814678090256,2,0,1,1,0,4.0,2.631228568361621e-14,True,1.6086138282844331,60,60,0,0
+exiD,Paired-Nom,1,5,0,0,0.0,0.40110814678090256,2,0,1,0,0,,0.0,True,1.369039008510299,74,74,0,0
+exiD,Paired-Emp,1,5,0,0,0.0,0.40110814678090256,2,0,1,0,0,,0.0,True,1.5033987622882705,74,74,21,6

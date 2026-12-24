@@ -1,0 +1,3 @@
+domain,ads,arm,mode,n,eliminated,added,delta_pp,lo,hi,collision_delta,offroad_delta,background_invalid_delta,progress_n,progress_delta_m
+rounD,flow_planner,Repaired,Det,1024,122,75,-4.58984375,-7.32421875,-1.953125,-54,7,-7,603,0.2620487066402891
+rounD,flow_planner,Repaired,Emp,1024,108,56,-5.078125,-7.6171875,-2.63671875,-54,2,-3,595,-0.3576458706245378

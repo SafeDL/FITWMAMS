@@ -1,0 +1,51 @@
+{
+  "master": 20260926,
+  "group": "rounD",
+  "domain": "rounD",
+  "planner": "flow_planner",
+  "world": "M2-Final",
+  "shield": false,
+  "base_sha256": "9231b4c02968c9e42dd2881ad3e7dd4bd362796f7b2c0158e0458c4ab3bde88e",
+  "updates": 1000,
+  "batch": 8,
+  "candidates": {
+    "adaptive_full_teacher": "full",
+    "adaptive_fixed_k1": "single",
+    "adaptive_fixed_k4": "fixed",
+    "adaptive_minimal_k_star": "minimal",
+    "offline_submodular_minimal_k_star": "minimal"
+  },
+  "files": {
+    "/home/hp/FITWMAMS/ads/comparison/closed_loop_training.py": "359711f980511b5070473c7f41867fc9e16296d028e80ce6272f0ad4e16e0766",
+    "/home/hp/FITWMAMS/ads/comparison/closed_loop_supply.py": "7c6462200a754a35bf77bfab8333812e556219ace99e658fdbd3e910a77b46e4",
+    "results/ads/rounD/flow_planner/closed_loop/supply/protocol.json": "72fa05a5ffd9722cc857ac2334ff62148efc2598bf8fe9dd9623a0ab07f6a243",
+    "results/ads/rounD/flow_planner/closed_loop/supply/roster.csv": "9086775b08a8d039ea4b8091534a9603ff882ed13f2f04d7235912bc41a66918",
+    "/home/hp/FITWMAMS/ads/common/handback_fit.py": "2a8f20ff0a82671a8c2e99af899dd84b0887e60a4a2d73d791c1939482ca6d01",
+    "/home/hp/FITWMAMS/ads/common/handback_plan.py": "9800758d8c1f74102462d4e6af2c2ae0db9508b0baed5c685c06cef3ded775dd",
+    "/home/hp/FITWMAMS/ads/flow_planner/rounD/handback_training.py": "b023abefe8c8aafd8a11def71157e4a20e545cbe4646a0a8909d838a31133644",
+    "/home/hp/FITWMAMS/ads/flow_planner/rounD/joint_sequence_refit.py": "e19b109e9312c9eb77053124d0cda8d12087504eb2c19a3ad7bc112b730cb76d"
+  },
+  "retention_source": {
+    "source": "\u51bb\u7ed3\u7684\u81ea\u7136\u9a7e\u9a76\u81ea\u7531\u6d41\u548c\u4e34\u754c\u6837\u672c\u4e0e nuPlan \u8bad\u7ec3\u56de\u653e\uff0c\u539f\u751f 200 \u6279\u5faa\u73af\u4e94\u6b21",
+    "files": {
+      "/home/hp/FITWMAMS/results/ads/rounD/flow_planner/repair/observed_routes/materials.json": "5e512f3ea9391752802387af1546b0f3244185cece1d7062256959ef3733ac5e",
+      "/home/hp/FITWMAMS/results/ads/rounD/flow_planner/repair/observed_routes/joint_sequence_refit/training_protocol.json": "e65861ae3dc0dfb1accd2d84fc6d94d1e8ad7c0b890ee5dae398f3523c1f6a98",
+      "/home/hp/FITWMAMS/results/ads/rounD/flow_planner/repair/observed_routes/joint_sequence_refit/training_batches.npz": "4ab8116ece9b5d04e7e38e6910a6c0fa5d908e4c4ca0970b77ccb4b889e6ea07",
+      "/home/hp/FITWMAMS/results/ads/rounD/flow_planner/repair/observed_routes/conditional_repair/weights.json": "baf916ce4058780de583ef51aeae060f965ab2f1369d8e886ec94b98439d3073",
+      "/home/hp/FITWMAMS/results/ads/rounD/flow_planner/repair/observed_routes/conditional_repair/training_protocol.json": "64216e94ddbff0b526d53e6b1ea335877c051e5dbe7a15ca87e75b438f24c0a5",
+      "results/ads/rounD/flow_planner/handback/native/protocol.json": "5ab149cf2bd7e1819ca89e7ece3bc5316aebbee633495ad4744d54b94b68e404",
+      "results/ads/rounD/flow_planner/handback/native/inputs.csv": "00b5c7442e2198f7e513b338703f2d3d4d18ad026e3ac5060e4cbca9ddbf4a1b"
+    },
+    "identities": 2072,
+    "identity_sha256": "26c0db03f0e8e3c11b0ae975fb94a5a929e57d809c1d8ca1fc290aea7ccf1929",
+    "overlap": {
+      "held_out_tail": 0,
+      "held_out_natural": 0,
+      "quota": 0,
+      "development": 0,
+      "supply": 0
+    }
+  },
+  "loss": "\u6bcf\u4e2a\u539f\u751f\u51b3\u7b56\u9996\u6b21\u6267\u884c\u9650\u5e45\u6307\u4ee4\uff0c\u4ea4\u8fd8\u540e\u5b89\u5168\u6bb5\u6743\u91cd 0.25",
+  "final_loss": "correction"
+}

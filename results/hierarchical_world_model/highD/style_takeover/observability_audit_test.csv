@@ -1,0 +1,3 @@
+domain,group,count,e_soc,sigma,prior_sigma,abs_mu_change
+highD,e_soc==0,45,0,0.8581712286,0.8581712286,0
+highD,e_soc>0,455,0.9589010989,0.8162599786,0.8581615496,0.3488467725

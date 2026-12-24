@@ -1,0 +1,56 @@
+domain,planner,arm,display_name_en,display_name_zh,roots,physical_steps,violations,collisions,offroad,invalid,valid_failures,paired_valid,paired_invalid,valid_emp_only,valid_arm_only,collision_added,collision_removed,late,missed,unknown_target,handovers,adjustments,preexisting,cf_triggers,checks,opportunities,pre_handover_divergence,emp_archive_differences,mean_s,wall_ratio,panel
+highD,carl,Emp,Empirical-Error Selective Handover (16-Pair Baseline),冻结 16 对经验误差移交基线,1024,150930,21,6,15,0,21.0,1024.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,212.0,0.0,0.0,0.0,0.0,383810.0,0.0,0.0,0.9035854412898061,1.0,M2
+highD,carl,Single-Fixed,Single-Branch Unpaired Control,单分支无配对对照,1024,150766,25,6,19,0,25.0,1024.0,0.0,0.0,4.0,0.0,0.0,0.0,0.0,0.0,346.0,0.0,33.0,317.0,365623.0,365623.0,73.0,0.0,0.9702087558171115,1.0737321690710346,M2
+highD,carl,Paired-Emp,Step-Wise Coupled Two-State Handover,逐步耦合二态纯移交对照,1024,150856,23,6,17,1,23.0,1023.0,1.0,0.0,2.0,0.0,0.0,0.0,0.0,0.0,353.0,0.0,81.0,325.0,364351.0,364351.0,47.0,0.0,0.957955441621948,1.0601713992365043,M2
+highD,carl,Paired-Emp-GateOnly,Gate-Only Two-State Paired Control,仅门控二态配对对照,1024,150766,25,6,19,0,25.0,1024.0,0.0,0.0,4.0,0.0,0.0,0.0,0.0,0.0,343.0,0.0,81.0,314.0,365797.0,365797.0,73.0,0.0,0.9589073676774547,1.061224897900834,M2
+highD,carl,Compliant-Paired-Emp,Three-State Compliant Coupled Counterfactual Response,三态顺应式耦合反事实响应,1024,150774,26,6,20,0,26.0,1024.0,0.0,0.0,5.0,0.0,0.0,0.0,0.0,0.0,335.0,487.0,81.0,306.0,366220.0,366220.0,108.0,0.0,0.9624102530328855,1.065101548846461,M2
+highD,carl,Compliant-Paired-Nom,Three-State Zero-Error Nominal Paired Control,三态零误差标称配对对照,1024,150688,28,6,22,0,28.0,1024.0,0.0,0.0,7.0,0.0,0.0,0.0,0.0,0.0,317.0,432.0,22.0,286.0,368184.0,368184.0,114.0,0.0,0.9347059356602472,1.034441119730768,M2
+highD,diffusion_planner,Emp,Empirical-Error Selective Handover (16-Pair Baseline),冻结 16 对经验误差移交基线,1024,150750,24,23,1,0,24.0,1024.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,280.0,0.0,0.0,0.0,0.0,367837.0,0.0,0.0,1.187665636472616,1.0,M2
+highD,diffusion_planner,Single-Fixed,Single-Branch Unpaired Control,单分支无配对对照,1024,150560,27,26,1,0,27.0,1024.0,0.0,1.0,4.0,4.0,1.0,4.0,0.0,0.0,301.0,0.0,14.0,298.0,364940.0,364940.0,134.0,0.0,1.2514076090470212,1.0536699645227758,M2
+highD,diffusion_planner,Paired-Emp,Step-Wise Coupled Two-State Handover,逐步耦合二态纯移交对照,1024,150787,24,23,1,0,24.0,1024.0,0.0,1.0,1.0,1.0,1.0,1.0,0.0,0.0,299.0,0.0,49.0,296.0,365646.0,365646.0,42.0,0.0,1.2424936557704882,1.0461645244369555,M2
+highD,diffusion_planner,Paired-Emp-GateOnly,Gate-Only Two-State Paired Control,仅门控二态配对对照,1024,150560,27,26,1,0,27.0,1024.0,0.0,1.0,4.0,4.0,1.0,4.0,0.0,0.0,298.0,0.0,49.0,295.0,365236.0,365236.0,135.0,0.0,1.2143162575156339,1.0224394983104594,M2
+highD,diffusion_planner,Compliant-Paired-Emp,Three-State Compliant Coupled Counterfactual Response,三态顺应式耦合反事实响应,1024,150713,25,24,1,0,25.0,1024.0,0.0,1.0,2.0,2.0,1.0,2.0,0.0,0.0,298.0,183.0,49.0,295.0,365750.0,365750.0,61.0,0.0,1.2246265374286054,1.0311206284167351,M2
+highD,diffusion_planner,Compliant-Paired-Nom,Three-State Zero-Error Nominal Paired Control,三态零误差标称配对对照,1024,150661,26,25,1,0,26.0,1024.0,0.0,1.0,3.0,3.0,1.0,3.0,0.0,0.0,282.0,179.0,13.0,279.0,367364.0,367364.0,81.0,0.0,1.165018466369986,0.9809313586188346,M2
+exiD,carl,Emp,Empirical-Error Selective Handover (16-Pair Baseline),冻结 16 对经验误差移交基线,1024,119042,338,187,152,16,338.0,1008.0,16.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,690.0,0.0,0.0,0.0,0.0,44535.0,0.0,0.0,1.0944248148591669,1.0,M2
+exiD,carl,Single-Fixed,Single-Branch Unpaired Control,单分支无配对对照,1024,119438,330,179,152,16,330.0,1005.0,19.0,15.0,7.0,7.0,15.0,3.0,0.0,0.0,607.0,0.0,176.0,254.0,36948.0,45700.0,0.0,0.0,0.880619211150929,0.8046411221626486,M2
+exiD,carl,Paired-Emp,Step-Wise Coupled Two-State Handover,逐步耦合二态纯移交对照,1024,119009,337,186,152,16,337.0,1005.0,19.0,8.0,7.0,7.0,8.0,3.0,1.0,0.0,585.0,0.0,206.0,220.0,37125.0,45812.0,0.0,0.0,0.8582164145350362,0.7841711946612554,M2
+exiD,carl,Paired-Emp-GateOnly,Gate-Only Two-State Paired Control,仅门控二态配对对照,1024,119075,336,185,152,16,336.0,1005.0,19.0,9.0,7.0,7.0,9.0,3.0,1.0,0.0,585.0,0.0,207.0,212.0,37154.0,45853.0,0.0,0.0,0.8593771934593519,0.785231823868996,M2
+exiD,carl,Compliant-Paired-Emp,Three-State Compliant Coupled Counterfactual Response,三态顺应式耦合反事实响应,1024,119143,335,184,152,16,335.0,1005.0,19.0,10.0,7.0,7.0,10.0,3.0,1.0,0.0,584.0,27.0,207.0,211.0,37170.0,45869.0,6.0,0.0,0.860506297966765,0.7862635114660635,M2
+exiD,carl,Compliant-Paired-Nom,Three-State Zero-Error Nominal Paired Control,三态零误差标称配对对照,1024,118531,347,191,157,15,347.0,1005.0,19.0,10.0,18.0,14.0,10.0,7.0,4.0,0.0,456.0,21.0,188.0,178.0,38364.0,47023.0,1.0,0.0,0.8183438750452297,0.7477387792513971,M2
+rounD,flow_planner,Emp,Empirical-Error Selective Handover (16-Pair Baseline),冻结 16 对经验误差移交基线,1024,117864,373,336,37,24,372.0,1000.0,24.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,207.0,0.0,0.0,0.0,0.0,65530.0,0.0,0.0,0.8747995658927721,1.0,M2
+rounD,flow_planner,Single-Fixed,Single-Branch Unpaired Control,单分支无配对对照,1024,117864,373,336,37,23,372.0,1000.0,24.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,203.0,0.0,133.0,2683.0,27050.0,65582.0,0.0,0.0,0.8908870755592488,1.0183899378711496,M2
+rounD,flow_planner,Paired-Emp,Step-Wise Coupled Two-State Handover,逐步耦合二态纯移交对照,1024,117864,373,336,37,23,372.0,1000.0,24.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,204.0,0.0,133.0,2551.0,27029.0,65561.0,0.0,0.0,0.903291824415021,1.0325700419080241,M2
+rounD,flow_planner,Paired-Emp-GateOnly,Gate-Only Two-State Paired Control,仅门控二态配对对照,1024,117864,373,336,37,23,372.0,1000.0,24.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,203.0,0.0,133.0,2385.0,27050.0,65582.0,0.0,0.0,0.9087511900982577,1.0388107465175025,M2
+rounD,flow_planner,Compliant-Paired-Emp,Three-State Compliant Coupled Counterfactual Response,三态顺应式耦合反事实响应,1024,117867,373,336,37,23,372.0,1000.0,24.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,203.0,176.0,133.0,2385.0,27053.0,65585.0,118.0,0.0,0.9054417466795712,1.0350276588849554,M2
+rounD,flow_planner,Compliant-Paired-Nom,Three-State Zero-Error Nominal Paired Control,三态零误差标称配对对照,1024,117813,376,339,37,22,375.0,1000.0,24.0,0.0,3.0,3.0,0.0,0.0,3.0,0.0,188.0,104.0,86.0,1161.0,27296.0,65804.0,72.0,0.0,0.8852388107317211,1.0119332990618202,M2
+inD,vector_planner,Emp,Empirical-Error Selective Handover (16-Pair Baseline),冻结 16 对经验误差移交基线,1024,110056,459,239,220,41,452.0,983.0,41.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,635.0,0.0,0.0,0.0,0.0,31500.0,0.0,0.0,0.6394956842952411,1.0,M2
+inD,vector_planner,Single-Fixed,Single-Branch Unpaired Control,单分支无配对对照,1024,110421,454,232,222,41,447.0,978.0,46.0,11.0,6.0,6.0,13.0,4.0,0.0,0.0,621.0,0.0,147.0,430.0,17331.0,31767.0,0.0,0.0,0.6088031812441841,0.9520051443585866,M2
+inD,vector_planner,Paired-Emp,Step-Wise Coupled Two-State Handover,逐步耦合二态纯移交对照,1024,110108,459,238,221,41,452.0,978.0,46.0,7.0,7.0,7.0,8.0,4.0,1.0,0.0,607.0,0.0,188.0,348.0,17488.0,31911.0,0.0,0.0,0.60342911281748,0.9436015404583874,M2
+inD,vector_planner,Paired-Emp-GateOnly,Gate-Only Two-State Paired Control,仅门控二态配对对照,1024,110098,459,238,221,41,452.0,978.0,46.0,7.0,7.0,7.0,8.0,4.0,1.0,0.0,606.0,0.0,191.0,342.0,17509.0,31931.0,0.0,0.0,0.6007023537381428,0.9393376194557895,M2
+inD,vector_planner,Compliant-Paired-Emp,Three-State Compliant Coupled Counterfactual Response,三态顺应式耦合反事实响应,1024,110014,460,239,221,41,453.0,978.0,46.0,7.0,8.0,8.0,8.0,5.0,1.0,0.0,606.0,21.0,192.0,342.0,17484.0,31896.0,7.0,0.0,0.6034116445398467,0.9435742247499905,M2
+inD,vector_planner,Compliant-Paired-Nom,Three-State Zero-Error Nominal Paired Control,三态零误差标称配对对照,1024,109393,469,249,220,34,464.0,981.0,43.0,8.0,17.0,20.0,10.0,17.0,3.0,0.0,517.0,18.0,184.0,287.0,18562.0,32899.0,0.0,0.0,0.5726460057691725,0.8954650044280743,M2
+highD,carl,A,Full Autonomous Background Traffic,全程自主背景交通,1024,151350,12,4,8,2,,,,,,,,,,,,,,,,,,,,,archived
+highD,carl,Det,Deterministic Conflict-Triggered Handover,确定性冲突触发移交,1024,150722,26,5,21,0,,,,,,,,,,,,,,,,,,,,,archived
+highD,carl,Emp,Empirical-Error Selective Handover (16-Pair Baseline),冻结 16 对经验误差移交基线,1024,150930,21,6,15,0,,,,,,,,,,,,,,,,,,,,,archived
+highD,carl,R,Reference Trajectory Tracking (Log Replay),全程参考轨迹跟踪（实录回放）,1024,146880,121,101,20,0,,,,,,,,,,,,,,,,,,,,,archived
+highD,carl,Route-IDM,Route-Constrained IDM,沿参考路径的智能驾驶员模型调速,1024,150292,72,62,10,1,,,,,,,,,,,,,,,,,,,,,archived
+highD,diffusion_planner,A,Full Autonomous Background Traffic,全程自主背景交通,1024,151475,11,10,1,2,,,,,,,,,,,,,,,,,,,,,archived
+highD,diffusion_planner,Det,Deterministic Conflict-Triggered Handover,确定性冲突触发移交,1024,138566,157,156,1,0,,,,,,,,,,,,,,,,,,,,,archived
+highD,diffusion_planner,Emp,Empirical-Error Selective Handover (16-Pair Baseline),冻结 16 对经验误差移交基线,1024,150750,24,23,1,0,,,,,,,,,,,,,,,,,,,,,archived
+highD,diffusion_planner,R,Reference Trajectory Tracking (Log Replay),全程参考轨迹跟踪（实录回放）,1024,130592,259,258,1,0,,,,,,,,,,,,,,,,,,,,,archived
+highD,diffusion_planner,Route-IDM,Route-Constrained IDM,沿参考路径的智能驾驶员模型调速,1024,151949,7,6,1,0,,,,,,,,,,,,,,,,,,,,,archived
+exiD,carl,A,Full Autonomous Background Traffic,全程自主背景交通,1024,117666,361,221,141,36,,,,,,,,,,,,,,,,,,,,,archived
+exiD,carl,Det,Deterministic Conflict-Triggered Handover,确定性冲突触发移交,1024,116014,385,205,180,16,,,,,,,,,,,,,,,,,,,,,archived
+exiD,carl,Emp,Empirical-Error Selective Handover (16-Pair Baseline),冻结 16 对经验误差移交基线,1024,119042,338,187,152,16,,,,,,,,,,,,,,,,,,,,,archived
+exiD,carl,R,Reference Trajectory Tracking (Log Replay),全程参考轨迹跟踪（实录回放）,1024,108831,492,326,166,2,,,,,,,,,,,,,,,,,,,,,archived
+exiD,carl,Route-IDM,Route-Constrained IDM,沿参考路径的智能驾驶员模型调速,1024,119865,351,207,145,69,,,,,,,,,,,,,,,,,,,,,archived
+inD,vector_planner,A,Full Autonomous Background Traffic,全程自主背景交通,1024,111629,442,221,221,80,,,,,,,,,,,,,,,,,,,,,archived
+inD,vector_planner,Det,Deterministic Conflict-Triggered Handover,确定性冲突触发移交,1024,108605,483,263,220,28,,,,,,,,,,,,,,,,,,,,,archived
+inD,vector_planner,Emp,Empirical-Error Selective Handover (16-Pair Baseline),冻结 16 对经验误差移交基线,1024,110056,459,239,220,41,,,,,,,,,,,,,,,,,,,,,archived
+inD,vector_planner,R,Reference Trajectory Tracking (Log Replay),全程参考轨迹跟踪（实录回放）,1024,100719,594,381,213,2,,,,,,,,,,,,,,,,,,,,,archived
+inD,vector_planner,Route-IDM,Route-Constrained IDM,沿参考路径的智能驾驶员模型调速,1024,113577,422,192,230,175,,,,,,,,,,,,,,,,,,,,,archived
+rounD,flow_planner,A,Full Autonomous Background Traffic,全程自主背景交通,1024,130057,228,196,32,138,,,,,,,,,,,,,,,,,,,,,archived
+rounD,flow_planner,Det,Deterministic Conflict-Triggered Handover,确定性冲突触发移交,1024,122915,346,312,34,47,,,,,,,,,,,,,,,,,,,,,archived
+rounD,flow_planner,Emp,Empirical-Error Selective Handover (16-Pair Baseline),冻结 16 对经验误差移交基线,1024,117864,373,336,37,24,,,,,,,,,,,,,,,,,,,,,archived
+rounD,flow_planner,R,Reference Trajectory Tracking (Log Replay),全程参考轨迹跟踪（实录回放）,1024,111165,500,465,35,0,,,,,,,,,,,,,,,,,,,,,archived
+rounD,flow_planner,Route-IDM,Route-Constrained IDM,沿参考路径的智能驾驶员模型调速,1024,134474,186,146,40,217,,,,,,,,,,,,,,,,,,,,,archived

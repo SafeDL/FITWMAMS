@@ -1,0 +1,13 @@
+mode,horizon,n,before_change,early,opposite,consistent,no_action,censored_no_action,censored,cumulative,extra,handover,delay_median_s,domain
+A,twins,3357,1118,97,52,155,562,1373,2707,268,,,0.44,rounD
+A,window,3357,0,168,236,317,2636,0,0,545,,,1.0,rounD
+Det,twins,3357,543,57,253,243,1316,945,1730,438,397.0,776.0,0.44,rounD
+Det,window,3357,0,79,401,399,2478,0,0,707,553.0,1092.0,0.72,rounD
+Emp,twins,3357,473,56,26,69,1780,953,1493,146,154.0,154.0,0.56,rounD
+Emp,window,3357,0,70,73,127,3087,0,0,231,199.0,210.0,1.04,rounD
+Nom,twins,3357,473,55,19,68,1786,956,1493,137,145.0,145.0,0.64,rounD
+Nom,window,3357,0,68,63,124,3102,0,0,215,184.0,194.0,1.08,rounD
+R,twins,3357,502,0,0,0,1845,1010,1512,0,,,,rounD
+R,window,3357,0,3,106,26,3222,0,0,35,,,2.58,rounD
+Route-IDM,twins,3357,652,497,142,246,936,884,1897,787,,,0.36,rounD
+Route-IDM,window,3357,0,642,182,367,2166,0,0,1058,,,0.68,rounD

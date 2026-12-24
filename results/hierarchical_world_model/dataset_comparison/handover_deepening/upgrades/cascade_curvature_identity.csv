@@ -1,0 +1,5 @@
+domain,val_adjacent_nodes,false_triggers_b3_arrival,false_triggers_hop1,false_triggers_hop2,false_triggers_unbounded,note,protocol_scope
+highD,36864,0,0,0,0,identical branches on Val adjacent nodes; nominal-ego induction verified by unit tests,新一轮迭代冻结回归
+exiD,51504,0,0,0,0,identical branches on Val adjacent nodes; nominal-ego induction verified by unit tests,新一轮迭代冻结回归
+rounD,2360,0,0,0,0,identical branches on Val adjacent nodes; nominal-ego induction verified by unit tests,新一轮迭代冻结回归
+inD,6544,0,0,0,0,identical branches on Val adjacent nodes; nominal-ego induction verified by unit tests,新一轮迭代冻结回归

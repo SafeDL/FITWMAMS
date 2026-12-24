@@ -1,0 +1,8 @@
+domain,run,method,source,identities,excluded,overlap
+exiD,0,submodular_handback,history,2633,344164,0
+exiD,0,submodular_handback,held_out_tail,2633,22500,0
+exiD,0,submodular_handback,held_out_natural,2633,22500,0
+exiD,0,submodular_handback,quota,2633,45064,0
+exiD,0,submodular_handback,development_448,2633,1344,0
+exiD,0,submodular_handback,pilot_failures,2633,1575,0
+exiD,0,submodular_handback,native_history,2633,192170,0

@@ -1,0 +1,9 @@
+domain,variant,source,events,max_c0_jump_m,mean_da_switch,max_da_switch,mean_dsteer_or_yaw_switch,prefix_bitwise_equal
+exiD,既有规则基座,val_forced,500,0,1.183161177,11,0.0362192465,1
+exiD,既有规则基座,generated_first_handover,100,0,3.110592694,11,0.04106764505,1
+exiD,变分因果风格编码器加原物理基座,val_forced,500,0,1.169130933,11,0.02911159104,1
+exiD,变分因果风格编码器加原物理基座,generated_first_handover,100,0,3.127520375,11,0.03766533551,1
+exiD,风格条件紧凑平滑 Frenet 走廊网格规划器,val_forced,500,0,1.168783177,11,0.02850674787,1
+exiD,风格条件紧凑平滑 Frenet 走廊网格规划器,generated_first_handover,100,0,3.404697613,11,0.03768409906,1
+exiD,风格条件可微物理基座加走廊限幅神经残差,val_forced,500,0,1.158607963,11,0.03221136967,1
+exiD,风格条件可微物理基座加走廊限幅神经残差,generated_first_handover,100,0,3.130079499,11,0.04183394842,1

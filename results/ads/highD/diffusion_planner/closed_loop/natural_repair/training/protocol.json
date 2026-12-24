@@ -1,0 +1,21 @@
+{
+  "master": 20260926,
+  "group": "diffusion_planner",
+  "domain": "highD",
+  "planner": "diffusion_planner",
+  "world": "integrated_conformal_counterfactual",
+  "shield": false,
+  "base_sha256": "7a441df91ebe1c912d8262010c40486da24f425f757e2b4228072e251ab67d45",
+  "updates": 250,
+  "batch": 8,
+  "selection_protocol_sha256": "ea2cd853e3a1f0546cc1822571796ddd06d45719495f21ceae05b174fbbd2568",
+  "roster_sha256": "e94b1005ffdf672b4f6c1a7c19c8bfaf4eccefe67ceff5f8bf5d2f3c8da1fa14",
+  "supply_protocol_sha256": "b1cc3064e156e78bacd47cf13b2cbcaf026e762aa3d22c762350128adcf4e69a",
+  "targets": [
+    [
+      "minimal_k_star_natural",
+      "minimal"
+    ]
+  ],
+  "recipe": "native_execution_command_alignment"
+}

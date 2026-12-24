@@ -88,12 +88,10 @@ Val 通道释放的方向性响应仍为完整模型 **0/6**、相同实际前�
 
 ## 6. 图表、核查与复现
 
-- 新增[真实条件短时行为图](../../../../../../figures/hierarchical_world_model/highD/natural_traffic/real_conditioned_short_horizon_behavior.png)：动作密度、六情境动作 CRPS、速度与同前车净距 CRPS。
-- 更新[交接时序图](../../../../../../figures/hierarchical_world_model/highD/interactive_response/paired_response_timing_and_observation.png)：分解两段时延，保留全体分母、未响应及接触截断。仅增加一张图，未新增图片子目录。
-- [综合数值表](evidence_summary.csv)、[配对差与区间](paired_differences.csv)、[紧迫程度分层](urgency_summary.csv)、[拓扑分层](topology_summary.csv)、[窗内机动](maneuver_summary.csv)和[图注](../../figures/captions.json)提供写作与排版数据。图件为真实 Times New Roman、蓝橙风格、300 dpi PNG；面板对齐、文字下限和渲染碰撞审查均通过。临时 PDF 只用于几何审查，未交付 PDF。
+- [综合数值表](evidence_summary.csv)、[配对差与区间](paired_differences.csv)、[紧迫程度分层](urgency_summary.csv)、[拓扑分层](topology_summary.csv)、[窗内机动](maneuver_summary.csv)和[图注](../../figures/captions.json)提供写作与排版数据。
 - [执行审计](execution_audit.json)：9306 组评分与展开首动作逐位相同，接触前最大位置／速度积分残差为 **3.052×10⁻⁵ m／7.629×10⁻⁶ m/s**，固定资产与执行源码未改动。
 - 原执行时56项相关测试通过，包括 CRPS 全样本对公式、动作投影、随机身份、历史、动力学和交接。
 
-在 `tread` 环境从项目根目录运行 `python hierarchical_world_model/highD/evaluate_traffic_response_evidence.py val` 或 `test`，可核对已保存的源和轨迹哈希。重算统计时依次运行 `analyze_traffic_response_evidence.py` 的 `behavior`、`handover`、`audit`、`summarize` 阶段，再运行 `plot_traffic_response_evidence.py`。重做已封存的执行按原始源码快照与资产身份另行复现。
+[源数据核对](source_checks.json)与[执行身份](execution_freeze.json)记录原实验的复核范围。
 
 文献方法对应沿用原方案：[Dynamic IDM](https://doi.org/10.1016/j.trc.2024.104719)对应短时 RMSE／CRPS；[LitSim](https://arxiv.org/html/2403.04299v2)与[InterSim](https://arxiv.org/pdf/2210.14413)对应交互中的接管范围、进度和接触；[Schumann 等](https://doi.org/10.1038/s41467-026-73345-0)对应情境、动作与时序的验证组织。本工程没有复现它们的模型，不进行跨数据集数值排名。

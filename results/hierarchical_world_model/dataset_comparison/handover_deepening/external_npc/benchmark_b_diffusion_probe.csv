@@ -1,0 +1,5 @@
+domain,group,planner,method,scenarios,ego_collisions,ego_offroad,npc_npc_collisions,background_invalid,handovers,mean_batch_share_s,wallclock_ratio_vs_baseline,exceeds_1p5x,protocol_scope
+exiD,exiD,CaRL,M2-Final（融合深化移交与风格接管）,128,24,25,0,0,58,0.6029374943673247,1.016013134552384,False,新一轮迭代冻结回归
+exiD,exiD,CaRL,Diffusion-NPC（严格因果局部滚动扩散）,128,32,26,5,5,59,0.6225216327284215,1.0490144688360392,False,新一轮迭代冻结回归
+rounD,rounD,Flow-Planner,M2-Final（融合深化移交与风格接管）,128,49,3,0,1,25,1.194641319087168,0.439235383526062,False,新一轮迭代冻结回归
+rounD,rounD,Flow-Planner,Diffusion-NPC（严格因果局部滚动扩散）,128,49,2,2,12,23,1.1849895591940367,0.4356867079607464,False,新一轮迭代冻结回归

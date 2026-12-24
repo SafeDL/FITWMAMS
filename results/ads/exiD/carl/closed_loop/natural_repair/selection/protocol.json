@@ -1,0 +1,15 @@
+{
+  "group": "exiD",
+  "rule": "marginal_gain_gt_zero",
+  "pool_mode": "witnessed_Q",
+  "supply_protocol_sha256": "3b1068dd051dd6512ac5fd47a372a23bd2787e89fcdf919f6abd7d1ffea64519",
+  "choices_sha256": "4464372f5ddd49afd4ecfb38a881ce9863b3ed3f77d28da60043b1e8b82f2736",
+  "roster_sha256": "9ccb91d0fc40ee8dca78e2768202263128900a59e1bccfae2f7095ad794a9d20",
+  "capacity_sha256": "fa2aa578036c98aa499e24b0e9022df8d637e1f1a94d91169ddf64ec3027d531",
+  "targets": [
+    [
+      "minimal_k_star_natural",
+      "minimal"
+    ]
+  ]
+}

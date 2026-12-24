@@ -1,0 +1,17 @@
+{
+  "master": 20260926,
+  "rule": "f2f8a1be77318665d6669385d8c11e3e7a52f108618378d2718b4b27ea29541e",
+  "width": 16,
+  "group": "diffusion_planner",
+  "source": "52104006e5e12c524c6642fae7a90ecceb4c429824c2384be798900269b4d3ef",
+  "execution": "4ad717643c907c833d598da6b8d1aad1ed94525036fed379dc91d206c3c984a9",
+  "roster": "cebe85100facee33df1c904802b1e73426ead772cd140d5f8fd6f9b030356509",
+  "replay": "new Emp and alternatives in identical batches, log archived discrepancies",
+  "original": "e5e9d7a7e2c18d65fa91daafd4150e8414f898cb26ccf2cbf0b35f36fbd84926",
+  "arms": [
+    "Emp",
+    "Single",
+    "Paired-Nom",
+    "Paired-Emp"
+  ]
+}

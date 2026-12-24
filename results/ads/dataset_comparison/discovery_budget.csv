@@ -1,0 +1,5 @@
+domain,phase,run,arm,action,shared_steps,paid_steps,new_failure_roots,distinct_witnessed,new_sequential_1m,pilot_fresh_share
+exiD,development,0,adaptive,fresh,126503,33351,5,1,1,0.4809378537596419
+exiD,development,0,adaptive,local,126503,290146,6,125,55,0.4809378537596419
+rounD,development,0,adaptive,fresh,102608,64080,14,11,11,0.5372522606404466
+rounD,development,0,adaptive,local,102608,283312,7,206,111,0.5372522606404466

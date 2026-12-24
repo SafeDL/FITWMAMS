@@ -1,0 +1,10 @@
+group,domain,planner,run,source,identities,excluded,overlap
+exiD,exiD,carl,0,history,1801,344164,0
+exiD,exiD,carl,0,held_out_tail,1801,22500,0
+exiD,exiD,carl,0,held_out_natural,1801,22500,0
+exiD,exiD,carl,0,quota,1801,45064,0
+exiD,exiD,carl,0,development_448,1801,1344,0
+exiD,exiD,carl,0,pilot_failures,1801,1575,0
+exiD,exiD,carl,0,development,1801,41186,0
+exiD,exiD,carl,0,previous_runs,1801,0,0
+exiD,exiD,carl,0,native_history,1801,192170,0

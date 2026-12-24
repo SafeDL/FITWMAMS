@@ -1,0 +1,21 @@
+domain,arm,display_name_en,display_name_zh,windows,actors,neutral,script,neutral_rate,ade_m,spatial,spatial_added,related,responses,early,delay_frames,max_switch_error_m,prefix_equal,window_s,decisions,audited,preexisting,entry_anomalies
+highD,Single-Fixed,Single-Branch Unpaired Control,单分支无配对对照,1,2,0,0,0.0,0.041979924,0,0,1,0,0,,0.0,True,11.553180374699878,596,596,0,0
+highD,Paired-Emp,Step-Wise Coupled Two-State Handover,逐步耦合二态纯移交对照,1,2,0,0,0.0,0.041979924,0,0,1,0,0,,0.0,True,11.555707135470584,596,596,0,0
+highD,Paired-Emp-GateOnly,Gate-Only Two-State Paired Control,仅门控二态配对对照,1,2,0,0,0.0,0.041979924,0,0,1,0,0,,0.0,True,11.57871062293998,596,596,0,0
+highD,Compliant-Paired-Emp,Three-State Compliant Coupled Counterfactual Response,三态顺应式耦合反事实响应,1,2,0,0,0.0,0.041979924,0,0,1,0,0,,0.0,True,11.55180453520734,596,596,0,0
+highD,Compliant-Paired-Nom,Three-State Zero-Error Nominal Paired Control,三态零误差标称配对对照,1,2,0,0,0.0,0.041979924,0,0,1,0,0,,0.0,True,0.706812518183142,596,596,0,0
+exiD,Single-Fixed,Single-Branch Unpaired Control,单分支无配对对照,1,8,0,0,0.0,0.2074329016419302,1,0,2,0,0,,0.0,True,4.183841366553679,192,192,0,0
+exiD,Paired-Emp,Step-Wise Coupled Two-State Handover,逐步耦合二态纯移交对照,1,8,0,0,0.0,0.2074329016419302,1,0,2,0,0,,0.0,True,4.17424719806877,192,192,0,0
+exiD,Paired-Emp-GateOnly,Gate-Only Two-State Paired Control,仅门控二态配对对照,1,8,0,0,0.0,0.2074329016419302,1,0,2,0,0,,0.0,True,4.168984339921735,192,192,0,0
+exiD,Compliant-Paired-Emp,Three-State Compliant Coupled Counterfactual Response,三态顺应式耦合反事实响应,1,8,0,0,0.0,0.2074329016419302,1,0,2,0,0,,0.0,True,4.160619253118057,192,192,0,0
+exiD,Compliant-Paired-Nom,Three-State Zero-Error Nominal Paired Control,三态零误差标称配对对照,1,8,0,0,0.0,0.2074329016419302,1,0,2,0,0,,0.0,True,0.3277523198339622,192,192,0,0
+rounD,Single-Fixed,Single-Branch Unpaired Control,单分支无配对对照,1,5,0,1,0.0,0.6156725346359642,2,0,2,1,0,33.0,1.5543122344752194e-15,True,1.108153443841729,64,64,0,0
+rounD,Paired-Emp,Step-Wise Coupled Two-State Handover,逐步耦合二态纯移交对照,1,5,0,1,0.0,0.6156725346359642,2,0,2,1,0,33.0,1.5543122344752194e-15,True,1.1159967630228491,64,64,0,0
+rounD,Paired-Emp-GateOnly,Gate-Only Two-State Paired Control,仅门控二态配对对照,1,5,0,1,0.0,0.6156725346359642,2,0,2,1,0,33.0,1.5543122344752194e-15,True,1.112024786969414,64,64,0,0
+rounD,Compliant-Paired-Emp,Three-State Compliant Coupled Counterfactual Response,三态顺应式耦合反事实响应,1,5,0,1,0.0,0.6156725346359642,2,0,2,1,0,33.0,1.5543122344752194e-15,True,1.1119375430280345,64,64,0,0
+rounD,Compliant-Paired-Nom,Three-State Zero-Error Nominal Paired Control,三态零误差标称配对对照,1,5,0,1,0.0,0.6156725346359642,2,0,2,1,0,33.0,1.5543122344752194e-15,True,0.2298314492509234,64,64,0,0
+inD,Single-Fixed,Single-Branch Unpaired Control,单分支无配对对照,1,1,0,0,0.0,0.6062832940609695,0,0,1,0,0,,0.0,True,0.0666484749235678,27,27,0,0
+inD,Paired-Emp,Step-Wise Coupled Two-State Handover,逐步耦合二态纯移交对照,1,1,0,0,0.0,0.6062832940609695,0,0,1,0,0,,0.0,True,0.0659858385624829,27,27,0,0
+inD,Paired-Emp-GateOnly,Gate-Only Two-State Paired Control,仅门控二态配对对照,1,1,0,0,0.0,0.6062832940609695,0,0,1,0,0,,0.0,True,0.0659090722620021,27,27,0,0
+inD,Compliant-Paired-Emp,Three-State Compliant Coupled Counterfactual Response,三态顺应式耦合反事实响应,1,1,0,0,0.0,0.6062832940609695,0,0,1,0,0,,0.0,True,0.0662129737029317,27,27,0,0
+inD,Compliant-Paired-Nom,Three-State Zero-Error Nominal Paired Control,三态零误差标称配对对照,1,1,0,0,0.0,0.6062832940609695,0,0,1,0,0,,0.0,True,0.0662596551410388,27,27,0,0

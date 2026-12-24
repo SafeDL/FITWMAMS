@@ -1,0 +1,20 @@
+{
+  "protocol": "a2c6655acd18a714d01d2f0df82667d5dd4519d0e32e87ac2ffda9ae47b9ea23",
+  "weight": "9e83220efa88654fb6163d6830428c03f8456f46e56e489c530062ccb903fe1d",
+  "updates": 250,
+  "shield": false,
+  "group": "inD",
+  "domain": "inD",
+  "planner": "vector_planner",
+  "candidate": "matched_keep",
+  "weight_sha256": "9e83220efa88654fb6163d6830428c03f8456f46e56e489c530062ccb903fe1d",
+  "selected": 0,
+  "unique_roots": 0,
+  "train_seconds": 55.82096303801518,
+  "final_loss": 0.0,
+  "all_finite": true,
+  "curve_sha256": "730dd37116a368f476317a696448f982b65b99635da1fef620b01359e12cea70",
+  "master": 20260926,
+  "correction_samples": 0,
+  "trainer_sha256": "71e1b35b8176f44486ac1f25bcb59ba428a8a1b1a0e9162f4af8531419305254"
+}

@@ -1,0 +1,11 @@
+{
+  "master": 20260926,
+  "stream": 1474138488,
+  "policy": "7a441df91ebe1c912d8262010c40486da24f425f757e2b4228072e251ab67d45",
+  "source": "8c0f13de3a48c1b503598f3c014b847aa28586fab797b1e03c7a5f9dee32244b",
+  "anchors": 8,
+  "batch": 32,
+  "roots": 1024,
+  "purpose": "repair",
+  "input": "8f419f66840fc9deb824fbb60bc51ed5cc17005572c6a75aa7fab6d4016e2b34"
+}

@@ -1,0 +1,38 @@
+{
+  "dataset": "inD",
+  "n": 1024,
+  "kinds": [
+    "tail"
+  ],
+  "seed": 3829840947,
+  "inputs": {
+    "/home/hp/FITWMAMS/ads/comparison/lane_panels.py": "79127e49ef82af5fac8e264ce1e8aa7ed3a3ab7dd9c4ce711743faf1308b61e7",
+    "/home/hp/FITWMAMS/ads/common/cross_domain_seal.py": "7ad95b19db847cc5464036c4a0fb2417b23fa7919b595de8cabd5e838a47bc40",
+    "results/ads/dataset_comparison/safety_protocol.json": "e3ab640d8e76b1e6b687852ed22819af715922443eeef34798d8c0a49501917f",
+    "/home/hp/FITWMAMS/results/hierarchical_world_model/inD/world_assets/causal_response_frozen.json": "d0a5421a5e159b56e35d19569b4e945dbd14a41d44abfecc3823f5e606574fba",
+    "/home/hp/FITWMAMS/results/hierarchical_world_model/inD/world_assets/frozen.json": "f9845728eb1de443085e79f14d3bd08c6f0a1f2dc0e6134dfdfcba5203c62971",
+    "/home/hp/FITWMAMS/results/hierarchical_world_model/inD/qualification/gate_a_qualification/tail.json": "63e0c315ef87e7517af33ec31d93fc709f93f1e40ecdeeddca6b846c90ac3991",
+    "/home/hp/FITWMAMS/results/hierarchical_world_model/inD/slots/inputs.json": "280a70c41f599a1e63a35b053374fced6a0633f617f5685a9acddd7b4180fc22",
+    "/home/hp/FITWMAMS/results/diffusion/inD/reference_diffusion.pt": "a3e223b3738008ca3c9a327e717996ce0576d6e26158836d8959c5b0cbba03da",
+    "/home/hp/FITWMAMS/results/hierarchical_world_model/inD/qualification/gate_a_qualification/heavy_share_calibration.json": "b374092ec8c99cf956a3ef2b7767e96f7508219d513ed4710f58b36413ef168c",
+    "/home/hp/FITWMAMS/results/hierarchical_world_model/inD/qualification/gate_a_qualification/maneuver_calibration.json": "d15ea3358231dc2172a2d12506dc61cda27bc0826a1f8e5c17ac127d57abf687",
+    "/home/hp/FITWMAMS/results/normalizing_flow/inD/tail_staged_flow.pt": "7556f30cc2128372aac001793734e04bc5ce82798e4cd50c5bcae31f9423908a"
+  },
+  "history_files": 8219,
+  "calibration": {
+    "heavy_share_calibration": {
+      "registered": "b374092ec8c99cf956a3ef2b7767e96f7508219d513ed4710f58b36413ef168c",
+      "current": "b374092ec8c99cf956a3ef2b7767e96f7508219d513ed4710f58b36413ef168c",
+      "strata": "bac7e0db0bd2378d4e389c264b28c125fee53913cf7c4287d16718b8ac61d5e9"
+    },
+    "maneuver_calibration": {
+      "registered": "d15ea3358231dc2172a2d12506dc61cda27bc0826a1f8e5c17ac127d57abf687",
+      "current": "d15ea3358231dc2172a2d12506dc61cda27bc0826a1f8e5c17ac127d57abf687",
+      "strata": "f83db959f3b69cc84437f2ea9deb014d9255f3b745f4ee79e24577c7d02cce20"
+    }
+  },
+  "history_hashes": 288980,
+  "history": "2bd1615654bbef1875743f79bb57c90cfd5b1953062a128d8e1ad3afdc224be9",
+  "identity_scope": "all archived SHA256 values including non-identity hashes",
+  "max_attempts": 50000
+}

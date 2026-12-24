@@ -1,0 +1,17 @@
+{
+  "master": 20260926,
+  "rule": "661e3895c95883fb842993a180f775d86efa83a26ce79dad1c0e0d7acdcec868",
+  "width": 1,
+  "group": "exiD",
+  "source": "52104006e5e12c524c6642fae7a90ecceb4c429824c2384be798900269b4d3ef",
+  "execution": "4ad717643c907c833d598da6b8d1aad1ed94525036fed379dc91d206c3c984a9",
+  "roster": "a117717e49ba3d6fc36e921a3874b9e10214d45e1033581a578aecc55de243a3",
+  "replay": "new Emp and alternatives in identical batches, log archived discrepancies",
+  "original": "4cfb79269bd0a652ccebc4167173cfe32571ec65260aed6223f2588f615a6560",
+  "arms": [
+    "Emp",
+    "Single",
+    "Paired-Nom",
+    "Paired-Emp"
+  ]
+}

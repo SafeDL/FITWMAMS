@@ -1,0 +1,31 @@
+{
+  "domain": "highD",
+  "alpha_pct": 1,
+  "q_global": 3.703738420265757,
+  "cells": [
+    {
+      "stratum": "S0",
+      "n": 21679222,
+      "weight": 0.9999907746617968,
+      "q_raw": 3.703738420265757,
+      "q": 3.703738420265757,
+      "sparse_fallback": false
+    },
+    {
+      "stratum": "S1",
+      "n": 0,
+      "weight": 0.0,
+      "q_raw": null,
+      "q": 3.703738420265757,
+      "sparse_fallback": true
+    },
+    {
+      "stratum": "S2",
+      "n": 0,
+      "weight": 0.0,
+      "q_raw": null,
+      "q": 3.703738420265757,
+      "sparse_fallback": true
+    }
+  ]
+}

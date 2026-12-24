@@ -1,0 +1,18 @@
+{
+  "arms": [
+    "R",
+    "A",
+    "Route-IDM",
+    "Det",
+    "Emp"
+  ],
+  "det_m": 0.0,
+  "weights": [
+    "16c5f47aa1b9aa520ff911b1456b4a055ec89c5785581f9ba006f45d3325432a",
+    "7c122b6922ce24c513b6cc946d7e7df9b884863ae1e80fdae6e06890055e70fc"
+  ],
+  "panel": "87c0ce7bcb93e1373bbf45acc0764aa03a2ec4bfd27a0e4c64f991d76e32bbb2",
+  "runner": "80c65cc077cfeffa69bca17776a2452ba6ddec20da8f90d86e61f9c6109169b4",
+  "shield": false,
+  "budget": 2400
+}

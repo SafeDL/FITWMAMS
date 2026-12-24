@@ -1,0 +1,17 @@
+domain,pool,ranking,method,attempts,executions,admitted,unaligned,invalid,failure,steps,selection_s,scored,nonzero,changed,groups
+exiD,all,empirical,original,242,115,115,0,0,34,33229,0.0,0,0,0,242
+exiD,all,gap,original,242,168,168,0,2,29,51847,0.0,0,0,0,242
+exiD,all,random,original,242,189,189,0,0,23,58367,0.0,0,0,0,242
+exiD,pair,empirical,original,47,35,35,0,0,10,10443,0.0,0,0,0,47
+exiD,pair,gap,original,47,35,35,0,0,5,10636,0.0,0,0,0,47
+exiD,pair,random,fallback,79,63,32,0,0,3,20400,0.006457612093071999,0,0,0,47
+exiD,pair,random,original,47,38,38,0,1,0,12069,0.0,0,0,0,47
+exiD,pair,random,scored,79,63,32,0,0,3,20400,0.0280574908538219,79,15,5,47
+rounD,all,empirical,original,259,186,186,0,10,80,60157,0.0,0,0,0,259
+rounD,all,gap,original,259,171,171,0,5,81,57277,0.0,0,0,0,259
+rounD,all,random,original,259,186,186,0,13,25,64895,0.0,0,0,0,259
+rounD,pair,empirical,original,251,179,179,0,9,78,57971,0.0,0,0,0,251
+rounD,pair,gap,original,251,164,164,0,5,78,55223,0.0,0,0,0,251
+rounD,pair,random,fallback,346,180,95,0,10,16,76500,0.037483727064673324,0,0,0,251
+rounD,pair,random,original,251,184,184,0,14,31,62700,0.0,0,0,0,251
+rounD,pair,random,scored,347,181,96,0,10,18,76570,0.1542832979466593,347,89,50,251

@@ -1,0 +1,6 @@
+gate,passed,failures
+Gate_A_Test_Fidelity,True,
+Gate_B_Seam_Continuity,True,
+Gate_C_Mechanism_Ordering,True,
+Gate_D_Runtime_Budget,True,
+Gate_E_Prefix_Observability,True,

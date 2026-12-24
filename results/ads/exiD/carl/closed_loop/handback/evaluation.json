@@ -1,0 +1,16 @@
+{
+  "protocol": "c3fb736c74e2c8c5f99a02d195f2f9f56c018cc53c3061aca8b32e89107c8763",
+  "weights": {
+    "Base": "16c5f47aa1b9aa520ff911b1456b4a055ec89c5785581f9ba006f45d3325432a",
+    "full_coverage_full_teacher": "cd032452a66691afbc93308937b575933a023fc6ede312bb4b28c39c3988c8c7",
+    "full_coverage_fixed_k1": "ed22fcec6ec5da700b0b80bc3de8843523460122d2f12641b65e18381240ed61",
+    "full_coverage_fixed_k4": "17951ea23de5df431225bcfc5b1b1ce6e03799668fb801b5377c8acf3d4234f5",
+    "full_coverage_minimal_k_star": "659f6d9a36c6b98d6d3457e916cdf0b8fb5990eb4cc3b57691427583ce82dd8a",
+    "full_coverage_minimal_k_star_seam": "c40ff20762b130fa98a9007c43015e82c85ae8fcff03a6cefe86a01abd171c6c",
+    "common_support_full_teacher": "697787fd66aa8f8ca011266613079758e6f71f265aa809a7fca03137ffe94ec5",
+    "common_support_fixed_k1": "79e9ee07d17d59b5ac655276a7d98b3133a30cdc70f73cb2cca5e08b6d60a6eb",
+    "common_support_fixed_k4": "f2c1cb76d547f9e947a78b2f3d74f2c1cbcf0c0006149a32357dfcdd4bf808b7",
+    "common_support_minimal_k_star": "79e9ee07d17d59b5ac655276a7d98b3133a30cdc70f73cb2cca5e08b6d60a6eb"
+  },
+  "shield": false
+}

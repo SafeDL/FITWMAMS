@@ -1,0 +1,13 @@
+instance,device,arm,identical_repeats,step,collision,offroad,matches_archive,matches_replay
+fc5844b3a8b3f98625f446a78d6eb14dbb7a063f994f8bc17997fa75c5c309d5,cuda,base,True,149,False,False,True,True
+fc5844b3a8b3f98625f446a78d6eb14dbb7a063f994f8bc17997fa75c5c309d5,cuda,repair,True,139,True,False,False,True
+282d5ba3e7b63a9186212b5872bb8090d9afcb2e1062c19cd1f312622d7d51a7,cuda,base,True,46,True,False,False,True
+282d5ba3e7b63a9186212b5872bb8090d9afcb2e1062c19cd1f312622d7d51a7,cuda,repair,True,149,False,False,False,True
+90588456e62b7a9b8a5a0c6ebe6694a066315be0163ce3ce56cd2d1ae774c3aa,cuda,base,True,149,False,False,True,True
+90588456e62b7a9b8a5a0c6ebe6694a066315be0163ce3ce56cd2d1ae774c3aa,cuda,repair,True,83,True,False,False,True
+fc5844b3a8b3f98625f446a78d6eb14dbb7a063f994f8bc17997fa75c5c309d5,cpu,base,True,149,False,False,True,True
+fc5844b3a8b3f98625f446a78d6eb14dbb7a063f994f8bc17997fa75c5c309d5,cpu,repair,True,138,True,False,True,False
+282d5ba3e7b63a9186212b5872bb8090d9afcb2e1062c19cd1f312622d7d51a7,cpu,base,True,149,False,False,True,False
+282d5ba3e7b63a9186212b5872bb8090d9afcb2e1062c19cd1f312622d7d51a7,cpu,repair,True,46,True,False,True,False
+90588456e62b7a9b8a5a0c6ebe6694a066315be0163ce3ce56cd2d1ae774c3aa,cpu,base,True,149,False,False,True,True
+90588456e62b7a9b8a5a0c6ebe6694a066315be0163ce3ce56cd2d1ae774c3aa,cpu,repair,True,84,True,False,True,False

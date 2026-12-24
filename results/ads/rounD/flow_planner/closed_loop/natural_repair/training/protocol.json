@@ -1,0 +1,25 @@
+{
+  "master": 20260926,
+  "group": "rounD",
+  "domain": "rounD",
+  "planner": "flow_planner",
+  "world": "integrated_conformal_counterfactual",
+  "shield": false,
+  "base_sha256": "c2fc82df949418fcbb4542b272c21e208bd9f267c05dde02a111134c54fcd5ac",
+  "updates": 400,
+  "batch": 8,
+  "selection_protocol_sha256": "45543781305a664a9ac8f9f8ae15b7691f8e99517915693e794ae5397e805779",
+  "roster_sha256": "ce2be47d66333877605a193992992a1787ff146f3f594d5afd59dfce50e6d14b",
+  "supply_protocol_sha256": "72fa05a5ffd9722cc857ac2334ff62148efc2598bf8fe9dd9623a0ab07f6a243",
+  "targets": [
+    [
+      "minimal_k_star_natural",
+      "minimal"
+    ],
+    [
+      "fixed_k1_natural",
+      "single"
+    ]
+  ],
+  "recipe": "natural_keep_reset_conditional_repair_400_split_lr_ema_router_guard"
+}

@@ -1,0 +1,10 @@
+{
+  "master": 20260926,
+  "source": "873688b18c0c8f423a6f2d220028857fe818d3ef11eecb9ce1679cd46553579b",
+  "original": "6ac8c7087d361d3c478f97ebdad70326ff28d61b197d349a1598845a84015385",
+  "batch": 0,
+  "width": 16,
+  "selection": "first batch with any unequal pre-gate prefix",
+  "check": "keep inference slots at original width; discard finished outputs; no extra traffic steps after termination",
+  "scope": "numerical diagnostic only; preserve every original outcome and denominator"
+}

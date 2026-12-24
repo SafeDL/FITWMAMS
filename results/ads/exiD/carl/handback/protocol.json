@@ -1,0 +1,61 @@
+{
+  "master": 20260926,
+  "traffic": "Emp",
+  "sources": {
+    "/home/hp/FITWMAMS/ads/carl/exiD/handback.py": "8ce82178687492ecd67e05153812e730437820f20d2873b3f3bde686f48c36dd",
+    "/home/hp/FITWMAMS/ads/carl/exiD/handback_inputs.py": "e8c5bedb8b55fde5ab3a31ef45dc9fbb2d4227c69da179a6de4185a3d0d29907",
+    "/home/hp/FITWMAMS/ads/common/handback.py": "019be2ba0ad51a4d5b973af21c73f33ef269dfe3cabba3f3ae9e830a4c2ce1ad",
+    "/home/hp/FITWMAMS/ads/carl/exiD/highway_search.py": "fcd07c795f079015b15efc35354520f635f80d63e4892d5da6781191c3b8e71b",
+    "/home/hp/FITWMAMS/ads/carl/exiD/highway_witness.py": "884b679e9a173dd35b36cab623babdb5deef976dfdbb6ed9bab769710e129dda",
+    "/home/hp/FITWMAMS/ads/carl/exiD/handback_pilot.py": "4e540eb737a0ef8a710a9d71d44a256a26a2c9aa4cbdee1eb279915e7fd0551b",
+    "/home/hp/FITWMAMS/results/ads/exiD/carl/handback/failures.csv": "1f2b0bdf7b2d600a9524e9706ea641d3fb4a2401a6ea4ce7a1915ceefcf340a7",
+    "/home/hp/FITWMAMS/results/ads/exiD/challenge/selection.csv": "bec191566d2062fefc178e71231ed547030c929473772d0264ed0425a715633c",
+    "/home/hp/FITWMAMS/results/ads/exiD/carl/base_adaptation/base.pth": "16c5f47aa1b9aa520ff911b1456b4a055ec89c5785581f9ba006f45d3325432a",
+    "/home/hp/FITWMAMS/results/hierarchical_world_model/exiD/world_assets/frozen.json": "9ba8addcb1c91cdb1392be62b09496dbbf69943699348d2570610bf5967039d9",
+    "/home/hp/FITWMAMS/results/ads/exiD/carl/search/adaptive_0/outcomes.csv": "ca487a44a4ff3887e3d6a54d4433acc1e7333a863b40382c2d03a423fa939bf1",
+    "/home/hp/FITWMAMS/results/ads/exiD/carl/search/adaptive_1/outcomes.csv": "f2f2bac23eb5ebba0331d324204141d000cb558e099661e86d6034636f8028b2",
+    "/home/hp/FITWMAMS/results/ads/exiD/carl/search/adaptive_2/outcomes.csv": "f65c322fb56435b56c49141bb09f16481348c467baa8556a5b92213f38850442",
+    "/home/hp/FITWMAMS/results/ads/exiD/carl/diagnostic_search/acceptance/natural/admission.csv.gz": "01d4e0189a9d02052b641129cd81c00c2eb6a59f09feba60f609c673744deb1f",
+    "/home/hp/FITWMAMS/results/ads/exiD/carl/diagnostic_search/acceptance/natural_extension/admission.csv.gz": "84cb8175c2a32b8f6691ca67286d3f6720851435e0e676724f05e555c173b99e",
+    "/home/hp/FITWMAMS/results/ads/exiD/carl/diagnostic_search/acceptance/tail/admission.csv.gz": "88f91589df28faf5d07f4434e25ea696cacb6e212874a5def36eb0ee4e9cda65",
+    "/home/hp/FITWMAMS/results/ads/exiD/carl/diagnostic_search/acceptance/tail_extension/admission.csv.gz": "d8cdb56ac3f37edca87cef6170be9862008453360a9cecfe66f59b2233791c06",
+    "results/hierarchical_world_model/exiD/paired_feasibility/validation.csv": "462c87ef7b3aa387e4ea4115360d980f6af5a69cbaa00c33c9caf0a47c9d0866",
+    "results/hierarchical_world_model/highD/paired_feasibility/validation.csv": "17574fd39cca054c797cc56405a23c9c91fb68a92d3cdcda289c81e5edab3446",
+    "results/hierarchical_world_model/inD/paired_feasibility/validation.csv": "0163e39f5e3fabb7ccc60e274d5d79bfd4bec1c3364b3e86dfa6754f381bde83",
+    "results/hierarchical_world_model/rounD/paired_feasibility/validation.csv": "c86f9b6f5b4f94b354611012c8857f0850f00b5ad280a77132abb8763fcce7e6"
+  },
+  "shield": false,
+  "cases": 730,
+  "arms": [
+    "full",
+    "single",
+    "fixed",
+    "minimal"
+  ],
+  "fixed": 4,
+  "gaps": [
+    15,
+    40,
+    70
+  ],
+  "counts": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "modes": [
+    "brake",
+    "yield",
+    "clear"
+  ],
+  "cap_per_instance": 16688,
+  "return_check": "student must execute at least one step",
+  "solution": "lexicographic count, energy in clipped first physical commands, start, mode, amplitude",
+  "hold": "positive route progress, no backward travel, no final second under 0.5 m/s, valid completion",
+  "double": "new world; require bit-identical states, commands, presence, raw actions and duration",
+  "scope": "all valid failures from three legacy adaptive training ledgers, old challenge development only",
+  "fit": "same number of unique training ancestors up to 100, 250 updates, frozen keep stream, no shield",
+  "sampling": "prefer instances passing all four arms, then number of arms, then master-seeded identity; one per ancestor",
+  "pilot": "collision and offroad counts on original failures and full 448-root challenge; no tuning"
+}

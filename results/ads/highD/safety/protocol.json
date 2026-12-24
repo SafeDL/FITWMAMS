@@ -1,0 +1,14 @@
+{
+  "seed": 20260926,
+  "sizes": {
+    "calibration": 256,
+    "natural": 1024,
+    "tail": 1024,
+    "mechanism": 1024,
+    "knots": 256
+  },
+  "source": "a2c660e2d4abf2caa0aaa8ffabe665589c781e209c515836fe06f31089ee9966",
+  "protocol": "e3ab640d8e76b1e6b687852ed22819af715922443eeef34798d8c0a49501917f",
+  "prior_count": 1093366,
+  "prior_digest": "e1e3d86c4c68351027cc18f837113e4a242447e3bc946ba842978aa26df1cb9f"
+}

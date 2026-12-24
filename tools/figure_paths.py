@@ -10,7 +10,8 @@ from contextlib import contextmanager
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from tools.artifact_paths import PROJECT_ROOT as ROOT, resolve_artifact_path
+from tools.artifact_paths import PROJECT_ROOT as ROOT
+from tools.artifact_paths import resolve_artifact_path
 from tools.plot_style import PAPER_FIGURE_DPI
 
 FIGURES = ROOT / "figures"
@@ -47,6 +48,8 @@ def research_figure_path(destination: str | Path) -> Path:
 def save_research_figure(figure, destination: str | Path, **kwargs) -> Path:
     """Save a PNG or JPEG at the project's uniform 300 dpi resolution."""
     path = research_figure_path(destination)
+    if any(ax.tables for ax in getattr(figure, "axes", ())):
+        raise ValueError("论文表格应由源数据在论文中编辑，不能输出为科研图片")
     declared = kwargs.get("format")
     if declared and "." + declared.lower() not in IMAGE_SUFFIXES:
         raise ValueError(f"Scientific figure format must be a raster image: {declared}")

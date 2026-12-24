@@ -1,0 +1,4 @@
+domain,planner,method,policy,scenarios,steps,invalid,collisions,offroad,violations,delta_vs_base_pp,added_violations,removed_violations,new_collisions,removed_collisions,missed,unknown_target,all_collisions_without_prior_transfer,late,handovers,conflict,auxiliary_only,archive_differences,seconds,wall_ratio_vs_emp,static_missed
+inD,VectorPlanner,冻结 16 对经验误差移交基线,Base,1024,110056,41,239,220,459,,,,0,0,0,0,114,0,635,,,0.0,0.3501374881495849,1.0,1.0
+inD,VectorPlanner,路线 Frenet 定向共形移交加既有规则基座,Base,1024,110265,37,236,219,455,,,,12,15,0,0,95,7,576,427.0,149.0,,0.3290840916315574,0.9398710585681899,1.0
+inD,VectorPlanner,路线 Frenet 定向共形移交加变分因果风格编码器,Base,1024,109859,37,239,218,457,0.0,0.0,0.0,24,24,0,0,95,9,575,427.0,148.0,,0.3290688457377655,0.9398275159761856,1.0

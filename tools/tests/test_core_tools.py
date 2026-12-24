@@ -5,7 +5,14 @@ import json
 import numpy as np
 import pytest
 
-from tools import dataset_paths, evt, external_workspace, figure_qa, plot_style, upstream_source
+from tools import (
+    dataset_paths,
+    evt,
+    external_workspace,
+    figure_qa,
+    plot_style,
+    upstream_source,
+)
 from tools.artifact_paths import PROJECT_ROOT
 
 
@@ -36,7 +43,9 @@ def test_evt_return_level_limits_and_model_roundtrip(tmp_path):
 
     rng = np.random.default_rng(20260926)
     samples = rng.exponential(scale=1.2, size=400)
-    model = evt.fit_evt_model(samples, bootstrap_samples=10, random_seed=20260926)
+    model = evt.fit_evt_model(
+        samples, return_periods=(20, 50.0, 50.5, 100), bootstrap_samples=10, random_seed=20260926
+    )
     out = tmp_path / "evt_model.json"
     model.to_json(out)
     reloaded = evt.GPDTailModel.from_dict(json.loads(out.read_text(encoding="utf-8")))
@@ -45,6 +54,13 @@ def test_evt_return_level_limits_and_model_roundtrip(tmp_path):
     assert reloaded.xi == pytest.approx(model.xi)
     assert reloaded.beta == pytest.approx(model.beta)
     assert reloaded.return_level(50) == pytest.approx(model.return_level(50))
+    assert reloaded.return_levels.keys() == reloaded.return_level_ci.keys() == {"z20", "z50", "z50.5", "z100"}
+    assert reloaded.return_level(50) < reloaded.return_level(50.25) < reloaded.return_level(50.5)
+    assert reloaded.return_level(50.5) < reloaded.return_level(51)
+    assert float(reloaded.survival(reloaded.return_level(50.5))) == pytest.approx(1 / 50.5)
+    for period in (0, 1, np.inf, np.nan):
+        with pytest.raises(ValueError, match="greater than one"):
+            reloaded.return_level(period)
 
     queries = np.array([model.u - 0.1, model.u + 0.5, model.u + 2.0])
     s = reloaded.survival(queries)
@@ -91,22 +107,28 @@ def test_external_workspace_env_override_and_fallback(tmp_path, monkeypatch):
     assert external_workspace.nuplan_workspace() == PROJECT_ROOT / "external_resources/nuplan_workspace"
 
 
-def test_figure_qa_dynamic_env_and_plot_style_font_dir(tmp_path, monkeypatch):
+def test_figure_auditor_cache_follows_script_directory(tmp_path, monkeypatch):
     scripts_dir = tmp_path / "audit_scripts"
     scripts_dir.mkdir()
     target = scripts_dir / "audit_panel_alignment.py"
-    target.write_text("# dummy\n", encoding="utf-8")
+    target.write_text("def require_matplotlib_panel_alignment(fig):\n    return fig\n")
 
     monkeypatch.setenv("FITWMAMS_FIGURE_AUDIT_SCRIPTS", str(scripts_dir))
     assert figure_qa.audit_script("audit_panel_alignment.py") == target
+    assert figure_qa.require_panel_alignment("first") == "first"
     with pytest.raises(FileNotFoundError, match="FITWMAMS_FIGURE_AUDIT_SCRIPTS"):
         figure_qa.audit_script("nonexistent_auditor.py")
 
-    monkeypatch.delenv("FITWMAMS_FIGURE_AUDIT_SCRIPTS", raising=False)
-    monkeypatch.setattr(figure_qa, "AUDIT_SCRIPTS", tmp_path / "missing_dir")
+    monkeypatch.setenv("FITWMAMS_FIGURE_AUDIT_SCRIPTS", str(tmp_path))
     with pytest.raises(FileNotFoundError):
-        figure_qa.audit_script("audit_panel_alignment.py")
+        figure_qa.require_panel_alignment("second")
+    (tmp_path / target.name).write_text(
+        "def require_matplotlib_panel_alignment(fig):\n    return fig.upper()\n"
+    )
+    assert figure_qa.require_panel_alignment("second") == "SECOND"
 
+
+def test_plot_style_accepts_missing_font_directory(tmp_path, monkeypatch):
     monkeypatch.setenv("FITWMAMS_FONT_DIR", str(tmp_path / "no_fonts"))
     plot_style._register_times_new_roman()
 

@@ -1,0 +1,9 @@
+domain,variant,source,events,max_c0_jump_m,mean_da_switch,max_da_switch,mean_dsteer_or_yaw_switch,prefix_bitwise_equal
+highD,既有规则基座,val_forced,500,0,0.07813950316,0.5113294,0.001117921849,1
+highD,既有规则基座,generated_first_handover,204,0,0.1945887093,0.48017502,0.001363801752,1
+highD,变分因果风格编码器加原物理基座,val_forced,500,0,0.07009006366,0.5113294,0.0009074396288,1
+highD,变分因果风格编码器加原物理基座,generated_first_handover,204,0,0.1442101278,0.48017502,0.001056233006,1
+highD,风格条件紧凑平滑 Frenet 走廊网格规划器,val_forced,500,0,0.07043063108,0.5113294,0.0009069066167,1
+highD,风格条件紧凑平滑 Frenet 走廊网格规划器,generated_first_handover,204,0,0.1516336434,6.3082695,0.00107463571,1
+highD,风格条件可微物理基座加走廊限幅神经残差,val_forced,500,0,0.07061913934,0.5113294,0.0008650182356,1
+highD,风格条件可微物理基座加走廊限幅神经残差,generated_first_handover,204,0,0.1472246023,0.53281784,0.0009760890421,1

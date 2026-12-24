@@ -1,0 +1,6 @@
+domain,run,method,source,identities,excluded,overlap
+rounD,0,submodular_handback,history,1585,376953,0
+rounD,0,submodular_handback,held_out_tail,1585,37500,0
+rounD,0,submodular_handback,held_out_natural,1585,37500,0
+rounD,0,submodular_handback,quota,1585,75064,0
+rounD,0,submodular_handback,native_history,1585,328431,0

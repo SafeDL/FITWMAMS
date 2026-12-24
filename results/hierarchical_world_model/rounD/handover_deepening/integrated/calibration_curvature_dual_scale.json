@@ -1,0 +1,33 @@
+{
+  "domain": "rounD",
+  "alpha_pct": 1,
+  "q_global": 4.410775032174234,
+  "predictor_weights": "ea2b3c8db5aad395e76ca3176eb283e4505ea20d4b266e50dc1f43aaa79a692b",
+  "cells": [
+    {
+      "stratum": "S0",
+      "n": 17381,
+      "weight": 0.9886240828166771,
+      "q_raw": 3.059197708542086,
+      "q": 3.0745731402425824,
+      "sparse_fallback": false
+    },
+    {
+      "stratum": "S1",
+      "n": 27970,
+      "weight": 0.9929002484913028,
+      "q_raw": 4.363049149002834,
+      "q": 4.363387990913885,
+      "sparse_fallback": false
+    },
+    {
+      "stratum": "S2",
+      "n": 67943,
+      "weight": 0.9970649956708686,
+      "q_raw": 4.674637375861976,
+      "q": 4.673862938740958,
+      "sparse_fallback": false
+    }
+  ],
+  "protocol_scope": "新一轮迭代冻结回归"
+}

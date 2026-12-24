@@ -14,6 +14,12 @@ from scipy.stats import genpareto
 RETURN_PERIODS = (20, 50, 100)
 
 
+def _level_key(period: float) -> str:
+    if not math.isfinite(period) or period <= 1:
+        raise ValueError("return period must be finite and greater than one event")
+    return f"z{int(period) if float(period).is_integer() else period}"
+
+
 def _finite_sorted(values: np.ndarray) -> np.ndarray:
     arr = np.asarray(values, dtype=np.float64)
     arr = arr[np.isfinite(arr)]
@@ -66,7 +72,7 @@ class GPDTailModel:
         return -np.log(np.maximum(survival, float(self.survival_eps)))
 
     def return_level(self, period: float) -> float:
-        key = f"z{int(period)}"
+        key = _level_key(period)
         if key in self.return_levels:
             return float(self.return_levels[key])
         return event_return_level(
@@ -286,7 +292,7 @@ def _select_threshold(
 def fit_evt_model(
     values: np.ndarray,
     *,
-    return_periods: tuple[int, ...] = RETURN_PERIODS,
+    return_periods: tuple[float, ...] = RETURN_PERIODS,
     min_exceedances: int = 20,
     max_tail_fraction: float = 0.25,
     max_threshold_candidates: int | None = None,
@@ -321,7 +327,7 @@ def fit_evt_model(
     xi, beta = fit_gpd_excess(excess)
     exceedance_rate = float(excess.size / calibration_values.size)
     return_levels = {
-        f"z{int(period)}": event_return_level(
+        _level_key(period): event_return_level(
             calibration_values,
             period=float(period),
             u=u,
@@ -369,14 +375,14 @@ def bootstrap_return_level_ci(
     values: np.ndarray,
     *,
     chosen_k: int,
-    return_periods: tuple[int, ...],
+    return_periods: tuple[float, ...],
     bootstrap_samples: int,
     random_seed: int,
 ) -> dict[str, dict[str, float]]:
     sorted_values = _finite_sorted(values)
     n = int(sorted_values.size)
     rng = np.random.default_rng(int(random_seed))
-    samples: dict[str, list[float]] = {f"z{period}": [] for period in return_periods}
+    samples: dict[str, list[float]] = {_level_key(period): [] for period in return_periods}
     if bootstrap_samples <= 0:
         return {key: {"lower": float("nan"), "upper": float("nan")} for key in samples}
     for _ in range(int(bootstrap_samples)):
@@ -392,7 +398,7 @@ def bootstrap_return_level_ci(
             continue
         exceedance_rate = float(excess.size / n)
         for period in return_periods:
-            key = f"z{period}"
+            key = _level_key(period)
             try:
                 samples[key].append(
                     event_return_level(

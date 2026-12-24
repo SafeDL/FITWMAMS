@@ -1,0 +1,21 @@
+{
+  "arms": [
+    "R",
+    "A",
+    "Route-IDM",
+    "Det",
+    "Emp"
+  ],
+  "det_m": 0.0,
+  "deployments": {
+    "conservative": "1311f85d8f33dd85172248bf89496f21982dd7054473f30058ce781f65aa0deb",
+    "early": "051cb4c4d2ef45f1755adc0217a38fdb2616da45b930d3f3649d8ff42c46ece2",
+    "official": "7a441df91ebe1c912d8262010c40486da24f425f757e2b4228072e251ab67d45",
+    "recent": "5448620795b2450341864ab7178b86b7a854b9a5e672d8de0fde1a8302b1f9ff"
+  },
+  "seal": "b704724ea025f45dc965e3a1e30d8877f1d9a6c105030241795e2078378f29d0",
+  "source": "e40ee888f0e55c3d06ce0469ca3319d9070fd882115b6e928a6bcffa944de250",
+  "shield": false,
+  "library": "challenge_evidence.check_response",
+  "duplicate": true
+}

@@ -1,0 +1,17 @@
+{
+  "master": 20260926,
+  "rule": "a27dfaca93fc6957b8f9a11c2906b95947fcb86aa3d55c2ece294dd3080792fb",
+  "width": 1,
+  "group": "inD",
+  "source": "52104006e5e12c524c6642fae7a90ecceb4c429824c2384be798900269b4d3ef",
+  "execution": "4ad717643c907c833d598da6b8d1aad1ed94525036fed379dc91d206c3c984a9",
+  "roster": "566f2f64e52881876095c50e09fb9b55a80a08a668c59294fe1e95d8334fa9d3",
+  "replay": "new Emp and alternatives in identical batches, log archived discrepancies",
+  "original": "48d46db682788b115b1344c3f9701868ce48c811d4a108f692737278e3185c9e",
+  "arms": [
+    "Emp",
+    "Single",
+    "Paired-Nom",
+    "Paired-Emp"
+  ]
+}

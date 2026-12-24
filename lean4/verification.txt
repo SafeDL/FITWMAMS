@@ -1,0 +1,20 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+f24b330dcb0b630a65c438a5ce17143c0d67e96bc1c3b5e90710b6e9b6b53652  CertifiedTail.lean
+45c5a22a558264c534adff0022310aea9ce129b09f6058f010ad27f652b36a80  TailRisk.lean
+82b02f0fc87b775dce01973d491a382049215bbeb8a11890d97a2bb55ece0a7d  SearchBudget.lean
+'TailAudit.exactAdmission' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TailAudit.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TailAudit.prefixInvariant' depends on axioms: [propext, Quot.sound]
+'TailAudit.earlySound' depends on axioms: [propext, Quot.sound]
+'TailAudit.oneSixteenth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TailAudit.pairedNet' depends on axioms: [propext, Quot.sound]
+'TailAudit.marginOrder' depends on axioms: [propext, Quot.sound]
+'TailRisk.levelOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TailRisk.calibrates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TailRisk.belowEndpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TailRisk.beyondMaximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TailRisk.quotaFeasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TailRisk.matchedShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SearchBudget.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SearchBudget.minimax' depends on axioms: [propext, Classical.choice, Quot.sound]

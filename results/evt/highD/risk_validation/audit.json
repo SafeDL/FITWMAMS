@@ -34,8 +34,8 @@
   "unique_source_events": 591,
   "unique_ADS_executions": 2364,
   "figure_sha256": {
-    "figures/evt/highD/risk_validation/evt_reliability.png": "ff79e82d9296f160b6d4a3396e1b37c257378b3578c4cf3d466557387113fe50",
-    "figures/evt/highD/risk_validation/joint_prior_reliability.png": "6cb56e6fc56c090dc212315856270756b56a38a146a9b796767fc21cc256c33c"
+    "figures/evt/highD/evt_reliability.png": "ff5c7b4bcf4531dbb26905d55ac130fa4c2c995758b8236192fd73ef6927c7d7",
+    "figures/evt/highD/joint_prior_reliability.png": "0c26938621a9183a8fb83c3ae1585df2d7c0ab13d12c62a3eab52f0b57d8ae86"
   },
   "audit_source_sha256": "3cbe3a5926ac12fc1d87a3c5c0e32972a66251e02d145d2f2de03cb7746bc8fa",
   "new_world_executions": 0

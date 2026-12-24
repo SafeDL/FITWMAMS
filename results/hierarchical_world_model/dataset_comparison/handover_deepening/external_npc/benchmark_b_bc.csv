@@ -1,0 +1,6 @@
+domain,group,planner,method,scenarios,ego_collisions,ego_offroad,npc_npc_collisions,background_invalid,handovers,mean_batch_share_s,wallclock_ratio_vs_baseline,protocol_scope
+highD,carl,CaRL,BC-NPC（抗漂移闭环行为克隆）,1024,91,21,7,18,494,0.6506388267083594,0.8992061599712536,新一轮迭代冻结回归
+highD,diffusion_planner,Diffusion Planner,BC-NPC（抗漂移闭环行为克隆）,1024,227,1,3,47,541,0.7175495877802405,0.8319015996494118,新一轮迭代冻结回归
+exiD,exiD,CaRL,BC-NPC（抗漂移闭环行为克隆）,1024,297,161,24,24,525,0.6546069587684542,1.1030816200542195,新一轮迭代冻结回归
+rounD,rounD,Flow-Planner,BC-NPC（抗漂移闭环行为克隆）,1024,343,36,23,71,209,1.2058744568386146,0.4433654864193955,新一轮迭代冻结回归
+inD,inD,VectorPlanner,BC-NPC（抗漂移闭环行为克隆）,1024,297,214,32,39,630,0.4636036666064456,1.3240617822916063,新一轮迭代冻结回归
