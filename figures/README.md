@@ -25,15 +25,6 @@ highD 的 [EVT 可靠性](evt/highD/evt_reliability.png)及[联合先验可靠�
 
 [自然驾驶极值标定](evt/) · [条件 Flow](normalizing_flow/) · [残差 Diffusion](diffusion/) · [四域同窗重建](diffusion/dataset_comparison/paired_reference_accuracy.png)
 
-## ADS 闭环回放
+## 历史回放记录索引
 
-用浏览器打开[本地动图库](ads/index.html)，按数据集、策略和结果筛选，按左右方向键切换案例。默认播放论文版，可在同一案例切回原回放。可直接查看 [highD · CaRL](ads/highD/carl/publication/tail_generated_carl_guided_tail_repaired.gif)、[highD · Diffusion Planner](ads/highD/diffusion_planner/publication/tail_generated_rear_closing_repaired.gif)、[exiD · CaRL](ads/exiD/carl/publication/tail_eliminated.gif)、[rounD · Flow-Planner](ads/rounD/flow_planner/publication/tail_low_speed_rear_repaired.gif)和 [inD · VectorPlanner](ads/inD/vector_planner/publication/tail_eliminated_collision.gif)。
-
-论文版以橙色标出自车，蓝灰色表示邻车，深蓝色表示记录中已移交控制的邻车。尾迹只显示过去的运动。红框沿用原表中的接触、碰撞标记或越界标记。各组共用比例尺和 25 Hz 仿真时钟，提前结束的组停在末帧。组名旁分别显示自车速度与累计行驶距离。三组并排时，事件发生后该组改为显示事件和时间。
-
-
-高速与匝道使用跟随视角，环岛与交叉口使用固定视角。绿地色块、铺装纹理和阴影只用于辨认区域。动图不嵌入航拍照片，这些绘图元素也不参与仿真或碰撞判断。
-
-历史样例包括 [55 部配对回放](../results/ads/dataset_comparison/paired_replays.csv)、[3 部 highD 挑战回放](../results/ads/highD/challenge/replication/replays.csv)和 [1 部 exiD 控制权交还示范](../results/ads/exiD/carl/handback/handback_playback.csv)。这些案例来自早期批次，最新核心层统计见[配对效应表](../results/ads/dataset_comparison/closed_loop/natural_repair_acceptance_paired_effects.csv)。
-
-
+历史回放统计索引保留于 [55 部配对回放](../results/ads/dataset_comparison/paired_replays.csv)、[3 部 highD 挑战回放](../results/ads/highD/challenge/replication/replays.csv)与 [1 部 exiD 控制权交还示范](../results/ads/exiD/carl/handback/handback_playback.csv)；最新核心层统计见[配对效应表](../results/ads/dataset_comparison/closed_loop/natural_repair_acceptance_paired_effects.csv)。
