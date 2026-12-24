@@ -15,6 +15,7 @@ from hierarchical_world_model.src.scene_geometry import (
     initial_state_separation,
 )
 
+from ..shared.model import build_maf_flow
 from .constraints import (
     KNOT_FEATURE_NAMES,
     KNOT_TIMES_S,
@@ -28,7 +29,6 @@ from .features import (
     initial_states_from_c0,
 )
 from .metrics import physical_validity_flags
-from ..shared.model import build_maf_flow
 from .sampling import inverse_normalize_features, normalize_features
 
 CHECKPOINT_SCHEMA = "highd_tail_scenario_flow"

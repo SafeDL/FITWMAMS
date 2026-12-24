@@ -121,9 +121,9 @@ class CandidateController:
 
 
 class TeacherEnvironment(PolicyEnvironment):
-    def __init__(self, instance, factory, candidate):
+    def __init__(self, instance, factory, candidate, *, purpose="repair"):
         self.candidate = candidate
-        super().__init__("diffusion_planner", [instance], factory)
+        super().__init__("diffusion_planner", [instance], factory, purpose=purpose)
 
     def _make_controller(self, event):
         return CandidateController(event, self.candidate)
@@ -142,8 +142,8 @@ class TeacherExecution:
     controls: np.ndarray
 
 
-def execute_candidate(instance, factory, candidate):
-    env = TeacherEnvironment(instance, factory, candidate)
+def execute_candidate(instance, factory, candidate, *, purpose="repair"):
+    env = TeacherEnvironment(instance, factory, candidate, purpose=purpose)
     env.reset()
     terminated, truncated = any(initial_safety(instance.event)), False
     info, reward_sum = {"stalled": False}, 0.0

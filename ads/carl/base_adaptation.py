@@ -16,9 +16,6 @@ from process_dataset.shared.geometry import wrap
 from process_dataset.shared.recording_split import SEED
 
 
-TRAINABLE = ("features_extractor.", "policy_head.", "dist_mu.", "dist_sigma.")
-
-
 def next_decision(frame):
     return next(k for k in range(frame + 1, frame + 4) if due(k))
 

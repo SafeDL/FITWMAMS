@@ -8,7 +8,15 @@ import numpy as np
 from ads.common.observations import to_local
 from ads.flow_planner.rounD.gate_a_adapters import NativeTracker
 from ads.flow_planner.rounD.planner import DECISION_FRAMES
-from hierarchical_world_model.rounD.world import DT, FORECAST, autonomous, forward, leader_for, merge_gap, tangent
+from hierarchical_world_model.rounD.world import (
+    DT,
+    FORECAST,
+    autonomous,
+    forward,
+    leader_for,
+    merge_gap,
+    tangent,
+)
 from process_dataset.rounD.config import N
 from process_dataset.shared.geometry import wrap
 from process_dataset.shared.safety_envelope_risk import oriented_box_gap
@@ -95,7 +103,10 @@ def command(world, response):
 
 def starts_for(scene, trace, present, terminal, contact_actor):
     """Choose at most three reached decision states from the failed execution."""
-    decision = lambda frame: max(0, frame // DECISION_FRAMES * DECISION_FRAMES)
+
+    def decision(frame):
+        return max(0, frame // DECISION_FRAMES * DECISION_FRAMES)
+
     options = list(dict.fromkeys(filter(None, (decision(terminal - offset) for offset in (15, 30, 50, 75)))))
     if contact_actor is not None and options:
         slot = contact_actor

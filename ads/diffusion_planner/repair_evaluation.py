@@ -6,10 +6,10 @@ from pathlib import Path
 import numpy as np
 
 from ads.common import batch_evaluation
-from ads.common.randomness import PolicyRandomContext
 from ads.common.nuplan.policy import NonFiniteTrajectoryError
-from ads.search.paired_statistics import binary_summary
-from ads.search.repair_comparison_search import SEED
+from ads.common.randomness import PolicyRandomContext
+from ads.failure_search.paired_statistics import binary_summary
+from ads.failure_search.repair_comparison_search import SEED
 
 METRICS = ("collision", "offroad", "collision_or_offroad", "stalled", "avoidable_stop", "sustained_low_speed")
 

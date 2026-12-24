@@ -2,12 +2,12 @@
 
 from torch.nn import functional as F
 
-from nflows.distributions.normal import StandardNormal
-from nflows.flows.base import Flow
-from nflows.transforms.autoregressive import MaskedAffineAutoregressiveTransform
-from nflows.transforms.base import CompositeTransform
-from nflows.transforms.normalization import BatchNorm
-from nflows.transforms.permutations import RandomPermutation, ReversePermutation
+from ..distributions.normal import StandardNormal
+from ..transforms.autoregressive import MaskedAffineAutoregressiveTransform
+from ..transforms.base import CompositeTransform
+from ..transforms.normalization import BatchNorm
+from ..transforms.permutations import RandomPermutation, ReversePermutation
+from .base import Flow
 
 
 class MaskedAutoregressiveFlow(Flow):

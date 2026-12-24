@@ -20,7 +20,7 @@ POPULATIONS = ("tail", "natural")
 POPULATION_LABELS = ("Long tail", "Natural")
 FEATURE_LABELS = {
     "ego_speed_mps": "Initial ego speed (m/s)",
-    "ego_progress_m": "Ego soft-plan progress (m)",
+    "ego_progress_m": "Ego reference progress (m)",
     "represented_risk": "Represented risk score",
 }
 
@@ -29,7 +29,7 @@ def training(directory, plt):
     roundabout = directory.name == "rounD"
     suffix = "staged_training" if roundabout else "training"
     fig, axes = plt.subplots(1, 2, figsize=(IEEE_DOUBLE_WIDTH, 2.80))
-    fig.subplots_adjust(left=0.095, right=0.985, bottom=0.17, top=0.82, wspace=0.36)
+    fig.subplots_adjust(left=0.095, right=0.985, bottom=0.17, top=0.77, wspace=0.36)
     paths = [directory / f"{kind}_{suffix}.csv" for kind in POPULATIONS]
     logs = [pd.read_csv(path) for path in paths]
     for ax, metric, name in zip(
@@ -59,7 +59,7 @@ def training(directory, plt):
         *axes[0].get_legend_handles_labels(),
         ncols=2,
         loc="upper center",
-        bbox_to_anchor=(0.54, 0.96),
+        bbox_to_anchor=(0.5, 0.99),
     )
     return fig, list(axes), "training_diagnostics.png"
 
@@ -68,7 +68,7 @@ def proposal_quantiles(directory, plt):
     curves = pd.read_csv(directory / "proposal_quantiles.csv")
     fig, axes = plt.subplots(2, 3, figsize=(IEEE_DOUBLE_WIDTH, 4.40), sharey=True)
     fig.subplots_adjust(
-        left=0.095, right=0.985, bottom=0.11, top=0.89, hspace=0.45, wspace=0.22
+        left=0.095, right=0.985, bottom=0.11, top=0.85, hspace=0.45, wspace=0.22
     )
     for rows, kind, label in zip(axes, POPULATIONS, POPULATION_LABELS, strict=True):
         data = curves.loc[curves.population.eq(kind)]
@@ -88,7 +88,7 @@ def proposal_quantiles(directory, plt):
                     linewidth=1.35,
                     label="Observed source"
                     if arm == "observed"
-                    else "Three-stage Flow",
+                    else "Ours",
                 )
             ax.set(xlabel=xlabel, ylim=(0, 100), yticks=[0, 25, 50, 75, 100])
             style_axes(ax)
@@ -97,7 +97,7 @@ def proposal_quantiles(directory, plt):
         *axes[0, 0].get_legend_handles_labels(),
         ncols=2,
         loc="upper center",
-        bbox_to_anchor=(0.54, 0.975),
+        bbox_to_anchor=(0.50, 0.99),
     )
     return fig, list(axes.flat), "source_distribution.png"
 
@@ -117,13 +117,13 @@ def roundabout_baselines(directory, plt):
         )
     fig, axes = plt.subplots(2, 2, figsize=(IEEE_DOUBLE_WIDTH, 4.40))
     fig.subplots_adjust(
-        left=0.095, right=0.985, bottom=0.10, top=0.89, wspace=0.35, hspace=0.45
+        left=0.095, right=0.985, bottom=0.10, top=0.85, wspace=0.35, hspace=0.45
     )
     x = np.arange(len(POPULATIONS))
     for i, (arm, label, color) in enumerate(
         zip(
             methods,
-            ("Single-stage Flow", "Three-stage Flow"),
+            ("Single-stage Flow", "Ours"),
             (REAL_COLOR, GENERATED_COLOR),
             strict=True,
         )
@@ -162,7 +162,7 @@ def roundabout_baselines(directory, plt):
         *axes[0, 0].get_legend_handles_labels(),
         ncols=2,
         loc="upper center",
-        bbox_to_anchor=(0.54, 0.975),
+        bbox_to_anchor=(0.50, 0.99),
     )
     return fig, list(axes.flat), "source_distribution.png"
 

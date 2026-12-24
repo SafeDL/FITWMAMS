@@ -74,6 +74,7 @@ natural_dataset/**/*.xodr
 *.tar.gz
 *.zip
 *.gz
+!/results/hierarchical_world_model/*D/branches/nominal/shadow.csv.gz
 *.gif
 *.mp4
 *.avi
@@ -120,6 +121,21 @@ ads/*/artifacts/*.part
 /results/**/uniform_*/
 /results/**/adaptive_*/
 /results/ads/inD/vector_planner/evaluation/*/*/*/[0-9][0-9][0-9][0-9][0-9].csv
+
+# Per-instance search metadata, handback traces and numbered comparison batches
+/results/ads/rounD/flow_planner/search/fresh/[0-9]*/*/*/item.json
+/results/ads/exiD/carl/handback/cases/*/attempts.csv
+/results/ads/exiD/carl/handback/cases/*/choices.csv
+/results/ads/exiD/carl/closed_loop/handback/cases/anchored/*/choices.csv
+/results/ads/exiD/carl/closed_loop/handback/cases/unanchored/*/choices.csv
+/results/ads/*D/*/closed_loop/supply/cases/*/choices.csv
+/results/ads/exiD/carl/handback/evaluation/training/[0-9a-f][0-9a-f][0-9a-f][0-9a-f]*.csv
+/results/ads/exiD/carl/handback/evaluation/development/[0-9a-f][0-9a-f][0-9a-f][0-9a-f]*.csv
+/results/hierarchical_world_model/*D/paired_feasibility/*/[0-9][0-9][0-9][0-9].csv
+
+# M2 batches are merged into per-domain tables. Keep the designs and summaries visible.
+/results/hierarchical_world_model/*D/conformal_handover/*/[0-9][0-9][0-9][0-9].csv
+/results/hierarchical_world_model/*D/style_takeover/*_mech/[0-9][0-9][0-9][0-9].csv
 
 # Machine-local nuPlan symlinks (/media/hp/DATA1/...) and large retention corpus
 /results/ads/nuplan/data_protocol/maps/

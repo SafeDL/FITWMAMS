@@ -4,8 +4,8 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 
-from nflows.transforms.base import InverseNotAvailable, Transform
-import nflows.utils.typechecks as check
+from ..utils import typechecks as check
+from .base import InverseNotAvailable, Transform
 
 # class BatchNorm(Transform):
 #     """Transform that performs batch normalization.

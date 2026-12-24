@@ -2,12 +2,12 @@
 
 import numpy as np
 
-from ads.common.control import CARL_MAX_STEERING, PHYSICS_DT, CARL_CONTROL_DT
+from ads.common.control import CARL_CONTROL_DT, CARL_MAX_STEERING, PHYSICS_DT
 from ads.common.environment import PolicyEnvironment
 from ads.common.expert import CandidateController
 from ads.common.instances import array_hash, file_hash
 from ads.common.witness import _finish
-from ads.search.paired_supervision import sequence_key
+from ads.failure_search.paired_supervision import sequence_key
 from hierarchical_world_model.src.highway import yaw_rate_to_steering
 
 SCHEMA = "carl_causal_bev_measurements_normalized_commands_v1"

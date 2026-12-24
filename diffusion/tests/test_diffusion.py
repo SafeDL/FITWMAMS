@@ -11,6 +11,7 @@ import pandas as pd
 import pytest
 import torch
 
+from diffusion.comparison.distribution_score import scores
 from diffusion.exid_ind.evaluation import (
     ARMS,
     IDENTITY,
@@ -423,3 +424,14 @@ def test_reference_pairs_extracts_single_draw_support(monkeypatch):
     assert set(ARMS) | {"min_ade_k_m", "pairwise_distance_m", "weight", "draws"} <= set(pairs.columns)
     assert (pairs["draws"] == 8).all()
     np.testing.assert_allclose(pairs[SINGLE], [.25, .30])
+
+
+def test_position_energy_score_uses_mean_draw_error_and_distinct_pairs():
+    table = pd.DataFrame(
+        {"draws": [2, 4], "weight": [1, 1], "residual_sample_mean": [1.0, 1.0], "pairwise_distance_m": [2.0, 0.0]}
+    )
+    result = scores(table)
+    np.testing.assert_allclose(result.fair_score_m, [0.0, 1.0])
+    np.testing.assert_allclose(result.empirical_score_m, [0.5, 1.0])
+    with pytest.raises(ValueError, match="at least two"):
+        scores(table.assign(draws=1))

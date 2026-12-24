@@ -165,17 +165,22 @@ def calibration_rows(events, model):
     return pd.DataFrame(rows), pd.DataFrame(by_recording)
 
 
-def fit_and_calibrate(events, output):
-    fit = events.loc[~events.split.eq("test")]
-    model = fit_evaluation_evt(fit.event_risk)
+def fit_calibration_model(values):
+    model = fit_evaluation_evt(values)
     if model.exceedance_rate <= max(TARGET_PROBABILITIES):
         # All requested levels must lie above the selected POT threshold.
         model = fit_evt_model(
-            fit.event_risk, return_periods=tuple(round(1 / p) for p in TARGET_PROBABILITIES),
+            values, return_periods=tuple(round(1 / p) for p in TARGET_PROBABILITIES),
             min_exceedances=200, max_tail_fraction=.20, max_threshold_candidates=400,
             min_threshold_exceedance_rate=1.05 * max(TARGET_PROBABILITIES), bootstrap_samples=0,
             random_seed=SEED,
         )
+    return model
+
+
+def fit_and_calibrate(events, output):
+    fit = events.loc[~events.split.eq("test")]
+    model = fit_calibration_model(fit.event_risk)
     model.to_json(output / "evt_train_val.json")
     calibration, recordings = calibration_rows(events, model)
     if not calibration.gpd_branch.all():

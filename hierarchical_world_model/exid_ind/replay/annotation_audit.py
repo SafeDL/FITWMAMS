@@ -17,8 +17,8 @@ from hierarchical_world_model.exid_ind.curved_evaluation import (
 )
 from normalizing_flow.exid_ind.curved_conditions import Observations, domain_run
 from process_dataset.exid_ind.curved_slots import FRAMES, decode_route
-from process_dataset.shared.geometry import corners, read_lanelet2, wrap
 from process_dataset.exid_ind.lanelet_graph import lane_geometry, tags
+from process_dataset.shared.geometry import corners, read_lanelet2, wrap
 from process_dataset.shared.recording_split import sha256
 from tools.artifact_paths import PROJECT_ROOT
 from tools.dataset_paths import MAPPED_EXIT_WORLD

@@ -4,7 +4,6 @@ import argparse
 import json
 import os
 from concurrent.futures import ProcessPoolExecutor
-from functools import lru_cache
 from types import SimpleNamespace
 
 import numpy as np
@@ -23,7 +22,7 @@ from hierarchical_world_model.rounD.world_evaluation import scene_seed
 from normalizing_flow.rounD.conditions import observation, observed_frames, read_events
 from normalizing_flow.rounD.staged_flow import BASELINES
 from process_dataset.rounD.config import HISTORY, RESULTS, SEED, K, N
-from process_dataset.rounD.road import RoundaboutRoadGraph
+from process_dataset.rounD.road import road_graph as graph
 from process_dataset.shared.geometry import wrap
 from tools.dataset_paths import world_component
 
@@ -31,11 +30,6 @@ DIFFUSION_RESULTS = OUTPUT = world_component(RESULTS, "diffusion")
 ZERO = np.zeros((K, len(SAMPLES), 2), np.float32)
 CONDITIONAL_DRAWS = 8
 DECODERS = {"pchip": 0., "residual_mean025": .25, "residual_mean050": .50, "residual_mean100": 1.}
-
-
-@lru_cache(maxsize=1)
-def graph() -> RoundaboutRoadGraph:
-    return RoundaboutRoadGraph()
 
 
 def conditioned_residual(model, scenes, event_ids):

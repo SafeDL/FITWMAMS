@@ -100,12 +100,12 @@ def plot_paired_accuracy(values, plt):
     groups = np.arange(len(values))
     delta = 100 * values[f"{MEAN}_difference_m"]
     bars = effects.bar(groups, delta, color=np.where(delta.lt(0), REAL_COLOR, GENERATED_COLOR), width=.65)
-    effects.bar_label(bars, labels=[f"{value:+.2f}" for value in delta], padding=3, fontsize=7.3)
+    effects.bar_label(bars, labels=[f"{value:+.2f}" for value in delta], padding=3, fontsize=8.2)
     span = max(delta.max(), 0.) - min(delta.min(), 0.)
     effects.set_ylim(min(delta.min(), 0.) - .18 * span, max(delta.max(), 0.) + .18 * span)
     effects.axhline(0, color=REFERENCE_COLOR, linewidth=.75)
     effects.set(ylabel="ADE difference (cm)")
-    effects.set_title("Residual mean − PCHIP", fontsize=8.5, loc="left", x=.08, pad=6)
+    effects.set_title("Residual mean − PCHIP", fontsize=9, loc="left", x=.08, pad=6)
 
     bottom = np.zeros(len(values))
     for field, color, label in (("lower_ade", REAL_COLOR, "Lower"), ("tied", "#DFDFDF", "Tied"),
@@ -114,8 +114,8 @@ def plot_paired_accuracy(values, plt):
         fractions.bar(groups, shares, bottom=bottom, width=.65, color=color, label=label)
         bottom += shares.to_numpy()
     fractions.set(ylabel="Windows (%)", ylim=(0, 100))
-    fractions.set_title("Window-level change", fontsize=8.5, loc="left", x=.08, pad=6)
-    fractions.legend(loc="upper center", bbox_to_anchor=(.5, -.22), ncols=3, fontsize=7.2,
+    fractions.set_title("Window-level change", fontsize=9, loc="left", x=.08, pad=6)
+    fractions.legend(loc="upper center", bbox_to_anchor=(.5, -.22), ncols=3, fontsize=8.2,
                      columnspacing=.9, handlelength=1.2)
 
     colors = ("#8C9196", REAL_COLOR, "#8FA9C4", GENERATED_COLOR, "#D8B394")
@@ -124,12 +124,12 @@ def plot_paired_accuracy(values, plt):
             ("PCHIP", "Zero latent", "Draw mean", "1-draw", "minADE"), colors, strict=True)):
         metrics.bar(groups + (i - 2) * .165, 100 * values[column], width=.155, label=label, color=color)
     metrics.set(ylabel="NPC ADE (cm)", ylim=(0, None))
-    metrics.set_title("Accuracy by draw mode", fontsize=8.5, loc="left", x=.08, pad=6)
-    metrics.legend(loc="upper center", bbox_to_anchor=(.5, -.22), ncols=2, fontsize=7.0,
+    metrics.set_title("Accuracy by draw mode", fontsize=9, loc="left", x=.08, pad=6)
+    metrics.legend(loc="upper center", bbox_to_anchor=(.5, -.22), ncols=2, fontsize=8.2,
                    columnspacing=.8, handlelength=1.2)
 
     for axis in (effects, fractions, metrics):
-        axis.set_xticks(groups, values.dataset, fontsize=7.8)
+        axis.set_xticks(groups, values.dataset, fontsize=8.2)
         style_axes(axis, grid=axis is not effects, axis="y")
     return fig, [effects, fractions, metrics]
 
@@ -224,7 +224,7 @@ def plot_case_tracks(rows, plt):
             0.10 + col * 0.49,
             0.025,
             f"{item.window_id} · NPC {item.npc_slot} · Window ΔADE {delta:+.3f} m",
-            fontsize=7.5,
+            fontsize=8.2,
         )
     for axis in axes.flat:
         style_axes(axis)
@@ -239,8 +239,8 @@ def plot_test_diagnostics(dataset, pairs, cases, plt):
 
     orange = "#B56A36"
     pale_orange = "#EED9C8"
-    figure, axes = plt.subplots(2, 2, figsize=(IEEE_DOUBLE_WIDTH, 4.50))
-    figure.subplots_adjust(left=.095, right=.985, bottom=.15, top=.91, hspace=.62, wspace=.30)
+    figure, axes = plt.subplots(2, 2, figsize=(IEEE_DOUBLE_WIDTH, 5.3))
+    figure.subplots_adjust(left=.095, right=.985, bottom=.19, top=.92, hspace=.82, wspace=.30)
     summary, distribution, lower, higher = axes.flat
     draws = int(pairs.draws.iloc[0])
     best_label = f"Best of {draws}"
@@ -265,7 +265,7 @@ def plot_test_diagnostics(dataset, pairs, cases, plt):
                      yticks=[0, .25, .50, .75, 1])
     distribution.yaxis.set_major_formatter(PercentFormatter(1, decimals=0))
     distribution.xaxis.set_major_locator(MaxNLocator(6))
-    distribution.legend(loc="upper center", bbox_to_anchor=(.5, -.30), ncols=2,
+    distribution.legend(loc="upper center", bbox_to_anchor=(.5, -.39), ncols=2,
                         borderaxespad=0, handlelength=2.1, columnspacing=1.2)
 
     for axis, case_name in zip((lower, higher), CASE_NAMES, strict=True):
@@ -296,7 +296,7 @@ def plot_test_diagnostics(dataset, pairs, cases, plt):
     figure.legend(handles=[Line2D([], [], color=REAL_COLOR, ls="--", label="PCHIP"),
                            Line2D([], [], color=orange, label="Diffusion draw 1"),
                            Patch(facecolor=pale_orange, label=f"Range across {draws} draws")],
-                  loc="lower center", bbox_to_anchor=(.53, .022), ncols=3, handlelength=2.4)
+                  loc="lower center", bbox_to_anchor=(.53, .008), ncols=3, handlelength=2.4)
     return figure, list(axes.flat)
 
 
@@ -305,15 +305,9 @@ def render_dataset(dataset, pairs, directory, plt):
     filename = "evaluation_diagnostics.png" if dataset == "highD" else "sampling_diagnostics.png"
     figure, axes = plot_test_diagnostics(dataset, pairs, cases, plt)
     destination = directory if dataset == "highD" else ROOT / dataset
-    path = save_dataset_figure(figure, axes, destination / filename, directory)
+    path, _ = save_audited_panels(figure, axes, destination / filename)
     plt.close(figure)
     print(path)
-
-
-def save_dataset_figure(figure, axes, target, directory):
-    del directory
-    path, _ = save_audited_panels(figure, axes, target)
-    return path
 
 
 def render_comparison(plt):
@@ -342,7 +336,8 @@ if __name__ == "__main__":
             if dataset in CURVED_DATASETS:
                 cases = pd.read_csv(directory / "reference_case_frames.csv")
                 figure, axes = plot_case_tracks(cases, plt)
-                print(save_dataset_figure(figure, axes, ROOT / dataset / "evaluation_diagnostics.png", directory))
+                path, _ = save_audited_panels(figure, axes, ROOT / dataset / "evaluation_diagnostics.png")
+                print(path)
                 plt.close(figure)
     if args.comparison or args.datasets is None:
         render_comparison(plt)

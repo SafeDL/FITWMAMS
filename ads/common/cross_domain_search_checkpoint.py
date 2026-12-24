@@ -1,7 +1,7 @@
 """Preserve the inherited root cost allocator across search checkpoints."""
 
-from collections import defaultdict, deque
 import copyreg
+from collections import defaultdict, deque
 
 from ads.flow_planner.rounD.search_allocation import CostBalancedRoots
 

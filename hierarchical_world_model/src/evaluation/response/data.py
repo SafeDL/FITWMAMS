@@ -8,13 +8,13 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from process_dataset.shared.io_utils import load_config, resolve_data_path
 from process_dataset.highD.lane_utils import parse_lane_markings
 from process_dataset.highD.preprocess import prepare_recording
+from process_dataset.shared.io_utils import load_config, resolve_data_path
+from process_dataset.shared.recording_split import sha256
 from tools.artifact_paths import PROJECT_ROOT as ROOT
 from tools.artifact_paths import resolve_artifact_path
 
-from ...core.utils import file_sha256
 from ...stochastic_drivers.raw_data import canonical_lateral, recording_splits
 
 OUT = ROOT / "results/hierarchical_world_model/highD/evidence/interaction/behavior_validation"
@@ -33,10 +33,6 @@ RULES = {
     "valid_speed_mps": [5, 60], "horizons_s": [1, 3, 5.96],
     "neighbors": "all same-direction vehicles observed anywhere in the event window; no seven-actor cap",
 }
-
-
-def sha(path):
-    return file_sha256(resolve_artifact_path(path))
 
 
 def save_json(path, value):
@@ -160,7 +156,7 @@ def census_recording(job):
                              "rank": identity_rank(rid, vid, frame, cls),
                              "source_leader": int(lead[k]), "vehicle_class": str(meta["class"])})
     OUT.mkdir(parents=True, exist_ok=True)
-    hashes = {str((raw / f"{rid:02d}_{suffix}.csv").relative_to(ROOT)): sha(raw / f"{rid:02d}_{suffix}.csv")
+    hashes = {str((raw / f"{rid:02d}_{suffix}.csv").relative_to(ROOT)): sha256(raw / f"{rid:02d}_{suffix}.csv")
               for suffix in ("tracks", "tracksMeta", "recordingMeta")}
     return rows, excluded, hashes
 
@@ -206,10 +202,12 @@ def prepare():
     jobs = [(s, r) for s in ("val", "test") for r in splits[s]]
     rows, exclusions, hashes = [], [], {}
     with ProcessPoolExecutor(max_workers=6) as pool:
-        for job, result in zip(jobs, pool.map(census_recording, jobs)):
-            a, b, c = result
-            rows.extend(a); exclusions.extend(b); hashes.update(c)
-            print("census", job, len(a), flush=True)
+        for job, result in zip(jobs, pool.map(census_recording, jobs), strict=True):
+            events, excluded, sources = result
+            rows.extend(events)
+            exclusions.extend(excluded)
+            hashes.update(sources)
+            print("census", job, len(events), flush=True)
     candidates = pd.DataFrame(rows)
     # Training-derived urgency cutpoints use the existing screened source cache.
     thw, closure = [], []
@@ -218,8 +216,9 @@ def prepare():
         with np.load(path) as z:
             g, v, lv = z["gap"], z["speed"], z["leader_speed"]
             mask = (g > 0) & (g < 150)
-            thw.extend((g[mask]/v[mask]).tolist()); closure.extend((v[mask]-lv[mask]).tolist())
-        hashes[str(path.relative_to(ROOT))] = sha(path)
+            thw.extend((g[mask] / v[mask]).tolist())
+            closure.extend((v[mask] - lv[mask]).tolist())
+        hashes[str(path.relative_to(ROOT))] = sha256(path)
     cut = np.quantile(thw, [1/3, 2/3]).tolist()
     closing_cut = np.quantile(closure, [1/3, 2/3]).tolist()
     candidates["urgency"] = ["free" if pd.isna(x) else ("short", "middle", "long")[int(np.searchsorted(cut, x))] for x in candidates.headway_s]
@@ -240,7 +239,9 @@ def prepare():
                         r = q.pop(0)
                         key = (rid, r["vehicle"])
                         if key not in used:
-                            used.add(key); selected.append(r); count += 1
+                            used.add(key)
+                            selected.append(r)
+                            count += 1
         if split == "val":
             v = pd.DataFrame([r for r in selected if r["split"] == "val"])
             # Two per class, with recording diversity, only for interface QA.
@@ -267,4 +268,4 @@ def prepare():
     save_json(OUT / "source_identity.json", hashes)
     save_json(OUT / "selection_protocol.json", {"seed": SEED, "rules": RULES, "splits": splits,
               "train_thw_terciles_s": cut, "train_closing_terciles_mps": closing_cut,
-              "cohort_sha256": sha(OUT / "cohort.csv"), "source_future_is_labels_only": True})
+              "cohort_sha256": sha256(OUT / "cohort.csv"), "source_future_is_labels_only": True})

@@ -19,15 +19,11 @@ def observer(policy):
     raise ValueError(f"Unknown inD vector planner {policy.algorithm}")
 
 
-def generated_history(policy, scene):
-    return seed_history(scene)
-
-
 def rollout(entries, assets, policy, *, mode="development", limits=None, capture=None):
     """Use 5 Hz neural replanning, 10 Hz rear-axle knots and 25 Hz LQR feedback."""
     observe = observer(policy)
     worlds = [CurvedWorld(scene, ref, assets) for _, scene, ref, _ in entries]
-    histories = [past if past is not None else generated_history(policy, scene) for _, scene, _, past in entries]
+    histories = [past if past is not None else seed_history(scene) for _, scene, _, past in entries]
     streams = [PolicyRandomContext(policy.algorithm, SEED, mode, meta.get("policy_random_id", meta["instance_id"]))
                for meta, *_ in entries]
     limits = [FRAMES - 1] * len(worlds) if limits is None else list(limits)

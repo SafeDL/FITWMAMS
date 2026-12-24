@@ -1,36 +1,161 @@
 """ADS comparison and reporting tests."""
 
-
 import json
 import math
+from types import SimpleNamespace
 
 import numpy as np
 import pandas as pd
 import pytest
 from scipy.stats import multinomial
 
-from ads.common import native_policy_evaluation as evaluation
+from ads.carl.exiD import highway_panel as evaluation
 from ads.common.independent_power import exact_paired_power, rejection_boundary
 from ads.common.reporting import paired_binary_difference_ci, paired_summary
+from ads.comparison import (
+    diagnostic_summary,
+    execution_matrix,
+    frozen_safety,
+    proposal_tables,
+    risk_challenge,
+    search_comparison,
+)
+from ads.comparison.highD import challenge, challenge_evidence
 from ads.comparison.highD.whole_traffic_metrics import (
     METRICS,
     compare_timelines,
     incident_timeline,
 )
-from ads.search.paired_statistics import binary_interval
+from ads.failure_search import control_margin
+from ads.failure_search.paired_statistics import binary_interval
 from process_dataset.shared.recording_split import sha256
+
+
+def test_application_one_frozen_policy_per_group():
+    results = diagnostic_summary.application()
+    saved = pd.read_csv(diagnostic_summary.TABLES / "application.csv")
+    pd.testing.assert_frame_equal(results, saved, check_dtype=False)
+    assert len(results) == 10
+    assert results.deployment.eq("pure_weight").all()
+    assert results.groupby(["dataset", "ads"]).candidate.nunique().eq(1).all()
+    assert results.loc[results.dataset.eq("highD"), "keep_before"].isna().all()
+    assert results.keep_before.notna().sum() == 6
+    student = results[results.ads.eq("diffusion_planner")].set_index("panel")
+    assert student.candidate.eq("B").all() and student.n.eq(3072).all()
+    assert student.at["tail_generated", "violation_alpha"] == 0.025
+    assert student.at["tail_generated", "collision_after"] == 15
+
+
+def test_application_rejects_a_mixed_student_panel(tmp_path, monkeypatch):
+    source = diagnostic_summary.TABLES
+    (tmp_path / "safety_table.csv").write_bytes((source / "safety_table.csv").read_bytes())
+    data = pd.read_csv(source / "braking_safety.csv")
+    data.loc[data.after_arm.eq("B") & data.metric.eq("collision"), "pairs"] = 5000
+    data.to_csv(tmp_path / "braking_safety.csv", index=False)
+    monkeypatch.setattr(diagnostic_summary, "TABLES", tmp_path)
+    with pytest.raises(ValueError, match="own test sets"):
+        diagnostic_summary.application()
+
+
+@pytest.mark.parametrize("domain", ["highD", "rounD"])
+def test_knot_tables_use_published_proposals_without_batches(domain, tmp_path, monkeypatch):
+    source = execution_matrix.RESULTS / "normalizing_flow" / domain / "knot_comparison"
+    dest = tmp_path / "results" / "normalizing_flow" / domain / "knot_comparison"
+    dest.mkdir(parents=True)
+    for name in ("scale.json", "val_rms.csv", "proposals.csv"):
+        (dest / name).write_bytes((source / name).read_bytes())
+    monkeypatch.chdir(tmp_path)
+    proposal_tables.knots(domain)
+    assert (dest / "proposals.csv").read_bytes() == (source / "proposals.csv").read_bytes()
+    for name in ("summary.csv", "by_origin.csv", "contrasts.csv", "rejections.csv"):
+        pd.testing.assert_frame_equal(pd.read_csv(dest / name), pd.read_csv(source / name))
+
+
+def test_search_pairs_require_matched_budget_scope_and_repetitions():
+    table = pd.read_csv(search_comparison.OUTPUT, dtype={"cover_1m": float})
+    search_comparison.validate_pairs(table)
+    with pytest.raises(ValueError, match="repetitions"):
+        search_comparison.validate_pairs(table.iloc[1:])
+    for column, value, reason in [
+        ("arm", "uniform", "distinct"),
+        ("matched_budget", 10, "budget"),
+        ("coverage_scope", "all", "scope"),
+        ("collision_cases", -1, "counts"),
+        ("cover_1m", float("inf"), "counts"),
+    ]:
+        edited = table.copy()
+        index = edited.index[edited.dataset.eq("highD") & edited.arm.eq("adaptive")][0]
+        edited.loc[index, column] = value
+        with pytest.raises(ValueError, match=reason):
+            search_comparison.validate_pairs(edited)
+
+
+def test_calibration_rejects_repeated_targets_and_stale_counts():
+    data = pd.read_csv(execution_matrix.RESULTS / "evt/dataset_comparison/calibration.csv")
+    assert len(execution_matrix.risk_calibration(data)) == 4
+    with pytest.raises(ValueError, match="targets"):
+        execution_matrix.risk_calibration(pd.concat([data, data.iloc[:1]]))
+    data.loc[0, "exceedances"] += 1
+    with pytest.raises(ValueError, match="counts"):
+        execution_matrix.risk_calibration(data)
+
+
+def test_recording_counts_fail_on_leakage():
+    with pytest.raises(ValueError, match="Overlapping"):
+        execution_matrix.recording_counts("test", {"train": [1, 2], "val": [3], "test": ["1"]})
+
+
+def test_all_declared_frozen_inputs_are_verified(monkeypatch, tmp_path):
+    monkeypatch.setattr(frozen_safety, "FROZEN_INPUTS", {"highD": ("required.csv",)})
+    monkeypatch.setattr(frozen_safety, "PROJECT_ROOT", tmp_path)
+    digests = {}
+    for name in ("required.csv", "extra.csv"):
+        path = tmp_path / name
+        path.write_text(name)
+        digests[name] = sha256(path)
+    freeze = {"seed": frozen_safety.SEED, "highD": digests}
+    frozen_safety.verify_inputs(freeze)
+    (tmp_path / "extra.csv").write_text("changed")
+    with pytest.raises(ValueError, match="extra.csv"):
+        frozen_safety.verify_inputs(freeze)
+    del digests["required.csv"]
+    with pytest.raises(ValueError, match="Missing frozen inputs"):
+        frozen_safety.verify_inputs(freeze)
+
+
+def test_witnesses_require_one_shared_intervention_frame(tmp_path):
+    from ads.common.native_base_search import save_case
+
+    for witnesses in ({}, {"yield": (5, None, []), "clear": (10, None, [])}):
+        with pytest.raises(ValueError, match="one intervention frame"):
+            save_case(tmp_path, None, None, [], witnesses)
+    assert not list(tmp_path.iterdir())
+
+
+def test_sealed_highway_panel_preserves_execution_identity():
+    directory = evaluation.PANEL.parent / "development"
+    for arm in evaluation.ARMS:
+        path = directory / "windows" / arm / "protocol.json"
+        if not path.exists():
+            pytest.skip("Local exiD execution receipts are required")
+        protocol = json.loads(path.read_bytes())
+        assert len(evaluation.result_table(directory, arm, protocol)) == 896
+        for key in ("world_sha256", "input_receipt", "weight_sha256", "evaluator_sha256"):
+            with pytest.raises(ValueError):
+                evaluation.result_table(directory, arm, {**protocol, key: "0" * 64})
 
 
 def test_completed_panel_binds_csv_rows_to_reserved_physical_inputs(tmp_path, monkeypatch):
     monkeypatch.setitem(evaluation.DEVELOPMENT_COUNT, "exiD", 1)
-    monkeypatch.setattr(evaluation, "domain_run", lambda dataset, run: tmp_path / run)
-    panel = tmp_path / "policy_repair_native_tracker/repair/development.json"
+    panel = tmp_path / "repair/development_cohort.json"
+    monkeypatch.setattr(evaluation, "PANEL", panel)
     panel.parent.mkdir(parents=True)
-    cohort = [dict(source=source, instance_id=source, root_sha256=source, exogenous_sha256=source)
+    cohort = [{"source": source, "instance_id": source, "root_sha256": source, "exogenous_sha256": source}
               for source in ("natural", "tail")]
     panel.write_text(json.dumps({"identities": cohort}))
-    protocol = dict(arm="Base", purpose="development", input_receipt=sha256(panel))
-    table = pd.DataFrame(cohort).assign(protocol=evaluation.content_digest(protocol))
+    protocol = {"arm": "Base", "purpose": "development", "input_receipt": sha256(panel)}
+    table = pd.DataFrame(cohort).assign(protocol=evaluation.content_digest(protocol), collision=False,
+                                        offroad=False, violation=False, official_fallbacks=0)
     csv = tmp_path / "Base.csv"
     receipt = tmp_path / "paired_results.json"
 
@@ -39,11 +164,11 @@ def test_completed_panel_binds_csv_rows_to_reserved_physical_inputs(tmp_path, mo
         receipt.write_text(json.dumps({"counts": {"tail": 1, "natural": 1}, "tables": {"Base": sha256(csv)}}))
 
     publish()
-    assert evaluation.sealed_development_table("exiD", tmp_path, "Base", protocol).equals(table)
+    assert evaluation.result_table(tmp_path, "Base", protocol).equals(table.set_index("instance_id"))
     table.loc[0, "exogenous_sha256"] = "another stream"
     publish()
-    with pytest.raises(ValueError, match="physical inputs"):
-        evaluation.sealed_development_table("exiD", tmp_path, "Base", protocol)
+    with pytest.raises(ValueError, match="Invalid development table"):
+        evaluation.result_table(tmp_path, "Base", protocol)
 
 
 # --- test_discovery_comparison.py: Generated traffic metrics preserve source meaning and active participants. ---
@@ -340,3 +465,199 @@ def test_common_window_does_not_impute_background_events_after_earlier_ego_crash
     # The observed-window result retains the later incident without inventing
     # a corresponding observation beyond the original policy's termination.
     assert after[3, 2]
+
+
+def test_tail_mixtures_hold_site_share_fixed_and_require_support():
+    rows = [
+        (site, band, level, site == 1 and level == 3)
+        for site, n in [(1, 2), (2, 20)]
+        for level, band in enumerate(risk_challenge.BANDS, 1)
+        for _ in range(n)
+    ]
+    data = pd.DataFrame(rows, columns=["site", "band", "risk", "violation"])
+    low, even, high = risk_challenge.profile_effects(data)
+    assert low["violation_pct"] == pytest.approx(100 / 12)
+    assert even["mean_risk"] == pytest.approx(2)
+    assert high["violation_pct"] == pytest.approx(25)
+    assert high["difference_pp"] == pytest.approx(100 / 6)
+    assert low["lower_pp"] == low["upper_pp"] == 0
+    with pytest.raises(ValueError, match="Unsupported target cells"):
+        risk_challenge.profile_effects(data.iloc[2:])
+
+
+def test_tail_mixtures_reuse_identical_resamples_for_differences():
+    rows = [(1, b, i, flag) for i, b in enumerate(risk_challenge.BANDS) for flag in [True, False]]
+    data = pd.DataFrame(rows, columns=["site", "band", "risk", "violation"])
+    low, even, high = risk_challenge.profile_effects(data)
+    assert low["violation_pct"] == pytest.approx(high["violation_pct"])
+    assert even["lower_pp"] < 0 < even["upper_pp"]
+    for field in ("lower_pp", "upper_pp"):
+        assert high[field] == pytest.approx(2 * even[field])
+
+
+def test_identical_conditional_rates_leave_only_a_change_in_exposure():
+    data = pd.DataFrame({
+        "panel": ["natural"] * 150 + ["tail"] * 150,
+        "risk": [1.0] * 100 + [2.0] * 50 + [1.0] * 50 + [2.0] * 100,
+    })
+    result = risk_challenge.split_enrichment(data.assign(violation=data.risk.gt(1)), 1.0)
+    assert result["within_pp"] == 0
+    assert result["net_pp"] == pytest.approx(100 / 3)
+    assert result["share_pp"] == pytest.approx(result["net_pp"])
+    assert result["natural_above_n"] == 50
+
+
+def test_highd_margin_selection_rejects_no_escape_and_ignores_outcomes():
+    data = pd.DataFrame(
+        {"block": 0, "instance": np.arange(32), "risk": [.9, 1.4, 1.2, .1] + [.2] * 28,
+         "draw": np.arange(32), "lost_margin": [.2, .9, .6, .7] + [0.] * 28,
+         "blocked": [2, 10, 7, 6] + [0] * 28, "violation": False}
+    )
+    selected = challenge.select(data, .7, replicate=True)
+    assert selected.instance.tolist() == [0, 1, 2]
+    assert not selected.fallback.any()
+    pd.testing.assert_frame_equal(selected, challenge.select(data.assign(violation=True), .7, replicate=True))
+    fallback = challenge.select(data.assign(blocked=10), .7, replicate=True)
+    assert fallback.iloc[-1].fallback and fallback.iloc[-1].instance == 1
+    with pytest.raises(ValueError, match="Incomplete block"):
+        challenge.select(data.iloc[:-1], .7, replicate=True)
+
+
+def test_highd_block_effect_preserves_shared_winners():
+    result = challenge_evidence.paired_effect(np.array([1, 1, 0, 0]), np.array([1, 0, 1, 1]))
+    assert (result["gained"], result["lost"], result["delta_pp"]) == (2, 1, 25.)
+    tied = challenge_evidence.paired_effect(np.arange(2), np.arange(2))
+    assert tied["exact_p"] == 1 and tied["lo_pp"] == tied["hi_pp"] == 0
+
+def test_highd_geometric_check_keeps_flag_only_cases_separate_from_contact():
+    trace = {
+        "diagnostic_collision_pairs": np.zeros((2, 7, 7), bool),
+        "diagnostic_takeover_owned": np.zeros((2, 6), bool),
+        "diagnostic_takeover_motion_changed": np.zeros((2, 6), bool),
+        "states": np.zeros((3, 7, 6)),
+    }
+    assert not challenge_evidence.contact_details(trace)["ego_pair"]
+    trace["diagnostic_collision_pairs"][-1, 0, 2] = True
+    trace["diagnostic_takeover_owned"][:, 1] = True
+    trace["diagnostic_takeover_motion_changed"][-1, 1] = True
+    trace["states"][-1, 2, 0] = -4
+    trace["states"][:, 0, 2] = [25, 23, 0]
+    trace["states"][:, 2, 2] = [28, 27, 0]
+    row = challenge_evidence.contact_details(trace)
+    assert row["behind"] and row["partner"] == 2
+    assert row["npc_owned_before"] and not row["npc_changed_before"]
+    assert row["ego_speed_change_mps"] == -2 and row["npc_speed_change_mps"] == -1
+    assert row["initial_speed_difference_mps"] == 3
+
+
+def test_control_margin_censors_exhausted_paths_and_counts_first_contact_once():
+    hit = np.zeros((10, 4), bool)
+    support = np.ones_like(hit)
+    hit[6, 1:] = True
+    support[0, -1] = False
+    hit[0, -1] = True
+    blocked, first, lost, free = control_margin.margin(hit, support)
+    assert (blocked, first, free) == (1, 0.08, 8)
+    assert lost == pytest.approx(0.75 / (1 / (1 + abs(control_margin.ACTIONS))).sum())
+    hit[6, 2:] = False
+    assert control_margin.margin(hit, support)[2] == lost
+
+
+def test_control_margin_curved_paths_ignore_inactive_npcs_and_rigid_motion():
+    scene = SimpleNamespace(activity=np.array([[0, 149], [30, 149]]), size=np.array([[4.0, 2.0], [4.0, 2.0]]))
+    plan = np.zeros((2, 150, 4))
+    plan[0, :, 0] = np.arange(150) * 0.4
+    plan[0, :, 3] = 10.0
+    plan[1, :30, :3] = np.nan
+    plan[1, 30:, 0] = 34.1
+    result = control_margin.route_margin(scene, plan)
+    assert 0 < result[0] < 10 and result[3] > 0 and result[1] > 2.0
+    rotated = plan.copy()
+    rotated[:, :, :2] = plan[:, :, :2] @ np.array([[0.0, 1.0], [-1.0, 0.0]]) + [34.0, 15.0]
+    rotated[:, :, 2] += np.pi / 2
+    np.testing.assert_allclose(result, control_margin.route_margin(scene, rotated))
+    scene.activity[1] = [0, 149]
+    with pytest.raises(ValueError, match="Invalid live"):
+        control_margin.route_margin(scene, plan)
+
+
+def test_control_margin_probe_does_not_reverse_or_accelerate_forever():
+    distance = control_margin.travel(4.0, 149)
+    np.testing.assert_allclose(distance[:, 9], 1.6)
+    assert np.all(np.diff(distance, axis=1) >= -1e-12)
+    assert distance[0, -1] == pytest.approx(1.6 + 16 / 12)
+    assert distance[-1, -1] == pytest.approx(1.6 + 8 + 6 + 10 * (5.96 - 2.4))
+
+
+def test_cutoff_regression_pairs_the_same_blocks_and_reports_lost_coverage():
+    from ads.comparison.challenge_summary import screening_regression
+
+    for domain in ("exiD", "inD"):
+        old, new = screening_regression(domain)
+        assert old["blocks"] == new["blocks"]
+        assert new["gained"] + new["lost"] <= new["changed"]
+        assert new["verified"] - old["verified"] == new["gained"] - new["lost"]
+        for row in (old, new):
+            assert row["removed"] - row["added"] == row["base"] - row["repaired"] == row["net_removed"]
+        assert ("verified_collisions" in new["observed_losses"].split("|")) == (
+            new["verified_collisions"] < old["verified_collisions"]
+        )
+
+
+@pytest.mark.parametrize("domain,extra_count", [("exiD", 4), ("inD", 7)])
+def test_cutoff_execution_preserves_the_other_batch(tmp_path, domain, extra_count):
+    from ads.comparison import route_execution
+
+    folder = route_execution.ADS / domain / "challenge"
+    selection = tmp_path / "selection.csv"
+    selection.write_bytes((folder / selection.name).read_bytes())
+    pool = pd.read_csv(selection, float_precision="round_trip")
+    current, previous = route_execution.cutoff_panels(domain, pool)
+    path = tmp_path / "execution.csv"
+    expected = (folder / path.name).read_bytes()
+    table = pd.read_csv(folder / path.name, float_precision="round_trip")
+    selected = table[table.instance.isin(current.instance)]
+    extra = table[~table.instance.isin(current.instance)]
+    assert set(extra.instance) == set(previous.instance) - set(current.instance)
+    assert len(extra) == extra_count
+    save = route_execution.save_execution
+    save(path, extra, selected.instance, previous_cutoff=True)
+    save(path, selected, extra.instance, previous_cutoff=False)
+    save(path, extra, selected.instance, previous_cutoff=True)
+    assert path.read_bytes() == expected
+    with pytest.raises(ValueError, match="Different policy"):
+        save(path, extra.assign(policy="changed"), selected.instance, previous_cutoff=True)
+    with pytest.raises(ValueError, match="Unexpected challenge roster"):
+        save(path, extra, selected.instance.iloc[1:], previous_cutoff=True)
+    assert path.read_bytes() == expected
+
+
+def test_screening_fallback_distinguishes_unknown_paths_from_blocked_actions():
+    from ads.comparison.challenge_summary import fallback_reasons
+
+    pool = pd.DataFrame(
+        {
+            "block": [0, 1, 2, 3, 3, 4, 4],
+            "risk": [1, 2, 2, 2, 2, 2, 2],
+            "risk_cutoff": 1,
+            "lost_margin": [0.2, 0, 1, 1, 0.2, 0.2, 0.3],
+            "blocked": [2, 0, 10, 10, 2, 2, 3],
+            "free": [8, 10, 0, 0, 0, 0, 1],
+        }
+    )
+    assert fallback_reasons(pool) == {"no_tail": 1, "no_contact": 1, "all_blocked": 1, "incomplete_path": 1}
+
+
+def test_admission_sensitivity_charges_every_candidate_and_counts_replays():
+    from ads.comparison.challenge_summary import screening_costs
+
+    common = {"dataset": "highD", "ads": "carl", "blocks": 10, "block_size": 4, "base_steps": 100, "fallback": 0}
+    uniform = dict(common, arm="uniform", verified=2, response_steps=20)
+    margin = dict(common, arm="reserve", verified=4, response_steps=40)
+    (result,) = screening_costs([uniform, margin], [])
+    cost = result["break_even_admission_steps"]
+    assert 2 / (120 + 10 * cost) == pytest.approx(4 / (140 + 40 * cost))
+    assert result["margin_per_10k_if_149"] < result["uniform_per_10k_if_149"]
+    margin.update(verified=1)
+    (result,) = screening_costs([uniform, margin], [])
+    assert result["break_even_admission_steps"] is None

@@ -1,12 +1,23 @@
 # ADS 闭环测试与安全修复
 
-覆盖 `highD`、`exiD`、`rounD`、`inD` 四域的成本感知失效发现、同条件闭环复验示范、执行对齐策略修复与独立配对验收（主种子 `20260926`），各阶段按场景根与外生实现严格隔离，纯原生 `nuPlan` 闭环仿真评测已退出。[分层交通世界](../hierarchical_world_model/README.md) · [四域配对结果](../results/ads/dataset_comparison/README.md)
+在 `highD`、`exiD`、`rounD`、`inD` 上测试五套 ADS。开发、供材和独立验收按种子场景与物理实例隔离，主种子为 `20260926`。[分层交通世界](../hierarchical_world_model/README.md) · [隔离核验](../results/ads/dataset_comparison/closed_loop/acceptance_isolation.csv)
+
+## 发现、选材与策略参数微调
+
+1. [等预算对比](comparison/discovery_alignment.py)按每次 450,000 个物理步统计行为去重有效失效、可避免失效案例、独立种子覆盖数与最大单种子占比。交还验证使用单独的[离线预算](comparison/closed_loop_supply.py)。
+2. [交还验证](common/handback.py)在有限候选中优先选指导步数短、动作偏差小的可行方案。[覆盖选材](comparison/natural_repair_selection.py)按风险区间、移交结构、种子场景和多尺度轨迹计算边际增益。增益归零后停止，五套策略各选 309 至 463 例。
+3. [策略参数微调](comparison/natural_repair_training.py)使用交还前指导、交还后安全恢复及自然驾驶保持数据。非直道路网采用多步运动学与走廊对齐。[开发隔离](comparison/natural_repair_dev_gate.py)只用冻结准入名单核对测试身份。
+4. [核心层评价](comparison/natural_repair_eval.py)复用每套策略长尾、自然各 5,000 个场景，另在 1,024 个场景中比较三种交通世界。此前[固定 32 例对照](comparison/closed_loop_training.py)使用每层 7,500 个场景。两次评价共享核心层，分别报告。
+
+[跨域结果索引](../results/ads/dataset_comparison/README.md) · [分层与配对统计](comparison/closed_loop_acceptance_report.py) · [highD Diffusion Planner 制动专项](../results/ads/highD/diffusion_planner/repair/README.md)
+
+## 模块与复核入口
 
 | 子目录 | 内容 | 入口 / 产物 |
 | --- | --- | --- |
-| [common/](common/) | 25 Hz HighwayEnv 闭环、观测／动作接口、witness 复验、跨拓扑封存与 `nuplan/` 接口 | [environment.py](common/environment.py) · [cross_domain_search.py](common/cross_domain_search.py) |
-| [search/](search/) | 成本感知自适应搜索、风险子集／MAP-Elites 状态、费用账本与配对统计 | [paired_engine.py](search/paired_engine.py) · [paired_audit.py](search/paired_audit.py) |
-| [comparison/](comparison/) | 从冻结回执复算四域主表、等预算搜索对照、独立安全配对统计与出图 | [execution_matrix.py](comparison/execution_matrix.py) · [frozen_safety.py](comparison/frozen_safety.py) |
+| [common/](common/) | 25 Hz HighwayEnv 闭环、观测与动作接口、可避免失效复验和交通响应 | [仿真环境](common/environment.py) · [反事实交通世界](common/counterfactual_world.py) |
+| [failure_search/](failure_search/) | 闭环失效发现、场景筛选、搜索预算分配、复验与配对统计 | [paired_engine.py](failure_search/paired_engine.py) · [paired_audit.py](failure_search/paired_audit.py) |
+| [comparison/](comparison/) | 从冻结回执复算四域主表、等预算搜索对照、独立安全配对统计与出图 | [发现](comparison/discovery_alignment.py) · [配对](comparison/natural_repair_eval.py) |
 | [configs/](configs/) | 运行主种子（`20260926`）、并发与世界资产路径配置 | [highd.yaml](configs/highd.yaml) |
 | [tests/](tests/) | 分域单元测试与公共夹具，守护数据隔离、因果边界与执行一致性 | [conftest.py](tests/conftest.py) |
 | [carl/](carl/) | **CaRL**：`highD` 策略修复与 `exiD/` 曲线高速重建、搜索、修复及独立评价 | [highD 结果](../results/ads/highD/carl/repair/README.md) · [exiD 结果](../results/ads/exiD/README.md) |
@@ -14,13 +25,23 @@
 | [flow_planner/](flow_planner/) | **Flow-Planner**：通用推理接口与 `rounD/` 环岛闭环搜索、修复及评价 | [rounD 结果](../results/ads/rounD/flow_planner/README.md) |
 | [vector_planner/](vector_planner/) | **VectorPlanner**：`inD/` 无信号交叉口准入、等预算搜索、修复与独立评价 | [inD 结果](../results/ads/inD/README.md) |
 
-在项目根目录激活 `tread` 环境运行复核命令：
+## 复核
+
+在仓库根目录运行测试。以下命令不启动训练或新增场景。
 
 ```bash
-python -m ads.comparison.execution_matrix
-python -m ads.comparison.search_comparison
-python -m ads.comparison.frozen_safety
-python -m pytest -q ads/tests
+conda activate tread
+PYTHONUTF8=1 PYTHONDONTWRITEBYTECODE=1 python -m pytest -q -p no:cacheprovider ads/tests
 ```
 
-依赖安装见 [requirements.txt](requirements.txt)（另需 `pip install --no-deps mmengine==0.10.7` 与 `pip install --no-deps -e external_resources/upstream_code/nuplan-devkit`），CaRL 上游协议见 [LICENSE](carl/upstream/LICENSE)。[结果索引](../results/README.md)
+以下命令读取已有批次，并写回对应汇总 CSV。它们核对名单、批次头、策略权重和配对身份。原始准入场景已清理，重新执行物理仿真仍需原输入。
+
+```bash
+python -m ads.comparison.closed_loop_acceptance_report
+python -m ads.comparison.natural_repair_eval acceptance --summarize-only
+python -m ads.comparison.natural_repair_eval cross_world --summarize-only
+```
+
+[早期配对复核程序](comparison/frozen_safety.py)依赖[历史输入清单](../results/ads/dataset_comparison/method_freeze.json)。当前缺少部分搜索记录与实测历史回执，仅可查阅[已发布配对表](../results/ads/dataset_comparison/paired_safety.csv)。
+
+依赖安装见 [requirements.txt](requirements.txt)，另需 `pip install --no-deps -e external_resources/upstream_code/nuplan-devkit`。Diffusion Planner 从权重配置读取标准化参数，[加载和导出](common/nuplan/export.py)保留官方模型接口。CaRL 上游协议见 [LICENSE](carl/upstream/LICENSE)。[四域策略结果](../results/ads/dataset_comparison/application.csv)

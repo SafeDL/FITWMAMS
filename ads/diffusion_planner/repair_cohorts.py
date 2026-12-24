@@ -1,7 +1,6 @@
 """Freeze new outcome-blind generated inputs for the three-source repair study."""
 
 import fcntl
-import json
 import os
 import sqlite3
 from pathlib import Path
@@ -13,7 +12,8 @@ from ads.common.instances import GeneratedInstance, array_hash, file_hash
 from ads.common.reporting import write_json
 from ads.common.setup import REPO_ROOT, load_world
 from ads.diffusion_planner.capability_materials import generate_pool
-from ads.search.repair_comparison_search import SEED, SETTINGS
+from ads.failure_search.repair_comparison_search import SEED, SETTINGS
+from tools.artifact_paths import read_artifact_json as read
 from tools.artifact_paths import resolve_artifact_path
 
 OUTPUT = REPO_ROOT / "results/ads/highD/diffusion_planner/repair"
@@ -53,10 +53,6 @@ SUBSET_METADATA = {
 }
 
 
-def read(path):
-    return json.loads(resolve_artifact_path(path).read_text())
-
-
 def reference(path):
     resolved = resolve_artifact_path(path)
     return dict(path=str(resolved.resolve()), sha256=file_hash(resolved))
@@ -65,7 +61,9 @@ def reference(path):
 def verify(ref):
     path = resolve_artifact_path(ref["path"])
     if path == REPO_ROOT / "hierarchical_world_model/config.yaml":
-        from hierarchical_world_model.src.evaluation.frozen_assets import verify_frozen_assets
+        from hierarchical_world_model.src.evaluation.frozen_assets import (
+            verify_frozen_assets,
+        )
 
         verify_frozen_assets({"hierarchical_world_model/config.yaml": ref["sha256"]})
     elif file_hash(path) != ref["sha256"]:

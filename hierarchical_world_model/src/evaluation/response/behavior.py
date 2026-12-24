@@ -4,8 +4,10 @@ import numpy as np
 import pandas as pd
 import torch
 
+from process_dataset.shared.recording_split import sha256
+
 from ...stochastic_drivers.driver_policy import physical_leader_observation
-from .data import DT, OUT, load_arrays, save_json, sha
+from .data import DT, OUT, load_arrays, save_json
 from .execution import controls
 from .metrics import clustered_summary, road_geometry_scores, score
 
@@ -189,7 +191,7 @@ def analyze_behavior():
     save_json(
         OUT / "analysis_identity.json",
         {
-            "source": sha(__file__),
+            "source": sha256(__file__),
             "events": len(cohort),
             "scored_runs": len(cohort) * 66,
             "true_rollouts": len(cohort) * 33,

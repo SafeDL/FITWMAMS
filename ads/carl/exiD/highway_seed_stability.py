@@ -87,7 +87,7 @@ def evaluate_shard(seed, shard, shards, members, panel, device):
         assets = world_assets(obs)
         policy = CaRLLanelet(device, checkpoint=replicate(seed))
         assigned = set(members.index)
-        selected = cases("carl", obs, panel, INDEPENDENT / "sealed_references.npz", assigned.__contains__)
+        selected = cases(obs, panel, INDEPENDENT / "sealed_references.npz", assigned.__contains__)
         results = []
         while batch := list(islice(selected, 16)):
             results.extend(evaluate_entries(batch, assets, policy, "final_test"))

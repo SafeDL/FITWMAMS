@@ -8,7 +8,6 @@ from dataclasses import replace
 import numpy as np
 import pytest
 import torch
-from highway_env.utils import are_polygons_intersecting
 
 from hierarchical_world_model.src.error_trajectories import ErrorTrajectoryBank
 from hierarchical_world_model.src.evaluation.opportunities import (
@@ -37,6 +36,7 @@ from hierarchical_world_model.tests.traffic_context import (
     change_context,
     context,
 )
+from highway_env.utils import are_polygons_intersecting
 
 # --- test_plan_applicability ---
 
@@ -198,22 +198,22 @@ def test_query_horizon_is_truncated_at_plan_end():
     assert scores(replace(c, planned_path_xy=c.planned_path_xy[:, :2]))[0].max() == 0
 
 
-def test_native_plan_gate_does_not_observe_unexecuted_ads_control(monkeypatch):
+def test_native_plan_gate_does_not_observe_unexecuted_ads_control():
     from hierarchical_world_model.tests.test_takeover import make_tracking_world
 
-    one = make_tracking_world(monkeypatch, TakeoverController(THETA))
-    two = make_tracking_world(monkeypatch, TakeoverController(THETA))
+    one = make_tracking_world(TakeoverController(THETA))
+    two = make_tracking_world(TakeoverController(THETA))
     left = one.advance_response(torch.tensor([[-8.0, 0.1]]))
     right = two.advance_response(torch.tensor([[4.0, -0.1]]))
     for key in ("takeover_score", "takeover_started", "response_background_actions"):
         torch.testing.assert_close(left[key], right[key], atol=0, rtol=0)
 
 
-def test_external_npc_stimulus_is_applied_after_the_gate(monkeypatch):
+def test_external_npc_stimulus_is_applied_after_the_gate():
     from hierarchical_world_model.tests.test_takeover import make_tracking_world
 
-    one = make_tracking_world(monkeypatch, TakeoverController(THETA))
-    two = make_tracking_world(monkeypatch, TakeoverController(THETA))
+    one = make_tracking_world(TakeoverController(THETA))
+    two = make_tracking_world(TakeoverController(THETA))
     delta = torch.zeros(1, 1, 6, 2)
     delta[:, :, 4, 0] = -2
     left = one.advance_response(torch.zeros(1, 2), background_action_delta=delta)

@@ -1,12 +1,12 @@
 """Basic definitions for the flows module."""
 
 
+from inspect import signature
+
 import torch.nn
 
-from nflows.distributions.base import Distribution
-from nflows.utils import torchutils
-
-from inspect import signature
+from ..distributions.base import Distribution
+from ..utils import torchutils
 
 
 class Flow(Distribution):

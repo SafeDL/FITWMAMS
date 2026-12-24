@@ -1,12 +1,14 @@
-# rounD 纯权重安全修复
+# rounD 策略参数微调与历史评价
 
-官方 Flow Planner 在相同世界中接受实测自由流速度、短时物理支持和接触方位核查。纠正见证用当前在场邻车的位姿和静态 Lanelet2 推断邻车路线，以同一物理前缀和原生 LQR 验证安全后缀。等费用搜索共享 80 个长尾根，每个搜索臂每次使用 450,000 个 25 Hz 物理步，合并得到 868 个去重碰撞示范和 102 个独立根。[物理审计](audit/audit_gate.json) · [因果见证](witness_gate_observed_routes/witness_gate.json) · [等费用搜索](search/observed_routes/search_gate.json)
+官方 Flow Planner 在相同世界中接受实测自由流速度、短时物理支持和接触方位核查。纠正见证用当前在场邻车的位姿和静态 Lanelet2 推断邻车路线，以同一物理前缀和原生 LQR 验证安全后缀。历史等费用搜索登记共享 80 个长尾根，每个搜索臂每次登记 450,000 个 25 Hz 物理步，合并得到 868 个去重碰撞示范和 102 个独立根。[物理审计](audit/audit_gate.json) · [因果见证](witness_gate_observed_routes/witness_gate.json)
+
+历史搜索记录中的部分协议摘要不一致，缺少逐行账本，三轮共用同一初始种子池，结果只作描述。当前[发现、交还与微调](../../dataset_comparison/README.md)使用独立的封存批次。
 
 自然保持与长尾纠正使用相同可训练层、官方初始化和 1,000 次更新。纠正臂用连续决策的执行指令与分支联合概率监督让行、保速响应。保持臂覆盖环岛常规安全驾驶和原生 nuPlan 录像。[保持臂协议](repair/observed_routes/conditional_repair/training_protocol.json) · [保持臂权重](repair/observed_routes/conditional_repair/weights.json) · [原生保持回归](repair/observed_routes/conditional_repair/native_Natural-Keep-Only.csv) · [联合序列训练与开发验收](repair/observed_routes/joint_sequence_refit/development_gate.json)
 
 独立评价使用 5,000 个长尾、5,000 个常规和 4 段录像的 2,338 个固定窗口。相对官方原版，长尾综合违规由 1,854 降至 1,613，常规由 1,307 降至 1,098。采用实测窗前历史的录像回归由 437 降至 306。[独立终测报告](independent/README.md) · [执行及复核命令](../../../../ads/README.md)
 
-rounD 的论文正式策略为上述独立评价使用的 `Tail-Repaired`。越界专项按停止规则结项，归因证据用于解释环岛中剩余的规划侵入与跟踪偏差。[正式权重收据](repair/observed_routes/joint_sequence_refit/weights.json) · [越界归因与示范采集结果](offroad_repair/README.md)
+本批越界专项已停止。[权重收据](repair/observed_routes/joint_sequence_refit/weights.json) · [新增越界](../../dataset_comparison/rounD_added_events.csv)
 
 ## 环岛早期碰撞与慢行审计
 
@@ -32,7 +34,7 @@ rounD 的论文正式策略为上述独立评价使用的 `Tail-Repaired`。越�
 
 ## 可见路线的等费用搜索
 
-使用当前在场位姿与 Lanelet2 推断邻车路线的求解器，在 80 个新共享长尾根执行三臂、三次技术重复。初筛共 384 个候选，排除既往搜索、修复和开发身份。九次执行都精确支付 450,000 个 25 Hz 物理步。计费包括共同准入、ADS 闭环、应对尝试和原生 LQR 复验。
+使用当前在场位姿与 Lanelet2 推断邻车路线的求解器，在 80 个新共享长尾根执行三臂、三次技术重复。初筛共 384 个候选，排除既往搜索、修复和开发身份。九份回执各登记 450,000 个 25 Hz 物理步，逐步支付情况无法复核。计费包括共同准入、ADS 闭环、应对尝试和原生 LQR 复验。
 
 | 搜索臂 | 每轮平均去重碰撞示范 | 每轮平均独立根 | 每轮平均已知情境 | 五尺度平均几何覆盖 |
 | --- | ---: | ---: | ---: | ---: |
@@ -42,7 +44,7 @@ rounD 的论文正式策略为上述独立评价使用的 `Tail-Repaired`。越�
 
 完整组在五个几何尺度均提升。合并去重得到 868 个碰撞示范、102 个独立根。最大单根占比 10.03%，在第二次重复中完整组以更多独立根和情境获得较少碰撞示范。三轮汇总通过全部事前准出标准。
 
-[正式准出](search/observed_routes/search_gate.json) · [逐次预算和结果](search/observed_routes/equal_cost_summary.csv) · [三轮配对均值](search/observed_routes/paired_repetition_means.csv) · [应对方向和接触方位](search/observed_routes/pooled_collision_response_mix.csv) · [根准入](search/observed_routes/shared_roots_admission.csv)
+[历史等费用对比](../../dataset_comparison/four_domain_equal_budget.csv)
 
 ## 已到达状态的联合序列训练
 

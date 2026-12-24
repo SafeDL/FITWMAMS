@@ -141,7 +141,7 @@ def test_differentiable_actuator_matches_physics_requests(instance,speed,action)
     controller.update_target(action)
     controls=[]
     speeds=[]
-    for i in range(5):
+    for _ in range(5):
         speeds.append(np.linalg.norm(state[2:4]))
         control=controller.control(state)
         controls.append(control)

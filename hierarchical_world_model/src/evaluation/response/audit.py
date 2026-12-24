@@ -10,13 +10,15 @@ import numpy as np
 import pandas as pd
 import torch
 
+from process_dataset.shared.recording_split import sha256
+
 from ...core.dynamics import DynamicsConfig, KinematicTrafficDynamics
 from ...highway import _highway_classes
 from ...maneuver_initialization import observed_maneuver
 from ...stochastic_drivers.driver_policy import physical_leader_observation
 from ...stochastic_drivers.raw_data import recording_splits
 from ..frozen_assets import verify_frozen_assets
-from .data import DT, OUT, ROOT, load_arrays, load_recording, save_json, sha
+from .data import DT, OUT, ROOT, load_arrays, load_recording, save_json
 from .metrics import road_geometry_scores
 
 
@@ -36,9 +38,9 @@ def audit_execution():
     for r in cohort.itertuples():
         path = OUT / "runs" / (r.event_id + ".npz")
         status = statuses[r.event_id]
-        assert sha(path) == status["output_sha256"]
+        assert sha256(path) == status["output_sha256"]
         source = load_arrays(OUT / "sources" / (r.event_id + ".npz"))
-        assert sha(OUT / "sources" / (r.event_id + ".npz")) == status["source_sha256"]
+        assert sha256(OUT / "sources" / (r.event_id + ".npz")) == status["source_sha256"]
         data = load_arrays(path)
         for mode in ("frozen", "idm_mobil"):
             np.testing.assert_array_equal(

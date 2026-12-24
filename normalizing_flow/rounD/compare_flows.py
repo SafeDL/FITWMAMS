@@ -4,7 +4,6 @@ import argparse
 import json
 import os
 from concurrent.futures import ProcessPoolExecutor
-from functools import lru_cache
 
 import numpy as np
 import pandas as pd
@@ -18,14 +17,26 @@ from ads.common.reporting import write_json
 from diffusion.rounD.reference import SAMPLES, curved_reference
 from normalizing_flow.rounD.conditions import CONTEXT_DIM, Scene, legal, observation, observed_frames, project
 from normalizing_flow.rounD.flow import FEATURES, TOTAL, ScenarioFlow
-from normalizing_flow.rounD.staged_flow import C0_DIM, K_DIM, OUTPUT, ROOT, SLOTS, BASELINES, ScenarioSampler, constrain_knots, populations
+from normalizing_flow.rounD.staged_flow import (
+    BASELINES,
+    C0_DIM,
+    K_DIM,
+    OUTPUT,
+    ROOT,
+    SLOTS,
+    ScenarioSampler,
+    constrain_knots,
+    populations,
+)
 from normalizing_flow.shared.model import build_coupling_flow
-from process_dataset.rounD.config import RESULTS, EVT, HISTORY, K, N, SEED
-from process_dataset.rounD.road import RoundaboutRoadGraph
+from process_dataset.rounD.config import EVT, HISTORY, RESULTS, SEED, K, N
+from process_dataset.rounD.road import road_graph
 from process_dataset.shared.geometry import wrap
 from process_dataset.shared.multi_topology_evt import envelope_score
 from process_dataset.shared.safety_envelope_risk import oriented_box_gap, oriented_pair_intrusion
+from tools.dataset_paths import world_component
 
+FLOW_RESULTS = world_component(RESULTS, "normalizing_flow")
 DRAWS = 3000
 RISK_FEATURES = ["risk", "peak_gap_m", "peak_heading_delta_rad", "intrusion_exposure_s", "actors"]
 ZERO_RESIDUAL = np.zeros((K, len(SAMPLES), 2), np.float32)
@@ -42,11 +53,6 @@ class PublishedSingleStage(ScenarioFlow):
         self.model.load_state_dict(self.checkpoint["state"])
         self.graph, self.device = graph, device
         self.mean, self.std = [self.checkpoint[key] for key in ("mean", "std")]
-
-from tools.dataset_paths import world_component
-
-
-FLOW_RESULTS = world_component(RESULTS, "normalizing_flow")
 
 
 def joint_risk(scene, states, present):
@@ -66,14 +72,9 @@ def joint_risk(scene, states, present):
             "intrusion_exposure_s": float((traces > 0).any(axis=0).sum() * .04), "actors": len(scene.routes)}
 
 
-@lru_cache(maxsize=1)
-def worker_graph():
-    return RoundaboutRoadGraph()
-
-
 def generated_risk(source):
     arms, routes, anchors, activity, raw_values, fixed_values, index = source
-    graph = worker_graph()
+    graph = road_graph()
     raw = Scene(routes, anchors, raw_values, graph, activity)
     before = (raw.size > 0).all() and legal(raw)
     if fixed_values is None:
@@ -216,7 +217,7 @@ def run(device, workers):
                             "single_stage": file_hash(BASELINES / "single_stage_flow" / f"{kind}_flow.pt")} for kind in cohorts}
     with ProcessPoolExecutor(max_workers=workers) as pool:
         list(pool.map(int, range(workers)))
-        summary = {kind: run_kind(kind, RoundaboutRoadGraph(), device, rows, pool) for kind, rows in cohorts.items()}
+        summary = {kind: run_kind(kind, road_graph(), device, rows, pool) for kind, rows in cohorts.items()}
     write_json(OUTPUT / "flow_comparison.json", {"seed": SEED + 21, "draws_per_arm_per_population": DRAWS,
                "paired_randomness": "common structure uniforms and base normal columns; independent empirical size uniform",
                "joint_scope": "pairwise observed or generated PCHIP soft plan SEI, peak gap and angle, exposure and actor count",

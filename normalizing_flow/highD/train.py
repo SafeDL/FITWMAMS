@@ -10,6 +10,7 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
+from ..shared.utils import save_json, select_device, set_seed
 from .constraints import constraint_to_model_coordinates
 from .data import (
     _normalize_masked_array,
@@ -22,7 +23,6 @@ from .data import (
     output_dir_from_config,
 )
 from .scenario import build_direct_model, save_checkpoint
-from ..shared.utils import save_json, select_device, set_seed
 
 LOGGER = logging.getLogger(__name__)
 

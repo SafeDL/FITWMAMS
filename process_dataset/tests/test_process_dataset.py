@@ -14,6 +14,7 @@ import pytest
 import shapely
 import yaml
 
+from process_dataset.comparison import refit_evt
 from process_dataset.exid_ind.lanelet_graph import Route, load_graph, recording_map
 from process_dataset.exid_ind.recording_freeze import freeze
 from process_dataset.highD.__main__ import DEFAULT_CONFIG_PATH as HIGHD_CLI_CONFIG
@@ -624,3 +625,51 @@ def test_evt_names_isolate_inputs_and_compiled_results(monkeypatch):
     monkeypatch.setenv("FITWMAMS_IND_RUN", "pilot")
     assert evt_calibration_path() != exid_only
     assert evt_directory("inD") == PROJECT_ROOT / "results/evt/inD/runs/pilot"
+
+
+def test_pot_folds_isolate_recordings_even_with_multiple_maneuvers():
+    train = pd.DataFrame({"recording_id": np.repeat(np.arange(12), 2), "site_id": [1, 2] * 12, "split": "train"})
+    heldout = []
+    for fit, valid in refit_evt.grouped_folds(train):
+        assert set(fit.recording_id).isdisjoint(valid.recording_id)
+        heldout.extend(valid.recording_id.unique())
+    assert sorted(heldout) == list(range(12))
+    with pytest.raises(ValueError, match="Test"):
+        list(refit_evt.grouped_folds(train.assign(split="test")))
+
+
+def test_pot_pinball_and_exceedances_use_strict_greater_than():
+    data = pd.DataFrame({"recording_id": 4, "site_id": [1, 1, 2, 2], "event_risk": [0., 1., 2., 3.]})
+    model = (np.ones(5), {2: np.full(5, 2.)})
+    n, hits, loss = refit_evt.aggregate(refit_evt.evaluate(data, model))
+    np.testing.assert_array_equal(n, [4])
+    np.testing.assert_array_equal(hits, np.ones((1, 5)))
+    np.testing.assert_allclose(loss[0], 1 / refit_evt.LEVELS)
+
+
+def test_population_rule_rejects_loss_or_calibration_regression():
+    options = pd.DataFrame(
+        [
+            ("gpd", 0.03, 1.0, 0.60, 0.22),
+            ("exponential", 0.05, 0.0, 0.71, 0.18),
+            ("gpd", 0.04, 1.0, 0.62, 0.16),
+        ],
+        columns=["family", "tail_fraction", "site_weight", "validation_loss", "validation_mae_pp"],
+    )
+    for domain, family in [("exiD", "gpd"), ("rounD", "stability")]:
+        ranked = refit_evt.operating_rule(domain, options, (0.70, 0.20))
+        chosen = ranked[ranked.selected]
+        assert len(chosen) == 1 and chosen.iloc[0].family == family
+        assert chosen.iloc[0].validation_mae_pp <= 0.20
+        assert chosen.iloc[0].validation_loss <= 0.70
+
+
+def test_population_cutoffs_match_selected_rule_and_account_for_all_windows():
+    table = pd.read_csv(refit_evt.DEST / "selection.csv").set_index("dataset", verify_integrity=True)
+    assert set(table.index) == set(refit_evt.DOMAINS)
+    for domain, row in table.iterrows():
+        assert row.cv_loss <= row.original_cv_loss and row.cv_mae_pp <= row.original_cv_mae_pp
+        assert row.old_hits + row.entered - row.left == row.hits
+        levels = refit_evt.challenge_levels(domain)
+        assert -1 in levels and all(v > 0 for v in levels.values())
+        assert (len(levels) > 1) == (row.site_weight > 0)

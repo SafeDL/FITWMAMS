@@ -140,7 +140,7 @@ def in_context(ego, lane, ids, dataset, omitted):
     forward = np.array([np.cos(ego[2]), np.sin(ego[2])])
     normal = np.array([-forward[1], forward[0]])
     near = []
-    for identifier, actor, route, active in ids:
+    for _, actor, route, active in ids:
         if not active:
             continue
         delta = actor[:2] - ego[:2]

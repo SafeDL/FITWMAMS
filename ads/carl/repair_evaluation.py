@@ -13,7 +13,7 @@ from ads.common.evaluation import WorldEvaluator
 from ads.common.instances import GeneratedInstance, UsageLedger, array_hash
 from ads.common.reporting import write_json
 from ads.common.world import FrozenWorldFactory
-from ads.search.paired_statistics import binary_summary
+from ads.failure_search.paired_statistics import binary_summary
 from hierarchical_world_model.src.qualification import execution_qualification
 from tools.evt import GPDTailModel
 

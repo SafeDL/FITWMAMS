@@ -623,7 +623,8 @@ def test_projected_control_rotated_state():
 def test_empty_and_distinct_source_episodes():
     assert len(episode_first(np.zeros(100, bool))) == 0
     mask = np.zeros(200, bool)
-    mask[10:30] = True; mask[150:160] = True
+    mask[10:30] = True
+    mask[150:160] = True
     np.testing.assert_array_equal(episode_first(mask), [10, 150])
 
 

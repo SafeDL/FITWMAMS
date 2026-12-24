@@ -1,1 +1,1 @@
-from nflows.transforms.UMNN.MonotonicNormalizer import MonotonicNormalizer, IntegrandNet
+from .MonotonicNormalizer import MonotonicNormalizer, IntegrandNet

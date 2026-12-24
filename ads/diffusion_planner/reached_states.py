@@ -16,16 +16,20 @@ from ads.common.environment import PolicyEnvironment
 from ads.common.evaluation import EpisodeResult, summarise_trace
 from ads.common.expert import Candidate, CandidateController, TeacherExecution
 from ads.common.instances import GeneratedInstance, file_hash
+from ads.common.nuplan.teacher import demonstration
 from ads.common.randomness import PolicyRandomContext
 from ads.common.reporting import write_json
 from ads.common.witness import WitnessTrace, _finish, solve
 from ads.diffusion_planner.label_tracking import LabelTracker
-from ads.common.nuplan.teacher import demonstration
-from ads.search.paired_audit import audit_resource_calls
-from ads.search.paired_materials import check_purpose, read_json, tensor_samples
-from ads.search.paired_runtime import MeteredCalls, resource_header, save_trace
-from ads.search.paired_state import ResourceCaps, ResourceLedger
-from ads.search.paired_supervision import SupervisionRules, anchor_keys, save_tensors
+from ads.failure_search.paired_audit import audit_resource_calls
+from ads.failure_search.paired_materials import check_purpose, read_json, tensor_samples
+from ads.failure_search.paired_runtime import MeteredCalls, resource_header, save_trace
+from ads.failure_search.paired_state import ResourceCaps, ResourceLedger
+from ads.failure_search.paired_supervision import (
+    SupervisionRules,
+    anchor_keys,
+    save_tensors,
+)
 
 SNAPSHOT_FIELDS = (
     'controller', 'decision_count', '_last_ego_action', '_next_event',

@@ -650,7 +650,7 @@ def test_ar2_has_stationary_variance_and_reproduces_serial_covariance(coefficien
     traces = np.asarray(traces)
     np.testing.assert_allclose(traces.var(axis=1), 1, atol=0.04)
     expected = [1.0, rho]
-    for lag in range(2, 21):
+    for _ in range(2, 21):
         expected.append(a * expected[-1] + b * expected[-2])
     knots = traces[::5]
     for lag in (1, 2, 5, 10, 20):

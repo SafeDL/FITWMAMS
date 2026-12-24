@@ -1,16 +1,14 @@
 """Generate IID physical instances and preseal the common independent panels."""
 
 import argparse
-from tools.dataset_paths import world_component
-
-from concurrent.futures import ProcessPoolExecutor
 import json
 import os
 import pickle
-from tempfile import TemporaryDirectory
-from time import monotonic
+from concurrent.futures import ProcessPoolExecutor
 from multiprocessing import get_context
 from pathlib import Path
+from tempfile import TemporaryDirectory
+from time import monotonic
 
 import numpy as np
 import pandas as pd
@@ -18,7 +16,12 @@ import pandas as pd
 from ads.common import policy_directory
 from ads.common.cross_domain_admission import content_digest, exogenous_digest, root_digest, seal_independent
 from diffusion.exid_ind.reference import ReferenceSampler
-from hierarchical_world_model.exid_ind.curved_qualification import encode_scene, reference_envelope, supports_generated_ego, task
+from hierarchical_world_model.exid_ind.curved_qualification import (
+    encode_scene,
+    reference_envelope,
+    supports_generated_ego,
+    task,
+)
 from hierarchical_world_model.exid_ind.curved_scene_calibration import motion_cell, probability
 from hierarchical_world_model.exid_ind.curved_world import Control
 from normalizing_flow.exid_ind.curved_conditions import K_DIM, Observations, domain_run
@@ -26,7 +29,7 @@ from normalizing_flow.exid_ind.curved_flow import ScenarioSampler
 from process_dataset.exid_ind.curved_slots import FRAMES, SLOTS
 from process_dataset.shared.recording_split import SEED, sha256
 from tools.artifact_paths import read_artifact_json
-from tools.dataset_paths import MAPPED_EXIT_WORLD
+from tools.dataset_paths import MAPPED_EXIT_WORLD, world_component
 
 
 def proportions(observations, flow_run, cohort):

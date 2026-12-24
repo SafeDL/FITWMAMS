@@ -19,7 +19,7 @@ from ads.flow_planner.rounD.cohorts import physical_key
 from ads.flow_planner.rounD.experiment_paths import INDEPENDENT, OUTPUT, ROOT, TRAINING
 from ads.flow_planner.rounD.gate_a_panel import load_entry
 from ads.flow_planner.rounD.independent_panel import ALLOCATION, PANEL, verify_world
-from ads.flow_planner.rounD.independent_reservations import build, IDENTITY_FIELDS
+from ads.flow_planner.rounD.independent_reservations import IDENTITY_FIELDS, build
 from ads.flow_planner.rounD.joint_sequence_refit import BATCHES, PROTOCOL
 from ads.flow_planner.rounD.planner import DECISION_FRAMES
 from ads.flow_planner.rounD.root_pool import decode, draw_latents, scene_file
@@ -31,7 +31,6 @@ from hierarchical_world_model.rounD.world_evaluation import graph
 from normalizing_flow.rounD.staged_flow import ScenarioSampler
 from process_dataset.rounD.config import SEED
 from tools.artifact_paths import read_artifact_json, read_experiment_json
-
 
 # --- offroad_panel.py: Generate fresh, ADS-independent rounD instances and reserve all sampled identities. ---
 
@@ -241,7 +240,7 @@ def separation(phase=None):
         block = read_artifact_json(path)
         stats = counts.setdefault(f"{pool}/{group}", {"admitted": 0, "attempts": 0, "physical_steps": 0})
         selected = [r for r in block["attempts"] if r["selected"]]
-        for kind, field in IDENTITY_FIELDS.items():
+        for field in IDENTITY_FIELDS.values():
             if [r[field] for r in selected] != [c[field] for c in block["cases"]]:
                 raise ValueError(f"Seal differs from selected rows: {path}")
         stats["admitted"] += len(selected)
@@ -266,7 +265,6 @@ def separation(phase=None):
 # --- offroad_batch_sources.py: Verify the recording permissions and scene identities behind the shared continuation batches. ---
 
 SUPPLEMENT = EXPERIMENT / "historical_training_identities.csv"
-AUDIT = EXPERIMENT / "batch_source_audit.json"
 ROLES = ("free_flow", "critical", "retention", "correction", "offroad")
 MATERIALS = TRAINING / "materials.json"
 

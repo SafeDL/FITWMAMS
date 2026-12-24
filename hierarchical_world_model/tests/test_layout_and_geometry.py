@@ -10,6 +10,7 @@ import pytest
 import torch
 
 import hierarchical_world_model as world
+from diffusion.highD.data import matches_dataset_contract
 from hierarchical_world_model import src
 from hierarchical_world_model.src.core.dynamics import (
     HIGHD_INTEGRATION_SPEED_MAX_MPS,
@@ -41,6 +42,26 @@ from hierarchical_world_model.src.stochastic_drivers.online import (
 from hierarchical_world_model.src.stochastic_drivers.raw_data import DRIVER_DATA_DIR
 
 # --- test_package_layout ---
+
+def test_contract_allows_only_the_published_sequence_cache_move(tmp_path):
+    manifest = tmp_path / "natural_dataset/highD/prepared/sequence_cache/manifest.json"
+    original = tmp_path / "results/highd_shared_training_data/highd_sequence_cache/sequence_cache/manifest.json"
+    checkpoint = {
+        "sequence_manifest": str(original),
+        "sequence_manifest_mtime_ns": 123,
+        "ego_future_in_condition": False,
+    }
+    declared = {**checkpoint, "sequence_manifest": str(manifest)}
+    assert matches_dataset_contract(checkpoint, checkpoint, tmp_path)
+    assert matches_dataset_contract(checkpoint, declared, tmp_path)
+    for change in (dict(sequence_manifest="other"), dict(ego_future_in_condition=True),
+                   dict(sequence_manifest_mtime_ns=0)):
+        assert not matches_dataset_contract(checkpoint, declared | change, tmp_path)
+        assert not matches_dataset_contract(checkpoint | change, declared, tmp_path)
+    for contract in (checkpoint, declared):
+        del contract["sequence_manifest_mtime_ns"]
+    assert not matches_dataset_contract(checkpoint, declared, tmp_path)
+
 
 def test_public_exports_are_unique_and_resolve_to_the_maintained_components():
     for package in (world, src):

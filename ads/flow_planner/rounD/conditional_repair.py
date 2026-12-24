@@ -7,10 +7,10 @@ import numpy as np
 import torch
 from torch import nn
 
-from ads.flow_planner.policy import file_hash, FlowPlannerCandidate, MODEL, SHA256
+from ads.flow_planner.policy import MODEL, SHA256, FlowPlannerCandidate
 from ads.flow_planner.rounD.experiment_paths import TRAINING
+from process_dataset.shared.recording_split import sha256
 from tools.artifact_paths import read_artifact_json
-
 
 # SI scales for the six measured ego dynamics channels.
 EGO_SCALE = (10., 10., 5., 5., .5, 1.)
@@ -115,19 +115,19 @@ RECEIPTS = {arm: TRAINING / recipe / "weights.json" for arm, recipe in RECIPES.i
 
 
 def release():
-    if file_hash(MODEL) != SHA256:
+    if sha256(MODEL) != SHA256:
         raise ValueError("Official Flow Planner weights changed")
     identities = {OFFICIAL: SHA256}
     receipts = {}
     for arm, path in RECEIPTS.items():
         row = read_artifact_json(path, relocate=True)
         folder = path.parent
-        actual = file_hash(Path(row["weights"]))
+        actual = sha256(Path(row["weights"]))
         ledger = folder / "training.csv"
         ledger_digest = row["training_sha256"] if arm == REPAIRED else row["history_sha256"]
         if (row["arm"] != arm or row["road_conflict_forecast"] is not None or actual != row["sha256"]
-                or row["protocol_sha256"] != file_hash(folder / "training_protocol.json")
-                or ledger_digest != file_hash(ledger)):
+                or row["protocol_sha256"] != sha256(folder / "training_protocol.json")
+                or ledger_digest != sha256(ledger)):
             raise ValueError(f"{arm} differs from its weight receipt")
         receipts[arm] = row
         identities[arm] = actual

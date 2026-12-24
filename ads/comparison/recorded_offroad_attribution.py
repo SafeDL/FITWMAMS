@@ -4,14 +4,15 @@ import argparse
 
 import pandas as pd
 
-from ads.comparison.frozen_safety import LANELET_RUNS, lanelet_evidence, read_json, verify_hash
+from ads.comparison.frozen_safety import LANELET_RUNS, lanelet_evidence, verify_hash
+from tools.artifact_paths import read_artifact_json
 from tools.dataset_paths import ads_directory, world_directory
 
 
 def attribution(domain):
     _, tables, _ = lanelet_evidence(domain)
     gate = world_directory(domain) / "world_evaluation/log_replay_gate"
-    report = read_json(gate / "report.json")
+    report = read_artifact_json(gate / "report.json")
     for name in ("ego_corridor.csv", "raw_annotation_check.csv"):
         verify_hash(gate / name, report["evidence_sha256"][name])
     corridor = pd.read_csv(gate / "ego_corridor.csv")

@@ -19,8 +19,6 @@ from .reaction_controller import ReactionControllerContext
 from .scene_geometry import SceneGeometry, VehicleDimensions, rectangle_lateral_span
 from .tracking import TrackingConfig, tracking_actions, tracking_reference
 
-HIGHWAY_ENV_DYNAMICS_CONTRACT = "kinematic_unicycle_on_highwayenv_road"
-
 
 def _highway_classes() -> tuple[Any, Any, Any, Any, Any]:
     root = Path(__file__).resolve().parents[2] / "HighwayEnv"

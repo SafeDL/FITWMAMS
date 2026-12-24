@@ -21,14 +21,18 @@ from ads.common.instances import GeneratedSource, file_hash
 from ads.common.nuplan.teacher import demonstration
 from ads.common.reporting import write_json
 from ads.common.witness import execute_tracking, execute_witness, valid_search_execution
-from ads.search.paired_audit import audit
-from ads.search.paired_behavior import BehaviorRules, describe, precontact_states
-from ads.search.paired_engine import (
+from ads.failure_search.paired_audit import audit
+from ads.failure_search.paired_behavior import (
+    BehaviorRules,
+    describe,
+    precontact_states,
+)
+from ads.failure_search.paired_engine import (
     PairedConfig,
     PairedSearch,
     nearest_cached_candidates,
 )
-from ads.search.paired_materials import (
+from ads.failure_search.paired_materials import (
     SCHEMA,
     InsufficientMaterial,
     TensorSamples,
@@ -41,9 +45,13 @@ from ads.search.paired_materials import (
     match_reference,
     material_counts,
 )
-from ads.search.paired_mutation import dependency_maps, propose, propose_standard
-from ads.search.paired_runtime import MeteredCalls, save_trace
-from ads.search.paired_state import (
+from ads.failure_search.paired_mutation import (
+    dependency_maps,
+    propose,
+    propose_standard,
+)
+from ads.failure_search.paired_runtime import MeteredCalls, save_trace
+from ads.failure_search.paired_state import (
     AttemptScheduler,
     BudgetExceeded,
     GainConfig,
@@ -54,7 +62,7 @@ from ads.search.paired_state import (
     ResourceCaps,
     ResourceLedger,
 )
-from ads.search.paired_statistics import (
+from ads.failure_search.paired_statistics import (
     binary_interval,
     binary_summary,
     matched_repetition_difference,
@@ -62,26 +70,30 @@ from ads.search.paired_statistics import (
     summarize_pairs,
     summarize_training_seeds,
 )
-from ads.search.paired_subset import RiskSubsetPopulation, TerminalSetPopulation
-from ads.search.paired_supervision import (
+from ads.failure_search.paired_subset import RiskSubsetPopulation, TerminalSetPopulation
+from ads.failure_search.paired_supervision import (
     SupervisionRules,
     anchor_keys,
     observed_conditions,
     save_tensors,
     summarize,
 )
-from ads.search.semantic_strata import (
+from ads.failure_search.semantic_strata import (
     StratumPopulation,
     StratumScheduler,
     input_semantics,
 )
-from ads.search.terminal_operator_allocation import (
+from ads.failure_search.terminal_operator_allocation import (
     CHOICES,
     DualFeedback,
     OperatorAllocation,
     propose_allocated,
 )
-from ads.search.trajectory_diversity import cover_order, distance, representation
+from ads.failure_search.trajectory_diversity import (
+    cover_order,
+    distance,
+    representation,
+)
 from ads.tests.conftest import AcceleratingPlan, ConstantPlan
 from hierarchical_world_model.src.randomness import (
     WORLD_RANDOM_BLOCKS,
@@ -108,12 +120,12 @@ def seed(identity="a", *, failed=True, labels=True, safe=True, root="root-a", **
 
 
 def test_qualification_truth_table_has_no_unverified_parent_or_output():
-    for v, f, s, l in itertools.product(
+    for valid, failed, safe, labels in itertools.product(
         (False, True), (False, True), (False, True), (None, False, True)
     ):
-        q = Qualification(v, f, s, l)
-        assert q.frontier == (v and s and (not f or l is True))
-        assert q.output == (v and f and s and l is True)
+        q = Qualification(valid, failed, safe, labels)
+        assert q.frontier == (valid and safe and (not failed or labels is True))
+        assert q.output == (valid and failed and safe and labels is True)
     assert Qualification(True, True, True, None).status == "tracking_pending"
 
 
@@ -947,7 +959,7 @@ def test_incomplete_source_directory_is_never_silently_restarted(
 def test_repeated_identity_keeps_first_archived_pair_for_training(
     source, instance, collision_factory, evt, tmp_path
 ):
-    from ads.search.paired_materials import TensorSamples, collect_search_runs
+    from ads.failure_search.paired_materials import TensorSamples, collect_search_runs
 
     evaluator = WorldEvaluator(
         AcceleratingPlan(),
@@ -1153,9 +1165,9 @@ def test_shadow_detects_only_distribution_difference_and_resumes():
 def test_dual_execution_audit_restore(source, world_factory, evt, tmp_path, expansion, allocated, kind):
     from ads.common.evaluation import WorldEvaluator
     from ads.common.instances import GeneratedSource
-    from ads.search.paired_audit import audit
-    from ads.search.paired_engine import PairedConfig, PairedSearch
-    from ads.search.paired_state import ResourceCaps
+    from ads.failure_search.paired_audit import audit
+    from ads.failure_search.paired_engine import PairedConfig, PairedSearch
+    from ads.failure_search.paired_state import ResourceCaps
 
     evaluator = WorldEvaluator(ConstantPlan(), 'diffusion_planner', world_factory,
                                evt, dependency_scope='full')
@@ -1193,26 +1205,27 @@ def test_terminal_set_uses_real_safe_labels_and_dual_audit(
 
 
 def test_sorted_json_preserves_first_qualified_identity_and_pending_round():
-    pop=TerminalSetPopulation(.25)
-    scores={i:1.0 for i in ('z_first','a_later','b','c','child')}
-    rng=np.random.default_rng(31)
-    for identity,digest in (('z_first','duplicate'),('a_later','duplicate'),('b','b'),('c','c')):
-        pop.register(identity,digest)
-        pop.observe(identity,chain=False,scores=scores,rng=rng)
-    pop.start(scores,rng)
-    pop.register('child','child')
-    pop.observe('child',chain=True,scores=scores,rng=rng)
-    saved=json.loads(json.dumps(pop.state(),sort_keys=True))
-    resumed=TerminalSetPopulation(.25)
-    for key,value in saved.items():
-        setattr(resumed,key,value)
-    r2=np.random.default_rng();r2.bit_generator.state=rng.bit_generator.state
-    assert resumed._distinct(['a_later'])==['z_first']
+    pop = TerminalSetPopulation(0.25)
+    scores = {i: 1.0 for i in ("z_first", "a_later", "b", "c", "child")}
+    rng = np.random.default_rng(31)
+    for identity, digest in (("z_first", "duplicate"), ("a_later", "duplicate"), ("b", "b"), ("c", "c")):
+        pop.register(identity, digest)
+        pop.observe(identity, chain=False, scores=scores, rng=rng)
+    pop.start(scores, rng)
+    pop.register("child", "child")
+    pop.observe("child", chain=True, scores=scores, rng=rng)
+    saved = json.loads(json.dumps(pop.state(), sort_keys=True))
+    resumed = TerminalSetPopulation(0.25)
+    for key, value in saved.items():
+        setattr(resumed, key, value)
+    r2 = np.random.default_rng()
+    r2.bit_generator.state = rng.bit_generator.state
+    assert resumed._distinct(["a_later"]) == ["z_first"]
     for _ in range(15):
-        assert pop.parent()==resumed.parent()
-        pop.observe(None,chain=True,scores=scores,rng=rng)
-        resumed.observe(None,chain=True,scores=scores,rng=r2)
-        assert pop.state()==resumed.state()
+        assert pop.parent() == resumed.parent()
+        pop.observe(None, chain=True, scores=scores, rng=rng)
+        resumed.observe(None, chain=True, scores=scores, rng=r2)
+        assert pop.state() == resumed.state()
 
 
 def test_legacy_chronology_is_reconstructed_only_from_qualified_journal_order():
@@ -1250,7 +1263,7 @@ def test_terminal_exploration_keeps_high_risk_noncollision_roots_evolvable():
 
 
 def test_root_cell_decay_reduces_same_root_reward_without_hiding_outputs():
-    from ads.search.paired_state import (
+    from ads.failure_search.paired_state import (
         GainConfig,
         PairedSeed,
         Qualification,

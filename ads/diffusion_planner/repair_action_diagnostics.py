@@ -10,36 +10,9 @@ from ads.common.instances import GeneratedInstance
 from ads.common.randomness import PolicyRandomContext
 from ads.diffusion_planner.label_tracking import LabelTracker
 from ads.diffusion_planner.repair_cohorts import OUTPUT, read, verify
-from ads.search.paired_materials import tensor_samples
-
+from ads.failure_search.paired_materials import tensor_samples
 
 RESULTS = OUTPUT / "action_aligned"
-
-
-def select_anchors(split, holdout):
-    plan = []
-    panels = {
-        "train": read(verify(split["banks"]["conservative/training"])),
-        "development": holdout["panels"]["conservative"],
-    }
-    for partition, refs in panels.items():
-        selected = {}
-        for ref in refs:
-            row = read(verify(ref))
-            if not row["qualified"]:
-                raise ValueError("Diagnostics require a qualified full-window demonstration")
-            frames = [item["frame"] for item in row["decision_evidence"]
-                      if item["segment_speeds_mps"][0] is not None
-                      and (item["frame"] == 0 or item["frame"] < row["critical_frame"])]
-            if not frames or frames[0] != 0:
-                raise ValueError("Missing verified initial anchor")
-            key = row["root_id"], row["action"]
-            if key not in selected or row["instance_id"] < selected[key]["instance_id"]:
-                selected[key] = dict(partition=partition, root=key[0], action=key[1],
-                                     instance_id=row["instance_id"], material=ref,
-                                     frames=sorted({0, max(frames)}))
-        plan.extend(selected[key] for key in sorted(selected))
-    return plan
 
 
 def tracker_action(event, state, plan):

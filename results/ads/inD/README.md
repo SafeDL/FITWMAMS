@@ -5,6 +5,7 @@
 ## 1. 源风险与冻结交通世界
 
 - **源风险标定（`evt/`）：** 广义旋转安全包络风险与整录像留出 POT-GPD 标定完成，五档概率平均绝对标定误差 `0.110` 个百分点。[标定表](../../evt/inD/evt_test_calibration.csv) · [录像划分](../../evt/inD/recording_protocol.json)
+- **可执行范围。** 2,734 个源尾窗中，750 个保留了尾部风险和峰值交互，占 27.43%。焦点车辆静止停放、焦点路线不可达和峰值交互遗漏分别占 1,909、24 和 51 个窗。下游结果适用于纳入的机动车交互。[筛选统计](../../hierarchical_world_model/inD/slots/coverage.json)
 - **交通世界。** 六段 Test 录像共 1,813 窗。实测回放、始终参考、始终自主和选择性交接的背景 ADE 依次为 0、0.567、2.552 和 0.598 m。空间负对照新增交接为 0/218。23 个登记出口通过 HighwayEnv 实测步进。[事实回归](../../hierarchical_world_model/inD/world_evaluation/test_fixed/test_report.json) · [实测回放门禁](../../hierarchical_world_model/inD/world_evaluation/log_replay_gate/report.json) · [世界封存](../../hierarchical_world_model/inD/world_assets/frozen.json)
 - **交接与准入。** 可比交接在早期让行 78/78、无保护进入 149/149 两组中通过接触前道路合法性检查。选择性交接模式在 15,918 个已接管 NPC 车帧中修正 1,348 帧。Gate A 通过长尾和常规各 320 个实例。[Diffusion 门禁](../../diffusion/inD/reference_test_protocol.json) · [长尾准入](../../hierarchical_world_model/inD/qualification/gate_a_qualification/tail.json) · [常规准入](../../hierarchical_world_model/inD/qualification/gate_a_qualification/natural.json)
 
@@ -21,11 +22,28 @@
 
 ### 等预算搜索与执行示范
 
-三轮 Adaptive 与 Uniform 各臂各轮执行 450,000 个 25 Hz 物理步，每轮共享 70 个初始场景根。Adaptive 分别复验 213、235、231 例失效，Uniform 分别复验 203、268、185 例。综合失效合计 679 对 656，碰撞合计 155 对 238。Adaptive 在三轮分别覆盖 34、31、29 个场景根，Uniform 为 23、29、18。Adaptive 的最大单根占比平均低 29.00 个百分点。[等预算账本验收](vector_planner/search/verification.json) · [历次搜索隔离身份](vector_planner/search/historical_executions.csv)
+**第七轮修复所用的历史搜索。** 三轮 Adaptive 与 Uniform 各臂各轮执行 450,000 个 25 Hz 物理步，每轮共享 70 个初始场景根。Adaptive 分别复验 213、235、231 例失效，Uniform 分别复验 203、268、185 例。综合失效合计 679 对 656，碰撞合计 155 对 238。Adaptive 在三轮分别覆盖 34、31、29 个场景根，Uniform 为 23、29、18。Adaptive 的最大单根占比平均低 29.00 个百分点。
 
 500 例纠正材料含 155 例碰撞和 345 例纯越界。道路见证沿用 Base 实际到达的物理前缀，以 `0、−0.5、+0.5、−1.4、−3.0 m/s²` 的顺序闭环复验，各档成功 122、57、2、57、107 例。双次复验软件回退为零。常规保持池有 443/640 个合格窗、3,987 个执行锚点。[纠正材料](vector_planner/repair/materials/tail.json) · [常规保持池](vector_planner/repair/keep/materials.json)
 
-长尾安全保持池由冻结 Base 在 640 个合格长尾场景中筛出 350 个全窗安全实例，提供 3,148 个五步执行锚点。保持池、开发面板和既有执行身份均计入独立封存前的排除清单。[长尾保持材料](vector_planner/repair/tail_keep/materials.json) · [历史排除输入](vector_planner/search/prior_exclusions/)
+长尾安全保持池由冻结 Base 在 640 个合格长尾场景中筛出 350 个全窗安全实例，提供 3,148 个五步执行锚点。保持池、开发面板和既有执行身份均计入独立封存前的排除清单。[长尾保持材料](vector_planner/repair/tail_keep/materials.json)
+
+### 移除独立 reference 提议后的配对诊断
+
+历史搜索使用零潜变量解码。仅改变参考种子不改变软计划，Adaptive／Uniform 各有 207／544 次该类提议，消耗 48,882／123,114 步，无新合格产出。上述历史表保留全部已付成本。
+
+另以主种子 20260926 派生三个独立随机流。每对共享初始 70 根，按账本逐行核对共同前缀。两臂沿用 0.25 的新根抽取概率，无父节点也从先验抽取。对父节点的提议固定 0.20 为联合扰动，其余 0.80 在结构、初态和结点间均分或按原自适应机制分配。冻结策略、世界及生成模型均与历史搜索同哈希。六臂各计满 450,000 物理步，包含背景准入、策略执行、见证复验及截断。付费行的场景根和外生标识与历史排除集、开发筛选及第七轮独立生成面板均无重合，三对之间也无重合。
+
+| 轮次 | 搜索 | 合格根 | 1 m 覆盖 | 合格失效 | 碰撞 | 越界 | 最大单根占比 | 墙钟秒 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 | Uniform | 20 | 111 | 216 | 88 | 128 | 27.78% | 1,490.09 |
+| 0 | Adaptive | 25 | 134 | 216 | 67 | 149 | 14.81% | 1,337.41 |
+| 1 | Uniform | 24 | 137 | 291 | 80 | 211 | 48.11% | 1,031.79 |
+| 1 | Adaptive | 32 | 133 | 274 | 91 | 183 | 20.80% | 1,271.47 |
+| 2 | Uniform | 31 | 108 | 235 | 106 | 129 | 25.96% | 1,572.39 |
+| 2 | Adaptive | 40 | 140 | 242 | 55 | 187 | 12.40% | 1,251.71 |
+
+Adaptive 三轮多覆盖 5／8／9 个根，最大单根占比均更低。1 m 覆盖变化为 +23／−4／+32，合格失效变化为 0／−17／+7。三轮合计 Adaptive／Uniform 为 732／742 起，其中碰撞 213／274、越界 519／468，无同时发生的案例。墙钟从模型加载完成后起计，包含场景生成及执行，指标汇总另列于 `with_metrics_s`。六臂并行且与 highD 共享设备，不推断速度优势。三对技术重复仅作描述，不并入历史主表，不用于训练、解释旧纠正材料或重开第七轮终测。
 
 ## 3. 因果后向筛选与执行对齐修复
 
@@ -35,7 +53,7 @@
 
 ## 已发布独立评价
 
-第七轮冻结权重后一次封存长尾、常规各 5,000 个全新生成盲测实例。场景根和外生随机流均与前三次终测的 30,000 个生成实例、搜索、开发及两组保持面板零重合。六段固定留出录像的 1,813 窗用于回归。主种子执行 35,439 次，三种子共执行 82,691 次，均采用纯权重推理，软件回退为零。固定录像本轮执行 12,691 次，VectorPlanner 历次累计执行 50,764 次，归档外部策略另有 1,813 次。[独立封存](vector_planner/evaluation/seal.json) · [历史生成身份](vector_planner/search/historical_executions.csv) · [固定录像清单](vector_planner/cohorts/recorded_panel.json)
+第七轮冻结权重后一次封存长尾、常规各 5,000 个全新生成盲测实例。场景根和外生随机流均与前三次终测的 30,000 个生成实例、搜索、开发及两组保持面板零重合。六段固定留出录像的 1,813 窗用于回归。主种子执行 35,439 次，三种子共执行 82,691 次，均采用纯权重推理，软件回退为零。固定录像本轮执行 12,691 次，VectorPlanner 历次累计执行 50,764 次，归档外部策略另有 1,813 次。[独立封存](vector_planner/evaluation/seal.json) · [固定录像清单](vector_planner/cohorts/recorded_panel.json)
 
 | 主种子面板 | 综合违规 Base／保持臂 → 修复臂 | 相对 Base 净变化及 95% CI（百分点） | 相对保持臂净变化及 95% CI（百分点） | 碰撞 Base／保持臂 → 修复臂 | 越界 Base／保持臂 → 修复臂 | 共同安全进度相对 Base／保持臂（m） |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -47,8 +65,8 @@
 
 固定录像相对 Base 消除 43 例综合违规并新增 8 例，消除 4 例碰撞并新增 3 例。30 号录像的综合违规净减 9 例，碰撞净增 1 例。[按录像配对](vector_planner/evaluation/20260926/per_recording.csv) · [逐场景与邻车分层](vector_planner/evaluation/20260926/paired_strata.csv)
 
-走廊只读复验覆盖 192 个实例及其三臂共 576 个窗执行。固定录像的地图上下文审计覆盖 5,439 个窗执行。在真人车身全程位于走廊内的 1,249 窗中，修复臂相对 Base 的越界由 213 降至 185 例，碰撞均为 126 例。五组配对回放以 25 Hz 保存逐帧证据。[走廊复验](vector_planner/evaluation/corridor_audit_summary.csv) · [地图上下文计数](vector_planner/evaluation/offroad_map_context_summary.csv) · [回放清单及逐帧证据](vector_planner/evaluation/playbacks/manifest.csv) · [GIF](../../../figures/ads/inD/vector_planner/evaluation/playbacks/)
+走廊只读复验覆盖 192 个实例及其三臂共 576 个窗执行。固定录像的地图上下文审计覆盖 5,439 个窗执行。在真人车身全程位于走廊内的 1,249 窗中，修复臂相对 Base 的越界由 213 降至 185 例，碰撞均为 126 例。[走廊复验](vector_planner/evaluation/corridor_audit_summary.csv) · [地图上下文计数](vector_planner/evaluation/offroad_map_context_summary.csv)
 
-在项目根目录执行 `python -m ads.comparison.frozen_safety` 可校验封存、三种子逐批结果及主种子跨域配对统计。[复核实现](../../../ads/vector_planner/inD/independent_report.py)
+本批历史复核范围见[跨域结果索引](../dataset_comparison/README.md#早期实验与停止依据)。
 
 三组独立配对共用主种子的 [Base 逐例结果](vector_planner/evaluation/20260926/Base.csv)。各随机种子的修复臂输出和配对收据保存在各自目录。

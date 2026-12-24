@@ -65,7 +65,7 @@ def main():
         pending.replace(target)
 
     recorded = tables_to_write["recorded.csv"]
-    official, keep, repaired = ARM_NAMES
+    official, _, repaired = ARM_NAMES
     measured = recorded.set_index(["reference", "candidate", "endpoint"])
     figure_path = plot_effects(
         recorded, ARM_NAMES, [("recorded", key) for key in evaluation.ENDPOINTS],

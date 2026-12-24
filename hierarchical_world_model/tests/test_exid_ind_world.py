@@ -23,8 +23,8 @@ from hierarchical_world_model.exid_ind.curved_world import (
 )
 from hierarchical_world_model.exid_ind.replay.map_audit import exit_check
 from normalizing_flow.exid_ind.curved_conditions import Scene
-from process_dataset.shared.geometry import corners
 from process_dataset.exid_ind.lanelet_graph import Route, load_graph, recording_map
+from process_dataset.shared.geometry import corners
 
 
 def test_changed_following_stimulus_has_full_empirical_support():

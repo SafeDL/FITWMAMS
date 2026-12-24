@@ -10,13 +10,15 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
-from process_dataset.shared.io_utils import load_config as load_highd_config
-from process_dataset.shared.io_utils import resolve_data_path
 from process_dataset.highD.natural_segments import (
     validate_natural_segment_contract,
 )
 from process_dataset.highD.preprocess import prepare_recording
+from process_dataset.shared.io_utils import load_config as load_highd_config
+from process_dataset.shared.io_utils import resolve_data_path
+from tools.artifact_paths import read_artifact_json
 
+from ..shared.utils import ensure_dir, resolve_path, save_json
 from .constraints import (
     KNOT_FEATURE_NAMES,
     KNOT_INDICES,
@@ -34,7 +36,6 @@ from .transforms import (
     feature_transform_kinds,
     transform_features_for_model,
 )
-from ..shared.utils import ensure_dir, load_json, resolve_path, save_json
 
 logger = logging.getLogger(__name__)
 
@@ -96,7 +97,7 @@ def _load_evt_reference(config: dict[str, Any], config_dir: Path) -> tuple[Path,
     summary_path = out_dir / "evt_summary.json"
     if not summary_path.exists():
         raise FileNotFoundError(f"Missing current EVT summary: {summary_path}")
-    summary = load_json(summary_path)
+    summary = read_artifact_json(summary_path)
     return summary_path, float(summary["u"])
 
 
@@ -464,7 +465,7 @@ def load_scenario_dataset(
         raise FileNotFoundError(f"Missing dataset schema: {schema_path}")
     data = np.load(npz_path, allow_pickle=False)
     arrays = {key: data[key] for key in data.files}
-    return arrays, load_json(schema_path)
+    return arrays, read_artifact_json(schema_path)
 
 
 def evt_tail_indices(arrays: dict[str, np.ndarray]) -> np.ndarray:

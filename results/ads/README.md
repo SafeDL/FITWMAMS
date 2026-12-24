@@ -1,45 +1,31 @@
 # ADS 搜索、修复与评价结果
 
-highD 的 Diffusion Planner 与 CaRL 实验按研究环节查阅。rounD 通过 `5,000 + 5,000 + 2,338` 三臂独立验收，exiD 通过 `5,000 + 5,000 + 23,703` 纯权重独立验收。inD 的 VectorPlanner 在 250 步冻结后完成三种子独立评价，主种子通过 20/20 项判据。[rounD 独立结果](rounD/flow_planner/independent/README.md) · [exiD 独立结果](exiD/carl/independent/README.md) · [inD 结果](inD/README.md) · [四域跨拓扑安全比较](dataset_comparison/README.md)
+[当前五套策略的结果索引](dataset_comparison/README.md)区分等预算发现、固定 32 例对照、按覆盖增益选材的核心层评价和跨世界回测。复算命令见 [ADS 入口](../../ads/README.md#复核)。
 
-| 位置 | 内容 |
-| --- | --- |
-| [highD/failure_search](highD/failure_search/README.md) | 两种 ADS 的等费用搜索、费用流水、合格失效与五尺度轨迹覆盖 |
-| [highD Diffusion Planner 修复](highD/diffusion_planner/repair/README.md) · [highD CaRL 修复](highD/carl/repair/README.md) | 纠正材料、训练、开发选择和独立评价，各策略均使用三个互斥训练子集。配对结果位于各自的 `independent/`。 |
-| [highD/training_inputs](highD/training_inputs/README.md) | 基础和满预算搜索材料、保持池、已用终测身份与开发和训练输入 |
-| [highD/evaluation](highD/evaluation/paired_effects.csv) | 同口径配对统计、[绘图源表](highD/evaluation/figure_evidence/source_data/)和[图注与版式核验](highD/evaluation/figure_evidence/figure_contract.json) |
-| [highD/validation/whole_traffic.json](highD/validation/whole_traffic.json) · [highD/validation/road_geometry](highD/validation/road_geometry/README.md) | 第一、二部分共用的整车交通审计、场景有效性与道路投影复测 |
+## 早期独立配对
+
+[早期配对汇总](dataset_comparison/application.csv)来自[首批安全评价](dataset_comparison/safety_table.csv)与[制动保持](dataset_comparison/braking_safety.csv)。[同实例交通响应对比](dataset_comparison/joint_summary.csv)单列。
+
+每对以原版为参照，综合违规按碰撞或越界的并集计一次。率差为 100 ×（新增 − 消除）/ 配对数，单位为百分点。`alpha` 对应原方案的双侧区间，`progress_delta_m` 仅统计两套策略均安全的配对。`keep_*` 另列无失效纠正保持对照。两组 highD 缺少同批无失效纠正保持对照，空值记作 NA。不同策略分别推断，不合并分母估计效应。
+
+## 早期主表权重与取材
+
+| 数据集与策略 | 搜索来源和进入修复的材料 | 独立评价（每层） |
+| --- | --- | --- |
+| [highD CaRL](highD/carl/repair/README.md) | 等费用自适应子集 `carl_adaptive_matched_tail`，分配 575 例、10 个种子场景。其中 514 例、8 个种子有可训练锚点，训练 250 步 | [5,000 对](highD/carl/repair/independent/) |
+| [highD Diffusion Planner](highD/diffusion_planner/repair/README.md#无护盾独立验收结果) | B 为唯一无护盾修复方案。起点以 2,005 例、29 个种子训练 250 步。从 2,048 个新训练种子中筛出 249 个少制动实例，复验保留 [242 个学生到达态锚点](highD/diffusion_planner/repair/braking/student/replays.csv)。[续训 B](highD/diffusion_planner/repair/braking/student/B/)用限幅后加速度监督 32 步，实际覆盖 165 个种子，通过该批[全部判据](highD/diffusion_planner/repair/braking/student/independent/decision.csv) | [3,072 对](highD/diffusion_planner/repair/braking/student/independent/outcomes.csv) |
+| [exiD CaRL](exiD/README.md) | 539 个复验案例，选 500 例、45 个种子进入[纠正抽样](exiD/carl/repair/correction_stream.json)。两组各更新 250 次 | [5,000 对](exiD/carl/independent/) |
+| [rounD Flow-Planner + LQR](rounD/flow_planner/README.md) | 搜索库有 868 个碰撞示范、102 个种子。[连续决策续训](rounD/flow_planner/repair/observed_routes/joint_sequence_refit/training_protocol.json)取 71 条安全序列、23 个种子，200 次更新中有 100 次共替换 260 个位置 | [5,000 对](rounD/flow_planner/independent/) |
+| [inD VectorPlanner](inD/README.md) | 679 个复验案例，选 500 例、94 个种子。[主种子训练](inD/vector_planner/repair/20260926/)更新 250 次 | [5,000 对](inD/vector_planner/evaluation/20260926/) |
+
+[历史等费用搜索](dataset_comparison/four_domain_equal_budget.csv)在 highD 匹配执行秒数，另三域每组各运行三轮、每轮 450,000 物理步。主表权重均早于[统一物理步搜索](dataset_comparison/discovery_design.json)。[每层 7,500 个种子场景的三组验收](dataset_comparison/acceptance_design.json)是另一项设计，主表没有使用其名单或假定结果。
+
+[highD Diffusion Planner 扩样 B](highD/diffusion_planner/repair/README.md#b-的训练样本扩充)从同一第 250 步检查点起训，500 个不同种子各用一次，共 63 次更新。[开发复核](highD/diffusion_planner/repair/braking/student/coverage/gate.csv)每层 1,024 对，长尾与自然先验碰撞为 24 → 6、13 → 2，均无越界。按现行安全判据复核，两组均通过。后者共同安全进度差 −1.983 m，仅报告效率代价。扩样 B 尚无独立验收结果，独立主表仍使用原 B。
 
 ## 三个训练子集的修复一致性
 
-两种 ADS 各自通过**基础子集搜索（`baseline_subset`）**、**满预算自适应搜索（`full_budget_adaptive`）**和**等预算自适应搜索（`equal_cost_adaptive`）**采集三个互不重叠的长尾纠正子集。材料来自原版发生碰撞、同一交通条件下存在全窗安全应对的实例。每种 ADS 在满预算自适应子集上定型训练配方，再按该配方分别用三个子集独立训练，每个子集对应一个冻结模型。按基础子集搜索、满预算自适应搜索、等预算自适应搜索顺序，Diffusion Planner 的训练示范数为 260、2,005、1,433，场景根数为 31、29、19。CaRL 的训练示范数为 31、982、575，场景根数为 14、10、10。训练种子均为 `20260926`。[Diffusion Planner 材料划分](highD/diffusion_planner/repair/materials/split.json) · [CaRL 材料划分](highD/carl/repair/materials/annotated_split.json)
+highD 原三子集的[联合部署配对统计](highD/evaluation/paired_effects.csv)、[跨子集共同消除和新增](highD/evaluation/across_subsets.csv)及[护盾消融](highD/evaluation/shield_attribution.csv)用于归因。该批原版 Diffusion Planner每层 5,000 例，不能作为续训 B 的分母或对照。[同源已知危险留出](highD/diffusion_planner/repair/independent/report.json)与独立先验采样分开报告。
 
-下表在约 6 秒的 highD 长尾和常规仿真中都报告自车碰撞和综合违规。综合违规指一次执行中发生自车碰撞或越界，两者同时发生只计一个实例。每种 ADS 的原版和三个修复版在同一批 5,000 个长尾、5,000 个常规实例上逐例配对，两种 ADS 各自使用独立封存的测试集。每行的样本量为 5,000。两种 ADS 的修复版均启用前车制动保持，表中率差衡量整套部署的效果。[Diffusion Planner 封存](highD/diffusion_planner/repair/independent/freeze.json) · [CaRL 封存](highD/carl/repair/independent/freeze.json)
+[历史搜索与多尺度覆盖](highD/failure_search/README.md) · [训练与开发输入](highD/training_inputs/README.md) · [整车交通审计](highD/validation/whole_traffic.json) · [道路投影复测](highD/validation/road_geometry/README.md) · [原图源表](highD/evaluation/figure_evidence/source_data/) · [分域复核说明](dataset_comparison/README.md)
 
-| ADS | 独立场景 | 事件 | 原版 | 子集 1：基础子集搜索 | 子集 2：满预算自适应 | 子集 3：等预算自适应 | 有统计支持的下降（相对原版） |
-| --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| Diffusion Planner | 长尾 | 碰撞或越界 | 129 | 20 | 22 | 21 | 3/3 |
-| CaRL | 长尾 | 碰撞或越界 | 92 | 28 | 69 | 46 | 2/3 |
-| Diffusion Planner | 常规 | 碰撞或越界 | 93 | 55 | 48 | 53 | 3/3 |
-| CaRL | 常规 | 碰撞或越界 | 53 | 20 | 36 | 21 | 3/3 |
-| Diffusion Planner | 长尾 | 仅计碰撞 | 128 | 19 | 21 | 20 | 3/3 |
-| CaRL | 长尾 | 仅计碰撞 | 35 | 18 | 24 | 19 | 2/3 |
-| Diffusion Planner | 常规 | 仅计碰撞 | 90 | 52 | 48 | 50 | 3/3 |
-| CaRL | 常规 | 仅计碰撞 | 18 | 10 | 10 | 9 | 1/3 |
-
-逐子集使用同一配对率差（修复版减原版）。从新增和消除事件分别计算精确二项界限，用 Bonferroni 方法得到率差的单侧 95% 上界。表末列统计上界小于零的子集数，三组均满足记为 3/3。两种 ADS 的六个模型在长尾与常规两个面板上的碰撞数与综合违规数全部一致下降。CaRL 基础子集搜索和等预算自适应子集的长尾下降有统计支持，满预算自适应子集从 92 起降至 69 起（率差 −0.46 个百分点，单侧上界 +0.015 个百分点）。常规场景中，两种 ADS 的全部六组综合违规相对原版均获得统计支持下降。[逐子集配对计数、率差与区间](highD/evaluation/paired_effects.csv) · [复核代码](../../ads/comparison/highD/repair_consistency.py)
-
-在同一长尾实例上核查，Diffusion Planner 原版的 129 起违规中有 107 起在三个修复版中均消除，CaRL 的对应数量为 35/92。两种 ADS 各有 1 个原版未违规的长尾实例在三个修复版中共同出现新增违规。[跨子集一致性与共同消除、新增计数](highD/evaluation/across_subsets.csv)
-
-各采集来源还留出了原版已知会碰撞的同源留出实例，用于核验完整测试窗内的安全修复。按基础子集搜索、满预算自适应搜索、等预算自适应搜索顺序，Diffusion Planner 分别修好 109/111、218/224、432/537 例，至少有一例修好的场景根分别占 8/8、9/9、4/4。CaRL 分别修好 4/4、33/70、32/34 例，对应 3/3、1/2、2/2 个场景根。这些数字描述同一来源的已知危险留出集，上表使用另外封存的独立实例。[Diffusion Planner 逐根结果](highD/diffusion_planner/repair/independent/report.json) · [CaRL 留出结果](highD/carl/repair/README.md#开发对照与配方调整)
-
-## 等费用失效发现与多样性增强机制
-
-1. **统一协议等费用搜索主对比：** 在与 Diffusion Planner 完全同协议的首轮等费用搜索中，Diffusion Planner 的去重合格失效均值从 484.33 增至 704.67（**+45.49%**），三个配对重复的五个几何尺度覆盖（15 项比较）全部增加（1 m 尺度均值 134.00 → 244.33，**+82.34%**）；CaRL 的去重合格失效均值从 298.33 增至 448.00（**+50.17%**），1 m 尺度覆盖均值从 27.00 增至 50.33（**+86.41%**）。[统一协议等费用搜索](highD/failure_search/README.md) · [搜索科研图](../../figures/ads/highD/equal_cost_failure_search.png)
-2. **低失效率策略的多样性增强机制（终端新根探索与同根衰减）：** 针对 CaRL 低基准碰撞率（约 0.48%～0.70%）易在终端层级发生单根集中的特点，引入 4 个终端未失效高风险新根探索槽位与同根同情境对数收益衰减后，最大单根产量占比从传统组的 47.63%／100%／95.27% 大幅降至 25.59%／22.37%／30.24%，规则组合覆盖均值提升 **+84.51%**（23.67 → 43.67），并在修正按根分位数后的三对复核搜索中一致覆盖更多独立场景根（5／2、3／1、4／3）。[CaRL 搜索多样性机制分析](highD/carl/repair/README.md#搜索多样性增强机制与三子集材料采集)
-
-## 重绘与外部存储
-
-在 `tread` 环境运行 `python -m ads.comparison.highD.plot_search_and_repair` 可从冻结统计重绘两张 highD 论文图。搜索图源表记录合格失效产量、五尺度覆盖和单根集中度，修复图源表记录碰撞和纯越界计数，率差和区间见配对表。[等费用搜索图](../../figures/ads/highD/equal_cost_failure_search.png) · [独立修复图](../../figures/ads/highD/independent_safety_repair.png) · [配对率差与区间](highD/evaluation/paired_effects.csv)
-
-各域权重与训练材料保存在项目内。nuPlan 大规模原始数据与地图位于外盘工作区，纯原生 nuPlan 闭环仿真评测及协议归档已退出本仓库。冻结清单中的路径与数据/权重摘要由 `tools/artifact_paths.py` 校验。
+原 Diffusion Planner 三子集仍有权重和清单，缺少原 1,024 例开发实例、3,698 条已验证训练张量及原保持池实体。可以核对封存输出，无法从头复现原训练。原生 nuPlan 闭环评测已退出，保留的接口见 [ADS 代码入口](../../ads/README.md)。

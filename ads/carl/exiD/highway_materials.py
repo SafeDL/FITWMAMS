@@ -9,15 +9,24 @@ from collections import Counter, defaultdict, deque
 from concurrent.futures import ProcessPoolExecutor
 from multiprocessing import get_context
 from pathlib import Path
+from types import SimpleNamespace
 
 import numpy as np
 import pandas as pd
+import shapely
 import torch
+from shapely.ops import nearest_points
 
-from ads.carl.exiD.highway_search import BASE, CHECKPOINT, EXCLUSIONS, ROOT, frozen_weights, pool_counts
+from ads.carl.exiD.highway_search import (
+    BASE,
+    CHECKPOINT,
+    EXCLUSIONS,
+    ROOT,
+    frozen_weights,
+    pool_counts,
+)
 from ads.carl.exiD.ramp_cohort import WORLD
 from ads.carl.lanelet import CaRLLanelet
-from ads.carl.native_repair_materials import action_map, keep_bucket, reached
 from ads.common.cross_domain_admission import (
     content_digest,
     exogenous_digest,
@@ -29,17 +38,19 @@ from ads.common.lanelet_witness import verified_world
 from ads.common.native_repair_world import execute
 from ads.common.new_ads_adaptation_data import local_poses
 from ads.common.new_ads_admission import assess, world_assets
-from ads.common.new_ads_cases import freeze
+from ads.common.new_ads_cases import freeze, observed_constraint
 from ads.common.randomness import PolicyRandomContext, named_stream
 from diffusion.exid_ind.reference import ReferenceSampler
 from hierarchical_world_model.exid_ind.curved_qualification import (
     encode_scene,
     restore_scene,
 )
-from hierarchical_world_model.exid_ind.curved_world import qualify_background
+from hierarchical_world_model.exid_ind.curved_world import qualify_background, tangent
 from normalizing_flow.exid_ind.curved_conditions import Observations
 from normalizing_flow.exid_ind.curved_flow import ScenarioSampler
+from process_dataset.shared.geometry import corners
 from process_dataset.shared.recording_split import SEED, sha256
+from tools.artifact_paths import read_artifact_json
 
 REPAIR = ROOT / "repair"
 KEEP = REPAIR / "keep"
@@ -47,6 +58,34 @@ MATERIALS = REPAIR / "materials"
 KEEP_COUNT = 128
 BUCKETS = ("high_speed_cruise", "following_brake", "edge_recovery", "curved_ramp")
 KEYS = ("root_sha256", "exogenous_sha256")
+
+
+def keep_bucket(world, frame, action):
+    states = world.trace[frame]
+    ego = states[0]
+    front = observed_constraint(states[:, None, :3], states[:, None, 3], world.present[frame, :, None],
+                                world.size, crossing=False)[0]
+    if front and action[0] < -.12:
+        return "following_brake"
+    footprint = shapely.Polygon(corners(ego[:3], world.size[0]))
+    edge = world.scene.graph.drivable.boundary
+    if footprint.distance(edge) < 1.:
+        closest = nearest_points(footprint, edge)[1]
+        to_edge = np.asarray(closest.coords[0]) - ego[:2]
+        side = to_edge @ tangent(ego[2] + np.pi / 2)
+        if action[1] * np.sign(side) < -.015:
+            return "edge_recovery"
+    if ego[3] >= 20. and not front and abs(ego[4]) < 1.5:
+        return "high_speed_cruise"
+    return None
+
+
+def reached(scene, trace, present):
+    return SimpleNamespace(scene=scene, size=scene.size, count=len(scene.size), trace=trace, present=present, frame=0)
+
+
+def action_map(decisions):
+    return {d["frame"]: d["action"] for d in decisions}
 
 
 def balanced_order(rows):
@@ -63,9 +102,6 @@ def balanced_order(rows):
             roots.append(group)
         if roots:
             queues.append(roots)
-
-def read(path):
-    return json.loads(path.read_bytes())
 
 
 def make_anchor(
@@ -178,7 +214,7 @@ def keep_topology(job):
         ScenarioSampler("exiD", WORLD, "natural", device),
         ReferenceSampler(obs, device),
     )
-    prior = read(EXCLUSIONS)["identities"]
+    prior = read_artifact_json(EXCLUSIONS)["identities"]
     blocked = [{r[k] for r in prior} for k in KEYS]
     directory = KEEP / f"topology_{topo}"
     directory.mkdir(exist_ok=True, parents=True)
@@ -189,7 +225,7 @@ def keep_topology(job):
         while admitted < KEEP_COUNT:
             receipt = directory / f"draw_{attempted}.json"
             if receipt.exists():
-                record = read(receipt)
+                record = read_artifact_json(receipt)
                 if record["seed"] != seed or record["base_sha256"] != CHECKPOINT:
                     raise ValueError("Changed keep sampling provenance")
             else:
@@ -287,8 +323,8 @@ def merge_keep(topologies):
     rows = []
     for topo in range(topologies):
         folder = KEEP / f"topology_{topo}"
-        cohort = read(folder / "cohort.json")
-        records = [read(folder / f"draw_{i}.json") for i in range(cohort["drawn"])]
+        cohort = read_artifact_json(folder / "cohort.json")
+        records = [read_artifact_json(folder / f"draw_{i}.json") for i in range(cohort["drawn"])]
         if (
             sum(r["eligible"] for r in records) != KEEP_COUNT
             or sum(r["verified"] for r in records) != cohort["successful"]
@@ -388,7 +424,7 @@ def corrections(jobs):
     for row in rows:
         casefile = Path(row["material"]) / "case.json"
         archive = casefile.with_name("traces.npz")
-        case = read(casefile)
+        case = read_artifact_json(casefile)
         identity = case["instance_id"]
         if (
             case["traces_sha256"] != sha256(archive)
@@ -426,7 +462,7 @@ def corrections(jobs):
             )
         receipt = MATERIALS / identity / "anchors.json"
         if receipt.exists():
-            if read(receipt)["case_sha256"] != sha256(casefile):
+            if read_artifact_json(receipt)["case_sha256"] != sha256(casefile):
                 raise ValueError("Cached correction used a different case")
             continue
         scene = restore_scene(
@@ -519,10 +555,10 @@ def assemble(workers):
         folder = search / f"adaptive_{i}"
         ledger = folder / "outcomes.csv"
         data = pd.read_csv(ledger, low_memory=False)
-        evidence = read(folder / f"report_{budget}.json")
+        evidence = read_artifact_json(folder / f"report_{budget}.json")
         costs = data[["background_steps", "ads_steps", "witness_steps"]].sum(axis=1)
         if not (
-            read(folder / "protocol.json")["base_decision_sha256"] == sha256(BASE)
+            read_artifact_json(folder / "protocol.json")["base_decision_sha256"] == sha256(BASE)
             and evidence["charged_physical_steps"] == budget == costs.sum()
             and np.array_equal(costs, data.physical_steps)
         ):
@@ -542,8 +578,8 @@ def assemble(workers):
     groups = {
         bool(k): list(ordered_pool(v)) for k, v in pool.groupby(pool.collision.eq(True))
     }
-    keep = read(REPAIR / "keep_candidates.json")
-    historical = read(EXCLUSIONS)["identities"]
+    keep = read_artifact_json(REPAIR / "keep_candidates.json")
+    historical = read_artifact_json(EXCLUSIONS)["identities"]
     for k in KEYS:
         blocked = set(outcomes[k].dropna()) | {r[k] for r in historical}
         if blocked.intersection(r[k] for r in keep["identities"]):
@@ -583,7 +619,7 @@ def assemble(workers):
             ]
             list(executor.map(corrections, chunks))
             for k, r in batch:
-                receipt = read(MATERIALS / r["instance_id"] / "anchors.json")
+                receipt = read_artifact_json(MATERIALS / r["instance_id"] / "anchors.json")
                 if receipt["samples"]:
                     enrolled[k].append((r, receipt))
     anchors = list(keep["samples"])

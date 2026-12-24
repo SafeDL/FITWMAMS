@@ -21,7 +21,7 @@ from ads.common.expert import (
 )
 from ads.common.safety import initial_safety
 from ads.diffusion_planner.label_tracking import LabelTracker
-from ads.search.paired_state import BudgetExceeded
+from ads.failure_search.paired_state import BudgetExceeded
 from hierarchical_world_model.src.qualification import execution_qualification
 from hierarchical_world_model.src.scene_geometry import initial_state_geometry
 

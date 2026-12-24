@@ -31,11 +31,6 @@ def save_json(data: Any, path: str | Path) -> None:
         json.dump(data, f, indent=2, ensure_ascii=False, default=json_default)
 
 
-def load_json(path: str | Path) -> Any:
-    with open(path, encoding="utf-8") as f:
-        return json.load(f)
-
-
 def json_default(value: Any) -> Any:
     if isinstance(value, np.ndarray):
         return value.tolist()
@@ -84,15 +79,3 @@ def select_device(name: str = "auto"):
     if pref != "auto":
         raise ValueError(f"Unsupported device setting: {name}")
     return torch.device("cuda" if torch.cuda.is_available() else "cpu")
-
-
-def add_local_nflows_to_path(repo_root: str | Path) -> Path:
-    """Expose the bundled spline library under its upstream import name."""
-    import sys
-
-    flow_dir = Path(repo_root).resolve() / "normalizing_flow"
-    if not (flow_dir / "nflows/__init__.py").is_file():
-        raise FileNotFoundError(f"Bundled nflows package not found: {flow_dir / 'nflows'}")
-    if str(flow_dir) not in sys.path:
-        sys.path.insert(0, str(flow_dir))
-    return flow_dir

@@ -5,17 +5,18 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
+from ads.carl.exiD.highway_materials import REPAIR
+from ads.carl.exiD.highway_search import ROOT
+from ads.carl.exiD.ramp_cohort import WORLD
 from ads.common.cross_domain_playback import frame_table, render
 from ads.common.lanelet_witness import verified_world
 from ads.common.new_ads_admission import world_assets
 from ads.common.new_ads_cases import freeze
-from ads.carl.exiD.highway_materials import REPAIR, read
-from ads.carl.exiD.highway_search import ROOT
-from ads.carl.exiD.ramp_cohort import WORLD
 from hierarchical_world_model.exid_ind.curved_qualification import restore_scene
 from hierarchical_world_model.exid_ind.curved_world import CurvedWorld
 from normalizing_flow.exid_ind.curved_conditions import Observations
 from process_dataset.shared.recording_split import sha256
+from tools.artifact_paths import read_artifact_json
 from tools.figure_paths import research_figure_directory
 from tools.plot_style import GENERATED_COLOR, REAL_COLOR
 
@@ -31,10 +32,10 @@ def run():
             item["outcome_sha256"],
         )
 
-    row = min(read(materials)["cases"], key=priority)
+    row = min(read_artifact_json(materials)["cases"], key=priority)
     file = Path(row["material"]) / "case.json"
     archive = file.with_name("traces.npz")
-    case = read(file)
+    case = read_artifact_json(file)
     if sha256(file) != row["case_sha256"] or sha256(archive) != row["trace_sha256"]:
         raise ValueError("Enrolled correction differs from its search evidence")
     obs = Observations("exiD", WORLD)

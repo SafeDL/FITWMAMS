@@ -1,7 +1,6 @@
 """Audit the frozen repair results and render paired corner-case GIFs."""
 
 import csv
-import json
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
@@ -13,10 +12,10 @@ from PIL import Image, ImageDraw, ImageFont
 from ads.common.instances import GeneratedInstance, array_hash, file_hash
 from ads.common.reporting import write_json
 from ads.diffusion_planner.repair_cohorts import CANDIDATES, KINDS, WORK
-from ads.search.paired_behavior import describe, precontact_states
-from ads.search.paired_statistics import binary_summary
-from ads.search.semantic_strata import instance_semantics
-from tools.artifact_paths import resolve_artifact_path
+from ads.failure_search.paired_behavior import describe, precontact_states
+from ads.failure_search.paired_statistics import binary_summary
+from ads.failure_search.semantic_strata import instance_semantics
+from tools.artifact_paths import read_artifact_json, resolve_artifact_path
 from tools.playback_style import generated_lane_edges, road_panel
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -35,10 +34,6 @@ CONTEXTS = (
     "no_modeled_front_or_rear",
 )
 DT = 0.04
-
-
-def read(path):
-    return json.loads(resolve_artifact_path(path).read_text())
 
 
 def source_context(row):
@@ -178,14 +173,14 @@ def load_domain(kind, seal, freeze):
     ref = seal["purpose_manifests"]["final_test"][kind]
     if file_hash(ref["path"]) != ref["sha256"]:
         raise ValueError("Cohort manifest changed")
-    identities = read(ref["path"])
+    identities = read_artifact_json(ref["path"])
     directory = (
         WORK / "action_aligned/replay" / ("protective_front_braking_student_" + kind)
     )
     arms = ("official", *ARMS)
     measured = {}
     for arm in arms:
-        contract = read(directory / arm / "contract.json")
+        contract = read_artifact_json(directory / arm / "contract.json")
         if (
             contract["inputs"] != identities
             or contract["model"] != freeze["models"][arm]
@@ -193,7 +188,7 @@ def load_domain(kind, seal, freeze):
             raise ValueError(
                 "Executed model or input differs from the frozen comparison"
             )
-        entries = read(directory / arm / "outcomes.json")
+        entries = read_artifact_json(directory / arm / "outcomes.json")
         if len(entries) != len(identities) or any("record" not in r for r in entries):
             raise ValueError("Incomplete independent execution")
         measured[arm] = [r["record"] for r in entries]
@@ -507,10 +502,10 @@ def render_case(case):
 
 
 def run():
-    freeze = read(FINAL / "freeze.json")
+    freeze = read_artifact_json(FINAL / "freeze.json")
     if file_hash(freeze["cohorts"]["path"]) != freeze["cohorts"]["sha256"]:
         raise ValueError("Final seal changed")
-    seal, accepted = read(freeze["cohorts"]["path"]), read(FINAL / "report.json")
+    seal, accepted = read_artifact_json(freeze["cohorts"]["path"]), read_artifact_json(FINAL / "report.json")
     OUTPUT.mkdir(exist_ok=True)
     report = dict(
         scope="fixed highD generated panels; three material batches, one training seed; combined fine-tuning and braking retention",
@@ -575,8 +570,8 @@ def run():
         )
     for algorithm in ("diffusion_planner", "carl"):
         base = ROOT / "results/ads/highD" / algorithm / "search/comparison"
-        comparison = read(base / "report.json")
-        geometry = read(base / "trajectory_geometry.json")
+        comparison = read_artifact_json(base / "report.json")
+        geometry = read_artifact_json(base / "trajectory_geometry.json")
         rows = []
         for radius in geometry["contract"]["radii_m"]:
             by_method = {

@@ -8,11 +8,16 @@ import pandas as pd
 import torch
 import yaml
 
-from diffusion.highD.data import fit_constraint_statistics, load_data_bundle, split_rows
-from hierarchical_world_model.src.core.utils import file_sha256
+from diffusion.highD.data import (
+    fit_constraint_statistics,
+    load_data_bundle,
+    matches_dataset_contract,
+    split_rows,
+)
 from hierarchical_world_model.src.stochastic_drivers.raw_data import recording_splits
 from normalizing_flow.highD.data import evt_tail_indices, load_scenario_dataset
 from normalizing_flow.highD.train import _fold_coordinates, _mask_log_prob
+from process_dataset.shared.recording_split import sha256
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -195,7 +200,8 @@ def audit():
     )["dataset_contract"]
     check(
         "published_diffusion_uses_the_audited_contract",
-        checkpoint_contract == contract and not contract["ego_future_in_condition"],
+        matches_dataset_contract(checkpoint_contract, contract, ROOT)
+        and not contract["ego_future_in_condition"],
     )
     sources.extend((contract_path, training_path, diffusion_checkpoint))
 
@@ -275,9 +281,9 @@ def audit():
         "flow_fit_populations": flow_populations,
         "checks": checks,
         "source_sha256": {
-            str(path.relative_to(ROOT)): file_sha256(path) for path in sources
+            str(path.relative_to(ROOT)): sha256(path) for path in sources
         },
-        "audit_source_sha256": file_sha256(__file__),
+        "audit_source_sha256": sha256(__file__),
         "interpretation": "Risk strata partition the natural event population; training populations may be reused across components. Full-tail fitting intentionally includes source Test events, while natural Flow excludes them. This audit checks existing statistics, identities and recorded calibration roles; it does not retrain or infer training history from neural weights.",
     }
 

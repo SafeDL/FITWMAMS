@@ -9,18 +9,27 @@ import torch
 
 from ads.common.control import NuplanTrajectoryController
 from ads.common.instances import GeneratedInstance, file_hash, json_hash
+from ads.common.nuplan.teacher import demonstration
 from ads.common.randomness import PolicyRandomContext
 from ads.common.setup import load_policy, load_world
 from ads.diffusion_planner.label_tracking import LabelTracker
 from ads.diffusion_planner.reached_states import correct
 from ads.diffusion_planner.repair_action_diagnostics import RESULTS as ACTION_RESULTS
-from ads.diffusion_planner.repair_cohorts import OUTPUT, read, reference, save_once, verify
+from ads.diffusion_planner.repair_cohorts import (
+    OUTPUT,
+    read,
+    reference,
+    save_once,
+    verify,
+)
 from ads.diffusion_planner.repair_reached_action_diagnostics import front_context
 from ads.diffusion_planner.repair_student_replay import REPLAY_WORK
-from ads.common.nuplan.teacher import demonstration
-from ads.search.paired_materials import check_purpose
-from ads.search.paired_supervision import SupervisionRules, anchor_keys, save_tensors
-
+from ads.failure_search.paired_materials import check_purpose
+from ads.failure_search.paired_supervision import (
+    SupervisionRules,
+    anchor_keys,
+    save_tensors,
+)
 
 COUNT = 64
 CALL_CAP = 128

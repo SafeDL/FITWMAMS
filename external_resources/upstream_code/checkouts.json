@@ -27,6 +27,12 @@
       "internal_symlinks": 0,
       "tree_sha256": "42cceec0e043d843d9c2df245cde38ae7023f2b1cd1557b73cf1c59828f3b10a"
     },
+    "without_retired_readme_link": {
+      "files": 147,
+      "file_bytes": 722167,
+      "internal_symlinks": 0,
+      "tree_sha256": "390f09ba1f6b1562dd44975a9ccd55677ad02e60dcf8e58363c19f615fdb4ab4"
+    },
     "omitted_paths": [
       ".git",
       "nuPlan/carl.egg-info",

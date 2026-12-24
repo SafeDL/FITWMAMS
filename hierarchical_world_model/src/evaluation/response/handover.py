@@ -6,10 +6,12 @@ import numpy as np
 import pandas as pd
 import torch
 
+from process_dataset.shared.recording_split import sha256
+
 from ...maneuver_initialization import observed_maneuver
 from ...stochastic_drivers.driver_policy import physical_leader_observation
 from ..opportunities import corridor_clearance
-from .data import DT, OUT, ROOT, load_arrays, save_json, sha
+from .data import DT, OUT, ROOT, load_arrays, save_json
 from .execution import controls
 from .metrics import clustered_summary
 
@@ -94,8 +96,14 @@ def process_pair(payload, source, actor, group):
         rule = "spatial_negative_control_no_presumed_target_constraint"
     observed[:25] = False
     constraint = first(observed[:end])
-    ftime = lambda x: None if x is None else float(x * DT)
-    difference = lambda a, b: None if a is None or b is None else float((a - b) * DT)
+
+    def ftime(x):
+        return None if x is None else float(x * DT)
+
+
+    def difference(a, b):
+        return None if a is None or b is None else float((a - b) * DT)
+
     post = intervention["actions"][25:end, actor - 1]
     peak, saturation = (
         (None, None)
@@ -257,8 +265,8 @@ def analyze_handover():
                 **row,
             }
         )
-        inputs[str(path.relative_to(ROOT))] = sha(path)
-        inputs[str(src.relative_to(ROOT))] = sha(src)
+        inputs[str(path.relative_to(ROOT))] = sha256(path)
+        inputs[str(src.relative_to(ROOT))] = sha256(src)
     controlled = pd.read_csv(INTERACTION / "controlled/paired_event_metrics.csv")
     for r in controlled.itertuples():
         path = (
@@ -283,8 +291,8 @@ def analyze_handover():
                 **row,
             }
         )
-        inputs[str(path.relative_to(ROOT))] = sha(path)
-        inputs[str(src.relative_to(ROOT))] = sha(src)
+        inputs[str(path.relative_to(ROOT))] = sha256(path)
+        inputs[str(src.relative_to(ROOT))] = sha256(src)
     # The retained common-actual-prefix branch is a diagnostic, not an
     # always-autonomous baseline or a new human-response label.
     base = REGRESSION / "response/release_diagnostic"
@@ -353,8 +361,8 @@ def analyze_handover():
                 **row,
             }
         )
-        inputs[str(path.relative_to(ROOT))] = sha(path)
-    inputs[str((base / "event_runs.csv").relative_to(ROOT))] = sha(
+        inputs[str(path.relative_to(ROOT))] = sha256(path)
+    inputs[str((base / "event_runs.csv").relative_to(ROOT))] = sha256(
         base / "event_runs.csv"
     )
     frame = pd.DataFrame(rows)
@@ -398,6 +406,6 @@ def analyze_handover():
             "timing": "input-state index k for action[k], not integrated endpoint; target-specific; signed differences; missing never zero",
             "constraints": "fixed current-state geometry and observed ego motion; not human reaction onset or fault labels",
             "detection": "own-mode delta .2mps2 or .01rad/s sustained3frames before either first contact",
-            "source": sha(__file__),
+            "source": sha256(__file__),
         },
     )

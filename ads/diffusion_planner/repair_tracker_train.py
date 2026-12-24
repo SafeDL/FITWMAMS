@@ -5,17 +5,23 @@ from pathlib import Path
 import torch
 
 from ads.common.instances import GeneratedInstance, array_hash, file_hash, json_hash
+from ads.common.nuplan.features import rear_offset
 from ads.common.setup import load_policy
 from ads.diffusion_planner.capability_materials import KeepSamples
 from ads.diffusion_planner.prepare_data import load_training_samples
 from ads.diffusion_planner.reached_states import ReachedSamples
 from ads.diffusion_planner.repair import train
 from ads.diffusion_planner.repair_action_diagnostics import RESULTS, observe, summarize
-from ads.diffusion_planner.repair_cohorts import ARMS, read, reference, save_checkpoint, save_once, verify
+from ads.diffusion_planner.repair_cohorts import (
+    ARMS,
+    read,
+    reference,
+    save_checkpoint,
+    save_once,
+    verify,
+)
 from ads.diffusion_planner.repair_student_replay import REPLAY_WORK
-from ads.common.nuplan.features import rear_offset
-from ads.search.paired_materials import tensor_samples
-
+from ads.failure_search.paired_materials import tensor_samples
 
 DEVICE = "cuda"
 UPDATES = 250

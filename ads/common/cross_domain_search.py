@@ -1,13 +1,11 @@
 """Paired physical-budget search using the established risk-subset kernels."""
 
 import argparse
-from tools.dataset_paths import world_component
-
-from collections import Counter
-from dataclasses import dataclass, replace
 import hashlib
 import json
 import pickle
+from collections import Counter
+from dataclasses import dataclass, replace
 from pathlib import Path
 from time import perf_counter
 
@@ -15,30 +13,55 @@ import numpy as np
 import pandas as pd
 
 from ads.common import policy_directory
-from ads.common.cross_domain_admission import content_digest, exogenous_digest, root_digest
+from ads.common.cross_domain_admission import (
+    content_digest,
+    exogenous_digest,
+    root_digest,
+)
 from ads.common.cross_domain_gate_a import assess_world
-from ads.common.lanelet_planner import native_observation, published_policy, rollout, seed_history
+from ads.common.lanelet_planner import (
+    native_observation,
+    published_policy,
+    rollout,
+    seed_history,
+)
 from ads.common.lanelet_witness import execution_labels, safe_background, solve
 from ads.common.randomness import named_stream
 from ads.common.reporting import write_json
+from ads.failure_search.paired_subset import RiskSubsetPopulation
+from ads.failure_search.terminal_operator_allocation import OperatorAllocation
+from ads.failure_search.trajectory_diversity import (
+    RADII_M,
+    cover_order,
+    distance,
+    representation,
+)
 from ads.flow_planner.rounD.search_allocation import CostBalancedRoots
-from ads.search.paired_subset import RiskSubsetPopulation
-from ads.search.terminal_operator_allocation import OperatorAllocation
-from ads.search.trajectory_diversity import RADII_M, cover_order, distance, representation
 from diffusion.exid_ind.reference import ReferenceSampler
 from hierarchical_world_model.exid_ind.curved_calibration import load_train_assets
 from hierarchical_world_model.exid_ind.curved_qualification import (
-    encode_scene, qualify_background, reference_envelope, supports_generated_ego,
+    encode_scene,
+    qualify_background,
+    reference_envelope,
+    supports_generated_ego,
 )
 from hierarchical_world_model.exid_ind.curved_world import Control
-from normalizing_flow.exid_ind.curved_conditions import C0_DIM, K_DIM, Observations, domain_run
+from normalizing_flow.exid_ind.curved_conditions import (
+    C0_DIM,
+    K_DIM,
+    Observations,
+    domain_run,
+)
 from normalizing_flow.exid_ind.curved_flow import ScenarioSampler
 from process_dataset.exid_ind.curved_slots import FRAMES, SLOTS
 from process_dataset.shared.multi_topology_evt import envelope_score
 from process_dataset.shared.recording_split import SEED, sha256
 from process_dataset.shared.safety_envelope_risk import oriented_pair_intrusion
-from tools.dataset_paths import MAPPED_EXIT_WORLD, NATIVE_TRACKER_REPAIR
-
+from tools.dataset_paths import (
+    MAPPED_EXIT_WORLD,
+    NATIVE_TRACKER_REPAIR,
+    world_component,
+)
 
 STEPS = FRAMES - 1
 OPERATORS = ("structure", "initial", "knots", "reference")

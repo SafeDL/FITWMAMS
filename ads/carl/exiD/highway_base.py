@@ -1,7 +1,6 @@
 """Verify the frozen exiD CaRL Base on its recorded Val cohort."""
 
 import hashlib
-import json
 from collections import Counter
 
 import numpy as np
@@ -18,6 +17,7 @@ from normalizing_flow.exid_ind.curved_conditions import Observations
 from process_dataset.shared.geometry import corners
 from process_dataset.shared.recording_split import SEED, sha256
 from tools.artifact_paths import PROJECT_ROOT, resolve_artifact_path
+from tools.artifact_paths import read_artifact_json as read
 from tools.dataset_paths import ads_directory
 
 ROOT = ads_directory("exiD", "carl")
@@ -29,23 +29,19 @@ ADAPTATION = ROOT / "base_adaptation"
 
 def arm_weight(root, stage, arm):
     decision = root / "base_admission/base_decision.json"
-    base = json.loads(decision.read_text())
+    base = read(decision)
     weights = resolve_artifact_path(base["frozen_base_path"], base=PROJECT_ROOT)
     if base["status"] != "base_frozen" or sha256(weights) != base["frozen_base_sha256"]:
         raise ValueError("Invalid exiD Base decision or checkpoint")
     if arm == "Base":
         return weights
     protocol = root / stage / "paired_training.json"
-    result = json.loads((root / stage / arm / "receipt.json").read_text())
+    result = read(root / stage / arm / "receipt.json")
     path = resolve_artifact_path(result["weights"], base=PROJECT_ROOT)
     if (result["protocol_sha256"] != sha256(protocol) or result["weights_sha256"] != sha256(path) or
-            json.loads(protocol.read_text())["base_sha256"] != base["frozen_base_sha256"]):
+            read(protocol)["base_sha256"] != base["frozen_base_sha256"]):
         raise ValueError("Arm differs from the frozen training protocol")
     return path
-
-
-def read(path):
-    return json.loads(path.read_text())
 
 
 def verify_table(table, destination, expected=None):

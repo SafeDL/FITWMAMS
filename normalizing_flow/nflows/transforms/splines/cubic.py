@@ -3,8 +3,8 @@ import math
 import torch
 from torch.nn import functional as F
 
-from nflows.transforms.base import InputOutsideDomain
-from nflows.utils import torchutils
+from ...utils import torchutils
+from ..base import InputOutsideDomain
 
 DEFAULT_MIN_BIN_WIDTH = 1e-3
 DEFAULT_MIN_BIN_HEIGHT = 1e-3

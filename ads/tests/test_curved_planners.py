@@ -9,9 +9,9 @@ import numpy as np
 import pandas as pd
 import pytest
 import torch
-from highway_env.vehicle.kinematics import Vehicle
 
 from ads.common.curved_execution_loss import diffusion_commands, flow_commands
+from ads.common.lanelet_witness import execution_labels
 from ads.common.nuplan.features import rear_offset
 from ads.flow_planner.rounD.conditional_repair import (
     CONTEXT_WIDTH,
@@ -35,6 +35,7 @@ from ads.vector_planner.inD import (
     repair,
     search,
 )
+from ads.vector_planner.inD import witnesses as witness
 from ads.vector_planner.inD.admission import checks, pair_offroad
 from ads.vector_planner.inD.model import STATIONS, TAU, VectorTransformer
 from ads.vector_planner.inD.recovery import LIMITS, motion_adjustment
@@ -50,11 +51,12 @@ from hierarchical_world_model.rounD.world import (
     tangent,
 )
 from hierarchical_world_model.rounD.world_evaluation import graph
+from highway_env.vehicle.kinematics import Vehicle
 from normalizing_flow.rounD.conditions import Scene
-from process_dataset.rounD.config import N
-from process_dataset.rounD.road import Route
 from process_dataset.exid_ind.curved_slots import FRAMES
 from process_dataset.exid_ind.lanelet_graph import load_graph, recording_map
+from process_dataset.rounD.config import N
+from process_dataset.rounD.road import Route
 
 # --- test_round_flow_planner ---
 
@@ -793,8 +795,6 @@ def test_tail_gate_checks_progress_against_each_comparator(delta):
 
 
 # --- test_intersection_materials.py ---
-from ads.common.lanelet_witness import execution_labels
-from ads.vector_planner.inD import witnesses as witness
 
 
 @pytest.mark.parametrize("safe_family", ["yield", "clear"])

@@ -7,9 +7,6 @@ tables, captions, and quality-audit contracts under ``results/ads/highD/evaluati
 
 from __future__ import annotations
 
-from tools.artifact_paths import PROJECT_ROOT
-
-import hashlib
 import json
 from pathlib import Path
 
@@ -24,11 +21,12 @@ from matplotlib.patches import Patch
 from matplotlib.ticker import MaxNLocator
 from PIL import Image
 
+from process_dataset.shared.recording_split import sha256
+from tools.artifact_paths import PROJECT_ROOT as ROOT
 from tools.figure_paths import save_research_figure
 from tools.figure_qa import audit_labeled_panels, audit_manuscript_render
 from tools.plot_style import PAPER_FIGURE_DPI
 
-ROOT = PROJECT_ROOT
 OUTPUT = ROOT / "figures/ads/highD"
 EVIDENCE = ROOT / "results/ads/highD/evaluation/figure_evidence"
 SOURCE = EVIDENCE / "source_data"
@@ -48,17 +46,9 @@ CAPTIONS: dict[str, str] = {}
 FONTS: dict[str, dict] = {}
 
 
-def sha(path: str | Path) -> str:
-    h = hashlib.sha256()
-    with Path(path).open("rb") as f:
-        for chunk in iter(lambda: f.read(1024 * 1024), b""):
-            h.update(chunk)
-    return h.hexdigest()
-
-
 def record(path: str | Path) -> Path:
     resolved = Path(path)
-    INPUTS[str(resolved.relative_to(ROOT))] = sha(resolved)
+    INPUTS[str(resolved.relative_to(ROOT))] = sha256(resolved)
     return resolved
 
 
@@ -99,7 +89,7 @@ def style() -> None:
         path = Path(font_manager.findfont(prop, fallback_to_default=False))
         if font_manager.FontProperties(fname=path).get_name() != "Times New Roman":
             raise RuntimeError("Genuine Times New Roman is required")
-        FONTS[name] = {"family": "Times New Roman", "sha256": sha(path)}
+        FONTS[name] = {"family": "Times New Roman", "sha256": sha256(path)}
     plt.rcParams.update(
         {
             "font.family": "Times New Roman",
@@ -205,7 +195,7 @@ def save_figure(fig, axes, stem: str, caption: str, *, exemptions=()) -> None:
         pixels = im.size
     FIGURES[stem] = {
         "path": str(path.relative_to(ROOT)),
-        "sha256": sha(path),
+        "sha256": sha256(path),
         "width_inches": WIDTH,
         "height_inches": float(fig.get_figheight()),
         "pixels": list(pixels),

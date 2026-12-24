@@ -2,9 +2,7 @@
 
 import argparse
 import csv
-import hashlib
 import json
-import shutil
 from collections import defaultdict
 from functools import lru_cache
 from pathlib import Path
@@ -12,97 +10,27 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from ads.carl.repair_protocol import ACQUISITION, OFFICIAL, OUTPUT, SEARCH, SEED, SUBSETS, WORK, read, reference, save_once, verify
+from ads.carl.repair_protocol import (
+    ACQUISITION,
+    OFFICIAL,
+    OUTPUT,
+    SEARCH,
+    SEED,
+    SUBSETS,
+    WORK,
+    read,
+    reference,
+    save_once,
+    verify,
+)
 from ads.common.instances import GeneratedInstance, array_hash, file_hash, json_hash
 from ads.common.physical_identity import physical_hash
 from ads.common.randomness import PolicyRandomContext
 from ads.common.witness import valid_search_execution
-from ads.search.paired_audit import checked_trace
-from ads.search.repair_comparison_materials import command_entry
+from ads.failure_search.paired_audit import checked_trace
+from ads.failure_search.repair_comparison_materials import command_entry
 from hierarchical_world_model.src.qualification import execution_qualification
 from tools.artifact_paths import relocate_artifact_references, resolve_artifact_path
-
-
-def externalize_search():
-    """Move settled raw search archives to DATA, retaining frozen metadata bytes."""
-    from ads.common.reporting import write_json
-    from tools.artifact_paths import MIGRATION_MANIFEST
-    trees=[*OUTPUT.glob('cost_matched_search/carl/repeat_*/*/search'),
-           *SEARCH.glob('carl/repeat_*/*/search'),
-           *OUTPUT.glob('acquisition/root_conditioned/**/search')]
-    manifest=read(MIGRATION_MANIFEST)
-    mappings=manifest.setdefault('path_mappings',[])
-    existing={r['source']:r['destination'] for r in mappings}
-    transfers=[]
-    retained=[]
-    for tree in sorted(set(trees)):
-        raw=tree/'attempts'
-        if not raw.exists():
-            continue
-        report=tree.parent/'report.json'
-        if not report.exists():
-            report=tree.parent/'pause.json'
-        if not report.exists():
-            raise ValueError('Only committed, audited search archives may be moved')
-        evidence=read(report)
-        if evidence.get('status')=='closed_material_feasibility_diagnostic_with_unresolved_reservation':
-            for name in ('state','resource_header','calls'):
-                verify(evidence[name])
-            retained.append(dict(search=str(tree),closure=reference(report),
-                                 reason='Unsettled reservations remain fully charged; raw diagnostic evidence is retained.'))
-            continue
-        if evidence['audit']['status']!='passed':
-            raise ValueError('Only committed, audited search archives may be moved')
-        state=read(tree/'state.json')
-        if state['resources']['pending'] is not None or state['status']=='running':
-            raise ValueError('An active or reserved call still owns this raw archive')
-        relative=raw.relative_to(OUTPUT)
-        canonical=str(WORK / 'search_artifacts' / relative)
-        destination=resolve_artifact_path(canonical)
-        if not destination.is_relative_to(WORK) or destination==raw or raw in destination.parents:
-            raise ValueError('Raw search destination is outside the declared DATA work directory')
-        if str(raw.resolve()) in existing and existing[str(raw.resolve())]!=canonical:
-            raise ValueError('Conflicting search archive location')
-        if any(path.is_symlink() for path in raw.rglob('*')):
-            raise ValueError('Raw search archive contains a compatibility link')
-        shutil.copytree(raw,destination,dirs_exist_ok=True)
-        count=size=0
-        for source in raw.rglob('*'):
-            if source.is_symlink():
-                raise ValueError('Raw search archive contains a compatibility link')
-            if source.is_file():
-                target=destination/source.relative_to(raw)
-                if hashlib.sha256(source.read_bytes()).digest()!=hashlib.sha256(target.read_bytes()).digest():
-                    raise ValueError('Search archive copy changed file bytes')
-                count+=1
-                size+=source.stat().st_size
-        expected={str(p.relative_to(raw)) for p in raw.rglob('*') if p.is_file()}
-        actual={str(p.relative_to(destination)) for p in destination.rglob('*') if p.is_file()}
-        if actual!=expected:
-            raise ValueError('Search archive destination has missing or unrelated extra files')
-        transfers.append(dict(source=str(raw.resolve()),destination=canonical,files=count,bytes=size,
-                              verification='All regular file bytes matched before source removal'))
-    manifest=read(MIGRATION_MANIFEST)
-    mappings=manifest.setdefault('path_mappings',[])
-    existing={r['source']:r['destination'] for r in mappings}
-    for transfer in transfers:
-        if transfer['source'] in existing and existing[transfer['source']]!=transfer['destination']:
-            raise ValueError('Search archive mapping changed during the verified copy')
-        if transfer['source'] not in existing:
-            mappings.append(dict(source=transfer['source'],destination=transfer['destination']))
-    # Persist path resolution before removing originals. Frozen JSON/CSV are
-    # unchanged; generic readers resolve their recorded paths at runtime.
-    temporary=MIGRATION_MANIFEST.with_suffix('.tmp')
-    write_json(temporary,manifest)
-    temporary.replace(MIGRATION_MANIFEST)
-    for transfer in transfers:
-        shutil.rmtree(transfer['source'])
-    target=OUTPUT/'materials/storage.json'
-    if not target.exists():
-        save_once(target,dict(status='verified',transfers=transfers,retained_unsettled_diagnostics=retained,
-                              frozen_metadata_unchanged=True,compatibility_symlinks=0,
-                              new_policy_or_simulation_calls=0))
-    return read(target)
 
 
 def coverage():
@@ -328,13 +256,8 @@ def verify_entry(stem, attempt, subset):
     return row
 
 
-def matched(*, archive=True):
-    if archive:
-        externalize_search()
-        coverage()
-    directory = SEARCH / 'carl/comparison'
-    if archive:
-        search_diagnostics(directory)
+def matched():
+    directory = SEARCH / "carl/comparison"
     ref = read(directory / 'report.json')
     path = directory / 'outputs.csv'
     if file_hash(path) != ref["outputs_sha256"]:
@@ -345,7 +268,9 @@ def matched(*, archive=True):
         if len(rows) != sum(arm["arms"]["allocated"]["qualified"] for arm in ref["pairs"]):
             raise ValueError("Verified matched material count differs from the common-cost outputs")
         return rows
-    caches, rows = {},[]
+    coverage()
+    search_diagnostics(directory)
+    caches, rows = {}, []
     for record in pd.read_csv(path).itertuples():
         if record.method != "allocated":
             continue
@@ -478,6 +403,7 @@ def correction_labels(safe, official, measurements, front, frames, critical_fram
 def annotate():
     """Label action differences at the same safe-demo causal observation."""
     import torch
+
     from ads.carl.policy import CaRLPolicy
     from ads.carl.repair_keep import anchor_context
     from ads.carl.repair_objective import actor

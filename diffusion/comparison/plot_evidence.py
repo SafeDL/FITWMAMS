@@ -70,7 +70,7 @@ def training(dataset, directory, plt):
         label="Selected epoch",
     )
     ax.set(xlabel="Optimizer updates" if "updates" in log else "Training epoch", ylabel="Masked residual loss")
-    ax.legend(ncols=3, loc="lower left", bbox_to_anchor=(0.0, 1.03), borderaxespad=0.0, fontsize=7.0, columnspacing=0.9, handlelength=1.4)
+    ax.legend(ncols=3, loc="lower left", bbox_to_anchor=(0.0, 1.03), borderaxespad=0.0, fontsize=8.2, columnspacing=0.9, handlelength=1.4)
     style_axes(ax)
     return fig, [ax], "training_curves.png"
 
@@ -176,7 +176,7 @@ def reference_reconstruction(dataset, directory, plt):
         ncols=len(labels),
         loc="upper center",
         bbox_to_anchor=(0.54, 0.975),
-        fontsize=7.3,
+        fontsize=8.2,
         columnspacing=1.0,
     )
     return fig, list(axes.flat), "reference_reconstruction.png"

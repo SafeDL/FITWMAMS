@@ -4,7 +4,8 @@ from pathlib import Path
 
 import numpy as np
 
-from ads.flow_planner.policy import FIELD_NAMES, file_hash
+from ads.flow_planner.policy import FIELD_NAMES
+from process_dataset.shared.recording_split import sha256
 from tools.artifact_paths import PROJECT_ROOT, read_experiment_json
 
 NATIVE = PROJECT_ROOT / "results/ads/nuplan/data_protocol/nuplan-v1.1/retention/diffusion_planner"
@@ -18,7 +19,7 @@ def native_samples(purpose):
     examples = []
     for row in source["scenes"][purpose]:
         path = NATIVE / purpose / Path(row["path"]).name
-        if file_hash(path) != row["sha256"] or row["source"]["purpose"] != purpose:
+        if sha256(path) != row["sha256"] or row["source"]["purpose"] != purpose:
             raise ValueError(f"Native hold material provenance failed for {path}")
         with np.load(path, allow_pickle=False) as sample:
             features = {key: sample[key].copy() for key in FIELD_NAMES.values() if key in sample}

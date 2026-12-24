@@ -467,6 +467,21 @@ def fit_constraint_statistics(
     }
 
 
+def matches_dataset_contract(checkpoint: dict, declared: dict, repo_root: Path) -> bool:
+    """Only the location of the published highD sequence cache moved after training."""
+    if checkpoint == declared:
+        return True
+    manifest = repo_root / "natural_dataset/highD/prepared/sequence_cache/manifest.json"
+    training_manifest = (
+        repo_root / "results/highd_shared_training_data/highd_sequence_cache/sequence_cache/manifest.json"
+    )
+    return (
+        checkpoint.get("sequence_manifest") == str(training_manifest)
+        and "sequence_manifest_mtime_ns" in checkpoint
+        and declared == {**checkpoint, "sequence_manifest": str(manifest)}
+    )
+
+
 def trajectory_data_contract(
     bundle: DataBundle,
     statistics: dict[str, Any],

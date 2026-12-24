@@ -5,16 +5,16 @@ import numpy as np
 import torch
 from torch.nn.functional import softplus
 
-from nflows.transforms import splines
-from nflows.transforms.base import Transform
-from nflows.transforms.nonlinearities import (
+from ..utils import torchutils
+from . import splines
+from .base import Transform
+from .nonlinearities import (
     PiecewiseCubicCDF,
     PiecewiseLinearCDF,
     PiecewiseQuadraticCDF,
     PiecewiseRationalQuadraticCDF,
 )
-from nflows.utils import torchutils
-from nflows.transforms.UMNN import *
+from .UMNN import MonotonicNormalizer
 
 
 class CouplingTransform(Transform):

@@ -28,22 +28,29 @@ from process_dataset.highD.risk_figure_data import (
 from process_dataset.shared.risk_construction import RESULTS, write_json
 from tools.figure_paths import save_research_figure
 from tools.figure_qa import require_panel_alignment
-from tools.plot_style import PAPER_FIGURE_DPI
+from tools.plot_style import (
+    IEEE_DOUBLE_WIDTH,
+    PAPER_BLUE_DARK,
+    PAPER_FIGURE_DPI,
+    PAPER_GRID,
+    PAPER_INK,
+    PAPER_MUTED,
+    PAPER_ORANGE_DARK,
+    manuscript_pyplot,
+)
 
 ROOT = Path(__file__).resolve().parents[2]
 plt.switch_backend("Agg")
 
-OUTPUT = ROOT / "figures/evt/highD/risk_validation"
-REAL, MODEL, GREY = "#4C78A8", "#F58518", "#333333"
+OUTPUT = ROOT / "figures/evt/highD"
+REAL, MODEL, GREY = PAPER_BLUE_DARK, PAPER_ORANGE_DARK, PAPER_INK
 FONT_FAMILY = "Times New Roman"
 FONT_RECORD = {}
 
 
 def style():
     """Register genuine Times faces; fail instead of silently substituting."""
-    font_dir = Path.home() / ".local/share/fonts/MicrosoftTimesNewRoman"
-    for path in font_dir.glob("*.TTF"):
-        font_manager.fontManager.addfont(str(path))
+    manuscript_pyplot()
     for name, weight, slant in [
         ("regular", "normal", "normal"),
         ("bold", "bold", "normal"),
@@ -56,46 +63,23 @@ def style():
         if font_manager.FontProperties(fname=path).get_name() != FONT_FAMILY:
             raise RuntimeError("Install Times New Roman before rendering these figures")
         FONT_RECORD[name] = {"family": FONT_FAMILY, "sha256": file_hash(path)}
-    plt.rcParams.update(
-        {
-            "font.family": FONT_FAMILY,
-            "font.serif": [FONT_FAMILY],
-            "font.size": 8.5,
-            "mathtext.fontset": "custom",
-            "mathtext.rm": FONT_FAMILY,
-            "mathtext.it": f"{FONT_FAMILY}:italic",
-            "mathtext.bf": f"{FONT_FAMILY}:bold",
-            "mathtext.sf": FONT_FAMILY,
-            "mathtext.tt": FONT_FAMILY,
-            "mathtext.cal": FONT_FAMILY,
-            "axes.unicode_minus": False,
-            "axes.labelsize": 8.5,
-            "axes.labelpad": 2.5,
-            "xtick.labelsize": 8,
-            "ytick.labelsize": 8,
-            "legend.fontsize": 7.5,
-            "legend.frameon": False,
-            "legend.borderaxespad": 0.35,
-            "legend.labelspacing": 0.25,
-            "axes.spines.top": False,
-            "axes.spines.right": False,
-            "axes.linewidth": 0.8,
-            "axes.edgecolor": GREY,
-            "lines.linewidth": 1.45,
-            "figure.facecolor": "white",
-            "savefig.facecolor": "white",
-            "savefig.bbox": None,
-            "savefig.pad_inches": 0,
-        }
-    )
+    plt.rcParams.update({
+        "font.family": FONT_FAMILY,
+        "axes.labelpad": 2.5,
+        "legend.borderaxespad": 0.35,
+        "legend.labelspacing": 0.25,
+        "lines.linewidth": 1.45,
+        "figure.facecolor": "white",
+        "savefig.facecolor": "white",
+    })
 
 
 def canvas(*, prior=False):
     """Two rows of three cells; square prior cells align 2-D and 3-D axes."""
     if prior:
-        width, height = 7.2, 4.3
-        left, right, bottom, top = 0.085, 0.91, 0.135, 0.945
-        column_gap = 0.45
+        width, height = IEEE_DOUBLE_WIDTH, 4.65
+        left, right, bottom, top = 0.085, 0.89, 0.155, 0.945
+        column_gap = 0.47
         column_width = width * (right - left) / (3 + 2 * column_gap)
         # Axes3D uses a square rectangle. Derive the row gap so all six
         # rendered plot rectangles have the same physical width and height.
@@ -119,16 +103,16 @@ def canvas(*, prior=False):
             for col in range(3)
         ]
     else:
-        fig = plt.figure(figsize=(7.2, 3.95), dpi=PAPER_FIGURE_DPI)
+        fig = plt.figure(figsize=(IEEE_DOUBLE_WIDTH, 4.3), dpi=PAPER_FIGURE_DPI)
         grid = fig.add_gridspec(
             2,
             6,
-            left=0.085,
+            left=0.089,
             right=0.985,
             bottom=0.12,
-            top=0.94,
-            hspace=0.42,
-            wspace=0.8,
+            top=0.936,
+            hspace=0.49,
+            wspace=1.0,
         )
         axes = [
             fig.add_subplot(grid[row, col : col + 2])
@@ -139,7 +123,7 @@ def canvas(*, prior=False):
         axis.tick_params(direction="out", length=3, width=0.75, pad=2)
         if axis.name != "3d":
             axis.set_axisbelow(True)
-            axis.grid(color="#E6E6E6", lw=0.4, alpha=0.6)
+            axis.grid(axis="y", color=PAPER_GRID, lw=0.45, alpha=0.75)
             axis.xaxis.set_major_locator(MaxNLocator(4))
             axis.yaxis.set_major_locator(MaxNLocator(4))
     return fig, axes
@@ -150,9 +134,9 @@ def label(axis, letter):
         letter,
         xy=(0, 1),
         xycoords="axes fraction",
-        xytext=(-34, 5),
+        xytext=(-33, 5),
         textcoords="offset points",
-        fontsize=10,
+        fontsize=10.5,
         fontweight="bold",
         annotation_clip=False,
     )
@@ -256,7 +240,7 @@ def evt_figure(evt, raw, boot, scan):
     axis.yaxis.set_minor_locator(NullLocator())
     axis.grid(False)
     axis.annotate("Selected u", (u, .96), xycoords=axis.get_xaxis_transform(),
-                  xytext=(-4, 0), textcoords="offset points", ha="right", va="top", fontsize=7.5)
+                  xytext=(4, 0), textcoords="offset points", ha="left", va="top", fontsize=8.8)
 
     scan = scan.sort_values("u")
     thresholds = scan.u.to_numpy()
@@ -275,6 +259,7 @@ def evt_figure(evt, raw, boot, scan):
         label="GPD",
     )
     axis.set(xlabel="Threshold u", ylabel="Mean excess risk")
+    axis.grid(False)
     axis.legend(loc="lower left", handlelength=1.2)
 
     axis = axes[2]
@@ -334,7 +319,7 @@ def evt_figure(evt, raw, boot, scan):
         ylim=(survival_floor, fit["tail_fraction"] * 1.6),
     )
     axis.grid(False)
-    axis.legend(loc="lower left", handlelength=1.2, fontsize=7)
+    axis.legend(loc="lower left", handlelength=1.35)
     axis.yaxis.set_minor_locator(NullLocator())
 
     axis = axes[4]
@@ -369,6 +354,7 @@ def evt_figure(evt, raw, boot, scan):
         ylim=(0, by_recording.tail_fraction.max() * 100 * 1.12),
         xticks=[0, 20, 40, 60],
     )
+    axis.grid(False)
     axis.legend(loc="upper right", handlelength=1.3)
 
     axis = axes[5]
@@ -387,7 +373,7 @@ def evt_figure(evt, raw, boot, scan):
     axis.axvline(u, color=GREY, ls="--", lw=0.9, label="Fit u")
     axis.set(xlabel="Reselected threshold u", ylabel="Bootstrap count")
     axis.grid(False)
-    axis.legend(loc="upper left", handlelength=1.3)
+    axis.legend(loc="upper left", handlelength=0.95, handletextpad=0.2)
 
     return finish(
         fig,
@@ -496,18 +482,19 @@ def pca_panel(axis, scores, metadata):
         ylabel=f"PC2 ({ratio[1]:.1%})",
         zlabel=f"PC3 ({ratio[2]:.1%})",
     )
+    axis.patch.set_visible(False)
     axis.view_init(elev=22, azim=-58)
     axis.set_proj_type("ortho")
     axis.set_box_aspect((1, 1, 0.8), zoom=1.0)
     for coordinate in [axis.xaxis, axis.yaxis, axis.zaxis]:
         coordinate.set_major_locator(MaxNLocator(nbins=3, integer=True))
-        coordinate.set_tick_params(labelsize=7.5, pad=0)
-        coordinate.label.set_fontsize(8)
-        coordinate.labelpad = 5.5
+        coordinate.set_tick_params(labelsize=8.4, pad=0)
+        coordinate.label.set_fontsize(8.8)
+        coordinate.labelpad = 7.25
         coordinate.pane.fill = False
-        coordinate.pane.set_edgecolor("#D8D8D8")
-        coordinate._axinfo["grid"].update(color="#E1E1E1", linewidth=0.35)
-        coordinate.line.set_color("#777777")
+        coordinate.pane.set_edgecolor(PAPER_GRID)
+        coordinate._axinfo["grid"].update(color=PAPER_GRID, linewidth=0.35)
+        coordinate.line.set_color(PAPER_MUTED)
         coordinate.line.set_linewidth(0.6)
     metadata["view"] = {"elevation": 22, "azimuth": -58, "projection": "orthographic"}
     metadata["display_limits"] = limits
@@ -574,7 +561,7 @@ def prior_figure():
         xlabel="Number of NPCs",
         ylabel="Scene fraction (%)",
         xticks=[0, 2, 4, 6],
-        ylim=(0, 64),
+        ylim=(0, 72),
     )
     axis.grid(False)
     axis.legend(loc="upper right", handlelength=1)
@@ -610,7 +597,7 @@ def prior_figure():
         xlim=(0, upper), ylim=(0, 1.05), yticks=[0, .25, .5, .75, 1],
     )
     axis.grid(False)
-    axis.legend(loc="lower right", handlelength=1.3)
+    axis.legend(loc="lower right", handlelength=1.0, borderaxespad=0.1, handletextpad=0.35)
 
     generated_c0valid = np.column_stack(
         [
@@ -694,7 +681,10 @@ def main():
             "panel_labels": "Bold lowercase, a–f",
             "statistics_detail": "External caption and source JSON",
             "layout": "Compact two-row three-column grid; square prior cells align 2-D and 3-D axes",
-            "line_width_pt": 1.45,
+            "line_width_pt": plt.rcParams["lines.linewidth"],
+            "axis_label_size_pt": plt.rcParams["axes.labelsize"],
+            "tick_size_pt": plt.rcParams["xtick.labelsize"],
+            "legend_size_pt": plt.rcParams["legend.fontsize"],
             "pca_marker_area_pt2": 4.5,
             "pca_box_zoom": 1.0,
         },

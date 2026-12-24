@@ -12,7 +12,6 @@ import numpy as np
 import pandas as pd
 import shapely
 
-from hierarchical_world_model.src.core.utils import file_sha256
 from process_dataset.rounD.config import EVT, SEED, N
 from process_dataset.rounD.events import process_recording
 from process_dataset.rounD.road import MAP
@@ -22,6 +21,7 @@ from process_dataset.shared.multi_topology_evt import (
     envelope_score,
     fit_and_calibrate,
 )
+from process_dataset.shared.recording_split import sha256
 from process_dataset.shared.risk_construction import cluster_rate_interval
 from process_dataset.shared.safety_envelope_risk import oriented_box_gap, smoothmax_axis
 from tools.artifact_paths import PROJECT_ROOT
@@ -214,12 +214,12 @@ def distance_sensitivity(events, selections):
 
 def load_inputs():
     assets = json.loads((SOURCE / "recording_inputs.json").read_text())
-    if file_sha256(SOURCE / "events.csv") != assets["events_sha256"] or file_sha256(MAP) != assets["map_sha256"]:
+    if sha256(SOURCE / "events.csv") != assets["events_sha256"] or sha256(MAP) != assets["map_sha256"]:
         raise ValueError("Frozen event manifest or Lanelet2 source has changed")
     for recording, item in assets["recordings"].items():
         raw = PROJECT_ROOT / "natural_dataset/rounD/data"
         for name, digest in item["sha256"].items():
-            if file_sha256(raw / name) != digest:
+            if sha256(raw / name) != digest:
                 raise ValueError(f"Frozen recording {recording} input has changed: {name}")
     frozen = pd.read_csv(SOURCE / "events.csv")
     threshold = json.loads((SOURCE / "evt_population.json").read_text())["u"]

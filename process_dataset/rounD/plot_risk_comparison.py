@@ -11,8 +11,8 @@ from tools.figure_paths import save_research_figure
 from tools.figure_qa import audit_manuscript_render, require_panel_alignment
 from tools.plot_style import (
     GENERATED_COLOR,
-    REAL_COLOR,
     IEEE_DOUBLE_WIDTH,
+    REAL_COLOR,
     REFERENCE_COLOR,
     manuscript_pyplot,
     style_axes,
@@ -44,7 +44,8 @@ def render():
     a, b, c, d = axes.ravel()
     plot_recall(a, scores, "entry", "oblique_close", "Oblique entry events captured (%)")
     plot_recall(b, scores, "all", "sustained_close", "Sustained close events captured (%)")
-    a.legend(loc="upper left", frameon=False)
+    a.set_ylim(0, a.get_ylim()[1] * 1.14)
+    a.legend(loc="upper left", frameon=False, ncols=2, fontsize=8.3)
 
     target = 100 * calibration.target_rate.to_numpy()
     observed = 100 * calibration.observed_rate.to_numpy()

@@ -5,7 +5,7 @@ from collections import Counter, defaultdict, deque
 
 import numpy as np
 
-from ads.search.paired_subset import TerminalSetPopulation
+from ads.failure_search.paired_subset import TerminalSetPopulation
 
 
 class RootBalancedPopulation(TerminalSetPopulation):

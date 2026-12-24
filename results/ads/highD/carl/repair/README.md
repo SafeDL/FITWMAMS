@@ -1,5 +1,7 @@
 # CaRL 三子集对称验证
 
+[四域无护盾主表](../../../dataset_comparison/application.csv)选用 `carl_adaptive_matched_tail` 的纯权重。下文另列三子集和联合部署以核查取材与回退的影响。
+
 CaRL 在三个互斥长尾子集上共享保持训练与独立评价协议。三个子集为基础搜索 `baseline_subset`、满预算自适应搜索 `full_budget_adaptive` 和等费用自适应搜索 `equal_cost_adaptive`。[ADS 方法与实现](../../../../../ads/README.md) · [三子集跨算法一致性](../../../README.md#三个训练子集的修复一致性)
 
 从 12,000 个保持候选中筛得 11,811 个安全实例，9,448 个用于训练，2,363 个用于验证。三个子集共用长尾与常规各 1,024 条开发基线轨迹。[保持实例与执行记录](inputs/keep/materials.json) · [固定开发面板](../../training_inputs/development_panel/)
@@ -46,6 +48,14 @@ CaRL 在三个互斥长尾子集上共享保持训练与独立评价协议。三
 
 子集 2 初始学生完成 250 步训练。使用该学生在 256 个保持训练根上查询到达状态，得到 13 条经全窗安全验证的跟驰制动后缀及 57 个可训练锚点。[初始训练](training/initial/native_features/carl_adaptive_expanded_tail.json) · [后缀证据](suffixes/materials.json) · [保持材料隔离](materials/keep_isolation.json)
 
+## 搜索损耗与新根开发检查
+
+[逐轮漏斗](diagnostics/round_funnel.csv)与[逐根漏斗](diagnostics/root_funnel.csv)分开保留三批各三轮的共同成本前缀。旧搜索仅能列出产出根，其余两批可按根分解已准入的 ADS 曝光、标签复验合格执行和物理去重产出。逐根的准入前拒绝、原始失效、安全复验中间数和最终可训练锚点数无完整日志，记 NA。逐轮表用原始计数，不将整轮失效数分摊给各根。
+
+最新协议的自适应臂提议新根 366 / 429 / 419 个，准入 299 / 334 / 334 个，有合格产出的根仅 5 / 3 / 4 个。有效失效 554 / 534 / 365，找到安全解 544 / 534 / 364，标签复验合格 543 / 534 / 360，去重后 392 / 471 / 275。中间一轮最大根占 86.4%，其余两轮分别占 26.5%、30.5%。多数有效失效已可复验，三轮共同限制在于能产出合格失效的新根稀少。按物理哈希和根联结后，训练分配 350 / 129 / 96 条（5 / 2 / 3 根）。[锚点资格](materials/annotated_split.json)仅有合库统计，575 条分配中 514 条、8 根有可训练锚点。
+
+[开发计时](diagnostics/root_timing.csv) · [三臂汇总](diagnostics/root_costs.csv)。独立生成 64 块，每块 32 个准入候选，每臂只执行 1 根。向三臂各计入全部 2,562 次提议的扩散与准入成本、各自排序、原版执行和同条件安全应对复验。共用生成耗时，模型加载不计，部分执行期间有并发计算。原顺序、最高风险、控制余量分别耗时 260.33、261.22、269.62 秒，产生 1、2、2 个严格复验根，涉及 1、2、1 种交互类型。余量臂两例均越界，最高风险臂包含 1 例几何接触。严格复验沿用开发检查，未认证训练标签。余量臂未比最高风险增加根或情境，停止扩展并保留原搜索。
+
 ## 开发对照与配方调整
 
 原生表征开发对照中，官方与子集 2 学生的长尾碰撞为 8 → 5，越界为 15 → 14，常规碰撞为 7 → 1。学生在已知危险留出集完成 41／70 个全交通安全修复，分布于 1／2 个根。固定横向避让锚点的转向幅值中位比为 0.621，自由流过度制动锚点的目标加速度中位差为 −0.075 m/s²。原生表征组未通过开发条件。[原生表征开发对照](development/native_features/comparison.json)
@@ -91,9 +101,9 @@ CaRL 在三个互斥长尾子集上共享保持训练与独立评价协议。三
 
 当前实现包括终端阶段四个尚未发现失效的根探索槽位、同根同情境收益衰减、关键窗口及动作分层采样、零初始化交互上下文投影、纯保持梯度投影以及基于请求目标加速度的因果前车制动保持。
 
-保持池复用了原有 11,811 个已验证安全实例，训练／验证仍为 9,448／2,363。新标注覆盖跟驰制动与横向动作；[材料清单](keep/materials.json)记录实际分层数量。标注不增加任何安全执行样本。
+保持池复用原有 11,811 个已验证安全实例。训练与验证身份见[原始名单](inputs/keep/materials.json)。[早期锚点标签清单](keep/anchor_labels.json)按实例保存标签摘要、原始路径模板与分层计数，可用 `instance_id` 关联源表。早期标签 NPZ 已不在本地。独立评价采用[上下文重标清单](keep/contextual_materials.json)中的跟驰制动和横向动作定义，样本数保持不变。
 
-首轮多样性增强等完整费用搜索（`cost_matched_search/`）使用预先冻结的协议、三个技术重复及配对根流。六个正式作业均通过执行审计。按各对共同完整费用前缀汇总如下；表中数量均为“所提／传统”：
+首轮多样性增强等完整费用搜索（`cost_matched_search/`）使用预先冻结的协议、三个技术重复及配对根流。[六个作业的执行报告](cost_matched_search/carl/comparison/execution_reports.json)按重复和搜索方法归集，均通过执行审计。下表按每对相同的完整费用前缀统计，数量以“所提／传统”列示。
 
 | 技术重复 | 共同费用（s） | 合格去重失效 | 产量变化 | 独立根 | 规则组合 |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -107,4 +117,4 @@ CaRL 在三个互斥长尾子集上共享保持训练与独立评价协议。三
 
 日志复核定位到两个实现口径：探索分位数原按全部变体计权，使新根被同根的重复变体挤出候选范围；探索父代虽未碰撞，算子反馈仍使用全局碰撞阈值。三次共同费用前缀中有 59／40／64 次严格风险提升未获推进奖励，遗漏弱奖励合计约 0.0442。相同已保存状态按实例／按根计权时，候选资格数分别为 12／82、15／83、12／79；这些资格重算不代表实际发现了相应数量的新失效。[逐根数值](cost_matched_search/carl/comparison/root_search_diagnostics.csv) · [诊断定义与汇总](cost_matched_search/carl/comparison/root_search_diagnostics.json)
 
-修正按根分位数与探索父代局部反馈后的正式复核独立冻结于 [root_conditioned_search/search_protocol.json](root_conditioned_search/search_protocol.json)：六个作业、三个新配对种子流，每臂 ADS 上限仍为 1,667／1,667／1,666，完整费用约束不变。子集 3（`equal_cost_adaptive`）读取 `root_conditioned_search/` 的共同费用前缀结果，子集 1（`baseline_subset`）与子集 2（`full_budget_adaptive`）使用 `acquisition/root_conditioned/` 的采集链。[所提组重复 0 报告](root_conditioned_search/carl/repeat_0/allocated/report.json) · [传统组重复 0 报告](root_conditioned_search/carl/repeat_0/uniform/report.json) · [所提组重复 1 报告](root_conditioned_search/carl/repeat_1/allocated/report.json) · [传统组重复 1 报告](root_conditioned_search/carl/repeat_1/uniform/report.json) · [所提组重复 2 报告](root_conditioned_search/carl/repeat_2/allocated/report.json) · [传统组重复 2 报告](root_conditioned_search/carl/repeat_2/uniform/report.json)
+按种子场景计算分位数并修正探索父代的局部反馈后，使用[独立冻结的协议](root_conditioned_search/search_protocol.json)和三组新配对随机数复核。[六个作业的执行报告](root_conditioned_search/carl/comparison/execution_reports.json)按重复和搜索方法归集。每种方法三次重复的 ADS 调用上限分别为 1,667、1,667、1,666，完整费用约束不变。子集 3（`equal_cost_adaptive`）读取 `root_conditioned_search/` 的共同费用前缀结果，子集 1（`baseline_subset`）与子集 2（`full_budget_adaptive`）使用 `acquisition/root_conditioned/` 的采集结果。

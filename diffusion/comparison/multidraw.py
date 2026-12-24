@@ -143,6 +143,7 @@ def roundabout_window(job):
         raise ValueError(f"rounD mean does not reproduce the frozen evidence for {event.event_id}")
     zero_reference = curved_reference(scene, strength * anchored_residual(scene, zero))
     return {"event_id": event.event_id, "residual_single_draw": ade(samples[0]),
+            "residual_sample_mean": float(np.mean([ade(sample) for sample in samples])),
             "residual_zero_latent": ade(zero_reference), **sample_metrics(samples, truth, valid)}
 
 
@@ -193,7 +194,7 @@ if __name__ == "__main__":
     if args.dataset == "highD":
         table = highd_statistics(device)
     else:
-        table = roundabout_statistics(device, args.workers)
+        table = roundabout_statistics(device, args.workers).drop(columns="residual_sample_mean")
     path = ROOT / args.dataset / "reference_multidraw_pairs.csv"
     table.to_csv(path, index=False)
     print(path)

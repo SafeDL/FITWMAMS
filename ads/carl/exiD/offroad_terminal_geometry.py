@@ -10,12 +10,13 @@ import torch
 from threadpoolctl import threadpool_limits
 
 from ads.common.new_ads_admission import world_assets
+from ads.comparison.frozen_safety import LANELET_RUNS, verify_hash
+from ads.comparison.recorded_offroad_attribution import attribution
 from hierarchical_world_model.exid_ind.curved_world import CurvedWorld
 from hierarchical_world_model.exid_ind.replay.annotation_audit import tagged_areas
 from normalizing_flow.exid_ind.curved_conditions import Observations
 from process_dataset.shared.geometry import corners
-from ads.comparison.frozen_safety import LANELET_RUNS, PROJECT_ROOT, read_json, verify_hash
-from ads.comparison.recorded_offroad_attribution import attribution
+from tools.artifact_paths import PROJECT_ROOT, read_artifact_json
 
 MAP_TAG = "emergency_lane"
 
@@ -45,7 +46,7 @@ def select_cases(root, chosen, arm):
     obs = Observations("exiD", independent.WORLD)
     assets = world_assets(obs)
     policy = independent.CaRLLanelet("cpu", checkpoint=weights[arm])
-    for case in independent.cases("carl", obs, seal, refs, chosen.__contains__):
+    for case in independent.cases(obs, seal, refs, chosen.__contains__):
         meta, scene, reference, _ = case
         key = meta["instance_id"]
         if chosen[key].first_offroad_frame == 0 and chosen[key].physical_steps == 0:
@@ -62,7 +63,7 @@ def run(task):
         root = PROJECT_ROOT / "results/ads/exiD/carl"
         independent = root / "independent"
         table = independent / f"{arm}.csv"
-        expected = read_json(independent / "paired_results.json")["tables"][arm]
+        expected = read_artifact_json(independent / "paired_results.json")["tables"][arm]
         verify_hash(table, expected)
         source = read_outcomes(table)
         failures = source.loc[source.offroad]
@@ -121,7 +122,7 @@ def read_outcomes(path):
 
 
 def reusable_geometry(output, arm):
-    report = read_json(output / "paired_results.json")
+    report = read_artifact_json(output / "paired_results.json")
     base_file, other_file = (output / f"{name}.csv" for name in ("Base", arm))
     for name, file in zip(("Base", arm), (base_file, other_file), strict=True):
         verify_hash(file, report["tables"][name])

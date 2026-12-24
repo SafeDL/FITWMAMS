@@ -9,14 +9,15 @@ from ads.carl.repair_protocol import OUTPUT as CARL_RESULTS
 from ads.carl.repair_protocol import SUBSET_METADATA as CARL_SUBSET_METADATA
 from ads.diffusion_planner.repair_cohorts import (
     COUNT,
-    FINAL as PLANNER,
     KINDS,
     SUBSET_METADATA,
     read,
     verify,
 )
-from ads.search.paired_statistics import binary_summary
-
+from ads.diffusion_planner.repair_cohorts import (
+    FINAL as PLANNER,
+)
+from ads.failure_search.paired_statistics import binary_summary
 
 OUTPUT = CARL_RESULTS.parents[1] / "evaluation"
 CARL = CARL_RESULTS / "independent"
@@ -39,7 +40,7 @@ def check_panel(rows, manifest, arms):
         if missing in rows and rows[missing].ne("").any():
             raise ValueError(f"Missing outcomes for {arm}")
         columns = [f"{arm}_{key}" for key in METRICS]
-        if not (rows[columns].dtypes == bool).all():
+        if not rows[columns].dtypes.eq(bool).all():
             raise ValueError(f"Missing or invalid binary outcome for {arm}")
         union = rows[f"{arm}_collision"] | rows[f"{arm}_offroad"]
         if not rows[f"{arm}_collision_or_offroad"].equals(union):

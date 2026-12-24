@@ -1,12 +1,12 @@
 """Pinned Flow Planner's pure learned inference interface for Gate A."""
 
-from dataclasses import replace
-import hashlib
 import sys
+from dataclasses import replace
 
 import numpy as np
 import torch
 
+from process_dataset.shared.recording_split import sha256
 from tools.artifact_paths import PROJECT_ROOT
 from tools.upstream_source import verify_upstream_checkout
 
@@ -26,23 +26,15 @@ FIELD_NAMES = {"ego_past": "ego_agent_past", "ego_current": "ego_current_state",
                "routes_has_speedlimit": "route_lanes_has_speed_limit", "map_objects": "static_objects"}
 
 
-def file_hash(path):
-    digest = hashlib.sha256()
-    with path.open("rb") as source:
-        for block in iter(lambda: source.read(1 << 20), b""):
-            digest.update(block)
-    return digest.hexdigest()
-
-
 def verify_sources():
     commit = verify_upstream_checkout("Flow-Planner", COMMIT)
-    if file_hash(MODEL) != SHA256:
+    if sha256(MODEL) != SHA256:
         raise ValueError("Official Flow Planner release identity differs")
     return {"source": "https://github.com/DiffusionAD/Flow-Planner", "source_commit": commit,
-            "source_license": "MIT", "source_license_sha256": file_hash(SOURCE / "LICENSE"),
+            "source_license": "MIT", "source_license_sha256": sha256(SOURCE / "LICENSE"),
             "weights_url": f"https://huggingface.co/ttwhy/flow-planner/resolve/{MODEL_REVISION}/model.pth",
-            "weights_sha256": SHA256, "config_sha256": file_hash(CONFIG), "weights_license": "MIT",
-            "dataset_defaults_sha256": file_hash(DATASET_CONFIG)}
+            "weights_sha256": SHA256, "config_sha256": sha256(CONFIG), "weights_license": "MIT",
+            "dataset_defaults_sha256": sha256(DATASET_CONFIG)}
 
 
 def load_network(device, checkpoint=None):

@@ -1,4 +1,4 @@
-"""Read back every new source-event execution and its independent EVT evidence."""
+"""Recompute source-event checks without modifying the original audit receipt."""
 
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ import pandas as pd
 
 from ads.common.instances import GeneratedInstance, file_hash
 from process_dataset.highD.run_risk_construction import load_sources
-from process_dataset.shared.risk_construction import METHODS, RESULTS, write_json
+from process_dataset.shared.risk_construction import METHODS, RESULTS
 from tools.artifact_paths import resolve_artifact_path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -24,8 +24,7 @@ def audit():
 
     evt = json.loads((RESULTS / "evt_validation.json").read_text())
     protocol = json.loads((RESULTS / "source_protocol.json").read_text())
-    freeze_path = RESULTS / "source_freeze.json"
-    freeze = json.loads(freeze_path.read_text())
+    freeze = json.loads((RESULTS / "source_freeze.json").read_text())
     source = json.loads((RESULTS / "source_test_summary.json").read_text())
     selected_path = RESULTS / "selected_source_events.csv"
     selected = pd.read_csv(selected_path)
@@ -65,18 +64,21 @@ def audit():
         not selected.duplicated(["method", "interaction_group"]).any(),
     )
     check(
-        "selection_frozen_before_execution",
+        "selection_and_admission_match_freeze",
         freeze["selected_events_sha256"] == file_hash(selected_path)
+        and freeze["source_admission_sha256"] == file_hash(RESULTS / "source_admission.csv")
+        and protocol["sequence_manifest_sha256"]
+        == file_hash(ROOT / "natural_dataset/highD/prepared/sequence_cache/manifest.json")
         and freeze["protocol_sha256"] == file_hash(RESULTS / "source_protocol.json"),
     )
     check(
-        "source_generation_ran_frozen_code",
+        "archived_sources_match_protocol",
         protocol["source_sha256"]
         == file_hash(RESULTS / "source/run_risk_construction.py")
         and protocol["analysis_source_sha256"]
         == file_hash(RESULTS / "source/risk_construction.py"),
     )
-    entries, records, source_inputs = {}, {}, {}
+    records, source_inputs = {}, {}
     source_conditions_ok = histories_ok = trajectories_ok = initial_support_ok = True
     outcomes_ok = policy_ids_ok = cached_inputs_ok = starts_at_source = True
     for path_string in freeze["instance_paths"]:
@@ -120,7 +122,6 @@ def audit():
         target = RESULTS / "execution/evaluations" / (instance.instance_hash + ".json")
         entry = json.loads(target.read_text())
         record = entry["record"]
-        entries[instance.instance_hash] = target
         records[instance.instance_hash] = record
         source_inputs.setdefault(identifier, []).append(instance.instance_hash)
         policy_ids_ok &= entry["policy_sha256"] == protocol["policy_sha256"]
@@ -165,7 +166,8 @@ def audit():
     )
     check(
         "shared_sources_reuse_executions",
-        len(entries)
+        len(records)
+        == len(freeze["instance_paths"])
         == freeze["unique_rollout_inputs"]
         == source["unique_ads_executions"],
     )
@@ -174,11 +176,32 @@ def audit():
         for path in (RESULTS / "execution/evaluations").glob("*.json")
         if path.name != "summary.json"
     }
-    check("no_unreported_or_missing_ADS_executions", observed_ids == set(entries))
+    check("no_unreported_or_missing_ADS_executions", observed_ids == set(records))
+    # Copying the results changed mtimes. Only the original run can attest to chronology.
+    original = json.loads((RESULTS / "audit.json").read_text())
     check(
-        "freeze_precedes_every_ADS_result",
-        freeze_path.stat().st_mtime_ns
-        < min(path.stat().st_mtime_ns for path in entries.values()),
+        "original_audit_records_prior_freeze",
+        original["status"] == "passed"
+        and original["checks"]["freeze_precedes_every_ADS_result"] is True
+        and original["checks"]["selection_frozen_before_execution"] is True
+        and original["unique_source_events"] == len(source_inputs)
+        and original["unique_ADS_executions"] == len(records),
+    )
+    check(
+        "published_summary_matches_freeze_and_protocol",
+        freeze["frozen_before_ads_execution"] is True
+        and source["freeze"] == {k: v for k, v in freeze.items() if k != "instance_paths"}
+        and source["protocol"] == protocol,
+    )
+    keys = ["method", "event_id", "recording_id", "interaction_group"]
+    check(
+        "complete_source_assignments",
+        len(selected) * 4 == freeze["assignments"]
+        and set(selected.event_id) == set(source_inputs)
+        and len(source_inputs) == freeze["unique_source_events"]
+        and selected[keys].sort_values(keys, ignore_index=True).equals(
+            outcomes[keys].sort_values(keys, ignore_index=True)
+        ),
     )
     grouped_outcomes_ok = True
     for row in outcomes.itertuples(index=False):
@@ -204,8 +227,8 @@ def audit():
         ),
     )
     figures = [
-        ROOT / "figures/evt/highD/risk_validation/evt_reliability.png",
-        ROOT / "figures/evt/highD/risk_validation/joint_prior_reliability.png",
+        ROOT / "figures/evt/highD/evt_reliability.png",
+        ROOT / "figures/evt/highD/joint_prior_reliability.png",
     ]
     check(
         "all_requested_figures_are_root_PNGs", all(path.is_file() for path in figures)
@@ -229,22 +252,17 @@ def audit():
         "source_events_per_method": freeze["events_per_method"],
         "rollouts_per_event": 4,
         "unique_source_events": len(source_inputs),
-        "unique_ADS_executions": len(entries),
+        "unique_ADS_executions": len(records),
         "figure_sha256": {
             str(path.relative_to(ROOT)): file_hash(path) for path in figures
         },
         "audit_source_sha256": file_hash(Path(__file__)),
         "new_world_executions": 0,
     }
-    write_json(RESULTS / "audit.json", report)
-    print(
-        json.dumps(
-            {"status": report["status"], "checks": len(checks), "failed": failed}
-        )
-    )
-    if failed:
-        raise SystemExit(1)
+    return report
 
 
 if __name__ == "__main__":
-    audit()
+    report = audit()
+    print(json.dumps(report, indent=2))
+    raise SystemExit(1 if report["failed"] else 0)

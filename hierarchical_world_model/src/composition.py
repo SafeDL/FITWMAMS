@@ -9,9 +9,11 @@ from typing import Any
 import numpy as np
 import torch
 
-from tools.artifact_paths import PROJECT_ROOT, resolve_artifact_path
-
-from diffusion.highD.data import decode_residual_trajectory, prepare_flow_condition
+from diffusion.highD.data import (
+    decode_residual_trajectory,
+    matches_dataset_contract,
+    prepare_flow_condition,
+)
 from diffusion.highD.train import load_checkpoint as load_diffusion_checkpoint
 from hierarchical_world_model.src.core.evaluation_scope import (
     EXCLUDED_EVALUATION_SLOTS,
@@ -22,6 +24,7 @@ from hierarchical_world_model.src.core.utils import load_json, load_yaml
 from normalizing_flow.highD.features import feature_valid_from_slot_mask
 from normalizing_flow.highD.scenario import load_checkpoint as load_flow_checkpoint
 from normalizing_flow.highD.scenario import project_physical_c0
+from tools.artifact_paths import PROJECT_ROOT, resolve_artifact_path
 
 from .config import WorldModelConfig
 from .data import artifact_identity
@@ -132,12 +135,7 @@ class HierarchicalWorldSampler:
         )
         self.diffusion_contract = diffusion_payload["dataset_contract"]
         declared = load_json(diffusion_contract)
-        expected_manifest = str(Path(repo_root) / "natural_dataset/highD/prepared/sequence_cache/manifest.json")
-        if declared != self.diffusion_contract and not (
-            declared.get("sequence_manifest") == expected_manifest
-            and {**declared, "sequence_manifest": self.diffusion_contract.get("sequence_manifest")}
-            == self.diffusion_contract
-        ):
+        if not matches_dataset_contract(self.diffusion_contract, declared, Path(repo_root)):
             raise ValueError("diffusion checkpoint and declared contract differ")
         self.cfg = WorldModelConfig(**world_config["dynamics"])
         self.selection, self.driver_population = load_selected_components()
@@ -173,17 +171,6 @@ class HierarchicalWorldSampler:
         )
         return project_physical_c0(
             c0, slots, dimensions, road_lateral_bounds=geometry.lateral_bounds
-        )
-
-    @torch.no_grad()
-    def sample_world_exogenous(
-        self, n: int, *, seed: int, response_steps: int = 149
-    ) -> WorldExogenousState:
-        """Sample the explicit prior variables required by one complete world."""
-        return WorldExogenousState.sample(
-            n,
-            seed=seed,
-            response_steps=response_steps,
         )
 
     def _compose(

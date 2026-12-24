@@ -18,12 +18,15 @@ vendor_path("carl/nuPlan")
 
 from carl_nuplan.planning.gym.environment.helper.environment_area import RectangleEnvironmentArea
 from carl_nuplan.planning.gym.environment.helper.environment_cache import DetectionCache, MapCache
-from carl_nuplan.planning.gym.environment.observation_builder.default.default_observation_builder import DefaultObservationBuilder
+from carl_nuplan.planning.gym.environment.observation_builder.default.default_observation_builder import (
+    DefaultObservationBuilder,
+)
 from carl_nuplan.planning.gym.environment.observation_builder.default.default_renderer import DefaultRenderer
-from carl_nuplan.planning.gym.environment.trajectory_builder.action_trajectory_builder import ActionTrajectoryBuilder
+from carl_nuplan.planning.gym.environment.trajectory_builder.action_trajectory_builder import (
+    ActionTrajectoryBuilder,
+)
 from carl_nuplan.planning.gym.policy.ppo.ppo_config import GlobalConfig
 from carl_nuplan.planning.gym.policy.ppo.ppo_model import PPOPolicy
-
 
 COMMIT = "2677d1477193ecb5eb41ad8d7e4eda78057fd8a9"
 CHECKPOINT_SHA = "b3d7c9f687743dd3a9b2377b177ada37dc4ae7c9a563a853c18b3158b8d2954d"

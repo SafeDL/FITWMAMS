@@ -8,9 +8,11 @@ CaRL 1,200 步权重从 5,600 个 Train 非尾部窗重建，三个登记检查�
 
 主线自由流、汇入、驶出、入口匝道各 32 窗，综合违规分别为 3、0、3、3 例。录像 63 三辆实车的 450 个车身足迹均在路内，距边界最近为 0.116、0.410、0.443 m。历史暴露清单由 939 个来源重建 27,064 对身份。[匝道逐帧几何](base_admission/entrance_geometry.csv) · [Val 执行动作](base_admission/val_decisions.csv) · [隔离收据](base_admission/historical_exclusions_receipt.json)
 
-三次自适应搜索各登记 70 个初始场景根，实耗各 450,000 个物理步。1,350,000 步包括 369,818 个背景资格步、166,220 个 Base 执行步、813,962 个应对搜索与复验步。去重得到 539 个已验证案例，其中 111 个碰撞，达到两个原定材料阈值。入训 500 个案例保留全部 111 个碰撞，分为前向 47、后向 40、侧向 24。479 个案例验证双向，21 个案例验证单向，共 979 个监督方向。单向案例的已验证应对为清空方向，18 个案例的 Base 首次接触为后向。对所有已入训方向检查了 1,958 个实际原生动作及 4,895 个物理步指令，归一化转向动作饱和次数为零。[预算复核](search/base_budget_review.json) · [搜索账本](search/) · [材料清单](repair/materials.json) · [动作核验](repair/materials/executed_action_audit.json) · [后向清空 25 Hz 回放](../../../../figures/ads/exiD/carl/search/demonstration/verified_response.gif) · [搜索回放逐帧数值](search/demonstration/frames.csv)
+三次自适应搜索各登记 70 个初始场景根，实耗各 450,000 个物理步。1,350,000 步包括 369,818 个背景资格步、166,220 个 Base 执行步、813,962 个应对搜索与复验步。去重得到 539 个已验证案例，其中 111 个碰撞，达到两个原定材料阈值。入训 500 个案例保留全部 111 个碰撞，分为前向 47、后向 40、侧向 24。479 个案例验证双向，21 个案例验证单向，共 979 个监督方向。单向案例的已验证应对为清空方向，18 个案例的 Base 首次接触为后向。对所有已入训方向检查了 1,958 个实际原生动作及 4,895 个物理步指令，归一化转向动作饱和次数为零。[历史等预算对比](../../dataset_comparison/four_domain_equal_budget.csv) · [材料清单](repair/materials.json) · [动作核验](repair/materials/executed_action_audit.json)
 
 ## 对称修复的开发结果
+
+[开发面板](repair/development_cohort.json)包含长尾和常规各 448 个场景。三臂的逐窗结果保存在 [Base](repair/development/Base.csv)、[Natural-Keep-Only](repair/development/Natural-Keep-Only.csv) 和 [Pure-Weight Tail-Repaired](repair/development/Pure-Weight%20Tail-Repaired.csv) 中。[复核入口](../../../../ads/carl/exiD/highway_panel.py)核对[配对报告](repair/development/paired_results.json)、场景身份与当前清单，再用执行时的输入和世界清单摘要核对逐行协议。两份原始清单见 Git 提交 `ed744a0`。
 
 Natural-Keep-Only 与 Pure-Weight Tail-Repaired 从同一 Base 出发，各更新 250 次，使用相同保持流、学习率曲线、教师 KL 和梯度投影。保持流包含 256 个原生 nuPlan 回放窗、exiD Train 实录样本及 563 个经 Base 成功验证的常规生成实例。尾部监督在共享干预前缀后使用实际执行的两次原生动作和五步物理状态，结合经复验的让行或清空响应。两臂推理时使用相同的 CaRL 原生策略和动作转换。[训练协议](repair/paired_training.json) · [保持池](repair/keep_candidates.json) · [物理步对齐](repair/execution_alignment.json) · [优化与监控核验](repair/optimizer_audit.json)
 
@@ -23,7 +25,7 @@ Natural-Keep-Only 与 Pure-Weight Tail-Repaired 从同一 Base 出发，各更�
 | 常规，448 对 | 碰撞 | 11 | 11 | 10 | 3 / 2 |
 | 常规，448 对 | 越界 | 26 | 28 | 24 | 5 / 3 |
 
-Tail-Repaired 相对 Base 在常规共同安全窗的平均进度增加 0.386 m，窗内均速增加 0.067 m/s。另取互斥的 128 个 Val 常规窗，从同一起点外推 1.5 s 的平均 ADE 为 0.219、0.217、0.226 m（三臂依表列顺序）。按事实观测逐决策重建的 ADE 分别为 0.344、0.329、0.349 m。长尾综合违规下降主要来自越界减少，前向与侧向碰撞也减少，后向碰撞持平。0.8 s 内接触在相同的 21 个长尾窗和 3 个常规窗发生。开发证据满足定性放行条件，直接冻结首次训练产物。[配对统计](repair/development/paired_results.json) · [共同安全进度](repair/development/common_safe_motion.csv) · [机动与邻车分层](repair/development/interaction_by_target_context.csv) · [单起点 ADE](repair/development/origin_action_ade.json) · [放行决定](repair/development/decision.json) · [开发配对图](../../../../figures/ads/exiD/carl/repair/development/paired_safety.png)
+Tail-Repaired 相对 Base 在常规共同安全窗的平均进度增加 0.386 m，窗内均速增加 0.067 m/s。另取互斥的 128 个 Val 常规窗，从同一起点外推 1.5 s 的平均 ADE 为 0.219、0.217、0.226 m（三臂依表列顺序）。按事实观测逐决策重建的 ADE 分别为 0.344、0.329、0.349 m。长尾综合违规下降主要来自越界减少，前向与侧向碰撞也减少，后向碰撞持平。0.8 s 内接触在相同的 21 个长尾窗和 3 个常规窗发生。开发证据满足定性放行条件，直接冻结首次训练产物。[配对统计](repair/development/paired_results.json) · [共同安全进度](repair/development/common_safe_motion.csv) · [机动与邻车分层](repair/development/interaction_by_target_context.csv) · [单起点 ADE](repair/development/origin_action_ade.json) · [放行决定](repair/development/decision.json)
 
 条形图以零为起点，显示 Tail-Repaired 相对各比较臂的事件率差，单位为百分点。双侧 95% 保守精确配对区间随数值表提供。每个生成物理实例作为一个配对单位，采用双侧精确 McNemar 检验。[绘图数值及区间](repair/development/paired_figure_values.csv)
 
@@ -33,7 +35,7 @@ Tail-Repaired 相对 Base 在常规共同安全窗的平均进度增加 0.386 m�
 
 三臂共执行并核验 101,109 个策略窗。相对 Base 的综合违规在长尾、常规与留出录像中分别减少 208、68 和 360 例，配对率差分别为 −4.16、−1.36 和 −1.52 个百分点。常规生成场景的碰撞增加 5 例，95% 区间包含零。按综合违规主终点接纳纯权重策略。[独立终测报告](independent/README.md) · [全量核验](independent/completion_audit.json)
 
-使用 `conda activate tread`。`python -m ads.carl.exiD.highway_rebuild` 从保留的 Train 资料在临时目录重建 Base。封存后移除生成断点，续跑读取封存面板与参考轨迹。`python -m ads.carl.exiD.highway_evaluation batch --device cpu --workers 24 --shards 32` 按登记身份续跑尚未完成的窗。`python -m ads.carl.exiD.highway_evaluation summarize --device cpu` 核验封存面板、验收收据、三臂逐例表及发布图。三臂权重从项目内读取，字节与登记时的外盘权重一致。[封存校验](independent/seal_verification.json) · [权重位置与校验值](repair/weight_locations.json) · [项目内权重](./)
+[封存校验](independent/seal_verification.json)与[权重位置](repair/weight_locations.json)记录本批历史策略身份。现有微调与复核范围见 [ADS 入口](../../../../ads/README.md)。
 
 ## 训练种子稳定性
 

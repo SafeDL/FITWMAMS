@@ -6,11 +6,10 @@ import numpy as np
 import pandas as pd
 import shapely
 
-from hierarchical_world_model.exid_ind.curved_world import CurvedWorld, DT
+from hierarchical_world_model.exid_ind.curved_world import DT, CurvedWorld
 from normalizing_flow.exid_ind.curved_conditions import Scene
 from process_dataset.exid_ind.curved_slots import FRAMES
 from process_dataset.exid_ind.lanelet_graph import load_graph
-
 
 RESTORED_EXITS = {("inD", 3): 1120, ("inD", 4): 1026}
 

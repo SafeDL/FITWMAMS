@@ -1,28 +1,30 @@
-"""Run the frozen untuned Val comparison for each cross-domain ADS."""
+"""Shared recorded-window evaluation and native CaRL actuation."""
 
-import argparse
 import json
-import subprocess
-from collections import Counter
-from pathlib import Path
 
 import numpy as np
-import pandas as pd
 import shapely
-import torch
 
 from ads.common.cross_domain_gate_a import assess_world, pack_recorded_reference
-from ads.common.lanelet_native import CONTROL_US, PHYSICS_US, WorldInput, due, logged_past
-from ads.common.new_ads_cases import TASKS, calibrate, freeze, observed_constraint
-from ads.common.randomness import PolicyRandomContext
+from ads.common.lanelet_native import (
+    CONTROL_US,
+    PHYSICS_US,
+    WorldInput,
+    due,
+    logged_past,
+)
+from ads.common.new_ads_cases import TASKS, observed_constraint
 from hierarchical_world_model.exid_ind.curved_calibration import load_train_assets
-from hierarchical_world_model.exid_ind.curved_world import DT, FRAMES, Control, CurvedWorld, tangent
-from normalizing_flow.exid_ind.curved_conditions import Observations, domain_run
-from process_dataset.shared.recording_split import SEED, sha256
+from hierarchical_world_model.exid_ind.curved_world import (
+    DT,
+    FRAMES,
+    Control,
+    CurvedWorld,
+    tangent,
+)
+from process_dataset.shared.recording_split import sha256
 from tools.artifact_paths import PROJECT_ROOT, relocated_source_digest
-from tools.dataset_paths import MAPPED_EXIT_WORLD
 
-RUNS = {"exiD": "carl_repair"}
 ACCEL_TAU = .2
 STEER_TAU = .05
 
@@ -74,24 +76,22 @@ def start_case(observations, row, assets):
     return WorldInput(CurvedWorld(scene, reference, assets), past)
 
 
-def physical_command(world, target, *, native_lqr=False):
+def physical_command(world, target):
     state = world.trace[world.frame, 0]
     acceleration = state[4] + DT / (DT + ACCEL_TAU) * (target.acceleration - state[4])
-    rate = target.rate if native_lqr else DT / (DT + STEER_TAU) * target.rate
+    rate = DT / (DT + STEER_TAU) * target.rate
     steering = state[5] + DT * rate
     return acceleration, steering
 
 
-def advance(adapter, inputs, capture=None):
+def advance(adapter, inputs):
     world = inputs.world
     choices = []
     while not world.complete and world.first_violation is None:
         frame = world.frame
-        replan = due(frame)
-        if replan:
+        if due(frame):
             observed = inputs.build(history=adapter.history)
             target = adapter.decide(observed)
-        if replan:
             decision = observed.iteration.index
             choices.append({"frame": frame, "decision": decision,
                             "decision_delay_s": (frame * PHYSICS_US - decision * CONTROL_US) / 1e6,
@@ -104,8 +104,6 @@ def advance(adapter, inputs, capture=None):
                                 for slot in getattr(target, "visible_slots", [])
                             )})
         world.step(physical_command(world, target), external=True)
-        if capture:
-            capture(world)
     return choices
 
 
@@ -246,122 +244,3 @@ def score(cohort, outcomes, *, revised=False):
             task_score["old_strict_safe_route_success"] = sum(r["old_strict_safe_route_success"] for r in rows)
             task_score["passed"] &= not bool(task_score["official_fallbacks"])
     return summary
-
-
-def make_adapter(dataset, device, *, checkpoint=None):
-    if dataset != "exiD":
-        raise ValueError(f"Unsupported CaRL admission dataset {dataset}")
-    from ads.carl.lanelet import CaRLLanelet
-    return CaRLLanelet(device, checkpoint=checkpoint)
-
-
-def run(dataset, device, *, attest_only=False, revision=2, checkpoint=None, output=None, updates=0):
-    observations = Observations(dataset, domain_run(dataset, MAPPED_EXIT_WORLD))
-    first = domain_run(dataset, RUNS[dataset]) / "applicability"
-    revised = revision >= 2
-    if revision not in (1, 2, 4):
-        raise ValueError(f"Unsupported CaRL admission protocol {revision}")
-    if revision == 4 and output is None:
-        raise ValueError("Specify an output directory for adapted Val checkpoints")
-    output = output or (first.with_name("route_admission") if revised else first)
-    cohort = calibrate(observations, first)
-    assets = world_assets(observations)
-    adapter = make_adapter(dataset, device, checkpoint=checkpoint)
-    selected = cohort["selected"]
-    parity = {}
-    for task in TASKS[dataset]:
-        for row in (r for r in selected if r["task"] == task):
-            inputs = start_case(observations, row, assets)
-            context = PolicyRandomContext(adapter.algorithm, SEED, "development", row["instance_id"])
-            adapter.reset(inputs, context)
-            evidence = adapter.attest(inputs.build(history=adapter.history))
-            parity[task] = {"instance_id": row["instance_id"], **evidence}
-            if not evidence.get("fallback"):
-                break
-    print(dataset, "fixed input parity", parity, flush=True)
-    if attest_only:
-        return
-    protocol = {
-        "dataset": dataset, "model": adapter.algorithm, "seed": SEED, "training_updates": updates,
-        "world_sha256": sha256(observations.run / "world_assets/frozen.json"),
-        "val_cohort_sha256": sha256(first / "val_cohort.json"),
-        "nuplan_raw_availability_sha256": sha256(first / "nuplan_raw_availability.json"),
-        "deployment": adapter.evidence, "fixed_input_parity": parity, "physics_hz": 25,
-        "physics_steps_per_window": FRAMES - 1, "device": str(device), "torch": torch.__version__,
-        "nuplan_devkit_commit": subprocess.check_output(
-            ["git", "-C", str(PROJECT_ROOT / "external_resources/upstream_code/nuplan-devkit"), "rev-parse", "HEAD"], text=True).strip(),
-        "decision_period_s": .1, "clock": "first physics frame at or after scheduled decision, output held",
-        "acceleration_filter_tau_s": ACCEL_TAU, "steering_filter_tau_s": STEER_TAU,
-        "world_caps": {"max_speed_mps": assets.speed_limit, "accelerate_mps2": assets.control.accel_limit,
-                       "brake_mps2": assets.control.brake_limit, "steering_rad": assets.control.steering_limit},
-        "route_follow_rule": "within 2 m and 60 degrees for at least 95% of frames and at final frame",
-        "stopping_rule": "exclude unresolved stop after at least 20 consecutive unobstructed frames below 0.4 m/s",
-        "metric_denominator": "unconstrained recorded task, completed or legal exit, valid background, zero fallback",
-        "source_sha256": {str(path.relative_to(PROJECT_ROOT)): sha256(path) for path in
-                          (Path(__file__), Path(__file__).with_name("lanelet_native.py"),
-                           PROJECT_ROOT / f"ads/{adapter.algorithm}/lanelet.py")},
-    }
-    if revised:
-        protocol.update(revision=revision, initial_admission_sha256=sha256(first / "admission.json"),
-                        geometry_scope="planner reference only; world Route, drivable geometry and exits from original freeze",
-                        ramp_rule="95% of centers in prescribed start, interchange or target polygons with heading within 60 degrees; target center within 2 m or sealed target exit",
-                        metric_denominator="recorded unconstrained, completed or legal exit, valid background, zero fallback; inD also free of visible closed-loop constraints")
-        freeze(output / "val_cohort.json", cohort)
-    freeze(output / "deployment.json", protocol)
-    batches = output / "windows"
-    batches.mkdir(exist_ok=True)
-    outcomes, all_choices, all_frames = [], [], []
-    for row in sorted(selected, key=lambda item: (item["recording_id"], item["slot_index"])):
-        path = batches / f"{row['recording_id']:02d}_{row['ego_id']}_{row['frame']}.json"
-        if path.exists():
-            item = json.loads(path.read_text())
-            if item["deployment_sha256"] != sha256(output / "deployment.json"):
-                raise ValueError("Window has a different deployment")
-            result, choices, frames = item["outcome"], item["decisions"], item["frames"]
-        else:
-            inputs = start_case(observations, row, assets)
-            context = PolicyRandomContext(adapter.algorithm, SEED, "development", row["instance_id"])
-            adapter.reset(inputs, context)
-            choices = advance(adapter, inputs)
-            result, frames = assess(row, inputs.world, choices, revised=revised)
-            payload = {"deployment_sha256": sha256(output / "deployment.json"), "outcome": result,
-                       "decisions": choices, "frames": frames}
-            encoded = json.dumps(payload, indent=2, allow_nan=False, default=lambda scalar: scalar.item()) + "\n"
-            with path.open("x") as archive:
-                archive.write(encoded)
-        outcomes.append(result)
-        all_choices.extend({"instance_id": row["instance_id"], "site_id": row["site_id"],
-                            "recording_id": row["recording_id"], "task": row["task"], **c} for c in choices)
-        print(dataset, len(outcomes), len(selected), row["instance_id"], row["task"], result["safe_route_success"],
-              result["physical_steps"], result["official_fallbacks"], flush=True)
-        all_frames.extend({"instance_id": row["instance_id"], **f} for f in frames)
-    summary = score(cohort, outcomes, revised=revised)
-    pd.DataFrame(outcomes).to_csv(output / "val_outcomes.csv", index=False)
-    pd.DataFrame(all_choices).to_csv(output / "val_decisions.csv", index=False)
-    pd.DataFrame(all_frames).to_csv(output / "val_frames.csv", index=False)
-    fallback = Counter(f"{item['site_id']}/{item['official_fallback']}" for item in all_choices if item["official_fallback"])
-    overall = all(r["passed"] for r in summary.values())
-    if revised:
-        stage = "review_frozen_val_evidence" if revision >= 4 else "freeze_base_and_advance" if overall else "stop_after_adaptation" if updates else "trigger_train_only_adaptation"
-    else:
-        stage = "advance_to_new_official_development_and_search" if overall else "stop_at_val_admission"
-    freeze(output / "admission.json", {
-        "dataset": dataset, "model": adapter.algorithm, "training_updates": updates, **({"legacy_numeric_gate_passed": overall} if revision >= 4 else {"passed": overall}),
-        "stage_outcome": stage,
-        "val_windows": len(outcomes), "by_task": summary, "fallback_by_site": dict(fallback),
-        "decisions_sha256": sha256(output / "val_decisions.csv"), "outcomes_sha256": sha256(output / "val_outcomes.csv"),
-        "deployment_sha256": sha256(output / "deployment.json"),
-        "frames_sha256": sha256(output / "val_frames.csv"),
-    })
-    print(dataset, summary, flush=True)
-    return summary
-
-
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("dataset", choices=RUNS)
-    parser.add_argument("--device", default="cuda")
-    parser.add_argument("--attest-only", action="store_true")
-    parser.add_argument("--revision", type=int, choices=(1, 2), default=2)
-    arguments = parser.parse_args()
-    run(arguments.dataset, arguments.device, attest_only=arguments.attest_only, revision=arguments.revision)

@@ -11,8 +11,9 @@ from tempfile import NamedTemporaryFile
 import numpy as np
 
 from ads.common.independent_power import choose_sample_size
-from ads.search.paired_statistics import binary_summary
+from ads.failure_search.paired_statistics import binary_summary
 from process_dataset.shared.recording_split import sha256
+from tools.artifact_paths import read_artifact_json as read
 
 ARMS = ("Official", "Natural-Keep-Only", "Pure-Weight Tail-Repaired")
 STRATA = ("tail", "natural")
@@ -41,15 +42,11 @@ def atomic_json(path, payload):
     try:
         try:
             os.link(candidate, path)
-        except FileExistsError:
+        except FileExistsError as error:
             if read(path) != payload:
-                raise ValueError(f"Concurrent final data differs at {path}")
+                raise ValueError(f"Concurrent final data differs at {path}") from error
     finally:
         candidate.unlink(missing_ok=True)
-
-
-def read(path):
-    return json.loads(path.read_bytes())
 
 
 def content_digest(value):
@@ -123,7 +120,10 @@ def assess_development(tables, native_ade_change_m, candidate_sizes):
             if source == "tail":
                 power_endpoints[f"{source}/{endpoint}/Natural-Keep-Only"] = (keep[endpoint], corrected[endpoint])
     power = choose_sample_size(power_endpoints, candidate_sizes)
-    delta = lambda source, compared, endpoint: statistics[source][compared][endpoint]["difference_after_minus_before"]
+
+    def delta(source, compared, endpoint):
+        return statistics[source][compared][endpoint]["difference_after_minus_before"]
+
     criteria = {
         "violation_and_collision_reduce": all(delta(s, "versus_official", e) < 0
                                               for s in STRATA for e in ("violation", "collision")),
@@ -175,6 +175,10 @@ def seal_independent(tables, exclusions, output, pairs_per_layer, *, world_freez
 
 
 def assess_independent(tables):
+    def paired_upper(table, endpoint):
+        result = table[endpoint]
+        return result["confidence_interval"][1] < 0 and result["one_sided_upper"] < 0
+
     outcome, criteria = {}, {}
     for source in STRATA:
         official, keep, corrected = exact_align(tables, source)
@@ -184,7 +188,6 @@ def assess_independent(tables):
         matched = paired_endpoints(keep, corrected)
         shift = transitions(official, corrected)
         outcome[source] = {"versus_official": compare, "versus_keep": matched, "transitions": shift}
-        paired_upper = lambda t, e: t[e]["confidence_interval"][1] < 0. and t[e]["one_sided_upper"] < 0.
         if source == "tail":
             criteria["tail_versus_official"] = all(paired_upper(compare, e) for e in ("violation", "collision"))
             criteria["tail_versus_matched_keep"] = all(paired_upper(matched, e) for e in ("violation", "collision"))

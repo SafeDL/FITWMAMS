@@ -4,7 +4,6 @@ Only reaggregate saved observations. No model inference, simulation or fitting.
 Use the existing Python/Times New Roman rendering and geometry-audit workflow.
 """
 
-import sys
 from pathlib import Path
 
 import numpy as np
@@ -13,10 +12,9 @@ from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.lines import Line2D
 from scipy.spatial.distance import jensenshannon
 
-ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT))
 from hierarchical_world_model.highD import plot_current_traffic_evidence as p
 from hierarchical_world_model.src.npc_experiments.metrics import FEATURE_EDGES
+from tools.artifact_paths import PROJECT_ROOT as ROOT
 
 CONTEXT = ROOT / "results/hierarchical_world_model/highD/evidence/interaction"
 LAYOUTS = [
@@ -138,7 +136,7 @@ def distribution_evolution():
         for ax in axes[row_index, :2]:
             ax.set_ylim(0, ymax)
         ax = axes[row_index, 2]
-        for j, (series, color, line, name) in enumerate(p.ROAD_SERIES[1:]):
+        for j, (series, color, _, _) in enumerate(p.ROAD_SERIES[1:]):
             run_rows = []
             for r in rows:
                 if r["series"] != series:
@@ -198,10 +196,10 @@ def distribution_evolution():
         if row_index == 0:
             context_label(ax, "Within-recording drift")
     for ax, letter in zip(axes.flat, "abcdef"):
-        p.heading(ax, letter, "")
+        p.heading(ax, letter)
     fig.legend(
         handles=[
-            Line2D([], [], color=c, ls=l, label=n) for _, c, l, n in p.ROAD_SERIES
+            Line2D([], [], color=c, ls=style, label=n) for _, c, style, n in p.ROAD_SERIES
         ],
         loc="upper center",
         bbox_to_anchor=(0.52, 0.995),
@@ -273,7 +271,7 @@ def spacing_response():
                 context_label(ax, p.LABEL[mode])
             if col == 0:
                 ax.set_ylabel("Action change" if row == 0 else "Contact", labelpad=5)
-            p.heading(ax, chr(97 + row * 3 + col), "")
+            p.heading(ax, chr(97 + row * 3 + col))
     cax = fig.add_axes([0.91, 0.24, 0.014, 0.48])
     fig.colorbar(mesh, cax=cax, ticks=[0, 50, 100], label="Runs (%)")
     p.save(
@@ -444,7 +442,7 @@ def response_timing():
         yticks=[0, 50, 100],
     )
     for letter, ax in zip("abcd", axes.flat):
-        p.heading(ax, letter, "")
+        p.heading(ax, letter)
     fig.legend(
         handles=p.method_handles(),
         loc="upper center",

@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -37,6 +38,7 @@ from normalizing_flow.highD.scenario import (
     project_physical_c0,
 )
 from normalizing_flow.highD.train import _fold_coordinates, _mask_log_prob
+from normalizing_flow.nflows.neural_networks import ResidualNet
 from normalizing_flow.rounD.conditions import DIM
 from normalizing_flow.rounD.conditions import Scene as RoundScene
 from normalizing_flow.rounD.conditions import legal as round_legal
@@ -61,10 +63,11 @@ from normalizing_flow.rounD.staged_flow import (
 from normalizing_flow.rounD.staged_flow import (
     tensor_inputs,
 )
-from process_dataset.rounD.road import Route
+from normalizing_flow.shared.model import build_coupling_flow
 from process_dataset.exid_ind.curved_slots import SLOTS
-from process_dataset.shared.geometry import corners
 from process_dataset.exid_ind.lanelet_graph import load_graph, recording_map
+from process_dataset.rounD.road import Route
+from process_dataset.shared.geometry import corners
 
 # --- test_scenario_flow ---
 
@@ -94,6 +97,15 @@ def _model() -> DirectScenarioFlow:
 
 def test_compact_contract_dimensions() -> None:
     assert len(build_feature_schema().feature_names) == 26
+
+
+def test_bundled_networks_do_not_shadow_an_external_nflows(monkeypatch):
+    external = object()
+    monkeypatch.setitem(sys.modules, "nflows", external)
+    original_path = sys.path.copy()
+    flow = build_coupling_flow(4, 2, Path(__file__).resolve().parents[2], widths=(8,))
+    assert any(isinstance(layer, ResidualNet) for layer in flow.modules())
+    assert sys.modules["nflows"] is external and sys.path == original_path
 
 
 def test_joint_log_prob_is_sum_of_factors() -> None:

@@ -9,7 +9,7 @@
 | [exid_ind/](exid_ind/) | `exiD` 与 `inD` 共用曲域三阶段 Flow、条件编码、相对坐标与证据核查 | [__main__.py](exid_ind/__main__.py) · [curved_flow.py](exid_ind/curved_flow.py) · [curved_flow_evidence.py](exid_ind/curved_flow_evidence.py) |
 | [rounD/](rounD/) | 环岛场景三阶段 Flow 与单阶段基线对照 | [staged_flow.py](rounD/staged_flow.py) · [compare_flows.py](rounD/compare_flows.py) |
 | [comparison/](comparison/) | `exiD`、`inD`、`rounD` 分布与固定初态多样性绘图 | [plot_distribution_evidence.py](comparison/plot_distribution_evidence.py) · [Flow 图件](../figures/normalizing_flow/) |
-| [nflows/](nflows/) | 随仓冻结的 `nflows 0.14` 样条后端（运行时由 `add_local_nflows_to_path` 加载） | [flows/](nflows/flows/) · [transforms/](nflows/transforms/) |
+| [nflows/](nflows/) | 基于 `nflows 0.14` 的本地样条后端，使用项目包内导入 | [flows/](nflows/flows/) · [transforms/](nflows/transforms/) · [神经网络](nflows/neural_networks/) |
 | [tests/](tests/) | highD 场景／训练与曲域、rounD 三阶段 Flow 单元测试 | [test_normalizing_flow.py](tests/test_normalizing_flow.py) |
 
 | 任务 | 命令或入口（项目根目录 `tread` 环境） |

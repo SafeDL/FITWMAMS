@@ -234,3 +234,9 @@ class RoundaboutRoadGraph:
                 return None
             route.extend(int(i) for i in self.paths[a][b][1:])
         return tuple(route)
+
+
+@lru_cache(maxsize=1)
+def road_graph() -> RoundaboutRoadGraph:
+    """Share the default Neuweiler map within each worker process."""
+    return RoundaboutRoadGraph()

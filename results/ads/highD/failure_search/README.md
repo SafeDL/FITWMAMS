@@ -1,6 +1,6 @@
 # 正式等费用失效搜索与 CaRL 跨架构扩展
 
-本目录保存 Diffusion Planner 与 CaRL 在统一搜索协议、共同完整费用下的三对技术重复正式搜索对比数据（论文主实验表数据源）、逐对统计结果及子集 3（等预算自适应搜索集，`equal_cost_adaptive`）所提组材料，完整方法设计见[ADS 方法与实现](../../../../ads/README.md)，汇总科研图见 [equal_cost_failure_search.png](../../../../figures/ads/highD/equal_cost_failure_search.png)。针对 CaRL 低基准失效率进一步引入“终端未失效新根探索＋同根衰减”的多样性增强机制对比见 [CaRL 三子集对称验证](../carl/repair/README.md#搜索多样性增强机制与三子集材料采集)。下游修复证据分别见 [Diffusion Planner 三子集独立修复](../diffusion_planner/repair/README.md)与 [CaRL 三子集对称修复](../carl/repair/README.md)。
+本目录记录早期等费用搜索的三对技术重复及统计口径。下游结果见 [Diffusion Planner 三子集](../diffusion_planner/repair/README.md)与 [CaRL 三子集](../carl/repair/README.md)。当前[统一物理步对比](../../dataset_comparison/closed_loop/discovery_alignment_run0_summary.csv)另列。
 
 [冻结搜索协议](search_protocol.json) · [官方权重与保持清单引用](repair_protocol.json) · [历史隔离封存清单](cohorts/sealed.json)
 
@@ -50,6 +50,6 @@ CaRL 三个重复的合格失效产量均增加，组合覆盖与第三重复部
 
 ## 目录结构
 
-- [原搜索协议](search_protocol.json)记录已完成实验的设置与身份。使用当前代码运行新一轮搜索的入口为 `python -m ads.search.repair_comparison_search`，输出写入 `runs/`。
+- [原搜索协议](search_protocol.json)记录已完成实验的设置与身份。使用当前代码运行新一轮搜索的入口为 `python -m ads.failure_search.repair_comparison_search`，输出写入 `runs/`。
 - [Diffusion Planner 搜索](../diffusion_planner/search/)与 [CaRL 搜索](../carl/search/)含三对等费用流水、逐对产量、行为覆盖与碰撞前轨迹几何覆盖。
 - [Diffusion Planner 修复材料](../diffusion_planner/repair/materials/)与 [CaRL 修复材料](../carl/repair/materials/)保存子集 3（等预算自适应搜索集，`equal_cost_adaptive`）的训练／验证输入。

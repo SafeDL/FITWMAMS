@@ -9,8 +9,8 @@ from pathlib import Path
 from typing import Any
 
 import numpy as np
-from matplotlib.ticker import FuncFormatter
 import torch
+from matplotlib.ticker import FuncFormatter
 
 from hierarchical_world_model.src.core.utils import (
     ensure_dir,
@@ -50,9 +50,9 @@ def plot_training_curves(history: list[dict[str, float]]):
     """Plot the four frozen highD training losses."""
     plt = manuscript_pyplot()
     epochs = [row["epoch"] for row in history]
-    figure, grid = plt.subplots(2, 2, figsize=(IEEE_DOUBLE_WIDTH, 3.95))
+    figure, grid = plt.subplots(2, 2, figsize=(IEEE_DOUBLE_WIDTH, 4.55))
     axes = list(grid.ravel())
-    figure.subplots_adjust(left=0.09, right=0.985, bottom=0.11, top=0.88, wspace=0.26, hspace=0.44)
+    figure.subplots_adjust(left=0.115, right=0.985, bottom=0.115, top=0.87, wspace=0.33, hspace=0.54)
     panels = (
         ("loss", "Total loss"),
         ("denoising_mse", "Denoising objective"),

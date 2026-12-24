@@ -92,7 +92,7 @@ def behavior():
             ylim=(0, None),
         )
     for letter, ax in zip("abcd", axes.flat):
-        p.heading(ax, letter, "")
+        p.heading(ax, letter)
     fig.legend(
         handles=[
             Line2D(

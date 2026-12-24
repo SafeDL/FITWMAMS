@@ -1,9 +1,9 @@
 """Seal mutually isolated domain correction, retention and development materials."""
 
 import argparse
+import json
 from collections import Counter, defaultdict, deque
 from itertools import chain
-import json
 from pathlib import Path
 
 import numpy as np

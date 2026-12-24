@@ -1,7 +1,7 @@
 from torch.nn import functional as F
 
-from nflows.distributions.base import Distribution
-from nflows.nn.nde import MixtureOfGaussiansMADE
+from ..neural_networks import MixtureOfGaussiansMADE
+from .base import Distribution
 
 
 class MADEMoG(Distribution):

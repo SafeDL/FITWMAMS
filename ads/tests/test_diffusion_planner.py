@@ -13,7 +13,7 @@ import pytest
 import torch
 
 from ads.common import batch_evaluation, expert
-from ads.diffusion_planner.demonstrations import DemonstrationCache
+from ads.common.constraints import constrain_step, project_displacement
 from ads.common.environment import PolicyEnvironment
 from ads.common.instances import UsageLedger, file_hash
 from ads.common.nuplan.assets import official_path
@@ -21,10 +21,11 @@ from ads.common.nuplan.losses import OBJECTIVES, targets
 from ads.common.nuplan.teacher import demonstration
 from ads.common.randomness import PolicyRandomContext
 from ads.common.reporting import write_json
+from ads.common.sampling import BalancedSampler
 from ads.common.setup import load_policy
 from ads.common.world import FrozenWorldFactory
 from ads.diffusion_planner import expert_materials, prepare_data
-from ads.common.constraints import constrain_step, project_displacement
+from ads.diffusion_planner.demonstrations import DemonstrationCache
 from ads.diffusion_planner.features import speed_condition
 from ads.diffusion_planner.policy import DiffusionPlannerPolicy
 from ads.diffusion_planner.reached_states import (
@@ -58,7 +59,6 @@ from ads.diffusion_planner.repair_paper_evidence import (
     outcome,
     paired_summary,
 )
-from ads.common.sampling import BalancedSampler
 
 # --- test_diffusion_planner_materials ---
 

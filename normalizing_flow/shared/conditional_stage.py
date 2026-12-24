@@ -10,11 +10,11 @@ from .model import build_coupling_flow
 class ConditionalStage(nn.Module):
     """Model one continuous factor, with independent noise on empty slots."""
 
-    def __init__(self, slots, features, context_features, root):
+    def __init__(self, slots, features, context_features, root, **flow_options):
         super().__init__()
         self.slots = slots
         self.features = features
-        self.flow = build_coupling_flow(slots * features, context_features, root)
+        self.flow = build_coupling_flow(slots * features, context_features, root, **flow_options)
         self.register_buffer("mean", torch.zeros(features))
         self.register_buffer("scale", torch.ones(features))
 

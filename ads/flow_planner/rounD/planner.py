@@ -8,11 +8,17 @@ import torch
 from shapely.geometry import LineString
 
 from ads.common.control import lookahead_index, nuplan_center_path
+from ads.common.nuplan.features import (
+    HISTORY_STEPS,
+    SAMPLE_INTERVAL,
+    rear_offset,
+    sample_history,
+    vector_features,
+)
 from ads.common.observations import to_local
 from ads.common.randomness import PolicyRandomContext
-from ads.common.nuplan.features import HISTORY_STEPS, SAMPLE_INTERVAL, rear_offset, sample_history, vector_features
 from hierarchical_world_model.rounD.world import DT, World, leader_for, merge_gap, tangent
-from process_dataset.rounD.config import K, SEED
+from process_dataset.rounD.config import SEED, K
 from process_dataset.shared.geometry import wrap
 
 EMPTY_GEOMETRY = SimpleNamespace(centerlines=[], lane_widths=[])
@@ -179,8 +185,6 @@ def rollout_policy(entries, assets, policy, *, limits=None, capture_observations
                                    row.get("policy_mode", "search"), row.get("policy_random_id", row["instance_id"]))
                 for row, _, _ in entries]
     trackers = [None] * len(entries)
-    for world in worlds:
-        world.conflict_protection_frames = 0
     limits = limits if limits is not None else [149] * len(entries)
     saved = [[] for _ in worlds]
     active = list(range(len(entries)))

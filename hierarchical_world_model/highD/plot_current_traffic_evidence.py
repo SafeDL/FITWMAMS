@@ -8,9 +8,7 @@ All plotted tables, source hashes, captions and QA stay beside the experiment.
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
-import sys
 from pathlib import Path
 
 import matplotlib
@@ -26,11 +24,11 @@ from matplotlib.patches import FancyArrowPatch, Patch, Rectangle
 from matplotlib.ticker import FixedLocator, FuncFormatter, MaxNLocator, NullLocator
 from PIL import Image
 
-ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT))
-
+from process_dataset.shared.recording_split import sha256
+from tools.artifact_paths import PROJECT_ROOT as ROOT
 from tools.figure_paths import save_research_figure
 from tools.figure_qa import audit_labeled_panels, audit_manuscript_render
+from tools.plot_style import PAPER_BG_NEUTRAL, PAPER_GRID, PAPER_ORANGE_DARK
 
 DATA = ROOT / "results/hierarchical_world_model/highD/evidence/regression"
 CORRECTED = DATA / "maneuver_completion"
@@ -57,17 +55,9 @@ MARKER = {"tracker": "s", "history_full": "o", "history_autonomous": "^"}
 INPUTS, FIGURES, CAPTIONS, FONTS = {}, {}, {}, {}
 
 
-def sha(path):
-    h = hashlib.sha256()
-    with Path(path).open("rb") as f:
-        for b in iter(lambda: f.read(1024 * 1024), b""):
-            h.update(b)
-    return h.hexdigest()
-
-
 def record(path):
     path = Path(path)
-    INPUTS[str(path.relative_to(ROOT))] = sha(path)
+    INPUTS[str(path.relative_to(ROOT))] = sha256(path)
     return path
 
 
@@ -113,7 +103,7 @@ def style():
         path = Path(font_manager.findfont(prop, fallback_to_default=False))
         if font_manager.FontProperties(fname=path).get_name() != "Times New Roman":
             raise RuntimeError("Genuine Times New Roman is required")
-        FONTS[name] = {"family": "Times New Roman", "sha256": sha(path)}
+        FONTS[name] = {"family": "Times New Roman", "sha256": sha256(path)}
     plt.rcParams.update(
         {
             "font.family": "Times New Roman",
@@ -191,7 +181,7 @@ def canvas(
     return fig, axes
 
 
-def heading(ax, letter, title):
+def heading(ax, letter):
     # Point offsets keep panel-label anchors aligned across unequal row heights.
     t = ax.annotate(
         letter,
@@ -216,11 +206,6 @@ def method_handles():
         )
         for m in MODE
     ]
-
-
-def footer(fig, text):
-    # Protocol and interpretation belong to the external caption.
-    return None
 
 
 def ci_mean(frame, value, *, event="event_id", cluster="recording"):
@@ -254,7 +239,7 @@ def save(fig, axes, stem, category, caption, *, exemptions=()):
         pixels = im.size
     FIGURES[stem] = {
         "path": str(path.relative_to(ROOT)),
-        "sha256": sha(path),
+        "sha256": sha256(path),
         "width_inches": WIDTH,
         "height_inches": float(fig.get_figheight()),
         "pixels": pixels,
@@ -275,7 +260,7 @@ def long_traffic():
     win = load_csv(folder / "window_jsd_plot_data.csv")
     old, new = summary["recording_equal_means"]
     fig, a = canvas(2, 2, 4.3, top=0.86, bottom=0.13, hspace=0.60, wspace=0.53)
-    heading(a[0, 0], "a", "Completed lane changes")
+    heading(a[0, 0], "a")
     rate_values = np.array(
         [
             [
@@ -328,7 +313,7 @@ def long_traffic():
         bbox_to_anchor=(1.03, 1.0),
         fontsize=7,
     )
-    heading(a[0, 1], "b", "Paired policy effect")
+    heading(a[0, 1], "b")
     effects = []
     for y, (key, label) in enumerate(
         [
@@ -363,11 +348,11 @@ def long_traffic():
         .reset_index()
     )
     band_rows = []
-    for ax, metric, letter, title in [
-        (a[1, 0], "jsd_speed", "c", "Speed distribution drift"),
-        (a[1, 1], "jsd_headway", "d", "Headway distribution drift"),
+    for ax, metric, letter in [
+        (a[1, 0], "jsd_speed", "c"),
+        (a[1, 1], "jsd_headway", "d"),
     ]:
-        heading(ax, letter, title)
+        heading(ax, letter)
         upper_limit = 0
         for version, color, ls in [
             ("frozen", OLD, "--"),
@@ -396,8 +381,8 @@ def long_traffic():
                 else "History initialized",
             )
             band_rows.extend(
-                dict(metric=metric, version=version, time_s=t, mean=m, low=l, high=h)
-                for t, m, l, h in zip(time, center, *interval)
+                dict(metric=metric, version=version, time_s=t, mean=m, low=low, high=high)
+                for t, m, low, high in zip(time, center, *interval)
             )
         ax.set(
             xlabel="Time (s)",
@@ -414,10 +399,6 @@ def long_traffic():
         loc="upper center",
         bbox_to_anchor=(0.57, 0.982),
         ncol=2,
-    )
-    footer(
-        fig,
-        "Test · 9 recordings · 288 runs/policy · 120 s/run · Recording-equal means and recording-cluster 95% CI",
     )
     table("road_paired_rate_effects.csv", pd.DataFrame(effects))
     table("road_jsd_time_curves.csv", pd.DataFrame(band_rows))
@@ -461,10 +442,10 @@ def factual():
         ("new_long_log", "log", "Long\nlog"),
     ]
     fig, a = canvas(2, 2, 4.7, top=0.88, bottom=0.12, hspace=0.85, wspace=0.47)
-    heading(a[0, 0], "a", "Factual execution error")
-    heading(a[0, 1], "b", "Source-evaluable maneuver completion")
+    heading(a[0, 0], "a")
+    heading(a[0, 1], "b")
     src = []
-    for k, (scope, ref, name) in enumerate(groups):
+    for k, (scope, ref, _) in enumerate(groups):
         for j, m in enumerate(MODE):
             item = next(
                 r
@@ -561,8 +542,8 @@ def factual():
     truth = source["agent_states"][24:, actor]
     times = np.arange(150) * DT
     y0 = truth[0, 1]
-    heading(a[1, 0], "c", "Same-window maneuver: lateral position")
-    heading(a[1, 1], "d", "Same-window maneuver: lateral velocity")
+    heading(a[1, 0], "c")
+    heading(a[1, 1], "d")
     curves = []
     for ax, component, ylabel in [
         (a[1, 0], 1, "Lateral displacement (m)"),
@@ -651,10 +632,6 @@ def factual():
         handlelength=2.0,
         columnspacing=1,
     )
-    footer(
-        fig,
-        "Test · Event-equal means and recording-cluster 95% CI · Tracking: 1 run/event; other modes: 3 technical repeats",
-    )
     table("factual_estimates.csv", pd.DataFrame(src))
     table("factual_same_window_case.csv", pd.DataFrame(curves))
     save(
@@ -698,14 +675,13 @@ def long_distributions():
                     )
     fig, a = canvas(1, 2, 2.55, top=0.81, bottom=0.23, wspace=0.36)
     rows = []
-    for ax, feature, letter, title, units in zip(
+    for ax, feature, letter, units in zip(
         a.flat,
         frames,
         "ab",
-        ["Long-horizon speed distribution", "Long-horizon headway distribution"],
         ["m/s", "s"],
     ):
-        heading(ax, letter, title)
+        heading(ax, letter)
         edges = FEATURE_EDGES[feature][1:-1]
         for series, color, ls, name in [
             ("real", REAL, ":", "Observed highD"),
@@ -743,15 +719,15 @@ def long_distributions():
                 dict(
                     feature=feature,
                     series=series,
-                    bin_left=l,
-                    bin_right=r,
+                    bin_left=left,
+                    bin_right=right,
                     mean_density=d,
                     low_density=lo,
                     high_density=hi,
                     underflow_probability=mean[0],
                     overflow_probability=mean[-1],
                 )
-                for l, r, d, lo, hi in zip(
+                for left, right, d, lo, hi in zip(
                     edges[:-1],
                     edges[1:],
                     density,
@@ -770,10 +746,6 @@ def long_distributions():
         loc="upper center",
         bbox_to_anchor=(0.54, 0.986),
         ncol=3,
-    )
-    footer(
-        fig,
-        "Test · 9 recordings · 288 runs/policy · 120 s/run · Mean finite-bin densities and recording-cluster 95% CI",
     )
     table("long_horizon_physical_density_curves.csv", pd.DataFrame(rows))
     save(
@@ -886,7 +858,7 @@ def response_cases():
         full = load_npz(trace_for_response(row, "history_full"))
         times = np.arange(150) * DT
         for rr in range(2):
-            heading(a[rr, col], chr(97 + rr * 3 + col), "")
+            heading(a[rr, col], chr(97 + rr * 3 + col))
         tag = a[0, col].annotate(
             title,
             (0.5, 1),
@@ -981,7 +953,7 @@ def response_cases():
         # A metric road snapshot identifies the physical relation; arrows show
         # the prescribed intervention, never fabricated future observations.
         ax = aa[0, col]
-        heading(ax, "abc"[col], "")
+        heading(ax, "abc"[col])
         state = np.concatenate(
             [full["intervention_initial_states"][None], full["intervention_states"]]
         )[25]
@@ -1150,17 +1122,8 @@ def intervention_aggregate():
     ]
     fig, a = canvas(2, 2, 4.85, top=0.86, bottom=0.16, wspace=0.65, hspace=0.72)
     fig.subplots_adjust(left=0.12)
-    for ax, letter, title in zip(
-        a.flat,
-        "abcd",
-        [
-            "Pre-contact response",
-            "Whole-scene collision",
-            "Latency among responders",
-            "Actual action in positive-Δa groups",
-        ],
-    ):
-        heading(ax, letter, title)
+    for ax, letter in zip(a.flat, "abcd"):
+        heading(ax, letter)
     estimates = []
     median_delay = np.full((len(groups), len(MODE)), np.nan)
     for k, g in enumerate(groups):
@@ -1196,12 +1159,16 @@ def intervention_aggregate():
     a[0, 0].set_xlabel("Response rate (%)")
     a[0, 1].set_xlabel("Collision rate (%)")
     delay_ax = a[1, 0]
-    delay_colors = LinearSegmentedColormap.from_list("delay", ["#fff7ef", "#edab76"])
-    delay_colors.set_bad("#f1f1f1")
-    delay_ax.imshow(median_delay, aspect="auto", cmap=delay_colors, vmin=0, vmax=5)
-    for (k, j), delay in np.ndenumerate(median_delay):
-        delay_ax.text(j, k, f"{delay:.2f}" if np.isfinite(delay) else "—",
-                      ha="center", va="center", fontsize=8, gid="necessary-delay")
+    delay_colors = LinearSegmentedColormap.from_list(
+        "delay", [PAPER_BG_NEUTRAL, PAPER_ORANGE_DARK]
+    )
+    delay_colors.set_bad(PAPER_GRID)
+    delay_image = delay_ax.imshow(
+        median_delay, aspect="auto", cmap=delay_colors, vmin=0, vmax=5
+    )
+    box = delay_ax.get_position()
+    cax = fig.add_axes([box.x1 + 0.01, box.y0, 0.012, box.height])
+    fig.colorbar(delay_image, cax=cax, ticks=[0, 2.5, 5])
     delay_ax.set(
         xticks=range(3), xticklabels=["Tracking", "Full", "Autonomous"],
         yticks=range(5), yticklabels=labels, xlabel="Median delay from stimulus (s)",
@@ -1253,18 +1220,6 @@ def intervention_aggregate():
         ylim=(0, 32),
         yticks=[0, 9, 18, 27],
     )
-    a[1, 1].legend(
-        handles=[
-            Patch(facecolor=c, label=action_labels[k]) for k, c in action_colors.items()
-        ],
-        loc="upper left",
-        ncol=1,
-        fontsize=6.6,
-        bbox_to_anchor=(1.02, 1.02),
-        borderaxespad=0,
-    )
-    # Reserve room for the small direct action legend rather than shrinking type.
-    a[1, 1].legend_.remove()
     fig.legend(
         handles=[
             Patch(facecolor=c, label=action_labels[k]) for k, c in action_colors.items()
@@ -1280,10 +1235,6 @@ def intervention_aggregate():
         bbox_to_anchor=(0.54, 0.984),
         ncol=3,
     )
-    footer(
-        fig,
-        "Test · 9 events/9 recordings per group (weak cut-in: 7/7) · Event-equal rates and recording-cluster 95% CI",
-    )
     table("intervention_rates_with_cluster_ci.csv", pd.DataFrame(estimates))
     table("positive_delta_actual_action_counts.csv", pd.DataFrame(counts))
     table("all_fixed_pressure_event_runs.csv", f)
@@ -1292,7 +1243,7 @@ def intervention_aggregate():
         a,
         "intervention_response_and_safety",
         "interactive_response",
-        "Complete fixed-pressure Test regression, including unfavorable outcomes. (a) Expected-direction action response and (b) collision anywhere in the scene, averaged equally over physical events. The rate source table reports 95% recording-cluster bootstrap intervals (2,000 resamples). Each group has nine events from nine recordings, except seven/seven weak cut-ins. Tracking runs once per event; full and autonomous run with three technical repeats. (c) Median delay over responding runs, with detection censored at the first contact of either paired member. A dash marks a group without responding runs. Individual delays and event IDs remain in the run table. (d) Actual acceleration signs for acceleration/release groups: positive acceleration, reduced braking, mixed sign, or no threshold response. A positive acceleration difference is not automatically positive acceleration. All contact outcomes remain in rate denominators. The full and original full-model response/collision counts are equal; initializing ongoing maneuvers did not solve these pressure cases. Artificial interventions have no human counterfactual labels.",
+        "Complete fixed-pressure Test regression, including unfavorable outcomes. (a) Expected-direction action response and (b) collision anywhere in the scene, averaged equally over physical events. The rate source table reports 95% recording-cluster bootstrap intervals (2,000 resamples). Each group has nine events from nine recordings, except seven/seven weak cut-ins. Tracking runs once per event; full and autonomous run with three technical repeats. (c) Median delay over responding runs, with detection censored at the first contact of either paired member. Gray marks groups without responding runs. Individual delays and event IDs remain in the run table. (d) Actual acceleration signs for acceleration/release groups: positive acceleration, reduced braking, mixed sign, or no threshold response. A positive acceleration difference is not automatically positive acceleration. All contact outcomes remain in rate denominators. The full and original full-model response/collision counts are equal; initializing ongoing maneuvers did not solve these pressure cases. Artificial interventions have no human counterfactual labels.",
     )
 
 
@@ -1307,19 +1258,14 @@ def opportunity_cases():
     fig, a = canvas(2, 3, 4.25, top=0.83, bottom=0.13, hspace=0.62, wspace=0.43)
     rows_out = []
     acceleration_bounds = []
-    titles = [
-        "Acceleration opportunity",
-        "Release: reduced braking",
-        "Release: no response",
-    ]
     for col, case in enumerate(selected):
         row = f[
             f.event_id.eq(case) & f["mode"].eq("history_full") & f.seed.eq(SEED)
         ].iloc[0]
         source = load_npz(source_for_response(row))
         dims, actor = source["vehicle_dimensions"], int(row.target_actor)
-        heading(a[0, col], "abc"[col], titles[col])
-        heading(a[1, col], "def"[col], "Target acceleration")
+        heading(a[0, col], "abc"[col])
+        heading(a[1, col], "def"[col])
         tag = a[0, col].annotate(
             ["Acceleration", "Corridor release 1", "Corridor release 2"][col],
             (0.5, 1),
@@ -1431,10 +1377,6 @@ def opportunity_cases():
         ha="center",
         fontsize=7,
     )
-    footer(
-        fig,
-        "Qualified Test · Acceleration: 2 events/2 recordings; release: 2/1 · 3 repeats/event; no CI (<3 recordings)\nFull response: acceleration 6/6; release 3/6, all reduced braking. No collisions. Seed 20261015.",
-    )
     table("qualified_opportunity_case_curves.csv", pd.DataFrame(rows_out))
     table("all_qualified_opportunity_event_runs.csv", f)
     save(
@@ -1455,7 +1397,7 @@ def topology_coverage():
     legacy = load_csv(DATA / "factual_future_only_event_runs.csv")
     legacy = legacy[legacy.scope.eq("legacy_window") & legacy["mode"].eq("tracker")]
     fig, a = canvas(2, 2, 4.65, top=0.94, bottom=0.14, wspace=0.57, hspace=0.77)
-    heading(a[0, 0], "a", "Observed complete-maneuver windows")
+    heading(a[0, 0], "a")
     rows = []
     for j, (kind, color, label) in enumerate(
         [("short", ORANGE, "5.96 s centered"), ("long_log", BLUE, "Longer log window")]
@@ -1486,7 +1428,7 @@ def topology_coverage():
     )
     a[0, 0].grid(False)
     a[0, 0].legend(loc="upper right", fontsize=7)
-    heading(a[0, 1], "b", "Test source target-lane topology")
+    heading(a[0, 1], "b")
     kinds = ["none", "front", "rear", "front+rear", "unknown_visibility"]
     topology_rows = []
     for j, (kind, color) in enumerate([("short", ORANGE), ("long_log", BLUE)]):
@@ -1512,7 +1454,7 @@ def topology_coverage():
         ylim=(0, 180),
     )
     a[0, 1].tick_params(axis="x", labelsize=7)
-    heading(a[1, 0], "c", "Test represented-context coverage")
+    heading(a[1, 0], "c")
     context_rows = []
     for j, item in enumerate(
         sorted(contexts["groups"], key=lambda r: r["source_qualified_events"])
@@ -1535,7 +1477,7 @@ def topology_coverage():
     )
     a[1, 0].legend(loc="upper right", fontsize=7)
     a[1, 0].grid(False)
-    heading(a[1, 1], "d", "Legacy source-observation categories")
+    heading(a[1, 1], "d")
     counts = legacy.source_status.value_counts()
     categories = ["end_censored", "initial_continuation", "complete", "incomplete"]
     if not set(categories).issubset(set(counts.index)):
@@ -1554,10 +1496,6 @@ def topology_coverage():
     )
     for i, val in enumerate(vals):
         a[1, 1].text(val + 3, i, str(val), va="center", fontsize=8)
-    footer(
-        fig,
-        "Physical event counts · Source-only eligibility · Strict full-window Test context: 0/27 short events; 0/215 long events",
-    )
     table("source_window_counts_by_split.csv", pd.DataFrame(rows))
     table("test_source_topology_counts.csv", pd.DataFrame(topology_rows))
     table("test_represented_context_counts.csv", pd.DataFrame(context_rows))
@@ -1578,7 +1516,7 @@ def continuity_and_replay():
     f = load_csv(DATA / "checks/all_test_handover_continuity.csv")
     ver = load_json(DATA / "checks/verification.json")
     fig, a = canvas(1, 3, 2.65, top=0.89, bottom=0.25, wspace=0.53)
-    heading(a[0, 0], "a", "Handover integration residual")
+    heading(a[0, 0], "a")
     a[0, 0].scatter(
         f.position_integration_residual_m * 1e6,
         f.velocity_integration_residual_mps * 1e6,
@@ -1594,7 +1532,7 @@ def continuity_and_replay():
         xlim=(-0.4, 8.5),
         ylim=(-0.1, 2.8),
     )
-    heading(a[0, 1], "b", "Actual action steps at handover")
+    heading(a[0, 1], "b")
     a[0, 1].scatter(
         f.acceleration_step_mps2,
         f.yaw_rate_step_rps * 1000,
@@ -1610,7 +1548,7 @@ def continuity_and_replay():
         xlim=(-0.025, 0.53),
         ylim=(-0.15, 3.1),
     )
-    heading(a[0, 2], "c", "Fixed-condition consistency")
+    heading(a[0, 2], "c")
     labels = ["Replay", "Reference", "Control"]
     values = [
         ver["replay_scene_rollouts"],
@@ -1658,10 +1596,6 @@ def continuity_and_replay():
             fontsize=7.5,
             weight="bold",
         )
-    footer(
-        fig,
-        "120 handover records · Fixed references and exogenous arrays · Replay uses the saved software, hardware and batch layout",
-    )
     table("handover_continuity_records.csv", f)
     write_json(
         SOURCE / "fixed_condition_consistency.json",
@@ -1706,7 +1640,7 @@ def driver_population():
     units = ["m/s", "m", "s", "m/s²", "m/s²"]
     rows = []
     for j, ax in enumerate(list(a.flat)[:5]):
-        heading(ax, "abcde"[j], titles[j])
+        heading(ax, "abcde"[j])
         counts, edges = np.histogram(samples[:, j], bins=35)
         density = counts / counts.sum() / np.diff(edges)
         ax.stairs(density, edges, color=ORANGE, lw=1.45, ls="--", fill=False)
@@ -1717,10 +1651,10 @@ def driver_population():
             ylim=(0, density.max() * 1.12),
         )
         rows.extend(
-            dict(parameter=titles[j], left=l, right=r, density=d, count=int(n))
-            for l, r, d, n in zip(edges[:-1], edges[1:], density, counts)
+            dict(parameter=titles[j], left=left, right=right, density=d, count=int(n))
+            for left, right, d, n in zip(edges[:-1], edges[1:], density, counts)
         )
-    heading(a[1, 2], "f", "Joint log-parameter correlation")
+    heading(a[1, 2], "f")
     cov = pop["log_cov"]
     scale = np.sqrt(np.diag(cov))
     corr = cov / scale[:, None] / scale[None]
@@ -1744,10 +1678,6 @@ def driver_population():
         handles=[Line2D([], [], color=ORANGE, ls="--", label="NPC driver population")],
         loc="upper center",
         bbox_to_anchor=(0.52, 1.005),
-    )
-    footer(
-        fig,
-        "Current frozen IDM population · 10,000 joint Monte Carlo draws (seed 20261012) · Model-distribution diagnostics",
     )
     table("frozen_driver_parameter_densities.csv", pd.DataFrame(rows))
     table(
@@ -1790,7 +1720,7 @@ def npc_calibration():
         ROOT / "results/hierarchical_world_model/highD/bridge/npc_calibration.json"
     )
     fig, a = canvas(1, 3, 2.65, top=0.81, bottom=0.25, wspace=0.48)
-    heading(a[0, 0], "a", "Val regularization selection")
+    heading(a[0, 0], "a")
     c = pd.DataFrame(report["candidates"])
     a[0, 0].plot(c.ridge, c.Val_NLL, "o-", color=BLUE, ms=4)
     selected = c[c.ridge.eq(report["selected_ridge"])].iloc[0]
@@ -1804,8 +1734,8 @@ def npc_calibration():
     a[0, 0].xaxis.set_major_locator(FixedLocator([0.001, 0.01, 0.1, 1]))
     a[0, 0].xaxis.set_major_formatter(FuncFormatter(lambda x, pos: f"{x:g}"))
     a[0, 0].xaxis.set_minor_locator(NullLocator())
-    heading(a[0, 1], "b", "Conditional mean RMSE")
-    heading(a[0, 2], "c", "Conditional mean bias")
+    heading(a[0, 1], "b")
+    heading(a[0, 2], "c")
     groups = ["all", "entry", "lane_change", "short_gap"]
     rows = []
     for j, (split, color, marker) in enumerate(
@@ -1844,10 +1774,6 @@ def npc_calibration():
         loc="upper center",
         bbox_to_anchor=(0.53, 0.992),
         ncol=2,
-    )
-    footer(
-        fig,
-        "Train: 4,837,720 states · Val: 919,154 · Gap ≤2 m: 68/1 states · Aggregate calibration records; no CI",
     )
     table("current_npc_longitudinal_calibration.csv", pd.DataFrame(rows))
     table("npc_val_ridge_candidates.csv", c)
@@ -1937,11 +1863,11 @@ def traffic_marginals():
             ("joint", "Joint gap–speed density"),
         ],
     ):
-        heading(ax, letter, "")
+        heading(ax, letter)
         if feature == "joint":
             # TTC overflow contains nonclosing traffic; show this probability
             # explicitly instead of hiding it outside a finite axis.
-            for j, (series, color, ls, name) in enumerate(ROAD_SERIES):
+            for j, (series, color, _, _) in enumerate(ROAD_SERIES):
                 _, vals = recording_probabilities(rows, series, "ttc")
                 mean, ci = cluster_band(vals[:, -1])
                 ax.bar(j, mean * 100, color=color, width=0.55)
@@ -1962,7 +1888,7 @@ def traffic_marginals():
             )
             continue
         edges = FEATURE_EDGES[feature][1:-1]
-        for series, color, ls, name in ROAD_SERIES:
+        for series, color, ls, _ in ROAD_SERIES:
             _, vals = recording_probabilities(rows, series, feature)
             mean, ci = cluster_band(vals)
             dens = mean[1:-1] / np.diff(edges)
@@ -1983,13 +1909,13 @@ def traffic_marginals():
                 dict(
                     feature=feature,
                     series=series,
-                    left=l,
-                    right=r,
+                    left=left,
+                    right=right,
                     density=d,
                     underflow=mean[0],
                     overflow=mean[-1],
                 )
-                for l, r, d in zip(edges[:-1], edges[1:], dens)
+                for left, right, d in zip(edges[:-1], edges[1:], dens)
             )
         ax.set(
             xlabel=label, ylabel="Density", xlim=(edges[0], edges[-1]), ylim=(0, None)
@@ -2039,7 +1965,7 @@ def interaction_density():
         [real, model, delta],
         ["Observed highD", "History initialized", "Model − observed"],
     ):
-        heading(ax, letter, "")
+        heading(ax, letter)
         if letter != "c":
             image = ax.pcolormesh(
                 x,
@@ -2117,9 +2043,9 @@ def distribution_stability():
     for ax, letter, feature in zip(
         a.flat, "abcd", ["speed", "gap", "acceleration", "headway"]
     ):
-        heading(ax, letter, "")
+        heading(ax, letter)
         upper = 0
-        for series, color, ls, name in ROAD_SERIES[1:]:
+        for series, color, ls, _ in ROAD_SERIES[1:]:
             records = []
             missing = 0
             for r in rows:
@@ -2146,8 +2072,8 @@ def distribution_stability():
             ax.fill_between(np.arange(12) * 10 + 5, *ci, color=color, alpha=0.10, lw=0)
             ax.plot(np.arange(12) * 10 + 5, mean, color=color, ls=ls, lw=1.45)
             output.extend(
-                dict(feature=feature, series=series, time_s=t, mean=m, low=l, high=h)
-                for t, m, l, h in zip(np.arange(12) * 10 + 5, mean, *ci)
+                dict(feature=feature, series=series, time_s=t, mean=m, low=low, high=high)
+                for t, m, low, high in zip(np.arange(12) * 10 + 5, mean, *ci)
             )
             for r in output:
                 if r["feature"] == feature and r["series"] == series:
@@ -2161,7 +2087,7 @@ def distribution_stability():
         )
     fig.legend(
         handles=[
-            Line2D([], [], color=c, ls=l, label=n) for _, c, l, n in ROAD_SERIES[1:]
+            Line2D([], [], color=c, ls=style, label=n) for _, c, style, n in ROAD_SERIES[1:]
         ],
         loc="upper center",
         bbox_to_anchor=(0.53, 0.995),
@@ -2220,20 +2146,19 @@ def lane_execution_distributions():
             ("peak_lateral_acceleration", "Peak lateral acceleration (m/s²)"),
         ],
     ):
-        heading(ax, letter, "")
+        heading(ax, letter)
         upper = float(selected[feature].max())
         edges = np.linspace(0, np.ceil(upper * 10) / 10, 21)
-        for series, color, ls, name in ROAD_SERIES:
+        for series, color, ls, _ in ROAD_SERIES:
             # The shape is conditional on fully observable completion. Each
             # eligible recording has equal mass, not 16 human-event copies.
             recs = []
-            for rec, part in selected[selected.series.eq(series)].groupby("recording"):
+            for _, part in selected[selected.series.eq(series)].groupby("recording"):
                 h, _ = np.histogram(part[feature], edges)
                 recs.append(h / max(h.sum(), 1))
             if not recs:
                 continue
-            mean, ci = cluster_band(np.stack(recs))
-            density = mean / np.diff(edges)
+            density = np.mean(recs, axis=0) / np.diff(edges)
             if series == "real":
                 ax.stairs(density, edges, fill=True, color=color, alpha=0.30, lw=0)
             else:
@@ -2242,13 +2167,13 @@ def lane_execution_distributions():
                 dict(
                     feature=feature,
                     series=series,
-                    left=l,
-                    right=r,
+                    left=left,
+                    right=right,
                     density=d,
                     eligible_recordings=len(recs),
                     events=int((selected.series == series).sum()),
                 )
-                for l, r, d in zip(edges[:-1], edges[1:], density)
+                for left, right, d in zip(edges[:-1], edges[1:], density)
             )
         ax.set(
             xlabel=label, ylabel="Density", ylim=(0, None), xlim=(edges[0], edges[-1])
@@ -2288,7 +2213,7 @@ def conditional_behavior_snapshot():
         ["free_driving", "steady_following", "approaching"],
         ["Free driving", "Steady following", "Approaching"],
     ):
-        heading(ax, letter, "")
+        heading(ax, letter)
         full_edges = FEATURE_EDGES["acceleration"][1:-1]
         start, stop = np.searchsorted(full_edges, [-3, 2])
         edges = full_edges[start : stop + 1]
@@ -2305,8 +2230,8 @@ def conditional_behavior_snapshot():
                 alpha=0.3 if owner == "real" else 1,
             )
             rows.extend(
-                dict(group=group, owner=owner, left=l, right=r, density=d)
-                for l, r, d in zip(edges[:-1], edges[1:], density)
+                dict(group=group, owner=owner, left=left, right=right, density=d)
+                for left, right, d in zip(edges[:-1], edges[1:], density)
             )
         ax.set(
             xlabel="Acceleration (m/s²)", ylabel="Density", xlim=(-3, 2), ylim=(0, None)
@@ -2323,7 +2248,7 @@ def conditional_behavior_snapshot():
         )
         tag.set_gid("necessary-condition")
     for side, ax, letter in zip(range(2), a[1, :2], "de"):
-        heading(ax, letter, "")
+        heading(ax, letter)
         curve = z["test__reference__lane_side_probability"][side]
         for i, color in enumerate((BLUE, ORANGE)):
             ax.bar(np.arange(4) + (i - 0.5) * 0.28, curve[:, 1 + i],
@@ -2347,7 +2272,7 @@ def conditional_behavior_snapshot():
         )
         tag.set_gid("necessary-lane-side")
     ax = a[1, 2]
-    heading(ax, "f", "")
+    heading(ax, "f")
     observed = z["test__reference__start_gap_joint_real_recording"].sum(0)
     model = z["test__reference__start_gap_joint_model_recording"].sum(0)
     delta = model / model.sum() - observed / observed.sum()
@@ -2390,7 +2315,7 @@ def conditional_behavior_snapshot():
             "role": "historical component snapshot, not current combined policy",
             "phase": protocol["phase"],
             "selected_stage": protocol["selected_stage"],
-            "parameters_sha256": sha(folder / "protocol.json"),
+            "parameters_sha256": sha256(folder / "protocol.json"),
             "calibration_not_recomputed": True,
         },
     )
@@ -2409,8 +2334,8 @@ def population_factual_distribution():
     report = load_json(folder / "natural_population_summary.json")
     fig, a = canvas(1, 2, 2.55, top=0.81, bottom=0.23, wspace=0.38)
     out = []
-    heading(a[0, 0], "a", "")
-    heading(a[0, 1], "b", "")
+    heading(a[0, 0], "a")
+    heading(a[0, 1], "b")
     for arm, color, ls in [("tracker", GREY, ":"), ("takeover", ORANGE, "-")]:
         e = (
             f[f.arm.eq(arm)]
@@ -2476,7 +2401,7 @@ def population_factual_distribution():
 def selective_handover_schematic():
     fig, a = canvas(1, 3, 2.5, top=0.82, bottom=0.20, wspace=0.28)
     for col, ax in enumerate(a.flat):
-        heading(ax, "abc"[col], "")
+        heading(ax, "abc"[col])
         ax.set(xlim=(0, 100), ylim=(-0.6, 2.6), xticks=[], yticks=[])
         for spine in ax.spines.values():
             spine.set_visible(False)
@@ -2623,7 +2548,7 @@ def main():
     save_indexes()
     write_json(
         EVIDENCE / "plotting_source_identity.json",
-        {"path": str(Path(__file__).relative_to(ROOT)), "sha256": sha(Path(__file__))},
+        {"path": str(Path(__file__).relative_to(ROOT)), "sha256": sha256(Path(__file__))},
     )
     write_json(EVIDENCE / "font_identity.json", FONTS)
     if errors:

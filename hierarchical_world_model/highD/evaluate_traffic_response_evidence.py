@@ -13,13 +13,9 @@ from hierarchical_world_model.src.evaluation.frozen_assets import (
     REFERENCE_ASSETS,
     verify_frozen_assets,
 )
-from hierarchical_world_model.src.evaluation.response.data import (
-    OUT,
-    prepare,
-    save_json,
-    sha,
-)
+from hierarchical_world_model.src.evaluation.response.data import OUT, prepare, save_json
 from hierarchical_world_model.src.evaluation.response.execution import run_event
+from process_dataset.shared.recording_split import sha256
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -27,7 +23,7 @@ ROOT = Path(__file__).resolve().parents[2]
 def freeze():
     assets = json.loads(REFERENCE_ASSETS.read_text())
     for name, expected in assets.items():
-        if sha(ROOT / name) != expected:
+        if sha256(ROOT / name) != expected:
             raise ValueError(f"Frozen asset changed: {name}")
     paths = list((ROOT / "HighwayEnv/highway_env").rglob("*.py")) + list(
         (ROOT / "hierarchical_world_model/src").rglob("*.py")
@@ -37,7 +33,7 @@ def freeze():
         OUT / "cohort.csv",
         OUT / "selection_protocol.json",
     ]
-    source = {str(p.relative_to(ROOT)): sha(p) for p in paths if p.exists()}
+    source = {str(p.relative_to(ROOT)): sha256(p) for p in paths if p.exists()}
     record = {
         "assets": assets,
         "sources": source,
@@ -97,8 +93,8 @@ def run(split):
         path = OUT / "runs" / (r["event_id"] + ".npz")
         if r["event_id"] in statuses:
             s = statuses[r["event_id"]]
-            assert s["status"] == "complete" and sha(path) == s["output_sha256"]
-            assert sha(OUT / "sources" / (r["event_id"] + ".npz")) == s["source_sha256"]
+            assert s["status"] == "complete" and sha256(path) == s["output_sha256"]
+            assert sha256(OUT / "sources" / (r["event_id"] + ".npz")) == s["source_sha256"]
         else:
             pending.append(r)
     if pending:

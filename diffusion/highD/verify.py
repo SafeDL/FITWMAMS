@@ -8,9 +8,10 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from diffusion.highD.data import load_data_bundle, output_directory
+from diffusion.highD.data import load_data_bundle, matches_dataset_contract, output_directory
 from diffusion.highD.train import _model_config, load_checkpoint
 from hierarchical_world_model.src.core.utils import load_json, load_yaml
+from tools.artifact_paths import PROJECT_ROOT
 from tools.figure_paths import research_figure_directory
 
 CONFIG = Path(__file__).with_name("config.yaml")
@@ -81,7 +82,7 @@ def verify(config_path: Path) -> dict[str, object]:
 
     checkpoint = torch.load(checkpoint_path, map_location="cpu", weights_only=False)
     assert checkpoint["epoch"] == training["best_epoch"]
-    assert checkpoint["dataset_contract"] == contract
+    assert matches_dataset_contract(checkpoint["dataset_contract"], contract, PROJECT_ROOT)
     assert checkpoint["model_config"]["condition_dim"] == 68
     assert checkpoint["model_config"]["c0_dim"] == 26
     assert checkpoint["model_config"]["constraint_dim"] == 6

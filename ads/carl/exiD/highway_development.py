@@ -12,15 +12,21 @@ import torch
 
 from ads.carl.exiD.highway_base import ROOT, arm_weight
 from ads.carl.exiD.highway_panel import PANEL, entries, interaction_tables, result_table
-from ads.carl.exiD.ramp_cohort import TASKS, WORLD, ramps
-from ads.carl.lanelet import CaRLLanelet
-from ads.common.cross_domain_admission import content_digest
-from ads.common.cross_domain_evaluate import assess_final_world
 from ads.carl.exiD.native_contact_transitions import summarize as transitions
 from ads.carl.exiD.native_interaction_strata import maneuver
-from ads.common.native_policy_evaluation import ARMS, context, summarize, target_lane_context
+from ads.carl.exiD.ramp_cohort import TASKS, WORLD, ramps
+from ads.carl.lanelet import CaRLLanelet
+from ads.carl.native_base_adaptation import held_step
+from ads.common.cross_domain_admission import content_digest
+from ads.common.cross_domain_evaluate import assess_final_world
+from ads.common.lanelet_native import due
+from ads.common.native_policy_evaluation import (
+    ARMS,
+    context,
+    summarize,
+    target_lane_context,
+)
 from ads.common.native_repair_world import execute, runtime_hash
-from ads.carl.exiD.native_val_retention import predict
 from ads.common.new_ads_adaptation_data import recorded_inputs
 from ads.common.new_ads_admission import world_assets
 from ads.common.new_ads_cases import choose, freeze
@@ -28,6 +34,7 @@ from ads.common.randomness import PolicyRandomContext
 from hierarchical_world_model.exid_ind.curved_world import DT, FRAMES
 from normalizing_flow.exid_ind.curved_conditions import Observations
 from process_dataset.shared.recording_split import SEED, sha256
+from tools.artifact_paths import read_artifact_json as read
 from tools.artifact_paths import recorded_protocol
 
 VAL_COHORT = ROOT / "repair/retention_cohort.json"
@@ -59,7 +66,7 @@ def evaluate_entries(entries, assets, policy, purpose):
         source_context = context(meta, world, "exiD")
         interaction, change_frame = maneuver(scene, reference, source_context, task)
         row.update(maneuver=task, neighbor_context=source_context, official_fallbacks=0,
-                   target_lane_context=target_lane_context(meta, world, "exiD", source_context),
+                   target_lane_context=target_lane_context(world, "exiD", source_context),
                    reference_maneuver=interaction, reference_change_frame=change_frame,
                    first_contact_frame=int(world.first_contact_frame[0]), first_offroad_frame=int(world.first_offroad_frame[0]),
                    first_legal_exit_frame=int(world.exit_frames[0]))
@@ -119,10 +126,6 @@ def cohort(obs):
     return selected
 
 
-def read(path):
-    return json.loads(path.read_bytes())
-
-
 def validate_cohort(obs):
     if not VAL_COHORT.exists():
         cohort(obs)
@@ -146,6 +149,22 @@ def validate_cohort(obs):
     return sorted(data, key=lambda r: (r["recording_id"], r["slot_index"]))
 
 
+def predict(adapter, inputs, assets, times):
+    world = inputs.world
+    xy = [world.trace[0,0,:2].copy()]
+    state = world.trace[0,0].copy()
+    for frame in range(38):
+        world.frame = frame
+        if due(frame):
+            # All network observations use the logged state and past actions.
+            # The offline rollout integrates those requests with no pose feedback.
+            command = adapter.decide(inputs.build())
+        state = held_step(state, command.acceleration, command.rate, world.size[0,0], assets)
+        xy.append(state[:2].copy())
+    grid = np.arange(len(xy))*DT
+    return np.column_stack([np.interp(times,grid, np.array(xy)[:,i]) for i in (0,1)])
+
+
 def val_scores(adapter, observations, assets, selected):
     times = np.arange(1, 16) * .1
     rows = []
@@ -154,9 +173,7 @@ def val_scores(adapter, observations, assets, selected):
         if not inputs.world.present[:39, 0].all():
             raise ValueError("Incomplete observed ego horizon")
         adapter.reset(inputs, PolicyRandomContext("carl", SEED, "development", r["instance_id"]))
-        forecast, error = predict(adapter, inputs, assets)
-        if error:
-            raise ValueError(error)
+        forecast = predict(adapter, inputs, assets, times)
         xy = inputs.world.trace[:, 0, :2]
         truth = np.column_stack([np.interp(times, np.arange(len(xy)) * DT, xy[:, axis]) for axis in (0, 1)])
         rows.append(dict(instance_id=r["instance_id"], recording_id=r["recording_id"], task=r["task"],
@@ -243,7 +260,7 @@ def finish(stage):
     interaction_tables(out, tables)
     transitions(out)
     from ads.carl.exiD.native_paired_evidence import plot
-    plot(out, "exiD", "development")
+    plot(out)
 
 
 if __name__ == "__main__":

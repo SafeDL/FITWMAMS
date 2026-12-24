@@ -4,6 +4,8 @@
 
 ## 综合违规
 
+下表及下段首先报告窗级配对区间。留出录像的 23,703 个窗允许重叠，[四域主表](../../../dataset_comparison/paired_safety.csv)按 15 段录像整段重采样。相对 Base 的变化为 −1.52 个百分点，整录像 95% 区间为 ［−1.96，−1.04］。相对 Natural-Keep-Only 的变化为 −0.97 个百分点，整录像区间为 ［−1.29，−0.67］。
+
 | 评价层 | 配对数 | Base | Natural-Keep-Only | Tail-Repaired | 相对 Base 净变化，百分点（双侧 95% 区间） | 相对 Base 消除 / 新增 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | 独立长尾 | 5,000 | 1,731（34.62%） | 1,734（34.68%） | 1,523（30.46%） | −4.16 ［−5.19，−3.12］ | 257 / 49 |
@@ -24,9 +26,9 @@
 
 在与 Base 共同安全的配对窗中，Tail-Repaired 的平均通行进度在长尾、常规和留出录像分别增加 0.343、0.370 和 0.191 m，平均速度分别增加 0.065、0.063 和 0.033 m/s。机动与目标车道邻车联合分层保留未知或遗漏类别。按研究的综合违规主终点接纳这组纯权重结果，常规碰撞保留为独立诊断。[接纳收据](acceptance.json) · [共同安全窗](common_safe_motion.csv) · [机动与目标车道邻车](interaction_by_target_context.csv) · [配对分层](paired_strata.csv)
 
-## 图件与复核
+## 配对与复核
 
-配对图以百分点表示 Tail-Repaired 减相应比较臂，双侧 95% 保守精确配对区间由配对源表提供。录像窗口允许重叠，窗级推断同时提供整段录像单位的非参数区间和符号检验。主表保留全部封存实例，0.8 s 内首次接触按两臂接触时间交叉拆分另表报告。[300 dpi 配对图](../../../../../figures/ads/exiD/carl/independent/paired_safety.png) · [制图数据](paired_figure_values.csv) · [25 Hz 蓝橙回放](../../../../../figures/ads/exiD/carl/independent/playbacks/) · [回放逐帧数值与清单](playbacks/) · [终点收据](endpoint_evidence.json)
+配对图以百分点表示 Tail-Repaired 减相应比较臂，双侧 95% 保守精确配对区间由配对源表提供。录像窗口允许重叠，窗级推断同时提供整段录像单位的非参数区间和符号检验。主表保留全部封存实例，0.8 s 内首次接触按两臂接触时间交叉拆分另表报告。[配对源表](paired_figure_values.csv) · [终点收据](endpoint_evidence.json)
 
 终测验收逐行复核了 101,109 份执行记录、三臂协议、终点统计与 12 组回放。[全量复核收据](completion_audit.json)
 ## 背景车走廊约束与越界上下文

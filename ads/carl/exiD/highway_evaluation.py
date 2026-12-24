@@ -14,8 +14,8 @@ from ads.carl.exiD.highway_history import ARCHIVE, HISTORY_RECEIPT, ROOT, histor
 from ads.carl.exiD.highway_panel import entries
 from ads.carl.exiD.independent_evaluation import contact_timing, evaluate, finish, paired_playback
 from ads.carl.exiD.independent_seal import approved_weights, seal
-from ads.carl.exiD.ramp_cohort import WORLD
 from ads.carl.exiD.native_paired_evidence import plot
+from ads.carl.exiD.ramp_cohort import WORLD
 from ads.common.native_policy_evaluation import ARMS
 from ads.common.new_ads_cases import freeze
 from normalizing_flow.exid_ind.curved_conditions import Observations
@@ -89,7 +89,7 @@ def development(stage, device):
     if report["counts"] != {"tail": 448, "natural": 448}:
         raise ValueError("Expected complete three-arm development tables for 448 + 448 pairs")
     report_endpoints(directory, report, tables)
-    plot(directory, "exiD", "development")
+    plot(directory)
     obs = Observations("exiD", WORLD)
 
     def select(chosen):
@@ -104,7 +104,7 @@ def development(stage, device):
                 yield entry
 
     weights = {arm: arm_weight(ROOT, stage, arm) for arm in ARMS}
-    paired_playback("carl", device, obs, directory, weights, tables, select, "development")
+    paired_playback(device, obs, directory, weights, tables, select, "development")
 
 
 def run_shard(stage, arm, shard, shards, device):
@@ -112,7 +112,7 @@ def run_shard(stage, arm, shard, shards, device):
 
     torch.set_num_threads(1)
     with threadpool_limits(limits=1):
-        evaluate("carl", stage, arm, shard, shards, device, root=ROOT)
+        evaluate(stage, arm, shard, shards, device, root=ROOT)
 
 
 def batch(stage, device, workers, requested_shards):
@@ -168,11 +168,11 @@ def main():
         seal("carl", args.stage, args.device, args.workers, root=ROOT,
              historical=ARCHIVE, historical_receipt=HISTORY_RECEIPT)
     elif args.operation == "evaluate":
-        evaluate("carl", args.stage, args.arm, args.shard, args.shards or 1, args.device, root=ROOT)
+        evaluate(args.stage, args.arm, args.shard, args.shards or 1, args.device, root=ROOT)
     elif args.operation == "batch":
         batch(args.stage, args.device, args.workers, args.shards)
     else:
-        finish("carl", args.stage, args.device, root=ROOT)
+        finish(args.stage, args.device, root=ROOT)
         output = ROOT / "independent"
         report_endpoints(output, *paired_tables(output))
 

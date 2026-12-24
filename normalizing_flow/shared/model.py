@@ -2,12 +2,30 @@
 
 from __future__ import annotations
 
+from functools import partial
 from pathlib import Path
 from typing import Any
 
 from torch.nn import functional as F
 
-from .utils import add_local_nflows_to_path
+from normalizing_flow import nflows
+from normalizing_flow.nflows.distributions import StandardNormal
+from normalizing_flow.nflows.flows import Flow
+from normalizing_flow.nflows.neural_networks import ResidualNet
+from normalizing_flow.nflows.transforms import (
+    CompositeTransform,
+    MaskedPiecewiseRationalQuadraticAutoregressiveTransform,
+    PiecewiseRationalQuadraticCouplingTransform,
+    ReversePermutation,
+)
+from normalizing_flow.nflows.utils.torchutils import create_alternating_binary_mask
+
+
+def _check_backend(repo_root):
+    """Check the configured repository's backend without changing the global import path."""
+    expected = Path(repo_root) / "normalizing_flow/nflows/__init__.py"
+    if expected.resolve() != Path(nflows.__file__).resolve():
+        raise FileNotFoundError(f"Expected the bundled nflows backend at {expected}")
 
 
 def build_maf_flow(
@@ -17,15 +35,7 @@ def build_maf_flow(
     model_cfg: dict[str, Any],
     repo_root: str | Path,
 ):
-    add_local_nflows_to_path(repo_root)
-    from nflows.distributions.normal import StandardNormal
-    from nflows.flows.base import Flow
-    from nflows.transforms.autoregressive import (
-        MaskedPiecewiseRationalQuadraticAutoregressiveTransform,
-    )
-    from nflows.transforms.base import CompositeTransform
-    from nflows.transforms.permutations import ReversePermutation
-
+    _check_backend(repo_root)
     layers = []
     for _ in range(int(model_cfg["num_layers"])):
         layers.append(
@@ -50,20 +60,25 @@ def build_maf_flow(
     return Flow(transform=transform, distribution=distribution)
 
 
-def build_coupling_flow(num_features, context_features, repo_root):
+def build_coupling_flow(num_features, context_features, repo_root, *, widths=(128,) * 6):
     """Alternating conditional spline couplings for joint state and soft-plan features."""
-    add_local_nflows_to_path(repo_root)
-    from nflows.distributions.normal import StandardNormal
-    from nflows.flows.base import Flow
-    from nflows.nn.nets import ResidualNet
-    from nflows.transforms import CompositeTransform, PiecewiseRationalQuadraticCouplingTransform
-    from nflows.utils.torchutils import create_alternating_binary_mask
-
-    def net(source, target):
-        return ResidualNet(source, target, hidden_features=128, context_features=context_features,
-                           num_blocks=2, activation=F.silu)
-
-    layers = [PiecewiseRationalQuadraticCouplingTransform(
-        create_alternating_binary_mask(num_features, even=(i % 2 == 0)), net, num_bins=8,
-        tails="linear", tail_bound=5.) for i in range(6)]
+    _check_backend(repo_root)
+    layers = []
+    for i, width in enumerate(widths):
+        net = partial(
+            ResidualNet,
+            hidden_features=width,
+            context_features=context_features,
+            num_blocks=2,
+            activation=F.silu,
+        )
+        layers.append(
+            PiecewiseRationalQuadraticCouplingTransform(
+                create_alternating_binary_mask(num_features, even=(i % 2 == 0)),
+                net,
+                num_bins=8,
+                tails="linear",
+                tail_bound=5.0,
+            )
+        )
     return Flow(CompositeTransform(layers), StandardNormal([num_features]))

@@ -2,27 +2,27 @@
 
 from __future__ import annotations
 
-from tools.artifact_paths import PROJECT_ROOT
-from tools.figure_paths import research_figure_directory, save_research_figure
-from tools.figure_qa import audit_manuscript_render, save_audited_panels
-
 from pathlib import Path
 from typing import Any
 
 import numpy as np
 from scipy.stats import ks_2samp, wasserstein_distance
 
+from tools.artifact_paths import PROJECT_ROOT, read_artifact_json
+from tools.figure_paths import research_figure_directory, save_research_figure
+from tools.figure_qa import audit_manuscript_render, save_audited_panels
 from tools.plot_style import (
     GENERATED_COLOR,
-    REAL_COLOR,
-    REFERENCE_COLOR,
     IEEE_DOUBLE_WIDTH,
     IEEE_SINGLE_WIDTH,
+    REAL_COLOR,
+    REFERENCE_COLOR,
     SAMPLED_COLOR,
     manuscript_pyplot,
     style_axes,
 )
 
+from ..shared.utils import ensure_dir, save_json, select_device
 from .constraints import KNOT_FEATURE_NAMES, KNOT_TIMES_S
 from .data import dataset_dir_from_config, evt_tail_indices, output_dir_from_config
 from .features import SLOT_NAMES, feature_index, feature_valid_from_slot_mask
@@ -34,7 +34,6 @@ from .scenario import (
     project_constraint,
     project_physical_c0,
 )
-from ..shared.utils import ensure_dir, load_json, save_json, select_device
 
 
 def _terms(model, arrays, rows, device) -> dict[str, float]:
@@ -341,7 +340,7 @@ def _figures(output, arrays, rows, sample, report):
     save_single(figure, "training_diagnostics")
 
     cv = report["cross_validation"]
-    names = ["Flow", "Gaussian", "GMM-8"]
+    names = ["Ours", "Gaussian", "GMM-8"]
     values = [
         cv["mean"]["c0_nll"] + cv["mean"]["k_nll"],
         cv["mean"]["diagonal_gaussian_continuous_nll"],
@@ -357,14 +356,14 @@ def _figures(output, arrays, rows, sample, report):
     comparison = report["method_comparison"]
     methods = list(comparison)
     display_names = {
-        "flow": "Flow",
-        "empirical_bootstrap": "Bootstrap",
-        "gaussian": "Gaussian",
-        "gmm8": "GMM-8",
+        "flow": "Ours",
+        "empirical_bootstrap": "Boot-\nstrap",
+        "gaussian": "Gauss.",
+        "gmm8": "GMM\n8",
     }
     x = np.arange(len(methods))
     figure, axes = plt.subplots(1, 3, figsize=(IEEE_DOUBLE_WIDTH, 2.65))
-    figure.subplots_adjust(left=0.07, right=0.99, bottom=0.25, top=0.90, wspace=0.36)
+    figure.subplots_adjust(left=0.085, right=0.99, bottom=0.28, top=0.90, wspace=0.45)
     metrics = (
         ("c0_mean_ks", "Mean C0 KS"),
         ("k_mean_ks", "Mean K KS"),
@@ -373,7 +372,7 @@ def _figures(output, arrays, rows, sample, report):
     colors = [GENERATED_COLOR, REAL_COLOR, REFERENCE_COLOR, SAMPLED_COLOR]
     for axis, (metric, label) in zip(axes, metrics):
         axis.bar(x, [comparison[name][metric] for name in methods], color=colors)
-        axis.set_xticks(x, [display_names[name] for name in methods], rotation=18)
+        axis.set_xticks(x, [display_names[name] for name in methods], rotation=0, fontsize=8.4)
         axis.set_ylabel(label)
         style_axes(axis, grid=False)
     save_audited_panels(figure, list(axes), figures / "method_comparison.png")
@@ -385,7 +384,7 @@ def _figures(output, arrays, rows, sample, report):
     figure, axis = plt.subplots(figsize=(IEEE_DOUBLE_WIDTH, 2.55))
     figure.subplots_adjust(left=0.08, right=0.99, bottom=0.25, top=0.95)
     axis.bar(x - 0.18, real_mask, 0.36, color=REAL_COLOR, label="EVT tail")
-    axis.bar(x + 0.18, generated_mask, 0.36, color=GENERATED_COLOR, label="Flow")
+    axis.bar(x + 0.18, generated_mask, 0.36, color=GENERATED_COLOR, label="Ours")
     axis.set_xticks(x, [name.replace("_", "\n") for name in SLOT_NAMES])
     axis.set(ylabel="Occupancy probability")
     axis.legend(frameon=False)
@@ -448,7 +447,7 @@ def render_saved_figures():
             stored["trajectory_constraint_valid"], stored["vehicle_dimensions"],
             stored["c0_normalized_reference"], stored["constraint_normalized_reference"],
         )
-    _figures(output, arrays, evt_tail_indices(arrays), sample, load_json(output / "reports/evaluation_summary.json"))
+    _figures(output, arrays, evt_tail_indices(arrays), sample, read_artifact_json(output / "reports/evaluation_summary.json"))
 
 
 def evaluate_tail_flow(
@@ -487,7 +486,7 @@ def evaluate_tail_flow(
         _baseline_samples(arrays, rows, schema, seed=seed + 1).items(), start=1
     ):
         comparisons[name] = _quality(arrays, rows, candidate, schema, seed + index)[0]
-    cross_validation = load_json(output / "reports/cross_validation.json")
+    cross_validation = read_artifact_json(output / "reports/cross_validation.json")
     cross_validation_summary = {
         "protocol": cross_validation["protocol"],
         "folds": len(cross_validation["folds"]),

@@ -41,7 +41,9 @@ from ads.common.nuplan.losses import OBJECTIVES
 from ads.common.nuplan.teacher import demonstration
 from ads.common.physical_identity import near_physical_hash, physical_hash
 from ads.common.randomness import PolicyRandomContext
-from ads.search.rss import (
+from ads.common.setup import REPO_ROOT, load_policy, load_world
+from ads.common.world import WorldEvent
+from ads.failure_search.rss import (
     DEFAULTS,
     audit,
     mu_lateral_velocity,
@@ -49,8 +51,6 @@ from ads.search.rss import (
     safe_lateral_distance,
     safe_longitudinal_distance,
 )
-from ads.common.setup import REPO_ROOT, load_policy, load_world
-from ads.common.world import WorldEvent
 from ads.tests.conftest import SmallWorld
 from hierarchical_world_model.src.composition import HierarchicalWorldSampler
 from hierarchical_world_model.src.qualification import (
@@ -161,6 +161,13 @@ def test_initial_npc_overlap_cannot_be_an_ads_failure_or_safe_expert(
     assert result.score < 0 and result.level_score < 0
     teacher = execute_candidate(bad, world_factory, coarse_candidates(event)[0])
     assert not teacher.success and not len(teacher.controls)
+    final = replace(bad, purpose="final_test")
+    with pytest.raises(ValueError, match="final-test"):
+        execute_candidate(final, world_factory, coarse_candidates(event)[0])
+    evaluated = execute_candidate(
+        final, world_factory, coarse_candidates(event)[0], purpose="final_test"
+    )
+    assert not evaluated.success and not len(evaluated.controls)
 
 
 def test_causal_encoders_and_native_action_spaces(instance, world_factory):
@@ -788,7 +795,7 @@ def test_frozen_execution_resolves_the_same_calibration_through_storage_links(
     assert fit["data_protocol"] == "highd_raw_drivers"
 
 
-def test_unqualified_mutation_does_not_get_replaced_by_a_new_prior(instance):
+def test_unqualified_mutation_does_not_get_replaced_by_a_new_prior():
     from conftest import SmallSampler
 
     class ConditionalSampler(SmallSampler):
@@ -1391,6 +1398,7 @@ def remote_zip(monkeypatch, *, corrupt=False, ignore_range=False):
             self.status, self.headers = status, headers
 
     def urlopen(request, timeout):
+        assert timeout > 0
         if request.get_method() == "HEAD":
             return Response(b"", 200, {"Content-Length": str(len(data)), "ETag": "zip"})
         value = request.get_header("Range")

@@ -28,7 +28,7 @@ def material_inputs(observations, rows, folder, adapter, assets):
             ):
                 raise ValueError(f"Features differ from the sealed example at {identity}")
         else:
-            inputs = recorded_inputs(observations, row, with_logged_past=True)
+            inputs = recorded_inputs(observations, row)
             seed = int.from_bytes(hashlib.sha256(f"{SEED}/{identity}".encode()).digest()[:8], "big")
             entries = []
             for n, sample in enumerate(

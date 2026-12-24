@@ -3,9 +3,8 @@
 import hashlib
 import json
 
+from process_dataset.shared.recording_split import sha256
 from tools.artifact_paths import PROJECT_ROOT, resolve_artifact_path
-
-from ..core.utils import file_sha256
 
 RESULTS = PROJECT_ROOT / "results/hierarchical_world_model/highD"
 REFERENCE_ASSETS = RESULTS / "evidence/reference/frozen_assets.json"
@@ -18,7 +17,7 @@ def verify_frozen_assets(assets):
     """Verify each frozen asset matches its expected SHA-256 digest."""
     for name, expected in assets.items():
         path = resolve_artifact_path(name, base=PROJECT_ROOT)
-        if file_sha256(path) == expected:
+        if sha256(path) == expected:
             continue
         if path == PROJECT_ROOT / WORLD_SELECTION:
             # The independent ADS receipt recorded this timestamp after relocation.

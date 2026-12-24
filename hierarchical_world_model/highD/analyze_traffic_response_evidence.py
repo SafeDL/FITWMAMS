@@ -1,13 +1,8 @@
 """Analyze saved traffic-response evidence at the physical-event level."""
 
 import argparse
-import sys
-from pathlib import Path
 
 import torch
-
-ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT))
 
 from hierarchical_world_model.src.evaluation.response.audit import (
     audit_execution,

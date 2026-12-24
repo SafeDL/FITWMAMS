@@ -1,23 +1,27 @@
 """Prepare three-stage training arrays with Train-only normalization inputs."""
 
-from tools.dataset_paths import world_component
-
+import argparse
+import json
 from concurrent.futures import ProcessPoolExecutor
 from functools import partial
-import argparse
 from pathlib import Path
-import json
 
 import numpy as np
 
 from normalizing_flow.exid_ind.curved_conditions import (
-    C0_DIM, K_DIM, Observations, constrain_knots, context, domain_run, project_initial,
+    C0_DIM,
+    K_DIM,
+    Observations,
+    constrain_knots,
+    context,
+    domain_run,
+    project_initial,
 )
 from normalizing_flow.exid_ind.relational_coordinates import encode_start
 from process_dataset.exid_ind.curved_slots import CLASSES, SLOTS
 from process_dataset.shared.recording_split import sha256
 from tools.artifact_paths import relocated_source_digest
-from tools.dataset_paths import MAPPED_EXIT_WORLD
+from tools.dataset_paths import MAPPED_EXIT_WORLD, world_component
 
 
 def recording_arrays(dataset, run, speed_limit, coordinates, group):

@@ -1,7 +1,6 @@
 """Reproduce highway CaRL adaptation from the retained Train cohort and native weights."""
 
 import argparse
-import json
 import shutil
 import subprocess
 import sys
@@ -14,7 +13,7 @@ from ads.carl.exiD import base_training as trainer
 from ads.carl.exiD.highway_base import ADAPTATION, ADMISSION, BASE_SHA
 from ads.common.new_ads_cases import freeze
 from process_dataset.shared.recording_split import sha256
-from tools.artifact_paths import relocated_source_digest
+from tools.artifact_paths import read_artifact_json, relocated_source_digest
 
 OLD_RUNS = (
     "carl_repair", "carl_ramp_repair", "flow_highspeed_repair", "pluto_highspeed_repair",
@@ -22,16 +21,12 @@ OLD_RUNS = (
 )
 
 
-def read(path):
-    return json.loads(path.read_bytes())
-
-
 def rebuild(destination):
     destination = destination.resolve()
     destination.mkdir(parents=True, exist_ok=False)
     output = destination / "base_adaptation"
-    recipe = read(ADAPTATION / "recipe.json")
-    expected = read(ADAPTATION / "reconstruction.json")
+    recipe = read_artifact_json(ADAPTATION / "recipe.json")
+    expected = read_artifact_json(ADAPTATION / "reconstruction.json")
     if (sha256(ADAPTATION / "recipe.json") != expected["recipe_sha256"] or
             sha256(trainer.TRAIN) != recipe["train_cohort_sha256"] or
             sha256(trainer.VAL) != recipe["val_cohort_sha256"] or
@@ -40,7 +35,7 @@ def rebuild(destination):
         raise ValueError("Retained inputs differ from the frozen recipe or reconstruction receipt")
     registration = trainer.register(destination / "base_admission/preregistration.json")
     if sha256(registration) != expected["recipe_sha256"]:
-        current = read(registration)
+        current = read_artifact_json(registration)
         checkpoint = Path(current["official"]["checkpoint"])
         if sha256(checkpoint) != recipe["official"]["checkpoint_sha256"]:
             raise ValueError("The relocated official checkpoint differs from the recipe")
@@ -56,7 +51,7 @@ def rebuild(destination):
         shutil.copyfile(ADAPTATION / "recipe.json", registration)
     # Train uses the validated recipe bytes for example and checkpoint provenance.
     trainer.train(registration, output)
-    log = read(output / "training.json")
+    log = read_artifact_json(output / "training.json")
     samples = pd.read_csv(output / "training_examples.csv")
     retained = pd.read_csv(ADAPTATION / "training_examples.csv")
     if (not samples.equals(retained) or len(samples) != expected["training_examples"] or
@@ -91,7 +86,7 @@ def verify():
                     raise ValueError(f"Reconstruction opened an archived path: {line.strip()}")
         if calls == 0:
             raise RuntimeError("No filesystem opens captured for the reconstruction")
-        evidence = read(ADAPTATION / "reconstruction.json")
+        evidence = read_artifact_json(ADAPTATION / "reconstruction.json")
         freeze(ADAPTATION / "standalone_rebuild.json", dict(
             train_cohort_sha256=sha256(ADAPTATION / "train_cohort.json"),
             val_cohort_sha256=sha256(ADMISSION / "val_cohort.json"),

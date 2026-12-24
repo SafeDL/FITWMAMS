@@ -1,12 +1,12 @@
 """Implementations of some standard transforms."""
 
-from typing import Iterable, Optional, Tuple, Union
 import warnings
+from typing import Iterable, Optional, Tuple, Union
 
 import torch
 from torch import Tensor
 
-from nflows.transforms.base import Transform
+from .base import Transform
 
 
 class IdentityTransform(Transform):

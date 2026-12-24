@@ -17,10 +17,16 @@ import torch
 from threadpoolctl import threadpool_limits
 
 from ads.common.instances import file_hash, json_hash
-from ads.common.randomness import named_stream, PolicyRandomContext
+from ads.common.randomness import PolicyRandomContext, named_stream
 from ads.common.reporting import write_json
+from ads.failure_search.terminal_operator_allocation import OperatorAllocation
 from ads.flow_planner.rounD.cohorts import physical_key
-from ads.flow_planner.rounD.conditional_repair import KEEP, load_policy, OFFICIAL, REPAIRED
+from ads.flow_planner.rounD.conditional_repair import (
+    KEEP,
+    OFFICIAL,
+    REPAIRED,
+    load_policy,
+)
 from ads.flow_planner.rounD.experiment_paths import INDEPENDENT, ROOT
 from ads.flow_planner.rounD.gate_a import make_world, world_setup
 from ads.flow_planner.rounD.gate_a_adapters import NativeTracker
@@ -28,19 +34,18 @@ from ads.flow_planner.rounD.gate_a_flow import observe
 from ads.flow_planner.rounD.gate_a_panel import load_entry
 from ads.flow_planner.rounD.independent_evaluate import (
     BATCH,
-    execution,
     GROUPS,
     MODE,
     PROTOCOL,
+    execution,
     run_batch,
 )
 from ads.flow_planner.rounD.independent_reservations import IDENTITY_FIELDS
 from ads.flow_planner.rounD.observed_witness import (
-    CausalResponseWorld,
-    command,
-    execute as witness_execute,
     GAP_PACE,
     GAP_YIELD,
+    CausalResponseWorld,
+    command,
     labels_in_context,
     projected_acceleration,
     route_plan,
@@ -48,29 +53,35 @@ from ads.flow_planner.rounD.observed_witness import (
     solve,
     strategies,
 )
+from ads.flow_planner.rounD.observed_witness import (
+    execute as witness_execute,
+)
 from ads.flow_planner.rounD.offroad_audit import (
     BLOCK,
     COHORTS,
     EXPERIMENT,
     MECHANISM_SIZE,
+    STORE,
     new_registry,
     reserve,
-    STORE,
 )
 from ads.flow_planner.rounD.offroad_diagnosis import diagnose_arm
 from ads.flow_planner.rounD.planner import DECISION_FRAMES, rollout_policy
-from ads.flow_planner.rounD.rollout import clean_before, rollout_arrays, save_rollout, write_labels
+from ads.flow_planner.rounD.rollout import (
+    clean_before,
+    rollout_arrays,
+    save_rollout,
+    write_labels,
+)
 from ads.flow_planner.rounD.root_pool import scene_file
 from ads.flow_planner.rounD.search_roots import previews
-from ads.search.terminal_operator_allocation import OperatorAllocation
 from diffusion.rounD.reference import References
 from hierarchical_world_model.rounD.fixed_interaction_evaluation import configuration
 from hierarchical_world_model.rounD.world_evaluation import graph
 from normalizing_flow.rounD.staged_flow import ScenarioSampler
-from process_dataset.rounD.config import N, SEED
+from process_dataset.rounD.config import SEED, N
 from process_dataset.shared.geometry import corners
 from tools.artifact_paths import read_artifact_json
-
 
 # --- offroad_replay.py: Capture 10 Hz plans and verify frozen paired rollouts in their native batch context. ---
 

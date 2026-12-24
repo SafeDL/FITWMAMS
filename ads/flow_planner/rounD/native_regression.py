@@ -9,13 +9,13 @@ import numpy as np
 import torch
 
 from ads.common.randomness import PolicyRandomContext
+from ads.flow_planner.policy import ASSETS, FIELD_NAMES
 from ads.flow_planner.rounD.conditional_repair import ARM_NAMES, OFFICIAL, RECIPES, load_policy, release
 from ads.flow_planner.rounD.experiment_paths import TRAINING
-from ads.flow_planner.policy import ASSETS, FIELD_NAMES, file_hash
-from process_dataset.rounD.config import SEED
-from tools.artifact_paths import read_artifact_json, read_experiment_json
-
 from ads.flow_planner.rounD.training_batches import NATIVE, NATIVE_MANIFEST
+from process_dataset.rounD.config import SEED
+from process_dataset.shared.recording_split import sha256
+from tools.artifact_paths import read_artifact_json, read_experiment_json
 
 NATIVE_WINDOWS = 2979
 METRICS = ("ade_first_1_5_s_m", "ade_m", "fde_m")
@@ -28,7 +28,7 @@ def source_samples():
     output = []
     for row in doc["scenes"]["development"]:
         path = NATIVE / "development" / Path(row["path"]).name
-        if file_hash(path) != row["sha256"] or row["source"]["purpose"] != "development":
+        if sha256(path) != row["sha256"] or row["source"]["purpose"] != "development":
             raise ValueError(f"Native development retention asset changed: {path}")
         with np.load(path, allow_pickle=False) as payload:
             features = {key: payload[key].copy() for key in FIELD_NAMES.values() if key in payload}
@@ -45,7 +45,7 @@ def output_file(arm):
 def verify():
     weights, _ = release()
     if NATIVE_MANIFEST.is_file():
-        manifest_hash = file_hash(NATIVE_MANIFEST)
+        manifest_hash = sha256(NATIVE_MANIFEST)
         expected_ids = [row["scene_id"] for row in read_artifact_json(NATIVE_MANIFEST)["scenes"]["development"]]
         if len(set(expected_ids)) != NATIVE_WINDOWS or len(expected_ids) != NATIVE_WINDOWS:
             raise ValueError("The fixed native development cohort changed")
@@ -61,7 +61,7 @@ def verify():
         if (receipt["arm"] != arm or receipt["weights_sha256"] != weights[arm]
                 or receipt["manifest_sha256"] != manifest_hash or receipt["seed"] != SEED
                 or receipt["road_conflict_forecast"] is not None
-                or receipt["outcomes_sha256"] != file_hash(table)):
+                or receipt["outcomes_sha256"] != sha256(table)):
             raise ValueError(f"Invalid native regression receipt for {arm}")
         with table.open(newline="") as stream:
             rows = list(csv.DictReader(stream))

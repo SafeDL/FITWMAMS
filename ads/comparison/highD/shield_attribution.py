@@ -16,23 +16,38 @@ import torch
 from ads.carl.front_brake_policy import CaRLFrontBrakePolicy, closing_constraint
 from ads.carl.policy import CaRLPolicy
 from ads.carl.repair_interaction import corridor_context
-from ads.carl.repair_protocol import settings, SUBSET_METADATA as CARL_SUBSETS
+from ads.carl.repair_protocol import SUBSET_METADATA as CARL_SUBSETS
+from ads.carl.repair_protocol import settings
 from ads.common.environment import PolicyEnvironment
-from ads.common.evaluation import summarise_trace, WorldEvaluator
-from ads.common.instances import array_hash, GeneratedInstance
+from ads.common.evaluation import WorldEvaluator, summarise_trace
+from ads.common.instances import GeneratedInstance, array_hash
 from ads.common.randomness import PolicyRandomContext
 from ads.common.world import FrozenWorldFactory
-from ads.comparison.highD.repair_consistency import CARL, check_panel, METRICS, OUTPUT, PLANNER
-from ads.diffusion_planner.front_brake_policy import front_context, FrontBrakePolicy, RULE
+from ads.comparison.highD.repair_consistency import (
+    CARL,
+    METRICS,
+    OUTPUT,
+    PLANNER,
+    check_panel,
+)
+from ads.diffusion_planner.front_brake_policy import (
+    RULE,
+    FrontBrakePolicy,
+    front_context,
+)
 from ads.diffusion_planner.policy import DiffusionPlannerPolicy
 from ads.diffusion_planner.repair_cohorts import (
     KINDS,
     read,
-    SUBSET_METADATA as DP_SUBSETS,
     verify,
+)
+from ads.diffusion_planner.repair_cohorts import (
+    SUBSET_METADATA as DP_SUBSETS,
+)
+from ads.diffusion_planner.repair_cohorts import (
     WORK as PLANNER_WORK,
 )
-from ads.search.paired_statistics import binary_summary
+from ads.failure_search.paired_statistics import binary_summary
 from tools.artifact_paths import PROJECT_ROOT, resolve_artifact_path
 from tools.evt import GPDTailModel
 
@@ -256,7 +271,11 @@ def planner_archive(arm, panel, rows, model):
 
 
 def inactive_planner_shield(job):
-    from ads.diffusion_planner.front_brake_policy import RULE, front_context, tracker_action
+    from ads.diffusion_planner.front_brake_policy import (
+        RULE,
+        front_context,
+        tracker_action,
+    )
 
     row, (folder, model_hash), audit_active = job
     record_path = folder / f"{row['instance_id']}.json"

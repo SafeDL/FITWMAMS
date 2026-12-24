@@ -9,6 +9,7 @@ import numpy as np
 import pytest
 import torch
 
+from hierarchical_world_model.highD.support_resolution import certified_grid_gate
 from hierarchical_world_model.src.config import WorldModelConfig
 from hierarchical_world_model.src.evaluation.diagnostics import (
     ApplicabilityDiagnostics,
@@ -48,7 +49,7 @@ from hierarchical_world_model.tests.traffic_context import (
 
 # --- test_takeover ---
 
-def make_tracking_world(monkeypatch, controller=None, *, ego_distance=30.0):
+def make_tracking_world(controller=None, *, ego_distance=30.0):
     original = context()
     original.current[:, 0, 0] = ego_distance
     world = HighwayEnvClosedLoopWorld(
@@ -66,8 +67,8 @@ def make_tracking_world(monkeypatch, controller=None, *, ego_distance=30.0):
     return world
 
 
-def test_tracking_runs_without_hiqr_or_state_overwrite(monkeypatch):
-    world = make_tracking_world(monkeypatch)
+def test_tracking_runs_without_hiqr_or_state_overwrite():
+    world = make_tracking_world()
     initial = world.states.clone()
     for _ in range(20):
         result = world.advance_response(torch.zeros(1, 2))
@@ -138,9 +139,9 @@ def test_mid_maneuver_is_adopted_without_a_second_switch():
     assert policy._autonomous_lane_target_y[0, 0] == pytest.approx(3.6)
 
 
-def test_world_snapshot_restores_ownership_and_random_policy(monkeypatch):
+def test_world_snapshot_restores_ownership_and_random_policy():
     policy = TakeoverController(THETA)
-    world = make_tracking_world(monkeypatch, policy)
+    world = make_tracking_world(policy)
     world.advance_response(torch.tensor([[-2.0, 0.0]]))
     snapshot = world.snapshot()
     first = world.advance_response(torch.tensor([[0.0, 0.0]]))
@@ -152,9 +153,9 @@ def test_world_snapshot_restores_ownership_and_random_policy(monkeypatch):
     torch.testing.assert_close(first["takeover_started"], second["takeover_started"])
 
 
-def test_not_yet_executed_ads_action_is_not_visible(monkeypatch):
-    one = make_tracking_world(monkeypatch, TakeoverController(THETA))
-    two = make_tracking_world(monkeypatch, TakeoverController(THETA))
+def test_not_yet_executed_ads_action_is_not_visible():
+    one = make_tracking_world(TakeoverController(THETA))
+    two = make_tracking_world(TakeoverController(THETA))
     left = one.advance_response(torch.tensor([[-5.0, 0.1]]))
     right = two.advance_response(torch.tensor([[2.0, -0.1]]))
     torch.testing.assert_close(
@@ -165,12 +166,12 @@ def test_not_yet_executed_ads_action_is_not_visible(monkeypatch):
     )
 
 
-def test_npc_reacts_after_ads_braking_without_another_handover(monkeypatch):
+def test_npc_reacts_after_ads_braking_without_another_handover():
     braking = make_tracking_world(
-        monkeypatch, TakeoverController(THETA), ego_distance=12
+        TakeoverController(THETA), ego_distance=12
     )
     cruising = make_tracking_world(
-        monkeypatch, TakeoverController(THETA), ego_distance=12
+        TakeoverController(THETA), ego_distance=12
     )
     counts = torch.zeros((1, 6), dtype=torch.long)
     for _ in range(25):
@@ -226,7 +227,7 @@ def test_reference_end_hands_over_once_and_continues_without_hiqr():
     assert result["takeover_owned"].all()
 
 
-def test_default_ads_factory_uses_shared_population_without_hiqr(monkeypatch):
+def test_default_ads_factory_uses_shared_population_without_hiqr():
     from types import SimpleNamespace
 
     import ads.common.world as runtime
@@ -606,3 +607,20 @@ def test_applicability_instrumentation_preserves_actions_and_runtime():
         for key, value in a.snapshot_runtime().items():
             torch.testing.assert_close(value, b.snapshot_runtime()[key], rtol=0, atol=0)
     assert len(b.evaluation_history["pending"]) == 4
+
+
+def test_geometric_certificate_counts_threshold_equality_as_conflict():
+    # 64, 63 and zero equal-mass hits among 1024 representative pairs.
+    left = torch.zeros((32, 1, 3))
+    left[:, 0, 0] = torch.arange(32) * 20
+    right = left.unsqueeze(0).repeat(3, 1, 1, 1)
+    right[0, :, 0, 0] = 100
+    left[6, 0, 0] = 100
+    right[1, :, 0, 0] = 100
+    right[1, 0, 0, 0] = 0
+    right[2, :, 0, 0] = 1000
+    counts = torch.ones(32, dtype=torch.long)
+    result, tested = certified_grid_gate(left, right, torch.tensor([4.8, 1.8]), counts, counts)
+    assert result.tolist() == [True, False, False]
+    assert tested[2] == 0
+    assert tested[0] < 1024

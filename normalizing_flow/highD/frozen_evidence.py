@@ -7,7 +7,6 @@ import json
 import numpy as np
 
 from diffusion.highD.data import prepare_flow_condition
-from hierarchical_world_model.src.core.utils import file_sha256
 from normalizing_flow.highD.data import (
     dataset_dir_from_config,
     evt_tail_indices,
@@ -17,8 +16,9 @@ from normalizing_flow.highD.data import (
 from normalizing_flow.highD.metrics import physical_validity_flags
 from normalizing_flow.highD.sampling import load_checkpoint_and_dataset
 from normalizing_flow.highD.scenario import project_physical_c0
-from normalizing_flow.shared.utils import load_json
-from tools.artifact_paths import PROJECT_ROOT as ROOT, resolve_artifact_path
+from process_dataset.shared.recording_split import sha256
+from tools.artifact_paths import PROJECT_ROOT as ROOT
+from tools.artifact_paths import read_artifact_json, resolve_artifact_path
 
 DIFFUSION_CONTRACT = ROOT / "results/diffusion/highD/dataset_contract.json"
 GEOMETRY_RETEST = ROOT / "results/ads/highD/validation/road_geometry"
@@ -26,8 +26,8 @@ GEOMETRY_RETEST = ROOT / "results/ads/highD/validation/road_geometry"
 
 def verify_samples(model, report):
     path = resolve_artifact_path(report["generated_samples"], base=ROOT)
-    audit = load_json(GEOMETRY_RETEST / "geometry.json")["flow"]
-    assert file_sha256(path) == audit["sample_sha256"]
+    audit = read_artifact_json(GEOMETRY_RETEST / "geometry.json")["flow"]
+    assert sha256(path) == audit["sample_sha256"]
     count, seed = report["target_events"], report["sample_seed"]
     assert count == audit["scenes"]
     current = model.sample_scenarios(count, seed)
@@ -51,10 +51,10 @@ def verify(config, *, config_dir) -> None:
     output = output_dir_from_config(config, config_dir)
     arrays, schema = load_scenario_dataset(dataset_dir)
     rows = evt_tail_indices(arrays)
-    report = load_json(output / "reports/evaluation_summary.json")
+    report = read_artifact_json(output / "reports/evaluation_summary.json")
     checkpoint = output / "checkpoints/scenario_flow.pt"
-    search = load_json(ROOT / "results/ads/highD/failure_search/search_protocol.json")
-    assert file_sha256(checkpoint) == search["world"]["flow_checkpoint"]
+    search = read_artifact_json(ROOT / "results/ads/highD/failure_search/search_protocol.json")
+    assert sha256(checkpoint) == search["world"]["flow_checkpoint"]
     model, _, _, payload = load_checkpoint_and_dataset(
         checkpoint,
         dataset_dir,
@@ -84,7 +84,7 @@ def verify(config, *, config_dir) -> None:
         first,
         0,
         flow_schema=schema,
-        diffusion_contract=load_json(DIFFUSION_CONTRACT),
+        diffusion_contract=read_artifact_json(DIFFUSION_CONTRACT),
     )
     assert prepared["condition"].shape == (68,)
     assert np.isfinite(prepared["condition"]).all()

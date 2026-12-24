@@ -10,11 +10,11 @@ import pandas as pd
 import shapely
 
 from ads.common.reporting import write_json
-from hierarchical_world_model.src.core.utils import file_sha256
 from process_dataset.rounD.config import EVT, HISTORY, SEED, STRIDE, WORK, K, N
 from process_dataset.rounD.road import MAP, RAW, RoundaboutRoadGraph, fit_corridor
 from process_dataset.shared.geometry import wrap
 from process_dataset.shared.multi_topology_evt import envelope_score, fit_and_calibrate
+from process_dataset.shared.recording_split import sha256
 from process_dataset.shared.risk_construction import fit_evaluation_evt
 from process_dataset.shared.safety_envelope_risk import (
     oriented_box_gap,
@@ -317,7 +317,7 @@ def run(workers):
         "risk_context": "all co-observed motor tracks near the ego in the window; zero-padded for non-observed samples; smooth pair aggregation",
         "slots": "prioritize measured conflict samples; continue at measured boundary speed along connected routes to the valid map boundary; use open entry/exit outside the mapped corridor; retain observation and activity masks",
         "topology": {"1": "entry", "2": "circulating", "3": "exit"},
-        "lanelet_map_sha256": file_sha256(MAP), "circulating_lanelets": sorted(graph.circulating),
+        "lanelet_map_sha256": sha256(MAP), "circulating_lanelets": sorted(graph.circulating),
         "audited_connector_edges": [[3814, 3818], [3832, 3818]],
     })
     rows = []

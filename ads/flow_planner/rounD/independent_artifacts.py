@@ -13,13 +13,13 @@ from PIL import Image
 
 from ads.common.instances import file_hash
 from ads.common.reporting import write_json
+from ads.failure_search.paired_statistics import binary_summary
 from ads.flow_planner.rounD import independent_evaluate as evaluation
 from ads.flow_planner.rounD.experiment_paths import ROOT
 from ads.flow_planner.rounD.gate_a_panel import load_entry
 from ads.flow_planner.rounD.independent_panel import ARM_NAMES, DEST
 from ads.flow_planner.rounD.observed_witness import ResponseScene
 from ads.flow_planner.rounD.playback import FINAL_HOLD_MS, STRIDE, render_playback
-from ads.search.paired_statistics import binary_summary
 from hierarchical_world_model.rounD.interaction_evaluation import known_context
 from hierarchical_world_model.rounD.world import DT
 from tools.artifact_paths import read_artifact_json, resolve_artifact_path

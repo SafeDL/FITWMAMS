@@ -153,7 +153,6 @@ def write_gpd_diagnostic_panel(
     output_filename: str = "gpd_diagnostics.png",
     output_key: str = "gpd_diagnostics",
     max_plot_value: float | None = None,
-    stability_legend_loc: str = "lower left",
     stability_threshold_ymax: float = 1.0,
 ) -> dict[str, str]:
     """Write a six-panel POT/GPD diagnostic plot for peak EVT calibration."""
@@ -271,7 +270,7 @@ def write_gpd_diagnostic_panel(
         axes[0].set_ylabel("Count")
         axes[0].set_title("Peak distribution", pad=4)
         axes[0].set_ylim(top=8.0e5)
-        axes[0].legend(frameon=False, loc="upper right", fontsize=7.3, handlelength=1.1)
+        axes[0].legend(frameon=False, loc="upper right", fontsize=8.2, handlelength=1.1)
 
         survival_x = np.sort(values[values >= u])
         if np.isfinite(plot_max):
@@ -341,7 +340,7 @@ def write_gpd_diagnostic_panel(
             frameon=False,
             loc="lower left",
             bbox_to_anchor=(0.06, 0.02),
-            fontsize=7.3,
+            fontsize=8.2,
             handlelength=1.1,
         )
 
@@ -369,7 +368,7 @@ def write_gpd_diagnostic_panel(
         axes[2].set_xlabel(r"Threshold $u$")
         axes[2].set_ylabel("Mean excess")
         axes[2].set_title("Mean residual life", pad=4)
-        axes[2].legend(frameon=False, loc="lower left", fontsize=7.3, handlelength=1.1)
+        axes[2].legend(frameon=False, loc="lower left", fontsize=8.2, handlelength=1.1)
 
         band_u, xi_low, xi_high, scale_low, scale_high = (
             _bootstrap_threshold_stability_band(values, cand_u_plot)
@@ -425,7 +424,7 @@ def write_gpd_diagnostic_panel(
             loc="lower left",
             ncols=3,
             columnspacing=0.7,
-            fontsize=7.3,
+            fontsize=8.2,
             handlelength=1.0,
         )
 
@@ -473,7 +472,7 @@ def write_gpd_diagnostic_panel(
         style_axes(ax_scale, grid=False)
         ax_scale.spines["right"].set_visible(True)
         ax_scale.spines["right"].set_color(GENERATED_COLOR)
-        fig.subplots_adjust(left=0.105, right=0.985, bottom=0.10, top=0.93, wspace=0.62, hspace=0.50)
+        fig.subplots_adjust(left=0.105, right=0.985, bottom=0.10, top=0.93, wspace=0.78, hspace=0.52)
         fig.canvas.draw()
         require_panel_alignment(fig, axes=list(axes), panel_ids=list("abcdef"), strict=True)
         audit_manuscript_render(fig, path.stem)

@@ -13,15 +13,16 @@ from PIL import Image
 from ads.carl.exiD.highway_base import ROOT
 from ads.carl.exiD.highway_development import evaluate_entries, simulate_worlds
 from ads.carl.exiD.independent_seal import approved_weights
+from ads.carl.exiD.native_contact_transitions import summarize as contact_transitions
+from ads.carl.exiD.native_paired_evidence import paired_examples, plot
 from ads.carl.exiD.ramp_cohort import WORLD
 from ads.carl.lanelet import CaRLLanelet
 from ads.common.cross_domain_admission import content_digest
 from ads.common.cross_domain_gate_a import initial_observed_legal, pack_recorded_reference
 from ads.common.cross_domain_playback import frame_table, render
 from ads.common.lanelet_native import logged_past
-from ads.carl.exiD.native_contact_transitions import summarize as contact_transitions
-from ads.carl.exiD.native_paired_evidence import paired_examples, plot
 from ads.common.native_policy_evaluation import ARMS, REGRESSION_COUNT, summarize
+from ads.common.native_repair_world import runtime_hash
 from ads.common.new_ads_adaptation_data import actor_slots
 from ads.common.new_ads_admission import world_assets
 from ads.common.new_ads_cases import freeze
@@ -93,7 +94,7 @@ def records(obs):
     return table
 
 
-def cases(model, obs, seal, traces, selected):
+def cases(obs, seal, traces, selected):
     with np.load(traces, allow_pickle=False) as archive:
         for layer in ("tail", "natural"):
             rows = seal["panels"][layer]
@@ -120,7 +121,7 @@ def cases(model, obs, seal, traces, selected):
             yield meta, scene, ref, past
 
 
-def evaluate(model, stage, arm, shard, shards, device, *, root=None):
+def evaluate(stage, arm, shard, shards, device, *, root=None):
     if not 0 <= shard < shards:
         raise ValueError("Invalid worker partition")
     root = root or ROOT
@@ -138,10 +139,7 @@ def evaluate(model, stage, arm, shard, shards, device, *, root=None):
         "world_executor_sha256": sha256(Path(simulate_worlds.__code__.co_filename)),
         "shards": shards,
     }
-    if model == "carl":
-        from ads.common.native_repair_world import runtime_hash
-
-        protocol.update(native_runtime_sha256=runtime_hash("exiD"), physics_hz=25, policy_hz=10)
+    protocol.update(native_runtime_sha256=runtime_hash("exiD"), physics_hz=25, policy_hz=10)
     folder.mkdir(parents=True, exist_ok=True)
     with (folder / ".protocol.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
@@ -168,7 +166,7 @@ def evaluate(model, stage, arm, shard, shards, device, *, root=None):
             return False
 
         obs = Observations("exiD", WORLD)
-        samples = cases(model, obs, seal, traces, pending)
+        samples = cases(obs, seal, traces, pending)
         policy = CaRLLanelet(device, checkpoint=weights[arm])
         assets = world_assets(obs)
         while batch := list(islice(samples, 16)):
@@ -222,7 +220,7 @@ def contact_timing(tables):
     return pd.DataFrame(rows)
 
 
-def finish(model, stage, device, *, root=None):
+def finish(stage, device, *, root=None):
     root = root or ROOT
     weights, seal, traces = open_seal(root, stage)
     obs = Observations("exiD", WORLD)
@@ -283,18 +281,15 @@ def finish(model, stage, device, *, root=None):
                 )
             rows.append(row)
     pd.DataFrame(rows).to_csv(output / "interaction_by_target_context.csv", index=False)
-    plot(output, "exiD", "final_test")
-    playback(model, device, obs, output, weights, seal, traces, tables)
+    plot(output)
 
-
-def playback(model, device, obs, output, weights, seal, traces, tables):
     def selected_cases(chosen):
-        return cases(model, obs, seal, traces, chosen.__contains__)
+        return cases(obs, seal, traces, chosen.__contains__)
 
-    paired_playback(model, device, obs, output, weights, tables, selected_cases, "final_test")
+    paired_playback(device, obs, output, weights, tables, selected_cases, "final_test")
 
 
-def paired_playback(model, device, obs, output, weights, tables, select, purpose):
+def paired_playback(device, obs, output, weights, tables, select, purpose):
     arms = (ARMS[0], ARMS[-1])
     chosen = paired_examples(tables[arms[0]], tables[arms[1]])
     policies = {arm: CaRLLanelet(device, checkpoint=weights[arm]) for arm in arms}
@@ -347,7 +342,6 @@ def paired_playback(model, device, obs, output, weights, tables, select, purpose
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("model", choices=("carl",))
     parser.add_argument("--stage", choices=("repair", "targeted_repair"), default="repair")
     parser.add_argument("--arm", choices=ARMS)
     parser.add_argument("--shard", type=int, default=0)
@@ -355,6 +349,6 @@ if __name__ == "__main__":
     parser.add_argument("--device", default="cuda")
     args = parser.parse_args()
     if args.arm:
-        evaluate(args.model, args.stage, args.arm, args.shard, args.shards, args.device)
+        evaluate(args.stage, args.arm, args.shard, args.shards, args.device)
     else:
-        finish(args.model, args.stage, args.device)
+        finish(args.stage, args.device)

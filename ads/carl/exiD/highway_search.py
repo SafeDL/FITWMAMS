@@ -37,9 +37,12 @@ from ads.common.native_repair_world import execute
 from ads.common.new_ads_admission import world_assets
 from ads.common.new_ads_cases import freeze
 from ads.common.randomness import named_stream
-from ads.search.trajectory_diversity import representation
+from ads.failure_search.trajectory_diversity import representation
 from diffusion.exid_ind.reference import ReferenceSampler
-from hierarchical_world_model.exid_ind.curved_qualification import encode_scene, reference_envelope
+from hierarchical_world_model.exid_ind.curved_qualification import (
+    encode_scene,
+    reference_envelope,
+)
 from hierarchical_world_model.exid_ind.curved_world import qualify_background
 from normalizing_flow.exid_ind.curved_conditions import Observations, domain_run
 from normalizing_flow.exid_ind.curved_flow import ScenarioSampler

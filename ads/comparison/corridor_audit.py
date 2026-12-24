@@ -11,9 +11,9 @@ import pandas as pd
 import torch
 from threadpoolctl import threadpool_limits
 
-from hierarchical_world_model.rounD import world as round_world
-from hierarchical_world_model.exid_ind import curved_world
 from ads.comparison.frozen_safety import LANELET_RUNS, PROJECT_ROOT, lanelet_evidence
+from hierarchical_world_model.exid_ind import curved_world
+from hierarchical_world_model.rounD import world as round_world
 
 
 def record_changes(counts, name, delta):
@@ -100,9 +100,9 @@ def row_for(monitor, world, meta, arm, expected):
 
 
 def exid(monitor, device):
-    from ads.common.new_ads_admission import world_assets
     from ads.carl.exiD import independent_evaluation as ex
     from ads.carl.exiD.highway_history import ROOT
+    from ads.common.new_ads_admission import world_assets
     from normalizing_flow.exid_ind.curved_conditions import Observations
 
     _, frozen, _ = lanelet_evidence("exiD")
@@ -111,7 +111,7 @@ def exid(monitor, device):
     assets = world_assets(obs)
     oracle = {name: table.set_index("instance_id") for name, table in zip(ex.ARMS, frozen.values(), strict=True)}
     selected = set(frozen["Official"].groupby("source").sample(n=32, random_state=20260926).instance_id)
-    entries = list(ex.cases("carl", obs, seal, refs, selected.__contains__))
+    entries = list(ex.cases(obs, seal, refs, selected.__contains__))
     if len(entries) != len(selected):
         raise ValueError("Missing exiD corridor audit pairs")
     for arm in ex.ARMS:

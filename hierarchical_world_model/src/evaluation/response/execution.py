@@ -5,6 +5,8 @@ from time import perf_counter
 import numpy as np
 import torch
 
+from process_dataset.shared.recording_split import sha256
+
 from ...config import WorldModelConfig
 from ...core.dynamics import KinematicTrafficDynamics
 from ...highway import UnicycleDynamicsVehicleMixin, _highway_classes
@@ -12,11 +14,11 @@ from ...influence_graph import build_dynamic_interaction_relations
 from ...maneuver_initialization import ObservedManeuverAutonomous
 from ...npc_experiments.road import _vehicle_state
 from ...reaction_controller import ReactionControllerContext
-from .data import DT, OUT, SEED, identity_rank, sha
 from ...shared_evaluation import load_shared_components
 from ...stochastic_drivers.driver_policy import physical_leader_observation
 from ...stochastic_drivers.idm_population import sample_theta
 from ...stochastic_drivers.online import calibrated_mobil_parameters
+from .data import DT, OUT, SEED, identity_rank
 
 
 class ConditionalTargetAutonomous(ObservedManeuverAutonomous):
@@ -163,7 +165,10 @@ def execute_protocol(source, draws, population, fit, *, baseline, observed):
     policy = make_policy(population, fit, draws, baseline)
     length, actors = source["valid"].shape
     steps = length - 25
-    batch = lambda x: torch.as_tensor(np.broadcast_to(x, (repeats, *x.shape)).copy())
+
+    def batch(x):
+        return torch.as_tensor(np.broadcast_to(x, (repeats, *x.shape)).copy())
+
     current = batch(source["states"][24])
     history, history_valid = batch(source["states"][:25]), batch(source["valid"][:25])
     dimensions = batch(source["dimensions"])
@@ -274,8 +279,8 @@ def run_event(row):
         "event_id": event_id,
         "status": "complete",
         "elapsed_s": perf_counter() - started,
-        "output_sha256": sha(destination),
-        "source_sha256": sha(OUT / "sources" / (event_id + ".npz")),
+        "output_sha256": sha256(destination),
+        "source_sha256": sha256(OUT / "sources" / (event_id + ".npz")),
         "sequences": 66,
         "rollout_sequences": 33,
     }

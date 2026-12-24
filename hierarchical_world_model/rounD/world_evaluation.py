@@ -1,19 +1,20 @@
 """Load and verify the frozen roundabout world and choose controlled stimuli."""
 
-from functools import lru_cache
 import hashlib
 import json
+from functools import lru_cache
 
 import numpy as np
 
 from ads.common.instances import file_hash
-from hierarchical_world_model.rounD.world import Control, NPC, WorldAssets, leader_for, merge_gap
+from hierarchical_world_model.rounD.world import NPC, Control, WorldAssets, leader_for, merge_gap
 from normalizing_flow.rounD.conditions import observed_frames
 from process_dataset.rounD.config import HISTORY, RESULTS, SEED, WORK
-from process_dataset.rounD.road import RoundaboutRoadGraph
+from process_dataset.rounD.road import road_graph
 from tools.artifact_paths import PROJECT_ROOT as ROOT
 from tools.artifact_paths import relocated_source_digest, resolve_artifact_path
 
+graph = road_graph
 DIRECTORY = RESULTS / "world_assets"
 WORLD_SOURCES = (
     "process_dataset/rounD/config.py", "process_dataset/rounD/road.py",
@@ -26,11 +27,6 @@ WORLD_SOURCES = (
 
 def scene_seed(event_id):
     return (SEED + int(hashlib.sha256(event_id.encode()).hexdigest()[:12], 16)) % 2 ** 63
-
-
-@lru_cache(maxsize=1)
-def graph():
-    return RoundaboutRoadGraph()
 
 
 @lru_cache(maxsize=1)
@@ -76,7 +72,7 @@ def initial_stimuli(row, scene, ref):
                 tests["entry_acceleration"] = (frame, other + 1)
         if "circulating_brake" not in tests and scene.paths[0].lane(ref[0, frame, 4]) in circulate:
             for i, other in enumerate(states[1:], 1):
-                other_velocity, gap = leader_for(scene.paths[i], other, states[:1], size[:1], size[i])
+                _, gap = leader_for(scene.paths[i], other, states[:1], size[:1], size[i])
                 if present[i, frame] and 4 < gap < 16 and other[3] >= 4 and ego[3] >= 5 and other[3] > .72 * ego[3]:
                     tests["circulating_brake"] = (frame, i)
                     break

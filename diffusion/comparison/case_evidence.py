@@ -21,8 +21,8 @@ from diffusion.exid_ind.evaluation import (
 )
 from normalizing_flow.exid_ind.curved_conditions import KNOTS, Observations
 from normalizing_flow.shared.utils import select_device
-from process_dataset.rounD.config import HISTORY
 from process_dataset.exid_ind.curved_slots import FRAMES
+from process_dataset.rounD.config import HISTORY
 from process_dataset.shared.recording_split import sha256
 from tools.artifact_paths import PROJECT_ROOT
 from tools.dataset_paths import world_component, world_directory

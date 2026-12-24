@@ -1,9 +1,9 @@
 """Read-only official planner comparison on sealed Lanelet2 cases."""
 
 import argparse
-from functools import lru_cache
 import hashlib
 import json
+from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
