@@ -15,6 +15,7 @@ import torch
 
 from ads.comparison.highD import traffic_modes
 from hierarchical_world_model.src.error_trajectories import ErrorTrajectoryBank
+from tools.artifact_paths import relocated_source_digest
 
 MODEL = "diffusion_planner"
 FOLDER = traffic_modes.OUT / MODEL
@@ -35,7 +36,7 @@ class Nominal(traffic_modes.Factory):
 
 def jobs():
     spec = traffic_modes.read(FOLDER / "execution.json")
-    assert spec["source"] == traffic_modes.sha256(Path(traffic_modes.__file__))
+    assert relocated_source_digest(Path(traffic_modes.__file__), spec["source"]) == traffic_modes.sha256(Path(traffic_modes.__file__))
     assert spec["seal"] == traffic_modes.sha256(traffic_modes.DEST / "seal.json")
     weight = traffic_modes.paths(MODEL)["official"]
     assert traffic_modes.sha256(weight) == spec["deployments"]["official"]

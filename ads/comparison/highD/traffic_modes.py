@@ -1,5 +1,6 @@
 """Paired pure-weight highD traffic modes; reuse the initial-state challenge witness library."""
 
+from dataclasses import dataclass, field
 from functools import lru_cache
 from multiprocessing import get_context
 from pathlib import Path
@@ -8,8 +9,17 @@ import sys
 from time import perf_counter
 import numpy as np
 import pandas as pd
+import torch
 
-from ads.comparison.highD import shield_attribution as s
+from ads.carl.front_brake_policy import CaRLFrontBrakePolicy
+from ads.carl.policy import CaRLPolicy
+from ads.carl.repair_protocol import OUTPUT as CARL_RESULTS
+from ads.carl.repair_protocol import settings as carl_settings
+from ads.common import world
+from ads.common.environment import PolicyEnvironment
+from ads.common.expert import Candidate, execute_candidate
+from ads.common.instances import GeneratedInstance
+from ads.common.randomness import PolicyRandomContext
 from ads.comparison.highD.safety_stream import (
     CACHE,
     DEST,
@@ -20,12 +30,74 @@ from ads.comparison.highD.safety_stream import (
     sha256,
     read,
 )
-from ads.common import world
-from ads.common.expert import Candidate, execute_candidate
-from hierarchical_world_model.comparison import path_control as control
-from hierarchical_world_model.comparison.response_test import LoggedRoute, thresholds
-from hierarchical_world_model.comparison.branches import AlwaysAutonomous
 from ads.comparison.lane_mechanism import alignment
+from ads.diffusion_planner.front_brake_policy import FrontBrakePolicy
+from ads.diffusion_planner.policy import DiffusionPlannerPolicy
+from ads.diffusion_planner.repair_cohorts import FINAL as PLANNER
+from ads.diffusion_planner.repair_cohorts import read as read_json
+from ads.diffusion_planner.repair_cohorts import verify
+from hierarchical_world_model.comparison import path_control as control
+from hierarchical_world_model.comparison.branches import AlwaysAutonomous
+from hierarchical_world_model.comparison.response_test import LoggedRoute, thresholds
+
+
+@dataclass
+class Episode:
+    instance: object
+    context: PolicyRandomContext
+    environment: PolicyEnvironment
+    observation: object
+    info: dict
+    reward: float = 0.0
+    done: bool = False
+    triggers: list = field(default_factory=list)
+
+
+@torch.inference_mode()
+def plans(policy, episodes, decision):
+    if not episodes:
+        return []
+    if policy.algorithm == "carl":
+        policy.network.eval()
+        observations = [policy.tensors(episode.observation) for episode in episodes]
+        inputs = {key: torch.cat([row[key] for row in observations]) for key in observations[0]}
+        action = policy.network(inputs, deterministic=True)[0].cpu().numpy()
+        if action.shape != (len(episodes), 2) or not np.isfinite(action).all():
+            raise ValueError("Batched CaRL inference produced an invalid action")
+        return [(item, None) for item in action]
+    output = policy.native_sample([episode.observation for episode in episodes],
+                                  [(episode.context, decision) for episode in episodes]).cpu().numpy()
+    actions = np.concatenate((output[..., :2], np.arctan2(output[..., 3:4], output[..., 2:3])), axis=-1)
+    if actions.shape != (len(episodes), 80, 3) or not np.isfinite(actions).all():
+        raise ValueError("Native batched inference produced an invalid plan")
+    return [(action, None) for action in actions]
+
+
+_SOURCES = {"carl": CARL_RESULTS / "independent", "diffusion_planner": PLANNER}
+
+
+def frozen_inputs(algorithm):
+    folder = _SOURCES[algorithm]
+    report = read_json(folder / "report.json")
+    specification = read_json(verify(report["freeze"]))
+    seal = read_json(verify(specification["cohorts"]))
+    models = {name: verify(ref) for name, ref in specification["models"].items()}
+    config = carl_settings() if algorithm == "carl" else specification["settings"]
+    return seal, models, config
+
+
+s = SimpleNamespace(
+    CaRLFrontBrakePolicy=CaRLFrontBrakePolicy,
+    CaRLPolicy=CaRLPolicy,
+    DiffusionPlannerPolicy=DiffusionPlannerPolicy,
+    Episode=Episode,
+    FrontBrakePolicy=FrontBrakePolicy,
+    GeneratedInstance=GeneratedInstance,
+    PolicyEnvironment=PolicyEnvironment,
+    PolicyRandomContext=PolicyRandomContext,
+    frozen_inputs=frozen_inputs,
+    plans=plans,
+)
 
 OUT = DEST / "mechanism"
 

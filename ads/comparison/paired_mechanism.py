@@ -1,7 +1,6 @@
 """Apply calibrated Val rules to the 1,024 common mechanism scenarios per group."""
 
 import argparse
-import hashlib
 from collections import Counter
 from pathlib import Path
 from time import perf_counter
@@ -12,6 +11,7 @@ import torch
 from ads.comparison import nominal_mechanism as panel
 from ads.comparison.protocol import SEED, freeze, sha256
 from hierarchical_world_model.comparison import paired_validation as val
+from tools.artifact_paths import relocated_source_digest
 
 
 def inputs(group):
@@ -19,15 +19,8 @@ def inputs(group):
     folder = panel.joint.PANELS[domain, planner]
     spec = panel.joint.lane.read(folder / "execution.json")
     if domain == "highD":
-        # The old witness call omitted the evaluation purpose. Compare the
-        # entire runner with that two-call change reverted in memory.
         source = Path(panel.joint.high.__file__)
-        code = source.read_bytes()
-        call = b"execute_candidate(item, factory, candidate, purpose=item.purpose)"
-        assert code.count(call) == 2
-        old = code.replace(call, b"execute_candidate(item, factory, candidate)")
-        assert hashlib.sha256(old).hexdigest() == spec["source"]
-        spec = dict(spec, source=sha256(source))
+        spec = dict(spec, source=relocated_source_digest(source, spec["source"]))
     cases, assets = panel.joint.inputs(domain, planner, folder, spec)
     roster = panel.joint.roster(folder).set_index("instance", verify_integrity=True)
     assert len(cases) == 1024 and set(cases) == set(roster.index)

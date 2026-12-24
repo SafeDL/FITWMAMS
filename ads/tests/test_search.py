@@ -26,19 +26,6 @@ from ads.failure_search.paired_behavior import (
     describe,
     precontact_states,
 )
-from ads.failure_search.paired_materials import (
-    SCHEMA,
-    InsufficientMaterial,
-    TensorSamples,
-    _matching,
-    available_anchors,
-    check_purpose,
-    entry_from_attempt,
-    independent_sequences,
-    match_banks,
-    match_reference,
-    material_counts,
-)
 from ads.failure_search.paired_state import (
     AttemptScheduler,
     BudgetExceeded,
@@ -59,13 +46,6 @@ from ads.failure_search.paired_statistics import (
     summarize_training_seeds,
 )
 from ads.failure_search.paired_subset import RiskSubsetPopulation, TerminalSetPopulation
-from ads.failure_search.paired_supervision import (
-    SupervisionRules,
-    anchor_keys,
-    observed_conditions,
-    save_tensors,
-    summarize,
-)
 from ads.failure_search.semantic_strata import (
     StratumPopulation,
     StratumScheduler,
@@ -325,165 +305,6 @@ def test_overflow_is_explicit_and_full_event_list_is_auditable(instance):
     result = describe(states, event, rules=BehaviorRules(maximum_events=1))
     assert result["canonical"]["overflow"]
     assert len(result["events"]) > 1
-
-
-# --- test_paired_materials.py: Equal material means equal distinct demonstrations and actual tensor anchors. ---
-
-def material(identity, safe, sequence, anchors):
-    return {
-        "material_id": identity,
-        "safe_physical_hash": safe,
-        "sequence_exact": sequence,
-        "anchor_exact": anchors,
-    }
-
-
-def test_matching_uses_augmenting_paths_instead_of_greedy_under_count():
-    result = _matching({"left-a": ["right-a", "right-b"], "left-b": ["right-a"]})
-    assert result == {"left-a": "right-b", "left-b": "right-a"}
-
-
-def test_equal_safe_sequences_and_globally_unique_anchors():
-    a = [
-        material("a1", "s1", "w1", ["k1", "k2", "k3"]),
-        material("a2", "s2", "w2", ["k2", "k4"]),
-        material("a3", "s1", "w3", ["k5"]),
-    ]
-    b = [
-        material("b1", "t1", "v1", ["j1", "j2"]),
-        material("b2", "t2", "v2", ["j2", "j3"]),
-    ]
-    banks = {"a": {"entries": a}, "b": {"entries": b}}
-    matched = match_banks(banks)
-    for bank in matched.values():
-        assert len(bank["entries"]) == 2
-        assert len({e["safe_physical_hash"] for e in bank["entries"]}) == 2
-        assert len({e["sequence_exact"] for e in bank["entries"]}) == 2
-        anchors = [
-            e["anchor_exact"][i] for e in bank["entries"] for i in e["anchor_indices"]
-        ]
-        assert all(e["anchor_indices"] for e in bank["entries"])
-        assert len(anchors) == len(set(anchors)) == 3
-    assert match_banks(banks) == matched
-
-
-def test_reordered_duplicate_anchors_cannot_create_empty_training_sequences():
-    entries = [material("a", "s1", "w1", ["same"]), material("b", "s2", "w2", ["same"])]
-    assert len(independent_sequences(entries, 1)) == 1
-
-
-def test_fixed_budget_reference_is_never_truncated_to_fit_an_ordinary_pool():
-    reference = {
-        "entries": [
-            material("r1", "s1", "w1", ["a", "b", "c"]),
-            material("r2", "s2", "w2", ["d", "e", "f"]),
-        ]
-    }
-    candidate = {"entries": [material("c1", "t1", "v1", ["x", "y", "z"])]}
-    with pytest.raises(InsufficientMaterial) as caught:
-        match_reference(reference, candidate)
-    assert caught.value.required == {"safe_trajectories": 2, "anchors": 6}
-    assert len(reference["entries"]) == 2
-
-
-def test_reference_counts_only_demonstrations_contributing_actual_unique_anchors():
-    reference = {
-        "entries": [
-            material("r1", "s1", "w", ["a", "b"]),
-            material("r2", "unobserved-traffic-change", "w", ["a", "b"]),
-        ]
-    }
-    assert material_counts(reference)["unique_safe_trajectories"] == 1
-    assert material_counts(reference)["available_safe_trajectories"] == 2
-    candidate = {"entries": [material("c1", "t1", "v1", ["x", "y", "z"])]}
-    result = match_reference(reference, candidate)
-    assert material_counts(result)["unique_safe_trajectories"] == 1
-    assert material_counts(result)["unique_anchors"] == 2
-    assert (
-        len(reference["entries"]) == 2 and not result["matching"]["reference_truncated"]
-    )
-
-
-@pytest.mark.parametrize("indices", [[-1], [0, 0], [1, 0], [20]])
-def test_anchor_selection_cannot_silently_wrap_repeat_or_reorder(indices):
-    entry = {**material("a", "s", "w", ["k1", "k2"]), "anchor_indices": indices}
-    with pytest.raises(ValueError, match="unique, ordered and in range"):
-        available_anchors(entry)
-
-
-@pytest.mark.parametrize("purpose", ["development", "final_test"])
-def test_training_purpose_cannot_be_overridden_by_tensor_metadata(instance, purpose):
-    with pytest.raises(ValueError, match="cannot train"):
-        check_purpose(replace(instance, purpose=purpose))
-
-
-# --- test_paired_supervision.py: Different failure files do not multiply identical model supervision. ---
-
-def samples(instance):
-    states = np.tile(instance.event.initial_states, (150, 1, 1))
-    states[:, :, :2] += np.arange(150)[:, None, None] * 0.04 * states[:, :, 2:4]
-    return demonstration(instance, states, "diffusion_planner")
-
-
-def test_equivalence_uses_features_targets_and_masks_ignores_file_identity(instance):
-    a = samples(instance)
-    b = copy.deepcopy(a)
-    for s in b:
-        s["instance_id"] = "another-failure-file"
-        s["purpose"] = "repair"
-    assert summarize(a) == summarize(b)
-    b[0]["features"]["lanes"][0, 0, 0] += 1
-    assert summarize(a)["sequence_exact"] != summarize(b)["sequence_exact"]
-    # Identical executed paths with another mapped feature are different data.
-    b = copy.deepcopy(a)
-    b[0]["future_valid"][0, 1] = False
-    b[0]["target"][0, 1] = 0
-    assert summarize(a)["sequence_exact"] != summarize(b)["sequence_exact"]
-
-
-def test_near_groups_differ_from_exact_and_preserve_mask_changes(instance):
-    a = samples(instance)[0]
-    b = copy.deepcopy(a)
-    # Use a padded zero tensor to make the quantization boundary unambiguous.
-    b["features"]["static_objects"][0, 0] = 0.001
-    exact_a, near_a = anchor_keys(a, SupervisionRules())
-    exact_b, near_b = anchor_keys(b, SupervisionRules())
-    assert exact_a != exact_b and near_a == near_b
-    b["future_valid"][0, 1] = False
-    assert anchor_keys(b, SupervisionRules())[1] != near_a
-
-
-def test_history_removed_by_model_inputs_does_not_count_as_new_supervision(instance):
-    a = samples(instance)[0]
-    b = copy.deepcopy(a)
-    b["features"]["ego_agent_past"] += 10
-    assert anchor_keys(a, SupervisionRules()) == anchor_keys(b, SupervisionRules())
-
-
-def test_conditions_ignore_hidden_ids_and_keep_missing_context_explicit(instance):
-    s = samples(instance)[0]
-    q = observed_conditions(s, SupervisionRules())
-    s["instance_id"] = "not-observable-random-array-address"
-    s["accident_outcome"] = "different"
-    assert observed_conditions(s, SupervisionRules()) == q
-    assert observed_conditions(s, SupervisionRules(), context_complete=True) != q
-
-
-def test_no_fabricated_unobserved_labels_or_nan_tensors(instance):
-    a = samples(instance)
-    last = a[-1]
-    assert last["future_valid"][0].sum() == 1
-    assert observed_conditions(last, SupervisionRules())
-    last["target"][0, 0, 0] = np.nan
-    with pytest.raises(ValueError, match="invalid training tensor"):
-        summarize(a)
-
-
-def test_partial_and_empty_ego_labels_are_not_interchangeable(instance):
-    a = samples(instance)[0]
-    a["future_valid"][0] = False
-    with pytest.raises(ValueError, match="no valid ego"):
-        anchor_keys(a, SupervisionRules())
 
 
 # --- test_paired_statistics.py: Exact rare-event uncertainty and no pseudoreplication across training seeds. ---

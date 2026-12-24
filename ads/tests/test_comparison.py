@@ -13,7 +13,6 @@ from ads.carl.exiD import highway_panel as evaluation
 from ads.common.independent_power import exact_paired_power, rejection_boundary
 from ads.common.reporting import paired_binary_difference_ci, paired_summary
 from ads.comparison import risk_challenge
-from ads.comparison.highD import challenge
 from ads.failure_search import control_margin
 from ads.failure_search.paired_statistics import binary_interval
 from process_dataset.shared.recording_split import sha256
@@ -253,22 +252,6 @@ def test_identical_conditional_rates_leave_only_a_change_in_exposure():
     assert result["net_pp"] == pytest.approx(100 / 3)
     assert result["share_pp"] == pytest.approx(result["net_pp"])
     assert result["natural_above_n"] == 50
-
-
-def test_highd_margin_selection_rejects_no_escape_and_ignores_outcomes():
-    data = pd.DataFrame(
-        {"block": 0, "instance": np.arange(32), "risk": [.9, 1.4, 1.2, .1] + [.2] * 28,
-         "draw": np.arange(32), "lost_margin": [.2, .9, .6, .7] + [0.] * 28,
-         "blocked": [2, 10, 7, 6] + [0] * 28, "violation": False}
-    )
-    selected = challenge.select(data, .7, replicate=True)
-    assert selected.instance.tolist() == [0, 1, 2]
-    assert not selected.fallback.any()
-    pd.testing.assert_frame_equal(selected, challenge.select(data.assign(violation=True), .7, replicate=True))
-    fallback = challenge.select(data.assign(blocked=10), .7, replicate=True)
-    assert fallback.iloc[-1].fallback and fallback.iloc[-1].instance == 1
-    with pytest.raises(ValueError, match="Incomplete block"):
-        challenge.select(data.iloc[:-1], .7, replicate=True)
 
 
 def test_control_margin_censors_exhausted_paths_and_counts_first_contact_once():

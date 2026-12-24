@@ -23,7 +23,7 @@ from ads.comparison import natural_repair_selection as selection
 from ads.comparison import natural_repair_training as training
 from ads.comparison import route_challenge
 from ads.comparison.closed_loop_acceptance_report import sealed_registry
-from ads.comparison.highD import challenge, natural_keep, safety_stream
+from ads.comparison.highD import natural_keep, safety_stream
 from ads.comparison.highD import traffic_modes as high_modes
 from ads.comparison.protocol import ADS, SEED, sha256
 
@@ -180,7 +180,11 @@ def _validate(table, keys, weight):
 
 def _high_paths(planner):
     # 直接定位已签发的官方权重，避免通过独立评测报告查找路径。
-    return {"official": supply.REPOSITORY / challenge.MODELS[planner]}
+    models = {
+        "carl": "ads/carl/artifacts/official.pth",
+        "diffusion_planner": "ads/diffusion_planner/artifacts/model.pth",
+    }
+    return {"official": supply.REPOSITORY / models[planner]}
 
 
 def _weight(group, name, out_root):

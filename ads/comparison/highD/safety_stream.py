@@ -13,18 +13,57 @@ from ads.common.instances import GeneratedSource, array_hash, json_hash
 from ads.common.new_ads_cases import freeze
 from ads.common.randomness import PolicyRandomContext
 from ads.common.setup import load_world
-from ads.comparison.highD.early_stream import (
-    CACHE,
-    MODEL,
-    OUTPUT,
-    SEED,
-    cohort_settings,
-    history,
-)
+from ads.comparison.highD.reference_risk import ROOT as HIGHD_ROOT
 from ads.comparison.protocol import TABLES, seed, sha256
-from ads.diffusion_planner.repair_cohorts import read
+from ads.diffusion_planner.repair_cohorts import (
+    OUTPUT,
+    PRIOR,
+    cohort_settings,
+    historical_usage,
+    read,
+)
 
+CACHE = Path("/tmp/fitwmams_highd_challenge")
+MODEL = "diffusion_planner"
+SEED = 20260926
 DEST = OUTPUT.parents[1] / "safety"
+
+
+def history():
+    """Collect archived highD instance/root/exogenous hashes for stream isolation."""
+    keys = ["instance", "root", "exogenous"]
+    report = OUTPUT / "braking"
+    challenge = HIGHD_ROOT / "challenge"
+    student = report / "student"
+    known = set(read(OUTPUT / "materials/split.json")["connected_roots"]["roots_to_component"])
+    for x in read(OUTPUT / "materials/keep_inventory.json")["rows"]:
+        known.update([x["root"], x["instance"], x["parent"], x["exogenous"]])
+    for path in HIGHD_ROOT.rglob("*_identities.json"):
+        for x in read(path):
+            known.update([x["root"], x["instance_id"], x["exogenous_sha256"]])
+    for path in [
+        PRIOR / "used_holdouts.csv",
+        HIGHD_ROOT / "carl/repair/independent/paired.csv",
+        *[OUTPUT / "independent" / f"{k}_generated.csv" for k in ("tail", "natural")],
+    ]:
+        known.update(pd.read_csv(path, usecols=["instance_id", "root", "exogenous_sha256"]).values.ravel())
+    for path in [challenge / "pool.csv", challenge / "replication/pool.csv"]:
+        known.update(pd.read_csv(path, usecols=keys).values.ravel())
+    for name in ("training_stream", "natural_development"):
+        known.update(pd.read_csv(report / f"{name}.csv")[keys].values.ravel())
+    known.update(
+        pd.read_csv(report / "archived_development.csv")[
+            ["instance_id", "root", "exogenous_sha256"]
+        ].values.ravel()
+    )
+    known.update(pd.read_csv(student / "streams.csv")[keys].values.ravel())
+    used, _ = historical_usage()
+    known.update(used)
+    known.discard(None)
+    known.update(pd.read_csv(student / "independent/panel.csv")[keys].values.ravel())
+    for path in (OUTPUT / "materials").rglob("*.json"):
+        known.update(re.findall(r"[0-9a-f]{64}", path.read_text()))
+    return known
 SIZES = {
     "calibration": 256,
     "natural": 1024,
