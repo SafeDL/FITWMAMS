@@ -12,7 +12,8 @@ from ads.common.instances import GeneratedInstance, array_hash, file_hash
 from ads.common.reporting import write_json
 from ads.common.setup import REPO_ROOT, load_world
 from ads.diffusion_planner.capability_materials import generate_pool
-from ads.failure_search.repair_comparison_search import SEED, SETTINGS
+SEED = 20260926
+SETTINGS = REPO_ROOT / "ads/configs/highd.yaml"
 from tools.artifact_paths import read_artifact_json as read
 from tools.artifact_paths import resolve_artifact_path
 

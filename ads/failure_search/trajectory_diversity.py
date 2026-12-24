@@ -160,3 +160,44 @@ def analyze(stage, table_path, methods, output):
                 })
         print(f"{stage} repeat {repetition}: {len(values)} saved outputs analyzed", flush=True)
     return summaries, comparisons, provenance
+
+
+def coverage(events, shapes):
+    indices = events.attempt.to_list()
+    dist = np.zeros((len(indices), len(indices)))
+    for i, key in enumerate(indices):
+        for j in range(i):
+            dist[i, j] = dist[j, i] = distance(shapes[key], shapes[indices[j]])
+    order, radii = cover_order(dist, events.instance_id.to_list())
+    assert len(order) == len(indices)
+    return pd.Series(
+        dict(zip([indices[i] for i in order], radii, strict=True)), dtype=float
+    )
+
+
+def counts(data, signature, shapes, steps):
+    failures = data[data.F & data.f_at.le(steps)]
+    cases = data[data.Q & data.q_at.le(steps)]
+    assert set(cases.attempt) <= set(failures.attempt)
+    result = {"budget": steps}
+    for name, events in (("failure", failures), ("witnessed", cases)):
+        distinct = events.drop_duplicates(signature)
+        per_root = distinct.root_id.value_counts()
+        result.update(
+            {
+                name + "_raw": len(events),
+                name + "_roots": events.root_id.nunique(),
+                name + "_distinct": len(distinct),
+                name + "_collision": int(distinct.collision.sum()),
+                name + "_offroad": int(distinct.offroad.sum()),
+                name + "_max_share": per_root.max() / len(distinct)
+                if len(distinct)
+                else np.nan,
+            }
+        )
+        radii = coverage(distinct, shapes)
+        for radius in RADII_M:
+            result[f"{name}_cover_{radius:g}m"] = int((radii > radius).sum())
+    return result
+
+

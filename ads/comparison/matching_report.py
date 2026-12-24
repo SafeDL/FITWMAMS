@@ -7,9 +7,9 @@ from multiprocessing import get_context
 import numpy as np
 import pandas as pd
 
-from ads.comparison import discovery_tables as metrics
 from ads.comparison import matching_search as study
 from ads.comparison.protocol import TABLES, sha256
+from ads.failure_search import trajectory_diversity as metrics
 from ads.failure_search.matching import offline
 
 LIMIT = study.trial.LIMIT

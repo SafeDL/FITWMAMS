@@ -6,7 +6,7 @@ Flow 采样车辆槽位、初态与交互结点，Diffusion 生成约 6 s 的背
 | --- | --- | --- |
 | [config.yaml](config.yaml) | `highD` 世界、跟踪与交接默认配置 | [highD 配置](config.yaml) |
 | [src/](src/) | 共享 `core/` 与 `highD` 跟踪、交接、`stochastic_drivers/`、`npc_experiments/`、`evaluation/` | [跟踪](src/tracking.py) · [接管](src/takeover.py) · [自主交通](src/npc_experiments/road.py) |
-| [highD/](highD/) | `highD` 误差轨迹／驾驶模型／桥接标定、事实回归与受控干预脚本 | [事实评价](highD/evaluate_bridge.py) · [受控干预](highD/evaluate_bridge_interventions.py) |
+| [highD/](highD/) | `highD` 误差轨迹／驾驶模型／桥接标定、事实回归与受控干预脚本 | [受控干预](highD/evaluate_bridge_interventions.py) |
 | [exid_ind/](exid_ind/) | `exiD` 与 `inD` 共用 Lanelet2 执行层、走廊预检、NPC 标定、回放核查、评价与准入 | [参数配置](exid_ind/configs.yaml) · [匝道与交叉口执行](exid_ind/curved_world.py) · [走廊预检](exid_ind/curved_support.py) · [回放核查](exid_ind/replay/) |
 | [rounD/](rounD/) | `rounD` 环岛路由世界、标定、交接、事实／受控评价与准入 | [rounD 世界](rounD/world.py) · [rounD 结果](../results/hierarchical_world_model/rounD/README.md) |
 | [comparison/](comparison/) | 四域移交判据与接管效果 | [共形移交](comparison/conformal_evaluation.py) · [强制接管](comparison/style_evaluation.py) · [自然首次接管](comparison/style_benchmark_b.py) · [四域汇总](comparison/style_consolidate.py) |

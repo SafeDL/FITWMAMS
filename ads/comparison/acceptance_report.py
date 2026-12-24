@@ -6,12 +6,12 @@ import numpy as np
 import pandas as pd
 
 from ads.comparison import acceptance as study
-from ads.comparison import discovery_tables as metrics
 from ads.comparison import mixture_estimates as mixtures
 from ads.comparison.acceptance_execution import ARMS
 from ads.comparison.acceptance_power import paired_bounds
 from ads.comparison.highD import initial_context
 from ads.comparison.protocol import TABLES, seed, sha256
+from ads.failure_search import trajectory_diversity as metrics
 
 
 def paired(control, candidate, usable):

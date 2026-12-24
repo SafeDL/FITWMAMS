@@ -12,11 +12,46 @@ from unittest.mock import patch
 import numpy as np
 import pandas as pd
 import torch
+from scipy.special import rel_entr
 
 from ads.comparison.protocol import SEED, freeze, sha256
 from hierarchical_world_model.comparison import compliant_validation as val
 from hierarchical_world_model.comparison import conformal_train as train
-from hierarchical_world_model.comparison.compliant_report import DISPLAY_NAMES_ZH
+
+DISPLAY_NAMES = {
+    "R": "Reference Trajectory Tracking (Log Replay)",
+    "A": "Full Autonomous Background Traffic",
+    "Route-IDM": "Route-Constrained IDM",
+    "Det": "LitSim-style Deterministic Conflict-Triggered Handover",
+    "Nom": "Zero-Error Nominal Paired Control",
+    "Emp": "Empirical-Error Selective Handover (16-Pair Baseline)",
+    "Single-Fixed": "Single-Branch Two-State Unpaired Control",
+    "Paired-Emp": "Step-Wise Coupled Counterfactual Selective Handover",
+    "Paired-Emp-GateOnly": "Gate-Only Paired Design Ablation",
+    "Compliant-Paired-Emp": "Three-State Compliant Design Ablation",
+    "Paired-Nom": "Zero-Error Two-State Paired Control",
+}
+DISPLAY_NAMES_ZH = {
+    "R": "全程参考轨迹跟踪（实录回放）",
+    "A": "全程自主背景交通",
+    "Route-IDM": "沿参考路径的智能驾驶员模型调速",
+    "Det": "类 LitSim 确定性冲突触发移交",
+    "Nom": "零误差标称配对对照",
+    "Emp": "冻结 16 对经验误差移交基线",
+    "Single-Fixed": "单分支二态无配对对照",
+    "Paired-Emp": "基于加权经验测度的逐步耦合反事实选择性移交",
+    "Paired-Emp-GateOnly": "仅门控配对设计消融",
+    "Compliant-Paired-Emp": "三态顺应微调设计消融",
+    "Paired-Nom": "零误差二态配对对照",
+}
+
+
+def divergence(p, q):
+    """Row-wise Jensen-Shannon divergence in nats between count rows."""
+    p = p / np.maximum(p.sum(-1, keepdims=True), 1)
+    q = q / np.maximum(q.sum(-1, keepdims=True), 1)
+    m = 0.5 * (p + q)
+    return 0.5 * (rel_entr(p, m).sum(-1) + rel_entr(q, m).sum(-1))
 from hierarchical_world_model.comparison.conformal_train import ROOT, folder
 from hierarchical_world_model.exid_ind import compliant_control as curved
 from hierarchical_world_model.src import compliant_straight as straight
@@ -1442,7 +1477,6 @@ FEATURES = {
 
 def factual_summary(domain):
     from ads.comparison.intervals import Clusters, interval
-    from hierarchical_world_model.comparison.compliant_report import divergence
 
     dest = folder(domain)
     raw = pd.read_csv(dest / "factual_windows.csv.gz")
@@ -2110,7 +2144,6 @@ def assess(
 def figures(tables):
     from matplotlib.colors import LinearSegmentedColormap, PowerNorm
 
-    from hierarchical_world_model.comparison.compliant_report import DISPLAY_NAMES
     from tools.figure_paths import save_research_figure
     from tools.plot_style import (
         PAPER_BG_NEUTRAL,

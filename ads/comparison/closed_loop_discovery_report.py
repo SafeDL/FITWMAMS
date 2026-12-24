@@ -10,8 +10,8 @@ import numpy as np
 import pandas as pd
 
 from ads.comparison import closed_loop_discovery as study
-from ads.comparison import discovery_tables
 from ads.comparison.protocol import ADS, SEED, seed, sha256
+from ads.failure_search import trajectory_diversity as discovery_tables
 from ads.failure_search.matching import offline
 from ads.failure_search.submodular_coverage import (
     RADII,

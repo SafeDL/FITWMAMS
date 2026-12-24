@@ -415,17 +415,6 @@ def test_second_observation_step_matches_two_action_alignment(hold, speed, actio
     np.testing.assert_allclose(predicted[0].numpy(),actual,atol=1e-10)
 
 
-def test_reference_release_requires_the_leader_to_remain_observable():
-    from ads.carl.exiD.native_interaction_strata import maneuver
-    ref=np.zeros((2,20,6))
-    ref[1,:,0]=12.
-    ref[:,:,3]=16.
-    ref[1,9:,1]=4.
-    scene=SimpleNamespace(paths=[SimpleNamespace(lane_end=[100.])], route_keys=["11:", "11:"],
-                          size=np.array([[4.8,1.9],[4.8,1.9]]),activity=np.array([[0,19],[0,19]]))
-    assert maneuver(scene,ref,"front_only","through") == ("corridor_release",9)
-    scene.activity[1,1]=8
-    assert maneuver(scene,ref,"front_only","through")[0] == "following"
 
 
 # --- exiD off-road terminal geometry ---

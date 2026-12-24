@@ -281,82 +281,6 @@ def test_physical_playback_certificate():
     np.testing.assert_array_equal(a, b)
 
 
-def test_promotion_requires_all_gates(monkeypatch):
-    import pandas as pd
-
-    from hierarchical_world_model.comparison import compliant_report as report
-
-    monkeypatch.setattr(report, "DOMAINS", ["highD"])
-    output = {}
-    monkeypatch.setattr(report, "write", output.__setitem__)
-    table = pd.DataFrame(
-        [
-            dict(
-                arm=a,
-                domain="highD",
-                ade_m=1.0 if a == ARMS[4] else 2.0,
-                neutral_rate=0.0,
-                prefix_equal=True,
-                max_switch_error_m=0.0003,
-                wall_ratio=1.5,
-            )
-            for a in ARMS
-        ]
-    )
-    checks = table.assign(audited=10)
-    steps = pd.DataFrame(
-        [
-            dict(
-                domain="highD",
-                selected=True,
-                agreement_vs_64=1.0,
-                neutral_match_64=True,
-            )
-        ]
-    )
-    control = pd.DataFrame(
-        [
-            dict(
-                arm=a,
-                domain=d,
-                added=17 if d == "exiD" else 0,
-                emp_archive_differences=0,
-            )
-            for a in ARMS
-            for d in ("exiD", "rounD", "inD")
-        ]
-    )
-    panel = table.assign(
-        planner="carl",
-        collisions=[3, 3, 2, 2, 1, 3],
-        handovers=[5, 5, 4, 4, 2, 3],
-        late=0,
-        missed=0,
-        unknown_target=0,
-        cf_triggers=3,
-        emp_archive_differences=0,
-    )
-
-    def decision(arm=ARMS[4]):
-        report.assess(table, checks, steps, control, panel)
-        return output["decision"].set_index("arm").loc[arm]
-
-    assert decision().passed and decision().strict_superiority
-    control.loc[control.domain == "exiD", "added"] = 18
-    assert not decision().passed
-    control.loc[control.domain == "exiD", "added"] = 17
-    table.loc[table.arm == ARMS[4], "ade_m"] = 3.0
-    assert not decision().passed
-    table.loc[table.arm == ARMS[4], "ade_m"] = 1.0
-    panel.loc[panel.arm == ARMS[4], "missed"] = 1
-    assert not decision().passed
-    panel.loc[panel.arm == ARMS[4], "missed"] = 0
-    steps["agreement_vs_64"] = 0.5
-    assert not decision().passed
-    steps["agreement_vs_64"] = 1.0
-    panel.loc[panel.arm == ARMS[4], "handovers"] = 4
-    assert decision().passed and not decision().strict_superiority
-    assert decision(ARMS[2]).passed
 
 
 def _convoy(offset=0.0, speed=10.0, frames=150):
@@ -398,7 +322,7 @@ def test_marginal_features_leader_corridor_and_bins():
 
 
 def test_batch_divergence_matches_scalar_jsd():
-    from hierarchical_world_model.comparison.compliant_report import divergence
+    from hierarchical_world_model.comparison.conformal_evaluation import divergence
     from hierarchical_world_model.src.npc_experiments.metrics import jsd_nats
 
     rng = np.random.default_rng(20260926)
@@ -450,90 +374,15 @@ def test_micro_kinematics_and_local_stats():
 def test_display_names_cover_every_world_without_bare_codes():
     import re
 
-    import pandas as pd
-
     from hierarchical_world_model.comparison import compliant_factual as factual
-    from hierarchical_world_model.comparison.compliant_report import (
+    from hierarchical_world_model.comparison.conformal_evaluation import (
         DISPLAY_NAMES,
         DISPLAY_NAMES_ZH,
-        annotate_names,
     )
 
     for mode in (*factual.MODES, *ARMS, "Nom"):
         assert mode in DISPLAY_NAMES and mode in DISPLAY_NAMES_ZH
     for name in (*DISPLAY_NAMES.values(), *DISPLAY_NAMES_ZH.values()):
         assert not re.search(r"\b(Emp|Det|Nom|R|A)\b", name)
-    table = annotate_names(pd.DataFrame(dict(arm=["R", ARMS[4]], x=[1, 2])))
-    assert list(table.columns) == ["arm", "display_name_en", "display_name_zh", "x"]
-    with pytest.raises(AssertionError):
-        annotate_names(pd.DataFrame(dict(arm=["unknown"])))
 
 
-def test_benchmark_d_gates(monkeypatch):
-    import pandas as pd
-
-    from hierarchical_world_model.comparison import compliant_factual as factual
-    from hierarchical_world_model.comparison import compliant_report as report
-
-    monkeypatch.setattr(report, "DOMAINS", ["highD"])
-    output = {}
-    monkeypatch.setattr(report, "write", output.__setitem__)
-    table = pd.DataFrame(
-        [
-            dict(arm=a, domain="highD", ade_m=1.0, neutral_rate=0.0, prefix_equal=True, max_switch_error_m=0.0003, wall_ratio=1.0)
-            for a in ARMS
-        ]
-    )
-    checks = table.assign(audited=10)
-    steps = pd.DataFrame([dict(domain="highD", selected=True, agreement_vs_64=1.0, neutral_match_64=True)])
-    control = pd.DataFrame(
-        [dict(arm=a, domain=d, added=0, emp_archive_differences=0) for a in ARMS for d in ("exiD", "rounD", "inD")]
-    )
-    panel = table.assign(
-        planner="carl", collisions=3, handovers=[5, 5, 4, 4, 2, 3], late=0, missed=0,
-        unknown_target=0, cf_triggers=3, emp_archive_differences=0,
-    )
-    modes = ["R", "A", "Route-IDM", "Det", "Emp", *factual.PAIRED]
-    assert ARMS[3] not in modes
-    accuracy = pd.DataFrame(
-        [
-            dict(
-                domain="highD",
-                mode=m,
-                ade=1.0,
-                fde=2.0,
-                npc_exit=2 if m in ("R", ARMS[2], ARMS[4]) else 1,
-            )
-            for m in modes
-        ]
-    )
-    jsd = pd.DataFrame(
-        [
-            dict(domain="highD", mode=m, feature=f, jsd_nats=v)
-            for m, v in (
-                ("R", 0.01),
-                ("Det", 0.01),
-                ("Emp", 0.01),
-                ("A", 0.2),
-                ("Route-IDM", 0.3),
-                *[(a, 0.02) for a in factual.PAIRED],
-            )
-            for f in ("speed", "gap")
-        ]
-    )
-
-    def passed(arm=ARMS[2]):
-        report.assess(table, checks, steps, control, panel, accuracy, jsd)
-        return output["decision"].set_index("arm").loc[arm]
-
-    row = passed(ARMS[2])
-    assert row.passed and row.factual_ade and row.factual_fde and row.factual_npc_exit and row.marginal_jsd
-    assert passed(ARMS[3]).passed and passed(ARMS[4]).passed
-    accuracy.loc[accuracy["mode"] == ARMS[2], "ade"] = 1.5
-    assert not passed().passed and not passed().factual_ade
-    accuracy.loc[accuracy["mode"] == ARMS[2], "ade"] = 1.0
-    accuracy.loc[accuracy["mode"] == ARMS[2], "npc_exit"] = 3
-    assert not passed().factual_npc_exit and not passed().passed
-    accuracy.loc[accuracy["mode"] == ARMS[2], "npc_exit"] = 2
-    jsd.loc[jsd["mode"] == ARMS[2], "jsd_nats"] = 0.25
-    assert not passed().marginal_jsd and not passed().passed

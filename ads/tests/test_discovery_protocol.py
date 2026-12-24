@@ -9,11 +9,10 @@ from ads.comparison.discovery_decision import (
     formal_counts,
     screen,
 )
-from ads.comparison.discovery_tables import counts
 from ads.comparison.highD.discovery import StraightMeter
 from ads.comparison.nominal_mechanism import compare
 from ads.comparison.physical_budget import Exhausted
-from ads.failure_search.trajectory_diversity import representation
+from ads.failure_search.trajectory_diversity import counts, representation
 from hierarchical_world_model.src.core.dynamics import KinematicTrafficDynamics
 
 
