@@ -1,172 +1,158 @@
 > 备注：除非明确指令，否则不允许自动更改。
 
-# FITWMAMS 代码清理计划（第二轮）
+# FITWMAMS 代码与产物安全清理计划（第四轮：R1+R2 收口后）
 
-本计划在首轮清理收口提交 `595d3e3f` 之上重新遍历全仓编制，与已完成的 `results/`、`figures/` 产物清理相互独立，维护 [RESEARCH.md](RESEARCH.md) 第 3.2–3.4 节的方法创新与 [EXPERIMENTS.md](EXPERIMENTS.md) 第 7–11 节的封存证据链，遵循 [INVARIANTS.md](INVARIANTS.md) 与 [CLEAN.md](CLEAN.md)。本文件仅为方案，本轮尚未执行第二轮删除或改动。
+本计划基于已完成并验证的第三轮（R1 + R2）收口提交 `f42c56b2` 重新核查全仓编制，维护 [RESEARCH.md](RESEARCH.md) 第 3.2–3.4 节的方法创新与 [EXPERIMENTS.md](EXPERIMENTS.md) 第 7–11 节的封存证据链，遵循 [INVARIANTS.md](INVARIANTS.md) 与 [CLEAN.md](CLEAN.md)。本文件仅为执行方案，当前尚未执行第四轮源码或 `results/` 删除。
 
 ---
 
-## 1. 首轮收口与当前工程基线
+## 1. 已完成清理台账与当前工程基线（`f42c56b2`）
 
-### 1.1 首轮清理已完成（已验证，无需重复）
+### 1.1 前三轮清理收口摘要
 
-| 提交 | 内容 |
+| 轮次与提交 | 内容与量化结果 |
 | --- | --- |
-| `12995cf3` | 第一批：删除 `75` 个无引用脚本（`74` 个死代码及 `trial_report.py`）、`2` 份 `results/evt/highD/risk_validation/source/` 历史源码快照与全部缓存，同步 [EXPERIMENTS.md](EXPERIMENTS.md) 第 210 行及 `process_dataset/README.md`；测试零改动。 |
-| `b29d76ed` | 第二批 2A：删除 `77` 个阶段 1–6 已停止或被替代分支与 `2` 个纯历史测试，裁剪 `14` 个混合测试中依赖已删模块的用例并同步 `ads/README.md`、`figures/README.md`、`hierarchical_world_model/README.md`；完整保留 `9` 个可选文件与 `8` 个基础标定和外推回测模块。 |
-| `595d3e3f` | 第四批：重命名 `hierarchical_world_model/comparison/conformal_evaluation.py`、`hierarchical_world_model/comparison/style_evaluation.py` 并同步全部 `13` 个调用方与 README；修复 `5` 处非锁定 `ruff` 缺陷；对 `421` 个安全文件执行 `I001` 导入排序；清理注释和 docstring 中残留的旧内部代号。 |
+| 第一轮 + 第二轮（已推送 `origin/main` `eb46a37c`） | 第一方源码由 `697` 个文件 / `173,231` 行降至 `524` 个文件 / `128,805` 行；第一方 `ruff` 诊断由 `1,030` 降至 `541`；`figures/` 由 `581 MB` 降至 `12 MB`（删除 `570 MB` 非入库历史 GIF，保留全部 `72` 张 300 dpi PNG）。 |
+| 第三轮 R1（`560ba124`） | 删除 `9` 个无引用 `.py` 文件与 `2` 个空目录，裁剪对应测试并同步 `ads/README.md`；`compileall` 与测试通过。 |
+| 第三轮 R2-A（`d44a52ee`） | 解耦 `highD/__main__.py`、`cross_domain_gate_a.py`、`curved_evaluation.py`，删除 `7` 个文件与 `1` 个目录；全量 `pytest` `1,026 passed, 0 failed`。 |
+| 第三轮 R2-B（`82e5ea66`） | 解耦 `repair_action_diagnostics.py`、`traffic_modes.py`、`safety_stream.py`、`continuation_modes.py`、`natural_repair_dev_gate.py`，将 `paired_mechanism.py` 与 `nominal_base_audit.py` 切至 `tools.artifact_paths.relocated_source_digest`，删除 `15` 个历史模块；定向验证与回归通过。 |
+| 第三轮 R2-C（`bd7790c4`） | 内联 `paired()` 与 `precontact_states()` 并更新 `highD/discovery.py`，删除 `11` 个历史模块及对应测试；全量 `pytest` `956 passed, 0 failed`。 |
+| 第三轮 R2-D（`f42c56b2`） | 内联 `_read_supply()`，删除 `closed_loop_handback.py` 与 `matching_report.py`（保留 `route_challenge.py` 与 `control_margin.py` 供 `route_execution.py` 使用），并清零 `7` 个已裁剪文件中残留的 `30` 处 `F401`/`F811`；全量 `pytest` `952 passed, 0 failed`，后置 7 套件复核 `235 passed, 0 failed`。 |
 
-首轮量化结果：第一方源码与测试由 `697` 个文件 / `173,231` 行降至 **`543` 个文件 / `133,618` 行**（净减 **`154` 个文件 / `39,613` 行**，`-22.9%`）；六套全量测试 **`1,085 passed, 0 failed`**；`32` 个基础硬锁文件 SHA-256 零漂移；同口径第一方 `ruff` 诊断由 `1,030` 降至 **`629`**（`-38.9%`），`BLE001`、`PLW0127`、`PLC0414`、`RUF024`、`SIM114`、`PLR1704` 全部清零。
+第三轮（R1 + R2）合计净变更 `73` 个文件、`+257 / -13,415` 行，当前本地 `main` 领先 `origin/main` `5` 个干净提交，尚未推送远端。
 
-### 1.2 当前全仓遍历基线（`595d3e3f`）
+### 1.2 当前全仓实测基线（`f42c56b2`）
 
-| 包 | 文件数 | 行数 |
+| 包 | `.py` 文件数 | 行数 |
 | --- | ---: | ---: |
-| `process_dataset` | 41 | 9,199 |
-| `normalizing_flow` | 33 | 5,985 |
+| `process_dataset` | 37 | 7,963 |
+| `normalizing_flow` | 30 | 5,499 |
 | `diffusion` | 26 | 6,111 |
-| `hierarchical_world_model` | 136 | 43,971 |
-| `ads` | 293 | 66,767 |
-| `tools` | 14 | 1,585 |
-| **合计** | **543** | **133,618** |
+| `hierarchical_world_model` | 129 | 42,397 |
+| `ads` | 245 | 52,183 |
+| `tools` | 13 | 1,494 |
+| **合计** | **480** | **115,647** |
 
-其中业务模块 `456` 个（`113,737` 行）、测试 `54` 个（`19,832` 行）、`__init__.py` `33` 个（`49` 行）。
-
-- **可达性与减重空间：** 以收敛方法 1–3、四套官方出版图件脚本与基础训练/推理入口做纯 AST 导入闭包分析，核心可达 `432` 个业务模块（`108,207` 行）；核心外仅剩 `24` 个（`5,530` 行），全部为明确保留项（`7` 个无入边可运行入口/标定/README 链接脚本 `1,185` 行、`9` 个用户指定保留的可选文件 `1,920` 行、`8` 个基础标定与 EVT 外推回测模块 `2,415` 行）。**核心之外已无无主死代码**；进一步精简完全来自核心内部 `4` 处单行寄生依赖卡点（见第 3.2–3.3 节）。
-- **目录与卫生核查（[CLEAN.md](CLEAN.md) 第 2–3 节）：** 空目录 `0` 个；符号链接 `3/3` 有效（均位于 `external_resources/nuplan_workspace/third_party/`）；业务目录外零散 `.py` 为 `0` 个；运行时上游与外部目录全部完整（`HighwayEnv/` `488 KB`、`external_resources/` `7.7 MB`、`lean4/` `32 KB`、`normalizing_flow/nflows/`、`ads/carl/upstream/`、`ads/diffusion_planner/upstream/`、`ads/flow_planner/artifacts/nuplan_eval_packages/`）。
-- **命名规范（[INVARIANTS.md](INVARIANTS.md) 第 15 条）：** 第一方源码中仅余 `1` 个临时后缀文件名 `ads/carl/exiD/handback_pilot.py`（因自哈希暂留）；`results/` 下含 `pilot` 字样的历史结果目录与 CSV 属冻结产物，不改名。
-- **`figures/` 磁盘分布：** 共 `581 MB`，其中已入库的 300 dpi 官方 PNG 仅 `11 MB`，其余 **`570 MB`（`98.1%`）**为 `.gitignore` 忽略的本地历史阶段 3–4 回放动图（`figures/ads/` 下各 `paired_review/`、`publication/`、`challenge/`、`handback/` 的 `.gif`）。
-- **链接核查：** `doc/` 与全部模块 `README.md` 零新增断链；仅存 `1` 处早于首轮清理的历史断链（[RESEARCH.md](RESEARCH.md) 第 4 节指向已不存在的 `cleanup_plan.md`）。
-- **第一方 `ruff` 基线（`543` 文件，共 `629` 条）：** `C408` `429`（纯风格，默认不改）、`B023` `81`、`RUF046` `38`、`I001` `36`（分布在 `34` 个文件中：`6` 个一级硬锁、`28` 个非硬锁）、`RUF059` `9`、`B019` `6`、`SIM102` `5`、`B008` `5`、`C401` `5`、`PLC0206` `2`、`RUF009` `2`、`RUF012` `2`、`F401` `2`、`F841` `1`、`SIM401` `1`、`PERF402` `1`、`SIM117` `1`、`C413` `1`、`C409` `1`、`RUF007` `1`。
+- **累计减重：** 相对首轮清理前（`697` 文件 / `173,231` 行），已累计净减 **`217` 个文件 / `57,584` 行（`-33.2%`）**；当前第一方目录 **`51`** 个，其中测试文件 **`54`** 个（`17,440` 行）。
+- **测试与硬锁：** 六模块全量 `pytest` 基线 `952 passed, 0 failed`（修导入后 7 套件复核 `235 passed, 0 failed`）；`23` 个阶段 7–11 硬锁文件 SHA-256 `23/23` 零漂移。
+- **第一方 `ruff` 基线（共 `501` 条）：** `F401=0`、`F811=0`；剩余分布为 `C408` `370`、`B023` `59`、`RUF046` `37`、`RUF059` `9`、`I001` `8`、`B019` `6`、`C401` `4`、`B008` `2`、`SIM102` `2`、`PLC0414` `1`、`F841` `1`、`RUF009` `1`、`RUF007` `1`。
+- **`results/` 磁盘快照：** 总计 **`8,595.6 MB`（`123,790` 个文件）**，其中 Git 已入库 `2,532` 个文件，本地未追踪产物占 **`8,210.8 MB`（`121,258` 个文件）**。
+- **文档链接与缓存现状：** [EXPERIMENTS.md](EXPERIMENTS.md) 已清除全部断链、文件夹超链接与易碎 `.py` 源码超链接；`results/` 内 `4` 份历史 README 仍含 `7` 条断链；工作区与子包尚存 `66` 个 `__pycache__` 目录及 `/tmp/r3_hardlock.txt`。
 
 ---
 
-## 2. 创新保护边界与两级 SHA-256 哈希矩阵
+## 2. 核心创新保护边界与 `23` 文件硬锁清单
 
-### 2.1 核心创新与保留清单
+### 2.1 默认完整保留范围
 
-| 类别 | 保护范围 | 策略 |
-| --- | --- | --- |
-| 方法 1（长尾风险控制与生成先验） | `process_dataset/{shared,highD,exid_ind,rounD}`、`normalizing_flow/{highD,exid_ind,rounD/staged_flow.py,shared}`、`diffusion/{highD,exid_ind,rounD,shared}`、`ads/comparison/quota_*.py`、`ads/comparison/acceptance_intake.py`、`ads/comparison/lane_acceptance.py` | 完整保留 |
-| 方法 2（定向共形反事实移交与变分因果风格接管） | `hierarchical_world_model/src/{highway,composition,execution,qualification,takeover,frenet_conformal,style_encoder,style_autonomous,deepening_models,deepening_cascade,deepening_external_npc}.py`、`hierarchical_world_model/{exid_ind,rounD}`、`hierarchical_world_model/comparison/{conformal_*,style_*,deepening_*}.py` | 完整保留，仅拆离 `compliant_report.py` |
-| 方法 3（失效发现、最短交还窗口、自然去重归集与多步走廊对齐修复） | `ads/comparison/{closed_loop_*,discovery_alignment,natural_repair_*,multistep_materials,matching_policy,cross_world_robustness}.py`、`ads/common/{counterfactual_world,handback,handback_fit,handback_lqr,handback_plan,anchored_handback}.py`、五套 ADS 的策略与基础训练 | 完整保留，仅解耦寄生依赖 |
-| 官方图件与公共工具 | `ads/comparison/quota_figures.py`、`hierarchical_world_model/comparison/conformal_style_figures.py`、`hierarchical_world_model/comparison/deepening_figures.py`、`ads/comparison/natural_repair_figures.py`、`tools/`、`lean4/`、`HighwayEnv/` | 完整保留 |
-| 用户指定保留的 `9` 个可选文件 | `ads/common/nuplan/export.py`、`diffusion/comparison/{distribution_score,eight_curves,eight_highd,matched_windows}.py`、`hierarchical_world_model/src/npc_experiments/frozen_road.py`、`normalizing_flow/rounD/{compare_flows,flow,matched}.py` | 完整保留 |
-| 基础标定与 EVT 外推回测 `8` 个文件 | `hierarchical_world_model/src/maneuver_initialization.py`、`hierarchical_world_model/src/npc_experiments/{calibration,residual,road}.py`、`hierarchical_world_model/src/stochastic_drivers/lane_fit.py`、`process_dataset/comparison/{nested_evt,tail_extrapolation}.py`、`process_dataset/rounD/risk_comparison.py` | 完整保留 |
+- **方法 1（长尾风险控制与生成先验）：** `process_dataset/{shared,highD,exid_ind,rounD}`、`normalizing_flow/{highD,exid_ind,rounD/staged_flow.py,shared}`、`diffusion/{highD,exid_ind,rounD,shared}`、`ads/comparison/quota_*.py`、`ads/comparison/acceptance_intake.py`、`ads/comparison/lane_acceptance.py`。
+- **方法 2（定向共形反事实移交与变分因果风格接管）：** `hierarchical_world_model/src/{highway,composition,execution,qualification,takeover,frenet_conformal,style_encoder,style_autonomous,deepening_models,deepening_cascade,deepening_external_npc}.py`、`hierarchical_world_model/{exid_ind,rounD}`、`hierarchical_world_model/comparison/{conformal_*,style_*,deepening_*}.py`。
+- **方法 3（失效发现、最短交还窗口、自然去重归集与原生多步走廊对齐修复）：** `ads/comparison/{closed_loop_*,discovery_alignment,natural_repair_*,multistep_materials,matching_policy,cross_world_robustness}.py`、`ads/common/{counterfactual_world,handback,handback_fit,handback_lqr,handback_plan,anchored_handback}.py` 与五套 ADS 策略及基础训练模块。
+- **外部对比基线与公共资产：** 抗漂移闭环行为克隆与严格因果局部滚动扩散背景车、类 LitSim 确定性冲突触发移交、全程自主背景交通、交叉熵搜索、`4` 套官方出版图件脚本、`tools/`、`lean4/`、`HighwayEnv/`，以及前期用户指定保留的 `9` 个可选文件（`ads/common/nuplan/export.py`、`diffusion/comparison/{distribution_score,eight_curves,eight_highd,matched_windows}.py`、`hierarchical_world_model/src/npc_experiments/frozen_road.py`、`normalizing_flow/rounD/{compare_flows,flow,matched}.py`）。
 
-### 2.2 两级 SHA-256 源码哈希保护矩阵
+### 2.2 阶段 7–11 硬锁清单（`23` 个，严禁改动任何字节）
 
-依据 [CLEAN.md](CLEAN.md) 第 3.4 条及 `tools/artifact_paths.py` 中 `relocated_source_digest` 的实际覆盖情况，将含源码哈希的文件划分为两级：
+`ads/common/native_repair_world.py`、`ads/comparison/acceptance.py`、`ads/comparison/acceptance_execution.py`、`ads/comparison/acceptance_intake.py`、`ads/comparison/end_risk.py`、`ads/comparison/highD/retention.py`、`ads/comparison/lane_mechanism.py`、`ads/comparison/prior_controls.py`、`ads/comparison/quota_isolation.py`、`ads/comparison/quota_report.py`、`ads/comparison/quota_scale.py`、`ads/comparison/quota_spectrum.py`、`ads/comparison/quota_study.py`、`ads/diffusion_planner/front_brake_policy.py`、`ads/failure_search/risk_quota.py`、`ads/flow_planner/rounD/diagnostic_search.py`、`ads/vector_planner/inD/world.py`、`hierarchical_world_model/comparison/compliant_factual.py`、`hierarchical_world_model/comparison/compliant_mechanism.py`、`hierarchical_world_model/exid_ind/curved_world.py`、`process_dataset/exid_ind/lanelet_graph.py`、`process_dataset/rounD/road.py`、`process_dataset/shared/risk_bands.py`。
 
-- **一级硬锁（`42` 个，严禁改动任何字节，包括 `ruff --fix`、导入重排与注释修改）：**
-  - 基础硬锁（`32` 个）：`ads/comparison/closed_loop_supply.py`、`ads/comparison/matching_policy.py`、`ads/comparison/closed_loop_training.py`、`ads/comparison/paired_mechanism.py`、`ads/comparison/highD/traffic_modes.py`、`ads/comparison/quota_knots.py`、`process_dataset/shared/risk_bands.py`、`ads/comparison/acceptance.py`、`ads/comparison/matching_search.py`、`ads/comparison/lane_acceptance.py`、`ads/comparison/highD/natural_keep.py`、`ads/comparison/highD/handback_training.py`、`ads/comparison/highD/continuation_modes.py`、`ads/comparison/highD/nominal_base_audit.py`、`ads/comparison/highD/retention.py`、`ads/comparison/highD/retention_pool.py`、`ads/comparison/highD/safety_stream.py`、`ads/flow_planner/rounD/traffic_modes.py`、`ads/flow_planner/rounD/handback_native.py`、`ads/common/cross_domain_evaluate.py`、`ads/common/cross_domain_seal.py`、`ads/common/cross_domain_search.py`、`ads/common/native_repair_world.py`、`hierarchical_world_model/exid_ind/curved_world.py`、`hierarchical_world_model/exid_ind/curved_qualification.py`、`ads/comparison/joint_mechanism.py`、`ads/comparison/discovery.py`、`ads/comparison/prior_controls.py`、`ads/comparison/search_support.py`、`ads/comparison/lane_mechanism.py`、`process_dataset/exid_ind/lanelet_graph.py`、`process_dataset/rounD/road.py`。
-  - 实测补录硬锁（`10` 个，存在无容错 `sha256` 断言或封存协议路径绑定）：`ads/comparison/quota_spectrum.py`、`ads/comparison/quota_scale.py`、`ads/comparison/acceptance_intake.py`、`ads/comparison/protocol.py`、`ads/carl/exiD/handback_pilot.py`、`process_dataset/highD/run_risk_construction.py`、`process_dataset/shared/risk_construction.py`、`hierarchical_world_model/comparison/compliant_mechanism.py`、`hierarchical_world_model/comparison/compliant_factual.py`、`ads/diffusion_planner/front_brake_policy.py`。
-- **二级容错与非锁定代码：** 经 `tools/artifact_paths.py` 的 `relocated_source_digest`、`recorded_protocol` 或 `read_experiment_json` 归一化源码摘要的文件（如 `ads/vector_planner/inD/admission.py`、`ads/vector_planner/inD/search.py`、`ads/vector_planner/inD/independent.py`、`hierarchical_world_model/exid_ind/curved_evaluation.py`、`hierarchical_world_model/rounD/followup_interaction_regression.py`、`normalizing_flow/exid_ind/curved_conditions.py`）及无源码哈希校验的文件，可安全执行静态卫生、导入排序与定向解耦。
-- **核心文档红线：** 未经用户明确指令，不得修改 `AGENTS.md`、`doc/INVARIANTS.md`、`doc/RESEARCH.md`、`doc/EXPERIMENTS.md`、`doc/CLEAN.md`。
+### 2.3 核心文档保护红线
+
+未经用户明确指令，不得修改 `AGENTS.md`、`doc/INVARIANTS.md`、`doc/RESEARCH.md`、`doc/EXPERIMENTS.md`、`doc/CLEAN.md`。
 
 ---
 
-## 3. 第二轮针对性清理方案（A / B / C / D 四批）
+## 3. 第四轮分级安全清理方案（A / B / C / D 四批）
 
-每批独立验证、独立本地提交，任一批失败均可单独回滚。
+各批相互独立，可按确认范围单独执行、独立验收与回滚；批次 C（本地未追踪产物瘦身）与代码提交分离。
 
-### 3.1 批次 A｜零结构变动静态卫生收口（极低风险）
+### 3.1 批次 A｜零风险静态卫生、`results/` README 断链修复与运行缓存清理
 
-**A1. 修复非硬锁高/中优先 `ruff` 缺陷（零硬锁冲突）：**
+1. **修复 `8` 处无硬锁与自哈希风险的 `ruff` 诊断：**
+   - `I001`（`3` 处）：`ads/carl/repair_protocol.py`、`ads/comparison/highD/traffic_modes.py`、`ads/diffusion_planner/repair_cohorts.py`；
+   - `PLC0414`（`1` 处）：`ads/carl/repair_protocol.py:8`（`save_once as save_once` 为供 `ads/carl/front_brake_policy.py` 使用的显式重导出，改为 `__all__` 声明或标准导入）；
+   - `C401`（`2` 处）：`ads/carl/exiD/base_training.py:88`、`ads/comparison/highD/reference_risk.py:105`；
+   - `SIM102`（`2` 处）：`hierarchical_world_model/rounD/reference_feasibility.py:49`、`tools/upstream_source.py:41`。
+   - **明确跳过：** `23` 硬锁文件上的 `7` 条诊断（`native_repair_world.py` `I001`、`lane_mechanism.py` `I001/C401`、`quota_spectrum.py` `F841`、`front_brake_policy.py` `I001`、`curved_world.py` `RUF009/B008`、`risk_bands.py` `RUF007`）、仍保留早期自哈希约束的 `4` 个文件（`ads/common/cross_domain_seal.py`、`ads/flow_planner/rounD/traffic_modes.py`、`hierarchical_world_model/exid_ind/curved_qualification.py`、`process_dataset/highD/run_risk_construction.py`），以及纯风格或无缺陷项 `C408`、`B023`、`RUF046`、`RUF059`、`B019`。
+2. **修复 `results/` 下 `4` 份历史 README 中的全部 `7` 条断链（均不在受保护 `doc/` 内）：**
+   - `results/ads/dataset_comparison/README.md`（L66、L79、L93，指向已删除的 `challenge_summary.py` 与 `highD/challenge_repair.py`）；
+   - `results/ads/highD/diffusion_planner/repair/paper_evidence/README.md`（L5，指向已删除的 `repair_paper_evidence.py`）；
+   - `results/evt/highD/risk_validation/README.md`（L38 ×2，指向首轮已删除的 `source/run_risk_construction.py` 与 `source/risk_construction.py`）；
+   - `results/hierarchical_world_model/highD/bridge/README.md`（L34，指向已删除的 `support_resolution.py`）。
+3. **清理运行缓存与微型测试收拢：** 清理工作区与子包中的 `66` 个 `__pycache__` 目录及 `/tmp/r3_hardlock.txt`（待最后一次硬锁校验完成后移除）；可选将仅 `8` 行的单用例测试 `ads/tests/test_diagnostic_accounting.py` 并入 `ads/tests/test_curved_planners.py`。
 
-- `ads/carl/repair_protocol.py:8`：`F401`（移除修复 `PLC0414` 后残留的未使用导入 `save_once`）。
-- `ads/common/lanelet_witness.py:60`：`C409`（去除外层多余 `tuple(...)`）。
-- `process_dataset/exid_ind/curved_slots.py:335`：`C413`（去除 `list(sorted(...))` 外层 `list`）。
-- `ads/flow_planner/rounD/gate_a_panel.py:94`：`SIM401`（改用 `data.get("history", None)`）。
-- `hierarchical_world_model/src/deepening_cascade.py:179`：`SIM117`（合并嵌套 `with` 语句）。
-- `hierarchical_world_model/comparison/deepening_final.py:109`：`PERF402`（改用 `list.copy()`）。
-- `ads/tests/test_search.py:1459`：`PLC0206`（改用 `.items()`）。
-- `ads/tests/test_carl.py:342`、`ads/tests/test_curved_planners.py:209`：`RUF012`（规范化测试桩可变类属性）。
-- `ads/vector_planner/inD/repair.py:461`、`process_dataset/shared/safety_envelope_risk.py:408`、`hierarchical_world_model/tests/test_compliant.py:170`：`B008`（避免默认参数函数调用）。
-- `process_dataset/highD/natural_segments.py:49`：`RUF009`（改用 `dataclasses.field(default_factory=...)`）。
-- `ads/carl/repair_samples.py`（`3` 处）与 `normalizing_flow/exid_ind/curved_conditions.py:234`：`B019`（评估改为实例级字典缓存或保留说明）。
-- **明确跳过一级硬锁文件上的诊断：** `ads/comparison/highD/safety_stream.py`（`F401`）、`ads/comparison/quota_spectrum.py`（`F841`）、`ads/comparison/search_support.py`（`PLC0206`）、`hierarchical_world_model/exid_ind/curved_world.py`（`RUF009`、`B008`）、`hierarchical_world_model/exid_ind/curved_qualification.py`（`B008`）、`process_dataset/exid_ind/lanelet_graph.py`（`B019`）、`process_dataset/rounD/road.py`（`B019`）、`process_dataset/shared/risk_bands.py`（`RUF007`）。
+### 3.2 批次 B｜低风险精准源码解耦（预计再减 `7–9` 个 `.py` 文件、约 `950–1,350` 行）
 
-**A2. 剩余非硬锁 `I001` 导入排序收口（`27` 个文件）：**
+全部改动限定在非硬锁文件内，不影响阶段 7–11 任何核心实验脚本：
 
-对以下 `27` 个通过容错或无哈希校验的文件执行 `ruff check --select I001 --fix`，同时严格排除全部 `42` 个一级硬锁文件（含 `ads/diffusion_planner/front_brake_policy.py`、`ads/common/cross_domain_seal.py`、`ads/common/native_repair_world.py`、`ads/comparison/highD/traffic_modes.py`、`ads/comparison/lane_mechanism.py`、`ads/comparison/search_support.py`、`ads/flow_planner/rounD/traffic_modes.py`）：
+- **B1｜前共形静态配对可行性子树（`6` 个文件，`763` 行）：**
+  - `hierarchical_world_model/comparison/paired_validation.py`（`318` 行，当前仅被 `compliant_validation.py` 与 `ads/comparison/paired_mechanism.py` 调用）；
+  - `hierarchical_world_model/src/paired_straight.py`（`178` 行，当前仅被 `test_paired_trajectory.py` 调用）；
+  - `hierarchical_world_model/src/paired_feasibility.py`（`113` 行）；
+  - `hierarchical_world_model/src/paired_trajectory.py`（`55` 行，当前被 `hierarchical_world_model/exid_ind/paired_control.py` 调用）；
+  - `hierarchical_world_model/tests/test_paired_feasibility.py`（`42` 行）与 `hierarchical_world_model/tests/test_paired_trajectory.py`（`57` 行）。
+  - *前置步骤：* 先将 `compliant_validation.py`、`paired_mechanism.py`、`exid_ind/paired_control.py` 实际复用的少量公共辅助函数内联，再移除上述 `6` 个文件；不触碰任何硬锁文件。
+- **B2｜单调用方微工具与零生产引用文件（`3` 项默认 + `1` 项可选，`241–546` 行）：**
+  - `ads/common/physical_identity.py`（`52` 行，仅被 `ads/comparison/highD/discovery.py` 与 `ads/tests/test_common.py` 调用）→ 内联入 `highD/discovery.py` 并清理对应单测后删除；
+  - `hierarchical_world_model/src/maneuver_initialization.py`（`110` 行，仅被 `test_takeover.py` 调用，无生产调用方）；
+  - `hierarchical_world_model/src/stochastic_drivers/lane_fit.py`（`79` 行，仅被 `test_stochastic_drivers.py` 调用，无生产调用方）；
+  - *可选：* `ads/comparison/closed_loop_figures.py`（`305` 行，阶段 10 极小配额旧图脚本，目前仅被 `natural_repair_figures.py` 复用 `3` 个分组常量并由 `test_closed_loop_acceptance.py` 覆盖；若不再重绘阶段 10 旧图，迁出常量后可删，否则保留）。
 
-`ads/carl/exiD/diagnostic_search.py`、`ads/carl/exiD/highway_training.py`、`ads/carl/front_brake_policy.py`、`ads/common/cross_domain_gate_a.py`、`ads/diffusion_planner/label_tracking.py`、`ads/diffusion_planner/prepare_data.py`、`ads/flow_planner/rounD/diagnostic_search.py`、`ads/flow_planner/rounD/gate_a_panel.py`、`ads/tests/test_curved_planners.py`、`ads/vector_planner/inD/independent.py`、`ads/vector_planner/inD/panels.py`、`ads/vector_planner/inD/repair.py`、`hierarchical_world_model/exid_ind/curved_evaluation.py`、`hierarchical_world_model/highD/calibrate_error_trajectories.py`、`hierarchical_world_model/highD/evaluate_bridge.py`、`hierarchical_world_model/highD/evaluate_bridge_interventions.py`、`hierarchical_world_model/rounD/causal_response_validation.py`、`hierarchical_world_model/rounD/fixed_interaction_evaluation.py`、`hierarchical_world_model/rounD/followup_interaction_regression.py`、`hierarchical_world_model/rounD/interaction_evaluation.py`、`hierarchical_world_model/rounD/interaction_support.py`、`hierarchical_world_model/rounD/world_evaluation.py`、`hierarchical_world_model/src/stochastic_drivers/response_data.py`、`hierarchical_world_model/tests/test_round_world.py`、`normalizing_flow/exid_ind/curved_conditions.py`、`normalizing_flow/exid_ind/curved_flow.py`、`process_dataset/shared/source_ranking.py`。
+### 3.3 批次 C｜`results/`（`8,595.6 MB`）本地未追踪大文件安全瘦身
 
-**A3. `81` 处 `B023` 与 `429` 处 `C408` 策略：** 仅定向排查方法 1–3 活跃执行与训练脚本中的 `B023` 是否存在延迟求值闭包隐患（立即求值推导式标记无害）；纯风格 `C408` 明确不改，避免无收益扰动。
+#### C1｜高确定性可释放缓存与已退役先导轨迹（约释放 `1,767.2 MB` / `29,724` 个未追踪文件）
 
-### 3.2 批次 B｜低风险精准解耦减重（释放 `13` 个文件，净减约 `3,000` 行）
+仅删除本地未追踪的中间缓存与已退役先导轨迹，零影响全部 `pytest`、只读汇总表与全部官方图件重绘：
 
-**B1. 拆离 `compliant_report.py`（删除 `1` 个文件，净减约 `557` 行）：**
+| 目标路径与范围 | 未追踪体量 | 活跃读取核查与保留边界 |
+| --- | ---: | --- |
+| `results/hierarchical_world_model/highD/conformal_handover/*_scores.npz` | `986.7 MB`（`18` 文件） | 仅在从头重跑阶段 8/9 校准脚本（`conformal_evaluation.py`、`deepening_upgrades.py`）时读写，可由已保留模型重算再生；不被报表、绘图或 `pytest` 读取。**严格保留**同目录内 `14` 个已入库 JSON/CSV/模型文件。 |
+| `results/ads/exiD/carl/closed_loop/handback/` 未追踪文件 | `245.8 MB`（`22,718` 文件） | 对应先导脚本 `closed_loop_handback.py` 已在 R2-D 退役。**严格保留**同目录内 `31` 个已入库文件（含被 `closed_loop_acceptance.py` 读取的 `choices.csv.gz`）。 |
+| `results/ads/highD/carl/repair/{materials,keep,inputs}/` | `231.1 MB`（`27` 文件） | 早期阶段 2–3 训练中间件，`0` 个活跃读取。**严格保留** `execution/training/final/**`（`30.4 MB`，被 `highD/traffic_modes.py` 读取）与 `independent/`（被 `highD/safety_stream.py` 读取）。 |
+| `results/ads/exiD/carl/handback/` 未追踪文件 | `104.7 MB`（`5,388` 文件） | 阶段 4.2 已停止的两步交还预试轨迹。**严格保留**同目录内 `22` 个已入库汇总文件。 |
+| `results/ads/rounD/flow_planner/handback/` 未追踪文件 | `73.7 MB`（`1,148` 文件） | 阶段 4.2 已停止的两步交还预试轨迹。**严格保留**同目录内 `3` 个已入库汇总文件。 |
+| `results/ads/highD/training_inputs/` 中 `5` 个历史未追踪子目录（`full_budget_materials`、`full_budget_search`、`development_panel`、`prior_independent_panels`、`native_carl`） | `125.2 MB`（`425` 文件） | 早期阶段 2 输入缓存，无活跃读取。**严格保留** `used_holdouts.csv`（`1.86 MB`，虽未入库但被 `capability_materials.py` 主动读取！）、`baseline_corrections/`（`16.5 MB`，被 `repair_cohorts.py` 引用）以及已入库 `README.md`。 |
 
-`hierarchical_world_model/comparison/conformal_evaluation.py` 仅从 `hierarchical_world_model/comparison/compliant_report.py`（`589` 行）引入 `DISPLAY_NAMES`、`DISPLAY_NAMES_ZH`、`divergence`（合计约 `32` 行），且无协议校验其源码哈希。迁出这 `32` 行后删除 `compliant_report.py`，并裁剪 `hierarchical_world_model/tests/test_compliant.py` 中对应旧用例；其余 `6` 个 `compliant_*` 模块（含 `compliant_validation.py`、`compliant_control.py`、`compliant_straight.py`、`compliant_spatial.py`、`compliant_mechanism.py`、`compliant_factual.py`）因阶段 8 基线执行钩子与路径哈希记录继续保留。
+*明确排除出 C1（保持不动）：* `results/ads/highD/failure_search/`（`5.6 MB`，全部 `10` 个文件已入库且存在 `38` 处引用）；`results/ads/highD/challenge/`（`4.4 MB`，全部 `24` 个文件已入库且 `highD/safety_stream.py` 读取 `pool.csv` 与 `replication/pool.csv`）。
 
-**B2. 切断 `discovery_tables.py` 寄生链（删除 `7` 个文件，`1,795` 行）：**
+#### C2｜中度可选释放（确认不再重跑阶段 10 原始分片精炼或保留阶段 10 旧权重时执行，约释放 `1,653.1 MB` / `20,720` 个未追踪文件）
 
-阶段 10–11 活跃脚本 `ads/comparison/closed_loop_discovery_report.py`、`ads/comparison/acceptance_report.py`、`ads/comparison/matching_report.py` 仅调用 `ads/comparison/discovery_tables.py` 的 `coverage`、`counts` 与 `RADII_M`（共约 `38` 行），却将整条阶段 5–6 诊断链拉入核心闭包。将 `coverage`、`counts` 直接并入 `ads/failure_search/trajectory_diversity.py` 并更新 `3` 个调用方后，可删除：
+| 目标路径与范围 | 未追踪体量 | 保留边界与核验要求 |
+| --- | ---: | --- |
+| 五套 ADS `results/ads/*/closed_loop/discovery/` 未追踪原始搜索分片 | `987.4 MB`（`12,913` 文件） | `4,869` 例精炼轨迹已完整落盘于 `supply/`；**严格保留**全部 `117` 个已入库汇总文件，执行前核验 `closed_loop_discovery_report.py` 与 `discovery_alignment.py` 只读不报错。 |
+| 五套 ADS `results/ads/*/closed_loop/training/` 未追踪阶段 10 旧权重 | `550.0 MB`（`87` 文件） | 阶段 11 正式修复权重保存于各域 `closed_loop/natural_repair/`；**严格保留** `24` 个已入库汇总文件。 |
+| `results/evt/highD/risk_validation/execution/` 未追踪逐窗缓存 | `115.7 MB`（`7,720` 文件） | 阶段 1/3 风险校验已完成封存，无活跃读取。 |
 
-- `ads/comparison/discovery_tables.py`（220 行）
-- `ads/comparison/diagnostic_tables.py`（571 行）
-- `ads/comparison/execution_support.py`（89 行）
-- `ads/comparison/joint_tables.py`（182 行）
-- `ads/comparison/search_support.py`（161 行）
-- `ads/comparison/source_support.py`（222 行）
-- `process_dataset/shared/source_ranking.py`（350 行）
+#### C3｜严禁删除的核心封存与活跃依赖清单
 
-同步裁剪 `ads/tests/test_discovery_protocol.py`、`ads/tests/test_diagnostic_accounting.py`、`process_dataset/tests/test_process_dataset.py` 中仅测上述 `7` 模块的用例。注意：因 `ads/comparison/search_support.py` 位于基础硬锁清单，执行 B2 前须确认无任何活跃协议再校验 `search_support.py`；并**严格保留**被可选文件依赖的 `diffusion/comparison/case_evidence.py`、`diffusion/comparison/multidraw.py`、`diffusion/highD/evaluate.py`、`diffusion/exid_ind/evaluation.py`、`process_dataset/highD/run_risk_construction.py`。
+- 全仓全部 **`2,532`** 个 Git 已入库 `results/` 文件；
+- `results/ads/dataset_comparison/{risk_quota,closed_loop}/` 与 `results/hierarchical_world_model/dataset_comparison/{conformal_handover*,style_takeover*,handover_deepening}/`；
+- 五套 ADS 的 `closed_loop/{supply,natural_repair,acceptance,cross_world}/`（含 `4,869` 例精炼轨迹 `minimal.npz` / `full.npz`、阶段 11 最终权重、核心 `5,000 + 5,000` 基线分片与跨世界结果）；
+- 基础权重、对比检查点与活跃输入：`results/ads/inD/vector_planner/base_adaptation/`（`636.6 MB`）、`results/ads/rounD/flow_planner/weights/`（`109.5 MB`）、`results/ads/highD/diffusion_planner/repair/braking/`（含支柱四全部相关检查点）、`results/ads/exiD/carl/repair/{Natural-Keep-Only,Pure-Weight Tail-Repaired}/`、`results/ads/highD/safety/{streams.csv,retention/}`、`results/ads/highD/training_inputs/{used_holdouts.csv,baseline_corrections/}`、`results/{evt,normalizing_flow,diffusion}/` 冻结模型与标定资产。
 
-**B3. 切断 `exiD` 阶段 3 开发评审寄生链（删除 `5` 个文件，`710` 行）：**
+### 3.4 批次 D｜可选深度“极简论文版”源码裁剪（默认不执行，留作用户显式裁决）
 
-`ads/comparison/multistep_materials.py` 与 `ads/carl/exiD/handback_training.py` 仅复用 `ads/carl/exiD/highway_training.py` 的特征构造与多步损失原语，并不使用其顶层引入的阶段 3 开发评审流程。剥离顶层依赖后，可删除：
-
-- `ads/carl/exiD/highway_development.py`（281 行）
-- `ads/carl/exiD/highway_review.py`（267 行）
-- `ads/carl/exiD/native_contact_transitions.py`（44 行）
-- `ads/carl/exiD/native_interaction_strata.py`（46 行）
-- `ads/carl/exiD/native_paired_evidence.py`（72 行）
-
-同步裁剪 `ads/tests/test_carl.py` 中仅依赖 `native_interaction_strata.py` 的用例。
-
-### 3.3 批次 C｜深度架构裁决项（需用户确认后执行）
-
-1. **C1　阶段 2 MAP-Elites 引擎子树（`7` 个文件，`2,174` 行）：** `ads/diffusion_planner/repair_cohorts.py:15` 仅从 `ads/failure_search/repair_comparison_search.py` 引入 `SEED` 与 `SETTINGS` 两个常量，却挂接了整套阶段 2 搜索子系统：`ads/failure_search/repair_comparison_search.py`（246 行）、`ads/failure_search/paired_engine.py`（940 行）、`ads/failure_search/paired_mutation.py`（130 行）、`ads/failure_search/paired_resume.py`（207 行）、`ads/failure_search/paired_runtime.py`（179 行）、`ads/diffusion_planner/reached_states.py`（380 行）、`ads/carl/witness.py`（92 行）。可选：① 仅将常量内联至 `repair_cohorts.py` 完成解耦，保留文件与 `ads/tests/test_search.py` 作历史基线；② 解耦后整批退役 `7` 个模块及对应旧测试。
-2. **C2　核心外现存 `7` 个无入边文件（`1,185` 行）：** 建议固定保留 `2` 个可运行入口与标定脚本（`hierarchical_world_model/exid_ind/__main__.py` `28` 行、`hierarchical_world_model/highD/calibrate_drivers.py` `140` 行）；其余 `5` 个仅被模块 `README.md` 引用的阶段 1–3 脚本待确认去留：`hierarchical_world_model/highD/evaluate_bridge.py`（367 行）、`normalizing_flow/comparison/plot_distribution_evidence.py`（231 行）、`normalizing_flow/exid_ind/curved_flow_evidence.py`（265 行）、`process_dataset/comparison/plot_cross_topology_evt_calibration.py`（64 行）、`process_dataset/comparison/plot_evt_refit.py`（90 行）。
-3. **C3　唯一残留 `*_pilot.py` 与剩余 `6` 个 `compliant_*` 模块：** `ads/carl/exiD/handback_pilot.py`（192 行）因将自身路径与哈希写入 `sources` 暂留；其余 `6` 个 `compliant_*` 模块因基线 `val.gate` 钩子暂留。可选：① 维持冻结原样（零风险）；② 按 [CLEAN.md](CLEAN.md) 第 3.4 条统一迁入 `tools/artifact_paths.py` 的 `read_experiment_json` 容错后，再将 `handback_pilot.py` 语义重命名为 `handback_pool.py` 并精简剩余三态死函数。
-
-### 3.4 批次 D｜工程外围体积与历史断链收尾（独立授权项）
-
-1. **D1　`figures/` 本地被忽略历史回放动图（`570 MB`，占 `figures/` `98.1%`）：** `figures/ads/{highD,exiD,rounD,inD}/` 下各 `paired_review/`、`publication/`、`challenge/`、`handback/` 中的 `.gif` 及 `figures/ads/index.html` 均为 `.gitignore` 忽略的阶段 3–4 本地动图，对应生成脚本已在首轮清理中移除；所有入库 300 dpi 官方 PNG（`11 MB`）严禁触碰。确认不需要本地旧动图预览后即可删除以释放 `570 MB`。
-2. **D2　[RESEARCH.md](RESEARCH.md) 历史断链同步（需显式授权）：** 第 4 节第 1 项仍链接已移除的 `cleanup_plan.md`，获显式授权后可更新为指向 [code_cleanup_plan.md](code_cleanup_plan.md) 并反映当前清理收口状态。
+- **R3-1（收回前期保留的 `9` 个可选文件与早期回测，约 `19` 个文件 / `~5,637` 行）：** `diffusion/comparison/`（`9` 文件）、`normalizing_flow/rounD/{compare_flows,flow,matched}.py`、`hierarchical_world_model/src/npc_experiments/{frozen_road,road}.py`、`ads/common/nuplan/export.py`、`process_dataset/{comparison/*,rounD/risk_comparison.py,highD/run_risk_construction.py}`、`ads/common/batch_evaluation.py`。
+- **R3-2（深切阶段 3–6 `ads` 旧搜索与早期面板，约 `30` 个文件 / `~6,500` 行）：** 需先为相关只读报表引入 `relocated_source_digest` 容错后，拆离旧版 `discovery_*`、`joint_*`、`nominal_mechanism`、`mechanism_tables`、`response_sensitivity`、`route_{challenge,execution}`、`control_margin`、`rounD` 早期搜索脚本及 `inD/{development,independent,admission,effective_search}`。
+- **R3-3（深切 `hierarchical_world_model` 前共形早期消融链，约 `15` 个文件 / `~4,000` 行）：** 抽离场景读取接口后，退役旧版 `nominal`、`branches`、`working_points`、`bridge`、`evaluate_bridge_interventions`、`paired_control` 与 `rounD` 早期交互规则消融脚本。
 
 ---
 
-## 4. 验证门控与预期收益
+## 4. 量化收益汇总与逐批验收门槛
 
-每批执行后依次通过以下门控（全量测试须使用 `python -m pytest` 以保证仓库根在 `sys.path` 中）：
+| 批次 | 性质 | 预计收益 | 风险等级 | 验收门槛 |
+| --- | --- | --- | --- | --- |
+| 批次 A | 静态卫生、断链与缓存 | 修复 `8` 处 `ruff` + `7` 条 `results/` README 断链，清理 `66` 个 `__pycache__` | 极低 | `compileall`、`23/23` 硬锁、相关 `pytest` 通过、`F401/F811=0`、零新增断链 |
+| 批次 B | 低风险源码解耦 | 再减 `7–9` 个 `.py` 文件、约 `950–1,350` 行 | 低 | `compileall`、`23/23` 硬锁、全量 `pytest` 通过、四套官方绘图模块可导入、`F401/F811=0` |
+| 批次 C1 | 未追踪缓存瘦身 | 释放约 **`1,767.2 MB`**（`29,724` 个未追踪文件） | 低 | 零 Git 追踪文件变动、`pytest` 全通、核心表与图件脚本读取正常 |
+| 批次 C2 | 阶段 10 中间分片与旧权重 | 追加释放约 **`1,653.1 MB`**（`20,720` 个未追踪文件） | 中低 | 核验 `117+24` 个入库汇总完好、只读报表无报错 |
+| 批次 D | 极简论文版源码深切 | 可再减约 `~64` 个 `.py` 文件、`~16,000` 行 | 中高 | 每子批独立拆解、全量 `pytest` 与 `relocated_source_digest` 复验 |
 
-```bash
-# 1. 一级硬锁文件字节不变（42 个，扣除 B2 中确认无协议引用的豁免项）
-sha256sum -c /tmp/sha_hardlock_42.txt
-# 2. 语法与字节码编译检查
-conda activate tread && python -m compileall -q process_dataset normalizing_flow diffusion hierarchical_world_model ads tools
-# 3. 六套全量回归
-python -m pytest -q -p no:cacheprovider
-# 4. 第一方同口径静态诊断（排除上游与 vendored 目录）
-python -m ruff check --statistics $(git ls-files '*.py' | grep -vE '^(HighwayEnv/|external_resources/|normalizing_flow/nflows/|ads/(carl|diffusion_planner)/upstream/|ads/flow_planner/artifacts/nuplan_eval_packages/)')
-# 5. 文档边界核查
-git diff --name-only -- AGENTS.md doc/INVARIANTS.md doc/RESEARCH.md doc/EXPERIMENTS.md doc/CLEAN.md
-```
+---
 
-| 批次 | 预期文件变动 | 预期代码/空间收益 | 风险 | 测试影响 | 硬锁影响 |
-| --- | --- | --- | --- | --- | --- |
-| 批次 A | 修改约 `40` 文件，零删除 | 清零非硬锁高/中优先 `ruff` 缺陷与 `27` 个 `I001` | 极低 | 无逻辑变动 | 零触碰 |
-| 批次 B1–B3 | 删 `13` 文件 | 净减约 `3,062` 行（含 `B1` 约 `557`、`B2` `1,795`、`B3` `710`） | 低 | 裁剪 `4` 个混合测试 | 须复核 `search_support.py` |
-| 批次 C1–C3 | 待裁决（至多 `12` 删 + `1` 改名） | 至多约 `3,191` 行 | 中 | 视决策裁剪 | 须先迁容错 |
-| 批次 D1–D2 | 删本地 `.gif`；改 `RESEARCH.md` `1` 处 | 释放磁盘 `570 MB`；清零全仓断链 | 低 | 无 | 无 |
+## 5. 待确认执行选项
 
-**执行前请确认：**
+请直接回复所需范围（未收到明确指令前不执行任何删除）：
 
-1. 是否执行批次 A（零结构变动静态卫生收口）与批次 B（B1–B3 精准解耦，其中 B2 前复核 `search_support.py` 锁定状态）。
-2. 批次 C1（MAP-Elites `7` 模块）选“仅内联解耦保留”还是“解耦后退役”；C2 的 `5` 个仅 README 引用脚本保留还是删除；C3 的 `handback_pilot.py` 是否启用容错后改名。
-3. 批次 D1 是否删除本地被忽略的 `570 MB` 历史回放 `.gif`（保留全部入库 `11 MB` 官方 PNG）。
-4. 批次 D2 是否授权同步更新 [RESEARCH.md](RESEARCH.md) 第 4 节中对 `cleanup_plan.md` 的失效链接。
+- **仅执行批次 A**（最保守：修 `8` 处 `ruff`、`7` 条历史 README 断链与缓存）；
+- **执行批次 A + B**（进一步精简 `7–9` 个旧源码文件，不动 `results/`）；
+- **执行批次 A + B + C1（推荐）**（同时释放约 `1.77 GB` 高确定性未追踪中间缓存，保留全部入库封存表、活跃输入与正式权重）；
+- **在推荐项基础上追加 C2 或指定批次 D 子项（R3-1 / R3-2 / R3-3）**。

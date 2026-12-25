@@ -98,7 +98,7 @@
 1. **效果与代价：**
    五组长尾面板均富集违规，所列权重的十个配对差及各自区间上限均小于零。代价方面：`highD CaRL` 长尾共同安全进度减少 2.40 m，`exiD` 常规碰撞 152 → 157，`rounD` 长尾和常规越界分别为 208 → 221、108 → 127，`inD` 第七轮主种子通过[原协议 20 项判据](../results/ads/inD/README.md)但长尾碰撞仅从 1,115 降至 1,105。
 2. **核查收益来源：**
-   [护盾归因](../results/ads/highD/evaluation/shield_attribution.csv)显示，`highD DP` 的 `early`、`conservative` 纯权重使长尾违规从 129 增至 270、289，叠加防松刹回退后才降至 20、22。为分离额外训练与纠正材料的作用，将修复臂与只做保持训练的对照臂配对：`exiD`、`rounD`、`inD` 长尾净差依次为 −4.22、−4.74、−1.06 pp，常规为 −1.06、−4.16、−2.16 pp（两款 `highD` 策略缺少同批独立保持对照；曲域按实际训练配方解释保持臂，尤其 [`inD` 两臂](../ads/vector_planner/inD/repair.py#L425)均用实录、常规和安全长尾数据，仅修复臂加入失效纠正）。
+   [护盾归因](../results/ads/highD/evaluation/shield_attribution.csv)显示，`highD DP` 的 `early`、`conservative` 纯权重使长尾违规从 129 增至 270、289，叠加防松刹回退后才降至 20、22。为分离额外训练与纠正材料的作用，将修复臂与只做保持训练的对照臂配对：`exiD`、`rounD`、`inD` 长尾净差依次为 −4.22、−4.74、−1.06 pp，常规为 −1.06、−4.16、−2.16 pp（两款 `highD` 策略缺少同批独立保持对照；曲域按实际训练配方解释保持臂，尤其 `inD` 保持与修复两组（`ads/vector_planner/inD/repair.py`）均用实录、常规和安全长尾数据，仅修复臂加入失效纠正）。
 3. **检验局部变异是否覆盖更多初始场景：**
    同一场景的变异继承祖先根（至少出现一个有效失效即为失效根，至少有一个通过应对复验的案例即为合格根）。[历史搜索](../results/ads/dataset_comparison/four_domain_equal_budget.csv)在 `highD` 匹配执行秒数，三曲域每臂各 3 轮、每轮 45 万物理步；自适应与允许变异的均匀对照相比，[失效根 / 复验合格根](../results/ads/dataset_comparison/search_root_overlap.csv)逐轮相加为 `exiD` 147/45 对 119/35、`rounD` 214/137 对 138/84、`inD` 189/97 对 161/75，合格案例数未一致领先。
 4. **核对纠正材料如何进入训练：**
@@ -118,7 +118,7 @@
    L_{\rm brake}=\operatorname{Huber}\big(\max\{0,g(a)-a_0\}\big),\qquad
    g_B(a)=\operatorname{clip}(a,-8,4),\quad g_C(a)=a,
    $$
-   其中 B 比较执行限幅后的加速度，C 比较限幅前请求（见[监督实现](../ads/comparison/highD/student_fit.py)）。
+   其中 B 比较执行限幅后的加速度，C 比较限幅前请求。
 3. **无护盾新独立面板验收：**
    [新独立面板](../results/ads/highD/diffusion_planner/repair/braking/student/independent/paired.csv)每层 3,072 对，均关闭护盾：`Base` / A / B / C 长尾违规为 80 / 160 / 16 / 17，常规为 56 / 78 / 25 / 23。B 相对 `Base` 长尾消除 67、新增 3，常规消除 36、新增 5，净差分别为 −2.08、−1.01 pp。B、C 均达长尾主终点，但 C 的常规共同安全进度差 −0.500929 m 低于 −0.5 m 门槛，[仅 B 通过全部判据](../results/ads/highD/diffusion_planner/repair/braking/student/independent/decision.csv)。[逐例回查](../results/ads/dataset_comparison/braking_retention.csv)发现 B 保留 A 原有 63 项长尾修复中的 59 项，并消除其 143 项新增违规中的 142 项；另一路 `early` 续训 B 在开发集常规进度下降 2.557 m，未进入独立验收。
 
@@ -211,11 +211,11 @@
 
 | 数据集与策略 | 完整轮次 | 四臂去重失效签名 | 失效根 | 1 m 代表 | 4 m 代表 | 复验合格签名 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| [highD CaRL](../results/ads/highD/safety/discovery/formal/carl/) | 5 | 1,639 / 60 / 149 / 97 | 38 / 149 | 421 / 149 | 219 / 149 | 1,638 / 145 |
-| [highD DP](../results/ads/highD/safety/discovery/formal/diffusion_planner/) | 4 | 2,166 / 92 / 166 / 106 | 25 / 166 | 331 / 166 | 148 / 166 | 2,163 / 164 |
-| [exiD CaRL](../results/ads/exiD/carl/diagnostic_search/discovery/formal/carl/) | 5 | 1,354 / 647 / 787 / 759 | 206 / 787 | 865 / 776 | 575 / 755 | 1,091 / 258 |
-| [rounD Flow-Planner](../results/ads/rounD/flow_planner/diagnostic_search/discovery/formal/flow_planner/) | 5 | 1,605 / 643 / 796 / 743 | 298 / 796 | 942 / 796 | 485 / 762 | 1,381 / 501 |
-| [inD VectorPlanner](../results/ads/inD/vector_planner/diagnostic_search/discovery/formal/vector_planner/) | 5 | 1,504 / 1,014 / 1,028 / 979 | 267 / 1,028 | 932 / 954 | 513 / 845 | 1,189 / 494 |
+| highD CaRL | 5 | 1,639 / 60 / 149 / 97 | 38 / 149 | 421 / 149 | 219 / 149 | 1,638 / 145 |
+| highD DP | 4 | 2,166 / 92 / 166 / 106 | 25 / 166 | 331 / 166 | 148 / 166 | 2,163 / 164 |
+| exiD CaRL | 5 | 1,354 / 647 / 787 / 759 | 206 / 787 | 865 / 776 | 575 / 755 | 1,091 / 258 |
+| rounD Flow-Planner | 5 | 1,605 / 643 / 796 / 743 | 298 / 796 | 942 / 796 | 485 / 762 | 1,381 / 501 |
+| inD VectorPlanner | 5 | 1,504 / 1,014 / 1,028 / 979 | 267 / 1,028 | 932 / 954 | 513 / 845 | 1,189 / 494 |
 
    24 个完整轮次中，自适应的签名数每轮均超过三个对手，失效根数每轮均少于纯抽（[DP 第 3 轮](../results/ads/highD/safety/discovery/formal/diffusion_planner/2/full/attempts.csv.gz)有 500/508 个签名来自同一根；按 4 m 统计仅 `highD CaRL` 累计代表数高于纯抽）。局部变异能增加案例产量，但不能据此推断覆盖更多独立缺陷；这批输出未用于训练前述冻结权重。
 
@@ -226,13 +226,13 @@
 
 | 逐例结果 | 总对数 | 背景无效 | 有效对消除 / 新增 | 最坏净变化（起） |
 | --- | ---: | ---: | ---: | ---: |
-| [exiD](../results/ads/exiD/carl/independent/) | 5,000 | 85 | 248 / 49 | −114 |
-| [rounD](../results/ads/rounD/flow_planner/independent/) | 5,000 | 123 | 524 / 280 | −121 |
-| [inD](../results/ads/inD/vector_planner/evaluation/20260926/) | 5,000 | 164 | 113 / 51 | +102 |
+| exiD | 5,000 | 85 | 248 / 49 | −114 |
+| rounD | 5,000 | 123 | 524 / 280 | −121 |
+| inD | 5,000 | 164 | 113 / 51 | +102 |
 
    `inD` 有效对净减 62 起，最坏假设下变为净增 102 起（敏感性上界）。另查分项新增：[`exiD` 新增碰撞](../results/ads/dataset_comparison/exiD_added_events.csv) 31 起（27 起新增综合违规）；[`rounD` 新增越界](../results/ads/dataset_comparison/rounD_added_events.csv)常规 47 起、长尾 65 起（路界外扩 5 cm 后仍有 2、5 起），原边界计数全部保留。
 2. **单独检验纠正增益的扩容设计：**
-   为补足同批保持对照，[另批验收设计](../results/ads/dataset_comparison/acceptance_design.json)为每组每层 7,500 根，`Base`、仅保持和纯权重修复三臂共 225,000 次执行；[分档库存](../results/ads/inD/vector_planner/diagnostic_search/acceptance/tail/inventory.csv)在 `inD` 扩至 15,000 根后四域均可交付每配比 210 根（目前仅完成场景准备，未执行独立验收或分档闭环）。[功效表](../results/ads/dataset_comparison/acceptance_power.csv)中最低组内联合下界 0.924 基于开发集原始标签，未纳入[正式判据](../ads/comparison/acceptance_report.py)对无效及截尾配对的最坏情况要求；正式设计要求长尾修复分别相对 `Base` 和保持臂的保守配对差 99% 区间上限小于零且有效配对区间同时通过，常规能力未设非劣界。
+   为补足同批保持对照，[另批验收设计](../results/ads/dataset_comparison/acceptance_design.json)为每组每层 7,500 根，`Base`、仅保持和纯权重修复三臂共 225,000 次执行；[分档库存](../results/ads/inD/vector_planner/diagnostic_search/acceptance/tail/inventory.csv)在 `inD` 扩至 15,000 根后四域均可交付每配比 210 根（目前仅完成场景准备，未执行独立验收或分档闭环）。[功效表](../results/ads/dataset_comparison/acceptance_power.csv)中最低组内联合下界 0.924 基于开发集原始标签，未纳入正式配对判据对无效及截尾配对的最坏情况要求；正式设计要求长尾修复分别相对 `Base` 和保持臂的保守配对差 99% 区间上限小于零且有效配对区间同时通过，常规能力未设非劣界。
 
 ---
 
@@ -241,9 +241,9 @@
 ### 7.1 为什么改与方法定型
 
 1. **上一版为何作废：**
-   阶段 4.3 的 5,000 根回查与当日上午的首版 M1（210 根/配比）暴露三处缺陷：其一，把三档挤在 $(z(1\%),z(0.1\%)]$ 的窄缝并截去 $>z(0.1\%)$ 的区间；其二，首帧最近邻静态角色锁定在非直道复杂路网（匝道、环岛与交叉口）上误删真实冲突，保留比例 `exiD` 24.2%、`rounD` 27.1%、`inD` 19.5%（`highD` 51.7%）；其三，`highD` 每配比仅 210 根，违规只有个位数。首版的脚本、结果与图件已按 [CLEAN.md](CLEAN.md) 删除，不再保留。长尾结局出来后又发现两个口径问题：[长尾提议在前端要求 $R_{\mathrm{SEI}}>u$](../ads/comparison/lane_acceptance.py)（`exiD` 0.8465、`inD` 0.6028），`exiD`、`inD` 的 $B_1$ 只是尾部内部的低端，与从 0 起算的 `highD`、`rounD` 口径不对称；`inD` 最安全的 4 号路口在 $B_1$ 占 43.0%、在 $B_3$ 占 61.5%，合并率被稀释（辛普森混杂）。
+   阶段 4.3 的 5,000 根回查与当日上午的首版 M1（210 根/配比）暴露三处缺陷：其一，把三档挤在 $(z(1\%),z(0.1\%)]$ 的窄缝并截去 $>z(0.1\%)$ 的区间；其二，首帧最近邻静态角色锁定在非直道复杂路网（匝道、环岛与交叉口）上误删真实冲突，保留比例 `exiD` 24.2%、`rounD` 27.1%、`inD` 19.5%（`highD` 51.7%）；其三，`highD` 每配比仅 210 根，违规只有个位数。首版的脚本、结果与图件已按 [CLEAN.md](CLEAN.md) 删除，不再保留。长尾结局出来后又发现两个口径问题：长尾提议在前端要求 $R_{\mathrm{SEI}}>u$（`lane_acceptance.py`）（`exiD` 0.8465、`inD` 0.6028），`exiD`、`inD` 的 $B_1$ 只是尾部内部的低端，与从 0 起算的 `highD`、`rounD` 口径不对称；`inD` 最安全的 4 号路口在 $B_1$ 占 43.0%、在 $B_3$ 占 61.5%，合并率被稀释（辛普森混杂）。
 2. **改了什么与保持不变的条件：**
-   生成模型（三阶段 Flow、残差 Diffusion）、冻结 `Base` 权重、`Emp` 交通世界、主种子 `20260926` 与关闭护盾均不变，标尺统一取自 [acceptance_intake.py](../ads/comparison/acceptance_intake.py) 的全母集冻结参数。新增读数：分级风险区间 $B_1=\{R_{\mathrm{SEI}}\le z(1\%)\}$、$B_2=(z(1\%),z(0.1\%)]$、$B_3=(z(0.1\%),m_{\mathrm{obs}}]$（$m_{\mathrm{obs}}$：`highD` 1.3825、`exiD` 1.4237、`rounD` 1.4730、`inD` 1.3296），外推区 $(m_{\mathrm{obs}},u-\beta/\xi)$ 仅描述，$R_{\mathrm{SEI}}\ge u-\beta/\xi$ 的 OOS 样本不入分档；删除静态角色锁定；按 $k_s^{\text{common}}=\min(k_s^{\text{evt}},k_s^{\text{emp}})$ 逐站比例分层，四域每配比 600 根，`highD`、`rounD`、`inD` 另设 1,200 根；经验分位仅作一致性核验参照（[INVARIANTS.md](INVARIANTS.md) 第 16 条）；补报站点标准化 CMH 检验与碰撞/越界拆解；补跑自然先验池中 $R_{\mathrm{SEI}}\le u$ 的基座 $B_0$，使梯度对称为 $B_0\to B_1'=(u,z(1\%)]\to B_2\to B_3$。
+   生成模型（三阶段 Flow、残差 Diffusion）、冻结 `Base` 权重、`Emp` 交通世界、主种子 `20260926` 与关闭护盾均不变，标尺统一取自 `acceptance_intake.py` 的全母集冻结参数。新增读数：分级风险区间 $B_1=\{R_{\mathrm{SEI}}\le z(1\%)\}$、$B_2=(z(1\%),z(0.1\%)]$、$B_3=(z(0.1\%),m_{\mathrm{obs}}]$（$m_{\mathrm{obs}}$：`highD` 1.3825、`exiD` 1.4237、`rounD` 1.4730、`inD` 1.3296），外推区 $(m_{\mathrm{obs}},u-\beta/\xi)$ 仅描述，$R_{\mathrm{SEI}}\ge u-\beta/\xi$ 的 OOS 样本不入分档；删除静态角色锁定；按 $k_s^{\text{common}}=\min(k_s^{\text{evt}},k_s^{\text{emp}})$ 逐站比例分层，四域每配比 600 根，`highD`、`rounD`、`inD` 另设 1,200 根；经验分位仅作一致性核验参照（[INVARIANTS.md](INVARIANTS.md) 第 16 条）；补报站点标准化 CMH 检验与碰撞/越界拆解；补跑自然先验池中 $R_{\mathrm{SEI}}\le u$ 的基座 $B_0$，使梯度对称为 $B_0\to B_1'=(u,z(1\%)]\to B_2\to B_3$。
 
 ### 7.2 怎样检验
 
@@ -278,7 +278,7 @@
 ### 7.4 如何复核
 
 1. **封存与复用：**
-   长尾与自然两侧共 75,000 条冻结 `Base` 结局保存在 [base](../results/ads/dataset_comparison/risk_quota/base) 与 [natural_base](../results/ads/dataset_comparison/risk_quota/natural_base)，供步骤 E 直接读取；跑完后严禁依据这些结局回改分档或调参。该轮已完成，不得重跑 `quota_study`、`quota_knots` 或 `quota_spectrum` 的 `seal` 与分组执行，只允许 `quota_cache`、`quota_spectrum` 报告与 `quota_figures` 的只读复核。
+   长尾与自然两侧共 75,000 条冻结 `Base` 结局保存在 `results/ads/dataset_comparison/risk_quota/` 下的 `base` 与 `natural_base` 目录，供步骤 E 直接读取；跑完后严禁依据这些结局回改分档或调参。该轮已完成，不得重跑 `quota_study`、`quota_knots` 或 `quota_spectrum` 的 `seal` 与分组执行，只允许 `quota_cache`、`quota_spectrum` 报告与 `quota_figures` 的只读复核。
 2. **清理：**
    首版 M1 的 `quota_proposals.py`、`quota_roles.py`、`quota_prefix.py`，`results/ads/dataset_comparison/` 顶层的旧配额、角色、前缀、跨区间表，各域 `quota_base`、`quota_proposals` 目录和三张旧图均已删除；阶段 4.3 的账本表与图保留。
 3. **图件：**
@@ -296,7 +296,7 @@
 2. **方法定型（前端“何时移交”+ 后端“如何接管”一体化）：**
    - **前端（Step 1）：** 统一前瞻视界 $H=1.6\ \mathrm{s}$（40 个 25 Hz 物理步 / 8 个 5 Hz 节点）。四域各自仅用本域 `Train` 录像训练轻量路线 Frenet 双分支 1D-CNN/MLP 异方差预测器（`0.40 s` 因果历史 + `0.12 s` 因果平滑差分 + 物理运动学 $O(t^2)$ 有界尺度头，$\beta\text{-NLL}$ $\beta=0.5$）。在线仅对黑盒被测 ADS 自车前向预测 1 次，沿两车最近接近法向量投影单边一维定向标准差；离线仅在本域 `Val` 单边有序车对上校准 $(1-\alpha)$ 分位数 $q_{1-\alpha}$，配合带紧擦穿透守卫（$\epsilon_{\min}=0.02\ \mathrm{m}$）的单调双分支反事实判据，并让跟驰压力与通道释放等辅助判据统一复用同一预测器（彻底脱离静态经验误差库）。
    - **后端（Step 2）：** 四域各自仅用本域 `Train` 独立训练可观测性感知的变分因果风格编码器（读取移交前 `1.80 s` / 10 个 5 Hz 采样点及三路证据门控，结构保证无社会交互证据 $e_{\mathrm{soc}}=0$ 时后验均值与标准差精确退回先验），联合可微 IDM 20 步前向展开轨迹损失、MOBIL/冲突区让行似然与 KL 正则拟合。在 `highD` 与 `exiD` 验证集上同台对比四组接管变体（既有规则基座、变分因果风格编码器加原物理基座、风格条件紧凑平滑 Frenet 走廊网格规划器、风格条件可微物理基座加走廊限幅神经残差），择优锁定 **变分因果风格编码器加原物理基座** 推广至全部四域。
-   - **工程排障记录：** `rounD Flow-Planner` 在 GPU 批宽 `8` 下运行机制集时出现批内浮点计算耦合，导致同批未移交场景在第 `61` 帧自车 `x` 坐标产生约 $1.4\times 10^{-5}$ 漂移并触发首个移交前前缀一致性断言；在 [style_benchmark_b.py](../hierarchical_world_model/comparison/style_benchmark_b.py) 中仅将 `WIDTH['rounD']` 改为 `1` 并对汇总面板加 `.sort_index()` 后，零改参、零重训完成全部 `1,024` 场景闭环与四域统一汇总。
+   - **工程排障记录：** `rounD Flow-Planner` 在 GPU 批宽 `8` 下运行机制集时出现批内浮点计算耦合，导致同批未移交场景在第 `61` 帧自车 `x` 坐标产生约 $1.4\times 10^{-5}$ 漂移并触发首个移交前前缀一致性断言；在 `style_benchmark_b.py` 中仅将 `WIDTH['rounD']` 改为 `1` 并对汇总面板加 `.sort_index()` 后，零改参、零重训完成全部 `1,024` 场景闭环与四域统一汇总。
 
 ### 8.2 怎样检验
 
@@ -416,7 +416,7 @@
 1. **全量回归与产物保护：**
    五模块测试 `pytest -q process_dataset/tests normalizing_flow/tests diffusion/tests hierarchical_world_model/tests ads/tests` 全量通过（**`1,042 passed, 108 warnings in 251.15s`**）；`11,910` 份受保护文件（含 `AGENTS.md`、`doc/*` 及阶段 8 封存产物）经 SHA256 逐一核验无改动。冻结目录 `m2b_final/` 中两列内部旧列名（`final_wallclock_ratio_vs_emp`、`wallclock_ratio_vs_emp`）保留原样，全部新汇总表与 6 张图件展示名均使用规范全称。
 2. **原始表与图件入口：**
-   - **数据目录：** [convergence](../results/hierarchical_world_model/dataset_comparison/handover_deepening/convergence/) · [upgrades](../results/hierarchical_world_model/dataset_comparison/handover_deepening/upgrades/) · [integrated](../results/hierarchical_world_model/dataset_comparison/handover_deepening/integrated/) · [external_npc](../results/hierarchical_world_model/dataset_comparison/handover_deepening/external_npc/) · [four_pillars](../results/hierarchical_world_model/dataset_comparison/handover_deepening/four_pillars/)
+   - **数据目录：** 统一位于 `results/hierarchical_world_model/dataset_comparison/handover_deepening/` 下（含 `convergence`、`upgrades`、`integrated`、`external_npc`、`four_pillars` 五个子目录，核心源表链接见第 9.3 节）
    - **300 dpi 蓝橙图件（Times New Roman）：** [M2-A 收敛曲线](../figures/hierarchical_world_model/dataset_comparison/handover_deepening/convergence_curves.png) · [M2-B/Final 余量与级联](../figures/hierarchical_world_model/dataset_comparison/handover_deepening/coverage_and_cascade.png) · [M2-C 去 IDM 外部对比](../figures/hierarchical_world_model/dataset_comparison/handover_deepening/external_npc_comparison.png) · [支柱一真实性矩阵](../figures/hierarchical_world_model/dataset_comparison/handover_deepening/pillar1_realism_matrix.png) · [支柱三阶梯单调性](../figures/hierarchical_world_model/dataset_comparison/handover_deepening/pillar3_stimulus_monotonicity.png) · [支柱四检查点排序一致性](../figures/hierarchical_world_model/dataset_comparison/handover_deepening/pillar4_ranking_consistency.png)
 
 
@@ -429,7 +429,7 @@
 1. **去 IDM 外部背景车公平性补测：**
    针对阶段 9 纯学习背景车未显式输入当前帧局部车道几何的公平性隐患，在严禁读取未来位置结点 $K$ 且不含 IDM 骨架的前提下，向抗漂移闭环行为克隆（`BC-NPC`，`87,538` 参数）与严格因果局部滚动扩散（`Diffusion-NPC`，`165,682` 参数）补入当前帧可观测路线横向偏移 $d$、可行走廊半宽与航向误差，并补齐充分训练至定量收敛。
 2. **第三阶段全链收口与极小配额正交归因设置：**
-   在**定向共形反事实移交交通世界**下串联方法 1 分级风险区间 $(B_1,B_2,B_3)$ 与方法 2 闭环执行过程直接记录的四类互斥因果交互结构标签（**无移交非交互失效**、**单跳运动学反事实冲突**、**单跳社会博弈交互冲突**、**两跳因果级联交互冲突**），形成 12 格联合分层 $\mathcal G_{\mathrm{M1}\times\mathrm{M2}}$。先在 `exiD`、`rounD` 检验在线耦合快速交还门控与覆盖分配是否保住失效产量，在 `exiD` 检验纯 $t_{\mathrm{breach}}$ 单点锚定与显式交还接缝损失；随后对五套 ADS 独立供材失效离线求解强制交还字典序最小充分指导窗口 $(t^*,k^*,u^*)$（窗口内权重 `1.0`、交还后自主安全段权重 `0.25`），并在极小固定配额 $K=32$ 与首帧单步命令对齐（[handback_plan.py](../ads/common/handback_plan.py) `[:, 0]`）下对比无种子去重均匀抽样与**分层嵌套凹效用贪心选材** $F(\mathcal Q)$（以与顺序无关的全分离解析上界 $U_{\mathrm{sep}}(\mathcal P)$ 定量认证近似比下界）。
+   在**定向共形反事实移交交通世界**下串联方法 1 分级风险区间 $(B_1,B_2,B_3)$ 与方法 2 闭环执行过程直接记录的四类互斥因果交互结构标签（**无移交非交互失效**、**单跳运动学反事实冲突**、**单跳社会博弈交互冲突**、**两跳因果级联交互冲突**），形成 12 格联合分层 $\mathcal G_{\mathrm{M1}\times\mathrm{M2}}$。先在 `exiD`、`rounD` 检验在线耦合快速交还门控与覆盖分配是否保住失效产量，在 `exiD` 检验纯 $t_{\mathrm{breach}}$ 单点锚定与显式交还接缝损失；随后对五套 ADS 独立供材失效离线求解强制交还字典序最小充分指导窗口 $(t^*,k^*,u^*)$（窗口内权重 `1.0`、交还后自主安全段权重 `0.25`），并在极小固定配额 $K=32$ 与首帧单步命令对齐（`handback_plan.py` `[:, 0]`）下对比无种子去重均匀抽样与**分层嵌套凹效用贪心选材** $F(\mathcal Q)$（以与顺序无关的全分离解析上界 $U_{\mathrm{sep}}(\mathcal P)$ 定量认证近似比下界）。
 
 ### 10.2 怎样检验
 
@@ -458,9 +458,9 @@
 4. **$K=32$ 下 `7,500` 种子配对验收、跨世界回测与非直道瓶颈诊断（[验收结局](../results/ads/dataset_comparison/closed_loop/acceptance_outcomes.csv)、[配对效应](../results/ads/dataset_comparison/closed_loop/acceptance_paired_effects.csv)、[12 格归因](../results/ads/dataset_comparison/closed_loop/acceptance_risk_causal_strata.csv)、[跨世界结局](../results/ads/dataset_comparison/closed_loop/cross_world_outcomes.csv)、[跨世界效应](../results/ads/dataset_comparison/closed_loop/cross_world_paired_effects.csv)）：**
    - **直道两套 ADS 全面达标且三正式世界一致获益：** `highD CaRL` 长尾违规由 `Base 125` / 保持对照 `122` 降至均匀 $k^*$ `48` 与分层凹选材 $k^*$ `61`（全程教师 `105`），自然由 `60 / 73` 降至 `33 / 36`；`highD DP` 在 $K=32$ 下分层凹选材 $k^*$ 显著优于均匀 $k^*$（长尾 `200 / 203 → 164 → 135`，自然 `147 / 148 → 138 → 114`），两者均通过双侧 `99%` 有效与保守双门槛且在三套正式交通世界方向一致净获益；容量更大的 `DP-B`（$K=242$）进一步降至长尾 `60`、自然 `60`。
    - **非直道三套 ADS 负结果与精确根因定位（均未通过长尾 `99%` 最坏上界门槛）：**
-     - `inD VectorPlanner`：分层凹选材 $k^*$ 在长尾（`3,292 / 3,267 → 3,250`）、自然（`2,252 / 2,226 → 2,217`）及三套正式跨世界上均实现综合违规净下降，但因 [inD/handback_training.py](../ads/vector_planner/inD/handback_training.py) 覆盖禁用了原生多步执行走廊损失 `executed_loss`，长尾碰撞持平（`1,710 → 1,713`）且受 `127` 例背景无效配对拉高最坏上界；
+     - `inD VectorPlanner`：分层凹选材 $k^*$ 在长尾（`3,292 / 3,267 → 3,250`）、自然（`2,252 / 2,226 → 2,217`）及三套正式跨世界上均实现综合违规净下降，但因 `inD/handback_training.py` 覆盖禁用了原生多步执行走廊损失 `executed_loss`，长尾碰撞持平（`1,710 → 1,713`）且受 `127` 例背景无效配对拉高最坏上界；
      - `exiD CaRL`：自然集碰撞（`254 → 223`）与越界（`550 → 503`）已同步下降（`804 → 726`），长尾碰撞亦下降（`1,260 → 1,199`），但 $K=32$ 导致单条失效在微调中高频重复暴露 `94` 次，引发窄匝道越界过拟合反升（`1,399 → 1,682`，对照先导 `K=81` 时碰撞与越界双降）；
-     - `rounD Flow-Planner`：长尾（`2,479 → 2,457`）与自然（`1,793 → 1,778`）碰撞均下降，而零失效样本的 `matched_keep` 对照暴露出单步损失训练器（[rounD/handback_training.py](../ads/flow_planner/rounD/handback_training.py)）保持回路自身即产生 `+62` 起长尾越界漂移（`291 → 353`，分层凹选材 $k^*$ 实际为 `350`）。
+     - `rounD Flow-Planner`：长尾（`2,479 → 2,457`）与自然（`1,793 → 1,778`）碰撞均下降，而零失效样本的 `matched_keep` 对照暴露出单步损失训练器（`rounD/handback_training.py`）保持回路自身即产生 `+62` 起长尾越界漂移（`291 → 353`，分层凹选材 $k^*$ 实际为 `350`）。
    - **收敛决策：** 停止人为锁死极小常数 `K=32` 与首帧 `0.04 s` 单步截断损失，转入按有效非冗余纠正样本容量 $K_d^\star$ 选材并恢复非直道原生多步横向走廊对齐损失的统一对齐收口回归（100% 复用已封存的 `4,869` 例精炼轨迹库与核心 `5,000 + 5,000` 基线记录）。
 
 ### 10.4 如何复核
@@ -480,15 +480,15 @@
 2. **四项零重做复用边界与独立落盘：**
    本轮 100% 复用阶段 10 已封存的预注册核心独立测试集（**长尾条件 `5,000` + 自然先验 `5,000`**）、`1,024` 场景机制面板、五套 ADS 共 `4,869` 例强制交还精炼轨迹库与 `4,424` 例可救治集合 $\mathcal P_{\mathrm{hb}}$，以及核心层与跨世界上已封存的全部基线记录（**零重新采样、零重新发现精炼、零基线重跑**）。所有新产物独立落盘于 `closed_loop/discovery/alignment/` 与 `closed_loop/natural_repair/`，严禁覆写阶段 10 封存文件。
 3. **收敛后的第三阶段正向三步配方：**
-   - **全域等物理步发现补齐：** 在**定向共形反事实移交交通世界**下维持成本感知自适应条件局部扰动搜索，通过 [discovery_alignment.py](../ads/comparison/discovery_alignment.py) 中的 `StraightElite` 与 `AlignmentAllocation` 将同预算交叉熵搜索（`CEM`）扩展至平行直道与无信号交叉口（保持 [matching_policy.py](../ads/comparison/matching_policy.py) 零改动以维护阶段 10 供材协议哈希），补齐三套 ADS 的常规先验首帧最小车框净距筛选、长尾独立先验采样与 `CEM` 三类基线首轮 `run 0`。
-   - **$\Delta F(x)=0$ 零超参自然去重归集：** 通过 [natural_repair_selection.py](../ads/comparison/natural_repair_selection.py) 直接在 $\mathcal P_{\mathrm{hb}}$ 上按融合 M1 三级风险区间与 M2 闭环执行过程直接记录的四类互斥因果交互结构标签（构成 12 格联合分层 $\mathcal G_{\mathrm{M1}\times\mathrm{M2}}$）及 `0.5–4 m` 接触前轨迹分离半径的**分层嵌套凹覆盖效用** $F(\mathcal Q)$ 贪心归集，**直至边际增益归零（$\Delta F(x)=0$）自然终止**（零人为配额超参），保留 `100%` 合格种子、12 格与全池覆盖效用并由全分离解析上界认证近似比下界。
-   - **原生多步运动学与走廊对齐微调及靶向单因子对照：** 由 [multistep_materials.py](../ads/comparison/multistep_materials.py) 从已封存 `minimal.npz` / `full.npz` 完整复原非直道多步运动学与横向走廊标签（`1,561/1,561` 例零失败）。通过 [natural_repair_training.py](../ads/comparison/natural_repair_training.py) 在非直道恢复原生多步损失（`exiD` 恢复两步 `10 Hz → 5 × 25 Hz` 运动学姿态展开 `aligned()`；`inD` 移除单步覆盖恢复原生 `executed_loss`；`rounD` 基于已封存 `results/ads/rounD/flow_planner/weights/natural_keep/model.pth` 重置条件修复路由并采用 `400` 步解耦 `warmup-cosine` 优化、`EMA=0.975` 与路由梯度保护，先经零纠错 `keep_verify` 核验零越界漂移；`highD` 两套 ADS 沿用统一限幅对齐损失且不对 `highD DP` 开特例单边制动损失）。同时在同一配方与 $\Delta F(x)>0$ 自然去重下仅增设 `2` 套靶向单因子下游对照（`rounD` 固定单步 `fixed_k1_natural` 与 `inD` 全程教师 `full_teacher_natural`，共 **`7` 套新训权重**，主种子 `20260926`，关闭外挂护盾）。
+   - **全域等物理步发现补齐：** 在**定向共形反事实移交交通世界**下维持成本感知自适应条件局部扰动搜索，通过 `discovery_alignment.py` 中的 `StraightElite` 与 `AlignmentAllocation` 将同预算交叉熵搜索（`CEM`）扩展至平行直道与无信号交叉口（保持 `matching_policy.py` 零改动以维护阶段 10 供材协议哈希），补齐三套 ADS 的常规先验首帧最小车框净距筛选、长尾独立先验采样与 `CEM` 三类基线首轮 `run 0`。
+   - **$\Delta F(x)=0$ 零超参自然去重归集：** 通过 `natural_repair_selection.py` 直接在 $\mathcal P_{\mathrm{hb}}$ 上按融合 M1 三级风险区间与 M2 闭环执行过程直接记录的四类互斥因果交互结构标签（构成 12 格联合分层 $\mathcal G_{\mathrm{M1}\times\mathrm{M2}}$）及 `0.5–4 m` 接触前轨迹分离半径的**分层嵌套凹覆盖效用** $F(\mathcal Q)$ 贪心归集，**直至边际增益归零（$\Delta F(x)=0$）自然终止**（零人为配额超参），保留 `100%` 合格种子、12 格与全池覆盖效用并由全分离解析上界认证近似比下界。
+   - **原生多步运动学与走廊对齐微调及靶向单因子对照：** 由 `multistep_materials.py` 从已封存 `minimal.npz` / `full.npz` 完整复原非直道多步运动学与横向走廊标签（`1,561/1,561` 例零失败）。通过 `natural_repair_training.py` 在非直道恢复原生多步损失（`exiD` 恢复两步 `10 Hz → 5 × 25 Hz` 运动学姿态展开 `aligned()`；`inD` 移除单步覆盖恢复原生 `executed_loss`；`rounD` 基于已封存 `results/ads/rounD/flow_planner/weights/natural_keep/model.pth` 重置条件修复路由并采用 `400` 步解耦 `warmup-cosine` 优化、`EMA=0.975` 与路由梯度保护，先经零纠错 `keep_verify` 核验零越界漂移；`highD` 两套 ADS 沿用统一限幅对齐损失且不对 `highD DP` 开特例单边制动损失）。同时在同一配方与 $\Delta F(x)>0$ 自然去重下仅增设 `2` 套靶向单因子下游对照（`rounD` 固定单步 `fixed_k1_natural` 与 `inD` 全程教师 `full_teacher_natural`，共 **`7` 套新训权重**，主种子 `20260926`，关闭外挂护盾）。
 
 ### 11.2 怎样检验
 
 1. **发现对齐口径：** 在 `highD CaRL`、`highD Diffusion Planner`、`inD VectorPlanner` 各补跑 `3` 个对比基线 × `1` 轮（共 `9` 场 × `450,000` 物理步，对齐首轮 `supply/discovery/0` 同源流与排除集，`overlap=0`）。发现主表严格以五套 ADS 首轮 `run 0`（`n=1`）同口径列示，`exiD` 与 `rounD` 既有 `3` 轮均值另表佐证，不将 `n=1` 与 `n=3` 混列直比。
-2. **四域三重零重叠隔离开发门控：** 通过 [natural_repair_dev_gate.py](../ads/comparison/natural_repair_dev_gate.py) 在四域隔离开发集（`highD 2,048`、`exiD 448`、`rounD 256`、`inD 320`）上校验与 `7,500` 测试集、供材池及 `1,024` 机制面板交集 `12/12` 全为 `0`，先行核验 `rounD keep_verify` 零越界漂移与主权重净改善后再启动核心验收。
-3. **核心独立测试集配对验收与跨世界零重训回测：** 按 [INVARIANTS.md](INVARIANTS.md) 第 1 条，本轮定性为**新一轮迭代冻结回归**（非首轮盲测）。通过 [natural_repair_eval.py](../ads/comparison/natural_repair_eval.py) 对 `7` 套新权重在预注册核心独立测试集（**长尾条件 `5,000` + 自然先验 `5,000`**）上拼入阶段 10 基线分片做 `1:1` 精确配对评测（并列有效配对 `99%` 主区间、背景无效最坏上界 `worst_high99`、`M1 × M2` 12 格归因及与阶段 10 监督对照、`DP-B` 的对照）；并将 `5` 套主修复权重零重训回测于 `1,024` 场景机制面板上的三套正式交通世界（定向共形反事实移交交通世界、类 LitSim 确定性冲突触发移交、全程自主背景交通）。
+2. **四域三重零重叠隔离开发门控：** 通过 `natural_repair_dev_gate.py` 在四域隔离开发集（`highD 2,048`、`exiD 448`、`rounD 256`、`inD 320`）上校验与 `7,500` 测试集、供材池及 `1,024` 机制面板交集 `12/12` 全为 `0`，先行核验 `rounD keep_verify` 零越界漂移与主权重净改善后再启动核心验收。
+3. **核心独立测试集配对验收与跨世界零重训回测：** 按 [INVARIANTS.md](INVARIANTS.md) 第 1 条，本轮定性为**新一轮迭代冻结回归**（非首轮盲测）。通过 `natural_repair_eval.py` 对 `7` 套新权重在预注册核心独立测试集（**长尾条件 `5,000` + 自然先验 `5,000`**）上拼入阶段 10 基线分片做 `1:1` 精确配对评测（并列有效配对 `99%` 主区间、背景无效最坏上界 `worst_high99`、`M1 × M2` 12 格归因及与阶段 10 监督对照、`DP-B` 的对照）；并将 `5` 套主修复权重零重训回测于 `1,024` 场景机制面板上的三套正式交通世界（定向共形反事实移交交通世界、类 LitSim 确定性冲突触发移交、全程自主背景交通）。
 
 ### 11.3 结果如何
 
@@ -562,5 +562,5 @@
 
 ### 11.4 如何复核
 
-1. **新增模块与回归核验：** 核心代码见 [discovery_alignment.py](../ads/comparison/discovery_alignment.py)、[natural_repair_selection.py](../ads/comparison/natural_repair_selection.py)、[multistep_materials.py](../ads/comparison/multistep_materials.py)、[natural_repair_training.py](../ads/comparison/natural_repair_training.py)、[natural_repair_dev_gate.py](../ads/comparison/natural_repair_dev_gate.py)、[natural_repair_eval.py](../ads/comparison/natural_repair_eval.py) 与 [natural_repair_figures.py](../ads/comparison/natural_repair_figures.py)；配套测试 [test_natural_repair_pipeline.py](../ads/tests/test_natural_repair_pipeline.py)（`10` 项）连同 `ads/tests` 九套件回归全通（**`115 passed, 0 failed`**），全部历史封存文件 SHA-256 零覆写。
+1. **新增模块与回归核验：** 核心代码位于 `ads/comparison/`（`discovery_alignment.py`、`natural_repair_selection.py`、`multistep_materials.py`、`natural_repair_training.py`、`natural_repair_dev_gate.py`、`natural_repair_eval.py`、`natural_repair_figures.py`）；配套测试为 `ads/tests/test_natural_repair_pipeline.py`（`10` 项）连同 `ads/tests` 九套件回归全通（**`115 passed, 0 failed`**），全部历史封存文件 SHA-256 零覆写。
 2. **300 dpi 蓝橙图件（Times New Roman）：** [全域发现对齐](../figures/ads/dataset_comparison/closed_loop/natural_repair_discovery_run0.png) · [核心层安全验收](../figures/ads/dataset_comparison/closed_loop/natural_repair_acceptance_core.png) · [12 格风险因果归因](../figures/ads/dataset_comparison/closed_loop/natural_repair_strata_12cell.png) · [三正式世界跨世界稳健性](../figures/ads/dataset_comparison/closed_loop/natural_repair_cross_world.png)
