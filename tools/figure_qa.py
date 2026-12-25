@@ -42,50 +42,9 @@ def _load_auditor(script: Path):
     return runpy.run_path(str(script))
 
 
-def _alignment_auditor():
-    return _load_auditor(audit_script("audit_panel_alignment.py").resolve())
-
-
 def require_panel_alignment(figure, **options):
-    return _alignment_auditor()["require_matplotlib_panel_alignment"](figure, **options)
-
-
-def audit_labeled_panels(figure, axes, *, exemptions=()):
-    """Remove explanatory text and measure the remaining panel-label anchors."""
-    for artist in list(figure.texts):
-        artist.remove()
-    for axis in figure.axes:
-        axis.set_title("")
-        for artist in list(axis.texts):
-            if not (artist.get_gid() or "").startswith(("panel-label-", "necessary-")):
-                artist.remove()
-    figure.canvas.draw()
-
-    tolerance = {"tolerance_pt": 1.5, "gutter_tolerance_pt": 1.5}
-    report = require_panel_alignment(
-        figure,
-        axes=axes,
-        panel_ids=list(string.ascii_lowercase[: len(axes)]),
-        strict=True,
-        exemptions=exemptions,
-        **tolerance,
-    )
-    layout = report["layout"]
-    for axis, panel in zip(axes, layout["panels"], strict=True):
-        artist = next(
-            t for t in axis.texts if t.get_gid() == f"panel-label-{panel['id']}"
-        )
-        anchor = artist.get_transform().transform(artist.get_position())
-        panel["panel_label"] = panel["id"]
-        panel["panel_label_anchor_pt"] = (anchor / figure.dpi * 72).tolist()
-    report = _alignment_auditor()["audit_layout_manifest"](
-        layout,
-        require_panel_labels=True,
-        **tolerance,
-    )
-    if report["verdict"] != "PASS":
-        raise RuntimeError(f"Rendered panel-label alignment failed: {report}")
-    return report
+    auditor = _load_auditor(audit_script("audit_panel_alignment.py").resolve())
+    return auditor["require_matplotlib_panel_alignment"](figure, **options)
 
 
 def audit_manuscript_render(figure, stem):

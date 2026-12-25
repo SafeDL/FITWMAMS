@@ -22,6 +22,14 @@ from ads.comparison.protocol import ADS, sha256
 from tools import figure_paths
 
 
+def test_cross_world_verification_never_simulates_missing_batches(tmp_path, monkeypatch):
+    monkeypatch.setattr(cross, "panel_ids", lambda _: (("a",), {"a": "root"}, "digest"))
+    monkeypatch.setattr(cross, "get_context", lambda *_: pytest.fail("只读复核禁止启动仿真"))
+    with pytest.raises(FileNotFoundError, match="封存批次"):
+        cross._execute("carl", "Base", "weight", 1, 1, tmp_path, verify=True)
+    assert not list(tmp_path.iterdir())
+
+
 def _scenes(n):
     return pd.DataFrame(
         {

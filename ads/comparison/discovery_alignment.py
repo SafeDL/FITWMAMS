@@ -19,6 +19,7 @@ from ads.comparison import closed_loop_discovery_report as discovery_report
 from ads.comparison import closed_loop_supply as supply
 from ads.comparison import discovery_trial as trial
 from ads.comparison import matching_policy, quota_scale
+from ads.comparison.frozen_tables import report_table
 from ads.comparison.protocol import ADS, SEED, freeze, seed, sha256
 from ads.failure_search.submodular_coverage import RADII, SubmodularCoverage
 
@@ -502,7 +503,7 @@ def _metrics(path, group, method, source_stage):
     }
 
 
-def summarize(out_root=ADS):
+def summarize(out_root=ADS, *, verify=False):
     """严格分离五套 ADS 首轮 run 0 同口径主表与 exiD/rounD 三轮均值佐证表。"""
     out_root = Path(out_root)
     run0_rows = []
@@ -524,15 +525,14 @@ def summarize(out_root=ADS):
     assert len(run0_table) == len(supply.GROUPS) * len(ALL_METHODS)
 
     dest = out_root / "dataset_comparison/closed_loop"
-    dest.mkdir(parents=True, exist_ok=True)
-    run0_table.to_csv(dest / "discovery_alignment_run0_summary.csv", index=False)
+    report_table(dest / "discovery_alignment_run0_summary.csv", run0_table, verify=verify)
 
     # exiD 与 rounD 既有 3 轮均值独立另表保存，绝不与 n=1 主表混列直比。
-    dev_path = out_root / "dataset_comparison/closed_loop/discovery_development_summary.csv"
-    if dev_path.exists():
+    dev_path = dest / "discovery_development_summary.csv"
+    if verify or dev_path.exists():
         dev = pd.read_csv(dev_path)
         keep = dev[dev.method.isin(ALL_METHODS)].copy()
-        keep.to_csv(dest / "discovery_exid_round_3round_summary.csv", index=False)
+        report_table(dest / "discovery_exid_round_3round_summary.csv", keep, verify=verify)
     return run0_table
 
 
@@ -548,10 +548,11 @@ def main():
 
     sum_cmd = sub.add_parser("summarize", help="汇总分离口径的 run 0 主表与 3 轮佐证表")
     sum_cmd.add_argument("--out-root", type=Path, default=ADS)
+    sum_cmd.add_argument("--verify", action="store_true", help="只读复算并核对两张封存发现表")
 
     args = parser.parse_args()
     if args.command == "summarize":
-        table = summarize(args.out_root)
+        table = summarize(args.out_root, verify=args.verify)
         print(table.to_string(index=False))
         return
     torch.set_num_threads(1)

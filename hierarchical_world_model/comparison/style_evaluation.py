@@ -50,10 +50,12 @@ def data(domain, split):
         config = points.b.load_yaml(
             points.b.PROJECT_ROOT / "hierarchical_world_model/config.yaml"
         )
-        points.bridge.initialize_worker(config, split)
-        _, arrays, rows, *_ = points.bridge._DATA
+        # Forced handovers construct their plans directly from the observed window.
+        source = points.bridge.prepare_experiment_data(config, points.bridge.ROOT)
+        arrays = source.bundle.arrays
+        rows = source.validation_rows if split == "val" else source.test_rows
         assert {int(key.split("_")[1]) for key in arrays["sequence_id"][rows]} == records
-        return points.bridge._DATA
+        return config, arrays, rows, *points.bridge.load_shared_components()
     if domain == 'rounD':
         events = train.source.read_events().query('split==@split').reset_index(drop=True)
         control, limits, *_ = round_data.configuration()
@@ -228,7 +230,7 @@ def roster(domain, split):
 
 
 def high_batch(jobs, split, variants=policy.VARIANTS, shift=0.0):
-    config, arrays, indices, _, population, fit = data("highD", split)
+    config, arrays, indices, population, fit = data("highD", split)
     rows = indices[jobs.index_id.to_numpy()]
     slots = jobs.slot.to_numpy()
     draws = points.b.scene_randomness(arrays["sequence_id"][rows], seed=SEED)
@@ -602,7 +604,7 @@ def stress(task):
     torch.manual_seed(SEED)
     domain, _ = mechanism.panel.GROUPS[group]
     config = locked.chosen(domain)
-    cases, roster_rows = mechanism.source.inputs(group)
+    cases, roster_rows = mechanism.source.inputs(group, include_outcomes=False)
     keys = list(cases)[:256]
     assert len(set(keys)) == 256
     width = 16 if domain == "highD" else 4

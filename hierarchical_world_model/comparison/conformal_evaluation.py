@@ -1716,11 +1716,53 @@ def missed_cases(planners=PLANNERS):
     ]
 
 
+def _identity_inputs(domain):
+    """Bind the offline Val replay to the archived rule, split and kernel."""
+    dest = folder(domain)
+    lock = dest / "conformal_protocol.json"
+    spec = json.loads(lock.read_text())
+    rule_path = dest / "rule.json"
+    rule = json.loads(rule_path.read_text())
+    if (
+        spec["domain"] != domain
+        or spec["seed"] != SEED
+        or rule["protocol"] != sha256(lock)
+        or sha256(rule_path) != json.loads((dest / "factual_design.json").read_text())["rule"]
+    ):
+        raise ValueError(f"{domain} 共形规则与冻结协议不符")
+    for path in (
+        dest / "training.json",
+        dest / "calibration.json",
+        dest / "predictor.pt",
+        dest.parent / "branches/roster.csv",
+        Path(fc.__file__),
+    ):
+        recorded = [v for k, v in spec["sources"].items() if Path(k).name == path.name]
+        if recorded != [sha256(path)]:
+            raise ValueError(f"恒等性复核输入摘要不符 {path}")
+    split = json.loads((dest / "training.json").read_text())["recordings"]
+    if split != train.partition(domain):
+        raise ValueError(f"{domain} 共形录像划分不符")
+    config = Config(**rule["config"])
+    calibration = json.loads((dest / "calibration.json").read_text())
+    quantiles = {r["alpha_pct"]: r["q"] for r in calibration["quantiles"]}
+    if (
+        calibration["domain"] != domain
+        or calibration["weights"] != sha256(dest / "predictor.pt")
+        or config.q != quantiles.get(config.alpha_pct)
+        or [config.alpha_pct, config.eta] not in spec["grid"]
+        or config.steps != spec["steps"]
+        or config.single
+    ):
+        raise ValueError(f"{domain} 共形规则与校准不符")
+    return config, split["val"]
+
+
 def identity_audit(domain):
-    """Feed identical branches to all unified conformal kernels on Val adjacent pairs."""
-    config = chosen(domain)
+    """Replay only the frozen Val scores, without running a new panel."""
+    config, records = _identity_inputs(domain)
     total = failed = 0
-    for rec in train.partition(domain)["val"]:
+    for rec in records:
         with np.load(folder(domain) / f"val_{rec:02}_scores.npz") as z:
             for a, b, u, v in zip(
                 z["pred_ego"],
@@ -1747,6 +1789,7 @@ def identity_audit(domain):
 
 
 def save_identity(domain):
+    chosen(domain)
     total, failed = identity_audit(domain)
     result = dict(domain=domain, val_adjacent_nodes=total, false_triggers=failed)
     pd.DataFrame([result]).to_csv(

@@ -10,6 +10,8 @@ import pandas as pd
 import torch
 
 from ads.carl.exiD import handback_training as exid
+from ads.carl.exiD.highway_base import read
+from ads.carl.repair_protocol import native_manifest
 from ads.common import counterfactual_world
 from ads.common import handback_fit as fit
 from ads.common import handback_plan as plan
@@ -59,17 +61,15 @@ def _exid_retention():
     base = exid.REPAIR
     stream = base / "keep_stream.json"
     roster = base / "recorded_keep/roster.json"
-    manifest = exid.train.native_manifest()
-    schedule = exid.train.read(stream)
+    manifest = native_manifest()
+    schedule = read(stream)
     draws = schedule["draws"]
     assert schedule["seed"] == SEED and len(draws) == exid.UPDATES
     generated = {Path(f).parent.name for d in draws for f in d["generated"]}
     recorded = {f for d in draws for f in d["recorded"]}
     native = {i for d in draws for i in d["native"]}
-    replay = exid.train.read(manifest)["scenes"]["replay"]
-    selected = {
-        r["file"]: r["instance_id"] for r in exid.train.read(roster)["selected"]
-    }
+    replay = read(manifest)["scenes"]["replay"]
+    selected = {r["file"]: r["instance_id"] for r in read(roster)["selected"]}
     identities = {selected[f] for f in recorded}
     identities.update(Path(replay[i]["path"]).stem for i in native)
     used = []

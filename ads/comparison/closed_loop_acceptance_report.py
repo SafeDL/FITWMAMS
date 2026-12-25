@@ -11,6 +11,7 @@ from ads.common import counterfactual_world as traffic
 from ads.comparison import acceptance_power
 from ads.comparison import closed_loop_acceptance as study
 from ads.comparison.closed_loop_supply import CANDIDATES, read_csv
+from ads.comparison.frozen_tables import report_table
 from ads.comparison.protocol import ADS, SEED, sha256
 from ads.comparison.quota_scale import OUTPUT
 
@@ -298,7 +299,7 @@ def read(group, out_root=ADS, *, core_weights=None):
     return data
 
 
-def report(out_root=ADS):
+def report(out_root=ADS, *, verify=False):
     if acceptance_power.ALPHA != 0.01:
         raise ValueError("验收要求双侧 99% 区间")
     outcomes, pairs, strata_rows = [], [], []
@@ -318,13 +319,13 @@ def report(out_root=ADS):
         "risk_causal_strata": pd.concat(strata_rows, ignore_index=True),
     }
     dest = Path(out_root) / "dataset_comparison/closed_loop"
-    dest.mkdir(parents=True, exist_ok=True)
     for name, table in tables.items():
-        table.to_csv(dest / f"acceptance_{name}.csv", index=False)
+        report_table(dest / f"acceptance_{name}.csv", table, verify=verify)
     return tables
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out-root", type=Path, default=ADS)
-    report(parser.parse_args().out_root)
+    parser.add_argument("--verify", action="store_true", help="只读复算并核对封存验收表")
+    report(**vars(parser.parse_args()))

@@ -10,6 +10,7 @@ import numpy as np
 import pandas as pd
 
 from ads.comparison import closed_loop_discovery as study
+from ads.comparison.frozen_tables import report_table
 from ads.comparison.protocol import ADS, SEED, seed, sha256
 from ads.failure_search import trajectory_diversity as discovery_tables
 from ads.failure_search.matching import offline
@@ -91,8 +92,8 @@ def _ledger(data, events, spec):
         assert not data.Q_hb.any()
 
 
-def read(path):
-    """只读校验单场封存数据，返回协议和逐尝试账本。"""
+def _read_run(path):
+    """核对单场封存清单，返回协议、逐尝试账本和隔离回执。"""
     path = Path(path)
     receipt = json.loads((path / "receipt.json").read_text())
     spec = json.loads((path / "protocol.json").read_text())
@@ -130,9 +131,8 @@ def read(path):
     assert len(audit) and audit.overlap.eq(0).all() and audit.source.is_unique
     for key in ("domain", "run", "method"):
         assert audit[key].eq(spec[key]).all()
-    data.attrs["overlap"] = int(audit.overlap.sum())
     _ledger(data, pd.read_csv(path / "events.csv.gz"), spec)
-    return spec, data
+    return spec, data, audit
 
 
 def _candidates(path, data, fast):
@@ -172,7 +172,7 @@ def _candidates(path, data, fast):
     return shapes, accepted, candidates
 
 
-def _totals(path, spec, data):
+def _totals(path, spec, data, audit):
     fast = spec["method"] in study.FAST
     shapes, accepted, candidates = _candidates(path, data, fast)
     coverage = SubmodularCoverage()
@@ -215,7 +215,7 @@ def _totals(path, spec, data):
         if data.eligible.any()
         else 0,
         "censored": int(data.reason.eq("budget_censored").sum()),
-        "overlap": data.attrs["overlap"],
+        "overlap": int(audit.overlap.sum()),
         "physical_steps": int(data.physical_steps.sum()),
         **data[COSTS].sum().to_dict(),
         "wall_s": float(data.wall_s.iloc[0]),
@@ -227,7 +227,7 @@ def _totals(path, spec, data):
 
 def summarize(path):
     """单场冒烟或开发核验，不写入汇总目录。"""
-    return _totals(Path(path), *read(path))[0]
+    return _totals(Path(path), *_read_run(path))[0]
 
 
 def _preview(domain, run, candidates):
@@ -346,38 +346,49 @@ def gate(summary, previews):
     }
 
 
-def report(out_root=ADS):
+def report(out_root=ADS, *, verify=False):
+    """复算封存统计时只核对隔离回执。签发报告仍须重做完整隔离检查。"""
     output = Path(out_root) / "dataset_comparison/closed_loop"
     rows, audits, previews = [], [], []
     for domain in study.DOMAINS:
-        sources = study.reservations(domain)
+        sources = None if verify else study.reservations(domain)
         previous = set()
         protocols = []
         for run in range(study.ROUNDS):
             current, fresh = set(), {}
             for method in study.METHODS:
                 path = study.folder(out_root, domain, "development", run, method)
-                spec, data = read(path)
+                spec, data, recorded = _read_run(path)
                 tag = {"domain": domain, "run": run, "method": method}
                 assert spec["stage"] == "development" and tag.items() <= spec.items()
                 protocols.append(
                     {key: spec[key] for key in ("source", "weight", "isolation")}
                 )
                 assert protocols[-1] == protocols[0]
-                recorded = pd.read_csv(path / study.AUDIT)
-                assert set(recorded.source) == set(sources) | {"native_history"}
-                expected = study.audit(data, sources, **tag)
-                pd.testing.assert_frame_equal(
-                    recorded[recorded.source.isin(sources)].reset_index(drop=True),
-                    expected,
-                )
+                used = study.identities(data[data.admitted])
+                if verify:
+                    required = {"history", "native_history", "held_out_tail", "held_out_natural", "quota"}
+                    if domain == "exiD":
+                        required.update({"development_448", "pilot_failures"})
+                    if (
+                        set(recorded.source) != required
+                        or not recorded.identities.eq(len(used)).all()
+                    ):
+                        raise ValueError(f"发现记录与隔离回执不符 {path}")
+                else:
+                    assert set(recorded.source) == set(sources) | {"native_history"}
+                    expected = study.audit(data, sources, **tag)
+                    pd.testing.assert_frame_equal(
+                        recorded[recorded.source.isin(sources)].reset_index(drop=True),
+                        expected,
+                    )
                 audits.extend(
                     [recorded, study.audit(data, {"previous_rounds": previous}, **tag)]
                 )
-                current.update(study.identities(data[data.admitted]))
+                current.update(used)
                 if spec["prior"] == "tail":
                     fresh[method] = data.loc[data.parent.isna(), "root_id"].tolist()
-                row, candidates = _totals(path, spec, data)
+                row, candidates = _totals(path, spec, data, recorded)
                 rows.append(row)
                 if method == REFERENCE:
                     previews.append(_preview(domain, run, candidates))
@@ -388,19 +399,30 @@ def report(out_root=ADS):
     totals = pd.DataFrame(rows)
     summary = paired_summary(totals)
     audit = pd.concat(audits, ignore_index=True)
-    output.mkdir(parents=True, exist_ok=True)
-    audit.to_csv(output / study.AUDIT, index=False)
-    assert audit.overlap.eq(0).all()
-    totals.to_csv(output / "discovery_development_totals.csv", index=False)
-    summary.to_csv(output / "discovery_development_summary.csv", index=False)
+    if not audit.overlap.eq(0).all():
+        raise ValueError("开发发现的隔离检查存在重叠")
     decision = gate(summary, previews)
-    (output / "discovery_development_gate.json").write_text(
-        json.dumps(decision, ensure_ascii=False, allow_nan=False, indent=2) + "\n"
-    )
+    tables = {
+        study.AUDIT: audit,
+        "discovery_development_totals.csv": totals,
+        "discovery_development_summary.csv": summary,
+    }
+    gate_path = output / "discovery_development_gate.json"
+    for name, table in tables.items():
+        report_table(output / name, table, verify=verify)
+    if verify:
+        if decision != json.loads(gate_path.read_text()):
+            raise ValueError(f"开发门控复算不一致 {gate_path}")
+        print("已核对开发发现统计、门控和隔离回执，未重建历史预留身份清单。")
+    else:
+        gate_path.write_text(
+            json.dumps(decision, ensure_ascii=False, allow_nan=False, indent=2) + "\n"
+        )
     return decision
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out-root", type=Path, default=ADS)
-    print(report(**vars(parser.parse_args()))["passed"])
+    parser.add_argument("--verify", action="store_true", help="只读复算统计并核对已封存的隔离回执")
+    print("开发候选门控通过", report(**vars(parser.parse_args()))["passed"])

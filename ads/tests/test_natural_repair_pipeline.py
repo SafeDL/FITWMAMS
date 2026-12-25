@@ -7,6 +7,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
+from ads.carl import repair_samples
 from ads.common import counterfactual_world
 from ads.comparison import (
     closed_loop_supply as supply,
@@ -132,6 +133,15 @@ def test_sealed_registry_rejects_modified_input(monkeypatch, tmp_path):
     monkeypatch.setattr(report, "OUTPUT", tmp_path)
     with pytest.raises(ValueError, match="准入清单摘要"):
         report.sealed_registry("rounD")
+
+
+def test_exid_retention_loads_native_replay():
+    recipe, draws, native = legacy_training.exid.inputs()
+    _, identities, _ = legacy_training._exid_retention()
+    assert len(identities) == 3522 and len(draws) == recipe["updates"]
+    sample = native[draws[0]["native"][0]]
+    batch = repair_samples.collate([sample], "cpu")
+    assert batch["target"].shape == (1, 2)
 
 
 def test_highway_mechanism_ids_verify_new_batches():

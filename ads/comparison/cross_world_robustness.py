@@ -20,6 +20,7 @@ from ads.comparison import closed_loop_acceptance as acceptance
 from ads.comparison import closed_loop_acceptance_report as report
 from ads.comparison import paired_mechanism as mechanism
 from ads.comparison.closed_loop_supply import typed_inputs
+from ads.comparison.frozen_tables import report_table
 from ads.comparison.highD import safety_stream
 from ads.comparison.protocol import ADS, SEED, sha256
 from hierarchical_world_model.comparison.path_control import MODES
@@ -58,7 +59,7 @@ def names(group):
 def _panel(group):
     # inputs 同时安装本域的资产和已校准的冲突阈值，每个进程只驻留一套。
     with typed_inputs():
-        cases, roster = mechanism.inputs(group)
+        cases, roster = mechanism.inputs(group, include_outcomes=False)
     folder = mechanism.panel.joint.PANELS[acceptance.GROUPS[group]]
     return cases, roster.root.to_dict(), sha256(folder / "execution.json")
 
@@ -263,7 +264,7 @@ def run_batch(job):
     return rows
 
 
-def _execute(group, policy, weight, limit, workers, out_root):
+def _execute(group, policy, weight, limit, workers, out_root, *, verify=False):
     keys, roots, digest = panel_ids(group)
     keys = keys[:limit]
     width = 8 if group == "rounD" else 16
@@ -277,6 +278,8 @@ def _execute(group, policy, weight, limit, workers, out_root):
             )
             if job.path.exists():
                 records.extend(_check(job, pd.read_pickle(job.path)))
+            elif verify:
+                raise FileNotFoundError(f"缺少跨世界封存批次 {job.path}")
             else:
                 pending.append(job)
     if pending:
@@ -351,7 +354,7 @@ def summarize(data, *, formal_only=False):
     return pd.DataFrame(outcomes), pairs.join(flags, on=keys, validate="m:1")
 
 
-def run(*, limit=None, out_root=ADS, group=None, policies=None, workers=None):
+def run(*, limit=None, out_root=ADS, group=None, policies=None, workers=None, verify=False):
     if limit is not None or policies or group:
         acceptance.require_external(out_root)
     if workers is None:
@@ -374,16 +377,15 @@ def run(*, limit=None, out_root=ADS, group=None, policies=None, workers=None):
             raise ValueError(f"{key} 须选基准与至少一套可用对比策略")
         weights = acceptance.weights(key)
         for name in selected:
-            rows = _execute(key, name, weights[name], limit, workers, out_root)
+            rows = _execute(key, name, weights[name], limit, workers, out_root, verify=verify)
             if len(rows) != len(WORLDS) * limit:
                 raise ValueError(f"{key} {name} 机制面板不完整")
             records.extend(rows)
-            print(key, name, len(rows), "场景执行完成", flush=True)
+            print(key, name, len(rows), "批次已核对" if verify else "场景执行完成", flush=True)
     outcomes, effects = summarize(pd.DataFrame(records))
     dest = out_root / "dataset_comparison/closed_loop"
-    dest.mkdir(parents=True, exist_ok=True)
-    outcomes.to_csv(dest / "cross_world_outcomes.csv", index=False)
-    effects.to_csv(dest / "cross_world_paired_effects.csv", index=False)
+    report_table(dest / "cross_world_outcomes.csv", outcomes, verify=verify)
+    report_table(dest / "cross_world_paired_effects.csv", effects, verify=verify)
     return outcomes, effects
 
 
@@ -394,4 +396,5 @@ if __name__ == "__main__":
     parser.add_argument("--limit", type=int)
     parser.add_argument("--workers", type=int)
     parser.add_argument("--out-root", type=Path, default=ADS)
+    parser.add_argument("--verify", action="store_true", help="只读复算，缺少封存批次时停止")
     run(**vars(parser.parse_args()))

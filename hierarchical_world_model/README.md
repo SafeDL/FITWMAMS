@@ -36,6 +36,10 @@ Flow 采样车辆槽位、初态与交互结点，Diffusion 生成约 6 s 的背
 
 [外部对照](comparison/deepening_external.py)与[分布和排序复核](comparison/deepening_pillars.py)共用每域 500 个强制移交窗口。各域 `style_takeover/forced_switch_roster_test.csv` 固定录像、窗口与移交帧，实录特征统一保存在 `handover_deepening/external_npc/bench_a_gt_features.npz`。[绘图入口](comparison/deepening_figures.py)从汇总表重绘六张图。
 
+训练和逐窗复核依赖本地录像缓存。exiD、inD 使用各域 `slots/recordings/`，通过[槽位提取](../process_dataset/exid_ind/curved_slots.py)生成并与 `slots/windows.csv` 核对。rounD 使用 `execution/recordings/`，通过[事件提取](../process_dataset/rounD/events.py)生成并与[事件表](../results/evt/rounD/events.csv)核对。重建时先在独立目录验证原始输入摘要、录像划分和窗口顺序，保留已有封存文件。
+
+**highD 参考轨迹**　[强制移交](comparison/style_evaluation.py)直接使用观测窗口构造参考。重跑早期分叉和事实回放分别需要 `results/hierarchical_world_model/highD/diffusion_plans/{val,test}/positions.npz`。当前缺少这两份原始模型输出。曾存的 Val 副本有 13,133 个场景，编号和邻车坐标均与实录数据逐字节相同，已移除。[读取入口](src/evaluation/bridge.py)核对场景顺序、形状和数值，拒收实录坐标副本，并要求 Test 匹配[冻结摘要](../results/hierarchical_world_model/highD/evidence/reference/frozen_assets.json)。重做早期跟踪误差标定另需 Train 参考，现有误差库仍可用于推理。
+
 ### 首轮单跳移交与接管实验
 
 1. [路线 Frenet 预测器](src/frenet_conformal.py)用本域 Train 拟合，在 Val 校准单边定向共形分位数。在线仅预测自车，将未来 1.6 s 内的净距下界和标称分支对照，同时检查跟驰压力与通道释放。[移交门控结果](../results/hierarchical_world_model/dataset_comparison/conformal_handover/blind_gates.csv)
@@ -47,7 +51,7 @@ Flow 采样车辆槽位、初态与交互结点，Diffusion 生成约 6 s 的背
 
 首轮[共形移交](comparison/conformal_evaluation.py)的逐策略明细保存在各域本地 `conformal_handover/<planner>.csv.gz`。空间负对照见[跨域统计](../results/hierarchical_world_model/dataset_comparison/conformal_handover/spatial.csv)，本地 `conformal_handover/spatial.csv.gz` 仅见于 exiD、rounD 和 inD。
 
-**冻结复核范围**　[恒等检查](../results/hierarchical_world_model/dataset_comparison/conformal_handover/identity.csv)与[覆盖率](../results/hierarchical_world_model/dataset_comparison/conformal_handover/coverage.csv)保留首轮结果。highD 的 `identity_audit` 先校验冻结实现，再读取验证集评分。当前源码与首轮协议的摘要不符，无法直接通过该检查。请保留原协议和本地验证集评分文件。
+**冻结复核范围**　`identity_audit` 核对冻结规则、录像划分、预测器、校准数据和共形计算代码后，读取本地 Val 评分。可运行 `python -m pytest -q hierarchical_world_model/tests/test_conformal_handover.py::test_frozen_val_identity_replay` 与四域[恒等检查](../results/hierarchical_world_model/dataset_comparison/conformal_handover/identity.csv)逐域比对。该检查只复算已有评分。首轮完整实验仍受原始提交和源码摘要约束，当前实现与部分摘要不符。保留原协议、评分文件与[覆盖率结果](../results/hierarchical_world_model/dataset_comparison/conformal_handover/coverage.csv)。
 
 ### 冻结 16 对经验误差移交基线
 

@@ -6,6 +6,16 @@ import pytest
 from hierarchical_world_model.comparison import deepening_pillars as pillars
 
 
+def test_highway_forced_handover_matches_frozen_features():
+    domain = "highD"
+    roster = pillars.dc.benchmark_roster(domain, pillars.dc.recording_split(domain))
+    jobs = next(iter(pillars.dc.benchmark_batches(domain, roster)))
+    actual = pillars._forced_features_worker((domain, jobs, "final"))
+    assert actual.shape == (len(jobs) * 100, len(pillars.FEATURE_NAMES))
+    with np.load(pillars.folder(domain) / "bench_a_final_features.npz") as frozen:
+        np.testing.assert_allclose(actual, frozen["features"][:len(actual)], rtol=1e-6, atol=1e-6)
+
+
 def test_distribution_metrics_identity_and_divergence():
     rng = np.random.default_rng(20260926)
     ref = np.column_stack(

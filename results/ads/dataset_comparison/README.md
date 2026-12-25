@@ -29,12 +29,12 @@
 
 ## 复核范围
 
-[核心层与跨世界汇总命令](../../../ads/README.md#复核)使用冻结名单和本地执行批次。下列两项检查还依赖原实验的输入文件，缺少任一输入时应沿用相应的封存证据，并注明复核范围。
+[只读复算命令](../../../ads/README.md#复核)使用冻结名单、执行分片和隔离回执。给新策略追加同场景对比，核心层需找回 440 个原始批次，全量验收另需 220 个。批次身份见[长尾准入表](risk_quota/quota_admission.csv)和[自然准入表](risk_quota/natural_admission.csv)。完整重查隔离还需下列原始身份清单。
 
 | 检查 | 读取依赖（相对 `results/ads/`） | 已封存证据 |
 | --- | --- | --- |
 | [独立验收隔离](../../../ads/comparison/closed_loop_acceptance.py) | 各域原始准入清单，如 `highD/safety/acceptance/tail/quota.csv` | [验收隔离表](closed_loop/acceptance_isolation.csv) |
-| [开发发现报告](../../../ads/comparison/closed_loop_discovery_report.py) | 预留身份清单，如 `exiD/carl/diagnostic_search/discovery/matching/reserved.csv.gz` | [开发隔离表](closed_loop/discovery_development_isolation.csv) · [开发汇总](closed_loop/discovery_development_summary.csv) |
+| [开发发现隔离](../../../ads/comparison/closed_loop_discovery_report.py) | 预留身份清单，如 `exiD/carl/diagnostic_search/discovery/matching/reserved.csv.gz` | [开发隔离表](closed_loop/discovery_development_isolation.csv) · [开发汇总](closed_loop/discovery_development_summary.csv) |
 
 ## 早期实验与停止依据
 

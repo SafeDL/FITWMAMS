@@ -1,0 +1,8 @@
+group,journal_core,scope,distinct_failures,qualified_pool,fixed_one,fixed_four,full_teacher,finite_verified,beyond_one_and_four,beyond_all_three,full_only_vs_finite,neither_full_nor_finite,selected,selected_seeds,occupied_cells,selected_extrapolated,selected_outside_fit,outside_fit_unique_roots,refine_steps,discovery_physical_steps,finite_pass_rate_pct
+carl,True,single_ads,1032,1031,813,974,1029,1020,38,0,10,1,348,15,10,6,36,1,7802084,1350000,98.93307468477207
+diffusion_planner,False,single_ads,1607,1605,693,1602,1579,1605,3,3,0,0,309,14,8,25,0,0,8585043,1350000,100.0
+exiD,True,single_ads,721,575,345,443,497,533,90,37,39,3,343,41,10,6,0,0,4290331,1350000,92.69565217391305
+rounD,True,single_ads,996,840,143,429,740,664,230,28,161,15,463,103,9,0,0,0,4951097,1350000,79.04761904761905
+inD,True,single_ads,998,818,363,500,313,602,100,41,32,184,435,83,11,0,0,0,4904944,1350000,73.59413202933985
+journal_4_ads,True,aggregate_sum,3747,3264,1664,2346,2579,2819,458,106,242,203,1589,242,40,12,36,1,21948456,5400000,86.36642156862744
+all_5_ads,False,aggregate_sum,5354,4869,2357,3948,4158,4424,461,109,242,203,1898,256,48,37,36,1,30533499,6750000,90.86054631341138

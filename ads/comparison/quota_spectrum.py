@@ -19,7 +19,8 @@ from scipy.stats import fisher_exact, norm
 
 from ads.comparison import acceptance as study
 from ads.comparison import matching_search as matching
-from ads.comparison import quota_scale
+from ads.comparison import quota_cache, quota_report, quota_scale
+from ads.comparison.frozen_tables import verify_table
 from ads.comparison.protocol import ADS, DOMAINS, SEED, freeze, sha256
 from ads.comparison.quota_scale import OUTPUT, scales
 from process_dataset.shared import risk_bands
@@ -191,7 +192,7 @@ def band_decomposition():
                     )
                 rows.append(row)
     table = pd.DataFrame(rows)
-    table.to_csv(BANDS, index=False)
+    verify_table(BANDS, table)
     return table
 
 
@@ -241,7 +242,7 @@ def swapped_contrasts():
                     )
                 )
     table = pd.DataFrame(rows)
-    table.to_csv(SWAPPED, index=False)
+    verify_table(SWAPPED, table)
     return table
 
 
@@ -483,41 +484,13 @@ def execute_natural(group, worker, workers):
             print(group, index, round(elapsed, 2), flush=True)
 
 
-def natural_complete(group):
-    return all(path.exists() for path, *_ in natural_batches(group))
-
-
-def natural_outcomes(group):
-    _, digest = check_natural(group)
-    records = []
-    for path, _, _, _, rows in natural_batches(group):
-        stamp, results = pd.read_pickle(path)
-        assert stamp == digest and sorted(rows.instance_id) == sorted(
-            r["instance"] for r in results
-        )
-        for row in results:
-            assert row["arm"] == "Base"
-            row.pop("shape", None)
-            records.append(row)
-    x = pd.DataFrame(records).rename(columns={"instance": "instance_id"})
-    assert len(x) == x.instance_id.nunique() == SIZE
-    x["usable"] = x.world_valid_prefix & ~x.truncated
-    x["failure"] = x.violation & x.usable
-    x["qualified"] = x.verified.eq(True)
-    domain = study.GROUPS[group][0]
-    pool = pd.read_csv(POOL, float_precision="round_trip").query("domain==@domain")
-    return pool.merge(x, on="instance_id", validate="1:1")
-
-
 def full_spectrum_report():
-    if not LOCK.exists():
-        return None
     rows = []
     for group, (domain, planner) in groups().items():
-        if not natural_complete(group):
-            continue
-        natural = natural_outcomes(group)
-        natural.to_csv(OUTPUT / f"{group}_natural_execution.csv.gz", index=False)
+        natural = quota_cache.outcomes(
+            group, lock_path=LOCK, files=(POOL, FRONT), batches=natural_batches
+        )
+        verify_table(OUTPUT / f"{group}_natural_execution.csv.gz", natural)
         tail = tail_outcomes(group)
         model, _ = study.intake.levels(domain)
         u = float(model.u)
@@ -582,14 +555,14 @@ def full_spectrum_report():
                     cmh_vs_B0_p=whole["cmh_p"],
                 )
             )
-    if not rows:
-        return None
     table = pd.DataFrame(rows)
-    table.to_csv(SPECTRUM_TABLE, index=False)
+    verify_table(SPECTRUM_TABLE, table)
     return table
 
 
 def report():
+    """Recompute both priors and compare all tables in place, without writing."""
+    quota_report.main()
     band_decomposition()
     swapped_contrasts()
     full_spectrum_report()

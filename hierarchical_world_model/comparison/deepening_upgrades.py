@@ -330,7 +330,7 @@ def sanity(group,items,old):
 def panel_inputs(group):
     torch.manual_seed(SEED)
     torch.set_num_threads(1)
-    cases,roster = bench.mech.source.inputs(group)
+    cases, roster = bench.mech.source.inputs(group, include_outcomes=False)
     roster = roster.sort_index()
     old = archive(group)[bench.EMP]
     assert len(old)==1024 and old.root.equals(roster.root) and old.archive_match.all()

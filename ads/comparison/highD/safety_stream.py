@@ -23,10 +23,10 @@ from ads.diffusion_planner.repair_cohorts import (
     read,
 )
 
-CACHE = Path("/tmp/fitwmams_highd_challenge")
 MODEL = "diffusion_planner"
 SEED = 20260926
 DEST = OUTPUT.parents[1] / "safety"
+CACHE = DEST / "scenarios"
 
 
 def history():

@@ -60,6 +60,8 @@ CaRL 在三个互斥长尾子集上共享保持训练与独立评价协议。三
 
 ## 开发对照与配方调整
 
+各组的 `comparison.json` 在 `regressions` 字段保留跟驰制动回归样例、计数与候选身份。可直接核对[交互投影](development/interaction_projection/comparison.json)与[相对转向保持](development/interaction_projection_relative_steering_retention/comparison.json)。
+
 原生表征开发对照中，官方与子集 2 学生的长尾碰撞为 8 → 5，越界为 15 → 14，常规碰撞为 7 → 1。学生在已知危险留出集完成 41／70 个全交通安全修复，分布于 1／2 个种子场景。固定横向避让锚点的转向幅值中位比为 0.621，自由流过度制动锚点的目标加速度中位差为 −0.075 m/s²。原生表征组未通过开发条件。[原生表征开发对照](development/native_features/comparison.json)
 
 交互投影组固定锚点的横向避让转向幅值比为 0.563，过度制动自由流加速度中位差为 −0.032 m/s²。追加开发对照使用交互投影，关键保持配额固定为 6 个跟驰制动和 6 个横向避让锚点，关键保持损失权重为 0.75。安全后缀仅施加纵向监督，权重为 0.125。使用同一纠正批内已验证的自由流解除制动锚点额外计算同权纠正损失。保持材料、学习率、步数、分轴掩码和开发判据沿用原对照。[交互投影固定锚点](development/interaction_projection_carl_adaptive_expanded_tail_anchors.json)

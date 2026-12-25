@@ -3,7 +3,9 @@
 
 from __future__ import annotations
 
+import json
 from dataclasses import replace
+from types import SimpleNamespace
 
 import numpy as np
 import pytest
@@ -11,6 +13,7 @@ import torch
 from highway_env.utils import are_polygons_intersecting
 
 from hierarchical_world_model.src.error_trajectories import ErrorTrajectoryBank
+from hierarchical_world_model.src.evaluation import bridge
 from hierarchical_world_model.src.influence_graph import (
     build_dynamic_interaction_relations,
 )
@@ -30,6 +33,38 @@ from hierarchical_world_model.tests.traffic_context import (
     change_context,
     context,
 )
+
+
+def test_frozen_plans_reject_recorded_coordinates_and_wrong_test_digest(tmp_path, monkeypatch):
+    monkeypatch.setattr(bridge, "ROOT", tmp_path)
+    base = tmp_path / "results/hierarchical_world_model/highD"
+    states = np.zeros((2, 174, 7, 6), np.float32)
+    states[:, :, 1:, 0] = np.arange(174)[:, None]
+    ids = np.array(["first", "second"])
+    data = SimpleNamespace(
+        bundle=SimpleNamespace(arrays={"agent_states": states, "sequence_id": ids}),
+        validation_rows=np.arange(2),
+        test_rows=np.arange(2),
+    )
+    path = base / "diffusion_plans/val/positions.npz"
+    path.parent.mkdir(parents=True)
+    positions = states[:, 25:174, 1:, :2].copy()
+    np.savez(path, sequence_id=ids, positions=positions)
+    with pytest.raises(ValueError, match="实录坐标"):
+        bridge.load_plans(data, "val")
+    positions[1, 0, 0, 0] += 0.5
+    np.savez(path, sequence_id=ids, positions=positions)
+    np.testing.assert_array_equal(bridge.load_plans(data, "val")[1], positions)
+
+    test = base / "diffusion_plans/test/positions.npz"
+    test.parent.mkdir()
+    test.write_bytes(path.read_bytes())
+    manifest = base / "evidence/reference/frozen_assets.json"
+    manifest.parent.mkdir(parents=True)
+    manifest.write_text(json.dumps({test.relative_to(tmp_path).as_posix(): "0" * 64}))
+    with pytest.raises(ValueError, match="冻结摘要"):
+        bridge.load_plans(data, "test")
+
 
 # --- test_plan_applicability ---
 

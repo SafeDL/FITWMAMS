@@ -4,6 +4,7 @@ from contextlib import contextmanager
 
 import numpy as np
 import pandas as pd
+from matplotlib.patches import Rectangle
 from matplotlib.ticker import FuncFormatter
 
 from ads.comparison.closed_loop_figures import BANDS, GROUPS, INTERACTIONS
@@ -11,6 +12,7 @@ from ads.comparison.natural_repair_selection import MAIN_CANDIDATE
 from tools.figure_paths import FIGURES, ROOT, save_research_figure
 from tools.plot_style import (
     IEEE_DOUBLE_WIDTH,
+    PAPER_BG_NEUTRAL,
     PAPER_BLUE_LIGHT,
     PAPER_INK,
     PAPER_MUTED,
@@ -169,15 +171,34 @@ def strata():
     ]
     if len(joint) != 60 or not joint.groupby("group").roots.sum().eq(5000).all():
         raise ValueError("长尾联合分层场景数不符")
-    values = joint.pivot(
-        index="group", columns=["causal_class", "risk_band"], values="difference"
+    grid = joint.pivot(
+        index="group",
+        columns=["causal_class", "risk_band"],
+        values=["difference", "pairs"],
     )
-    limit = max(0.01, joint.difference.abs().max())
-    with _figure("strata_12cell", 1, 4, 3.35, sharey=True) as (fig, axes):
+    limit = max(0.01, joint.loc[joint.pairs.ge(20), "difference"].abs().max())
+    with _figure("strata_12cell", 1, 4, 3.65, sharey=True) as (fig, axes):
         for ax, (key, title) in zip(axes, INTERACTIONS.items(), strict=True):
-            image = signed_heatmap(
-                ax, values[key].loc[list(GROUPS), list(BANDS)], LABELS, BANDS, limit
-            )
+            values = grid["difference"][key].loc[list(GROUPS), list(BANDS)]
+            pairs = grid["pairs"][key].loc[values.index, values.columns]
+            image = signed_heatmap(ax, values, LABELS, BANDS, limit)
+            # 缺测格沿用白底并改成交叉线，与有观测的稀疏格区分。
+            for patch in ax.patches:
+                patch.set_hatch("xx")
+            for y, x in np.argwhere((pairs.lt(20) & values.notna()).to_numpy()):
+                ax.add_patch(
+                    Rectangle(
+                        (x - 0.5, y - 0.5),
+                        1,
+                        1,
+                        facecolor=PAPER_BG_NEUTRAL,
+                        edgecolor=PAPER_MUTED,
+                        linewidth=0.45,
+                        hatch="///",
+                        hatch_linewidth=0.5,
+                        rasterized=True,
+                    )
+                )
             ax.set_title(title.replace(" ", "\n", 1), weight="bold", fontsize=9.3)
         fig.colorbar(
             image,
@@ -186,6 +207,11 @@ def strata():
             aspect=38,
             pad=0.08,
             label="Long-tail violation change vs. Base (pp)",
+        )
+        fig.supxlabel(
+            "Hatched: sparse (n < 20); see accompanying table",
+            fontsize=9,
+            color=PAPER_MUTED,
         )
 
 

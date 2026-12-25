@@ -28,6 +28,7 @@ from hierarchical_world_model.src.error_trajectories import (
     REPRESENTATIVES,
     STEPS,
 )
+from hierarchical_world_model.src.evaluation.bridge import load_plans
 from hierarchical_world_model.src.motion import (
     lateral_direction,
     motion_forecast,
@@ -165,16 +166,7 @@ def tracking_errors(config):
         return json.loads(report_path.read_text())
     torch.set_num_threads(1)
     data = prepare_experiment_data(config, ROOT)
-    rows = data.train_rows
-    with np.load(
-        ROOT / "results/hierarchical_world_model/highD/diffusion_plans/train/positions.npz"
-    ) as d:
-        if not np.array_equal(
-            d["sequence_id"].astype(str),
-            np.asarray(data.bundle.arrays["sequence_id"])[rows].astype(str),
-        ):
-            raise ValueError("Train plans are not aligned with physical scene identity")
-        plans = d["positions"]
+    rows, plans = load_plans(data, "train")
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     tracker = TrackingConfig(**config["tracking"])
     plant = KinematicTrafficDynamics(DynamicsConfig(speed_max_mps=100))

@@ -1,9 +1,0 @@
-{
-  "candidate": {
-    "path": "/home/hp/FITWMAMS/results/ads/highD/carl/repair/execution/training/final/interaction_projection_relative_steering_retention/carl_adaptive_expanded_tail/deployment.json",
-    "sha256": "b6a8ccdf463d84d66bf07ee446a073f03cd27ad02247dbd45e33a9c1091c0752"
-  },
-  "examples": [],
-  "new_reached_following_braking_regressions": 0,
-  "tag": "interaction_projection_relative_steering_retention_carl_adaptive_expanded_tail"
-}

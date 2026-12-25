@@ -9,11 +9,13 @@ import pandas as pd
 import torch
 from torch.nn import functional as F
 
+from ads.carl import repair_objective, repair_samples
 from ads.carl.exiD import handback as native
 from ads.carl.exiD import handback_pool as pilot
 from ads.carl.exiD import highway_training as train
 from ads.carl.exiD.handback_inputs import OUT, search
 from ads.carl.exiD.highway_materials import reached
+from ads.carl.repair_protocol import native_manifest
 from ads.common import handback
 from ads.common.constraints import constrain_step, flatten_gradients
 from ads.common.control import CARL_MAX_STEERING
@@ -121,7 +123,7 @@ def loss(net, pool, samples, assets):
         )
         for key in (*train.FEATURE_KEYS, "target", "initial")
     }
-    pred, _ = train.actor(net, {k: batch[k] for k in train.FEATURE_KEYS})
+    pred, _ = repair_objective.actor(net, {k: batch[k] for k in train.FEATURE_KEYS})
     executed = commands(pred, batch["initial"].float(), assets)
     # Convert first-tick errors back to actuator-scale discrepancies. The
     # target remains the post-saturation command recorded by HighwayEnv.
@@ -145,7 +147,7 @@ def inputs():
     assert recipe["updates"] == UPDATES and not recipe["inference_shield"]
     assert recipe["base_sha256"] == sha256(search.frozen_weights())
     assert recipe["keep_stream"] == sha256(REPAIR / "keep_stream.json")
-    assert recipe["native_manifest_sha256"] == sha256(train.native_manifest())
+    assert recipe["native_manifest_sha256"] == sha256(native_manifest())
     keep = train.read(REPAIR / "keep_stream.json")["draws"]
     assert len(keep) == UPDATES
     roster = REPAIR / "recorded_keep/roster.json"
@@ -156,7 +158,7 @@ def inputs():
     hashes = {r["file"]: r["sha256"] for r in train.read(materials)["anchors"]}
     for file in {f for d in keep for f in d["generated"]}:
         assert sha256(Path(file)) == hashes[file]
-    return recipe, keep, train.native()
+    return recipe, keep, repair_samples.native()
 
 
 def fit(folder, arm, pool, assets, retention):
@@ -172,7 +174,7 @@ def fit(folder, arm, pool, assets, retention):
     )
     model = search.CaRLLanelet("cuda", checkpoint=base)
     net = model.policy.network
-    assert train.configure(net) == recipe["trainable"]
+    assert repair_objective.configure(net) == recipe["trainable"]
     params = [p for p in net.parameters() if p.requires_grad]
     optimizer = torch.optim.AdamW(params, lr=1e-5, weight_decay=1e-4)
     log = []
@@ -194,8 +196,8 @@ def fit(folder, arm, pool, assets, retention):
     for i, draw in enumerate(keep):
         optimizer.param_groups[0]["lr"] = 1e-5 + (1e-6 - 1e-5) * i / (UPDATES - 1)
         optimizer.zero_grad(set_to_none=True)
-        a, _ = train.native_loss(
-            net, teacher, train.collate([replay[j] for j in draw["native"]], "cuda")
+        a, _ = repair_objective.loss(
+            net, teacher, repair_samples.collate([replay[j] for j in draw["native"]], "cuda")
         )
         a.backward()
         g = flatten_gradients(params)

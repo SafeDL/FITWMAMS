@@ -5,10 +5,10 @@
 | 位置 | 内容 |
 | --- | --- |
 | [模型资产](model_assets/) | IDM 人群参数、MOBIL、纵向修正、换道模型、经验误差库和发布选择。 |
-| 验证集参考 | 本地 `diffusion_plans/val/positions.npz` 保存 Val 的标称参考轨迹。 |
+| [参考轨迹要求](../../../hierarchical_world_model/README.md) | 原场景重跑缺少 Val 和 Test 的 Diffusion 输出。实录邻车坐标不能替代模型参考。 |
 | [仿真后端与历史移交基线](bridge/README.md) | 标定、自然 Test、受控干预、耗时及诊断报告。 |
 | `npc_response/conditional_behavior/` | 高速公路 NPC 情境分层的行为统计。 |
-| [历史评价](evidence/) | 图件源表、情境交互、冻结回归与初始独立评价。 |
+| [历史评价](evidence/) | 图件源表与[绘图输入和源码摘要](evidence/figures/input_hashes.json)、情境交互、冻结回归与初始独立评价。 |
 | [受控分叉](branches/response.csv) · [响应统计](response/responses.csv) | 同前缀干预、参考保持与响应时机。 |
 | [配对可行性](paired_feasibility/validation.csv) · [历史移交对照](paired_handover/validation.csv) | 固定误差库下的配对与消融结果。 |
 | [定向共形移交](conformal_handover/coverage.csv) | 自车预测器、校准分位数、净距覆盖与触发记录。 |
@@ -30,6 +30,7 @@
 | 门限如何确定 | [自然数据选择](bridge/selection.json)：完整 Train／Val；后续跟驰候选收紧沿用原门限，不按 ADS 事故数调节。 |
 | 自然回放是否基本保持 | [Test 报告](bridge/test_report.json)和[接管记录](bridge/test_admissions.json)：代表全部 10,151 个场景，三组随机实现均有 7 个场景接管。当前结果由全量运行及后续 98 场景回归合成，其余 10,053 场景因候选只减少而复用。 |
 | 外部控制改变时是否响应 | [干预报告](bridge/interventions.json)、[选样协议](bridge/intervention_cases.json)：51 个预选案例、204 个回合；脚本改变主车实际控制，桥接看不到未来脚本。 |
+| 参考移交能否重放 | [定向移交对照](bridge/reference_handover_audit/summary.json)的 `replay` 字段记录 50 次同环境重放，轨迹数组逐位一致。范围限于这些机制案例。 |
 | 是否可实时执行 | [CPU 耗时](bridge/latency.json)：七车世界步 P99 8.59 ms，8,493 步无 40 ms 超时，不含 ADS 计算。 |
 | 跟踪器为何这样选择 | [跟踪标定与事实重建](bridge/tracking.json)，保留完整候选比较。 |
 

@@ -1,14 +1,38 @@
 """Geometric, calibration and causal invariants of path C."""
 
+import json
+
 import numpy as np
+import pandas as pd
 import pytest
 import torch
 from shapely.geometry import Polygon
 
+from hierarchical_world_model.comparison import conformal_evaluation as evaluation
 from hierarchical_world_model.src import frenet_conformal as fc
 from process_dataset.exid_ind.lanelet_graph import Route
 
 SIZE = np.array([4.0, 2.0])
+
+
+def test_frozen_val_identity_replay():
+    path = evaluation.ROOT / "dataset_comparison/conformal_handover/identity.csv"
+    table = pd.read_csv(path).set_index("domain", verify_integrity=True)
+    assert set(table.index) == set(evaluation.train.ALL_DOMAINS)
+    for domain, row in table.iterrows():
+        assert evaluation.identity_audit(domain) == (row.val_adjacent_nodes, row.false_triggers)
+
+
+def test_identity_rejects_unbound_rule(tmp_path, monkeypatch):
+    source = evaluation.folder("highD")
+    for name in ("conformal_protocol.json", "factual_design.json"):
+        (tmp_path / name).write_bytes((source / name).read_bytes())
+    rule = json.loads((source / "rule.json").read_text())
+    rule["config"]["eta"] = 0.15 if rule["config"]["eta"] != 0.15 else 0.25
+    (tmp_path / "rule.json").write_text(json.dumps(rule))
+    monkeypatch.setattr(evaluation, "folder", lambda _: tmp_path)
+    with pytest.raises(ValueError, match="冻结协议"):
+        evaluation.identity_audit("highD")
 
 
 def pose(x=0.0, y=0.0, heading=0.0, route=0.0, sd=(0.3, 0.05)):

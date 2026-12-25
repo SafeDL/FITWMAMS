@@ -5,34 +5,12 @@ import pandas as pd
 from scipy.stats import fisher_exact
 
 from ads.comparison import quota_study as q
+from ads.comparison.frozen_tables import verify_table
 from ads.comparison.protocol import seed
+from ads.comparison.quota_cache import outcomes
 from ads.comparison.quota_scale import OUTPUT, scales
 from ads.failure_search.risk_quota import completed_by_budget
 from process_dataset.shared.risk_bands import BANDS
-
-
-def outcomes(group):
-    spec, digest = q.check(group)
-    records = []
-    for path, _, _, _, rows in q.batches(group):
-        stamp, results = pd.read_pickle(path)
-        assert stamp == digest and sorted(rows.instance_id) == sorted(
-            r["instance"] for r in results
-        )
-        for row in results:
-            assert row["arm"] == "Base" and row["weight"] == spec["weights"][group]
-            row.pop("shape", None)
-            records.append(row)
-    x = pd.DataFrame(records).rename(columns={"instance": "instance_id"})
-    assert len(x) == x.instance_id.nunique() == x.policy_stream.nunique() == q.SIZE
-    x["usable"] = x.world_valid_prefix & ~x.truncated
-    x["failure"] = x.violation & x.usable
-    x["qualified"] = x.verified.eq(True)
-    assert not (x.qualified & ~x.failure).any()
-    domain = q.study.GROUPS[group][0]
-    pool = pd.read_csv(q.POOL, float_precision="round_trip")
-    pool = pool[pool.domain.eq(domain)]
-    return pool.merge(x, on="instance_id", validate="1:1")
 
 
 def summary(x):
@@ -145,12 +123,12 @@ def main():
     for group, (domain, planner) in q.study.GROUPS.items():
         data = outcomes(group)
         assert len(data) == q.SIZE and data.evt.isin(BANDS).all()
-        data.to_csv(OUTPUT / f"{group}_quota_execution.csv.gz", index=False)
+        verify_table(OUTPUT / f"{group}_quota_execution.csv.gz", data)
         tag = {"domain": domain, "planner": planner}
         risks.extend({**tag, **r} for r in bands(data))
         comparisons.extend({**tag, **r} for r in report(domain, data))
-    pd.DataFrame(risks).to_csv(OUTPUT / "quota_bands.csv", index=False)
-    pd.DataFrame(comparisons).to_csv(OUTPUT / "quota_comparison.csv", index=False)
+    verify_table(OUTPUT / "quota_bands.csv", pd.DataFrame(risks))
+    verify_table(OUTPUT / "quota_comparison.csv", pd.DataFrame(comparisons))
 
 
 if __name__ == "__main__":

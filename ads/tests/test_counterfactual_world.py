@@ -38,11 +38,11 @@ def panel_runtime(monkeypatch):
             torch.set_num_threads(threads)
 
 
-@pytest.mark.parametrize("group", ["carl", "exiD", "rounD", "inD"])
+@pytest.mark.parametrize("group", ["carl", "diffusion_planner", "exiD", "rounD", "inD"])
 def test_frozen_integrated_scenarios(panel_runtime, group):
     panel = panel_runtime
     domain, _ = panel.GROUPS[group]
-    cases, _ = bench.mech.source.inputs(group)
+    cases, _ = bench.mech.source.inputs(group, include_outcomes=False)
     folder = fin.folder(domain)
     data = pd.read_csv(folder / f"{group}_scenarios.csv.gz")
     events = pd.read_csv(folder / f"{group}_events.csv.gz")

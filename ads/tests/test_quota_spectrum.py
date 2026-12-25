@@ -5,11 +5,41 @@ import pandas as pd
 import pytest
 from scipy.stats import fisher_exact
 
+from ads.comparison import quota_cache
+from ads.comparison.frozen_tables import report_table
 from ads.comparison.quota_spectrum import (
     classify_full_spectrum,
     cmh_one_sided,
     site_standardized_contrast,
 )
+
+
+@pytest.mark.parametrize("suffix", [".csv", ".csv.gz"])
+def test_verify_frozen_table_never_rewrites_it(tmp_path, suffix):
+    path = tmp_path / f"table{suffix}"
+    table = pd.DataFrame({"instance": ["a", "b"], "steps": [4, 8]})
+    table.to_csv(path, index=False)
+    payload = path.read_bytes()
+    report_table(path, table, verify=True)
+    with pytest.raises(ValueError, match="冻结表"):
+        report_table(path, table.iloc[::-1], verify=True)
+    assert path.read_bytes() == payload
+
+
+@pytest.mark.parametrize("field", ["instance", "weight", "policy_stream"])
+def test_quota_batch_rejects_changed_identity(tmp_path, field):
+    group = "carl"
+    path, *metadata = next(quota_cache.q.batches(group))
+    stamp, values = pd.read_pickle(path)
+    values[0][field] = "0" * 64
+    copy = tmp_path / path.name
+    pd.to_pickle((stamp, values), copy)
+
+    def batches(_):
+        yield copy, *metadata
+
+    with pytest.raises(ValueError, match="冻结批次|冻结策略"):
+        next(quota_cache.base_batches(group, batches=batches))
 
 
 def simpson_table():

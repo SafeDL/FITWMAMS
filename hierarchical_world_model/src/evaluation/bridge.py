@@ -8,7 +8,7 @@ import numpy as np
 import torch
 from threadpoolctl import threadpool_limits
 
-from ..core.utils import save_json
+from ..core.utils import file_sha256, save_json
 from ..data import ego_controls, prepare_experiment_data
 from ..highway import HighwayEnvClosedLoopWorld
 from ..motion import observed_acceleration
@@ -46,22 +46,34 @@ def save_compact_json(value, path):
 
 
 def load_plans(data, split):
+    """Check offline Diffusion inputs before any controller receives a plan."""
     rows = getattr(
         data,
         {"train": "train_rows", "val": "validation_rows", "test": "test_rows"}[split],
     )
-    with np.load(
-        ROOT
-        / "results/hierarchical_world_model/highD/diffusion_plans"
-        / split
-        / "positions.npz"
-    ) as d:
+    base = ROOT / "results/hierarchical_world_model/highD"
+    path = base / "diffusion_plans" / split / "positions.npz"
+    if split == "test":
+        frozen = json.loads((base / "evidence/reference/frozen_assets.json").read_text())
+        if file_sha256(path) != frozen[path.relative_to(ROOT).as_posix()]:
+            raise ValueError(f"highD Test 参考轨迹与冻结摘要不符 {path}")
+    arrays = data.bundle.arrays
+    with np.load(path) as d:
         if not np.array_equal(
             d["sequence_id"].astype(str),
-            np.asarray(data.bundle.arrays["sequence_id"])[rows].astype(str),
+            np.asarray(arrays["sequence_id"])[rows].astype(str),
         ):
             raise ValueError("Cached Diffusion plans do not match scene identity/order")
-        return rows, d["positions"]
+        plans = d["positions"]
+    if plans.shape != (len(rows), 149, 6, 2) or not np.isfinite(plans).all():
+        raise ValueError(f"highD {split} 参考轨迹形状或数值无效 {path}")
+    # Scene IDs alone also match a copy of the recorded NPC trajectories.
+    if split != "test" and all(
+        np.array_equal(plans[i : i + 256], arrays["agent_states"][rows[i : i + 256], 25:174, 1:, :2])
+        for i in range(0, len(rows), 256)
+    ):
+        raise ValueError(f"highD {split} 全部参考轨迹与实录坐标相同，无法作为 Diffusion 输出 {path}")
+    return rows, plans
 
 
 def initialize_worker(config, split):

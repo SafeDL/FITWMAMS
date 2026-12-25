@@ -21,6 +21,7 @@ from ads.comparison import closed_loop_supply as supply
 from ads.comparison import cross_world_robustness as cross
 from ads.comparison import natural_repair_selection as selection
 from ads.comparison import natural_repair_training as training
+from ads.comparison.frozen_tables import report_table
 from ads.comparison.protocol import ADS, SEED, sha256
 
 CORE_N = panel.intake.CORE
@@ -151,7 +152,7 @@ def _extra_contrasts(names):
                 yield kind, ref, cand
 
 
-def summarize_acceptance(out_root=ADS):
+def summarize_acceptance(out_root=ADS, *, verify=False):
     outcomes, pair_tables, strata_tables = [], [], []
     for group, (domain, planner) in supply.GROUPS.items():
         data = stage_report.read(
@@ -195,14 +196,13 @@ def summarize_acceptance(out_root=ADS):
                             )
 
     dest = Path(out_root) / "dataset_comparison/closed_loop"
-    dest.mkdir(parents=True, exist_ok=True)
     tables = {
         "outcomes": pd.DataFrame(outcomes),
         "paired_effects": pd.DataFrame(pair_tables),
         "risk_causal_strata": pd.DataFrame(strata_tables),
     }
     for name, table in tables.items():
-        table.to_csv(dest / f"natural_repair_acceptance_{name}.csv", index=False)
+        report_table(dest / f"natural_repair_acceptance_{name}.csv", table, verify=verify)
     return tables
 
 
@@ -297,7 +297,7 @@ def _run_cw_batch(args):
 
 
 def summarize_cross_world(
-    out_root=ADS, *, include_controls=False, limit=cross.PANEL_SIZE
+    out_root=ADS, *, include_controls=False, limit=cross.PANEL_SIZE, verify=False
 ):
     rows = []
     for group in supply.GROUPS:
@@ -323,9 +323,8 @@ def summarize_cross_world(
                     rows.extend(cross._check(job, pd.read_pickle(path), path=path))
     out_df, eff_df = cross.summarize(pd.DataFrame(rows), formal_only=True)
     dest = Path(out_root) / "dataset_comparison/closed_loop"
-    dest.mkdir(parents=True, exist_ok=True)
-    out_df.to_csv(dest / "natural_repair_cross_world_outcomes.csv", index=False)
-    eff_df.to_csv(dest / "natural_repair_cross_world_paired_effects.csv", index=False)
+    report_table(dest / "natural_repair_cross_world_outcomes.csv", out_df, verify=verify)
+    report_table(dest / "natural_repair_cross_world_paired_effects.csv", eff_df, verify=verify)
     return out_df, eff_df
 
 
@@ -383,7 +382,6 @@ def main():
     acc.add_argument("--group", choices=tuple(supply.GROUPS))
     acc.add_argument("--workers", type=int, default=12)
     acc.add_argument("--out-root", type=Path, default=ADS)
-    acc.add_argument("--summarize-only", action="store_true")
 
     cw = sub.add_parser("cross_world", help="1,024×3 正式交通世界回测 5 套主权重")
     cw.add_argument("--group", choices=tuple(supply.GROUPS))
@@ -391,12 +389,15 @@ def main():
     cw.add_argument("--limit", type=int, default=cross.PANEL_SIZE)
     cw.add_argument("--workers", type=int, default=12)
     cw.add_argument("--out-root", type=Path, default=ADS)
-    cw.add_argument("--summarize-only", action="store_true")
+    for command in (acc, cw):
+        mode = command.add_mutually_exclusive_group()
+        mode.add_argument("--summarize-only", action="store_true")
+        mode.add_argument("--verify", action="store_true", help="只读复算并核对封存表，跳过仿真")
 
     args = parser.parse_args()
     if args.command == "acceptance":
-        if args.summarize_only:
-            summarize_acceptance(args.out_root)
+        if args.summarize_only or args.verify:
+            summarize_acceptance(args.out_root, verify=args.verify)
         else:
             run_acceptance(
                 [args.group] if args.group else None,
@@ -404,9 +405,9 @@ def main():
                 out_root=args.out_root,
             )
     else:
-        if args.summarize_only:
+        if args.summarize_only or args.verify:
             summarize_cross_world(
-                args.out_root, include_controls=args.include_controls, limit=args.limit
+                args.out_root, include_controls=args.include_controls, limit=args.limit, verify=args.verify
             )
         else:
             run_cross_world(

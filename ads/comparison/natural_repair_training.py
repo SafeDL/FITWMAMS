@@ -13,6 +13,7 @@ import pandas as pd
 import torch
 from torch.nn import functional as F
 
+from ads.carl import repair_objective, repair_samples
 from ads.carl.exiD import handback_training as exid
 from ads.common import counterfactual_world
 from ads.common import handback_fit as fit
@@ -124,13 +125,13 @@ def _round_setup(device="cuda"):
     )
     route_opt = torch.optim.AdamW(route, lr=joint.ROUTER_RATE, weight_decay=1e-4)
     ema = {name: by_name[name].detach().clone() for name in names}
-    return behavior, learner, teacher, main_opt, route_opt, (shared, experts, route, values), names, ema
+    shared_size = sum(p.numel() for p in shared)
+    return behavior, learner, teacher, main_opt, route_opt, (shared_size, route, values), names, ema
 
 
 def _round_step(step_idx, ctx, keep, samples, assets, memory, device="cuda"):
-    behavior, learner, teacher, main_opt, route_opt, (shared, experts, route, values), names, ema = ctx
+    behavior, learner, teacher, main_opt, route_opt, (shared_size, route, values), names, ema = ctx
     native_memory, route_memory = memory
-    shared_size = sum(p.numel() for p in shared)
     cosine = 1.0 + math.cos(math.pi * step_idx / ROUND_UPDATES)
     shared_scale = 0.1 + 0.086 * 0.5 * cosine
     expert_scale = min(1.0, (step_idx + 1) / 20.0) * (0.15 + 0.85 * 0.5 * cosine)
@@ -318,7 +319,7 @@ def _train_exid(dest, pool, assets, retention, *, updates=exid.UPDATES, dry_run=
     )
     model = exid.search.CaRLLanelet("cuda", checkpoint=base)
     net = model.policy.network
-    assert exid.train.configure(net) == recipe["trainable"]
+    assert repair_objective.configure(net) == recipe["trainable"]
     params = [p for p in net.parameters() if p.requires_grad]
     optimizer = torch.optim.AdamW(params, lr=1e-5, weight_decay=1e-4)
     stream = list(_exid_draws(pool, exid.BATCH, updates))
@@ -329,8 +330,8 @@ def _train_exid(dest, pool, assets, retention, *, updates=exid.UPDATES, dry_run=
         denom = max(1, updates - 1)
         optimizer.param_groups[0]["lr"] = 1e-5 + (1e-6 - 1e-5) * i / denom
         optimizer.zero_grad(set_to_none=True)
-        a, _ = exid.train.native_loss(
-            net, teacher, exid.train.collate([replay[j] for j in draw["native"]], "cuda")
+        a, _ = repair_objective.loss(
+            net, teacher, repair_samples.collate([replay[j] for j in draw["native"]], "cuda")
         )
         a.backward()
         g = flatten_gradients(params)

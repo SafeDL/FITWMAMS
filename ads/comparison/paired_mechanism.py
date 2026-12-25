@@ -8,13 +8,14 @@ from time import perf_counter
 import pandas as pd
 import torch
 
+from ads.common.randomness import PolicyRandomContext
 from ads.comparison import nominal_mechanism as panel
 from ads.comparison.protocol import SEED, freeze, sha256
 from hierarchical_world_model.comparison import paired_validation as val
 from tools.artifact_paths import relocated_source_digest
 
 
-def inputs(group):
+def inputs(group, *, include_outcomes=True):
     domain, planner = panel.GROUPS[group]
     folder = panel.joint.PANELS[domain, planner]
     spec = panel.joint.lane.read(folder / "execution.json")
@@ -22,14 +23,34 @@ def inputs(group):
         source = Path(panel.joint.high.__file__)
         spec = dict(spec, source=relocated_source_digest(source, spec["source"]))
     cases, assets = panel.joint.inputs(domain, planner, folder, spec)
-    roster = panel.joint.roster(folder).set_index("instance", verify_integrity=True)
-    assert len(cases) == 1024 and set(cases) == set(roster.index)
+    if include_outcomes:
+        roster = panel.joint.roster(folder).set_index("instance", verify_integrity=True)
+    else:
+        # Replays need only the sealed scene identities, independent of old outcomes.
+        roots = {}
+        for key, case in cases.items():
+            if domain == "highD":
+                roots[key] = case["root"]
+            elif domain == "rounD":
+                roots[key] = case["root_id"]
+            else:
+                roots[key] = case[0]["root_sha256"]
+        roster = pd.DataFrame({"root": roots}).rename_axis("instance")
+    assert len(cases) == roster.root.nunique() == 1024 and set(cases) == set(roster.index)
     panel.domain, panel.planner, panel.assets = domain, planner, assets
     panel.threshold = spec["threshold" if domain == "rounD" else "det_m"]
     if domain == "highD":
-        previous = pd.read_csv(folder / "outcomes.csv.gz").query("arm=='Base'")
-        assert previous.groupby("instance").stream.nunique().eq(1).all()
-        panel.streams = dict(zip(previous.instance, previous.stream, strict=True))
+        field = "carl_stream" if planner == "carl" else "stream"
+        streams = {key: case[field] for key, case in cases.items()}
+        for key, stream in streams.items():
+            expected = PolicyRandomContext(planner, SEED, "development", key).identity
+            if stream != expected or roster.at[key, "root"] != cases[key]["root"]:
+                raise ValueError(f"{group} 机制场景或策略随机源不符 {key}")
+        if include_outcomes:
+            previous = pd.read_csv(folder / "outcomes.csv.gz").query("arm=='Base'")
+            assert previous.groupby("instance").stream.nunique().eq(1).all()
+            assert dict(zip(previous.instance, previous.stream, strict=True)) == streams
+        panel.streams = streams
     return cases, roster
 
 
