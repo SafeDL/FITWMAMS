@@ -2,6 +2,10 @@
 
 Flow 采样车辆槽位、初态与交互结点，Diffusion 生成约 6 s 的背景车标称参考轨迹。通过[生成合规性检查](src/qualification.py)后，[组合世界](src/composition.py)调用本地 HighwayEnv 执行道路、车辆运动和碰撞检测。自车由被测 ADS 控制，背景车依据可见历史决定何时从参考跟踪转入自主响应。
 
+## 实现与实验入口
+
+`src/` 包含交通执行与控制器，`highD/`、`exid_ind/` 和 `rounD/` 提供各路网的标定或执行逻辑。`comparison/` 组织跨域对照。查找结果时从[交通世界汇总](../results/hierarchical_world_model/dataset_comparison/)进入，各域证据按数据集原名存放。
+
 | 子目录 / 文件 | 内容 | 入口 / 产物 |
 | --- | --- | --- |
 | [config.yaml](config.yaml) | `highD` 世界、跟踪与交接默认配置 | [highD 配置](config.yaml) |
@@ -14,7 +18,7 @@ Flow 采样车辆槽位、初态与交互结点，Diffusion 生成约 6 s 的背
 
 | 任务 | 命令或入口（项目根目录 `tread` 环境） |
 | --- | --- |
-| `highD` 误差轨迹、驾驶模型与桥接标定 | 依次运行 `python -m hierarchical_world_model.highD.calibrate_error_trajectories`、`calibrate_drivers` |
+| `highD` 误差轨迹、驾驶模型与桥接标定 | [经验误差轨迹](highD/calibrate_error_trajectories.py) · [驾驶模型](highD/calibrate_drivers.py)。标定会更新模型资产 |
 | `exiD`、`inD` 标定、评价与准入 | `python -m hierarchical_world_model.exid_ind exiD --help` / `inD --help`（`calibrate_npc`、`evaluate`、`qualify`） |
 | `rounD` 闭环评价与交接验证 | [世界评价](rounD/world_evaluation.py) · [交接验证](rounD/causal_response_validation.py) |
 | 四域移交与接管图 | [绘图入口](comparison/conformal_style_figures.py)只读取汇总表，运行 `python -m hierarchical_world_model.comparison.conformal_style_figures` 会更新对应 PNG |
@@ -41,7 +45,9 @@ Flow 采样车辆槽位、初态与交互结点，Diffusion 生成约 6 s 的背
 
 [接管汇总](comparison/style_consolidate.py)读取各域源表。[自然首次移交复核](comparison/style_benchmark_b.py)按场景身份 `instance` 将 `style_takeover/*_benchmark_b.csv.gz` 中的完整场景与 `*_handover_events.csv` 中的逐事件连续性数据配对。无移交的场景只在前表出现。
 
-首轮[共形移交](comparison/conformal_evaluation.py)的逐策略明细和空间负对照分别保存在各域 `conformal_handover/<planner>.csv.gz` 和 `spatial.csv.gz`。未完成的实验用数字批次文件续算，归集后可以从合并表复核首批结果。四域当前源码摘要与首轮冻结协议不符，历史结果见[封存表](../results/hierarchical_world_model/dataset_comparison/conformal_handover/)。
+首轮[共形移交](comparison/conformal_evaluation.py)的逐策略明细保存在各域本地 `conformal_handover/<planner>.csv.gz`。空间负对照见[跨域统计](../results/hierarchical_world_model/dataset_comparison/conformal_handover/spatial.csv)，本地 `conformal_handover/spatial.csv.gz` 仅见于 exiD、rounD 和 inD。
+
+**冻结复核范围**　[恒等检查](../results/hierarchical_world_model/dataset_comparison/conformal_handover/identity.csv)与[覆盖率](../results/hierarchical_world_model/dataset_comparison/conformal_handover/coverage.csv)保留首轮结果。highD 的 `identity_audit` 先校验冻结实现，再读取验证集评分。当前源码与首轮协议的摘要不符，无法直接通过该检查。请保留原协议和本地验证集评分文件。
 
 ### 冻结 16 对经验误差移交基线
 

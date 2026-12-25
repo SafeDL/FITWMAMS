@@ -1,6 +1,6 @@
 # 自然驾驶数据集
 
-本目录收录工程使用的四个 RWTH Aachen 25 Hz 无人机自然驾驶轨迹数据集（`highD`、`exiD`、`inD`、`rounD`）。各域原始 `data/` 与 `maps/` 由 `.gitignore` 忽略，按上游布局保留。highD 预处理从 [config.yaml](../process_dataset/highD/config.yaml) 读取原始数据路径。
+本工程使用四个 25 Hz 无人机自然驾驶轨迹数据集。各域原始 `data/` 与 `maps/` 按上游布局存放在本地，由[忽略规则](../.gitignore)排除。highD 预处理从 [config.yaml](../process_dataset/highD/config.yaml) 读取原始数据路径。
 
 ## 目录构成与缓存边界
 
@@ -14,14 +14,16 @@
 - **上游命名保留（受冻结清单约束）：** `exiD/maps/lanelet2/` 与 `inD`/`rounD` 的 `maps/lanelets/` 目录名由 [lanelet_graph.py](../process_dataset/exid_ind/lanelet_graph.py) 统一映射；`inD/maps/*/01_bendplatz_constuction/` 沿用 RWTH 原始目录拼写；`highD` 底图为 `NN_highway.png`（其余三域为 `NN_background.png`）；`exiD` 元信息文件为 `changelog.txt` / `maps/readme.txt`（`inD`/`rounD` 为 `changes.txt` / `maps/README.txt`）。
 - **地图实际读取边界：** 代码直接读取 `exiD`、`inD`、`rounD` 的 `.osm`（Lanelet2），以及历史 OpenDRIVE 越界核查曾读取的 `exiD`、`inD` `.xodr`；同目录下的 `.fbx`/`.osgb` 三维网格与 `.url` 快捷方式为未使用的上游随附文件。
 
-## 四数据集实现入口
+## 录像划分与处理入口
+
+按整段录像划分 Train / Val / Test。highD 为 42 / 9 / 9，exiD 为 64 / 14 / 15，rounD 主实验为 15 / 3 / 4，inD 为 21 / 6 / 6。风险标定、场景先验与行为学习的取数权限见[数据隔离约定](../doc/INVARIANTS.md)。[结果索引](../results/README.md)按数据集列出各阶段产物。
 
 | 研究环节 | highD | exiD / inD | rounD |
 | --- | --- | --- | --- |
 | 风险事件与 EVT | [process_dataset](../process_dataset/README.md) · [run_risk_construction.py](../process_dataset/highD/run_risk_construction.py) | [calibrate_topology_evt.py](../process_dataset/exid_ind/calibrate_topology_evt.py) · [四域标定](../results/evt/dataset_comparison/calibration.csv) | [events.py](../process_dataset/rounD/events.py) |
 | 条件采样与扩散参考 | [normalizing_flow](../normalizing_flow/README.md) · [diffusion/highD](../diffusion/highD/) | [curved_conditions.py](../normalizing_flow/exid_ind/curved_conditions.py) · [diffusion/exid_ind](../diffusion/exid_ind/) | [staged_flow.py](../normalizing_flow/rounD/staged_flow.py) · [diffusion/rounD](../diffusion/rounD/reference.py) |
 | 分层交通世界与交接 | [hierarchical_world_model](../hierarchical_world_model/README.md) | [exid_ind/](../hierarchical_world_model/exid_ind/)（[curved_world.py](../hierarchical_world_model/exid_ind/curved_world.py)） | [rounD/world.py](../hierarchical_world_model/rounD/world.py) · [world_evaluation.py](../hierarchical_world_model/rounD/world_evaluation.py) |
-| ADS 搜索、修复与独立评价 | [ads](../ads/README.md) · [CaRL](../results/ads/highD/carl/repair/README.md) · [DP](../results/ads/highD/diffusion_planner/repair/README.md) | [exiD 结果](../results/ads/exiD/README.md) · [inD 结果](../results/ads/inD/README.md) | [observed_search.py](../ads/flow_planner/rounD/observed_search.py) · [rounD 结果](../results/ads/rounD/flow_planner/README.md) |
+| ADS 搜索、修复与独立评价 | [ads](../ads/README.md) · [CaRL](../results/ads/highD/carl/repair/README.md) · [Diffusion Planner](../results/ads/highD/diffusion_planner/repair/README.md) | [exiD 结果](../results/ads/exiD/README.md) · [inD 结果](../results/ads/inD/README.md) | [Flow-Planner](../ads/flow_planner/rounD/) · [rounD 结果](../results/ads/rounD/flow_planner/README.md) |
 
 ## 原始数据的使用条件
 

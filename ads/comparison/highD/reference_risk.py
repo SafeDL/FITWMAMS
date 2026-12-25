@@ -102,7 +102,7 @@ def reconstruct(job):
                     dimensions.append((uid, slot, *event.vehicle_dimensions[slot]))
         if start % 1024 == 0:
             print(planner, panel, len(rows), source.index, flush=True)
-    if set(row[2] for row in rows) != set(expected.index):
+    if {row[2] for row in rows} != set(expected.index):
         raise ValueError("Missing sealed inputs")
     return rows, dimensions, (planner, panel, len(rows), source.index)
 

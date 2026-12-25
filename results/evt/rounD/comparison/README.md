@@ -1,4 +1,4 @@
-# 源事件风险、POT 标定与槽位审计
+# rounD 源事件风险、POT 标定与槽位审计
 
 Neuweiler 的 16,861 个合格源窗中，1,663 个超过正式 POT 阈值 $u=0.6694183$，源长尾比例为 **9.86%**。槽位表示后仍超阈的有 1,321 窗，占源长尾 **79.43%**，占全部源窗 **7.83%**。[源母集标定](../evt_population.json) · [槽位审计与准入](evt_qualification.json)
 
@@ -51,8 +51,4 @@ Neuweiler 的 16,861 个合格源窗中，1,663 个超过正式 POT 阈值 $u=0.
 
 [风险筛选与标定图](../../../../figures/evt/rounD/source_risk_and_evt.png) 的 a、b 为上述等比例筛选的召回率。总体 22 段录像包含留出 4 段，配对差值区间见数值表。c 为在 18 段录像拟合后，对固定返回水平在 4 段录像上计算的超越率，95% 整录像聚类区间见[五档标定表](../evt_test_calibration.csv)。d 为各机动的源尾部槽位保留率，出环的两根柱各对应 1 窗。图以 Times New Roman 渲染为 300 dpi PNG。
 
-```bash
-conda activate tread
-FITWMAMS_ROUND_RUN=traffic_world python -m process_dataset.rounD.risk_comparison
-FITWMAMS_ROUND_RUN=traffic_world python -m process_dataset.rounD.plot_risk_comparison
-```
+[风险筛选实现](../../../../process_dataset/rounD/risk_comparison.py)读取本地原始轨迹与地图。在仓库根目录激活 `tread` 后运行 `python -m process_dataset.rounD.risk_comparison` 会更新本目录的统计表。原图保留在[环岛图件目录](../../../../figures/evt/rounD/)，原绘图脚本已移除。

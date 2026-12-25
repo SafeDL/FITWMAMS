@@ -1,12 +1,14 @@
 # rounD 交通世界与物理准入
 
-## 分层交通世界与因果交接
+当前移交与接管实验见[定向共形覆盖率](conformal_handover/coverage.csv)、[风格接管续演](style_takeover/benchmark_a_test.csv)和[跨域联合评价](../dataset_comparison/handover_deepening/integrated/benchmark_b.csv)。
 
-**离场接触复核。** 对 [37,698 次事实与脚本执行](response/exit_replay/coverage.csv.gz)中可能出现离场的 23,898 次按原输入复跑。在 [29,924 个车辆离场步](response/exit_replay/departures.csv.gz)直接读取后端接触对，发现 242 条离场背景接触记录，未涉及自车。4 个窗口共 32 次执行的有效前缀缩短。按新截止点重算[事实误差](response/exit_replay/factual.csv)、[分层结果](response/exit_replay/strata.csv)和[方向一致的动作检出](response/exit_replay/responses.csv)。Emp 与 Det 配对的 3,357 次机会中，Det 由 237 次降至 236 次，Emp 仍为 65 次。计数反映脚本下的响应，不能解释为人类反应时间。原始逐帧记录保留。
+## 经验误差移交与离场复核
+
+**离场接触复核。** 对 37,698 次事实与脚本执行中可能出现离场的 23,898 次按原输入复跑。在 29,924 个车辆离场步直接读取后端接触对，发现 242 条离场背景接触记录，未涉及自车。4 个窗口共 32 次执行的有效前缀缩短。按新截止点重算[事实误差](response/exit_replay/factual.csv)、[分层结果](response/exit_replay/strata.csv)和[方向一致的动作检出](response/exit_replay/responses.csv)。在 3,357 次配对机会中，类 LitSim 确定性冲突触发移交的动作检出数由 237 降为 236，冻结 16 对经验误差移交基线仍为 65。计数反映脚本下的响应，不能解释为人类反应时间。本地 `response/exit_replay/` 下的 `coverage.csv.gz` 和 `departures.csv.gz` 分别记录执行覆盖与离场明细。
 
 冻结世界使用 Val 选出的全角色因果交接，以及带地图可行性回退的结点平滑残差参考。IDM、残差和完整经验误差轨迹使用 Train 拟合。16 组误差轨迹保留多时刻的车辆位置与航向，交接根据当前可见的约束变化以及屏蔽自车前后的响应差异触发。[世界验证](world_evaluation/world_result.json) · [因果响应冻结](world_assets/causal_response_frozen.json) · [参考、动力学与误差库](world_assets/frozen.json)
 
-四段留出录像的 3,154 个事实窗中，选择性交接保留 14,141 / 14,211 辆背景车的参考行为。始终参考、选择性交接、始终自主的观测 ADE 依次约为 0.650、0.653、5.590 m。ADE/FDE 的比较范围为事实观测与参考保持。对同一前缀的受控脚本分别记录刺激、可见约束变化、交接和动作检出。遗漏与尚未入场的邻车单列，具体方位按决策时可见状态记录。[事实比较](world_evaluation/causal_response_fixed/four_modes_factual.csv) · [受控情境](world_evaluation/causal_response_fixed/controlled_by_context.csv)
+四段留出录像的 3,154 个事实窗中，冻结 16 对经验误差移交基线保留 14,141 / 14,211 辆背景车的参考行为。全程参考轨迹跟踪、冻结 16 对经验误差移交基线、全程自主背景交通的观测 ADE 依次约为 0.650、0.653、5.590 m。ADE/FDE 的比较范围为事实观测与参考保持。对同一前缀的受控脚本分别记录刺激、可见约束变化、交接和动作检出。遗漏与尚未入场的邻车单列，具体方位按决策时可见状态记录。[事实比较](world_evaluation/causal_response_fixed/four_modes_factual.csv) · [受控情境](world_evaluation/causal_response_fixed/controlled_by_context.csv)
 
 环内急刹条件的目标车接触由 63/884 降至 24/884，入环加速由 17/475 降至 16/475，空间负对照均为 12/1,130。空间负对照的刺激关联新增交接为零。结点平滑及地图回退把全窗无背景越界率从 84.40% 提升至 86.27%，背景 ADE 从 0.30146 m 降至 0.29038 m。固定录像回归和脚本刺激按各自证据口径解释。[受控配对效应](world_evaluation/causal_response_fixed/paired_controlled_effects.csv) · [残差和地图执行](../../diffusion/rounD/README.md) · 背景物理准入
 

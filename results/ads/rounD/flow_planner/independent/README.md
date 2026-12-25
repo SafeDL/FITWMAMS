@@ -1,6 +1,6 @@
-# rounD 独立安全评价
+# rounD Flow-Planner 早期独立安全评价
 
-三臂使用同一场景、背景实现和求解决策随机流。生成终测包含 5,000 个长尾实例和 5,000 个常规实例，按场景根、物理身份和外生身份隔离。录像固定回归包含录像 02、05、08、21 的 2,338 个窗口。三臂为官方 `Official`、同预算自然保持 `Natural-Keep-Only` 和发布纯权重 `Tail-Repaired`。全部执行使用原生 LQR、25 Hz HighwayEnv 与相同的观测边界。[协议](execution_protocol.json) · [封存实例](sealed_panels.json) · [统一排除身份](excluded_identities.json)
+三组使用同一场景、背景实现和求解决策随机流。生成终测包含 5,000 个长尾实例和 5,000 个常规实例，按种子场景、物理身份和外生身份隔离。录像固定回归包含录像 02、05、08、21 的 2,338 个窗口。三组为官方 `Official`、同预算自然保持 `Natural-Keep-Only` 和微调策略 `Tail-Repaired`。全部执行使用原生 LQR、25 Hz HighwayEnv 与相同的观测边界。[执行协议](execution_protocol.json)记录评价设置。本地 `sealed_panels.json` 和 `excluded_identities.json` 分别保存封存实例与排除身份。
 
 实测窗前历史回归覆盖 2,338 个录像窗，共执行 7,014 次。保留[录像统计](recorded.csv)与[逐录像统计](recorded_by_recording.csv)，该次重跑的单独回执和逐次输入已清理。
 
@@ -14,6 +14,6 @@
 
 相对官方原版，共同安全窗平均进度差为长尾 −0.287 m、常规 +0.036 m、录像 −0.258 m。长尾前、后、侧向碰撞分别由 376、766、504 起变为 270、647、475 起，侧向变化区间跨零。三层均出现越界净增。个体转移表记录消除、新增和持续失效。[生成配对及历史录像转移](paired_transitions.csv) · [转移计数](transition_matrix.csv) · [实测历史消除与新增](recorded.csv)
 
-背景物理准入在自车 ADS 执行前完成。长尾、常规分别抽取 24,672 和 17,088 个候选，物理检查通过 5,072 和 5,058 个，随后各封存 5,000 个。三臂逐例终点及轨迹由每臂的 CSV 和收据关联。[准入计数](admission_counts.csv) · [拒收归因](admission_rejections.csv)
+背景物理准入在自车 ADS 执行前完成。长尾、常规分别抽取 24,672 和 17,088 个候选，物理检查通过 5,072 和 5,058 个，随后各封存 5,000 个。三组逐例终点及轨迹由每组的 CSV 和收据关联。[准入计数](admission_counts.csv) · [拒收归因](admission_rejections.csv)
 
-背景车走廊审计在各层抽取 48 个窗。在官方臂，`constrained_tracking` 分别改变 1,751/5,457 个长尾物理帧、1,902/5,652 个常规物理帧和 1,703/6,902 个录像物理帧，约为 32.09%、33.65% 和 24.67%。以加速度至少变化 0.1 m/s² 或转向至少变化 0.02 rad 计，三个分层各保留 1,751、1,901 和 1,703 帧。地图边界约束是环岛背景车执行中频繁发生的控制修正。[逐窗账本](corridor_audit_windows.csv) · [分层汇总](corridor_audit_summary.csv)
+背景车走廊审计在各层抽取 48 个窗。使用官方策略时，`constrained_tracking` 分别改变 1,751/5,457 个长尾物理帧、1,902/5,652 个常规物理帧和 1,703/6,902 个录像物理帧，约为 32.09%、33.65% 和 24.67%。以加速度至少变化 0.1 m/s² 或转向至少变化 0.02 rad 计，三个分层各保留 1,751、1,901 和 1,703 帧。地图边界约束是环岛背景车执行中频繁发生的控制修正。[逐窗账本](corridor_audit_windows.csv) · [分层汇总](corridor_audit_summary.csv)

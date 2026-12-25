@@ -1,4 +1,4 @@
-# 场景条件 Flow 结果
+# highD 长尾与自然先验 Flow
 
 `checkpoints/`、`reports/` 和 `samples/` 保存长尾分布结果；科研图统一位于根目录 `figures/normalizing_flow/highD/`，`natural/` 保存自然交通分布模型。两者使用相同 Flow 结构，但分别拟合、分别保存权重及统计。
 
@@ -19,6 +19,6 @@
 
 输入放在共享数据目录，运行入口见 [normalizing_flow](../../../normalizing_flow/README.md)。
 
-`natural/` 使用 Train＋Val 的全部 85,904 个自然片段，不做 EVT 筛选，训练 20 轮；权重位于 `checkpoints/scenario_flow.pt`，数据 schema、训练摘要和历史记录集中在 `reports/`。它构成自然生成分布 $Q_{\mathrm{natural}}$ 的初态与结点分布，结合冻结 Diffusion 和世界模型用于自然生成评价及能力保持材料。Test 不参与这个 Flow 的拟合。
+`natural/` 使用 Train＋Val 的全部 85,904 个自然片段，不做 EVT 筛选，训练 20 轮。权重位于本地 `natural/checkpoints/scenario_flow.pt`，数据结构、训练摘要和历史记录集中在 [natural/reports/](natural/reports/)。它构成自然生成分布 $Q_{\mathrm{natural}}$ 的初态与结点分布，结合冻结 Diffusion 和世界模型用于自然生成评价及能力保持材料。Test 不参与这个 Flow 的拟合。
 
-运行 `python -m normalizing_flow.highD train-natural` 读取[自然配置](../../../normalizing_flow/highD/natural.yaml)。自然 Flow 与长尾 Flow 各自保存检查点。
+在仓库根目录激活 `tread`，运行 `python -m normalizing_flow.highD verify` 核对长尾权重、场景条件、采样结果与几何复测。自然先验训练使用单独的[配置](../../../normalizing_flow/highD/natural.yaml)。

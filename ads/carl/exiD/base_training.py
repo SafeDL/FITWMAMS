@@ -85,7 +85,7 @@ def prepare(recipe, output):
         df.to_csv(part, index=False)
         part.replace(index)
     entries = pd.read_csv(index).to_dict("records")
-    if set(r["instance_id"] for r in entries) != {r["instance_id"] for r in rows} or any(
+    if {r["instance_id"] for r in entries} != {r["instance_id"] for r in rows} or any(
         sha256(features / r["file"]) != r["sha256"] for r in entries
     ):
         raise ValueError("CaRL Train examples differ from sealed source identities")

@@ -1,12 +1,13 @@
 """Paired pure-weight highD traffic modes; reuse the initial-state challenge witness library."""
 
+import sys
 from dataclasses import dataclass, field
 from functools import lru_cache
 from multiprocessing import get_context
 from pathlib import Path
-from types import SimpleNamespace
-import sys
 from time import perf_counter
+from types import SimpleNamespace
+
 import numpy as np
 import pandas as pd
 import torch
@@ -23,12 +24,12 @@ from ads.common.randomness import PolicyRandomContext
 from ads.comparison.highD.safety_stream import (
     CACHE,
     DEST,
-    SEED,
     PURPOSE,
+    SEED,
     freeze,
     physical,
-    sha256,
     read,
+    sha256,
 )
 from ads.comparison.lane_mechanism import alignment
 from ads.diffusion_planner.front_brake_policy import FrontBrakePolicy

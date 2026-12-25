@@ -1,4 +1,17 @@
-# 数据、模型资产与实验结果
+# FITWMAMS 实验结果与工程导航
+
+按研究问题查汇总表，按数据集查输入、权重与单次实验记录。实验设计和结论边界见[研究路线](../doc/RESEARCH.md)与[实验记录](../doc/EXPERIMENTS.md)，科研图及绘图脚本见[图件索引](../figures/README.md)。运行环境与全仓测试见[共享工具](../tools/README.md#核验与绘图)，外部依赖见[上游源码与工作区](../external_resources/README.md)。
+
+## 从实现到结果
+
+| 研究环节 | 实现 | 优先查阅的证据 |
+| --- | --- | --- |
+| 自然驾驶风险标定 | [轨迹与地图](../natural_dataset/README.md) · [事件提取与极值拟合](../process_dataset/README.md) | [整录像留出校准](evt/dataset_comparison/calibration.csv) · [交互构成](evt/dataset_comparison/interaction_counts.csv) |
+| 长尾场景生成与风险控制 | [条件 Flow](../normalizing_flow/README.md) · [残差 Diffusion](../diffusion/README.md) | [同窗重建](diffusion/dataset_comparison/paired_reference_accuracy.csv) · [风险配额](ads/dataset_comparison/risk_quota/quota_comparison.csv) |
+| 背景交通响应 | [分层交通世界](../hierarchical_world_model/README.md) · [HighwayEnv](../HighwayEnv/README.md) | [定向共形移交](hierarchical_world_model/dataset_comparison/conformal_handover/) · [风格接管](hierarchical_world_model/dataset_comparison/style_takeover/) · [两跳移交与外部对照](hierarchical_world_model/dataset_comparison/handover_deepening/) |
+| 失效发现与策略参数微调 | [ADS](../ads/README.md) · [五套策略与目录名](ads/README.md) | [等预算发现](ads/dataset_comparison/closed_loop/discovery_alignment_run0_summary.csv) · [选材容量](ads/dataset_comparison/closed_loop/natural_repair_capacity.csv) · [核心层配对](ads/dataset_comparison/closed_loop/natural_repair_acceptance_paired_effects.csv) · [跨世界配对](ads/dataset_comparison/closed_loop/natural_repair_cross_world_paired_effects.csv) |
+
+## 按数据集定位
 
 | 研究阶段 | highD | exiD | rounD | inD |
 | --- | --- | --- | --- | --- |
@@ -6,20 +19,16 @@
 | 三阶段 Flow | [highD](normalizing_flow/highD/) | [exiD](normalizing_flow/exiD/) | [rounD](normalizing_flow/rounD/) | [inD](normalizing_flow/inD/) |
 | 残差 Diffusion | [highD](diffusion/highD/) | [exiD](diffusion/exiD/) | [rounD](diffusion/rounD/) | [inD](diffusion/inD/) |
 | 分层交通世界 | [highD](hierarchical_world_model/highD/) | [exiD](hierarchical_world_model/exiD/) | [rounD](hierarchical_world_model/rounD/) | [inD](hierarchical_world_model/inD/) |
-| ADS 搜索与修复 | [CaRL](ads/highD/carl/) · [Diffusion Planner](ads/highD/diffusion_planner/) | [CaRL](ads/exiD/carl/) | [Flow-Planner](ads/rounD/flow_planner/) | [VectorPlanner](ads/inD/README.md) |
+| ADS 搜索与修复 | [CaRL](ads/highD/carl/closed_loop/) · [Diffusion Planner](ads/highD/diffusion_planner/closed_loop/) | [CaRL](ads/exiD/carl/closed_loop/) | [Flow-Planner](ads/rounD/flow_planner/closed_loop/) | [VectorPlanner](ads/inD/vector_planner/closed_loop/) |
 
-[自然驾驶轨迹与地图](../natural_dataset/README.md)按域保存。各阶段的 `dataset_comparison/` 收录同口径比较。[四域 EVT 校准](evt/dataset_comparison/calibration.csv) · [各阶段样本量](ads/dataset_comparison/execution_matrix.csv) · [四域安全评价与适用范围](ads/dataset_comparison/README.md)
+## 目录与命名
 
-四域交通世界的[定向共形移交](hierarchical_world_model/dataset_comparison/conformal_handover/)、[风格接管](hierarchical_world_model/dataset_comparison/style_takeover/)和[深化实验](hierarchical_world_model/dataset_comparison/handover_deepening/)分别汇总触发条件和移交后的响应。[实现与复核入口](../hierarchical_world_model/README.md#交接判据与信息边界)说明数据来源。
+- 分域结果使用 `results/<模块>/<数据集>/`。风险标定由 `process_dataset/` 生成，写入 `results/evt/`。`exid_ind/` 是匝道与交叉口共用的源码目录，产物分别归入 `exiD/` 和 `inD/`。
+- 同口径汇总在各模块的 `dataset_comparison/`。ADS 在数据集下再按策略分目录，例如 [highD CaRL 的选材名单](ads/highD/carl/closed_loop/natural_repair/selection/roster.csv)。[统计口径](ads/dataset_comparison/README.md)区分当前核心层、固定 32 例对照与早期独立评价。
+- 新路径按内容或用途命名，沿用数据集原始大小写。时间和修订写在说明内，保留种子、录像编号、实例身份及既有冻结键。路径解析见[共享工具](../tools/README.md)，命名规则见[清理规范](../doc/CLEAN.md)。
 
-五套 ADS 的[核心层配对差](ads/dataset_comparison/closed_loop/natural_repair_acceptance_paired_effects.csv)、[风险与交互分层](ads/dataset_comparison/closed_loop/natural_repair_acceptance_risk_causal_strata.csv)和[跨交通世界复核](ads/dataset_comparison/closed_loop/natural_repair_cross_world_paired_effects.csv)使用[覆盖选材](ads/dataset_comparison/closed_loop/natural_repair_capacity.csv)。[固定 32 例对照](ads/dataset_comparison/closed_loop/acceptance_paired_effects.csv)单独报告。各域 `closed_loop/supply/cases/` 逐例表参与冻结复核。
+## 复核范围
 
-早期批次见[策略参数微调独立配对表](ads/dataset_comparison/application.csv)及[取材与评价批次](ads/README.md)。另列[长尾富集](ads/dataset_comparison/generated_panel_failure_enrichment.csv)、[等预算搜索](ads/dataset_comparison/four_domain_equal_budget.csv)与[首批配对结果](ads/dataset_comparison/paired_safety.csv)。
+原始轨迹、权重和大部分逐例批次按[版本库忽略规则](../.gitignore)保存在本地。冻结清单记录实验当时的身份。查看汇总表、从本地批次复算和重新仿真所需的输入各不相同，详见 [ADS 复核说明](../ads/README.md#复核)。
 
-## 回放与冻结证据
-
-highD 的 [CaRL](ads/highD/carl/repair/independent/paper_evidence/README.md) 和 [Diffusion Planner](ads/highD/diffusion_planner/repair/paper_evidence/README.md) 保留逐帧 CSV。受控干预见[轨迹数组](hierarchical_world_model/highD/bridge/intervention_traces.npz)。自然事件按片段编号关联[事件表](evt/highD/natural_segments.csv)、[风险序列](evt/highD/natural_risk_traces.npz)和原始轨迹。
-
-冻结清单记录执行时的文件身份，历史回放文件与部分原始场景已清理。当前可复算范围见 [ADS 复核入口](../ads/README.md#复核)，可用图件见[科研图索引](../figures/README.md)。
-
-纯原生 `nuPlan` 闭环仿真评测及协议归档已退出本仓库。
+highD 的 [CaRL](ads/highD/carl/repair/independent/paper_evidence/README.md) 和 [Diffusion Planner](ads/highD/diffusion_planner/repair/paper_evidence/README.md) 保留配对逐帧 CSV。自然事件按片段编号关联本地 `evt/highD/natural_segments.csv` 与 `evt/highD/natural_risk_traces.npz`，受控干预轨迹在本地 `hierarchical_world_model/highD/bridge/intervention_traces.npz`。

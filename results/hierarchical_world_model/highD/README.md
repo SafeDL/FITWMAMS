@@ -5,14 +5,15 @@
 | 位置 | 内容 |
 | --- | --- |
 | [模型资产](model_assets/) | IDM 人群参数、MOBIL、纵向修正、换道模型、经验误差库和发布选择。 |
-| [验证集参考](diffusion_plans/val/positions.npz) | 测试用标称参考轨迹。 |
-| `bridge/` | 当前桥接的标定、自然 Test、干预、耗时及诊断报告。 |
+| 验证集参考 | 本地 `diffusion_plans/val/positions.npz` 保存 Val 的标称参考轨迹。 |
+| [仿真后端与历史移交基线](bridge/README.md) | 标定、自然 Test、受控干预、耗时及诊断报告。 |
 | `npc_response/conditional_behavior/` | 高速公路 NPC 情境分层的行为统计。 |
 | [历史评价](evidence/) | 图件源表、情境交互、冻结回归与初始独立评价。 |
 | [受控分叉](branches/response.csv) · [响应统计](response/responses.csv) | 同前缀干预、参考保持与响应时机。 |
 | [配对可行性](paired_feasibility/validation.csv) · [历史移交对照](paired_handover/validation.csv) | 固定误差库下的配对与消融结果。 |
 | [定向共形移交](conformal_handover/coverage.csv) | 自车预测器、校准分位数、净距覆盖与触发记录。 |
 | [风格接管](style_takeover/benchmark_a_test.csv) · [接管连续性](style_takeover/benchmark_b_seams.csv) | 强制接管后的轨迹误差与自然首次接管的动作变化。 |
+| [定向共形与两跳移交](handover_deepening/) | [收敛与覆盖率](handover_deepening/convergence/coverage.csv) · [四域闭环结果](../dataset_comparison/handover_deepening/integrated/benchmark_b.csv) |
 
 [历史图件源表](evidence/figures/README.md) · [情境交互](evidence/interaction/README.md) · [冻结回归](evidence/regression/README.md) · [初始独立评价](evidence/reference/README.md) · [后端审计](bridge/README.md)
 
@@ -38,6 +39,6 @@
 
 ## 文件与复现
 
-[自然评测记录](bridge/natural_records.json.gz)按回合保存。[干预轨迹](bridge/intervention_traces.npz)含 204 个回合的逐帧数组，用于生成回放。[来源记录](bridge/provenance.json)保存历史协议、源码哈希和场景复用依据。[桥接验证结果](bridge/verification.json)记录当次校验范围。
+本地 `bridge/natural_records.json.gz` 按回合保存自然评测记录，`bridge/intervention_traces.npz` 含 204 个回合的逐帧干预轨迹。[来源记录](bridge/provenance.json)保存历史协议、源码哈希和场景复用依据。[桥接验证结果](bridge/verification.json)记录当次校验范围。
 
 [开发证据](evidence/regression/development_evidence.json)保留候选训练记录。原机动识别的完整复核依赖外部轨迹和本地已清理的输入清单。长期自主层的[录像汇总](evidence/reference/long_summary.json)与[分布统计](evidence/reference/long_distribution_summary.csv)仅作辅助诊断。

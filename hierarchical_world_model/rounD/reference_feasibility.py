@@ -46,9 +46,13 @@ def preview_actor(scene, slot, reference, control, *, stop_on_failure=False):
         state[4:] = commands[0]
         vehicle.heading = float(state[2])
         vehicle.speed = float(state[3])
-        if last < N - 1 and frame + 1 >= last and np.linalg.norm(state[:2] - reference[last, :2]) <= 1.6:
-            if path.to_frenet(state[:3])[0] >= reference[last, 4] - .45:
-                break
+        if (
+            last < N - 1
+            and frame + 1 >= last
+            and np.linalg.norm(state[:2] - reference[last, :2]) <= 1.6
+            and path.to_frenet(state[:3])[0] >= reference[last, 4] - 0.45
+        ):
+            break
         footprint[frame + 1] = state[:3]
         present[frame + 1] = True
         if failure < 0 and not scene.graph.on_road(state[:3], size):

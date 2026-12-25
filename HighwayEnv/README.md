@@ -4,11 +4,11 @@
 
 | 目录 | 内容 |
 | --- | --- |
-| `highway_env/` | 道路、车辆、环境、动作与观测实现。 |
+| [highway_env/](highway_env/) | 道路、车辆、环境、动作与观测实现。 |
 
-本工程的交通演化入口在 [hierarchical_world_model](../hierarchical_world_model/README.md)，学习型策略的 5 Hz 决策与 25 Hz 执行接口在 [ads](../ads/README.md)。论文运行使用这些接口组合道路和车辆，不直接采用通用 `highway-v0` 的默认任务配置。
+本工程的交通演化入口在 [hierarchical_world_model](../hierarchical_world_model/README.md)，[ADS 闭环环境](../ads/common/environment.py)负责连接策略与仿真。物理步长为 0.04 s（25 Hz），策略决策频率取决于模型和实验协议。highD 的[后端核验](../results/hierarchical_world_model/highD/bridge/README.md)说明了上游道路步进与项目控制器的分工。
 
-使用现有 `tread` 环境。上游 API 和环境示例见[官方文档](https://highway-env.farama.org/)，依赖声明见 `pyproject.toml`；通用环境示例不作为本文的实验协议。
+使用现有 `tread` 环境。上游 API 和环境示例见[官方文档](https://highway-env.farama.org/)，依赖声明见 [pyproject.toml](pyproject.toml)。
 
 道路和车辆执行由项目的世界模型及 ADS 测试覆盖。上游论文引用信息见 [CITATION.cff](CITATION.cff)。
 

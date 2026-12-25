@@ -1,9 +1,11 @@
-# 上游源码
+# ADS 上游源码与版本核验
 
-| 目录 | 在本工程中的用途 |
-| --- | --- |
-| [flow_planner/](flow_planner/) | 高速与环岛实验共用的官方 Flow-Planner 发布源码，部署时核对提交与权重。 |
-| [carl/](carl/) | CaRL 原生观测编码、渲染及执行接口。 |
-| [nuplan-devkit/](nuplan-devkit/) | 本地固定版本的 nuPlan 仿真接口与 LQR 配置。 |
+[来源清单](checkouts.json)记录上游提交、安装路径与校验信息。以下三个目录属于[本地检出](.gitignore)，克隆本工程时不随库下载。
 
-CaRL 快照内的原生 nuPlan 训练说明引用了已退场的数据协议和启动脚本。当前可用依赖见[工作区说明](../nuplan_workspace/README.md)，exiD 的训练与复核见 [CaRL 实验入口](../../results/ads/exiD/carl/README.md)。
+| 本地目录 | 上游名称 | 工程用途 |
+| --- | --- | --- |
+| `flow_planner/` | Flow-Planner | [策略推理](../../ads/flow_planner/policy.py)与环岛闭环评价 |
+| `carl/` | CaRL | 原生观测编码、渲染与执行接口，见 [exiD 适配](../../ads/carl/exiD/) |
+| `nuplan-devkit/` | nuPlan devkit | nuPlan 接口与 LQR 配置，见[工作区布局](../nuplan_workspace/README.md) |
+
+在仓库根目录激活 `tread` 后运行 `python -m tools.upstream_source`。该[核验程序](../../tools/upstream_source.py)读取现有工作树与登记的本地补丁。

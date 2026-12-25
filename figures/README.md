@@ -1,6 +1,6 @@
 # 科研图与数值来源
 
-本目录含 28 张主实验图和 44 张诊断图，均为 300 dpi PNG。论文表格直接从下列源表取数，在论文中排版。图中的颜色、长度与取整标注仅供比较。重绘时在仓库根目录激活 `tread`，按对应脚本的模块名运行。
+本目录含 28 张主实验图和 44 张诊断图，均为 300 dpi PNG。论文表格直接从下列源表取数，在论文中排版。图中的颜色、长度与取整标注仅供比较。图中不拼接数据表。版式与图例遵循[绘图规范](../doc/INVARIANTS.md)，路径与字体设置见[共享工具](../tools/README.md)。
 
 | 研究问题 | 图件 | 数值来源 | 绘图入口 |
 | --- | --- | --- | --- |
@@ -9,6 +9,12 @@
 | 两跳传播、续演精度与策略排序 | [交通世界验证，6 张](hierarchical_world_model/dataset_comparison/handover_deepening/) | [覆盖与外部对照](../results/hierarchical_world_model/dataset_comparison/handover_deepening/) | [deepening_figures.py](../hierarchical_world_model/comparison/deepening_figures.py) |
 | 固定 32 例的选材对照 | [发现与供材](ads/dataset_comparison/closed_loop/discovery_and_supply_curation.png) · [配对结果](ads/dataset_comparison/closed_loop/acceptance_orthogonal_safety.png) · [分层](ads/dataset_comparison/closed_loop/acceptance_risk_causal_matrix.png) · [跨世界](ads/dataset_comparison/closed_loop/cross_world_robustness.png) | [每层 7,500 个场景](../results/ads/dataset_comparison/closed_loop/acceptance_paired_effects.csv) | [closed_loop_figures.py](../ads/comparison/closed_loop_figures.py) |
 | 覆盖增益归零选材与多步微调 | [等预算发现](ads/dataset_comparison/closed_loop/natural_repair_discovery_run0.png) · [核心层](ads/dataset_comparison/closed_loop/natural_repair_acceptance_core.png) · [分层](ads/dataset_comparison/closed_loop/natural_repair_strata_12cell.png) · [跨世界](ads/dataset_comparison/closed_loop/natural_repair_cross_world.png) | [每层 5,000 个场景](../results/ads/dataset_comparison/closed_loop/natural_repair_acceptance_paired_effects.csv) | [natural_repair_figures.py](../ads/comparison/natural_repair_figures.py) |
+
+## 目录与重绘
+
+分域图保存在 `figures/<模块>/<数据集>/`，跨域图保存在 `figures/<模块>/dataset_comparison/<研究任务>/` 或相应的 `dataset_comparison/` 下。图名概括研究量与对比范围，配套数据见[结果索引](../results/README.md)。
+
+在仓库根目录激活 `tread` 后，按上表脚本的模块名执行。例如 `python -m ads.comparison.natural_repair_figures` 读取已有统计表，重绘等预算发现、核心层、分层和跨世界四张图。重绘会写入 PNG，核对数值时直接查阅源表即可。
 
 ## 读图与取数
 
@@ -27,4 +33,4 @@ highD 的 [EVT 可靠性](evt/highD/evt_reliability.png)及[联合先验可靠�
 
 ## 历史回放记录索引
 
-历史回放统计索引保留于 [55 部配对回放](../results/ads/dataset_comparison/paired_replays.csv)、[3 部 highD 挑战回放](../results/ads/highD/challenge/replication/replays.csv)与 [1 部 exiD 控制权交还示范](../results/ads/exiD/carl/handback/handback_playback.csv)；最新核心层统计见[配对效应表](../results/ads/dataset_comparison/closed_loop/natural_repair_acceptance_paired_effects.csv)。
+历史回放仅保留索引和部分逐帧数据。可查阅 [55 部配对回放](../results/ads/dataset_comparison/paired_replays.csv)、[3 部 highD 挑战回放](../results/ads/highD/challenge/replication/replays.csv)与 [1 部 exiD 控制权交还示范](../results/ads/exiD/carl/handback/handback_playback.csv)。核心层统计见[配对效应表](../results/ads/dataset_comparison/closed_loop/natural_repair_acceptance_paired_effects.csv)。

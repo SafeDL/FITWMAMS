@@ -12,11 +12,11 @@ from ads.common.instances import GeneratedInstance, array_hash, file_hash
 from ads.common.reporting import write_json
 from ads.common.setup import REPO_ROOT, load_world
 from ads.diffusion_planner.capability_materials import generate_pool
-SEED = 20260926
-SETTINGS = REPO_ROOT / "ads/configs/highd.yaml"
 from tools.artifact_paths import read_artifact_json as read
 from tools.artifact_paths import resolve_artifact_path
 
+SEED = 20260926
+SETTINGS = REPO_ROOT / "ads/configs/highd.yaml"
 OUTPUT = REPO_ROOT / "results/ads/highD/diffusion_planner/repair"
 FINAL = OUTPUT / "independent"
 ARCHIVE = REPO_ROOT / "results/ads/highD/failure_search"

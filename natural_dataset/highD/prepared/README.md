@@ -1,6 +1,6 @@
-# 共享训练数据
+# highD 场景条件、时序与驾驶行为数据
 
-这里保存从 [highD 原始录像](../data/)准备的场景条件、时序缓存和驾驶行为观测（见 [数据集总览](../../README.md)）。Flow、Diffusion、交通世界和 ADS 按各自协议读取这份共享数据。
+这里保存从 本地 highD 原始数据 `../data/`准备的场景条件、时序缓存和驾驶行为观测（见 [数据集总览](../../README.md)）。Flow、Diffusion、交通世界和 ADS 按各自协议读取这份共享数据。
 
 ## 文件结构
 
@@ -33,7 +33,7 @@
 
 事件库中的 `evt_tail` 是完整尾部标签；`normal_selected` 是从自然总体抽取的对照，包含尾部；`evt_selected` 是按录像预算选择的尾部子集。这两个对照标记均不能替代完整尾部训练标签。非尾部对照应明确使用 `evt_tail == False` 并单独命名。
 
-运行 `python -m process_dataset.highD.audit_data_usage` 可回读现有数据与发布资产，重算两类 Flow 及 Diffusion 的标准化统计并核对用途，结果写入 [data_usage_audit.json](data_usage_audit.json)。该检查不训练模型、重建数据或执行仿真。源录像划分与 ADS 生成实例的开发／修复／最终用途分别管理。
+[数据用途审计](data_usage_audit.json)记录了当时的录像划分及两类 Flow、Diffusion 的标准化统计核对结果。原审计脚本已移除。核对数据生成过程可查阅 [Flow 条件数据](../../../normalizing_flow/highD/data.py)与 [Diffusion 数据读取](../../../diffusion/highD/data.py)。源录像划分与 ADS 生成实例的用途分别管理。
 
 有效车辆保留实际长宽；缺失槽位尺寸在条件数据中为零，在时序缓存中为 4.8 m × 1.8 m 占位，读取时必须结合有效性标记。`driver_behavior/manifest.json` 与 `driver_behavior/interaction_response/manifest.json` 还用于冻结模型的数据身份校验，应保留原文件及时间戳。
 

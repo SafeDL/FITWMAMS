@@ -1,8 +1,8 @@
 # highD 风险标定与源事件验证
 
-本实验检验独立录像上的尾部概率校准、阈值选择的不确定性，以及源事件筛选的 ADS 测试价值。正式 EVT、全部尾部 Flow、Diffusion、NPC 与原始 Diffusion Planner 权重保持原值。正式生成仍使用全量 highD 建模。
+本实验检验独立录像上的尾部概率校准、阈值选择的不确定性，以及源事件筛选的 ADS 测试价值。正式 EVT、全部尾部 Flow、Diffusion、NPC 与原始 Diffusion Planner 权重保持原值。正式 EVT 使用全部合格事件，行为学习的数据权限见[数据用途说明](../../../../natural_dataset/highD/prepared/README.md#数据分配)。
 
-[原审计](audit.json)记录 26 项检查，包括执行前冻结的时间顺序。当前复核只读回 591 个源事件、2,364 次保存的 ADS 执行及 3,200 个方法分配，核对选样、准入、输入、执行轨迹、原审计和结果表。迁移后的文件修改时间不能独立证明原始先后顺序。旧未旋转车框合法率和旋转车身准入率须分别报告。
+[原审计](audit.json)记录 26 项检查，包括执行前冻结的时间顺序。当时的复核读取了 591 个源事件、2,364 次保存的 ADS 执行及 3,200 个方法分配，核对选样、准入、输入、执行轨迹、原审计和结果表。迁移后的文件修改时间不能独立证明原始先后顺序。旧未旋转车框合法率和旋转车身准入率须分别报告。
 
 ## 协议与统计单位
 
@@ -23,6 +23,8 @@
 
 ## 证据入口
 
+优先查阅[逐录像校准](tail_calibration_by_recording.csv)、[逐事件结局](source_event_outcomes.csv)和[等预算比较](source_method_comparison.csv)。原实验的 `source/` 源码快照已清理，[实验程序](../../../../process_dataset/highD/run_risk_construction.py)仍会校验该快照。现有报告可直接查阅，完整重跑需要原冻结源码。
+
 | 文件 | 内容 |
 | --- | --- |
 | `evt_protocol.json`、`evt_validation.json` | 独立 EVT 的冻结设计、参数、校准结果及正式资产身份 |
@@ -32,36 +34,25 @@
 | `source_protocol.json`、`source_freeze.json` | 筛选、物理准入、随机实现和执行前冻结名单 |
 | `source_candidates.csv`、`selected_source_events.csv`、`source_admission.csv` | 源母集、最终名单及所有候选的接纳／拒绝 |
 | `source_event_outcomes.csv`、`source_method_comparison.csv`、`source_test_summary.json` | 全部事件的四次结果、等预算比较及录像分组区间 |
-| `joint_prior_evidence.json` | 已有联合先验拟合与初态可用率；已退出图件的布局样本副本及生成函数已删除 |
+| `joint_prior_evidence.json` | 联合先验拟合与初态可用率 |
 | `reference_pca.json`、`initial_conditions_pca.*`、`motion_knots_pca.*` | 真实尾部参考坐标下的初态／结点三维 PCA、完整投影点和可复现变换参数 |
 | `execution/` | 按事件保存的生成输入、执行回执与实际轨迹 |
-| `execution_source_manifest.json`、`source/` | 记录当时的源码摘要与运行库版本。`source/` 仅保留复核依赖的[实验入口](source/run_risk_construction.py)和[风险分析](source/risk_construction.py)两份原始源码 |
-| `audit.json` | 原审计回执。当前只读复核向终端输出 28 项检查结果 |
+| [源码清单](execution_source_manifest.json) | 保存实验当时的源码摘要与运行库版本。当前实现见[实验入口](../../../../process_dataset/highD/run_risk_construction.py)与[风险分析](../../../../process_dataset/shared/risk_construction.py) |
+| [原审计回执](audit.json) | 记录冻结、准入、执行轨迹及统计核验结果 |
 
-## 论文图的论证目标与复现
+## 图件与复核依据
 
-论文第一部分采用当前组件，应检验其尾部统计依据、条件拟合与可执行性。按 `main.pdf` 第 3.1–3.2 节的诊断思路组织图片；参考 `/media/hp/DATA/research/TREAD_20261014` 的 EVT 绘图结构，所有数值均取自本工程现有证据，没有移植旧项目的事件类型、Copula 或实验结论。
+[EVT 可靠性](../../../../figures/evt/highD/evt_reliability.png)分别展示固定阈值下的录像间差异和重选阈值的不确定性。阈值区间较宽，拟合的形状参数为负。留出校准与返回水平见[逐档校准表](tail_calibration.csv)。
 
-- [EVT 可靠性](../../../../figures/evt/highD/evt_reliability.png)：两行三列，依次覆盖风险直方图、平均超额、形状参数扫描、生存函数、逐录像尾部事件占比和阈值重采样分布。生存函数承担尾部分布拟合诊断；与其论证作用重叠的 QQ 由录像间异质性替代，风险直方图也不再重复叠加 GPD 拟合线。e 展示拟合侧 51 段录像在同一阈值下的来源差异，与 f 的重选阈值不确定性分别解读。原 g（独立留出校准）和 h（返回水平）不再绘制，校准与返回水平的全部协议、数值和负结果保留在上文与源数据中。g 的独立验证作用仍然存在，移出主图不等于删除其证据。阈值区间较宽，不能写成阈值稳定；形状参数为负，不能表述为数学意义上的重尾。
-- [联合先验可靠性](../../../../figures/evt/highD/joint_prior_reliability.png)：两行三列；上行 a–c 为车辆数量、同车道前车间距和相对速度，下行 d–f 为全部 26 维初态与 36 维结点的边缘 KS，以及初态／结点的三维 PCA 点云。原 e 的单槽位三个时刻分位线和原 f 的准入率图由 C₀／K 的 PCA 替代，原 g／h 两个布局不再绘制。PCA 比较对象是 2,964 个真实 highD 尾部条件和 2,964 个已发布联合先验样本，二者均完整保留，不能把真实参照称为全量自然驾驶母集。
-
-两图统一采用 300 dpi PNG，英文字母、数字及数学字形均核验为真正的 Times New Roman；不允许字体静默回退。观测数据统一用蓝色、模型用橙色，统计参考用深灰色。图内无标题和解释段落。原初态与准入统计保留：原始合法 2,791/2,964（94.16%），修正后合法返回 2,963/2,964（99.97%，拒绝一例）；完整长尾生成接受 5,000/6,333（78.95%）。前两项与第三项来自不同固定样本集，不能解释为同一批次的逐级留存率。
+[联合先验可靠性](../../../../figures/evt/highD/joint_prior_reliability.png)比较 2,964 个实录尾部条件和 2,964 个已发布的联合先验样本。原始初态合法 2,791/2,964（94.16%），修正后合法返回 2,963/2,964（99.97%，拒绝一例）。完整长尾生成接受 5,000/6,333（78.95%），使用另一批固定样本，两个分母需分别报告。
 
 PCA 对初态 26 维和结点 36 维分别建模。每维仅以真实尾部的有效值估计均值与总体标准差；根据参与者／结点有效掩码，将无观测位置填为该维真实均值（标准化后为零），不将不存在车辆的原始零占位当作物理测量。完整保留全部维度、全部行，两个群体使用同一真实参考标准化和同一个完整 SVD 投影，不分别拟合、白化、按效果选点或搜寻视角。固定正交视角为 elevation=22°、azimuth=−58°，共同取值范围覆盖所有投影点。
 
 初态前三轴解释方差约为 21.9%、14.5%、9.2%，合计 45.5%；结点约为 29.9%、16.4%、13.0%，合计 59.3%。这是带有掩码均值填补的总体条件描述，方差比例对应此明确编码。点云显示主体覆盖与残余偏差：生成初态较集中，结点投影对部分真实离群样本覆盖不足。三维投影只保留部分方差信息，因此与 d 的全维 KS 联合解读。该图评价尾部训练目标拟合，不推导完整联合分布相等、录像泛化或连续 diffusion plan 真实性。PCA 的维度、拟合总体及方差解释定义与 [scikit-learn 官方说明](https://scikit-learn.org/stable/modules/generated/sklearn.decomposition.PCA.html) 一致；标准化和掩码处理是本图明确记录的预处理。
 
-```bash
-conda activate tread
-python -m process_dataset.highD.plot_risk_construction
-python -m process_dataset.highD.audit_risk_construction
-```
+两图的来源、对齐与文本检查记录见[图件核验记录](reliability_figure_contract.json)，主要数值见[汇总表](reliability_summary.csv)。历史绘图和审计脚本已移除。
 
-绘图命令重建图件及其源表，审计命令只回读已有结果。两者均不训练生成模型或执行世界。PCA 从固定真实尾部条件求解线性投影，不新增 Flow 采样、Diffusion 推理或仿真。生存函数区间直接使用已有 200 次录像重采样的参数与录像索引计算，不追加拟合。`reliability_figure_contract.json` 统一保存两图的来源、口径、完整对齐与文本检查、源码检查及人工审阅；PCA 数值与可见性复核也合入其中，不重复保存零散 JSON。`reliability_summary.csv` 保存汇总数值。数据与 PNG 文本检查复用 `process_dataset/highD/risk_figure_data.py`，不依赖已删除的比较图入口。字体缺失时应安装真正的 Times New Roman，绘图入口会拒绝使用其他字体代替。
-
-`process_dataset/highD/run_risk_construction.py` 的 `evt` 和 `source` 阶段保留已完成实验的复现入口，恢复执行须使用匹配的冻结源码和资产；当前图重画不需要调用它。追加执行遵循根 `AGENTS.md` 的研究与数据约定。PNG 按用户要求免除 PDF／SVG 导出和 PDF 专属检查，使用 Matplotlib Agg 图面文本检查、严格对齐检查和逐面板人工审阅。
-
-## 当前图注（独立于图片保存）
+## 图注
 
 **EVT 可靠性。** a，51 段非留出录像中全部 85,904 个事件的风险直方图及所选阈值；b，全部扫描阈值上的经验平均超额，以及所选 GPD 在阈值以上预测的平均超额；c，全部 342 个有效候选阈值的 GPD 形状参数，橙点为所选拟合，竖虚线为所选阈值；d，2,668 个拟合尾部事件的完整经验生存函数及模型曲线，阴影为 200 次完整录像重采样重拟合的点态 95% 区间，各重采样在其自身阈值以下使用经验生存函数。末端区间下界可达零，不能在对数轴上显示，全部区间数值保留在 `tail_survival_band.csv`；所有观测点和拟合曲线均在显示范围内；e，拟合侧全部 51 段录像在同一固定阈值 u 下的尾部事件占比，每柱对应一段录像，横虚线为合并事件占比 3.106%。该图描述来源间异质性，未绘制置信区间，不属于留出校准；f，200 次录像重采样后完整重选得到的阈值分布，阴影为 95% 分位区间。独立留出超越率校准与返回水平在正文数值中另行报告。
 

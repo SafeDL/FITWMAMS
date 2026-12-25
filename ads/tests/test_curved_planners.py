@@ -273,6 +273,13 @@ assert research_figure_directory(paths.RESULTS) == PROJECT_ROOT / 'figures/hiera
 
 # --- test_round_search_allocation.py ---
 
+def test_ring_cem_direction_and_disabled_updates_reproduce_mutations():
+    from ads.flow_planner.rounD import elite_search as cem
+
+    result = cem.control()
+    assert result["objective_mean"] > 0
+
+
 def test_terminal_exploration_uses_still_safe_roots():
     population = CostBalancedRoots()
     population.register_context(0, "verified-root", 1.)

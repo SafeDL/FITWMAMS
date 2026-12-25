@@ -1,8 +1,8 @@
-# CaRL 三子集独立评价逐帧数据
+# highD CaRL 三子集独立评价逐帧数据
 
 每种测试条件下按修复、保持、持续失效、新增违规各选最多两例，在候选间轮转并取实例身份字典序首例。保留 16 组逐帧 CSV，历史回放核验见报告。
 
-[完整逐例配对结果](../paired.csv) · [选择清单](selection.json) · [数值与回放核验](report.json)
+[配对统计](../paired_effects.csv) · 本地逐例结果 `../paired.csv` · [选择清单](selection.json) · [数值与回放核验](report.json)
 
 | 面板 | 候选 | 类别 | 实例 | 逐帧 CSV |
 | --- | --- | --- | --- | --- |
@@ -23,7 +23,7 @@
 | natural_generated | equal_cost_adaptive（子集 3：等预算自适应） | regression | 462e75565b65 | [数值](natural_generated_carl_adaptive_matched_tail_regression_462e75565b65.csv) |
 | natural_generated | baseline_subset（子集 1：基础子集搜索） | regression | 40c78be9fcee | [数值](natural_generated_carl_guided_tail_regression_40c78be9fcee.csv) |
 
-所有候选的持续失效、新增事故、失效类型转换及进度变化均保留于完整逐例表，GIF 是按固定规则选取的审阅样例。
+所有候选的持续失效、新增事故、失效类型转换及进度变化均保留于本地完整逐例表。上述案例按固定规则选取，历史动画仅保留核验记录。
 
 | 面板 | 候选 | 修复 | 保持 | 持续失效 | 新增回归 | 其他交通失效 |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |

@@ -5,7 +5,7 @@
 | 子目录 | 内容 | 入口 / 产物 |
 | --- | --- | --- |
 | [shared/](shared/) | 四域共用的旋转安全包络风险、Lanelet2 几何、种子与摘要、POT–GPD 标定与 IO 工具 | [safety_envelope_risk.py](shared/safety_envelope_risk.py) · [multi_topology_evt.py](shared/multi_topology_evt.py) · [recording_split.py](shared/recording_split.py) |
-| [highD/](highD/) | highD 读取、预处理、自然窗口、EVT、事件库与源事件实验（统一直道行驶方向，25 Hz 下 150 个状态点，起点确定六个背景槽位） | [__main__.py](highD/__main__.py) · [config.yaml](highD/config.yaml) · [natural_segments.py](highD/natural_segments.py) · [event_bank.py](highD/event_bank.py) |
+| [highD/](highD/) | highD 读取、预处理、自然窗口、EVT、事件库与源事件实验（统一直道行驶方向，25 Hz 下 150 个状态点，起点确定六个背景槽位） | [`__main__.py`](highD/__main__.py) · [config.yaml](highD/config.yaml) · [natural_segments.py](highD/natural_segments.py) · [event_bank.py](highD/event_bank.py) |
 | [exid_ind/](exid_ind/) | exiD（93 段录像，60 m 邻域）与 inD（33 段录像，30 m 邻域）共用的 Lanelet2 路网、分隔车道判断、槽位提取与标定 | [configs.yaml](exid_ind/configs.yaml) · [carriageways.py](exid_ind/carriageways.py) · [lanelet_graph.py](exid_ind/lanelet_graph.py) · [curved_slots.py](exid_ind/curved_slots.py) |
 | [rounD/](rounD/) | Neuweiler 22 段录像的入环、环内和出环窗口、路网与风险排序对照 | [events.py](rounD/events.py) · [road.py](rounD/road.py) · [risk_comparison.py](rounD/risk_comparison.py) |
 | [comparison/](comparison/) | 四域标定选型、POT 拟合与留出诊断 | [选型入口](comparison/refit_evt.py) · [EVT 图件](../figures/evt/) |
@@ -13,7 +13,7 @@
 
 ## highD 数据与事件库
 
-在项目根目录的 `tread` 环境依次运行。默认参数来自 [config.yaml](highD/config.yaml) 和对应脚本。
+在仓库根目录激活 `tread`。只核对结果时查阅[事件与标定结果](../results/evt/highD/README.md)和[数据用途审计](../natural_dataset/highD/prepared/data_usage_audit.json)。以下是构建流程，需要原始录像并会写入事件库和共享缓存。路径及默认参数见 [config.yaml](highD/config.yaml)。
 
 ```bash
 python -m process_dataset.highD extract
@@ -27,10 +27,14 @@ python -m process_dataset.highD build-event-bank
 
 ## 其他数据集与标定汇总
 
-- exiD、inD：`python -m process_dataset.exid_ind.calibrate_topology_evt exiD` / `inD`；rounD：`python -m process_dataset.rounD.events`。
-- `python -m process_dataset.exid_ind.calibrate_topology_evt summary` 汇合四域标定和源交互构成。[源交互构成](../results/evt/dataset_comparison/interaction_counts.csv)
-- `python -m process_dataset.highD.run_risk_construction` 执行独立源事件实验。[实验报告](../results/evt/highD/risk_validation/README.md)
-- `python -m process_dataset.highD.audit_data_usage` 核对 highD 录像划分、Flow 和 Diffusion 训练统计。单元测试：`python -m pytest -q process_dataset/tests`。
+| 任务 | 实现或命令 | 结果 |
+| --- | --- | --- |
+| 匝道与交叉口标定 | `python -m process_dataset.exid_ind.calibrate_topology_evt exiD`，交叉口使用 `inD` | [exiD](../results/evt/exiD/evt_test_calibration.csv) · [inD](../results/evt/inD/evt_test_calibration.csv) |
+| 环岛事件提取 | `python -m process_dataset.rounD.events` | [rounD 源事件对照](../results/evt/rounD/comparison/README.md) |
+| 四域汇总 | `python -m process_dataset.exid_ind.calibrate_topology_evt summary` | [校准](../results/evt/dataset_comparison/calibration.csv) · [交互构成](../results/evt/dataset_comparison/interaction_counts.csv) |
+| highD 源事件验证 | [实验实现](highD/run_risk_construction.py) · [风险计算](shared/risk_construction.py) | [历史协议、统计与复核条件](../results/evt/highD/risk_validation/README.md) |
+
+运行 `python -m pytest -q process_dataset/tests` 检查处理与标定逻辑。构建和汇总命令会写结果文件。
 
 ### 逐域拟合与录像留出
 

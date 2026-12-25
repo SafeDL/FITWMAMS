@@ -1,17 +1,17 @@
-# highway-env 仿真后端使用核查
+# highD 仿真后端与经验误差移交核验
 
-2026-11-13。本工程真实使用本地 highway-env 1.11 的道路、车辆和碰撞工具链，并在其上实现参考跟踪、选择性交接、校准 NPC 与统一的 NPC 运动学。适合描述为“基于 highway-env 的定制交通仿真后端”。
+本页记录 [HighwayEnv](../../../../HighwayEnv/README.md) 的实际调用和冻结 16 对经验误差移交基线的数值检查。四域定向共形移交的判据与结果见[分层交通世界](../../../../hierarchical_world_model/README.md#交接判据与信息边界)。
 
-## 实际调用链
+## 道路与车辆执行
 
-| 执行路径 | 本工程入口 | highway-env 的实际职责 |
+| 执行场景 | 工程实现 | 上游职责 |
 | --- | --- | --- |
-| 事实／干预短时评价 | `logged_traffic_rollout → HighwayEnvClosedLoopWorld → HighwayEnvTraffic.step` | `RoadNetwork`／`StraightLane` 建路；`Road.step(0.04)` 推进每辆车并调用上游碰撞处理 |
-| 120 s 自主道路 | `npc_experiments/frozen_road.py → simulate_frozen_road → Road.step` | 同一上游道路与车辆基类；项目管理真实来源的入场需求、队列、历史及驾驶人状态 |
-| ADS 闭环 | `FrozenWorldFactory → HighwayEnvClosedLoopWorld`，外层为项目的 Gymnasium 环境 | 按 ADS 实际动作推进世界，返回实际状态与安全事件；不运行默认 `highway-v0` 的奖励、观察和终止逻辑 |
-| 可选 IDM 自车 | `HighwayEnvTraffic.reset(idm_config=...)` | 直接实例化上游 `IDMVehicle` 并调用其决策与自行车运动学 |
+| 短时干预 | [受控干预](../../../../hierarchical_world_model/highD/evaluate_bridge_interventions.py)由 [`highway_rollout`](../../../../hierarchical_world_model/src/shared_evaluation.py) 调用 [`HighwayEnvClosedLoopWorld`](../../../../hierarchical_world_model/src/highway.py) | `RoadNetwork` 与 `StraightLane` 建路，`Road.step(0.04)` 推进车辆并处理碰撞 |
+| 120 s 自主层诊断 | [`simulate_frozen_road`](../../../../hierarchical_world_model/src/npc_experiments/frozen_road.py) 管理入场需求、队列和驾驶状态 | 复用道路步进与车辆基类 |
+| ADS 闭环 | [`FrozenWorldFactory`](../../../../ads/common/world.py) 与 [Gymnasium 环境](../../../../ads/common/environment.py) | 按实际动作推进车辆，返回状态与安全事件 |
+| 可选 IDM 自车 | [`HighwayEnvTraffic`](../../../../hierarchical_world_model/src/highway.py) 创建 `IDMVehicle` | 采用上游 IDM 决策与自行车运动学 |
 
-项目 NPC 的跟驰、换道与随机残差来自校准策略，不能写成“所有 NPC 都使用上游默认 IDM”。推进行为前已提交外部动作，随后调用 `Road.step`；没有再调用 `Road.act` 覆盖这些动作。参考用于计算控制，执行中没有用日志坐标覆盖实际状态。
+项目 NPC 的跟驰、换道与随机残差来自标定策略。控制器根据标称参考轨迹与当前观测提交动作，随后调用 `Road.step` 积分。实际状态由仿真步进产生。
 
 NPC 与外控自车的 `Vehicle.step` 由 `UnicycleDynamicsVehicleMixin` 扩展为 `[加速度, 偏航率]` 的运动学积分，处理停止时刻、速度上限和撞击状态。参考跟踪与交接后自主 NPC 共用这一实现；向量化参考检查使用对应的 `KinematicTrafficDynamics`。可选上游 IDM 自车仍采用原自行车模型，因此“统一动力学”准确指 NPC 两种控制模式及其检查的一致性，不能扩展成全部基线车辆完全同一模型。
 
@@ -19,9 +19,9 @@ NPC 与外控自车的 `Vehicle.step` 由 `UnicycleDynamicsVehicleMixin` 扩展�
 
 ## 运行核查
 
-[backend_verification.json](backend_verification.json) 记录实际导入路径、版本、六个关键类的源文件 SHA256 和三次单步检查：
+[backend_verification.json](backend_verification.json) 记录实际导入路径、版本、六个关键类的源文件摘要和三次单步检查。
 
-- 实际导入均来自工程的 `HighwayEnv/highway_env/`，不是仅安装但未使用的包。
+- 实际导入来自工程内的 `HighwayEnv/highway_env/`，当时记录的版本为 1.11。
 - 自由运动、初始重叠、IDM 自车三种检查各调用一次上游 `Road.step(0.04)` 和一次两车碰撞处理；自由运动的位置与速度符合指定加速度，重叠场景触发真实后台碰撞标记。
 - 受控拓扑原始 147 对轨迹的两个成员均记录 149 次真实道路步进；只读复核见该实验的 [validation.json](../evidence/interaction/validation.json)。
 
@@ -31,7 +31,7 @@ NPC 与外控自车的 `Vehicle.step` 由 `UnicycleDynamicsVehicleMixin` 扩展�
 
 ## 交接支持度的数值检验
 
-[操作定义](../../../../hierarchical_world_model/README.md#交接判据与信息边界) · [数据复算](../../../../hierarchical_world_model/highD/support_resolution.py)
+[操作定义](../../../../hierarchical_world_model/README.md#交接判据与信息边界) · [判据核验结果](support_certificate.csv)
 
 本项只检验 highD 未交接 NPC 与自车之间的首次几何判据。对照是两车各自 32 个代表按频数相乘后的全枚举。配对独立是一项计算假设。真实两车预测误差可能相关，经验支持度与事故概率含义不同。
 
@@ -48,11 +48,6 @@ NPC 与外控自车的 `Vehicle.step` 由 `UnicycleDynamicsVehicleMixin` 扩展�
 | 64 | 0.076 | 0 | 0 |
 | 128 | 0.039 | 1 | 3 |
 
-图中 Nom. 只用两车名义轨迹检查矩形重叠，保持预测和几何完全相同，去掉误差库。相对全枚举判据少触发 76 例，分别为跟驰 27、制动 23、并入 26。该对照只检验加入误差后判定改变了多少，不能当成漏掉了 76 次真实危险，也没有复现外部仿真器。
+零误差标称配对对照保留相同的预测和几何条件，仅用两车标称参考轨迹检查矩形重叠。相对全枚举判据少触发 76 例，分别为跟驰 27、制动 23、并入 26。该对照只检验加入误差后判定改变了多少，不能当成漏掉了 76 次真实危险，也没有复现外部仿真器。
 
-[提前停止检查](support_certificate.csv)对 7,200 例给出了与全枚举相同的二值结果。按全体算例计算，精查 232,064 个完整轨迹对，平均每例 32.23 对，70 例查到 1,024 对。未计入包络筛选、排序、分批和调度开销。固定 32 对在本网格也无误判，尚无提前停止优于固定 32 对的用时证据。下一步在开发场景上按多种扰乱种子、交互类型与邻车可见性比较门限附近的错判、交接时刻偏移及 p50/p95 实际耗时。保持同一外生流并与四种世界模式分别比较。
-
-```bash
-python -m hierarchical_world_model.highD.support_resolution
-
-```
+[提前停止检查](support_certificate.csv)对 7,200 例给出了与全枚举相同的二值结果。按全体算例计算，精查 232,064 个完整轨迹对，平均每例 32.23 对，70 例查到 1,024 对。未计入包络筛选、排序、分批和调度开销。固定 32 对在本网格也无误判，尚无提前停止优于固定 32 对的用时证据。

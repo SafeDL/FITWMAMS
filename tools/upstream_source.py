@@ -38,9 +38,13 @@ def tree_digest(root, *, worktree=False):
                     continue
                 if worktree and child.name.endswith(".egg-info") and child.is_dir():
                     continue
-                if worktree and child.name == "__pycache__" and child.is_dir():
-                    if all(f.is_file() and f.suffix == ".pyc" for f in child.iterdir()):
-                        continue
+                if (
+                    worktree
+                    and child.name == "__pycache__"
+                    and child.is_dir()
+                    and all(f.is_file() and f.suffix == ".pyc" for f in child.iterdir())
+                ):
+                    continue
                 walk(child, f"{name}/{child.name}" if name else child.name)
 
     walk(root, "")

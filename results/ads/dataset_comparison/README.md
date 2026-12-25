@@ -1,10 +1,10 @@
 # 四个自然驾驶数据集上的 ADS 闭环测试与修复
 
-[方法与复核入口](../../../ads/README.md) · [实验记录](../../../doc/EXPERIMENTS.md) · [图件及源表](../../../figures/README.md)
+[策略名称与目录对应表](../README.md#从策略名定位实验) · [方法与复核入口](../../../ads/README.md) · [实验记录](../../../doc/EXPERIMENTS.md) · [图件及源表](../../../figures/README.md)
 
 ## 执行前风险分布控制
 
-长尾与自然先验各 7,500 个种子场景、五套冻结策略的闭环结局已封存，设计与摘要见 [长尾封存](risk_quota/quota_design.json) 与 [自然封存](risk_quota/natural_design.json)。[全谱系](risk_quota/quota_full_spectrum.csv)给出自然基座到最高风险区间的站点标准化相对倍率，[三区间分解](risk_quota/quota_band_decomposition.csv)拆分综合违规、碰撞与越界，[配额对比](risk_quota/quota_comparison.csv)与[替换种子对比](risk_quota/quota_swapped_contrasts.csv)检验配比控制，[跨区间](risk_quota/conditional_knots.csv)给出同一初态的区间覆盖。图见 [figures/ads/dataset_comparison/risk_quota](../../../figures/ads/dataset_comparison/risk_quota/)，实验记录见 [EXPERIMENTS.md](../../../doc/EXPERIMENTS.md#7-阶段-72026-12-16m1-免重训执行前风险分布控制与全谱系验证)。早期开发数据另见[分档](risk_quota.csv)和[配比](risk_mixtures.csv)。
+长尾与自然先验各 7,500 个种子场景、五套冻结策略的闭环结局已封存，设计与摘要见 [长尾封存](risk_quota/quota_design.json) 与 [自然封存](risk_quota/natural_design.json)。[全谱系](risk_quota/quota_full_spectrum.csv)给出自然基座到最高风险区间的站点标准化相对倍率，[三区间分解](risk_quota/quota_band_decomposition.csv)拆分综合违规、碰撞与越界，[配额对比](risk_quota/quota_comparison.csv)与[替换种子对比](risk_quota/quota_swapped_contrasts.csv)检验配比控制，[跨区间](risk_quota/conditional_knots.csv)给出同一初态的区间覆盖。图件见[风险配额图](../../../figures/ads/dataset_comparison/risk_quota/)，协议见[实验记录](../../../doc/EXPERIMENTS.md)第 7 节。早期开发数据另见[分档](risk_quota.csv)和[配比](risk_mixtures.csv)。
 
 ## 短时交通响应
 
@@ -23,7 +23,18 @@
 
 [风险映射](../../../ads/common/counterfactual_world.py)保留 `risk_band_raw`，供材与配对分层用的 `risk_band` 将外推区及超出拟合支持的样本并入 B3。这里的 B3 比执行前风险分布控制中的观测支持内 B3 范围更宽。两种口径不可直接混用。
 
+在 [核心层配对表](closed_loop/natural_repair_acceptance_paired_effects.csv)中，选 `policy=minimal_k_star_natural`、`control=Base`、`endpoint=violation` 可查看五套策略相对冻结基线的综合违规变化。将 `control` 换成 `Natural-Keep-Only` 可比较同预算的无失效纠正保持对照。综合违规按碰撞或越界的并集计一次。
+
 在配对效应表中按 `group`、`prior`、`policy`、`control` 和 `endpoint` 定位对比。`pairs` 是有效配对数，`before`、`after` 为同批有效配对的事件数。`difference`、`low99`、`high99` 乘 100 得到差值与双侧 99% 区间，单位为百分点。相对变化为 100 × `net` / `before`，基准计数为零时不定义。`invalid`、`truncated` 分列背景无效与截尾，`worst_high99` 用于敏感性分析。
+
+## 复核范围
+
+[核心层与跨世界汇总命令](../../../ads/README.md#复核)使用冻结名单和本地执行批次。下列两项检查还依赖原实验的输入文件，缺少任一输入时应沿用相应的封存证据，并注明复核范围。
+
+| 检查 | 读取依赖（相对 `results/ads/`） | 已封存证据 |
+| --- | --- | --- |
+| [独立验收隔离](../../../ads/comparison/closed_loop_acceptance.py) | 各域原始准入清单，如 `highD/safety/acceptance/tail/quota.csv` | [验收隔离表](closed_loop/acceptance_isolation.csv) |
+| [开发发现报告](../../../ads/comparison/closed_loop_discovery_report.py) | 预留身份清单，如 `exiD/carl/diagnostic_search/discovery/matching/reserved.csv.gz` | [开发隔离表](closed_loop/discovery_development_isolation.csv) · [开发汇总](closed_loop/discovery_development_summary.csv) |
 
 ## 早期实验与停止依据
 
@@ -63,7 +74,7 @@ highD 取几何复核后的严格数。非直道路网排除首物理步失效�
 
 ### 只更换 EVT 筛选线的下游检查
 
-[按块配对结果](challenge_cutoff.csv)只比较改变标定的两个域。固定同一批候选、分块、可用操作、策略权重和复验条件，分别以原事件库和新地点模型的 1% 风险水平筛选。重复入选的实例复用结果。原筛选线独有的 [exiD 4 个实例](../exiD/challenge/)和 [inD 7 个实例](../inD/challenge/)共补跑 33 次。两条筛选线的逐例结果按策略合并在各域的 `execution.csv`、`keep.csv` 和 `repaired.csv` 中。[复核程序](../../../ads/comparison/challenge_summary.py)按冻结阈值与 `selection.csv` 重建各自名单，分别计数。配对单位是候选块，块内两种方法可以选到不同实例。
+[按块配对结果](challenge_cutoff.csv)只比较改变标定的两个域。固定同一批候选、分块、可用操作、策略权重和复验条件，分别以原事件库和新地点模型的 1% 风险水平筛选。重复入选的实例复用结果。原筛选线独有的 [exiD 4 个实例](../exiD/challenge/)和 [inD 7 个实例](../inD/challenge/)共补跑 33 次。两条筛选线的逐例结果按策略合并在各域的 `execution.csv`、`keep.csv` 和 `repaired.csv` 中。复核时按冻结阈值和各域的入选记录（[exiD](../exiD/challenge/selection.csv)、[inD](../inD/challenge/selection.csv)）重建两份名单，分别计数。配对单位是候选块，块内两种方法可以选到不同实例。
 
 | 域 | 换选块数 | 回退 | 复验通过 | 其中碰撞 | 每万执行步复验通过 | 同策略修复净消除 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -76,7 +87,7 @@ highD 取几何复核后的严格数。非直道路网排除首物理步失效�
 
 ### 现有部署在余量场景上的回归
 
-固定入选种子场景与公共随机数，重新执行已有策略。highD 的 [CaRL 与 Diffusion Planner 部署](../../../ads/comparison/highD/challenge_repair.py)含制动保持，其余三域仅改变策略参数。综合违规取碰撞或越界的并集，进度差只统计双方均安全的配对。
+固定入选种子场景与公共随机数，重新执行已有策略。highD 的 [CaRL 与 Diffusion Planner 部署](challenge_repair.csv)均包含制动保持，其余三域仅改变策略参数。综合违规取碰撞或越界的并集，进度差只统计双方均安全的配对。
 
 | 域与策略 | 配对数 | Base | 无失效纠正保持对照 | 修复部署 | 消除 / 新增 | 共同安全进度差 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -90,7 +101,7 @@ highD 两组停滞均为零，CaRL 有进度损失。rounD 碰撞由 11 降至 5
 
 ### 多选一能承受多少准入成本
 
-[成本敏感性和回退原因](challenge_cost.csv)从[开发席位对照](challenge.csv)及[原筛选线补跑](challenge_cutoff.csv)复算。[程序](../../../ads/comparison/challenge_summary.py)保留实测的 Base 与应对复验步数，单独估算各自从头准备候选时的负担。以下是**预算敏感性分析**，实际全流程搜索还要重新运行。
+[成本敏感性和回退原因](challenge_cost.csv)从[开发席位对照](challenge.csv)及[原筛选线补跑](challenge_cutoff.csv)复算。计算时保留实测的 Base 执行步数与应对复验步数，分别估算各组从头准备候选的成本。以下是**预算敏感性分析**，实际全流程搜索还要重新运行。
 
 设同为 $n$ 个执行席位，均匀筛选组每次准备一个合格候选，控制余量组每次准备 $k$ 个再选一个。两组的复验通过数为 $v_u,v_m$，执行和复验总步数为 $t_u,t_m$。若两组每个合格候选的平均准入成本同为 $c$ 步，且不复用未选中的候选，则控制余量组每步产量更高的条件为
 
