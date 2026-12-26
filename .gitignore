@@ -39,13 +39,6 @@ dist/
 .DS_Store
 Thumbs.db
 
-# Local manuscript drafts
-/manuscript/
-/main.pdf
-/*.pdf
-*.docx
-~$*.docx
-
 # Raw naturalistic driving datasets (large, reproducible source data)
 natural_dataset/*/data/
 natural_dataset/*/maps/
