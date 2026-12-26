@@ -6,9 +6,11 @@
 
 ## 同母集长尾对照
 
-[汇总](matched/summary.csv) · [逐次抽样](matched/draws.csv) · [特征距离](matched/distances.csv) · [联合模型训练](matched/training.csv) · [复算入口](../../../normalizing_flow/rounD/matched.py)
+[汇总](parameter_matched_flow/summary.csv) · [逐次抽样](parameter_matched_flow/draws.csv) · [特征距离](parameter_matched_flow/distances.csv) · [联合模型训练](parameter_matched_flow/training.csv) · [配对区间](parameter_matched_flow/paired.csv) · [实现](../../../normalizing_flow/rounD/parameter_matched_flow.py)
 
 两组逐行匹配 1,321 个源窗、1,930,974 个可训练参数、35 轮各 6 次 AdamW 更新和 3,000 组结构、Train 尺寸与高斯抽样。单阶段在同一结构下联合生成初态与结点，六个耦合层隐藏宽度分别为 158、191、161、191、165、188，用于匹配参数总数。三阶段沿用冻结权重。两组调用相同初态投影和结点约束。相同更新数不保证用时相同。联合距离以同一源母集标准化后沿 64 个相同方向计算，结果描述拟合与准入，未做留出泛化检验。
+
+按抽样对重采样 2,000 次，联合风险切片 Wasserstein 距离的差值（三阶段减单阶段）为 −0.01390，95% 区间为 [−0.03319, 0.00528]，包含零。可用 `paired_bootstrap()` 读取现有抽样和[源尾窗风险特征](tail_observed_joint_risk.csv)复算。
 
 | 指标 | 单阶段 | 三阶段 |
 | --- | ---: | ---: |

@@ -1,6 +1,5 @@
 """Selective handover, maneuver initialization, randomness, and diagnostics tests."""
 
-
 from __future__ import annotations
 
 from dataclasses import replace
@@ -43,7 +42,7 @@ from hierarchical_world_model.tests.traffic_context import (
     context,
 )
 
-# --- test_takeover ---
+# Control handover
 
 def make_tracking_world(controller=None, *, ego_distance=30.0):
     original = context()
@@ -256,7 +255,7 @@ def test_nearby_front_vehicle_keeps_its_plan_despite_incompatible_driver_draw():
     torch.testing.assert_close(result.actions[:, :, 0], actual.base_actions[:, :, 0])
 
 
-# --- test_takeover_experiments ---
+# Handover comparisons
 
 def native_scenes():
     c = context()
@@ -302,7 +301,7 @@ def test_native_batching_preserves_active_and_inactive_episodes():
     assert not full["takeover_started"][1].any()
 
 
-# --- test_maneuver_initialization ---
+# Maneuver initialization
 
 def moving_context(y=1.0, vy=0.6):
     c = context()
@@ -491,7 +490,7 @@ def test_birth_and_reordering_keep_physical_driver_and_maneuver_state():
     np.testing.assert_allclose(reordered[order], expected, rtol=0, atol=1e-6)
 
 
-# --- test_behavior_randomness ---
+# Random streams for driver behavior
 
 def test_world_random_streams_replay_and_reject_invalid_lengths() -> None:
     first = WorldExogenousState.sample(2, seed=19, response_steps=8)
@@ -587,6 +586,6 @@ def test_actor_local_maneuver_mutation_changes_only_selected_traits() -> None:
         assert np.array_equal(changed, mask)
 
 
-# --- test_traffic_evaluation_diagnostics ---
+# Traffic diagnostics
 
 

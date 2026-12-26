@@ -19,7 +19,8 @@ from tools.artifact_paths import PROJECT_ROOT
 ROOT = PROJECT_ROOT / "results/diffusion"
 
 
-def highd_statistics(device):
+def highd_batches(device, *, draw_limit=None, workers=None):
+    """Sample full RNG blocks before slicing to keep the same draws across comparisons."""
     from diffusion.highD.data import (
         BackgroundTrajectoryDataset,
         decode_residual_trajectory,
@@ -27,7 +28,6 @@ def highd_statistics(device):
         make_loader,
         split_rows,
     )
-    from diffusion.highD.evaluate import _errors
     from diffusion.highD.train import load_checkpoint
 
     directory = ROOT / "highD"
@@ -35,29 +35,63 @@ def highd_statistics(device):
     config = load_yaml(config_path)
     settings = config["evaluation"]
     torch.set_float32_matmul_precision("high")
-    model, checkpoint = load_checkpoint(directory / "checkpoints/best_background_diffusion.pt", device=device)
+    model, checkpoint = load_checkpoint(
+        directory / "checkpoints/best_background_diffusion.pt", device=device
+    )
     model.eval()
     contract = checkpoint["dataset_contract"]
     data = load_data_bundle(config, config_path.parent)
     rows = split_rows(data.arrays, "test")
-    loader = make_loader(BackgroundTrajectoryDataset(data, rows, contract),
-                         batch_size=settings["batch_size"], shuffle=False, workers=settings["num_workers"], seed=0)
+    loader = make_loader(
+        BackgroundTrajectoryDataset(data, rows, contract),
+        batch_size=settings["batch_size"],
+        shuffle=False,
+        workers=settings["num_workers"] if workers is None else workers,
+        seed=0,
+    )
     generator = torch.Generator(device=device).manual_seed(settings["seed"])
     draws, steps = settings["samples_per_condition"], settings["ddim_steps"]
-    results = []
-    replay_draw_ade = []
-    for i, batch in enumerate(loader, 1):
+    if draw_limit is not None and not 1 <= draw_limit <= draws:
+        raise ValueError(f"Expected between 1 and {draws} draws per condition")
+    for i, batch in enumerate(loader):
         condition = batch["condition"].to(device)
         mask = batch["target_mask"].to(device)
-        sample = model.sample_ddim(condition.repeat_interleave(draws, dim=0), mask.repeat_interleave(draws, dim=0),
-                                   inference_steps=steps, generator=generator)
-        zero = model.sample_ddim(condition, mask, inference_steps=steps,
-                                 initial_noise=torch.zeros_like(mask, dtype=condition.dtype))
-        active = batch["target_mask"][:, 0].numpy().reshape(len(condition), 6, 2)[:, :, 0].astype(bool)
+        sample = model.sample_ddim(
+            condition.repeat_interleave(draws, dim=0),
+            mask.repeat_interleave(draws, dim=0),
+            inference_steps=steps,
+            generator=generator,
+        )
+        zero = model.sample_ddim(
+            condition,
+            mask,
+            inference_steps=steps,
+            initial_noise=torch.zeros_like(mask, dtype=condition.dtype),
+        )
+        active = (
+            batch["target_mask"][:, 0]
+            .numpy()
+            .reshape(len(condition), 6, 2)[:, :, 0]
+            .astype(bool)
+        )
         reference = batch["trajectory_reference"].numpy()
-        samples = decode_residual_trajectory(sample.cpu().numpy().reshape(len(condition), draws, 149, 12),
-                                             reference[:, None], active[:, None], contract)
-        zero = decode_residual_trajectory(zero.cpu().numpy(), reference, active, contract)
+        residuals = sample.cpu().numpy().reshape(len(condition), draws, 149, 12)
+        samples = decode_residual_trajectory(
+            residuals[:, :draw_limit], reference[:, None], active[:, None], contract
+        )
+        zero = decode_residual_trajectory(
+            zero.cpu().numpy(), reference, active, contract
+        )
+        yield i, len(loader), data.arrays, batch, reference, zero, samples, active
+
+
+def highd_statistics(device):
+    from diffusion.highD.evaluate import _errors
+
+    results = []
+    replay_draw_ade = []
+    for i, batches, _, batch, reference, zero, samples, active in highd_batches(device):
+        draws = samples.shape[1]
         truth = batch["future_states"].numpy()[:, :, 1:, :2]
         ade_mean = _errors(samples.mean(axis=1)[:, None], truth, active)[0][:, 0]
         ade_zero = _errors(zero[:, None], truth, active)[0][:, 0]
@@ -67,27 +101,37 @@ def highd_statistics(device):
         for first, second in zip(*np.triu_indices(draws, 1), strict=True):
             distance = np.linalg.norm(samples[:, first] - samples[:, second], axis=-1)
             pair_sum += (distance * active[:, None]).sum(axis=(1, 2), dtype=np.float64)
-        distance = pair_sum / (draws * (draws - 1) / 2 * 149 * active.sum(axis=1)).clip(min=1)
+        distance = pair_sum / (draws * (draws - 1) / 2 * 149 * active.sum(axis=1)).clip(
+            min=1
+        )
         keep = active.any(axis=1)
-        results.append(pd.DataFrame({"row_index": batch["row_index"].numpy()[keep], "pchip": pchip[keep],
-                                     "residual_mean": ade_mean[keep], "residual_zero_latent": ade_zero[keep],
-                                     "pairwise_distance_m": distance[keep]}))
+        results.append(
+            pd.DataFrame(
+                {
+                    "row_index": batch["row_index"].numpy()[keep],
+                    "pchip": pchip[keep],
+                    "residual_mean": ade_mean[keep],
+                    "residual_zero_latent": ade_zero[keep],
+                    "pairwise_distance_m": distance[keep],
+                }
+            )
+        )
         replay_draw_ade.append(ade_sample[keep])
-        if i % 25 == 0:
-            print(f"highD inference batch {i}/{len(loader)}", flush=True)
+        if (i + 1) % 25 == 0:
+            print(f"highD inference batch {i + 1}/{batches}", flush=True)
     table = pd.concat(results, ignore_index=True)
-    with np.load(directory / "evaluation_per_sequence.npz") as frozen:
+    with np.load(ROOT / "highD/evaluation_per_sequence.npz") as frozen:
         if not np.array_equal(table.row_index, frozen["row_index"]):
             raise ValueError("The highD replay uses a different window roster")
         table["recording_id"] = frozen["recording_id"]
         ade = frozen["sample_ade_m"]
-        if not np.allclose(ade, np.concatenate(replay_draw_ade), atol=2.e-4):
+        if not np.allclose(ade, np.concatenate(replay_draw_ade), atol=2.0e-4):
             raise ValueError("The highD replay differs from the frozen draw ADE")
         table["residual_sample_mean"] = ade.mean(axis=1)
         table["residual_single_draw"] = ade[:, 0]
         table["min_ade_k_m"] = ade.min(axis=1)
     table["weight"] = 1
-    table["draws"] = draws
+    table["draws"] = ade.shape[1]
     return table
 
 

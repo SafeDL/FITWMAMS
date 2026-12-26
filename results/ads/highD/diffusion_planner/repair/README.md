@@ -1,6 +1,10 @@
 # highD Diffusion Planner 三子集评价与制动保持
 
-当前按覆盖增益选材的实验见[逐例名单](../closed_loop/natural_repair/selection/roster.csv)与[核心层配对表](../../../dataset_comparison/closed_loop/natural_repair_acceptance_paired_effects.csv)，筛选 `group=diffusion_planner`。下文的三项历史实验使用不同的策略和评价集。
+当前主方案从 14 个种子场景[选入 309 例](../closed_loop/natural_repair/selection/roster.csv)，[训练回执](../closed_loop/natural_repair/training/minimal_k_star_natural/receipt.json)记录 250 次更新。[核心层投稿统计](../../../dataset_comparison/closed_loop/paired_score_statistics.csv)按 `group=diffusion_planner` 查阅。
+
+下文的三项历史实验使用不同的策略和评价集。
+
+读取历史执行对齐候选时，使用本地 `execution/action_aligned/tracking_execution_retention/training/<候选>/deployment/` 下的 `candidate.pth` 和同目录 `args.json`。候选键为 `early`、`conservative`、`recent`，权重与训练来源的对应关系见 [recent 训练回执](action_aligned/tracking_execution_retention/recent_training.json)。
 
 | 实验 | 规模与解释 |
 | --- | --- |

@@ -1,6 +1,5 @@
 """Plan applicability, interaction bridge, relations, and opportunity tests."""
 
-
 from __future__ import annotations
 
 import json
@@ -66,7 +65,7 @@ def test_frozen_plans_reject_recorded_coordinates_and_wrong_test_digest(tmp_path
         bridge.load_plans(data, "test")
 
 
-# --- test_plan_applicability ---
+# Reference trajectory applicability
 
 def scores(c, owned=None, horizon=2):
     if owned is None:
@@ -483,7 +482,7 @@ def test_generated_auto_controller_and_ads_factory_share_current_parameters():
         np.testing.assert_array_equal(population[name], shared_population[name])
 
 
-# --- test_interaction_bridge ---
+# Closed-loop interaction
 
 def with_history(c, previous):
     return replace(
@@ -688,7 +687,7 @@ def test_lateral_error_samples_are_reflected_with_observed_motion():
     torch.testing.assert_close(a[2][:, 0, ..., 1:], -b[2][:, 0, ..., 1:])
 
 
-# --- test_interaction_relations ---
+# Vehicle interactions
 
 def _map(centers: tuple[float, ...]) -> tuple[torch.Tensor, torch.Tensor]:
     maps = torch.zeros(1, len(centers), 4, 6)
@@ -782,6 +781,6 @@ def test_dynamic_relations_respect_divided_highway_adjacency() -> None:
     assert relations.adjacent_lane_index[0, 1].tolist() == [-1, 4]
 
 
-# --- test_traffic_opportunity ---
+# Interaction opportunities
 
 

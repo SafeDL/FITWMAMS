@@ -23,11 +23,23 @@
 
 [风险映射](../../../ads/common/counterfactual_world.py)保留 `risk_band_raw`，供材与配对分层用的 `risk_band` 将外推区及超出拟合支持的样本并入 B3。这里的 B3 比执行前风险分布控制中的观测支持内 B3 范围更宽。两种口径不可直接混用。
 
-在 [核心层配对表](closed_loop/natural_repair_acceptance_paired_effects.csv)中，选 `policy=minimal_k_star_natural`、`control=Base`、`endpoint=violation` 可查看五套策略相对冻结基线的综合违规变化。将 `control` 换成 `Natural-Keep-Only` 可比较同预算的无失效纠正保持对照。综合违规按碰撞或越界的并集计一次。
+在 [核心层配对表](closed_loop/natural_repair_acceptance_paired_effects.csv)中，选 `policy=minimal_k_star_natural`、`control=Base`、`endpoint=violation` 可查看五套策略相对冻结基线的综合违规变化。将 `control` 换成 `Natural-Keep-Only` 可比较无失效纠正的保持对照。综合违规按碰撞或越界的并集计一次。
 
-在配对效应表中按 `group`、`prior`、`policy`、`control` 和 `endpoint` 定位对比。`pairs` 是有效配对数，`before`、`after` 为同批有效配对的事件数。`difference`、`low99`、`high99` 乘 100 得到差值与双侧 99% 区间，单位为百分点。相对变化为 100 × `net` / `before`，基准计数为零时不定义。`invalid`、`truncated` 分列背景无效与截尾，`worst_high99` 用于敏感性分析。
+rounD 主方案从已有的保持权重继续微调 400 步。正式验收的 `Natural-Keep-Only` 沿用[原冻结权重](../../../ads/comparison/closed_loop_acceptance.py)。另一个[零纠正样本、更新 400 步的候选](../rounD/flow_planner/closed_loop/natural_repair/training/keep_verify/receipt.json)记作 `keep_verify`，仅进入[开发检查](closed_loop/natural_repair_dev_gate.csv)。因此，正式配对结果不能单独说明这 400 步中纠正样本的净效应。
+
+原始多方案配对效应表用于核对各对照与消融。按 `group`、`prior`、`policy`、`control` 和 `endpoint` 定位对比。`pairs` 是有效配对数，`before`、`after` 为同批有效配对的事件数。`difference`、`low99`、`high99` 乘 100 得到差值与原协议的双侧 99% 保守区间，单位为百分点。相对变化为 100 × `net` / `before`，基准计数为零时不定义。`invalid`、`truncated` 分列背景无效与截尾，`worst_high99` 用于敏感性分析。
 
 ## 复核范围
+
+**论文制表**　在[核心层](closed_loop/paired_score_statistics.csv)按 `group`、`prior`、`control`、`endpoint` 取行，[跨世界](closed_loop/cross_world_score_statistics.csv)将 `prior` 换成 `world`。两表均已限定主方案。报告 `pairs`、`before → after`、`difference_pp` 和 `relative_change_pct`。例如 highD CaRL 在长尾条件下相对 Base 的综合违规为 86 → 31，有效配对 4,998，变化 −1.10 个百分点（Tango 99% 区间 [−1.57, −0.74]），相对变化 −63.95%。
+
+**统计推断**　按[统计规范](../../../doc/INVARIANTS.md)采用 Tango 评分法 95% 和 99% 区间，并列 Newcombe–Wilson 区间和精确双侧 McNemar 检验。列名以 `_pp` 结尾的量已按百分点计，无需再乘 100。`legacy_bonf_cp_*` 留作内部对照。
+
+[投稿复核脚本](../../../ads/comparison/submission_audit.py)加 `--verify` 只读核对以下九张表，省略该参数会覆盖表格。
+
+- [核心层配对统计](closed_loop/paired_score_statistics.csv) · [跨世界配对统计](closed_loop/cross_world_score_statistics.csv) · [跨世界风险富集](closed_loop/risk_enrichment_across_worlds.csv)
+- [交还方案交集](closed_loop/handback_intersection_summary.csv) · [观测支持内敏感性](closed_loop/observed_support_sensitivity.csv) · [计算开销](closed_loop/efficiency_summary.csv)
+- [rounD 风险分解](closed_loop/round_b1_risk_decomposition.csv) · [社会交互敏感性](closed_loop/round_b1_social_sensitivity.csv) · [风险与交互分层](closed_loop/strata_12cell_table.csv)
 
 [只读复算命令](../../../ads/README.md#复核)使用冻结名单、执行分片和隔离回执。给新策略追加同场景对比，核心层需找回 440 个原始批次，全量验收另需 220 个。批次身份见[长尾准入表](risk_quota/quota_admission.csv)和[自然准入表](risk_quota/natural_admission.csv)。完整重查隔离还需下列原始身份清单。
 

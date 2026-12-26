@@ -4,6 +4,8 @@
 
 实测窗前历史回归覆盖 2,338 个录像窗，共执行 7,014 次。保留[录像统计](recorded.csv)与[逐录像统计](recorded_by_recording.csv)，该次重跑的单独回执和逐次输入已清理。
 
+[独立评价报告](independent_result.json)的 `figures` 记录当时导出的图片路径与摘要，原图未保存在本目录。核对下表时按测试来源分别读取[生成场景](generated.csv)和[实测录像](recorded.csv)的计数。
+
 | 配对层 | 综合违规 Official → Tail-Repaired | 碰撞 Official → Tail-Repaired | 越界 Official → Tail-Repaired |
 | --- | ---: | ---: | ---: |
 | 5,000 长尾 | 1,854 → 1,613（−4.82 pp） | 1,646 → 1,392（−5.08 pp） | 208 → 221 |

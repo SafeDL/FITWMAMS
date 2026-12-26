@@ -1,6 +1,8 @@
 # highD CaRL 三种训练子集的独立评价
 
-本页记录早期三子集实验。[早期跨域配对表](../../../dataset_comparison/application.csv)采用 `carl_adaptive_matched_tail` 的微调权重。当前实验的[选材名单](../closed_loop/natural_repair/selection/roster.csv)和[配对结果](../../../dataset_comparison/closed_loop/natural_repair_acceptance_paired_effects.csv)另列，筛选 `group=carl`。
+当前主方案从 15 个种子场景[选入 348 例](../closed_loop/natural_repair/selection/roster.csv)，[训练回执](../closed_loop/natural_repair/training/minimal_k_star_natural/receipt.json)记录 250 次更新。[核心层投稿统计](../../../dataset_comparison/closed_loop/paired_score_statistics.csv)按 `group=carl` 查阅。
+
+本页记录早期三子集实验。[早期跨域配对表](../../../dataset_comparison/application.csv)采用 `carl_adaptive_matched_tail` 的微调权重。
 
 [材料来源](#搜索对照与材料来源) · [开发对照](#开发对照与配方调整) · [独立评价](#独立评价) · [逐帧数据](independent/paper_evidence/README.md)
 

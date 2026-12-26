@@ -274,7 +274,7 @@ def observation_signature():
             ("observed_acceleration", "advance_motion"),
         ),
     ):
-        for node in ast.parse(filename.read_text()).body:
+        for node in ast.parse(filename.read_text(encoding="utf-8")).body:
             if isinstance(node, ast.FunctionDef) and node.name in names:
                 definitions[node.name] = ast.dump(node, include_attributes=False)
     definitions["preprocessing_config"] = file_sha256(
@@ -286,42 +286,63 @@ def observation_signature():
 def prepare_response_data(workers=8):
     output = RESPONSE_DATA_DIR
     output.mkdir(parents=True, exist_ok=True)
-    signature = {
-        name: file_sha256(Path(__file__).with_name(name))
-        for name in ("response_data.py", "driver_policy.py")
-    }
     manifest = output / "manifest.json"
+    definition = observation_signature()
     if manifest.exists():
-        stored = json.loads(manifest.read_text())
+        stored = json.loads(manifest.read_text(encoding="utf-8"))
         require_shared_recording_splits(stored["split_recordings"])
-        if stored["definition_sha256"] != observation_signature():
+        if stored["definition_sha256"] != definition or stored["protocol"] != PROTOCOL:
             raise ValueError(
                 "Physical response cache source changed; rebuild its generated cache explicitly"
             )
         if stored["complete"]:
+            for report in stored["recordings"]:
+                path = output / "recordings" / f"{report['recording']:02d}.npz"
+                if not path.is_file():
+                    raise FileNotFoundError(f"Missing response samples: {path}")
             return stored["recordings"]
-    jobs = [
-        (r, split, output)
-        for split, recordings in recording_splits().items()
-        for r in recordings
-    ]
+
+    signature = {
+        name: file_sha256(Path(__file__).with_name(name))
+        for name in ("response_data.py", "driver_policy.py")
+    }
+    splits = recording_splits()
+    checkpoints = {
+        (recording, split): output / "recordings" / f"{recording:02d}.json"
+        for split, recordings in splits.items()
+        for recording in recordings
+    }
     needed = [
-        job
-        for job in jobs
-        if not (output / "recordings" / f"{job[0]:02d}.json").exists()
+        key
+        for key, path in checkpoints.items()
+        if not path.is_file() or not path.with_suffix(".npz").is_file()
     ]
-    with ProcessPoolExecutor(max_workers=workers) as pool:
-        list(pool.map(_extract, needed))
-    reports = [
-        json.loads((output / "recordings" / f"{r:02d}.json").read_text())
-        for r, _, _ in jobs
-    ]
+    if needed:
+        with ProcessPoolExecutor(max_workers=workers) as pool:
+            jobs = [pool.submit(extract_response, *key, output) for key in needed]
+            for job in jobs:
+                job.result()
+
+    reports = []
+    for key, path in checkpoints.items():
+        report = json.loads(path.read_text(encoding="utf-8"))
+        if (report["recording"], report["split"]) != key:
+            raise ValueError(
+                f"Response checkpoint does not match recording and split: {path}"
+            )
+        with np.load(path.with_suffix(".npz"), allow_pickle=False) as samples:
+            recordings = samples["recording"]
+            if recordings.shape != (report["response_states"],) or not np.all(
+                recordings == report["recording"]
+            ):
+                raise ValueError(f"Response samples do not match checkpoint: {path}")
+        reports.append(report)
     save_json(
         {
             "protocol": PROTOCOL,
             "source_sha256": signature,
-            "definition_sha256": observation_signature(),
-            "split_recordings": recording_splits(),
+            "definition_sha256": definition,
+            "split_recordings": splits,
             "fps": 25,
             "state_sampling_hz": 5,
             "entry_horizon_s": 1.5,
@@ -330,16 +351,15 @@ def prepare_response_data(workers=8):
         },
         manifest,
     )
+    # Keep restart points until save_json has atomically published every report.
+    for path in checkpoints.values():
+        path.unlink()
     return reports
-
-
-def _extract(job):
-    return extract_response(*job)
 
 
 def load_response(output=RESPONSE_DATA_DIR, splits=("train", "val", "test")):
     output = Path(output)
-    manifest = json.loads((output / "manifest.json").read_text())
+    manifest = json.loads((output / "manifest.json").read_text(encoding="utf-8"))
     require_shared_recording_splits(manifest["split_recordings"])
     if manifest["protocol"] != PROTOCOL or not manifest["complete"]:
         raise ValueError(

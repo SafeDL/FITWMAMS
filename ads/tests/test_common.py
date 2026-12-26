@@ -1,6 +1,5 @@
 """Shared ADS world, scenario, and nuPlan bridge tests."""
 
-
 from __future__ import annotations
 
 import csv
@@ -51,7 +50,7 @@ from hierarchical_world_model.src.qualification import (
 )
 from hierarchical_world_model.src.randomness import WorldExogenousState
 
-# --- test_common_world ---
+# Shared traffic world
 
 def test_maneuver_adoption_trace_observes_after_handover_without_changing_motion(
     instance,
@@ -308,7 +307,7 @@ def test_maneuver_dependencies_follow_observed_policy_stage(
         np.testing.assert_array_equal(style[0, 0], (False, False, True, True))
 
 
-# --- test_highway_environment.py ---
+# HighwayEnv integration
 
 class FakeWorld:
     def __init__(self) -> None:
@@ -411,7 +410,7 @@ def test_npc_only_collision_is_diagnostic_not_ads_failure() -> None:
     assert info["npc_collision"]
 
 
-# --- test_holdouts_and_randomness.py ---
+# Holdout isolation and random streams
 
 def test_real_history_survives_hash_and_serialization(instance, tmp_path):
     history = np.tile(instance.event.initial_states, (25, 1, 1))
@@ -579,7 +578,7 @@ def test_generated_pools_exclude_previously_evaluated_draws(tmp_path, monkeypatc
     assert not list((tmp_path / "new").rglob("*.npz"))
 
 
-# --- test_instances.py ---
+# Scenario instances
 
 def test_complete_roundtrip_and_tamper_detection(instance, tmp_path):
     path = tmp_path / "instance.npz"
@@ -655,7 +654,7 @@ def test_new_generation_refills_rejected_draws_and_preserves_draw_order():
     ]
 
 
-# --- test_physical_identity.py: Naming/padding and signed zeros do not create additional physical failures. ---
+# Physical identity across naming, padding and signed zeros
 
 def trace(instance):
     s = np.tile(instance.event.initial_states, (20, 1, 1))
@@ -704,7 +703,7 @@ def test_near_sensitivity_is_translation_invariant_and_preserves_motion(instance
     assert near_physical_hash(instance, s, u) != near_physical_hash(instance, moved, u)
 
 
-# --- test_qualification.py ---
+# Physical admission
 
 def test_reference_must_stay_on_road_after_legal_initialization(instance):
     plan = instance.event.soft_reference.copy()
@@ -896,7 +895,7 @@ def test_final_evaluation_preserves_failed_execution_and_background_diagnostics(
     assert not entry["traffic_qualification"]["qualified"]
 
 
-# --- test_world_loading.py: Check real distribution loading, including the fitted natural Flow asset. ---
+# Loading traffic models and the natural Flow
 
 def test_generated_road_admission_runs_before_diffusion(monkeypatch):
     from hierarchical_world_model.src import composition
@@ -950,7 +949,7 @@ def test_natural_checkpoint_cannot_silently_replace_tail_flow():
         )
 
 
-# --- test_common_nuplan ---
+# Shared nuPlan interface
 
 
 @pytest.fixture(params=NATIVE_PLANNERS)
@@ -1168,7 +1167,7 @@ def test_straight_road_continues_past_the_cached_polyline_endpoint(
     assert observation["features"]["lanes"][..., 0].max() > 50
 
 
-# --- test_nuplan_prepare_data.py: HTTP range and atomic extraction checks without downloading nuPlan logs. ---
+# nuPlan range requests and atomic extraction
 
 @pytest.mark.parametrize("budget_gib", [4, 8])
 def test_source_pool_respects_budget_and_separates_sessions(
@@ -1334,7 +1333,7 @@ def test_download_publishes_only_complete_verified_logs(tmp_path, monkeypatch, c
         assert target.stat().st_mtime_ns == stamp
 
 
-# --- test_nuplan_verify_data.py: Read-only database checks catch corrupt files and wrong map identifiers. ---
+# nuPlan database integrity and map identifiers
 
 def make_database(tmp_path, monkeypatch):
     monkeypatch.setattr(verify_data, "WORKSPACE", tmp_path)

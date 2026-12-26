@@ -29,6 +29,8 @@
 | 案例重放与图件重绘 | [案例轨迹](comparison/case_evidence.py) · [诊断样例](comparison/diagnostic_cases.py) · `python -m diffusion.comparison.plot_diagnostics`（只重绘四域对照加 `--comparison`） |
 | 单元测试 | `python -m pytest -q diffusion/tests` |
 
+四域同窗评价按冻结参考名单匹配交通响应窗口。生成逐窗误差见 [highD 重放](comparison/highway_draw_replay.py)与[匝道、环岛和交叉口重放](comparison/curved_draw_replay.py)。已有逐窗文件时，调用 [matched_windows.py](comparison/matched_windows.py) 的 `matched_tables()` 可在内存中复算[匹配数量](../results/diffusion/dataset_comparison/matched_counts.csv)、[分录像结果](../results/diffusion/dataset_comparison/matched_by_recording.csv)与[汇总分数](../results/diffusion/dataset_comparison/matched_scores.csv)。
+
 [四域同窗重建](../results/diffusion/dataset_comparison/paired_reference_accuracy.csv)给定实测位置结点，衡量插值与残差解码的误差，不能解释为仅凭历史预测未来的精度。四域首个随机样本的平均位移误差均高于 PCHIP。多抽均值、零潜变量和实际部署解码须分开报告。
 
 同窗评价基于各域冻结窗口、位置结点与可见时段，非直道路网的 ADE 按观测帧加权、FDE 取背景车末个可见帧，rounD 单列地图回退结果。[exiD 资产](../results/diffusion/exiD/assets.json) · [inD 资产](../results/diffusion/inD/assets.json) · [inD 协议](../results/diffusion/inD/reference_test_protocol.json)

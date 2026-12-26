@@ -2,7 +2,9 @@
 
 33 段 25 Hz 录像按整段划分为 21 段 Train、6 段 Val、6 段 Test。[录像划分](../../evt/inD/recording_protocol.json)
 
-当前实验见[选材名单](vector_planner/closed_loop/natural_repair/selection/roster.csv)、[开发检查](vector_planner/closed_loop/natural_repair/dev_gate/)与[跨域评价](../dataset_comparison/README.md#等预算发现与策略参数微调)。在配对表中筛选 `group=inD`。选材名单包含主方案和全程教师对照，按[方案字段](../README.md#从策略名定位实验)分别计数。下文记录早期交通世界与修复协议。
+当前[选材名单](vector_planner/closed_loop/natural_repair/selection/roster.csv)含主方案 435 例与全程教师对照 229 例。主方案覆盖 83 个种子场景，更新 250 次。[训练回执](vector_planner/closed_loop/natural_repair/training/minimal_k_star_natural/receipt.json) · [开发检查](vector_planner/closed_loop/natural_repair/dev_gate/) · [核心层投稿统计](../dataset_comparison/closed_loop/paired_score_statistics.csv)（`group=inD`）
+
+历史实测回放保留[接缝修复案例](../../hierarchical_world_model/inD/world_evaluation/log_replay_gate/repaired_seam.csv)与[仍有驶离的案例](../../hierarchical_world_model/inD/world_evaluation/log_replay_gate/remaining_departure.csv)。每例含 150 帧，按 `window_id` 和 `frame` 定位。
 
 ## 源风险与冻结交通世界
 

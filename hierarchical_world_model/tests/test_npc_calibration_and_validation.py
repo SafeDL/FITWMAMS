@@ -1,6 +1,5 @@
 """NPC calibration, lateral/residual models, and physical traffic validation tests."""
 
-
 import numpy as np
 import pytest
 import torch
@@ -54,7 +53,7 @@ from hierarchical_world_model.src.stochastic_drivers.mobil_response import (
     evaluate_mobil_candidates,
 )
 
-# --- test_npc_calibration ---
+# Background driver calibration
 
 def _population():
     return {
@@ -484,7 +483,7 @@ def test_acceptance_intervals_can_be_recomputed_from_saved_recording_histograms(
             )
 
 
-# --- test_npc_lateral ---
+# Lateral motion
 
 def lane_trace():
     t = np.arange(301) * 0.04
@@ -592,7 +591,7 @@ def test_missing_source_tail_is_exit_censored():
     assert any(e["status"] == "exit_censored" for e in events)
 
 
-# --- test_npc_residual ---
+# Residual response
 
 def test_residual_correlations_do_not_join_gaps_or_physical_drivers():
     data = {
@@ -678,7 +677,7 @@ def test_stationary_fit_recovers_ar_process_without_crossing_a_frame_gap():
     assert np.max(abs(np.roots([1, *(-np.asarray(fitted["coefficients"]))]))) < 1
 
 
-# --- test_behavior_validation ---
+# Validation against recorded driving
 
 def _behavior_traffic():
     state = np.zeros((1, 7, 6), np.float32)
@@ -747,7 +746,7 @@ def test_overflow_and_negative_gap_are_not_silently_dropped():
     assert exposure[..., 0].sum() > exposure[..., 5].sum()
 
 
-# --- test_traffic_validation ---
+# Traffic validation
 
 def cohort():
     ticks, actors = 51, 3

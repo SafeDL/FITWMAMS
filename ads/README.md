@@ -15,13 +15,15 @@
 
 `failure_search/` 实现失效发现算法，`comparison/` 组织各项实验并汇总结果，模型目录实现观测转换、推理与训练。历史搜索结果中的 `search/` 是实验产物目录。
 
+exiD 与 inD 共用[实例身份与约束](common/new_ads_cases.py)、[实录窗准入](common/new_ads_admission.py)和[适配数据重建](common/new_ads_adaptation_data.py)。重建观测状态时按规划器分别处理车辆进入视野的首帧，保证与各自冻结样本一致。
+
 | 子目录 | 内容 | 入口 / 产物 |
 | --- | --- | --- |
 | [common/](common/) | 25 Hz HighwayEnv 闭环、观测与动作接口、可避免失效复验和交通响应 | [仿真环境](common/environment.py) · [反事实交通世界](common/counterfactual_world.py) |
 | [failure_search/](failure_search/) | 场景筛选、预算分配与多尺度轨迹覆盖 | [预算分配](failure_search/discovery_budget.py) · [覆盖效用](failure_search/submodular_coverage.py) · [轨迹距离](failure_search/trajectory_diversity.py) |
-| [comparison/](comparison/) | 等预算发现、供材、策略参数微调、配对评价与出图 | [发现](comparison/discovery_alignment.py) · [配对](comparison/natural_repair_eval.py) |
+| [comparison/](comparison/) | 等预算发现、供材、策略参数微调、配对评价与出图 | [发现](comparison/discovery_alignment.py) · [配对](comparison/natural_repair_eval.py) · [投稿统计核验](comparison/submission_audit.py) |
 | [configs/](configs/) | 运行主种子（`20260926`）、并发与世界资产路径配置 | [highd.yaml](configs/highd.yaml) |
-| [tests/](tests/) | 分域单元测试与公共夹具，守护数据隔离、因果边界与执行一致性 | [conftest.py](tests/conftest.py) |
+| [tests/](tests/) | 分域单元测试与公共夹具，守护数据隔离、因果边界与执行一致性 | [公共夹具](tests/conftest.py) · [失效发现](tests/test_failure_search.py) · [路网规划器](tests/test_curved_planners.py) |
 | [carl/](carl/) | CaRL 在 highD 直道与 exiD 匝道上的适配、训练与评价 | [highD 结果](../results/ads/highD/carl/repair/README.md) · [exiD 结果](../results/ads/exiD/README.md) |
 | [diffusion_planner/](diffusion_planner/) | Diffusion Planner 在 highD 上的推理与策略参数微调 | [highD 结果](../results/ads/highD/diffusion_planner/repair/README.md) |
 | [flow_planner/](flow_planner/) | Flow-Planner 推理接口与 rounD 环岛闭环修复 | [rounD 结果](../results/ads/rounD/flow_planner/README.md) |
@@ -29,14 +31,14 @@
 
 ## 复核
 
-在仓库根目录运行测试。以下命令不启动训练或新增场景。
+在仓库根目录运行测试。测试使用 UTF-8 读写含中文的配置和回执，无需启动正式训练或新增场景。
 
 ```bash
 conda activate tread
 PYTHONUTF8=1 PYTHONDONTWRITEBYTECODE=1 python -m pytest -q -p no:cacheprovider ads/tests
 ```
 
-**查阅结果**　直接读取[已封存的 CSV](../results/ads/dataset_comparison/closed_loop/)。[配对统计实现](comparison/closed_loop_acceptance_report.py)按冻结名单核验场景、策略权重与配对身份。
+**查阅结果**　论文配对效应取自[核心层统计](../results/ads/dataset_comparison/closed_loop/paired_score_statistics.csv)和[跨世界统计](../results/ads/dataset_comparison/closed_loop/cross_world_score_statistics.csv)。核对原始计数、消融与隔离范围见[复核说明](../results/ads/dataset_comparison/README.md#复核范围)。[配对统计实现](comparison/closed_loop_acceptance_report.py)按冻结名单核验场景、策略权重与配对身份。
 
 **只读复算**　以下命令读取本地权重、训练回执和执行分片，按原顺序和精度核对封存表。缺少分片或数值不符时停止，不启动补跑。开发发现命令同时打印封存的门控判定，`False` 表示候选未通过。
 
@@ -49,6 +51,7 @@ python -m ads.comparison.closed_loop_acceptance_report --verify
 python -m ads.comparison.cross_world_robustness --verify
 python -m ads.comparison.natural_repair_eval acceptance --verify
 python -m ads.comparison.natural_repair_eval cross_world --verify
+python -m ads.comparison.submission_audit --verify
 ```
 
 保留命令中的 `--verify`。`--summarize-only` 仍会写表。风险配额只运行上列只读入口，保持原始设计、批次和代码摘要不变。

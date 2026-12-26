@@ -1,6 +1,5 @@
 """Safety-envelope risk, EVT, event bank, natural segments, Lanelet2, and rounD comparison tests."""
 
-
 from __future__ import annotations
 
 import json
@@ -55,7 +54,7 @@ from tools.dataset_paths import (
 )
 from tools.evt import threshold_stability
 
-# --- test_safety_envelope_risk ---
+# Safety envelope risk
 
 def _pair(*, other_x: float, other_y: float, other_vx: float, other_vy: float):
     zero = np.zeros(1, dtype=np.float32)
@@ -156,7 +155,7 @@ def test_sat_tests_the_neighbor_axes_as_well_as_ego_axes() -> None:
     assert gap[1] < 0
 
 
-# --- test_evt ---
+# Extreme value calibration
 
 def test_threshold_scan_keeps_unique_thresholds_and_corrected_scale() -> None:
     values = np.repeat(np.linspace(0.0, 1.0, 30), 4)
@@ -172,7 +171,7 @@ def test_threshold_scan_keeps_unique_thresholds_and_corrected_scale() -> None:
         assert np.isclose(row["modified_scale"], row["beta"] - row["xi"] * row["u"])
 
 
-# --- test_risk_construction ---
+# Window risk
 
 def test_recording_bootstrap_keeps_whole_recordings_and_multiplicity():
     frame = pd.DataFrame({"recording_id": [1, 1, 2], "event_risk": [0.1, 0.2, 0.9]})
@@ -237,7 +236,7 @@ def test_ranked_methods_cap_interaction_groups_and_distinguish_peak_exposure():
     assert left.event_id.tolist() == right.event_id.tolist()
 
 
-# --- test_event_bank ---
+# Risk event bank
 
 def _segments() -> pd.DataFrame:
     rows = []
@@ -338,7 +337,7 @@ def test_interaction_groups_do_not_merge_through_a_long_chain() -> None:
     assert groups["e2"] != groups["e0"]
 
 
-# --- test_natural_segments ---
+# Natural driving windows
 
 def test_config_layout_keeps_data_paths() -> None:
     root = Path(__file__).resolve().parents[2]
@@ -471,7 +470,7 @@ def test_untracked_risk_ignores_abnormal_frames_in_complete_tracks() -> None:
     assert result["max_untracked_risk_frame"] not in range(10, 20)
 
 
-# --- test_lanelet_graph ---
+# Lanelet2 routing
 
 def test_parallel_straight_frenet_has_exact_endpoint_extension():
     route = Route(np.array([[10., 5.], [20., 5.], [30., 5.]]), (1,), (20.,))
@@ -529,7 +528,7 @@ def test_recording_splits_keep_exact_evt_test(tmp_path):
         assert Counter(row["split"] for row in rows.values()) == dict(zip(("train", "val", "test"), counts))
 
 
-# --- test_round_risk_comparison ---
+# rounD risk comparison
 
 def test_ttc_enforces_longitudinal_following_and_independent_oblique_contact():
     size = np.array([4., 2.])
@@ -587,7 +586,7 @@ def test_matched_budget_and_stable_ties_use_identical_candidates_for_each_ranker
     assert recordings.query("scope == 'heldout' and maneuver == 'all'").selected.eq(1).all()
 
 
-# --- test_cross_dataset_paths ---
+# Dataset paths
 
 def test_domain_evt_configs_match_published_recordings():
     for domain in ("exiD", "inD"):

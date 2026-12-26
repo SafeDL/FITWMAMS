@@ -1,6 +1,5 @@
 """CARL repair and evaluation tests."""
 
-
 from dataclasses import replace
 from pathlib import Path
 from types import SimpleNamespace
@@ -130,7 +129,7 @@ def test_selected_official_carl_checkpoint_matches_published_hash_and_loads(
     assert np.isfinite(action).all() and action.shape == (2,)
 
 
-# --- test_carl_execution_repair.py: The training actuator must reproduce deployment, including steering limiting. ---
+# Training and deployment actuator parity
 
 @pytest.mark.parametrize("speed,action",[(0.1,(-1.,.1)),(30.,(.2,.001)),(35.,(-.8,1.)),(20.,(.7,-1.))])
 def test_differentiable_actuator_matches_physics_requests(instance,speed,action):
@@ -394,7 +393,7 @@ def test_native_held_out_observations_cannot_enter_training():
         Samples([dict(source=dict(purpose='development',token='held_out'))],domain='native')
 
 
-# --- test_native_ads_actuation.py: Check deployed CaRL actions and observable reference releases. ---
+# CaRL actions and reference release
 
 @pytest.mark.parametrize("hold", [2,3])
 @pytest.mark.parametrize("speed,actions", [(26., [[.4,.2],[-.8,-.15]]), (.04,[[-.9,-.3],[-.7,.2]])])
@@ -417,6 +416,6 @@ def test_second_observation_step_matches_two_action_alignment(hold, speed, actio
 
 
 
-# --- exiD off-road terminal geometry ---
+# exiD off-road terminal geometry
 
 

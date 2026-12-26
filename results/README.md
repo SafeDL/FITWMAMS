@@ -9,7 +9,9 @@
 | 自然驾驶风险标定 | [轨迹与地图](../natural_dataset/README.md) · [事件提取与极值拟合](../process_dataset/README.md) | [整录像留出校准](evt/dataset_comparison/calibration.csv) · [交互构成](evt/dataset_comparison/interaction_counts.csv) |
 | 长尾场景生成与风险控制 | [条件 Flow](../normalizing_flow/README.md) · [残差 Diffusion](../diffusion/README.md) | [同窗重建](diffusion/dataset_comparison/paired_reference_accuracy.csv) · [风险配额](ads/dataset_comparison/risk_quota/quota_comparison.csv) |
 | 背景交通响应 | [分层交通世界](../hierarchical_world_model/README.md) · [HighwayEnv](../HighwayEnv/README.md) | [定向共形移交](hierarchical_world_model/dataset_comparison/conformal_handover/) · [风格接管](hierarchical_world_model/dataset_comparison/style_takeover/) · [两跳移交与外部对照](hierarchical_world_model/dataset_comparison/handover_deepening/) |
-| 失效发现与策略参数微调 | [ADS](../ads/README.md) · [五套策略与目录名](ads/README.md) | [等预算发现](ads/dataset_comparison/closed_loop/discovery_alignment_run0_summary.csv) · [选材容量](ads/dataset_comparison/closed_loop/natural_repair_capacity.csv) · [核心层配对](ads/dataset_comparison/closed_loop/natural_repair_acceptance_paired_effects.csv) · [跨世界配对](ads/dataset_comparison/closed_loop/natural_repair_cross_world_paired_effects.csv) |
+| 失效发现与策略参数微调 | [ADS](../ads/README.md) · [五套策略与目录名](ads/README.md) | [等预算发现](ads/dataset_comparison/closed_loop/discovery_alignment_run0_summary.csv) · [选材容量](ads/dataset_comparison/closed_loop/natural_repair_capacity.csv) · [核心层配对](ads/dataset_comparison/closed_loop/paired_score_statistics.csv) · [跨世界配对](ads/dataset_comparison/closed_loop/cross_world_score_statistics.csv) |
+
+论文制表使用原始数值，区分绝对率差（百分点）和相对变化（%）。[投稿统计与复核范围](ads/dataset_comparison/README.md#复核范围)列出可直接复算的九张表，以及原场景重跑所需的本地输入。
 
 ## 按数据集定位
 

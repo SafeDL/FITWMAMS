@@ -2,6 +2,8 @@
 
 当前移交与接管实验见[定向共形覆盖率](conformal_handover/coverage.csv)、[风格接管续演](style_takeover/benchmark_a_test.csv)和[跨域联合评价](../dataset_comparison/handover_deepening/integrated/benchmark_b.csv)。
 
+复核离场前后的响应时，使用共同的[交互机会](response/opportunities.csv)与[背景车记录](response/background.csv)，再分别读取[原始响应](response/responses.csv)和[离场回放响应](response/exit_replay/responses.csv)。
+
 ## 经验误差移交与离场复核
 
 **离场接触复核。** 对 37,698 次事实与脚本执行中可能出现离场的 23,898 次按原输入复跑。在 29,924 个车辆离场步直接读取后端接触对，发现 242 条离场背景接触记录，未涉及自车。4 个窗口共 32 次执行的有效前缀缩短。按新截止点重算[事实误差](response/exit_replay/factual.csv)、[分层结果](response/exit_replay/strata.csv)和[方向一致的动作检出](response/exit_replay/responses.csv)。在 3,357 次配对机会中，类 LitSim 确定性冲突触发移交的动作检出数由 237 降为 236，冻结 16 对经验误差移交基线仍为 65。计数反映脚本下的响应，不能解释为人类反应时间。本地 `response/exit_replay/` 下的 `coverage.csv.gz` 和 `departures.csv.gz` 分别记录执行覆盖与离场明细。

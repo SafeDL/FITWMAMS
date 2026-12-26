@@ -4,7 +4,7 @@ cd "$(dirname "$0")"
 mathlib="${CONDA_PREFIX:?Activate the tread environment}/opt/mathlib4-4.36.0"
 revision=fc4f59e577feb1a4956671bc04ac18aaaf8cd842
 if [[ ! -d "$mathlib" || "$(git -C "$mathlib" rev-parse HEAD)" != "$revision" ]]; then
-    echo "Expected Mathlib v4.36.0 under $mathlib. See doc/experiments.md." >&2
+    echo "Expected Mathlib v4.36.0 under $mathlib. See doc/EXPERIMENTS.md." >&2
     exit 1
 fi
 result=$(mktemp)

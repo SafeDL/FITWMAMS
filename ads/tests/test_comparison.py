@@ -66,10 +66,10 @@ def test_completed_panel_binds_csv_rows_to_reserved_physical_inputs(tmp_path, mo
         evaluation.result_table(tmp_path, "Base", protocol)
 
 
-# --- test_discovery_comparison.py: Generated traffic metrics preserve source meaning and active participants. ---
+# Source events and active participants
 
 
-# --- test_independent_power.py ---
+# Independent evaluation and statistical power
 
 @pytest.mark.parametrize("upper_only", [False, True])
 def test_power_boundary_agrees_with_terminal_interval(upper_only):
@@ -92,7 +92,7 @@ def test_power_respects_shrinkage_and_uses_discordance_direction():
     assert reverse["power"] < forward["power"] < full["power"]
 
 
-# --- test_reporting.py ---
+# Result summaries
 
 def rows(failures):
     return [
@@ -211,7 +211,7 @@ def test_cluster_bootstrap_retains_recording_unit_and_marks_no_variation():
     assert archive["collision_ci_is_degenerate"]
 
 
-# --- test_whole_traffic_outcomes.py: Whole-traffic comparisons preserve events and account for early termination. ---
+# Traffic outcomes under early termination
 
 
 def test_tail_mixtures_hold_site_share_fixed_and_require_support():

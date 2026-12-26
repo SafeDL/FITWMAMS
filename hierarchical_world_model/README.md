@@ -14,7 +14,7 @@ Flow 采样车辆槽位、初态与交互结点，Diffusion 生成约 6 s 的背
 | [exid_ind/](exid_ind/) | `exiD` 与 `inD` 共用 Lanelet2 执行层、走廊预检、NPC 标定、评价与准入 | [参数配置](exid_ind/configs.yaml) · [匝道与交叉口执行](exid_ind/curved_world.py) · [走廊预检](exid_ind/curved_support.py) |
 | [rounD/](rounD/) | `rounD` 环岛路由世界、标定、交接、事实／受控评价与准入 | [rounD 世界](rounD/world.py) · [rounD 结果](../results/hierarchical_world_model/rounD/README.md) |
 | [comparison/](comparison/) | 四域移交判据与接管效果 | [共形移交](comparison/conformal_evaluation.py) · [强制接管](comparison/style_evaluation.py) · [自然首次接管](comparison/style_benchmark_b.py) · [四域汇总](comparison/style_consolidate.py) |
-| [tests/](tests/) | 跟踪、交接、随机性、道路走廊与包布局单元测试 | [布局与几何测试](tests/test_layout_and_geometry.py) |
+| [tests/](tests/) | 跟踪、交接、随机性、道路走廊与包布局单元测试 | [布局与几何](tests/test_layout_and_geometry.py) · [配对干预](tests/test_paired_interventions.py) · [响应样本](tests/test_stochastic_drivers.py) |
 
 | 任务 | 命令或入口（项目根目录 `tread` 环境） |
 | --- | --- |
@@ -25,6 +25,8 @@ Flow 采样车辆槽位、初态与交互结点，Diffusion 生成约 6 s 的背
 | 单元测试 | `python -m pytest -q hierarchical_world_model/tests` |
 
 短时事实回归检验参考保持（120 s 自主层仅作辅助诊断），受控刺激按机动与可见邻车上下文分层报告。误差轨迹与驾驶参数仅用 Train 拟合，交接在 Train／Val 标定。[共享录像划分](../natural_dataset/highD/prepared/README.md#数据分配) · [情境评价](../results/hierarchical_world_model/highD/evidence/interaction/README.md) · [事实参考保持](../results/hierarchical_world_model/dataset_comparison/factual_reference_preservation.csv) · [图件与源表](../results/hierarchical_world_model/highD/evidence/figures/README.md)
+
+highD 的[纵向响应数据](src/stochastic_drivers/response_data.py)按录像提取并汇总到[共享缓存](../natural_dataset/highD/prepared/README.md#文件结构)。冻结模型推理可直接加载现有参数。重新标定前需核对数据提取定义与录像划分，当前提取定义摘要和旧缓存不一致。
 
 ## 交接判据与信息边界
 
@@ -37,6 +39,8 @@ Flow 采样车辆槽位、初态与交互结点，Diffusion 生成约 6 s 的背
 [外部对照](comparison/deepening_external.py)与[分布和排序复核](comparison/deepening_pillars.py)共用每域 500 个强制移交窗口。各域 `style_takeover/forced_switch_roster_test.csv` 固定录像、窗口与移交帧，实录特征统一保存在 `handover_deepening/external_npc/bench_a_gt_features.npz`。[绘图入口](comparison/deepening_figures.py)从汇总表重绘六张图。
 
 训练和逐窗复核依赖本地录像缓存。exiD、inD 使用各域 `slots/recordings/`，通过[槽位提取](../process_dataset/exid_ind/curved_slots.py)生成并与 `slots/windows.csv` 核对。rounD 使用 `execution/recordings/`，通过[事件提取](../process_dataset/rounD/events.py)生成并与[事件表](../results/evt/rounD/events.csv)核对。重建时先在独立目录验证原始输入摘要、录像划分和窗口顺序，保留已有封存文件。
+
+复查历史回放中接缝修复和仍有驶离的案例，可按 `window_id` 与 `frame` 读取 [exiD](../results/ads/exiD/README.md) 和 [inD](../results/ads/inD/README.md) 的逐帧表。
 
 **highD 参考轨迹**　[强制移交](comparison/style_evaluation.py)直接使用观测窗口构造参考。重跑早期分叉和事实回放分别需要 `results/hierarchical_world_model/highD/diffusion_plans/{val,test}/positions.npz`。当前缺少这两份原始模型输出。曾存的 Val 副本有 13,133 个场景，编号和邻车坐标均与实录数据逐字节相同，已移除。[读取入口](src/evaluation/bridge.py)核对场景顺序、形状和数值，拒收实录坐标副本，并要求 Test 匹配[冻结摘要](../results/hierarchical_world_model/highD/evidence/reference/frozen_assets.json)。重做早期跟踪误差标定另需 Train 参考，现有误差库仍可用于推理。
 

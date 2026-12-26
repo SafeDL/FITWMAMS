@@ -4,7 +4,9 @@
 
 ## 当前选材与历史评价
 
-当前 CaRL 的[选材名单](carl/closed_loop/natural_repair/selection/roster.csv)和[开发检查](carl/closed_loop/natural_repair/dev_gate/)位于 `carl/closed_loop/natural_repair/`。在[跨域配对表](../dataset_comparison/closed_loop/natural_repair_acceptance_paired_effects.csv)中筛选 `group=exiD`。
+当前 CaRL 的[选材名单](carl/closed_loop/natural_repair/selection/roster.csv)和[开发检查](carl/closed_loop/natural_repair/dev_gate/)位于 `carl/closed_loop/natural_repair/`。在[核心层投稿统计](../dataset_comparison/closed_loop/paired_score_statistics.csv)中筛选 `group=exiD`。
+
+历史实测回放保留[接缝修复案例](../../hierarchical_world_model/exiD/world_evaluation/log_replay_gate/repaired_seam.csv)与[仍有驶离的案例](../../hierarchical_world_model/exiD/world_evaluation/log_replay_gate/remaining_departure.csv)。每例含 150 帧，按 `window_id` 和 `frame` 定位。
 
 ### 早期独立评价
 

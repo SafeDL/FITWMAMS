@@ -2,6 +2,8 @@
 
 EVT 在全部 96,055 个自然驾驶片段上统一拟合和筛选，得到 2,964 条尾部事件，供 Flow 建模测试场景分布。
 
+[留出录像校准](risk_validation/tail_calibration.csv)使用 Train＋Val 拟合，在 10,151 个 Test 窗检验超越率。[源事件对照](risk_validation/source_method_comparison.csv)按事件统计失效，每个入选事件执行 4 次。
+
 ## 从自然窗口到尾部事件
 
 | 数据 | 用途 |

@@ -2,6 +2,8 @@
 
 每种测试条件下按修复、保持、持续失效、新增违规各选最多两例，在候选间轮转并取实例身份字典序首例。保留 16 组逐帧 CSV，历史回放核验见报告。
 
+这 16 组案例按结局选取，不能据此估计总体违规率。完整分母见[三子集独立评价](../../README.md#独立评价)。当前按覆盖增益选材的[主方案统计](../../../../../dataset_comparison/closed_loop/paired_score_statistics.csv)另列。
+
 [配对统计](../paired_effects.csv) · 本地逐例结果 `../paired.csv` · [选择清单](selection.json) · [数值与回放核验](report.json)
 
 | 面板 | 候选 | 类别 | 实例 | 逐帧 CSV |

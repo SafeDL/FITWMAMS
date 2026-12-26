@@ -1,6 +1,5 @@
 """Package layout, scene geometry, and high-speed plant tests."""
 
-
 from __future__ import annotations
 
 from pathlib import Path
@@ -41,7 +40,7 @@ from hierarchical_world_model.src.stochastic_drivers.online import (
 )
 from hierarchical_world_model.src.stochastic_drivers.raw_data import DRIVER_DATA_DIR
 
-# --- test_package_layout ---
+# Package layout
 
 def test_contract_allows_only_the_published_sequence_cache_move(tmp_path):
     manifest = tmp_path / "natural_dataset/highD/prepared/sequence_cache/manifest.json"
@@ -132,7 +131,7 @@ def test_autonomous_experiments_and_world_response_share_the_driving_kernel():
         )
 
 
-# --- test_scene_geometry ---
+# Road and vehicle geometry
 
 
 @pytest.mark.parametrize("sign", (-1.0, 1.0))
@@ -331,7 +330,7 @@ def test_leader_gap_uses_pair_specific_half_lengths() -> None:
     assert torch.isclose(gap[0, 0], torch.tensor(6.0))  # 10 - (6 + 2) / 2
 
 
-# --- test_high_speed_plant ---
+# Vehicle dynamics at high speed
 
 def test_unicycle_plant_preserves_highd_speed_above_50_mps() -> None:
     dynamics = KinematicTrafficDynamics(

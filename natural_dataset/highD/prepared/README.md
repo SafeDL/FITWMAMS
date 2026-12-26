@@ -1,6 +1,6 @@
 # highD 场景条件、时序与驾驶行为数据
 
-这里保存从 本地 highD 原始数据 `../data/`准备的场景条件、时序缓存和驾驶行为观测（见 [数据集总览](../../README.md)）。Flow、Diffusion、交通世界和 ADS 按各自协议读取这份共享数据。
+本目录保存由 highD 原始数据 `../data/` 提取的场景条件、时序缓存和驾驶行为观测。Flow、Diffusion、交通世界和 ADS 按各自协议读取这份[共享数据](../../README.md)。
 
 ## 文件结构
 
@@ -9,10 +9,12 @@
 | `scenario_conditions/` | Flow 训练条件，以及与 Diffusion／世界模型对齐的场景身份、初始状态、车辆尺寸和位置结点。 |
 | `sequence_cache/` | Diffusion 训练、世界模型自然 Test、IDM 诊断及 ADS 使用的状态、有效性、动作、地图和车辆尺寸。 |
 | `driver_behavior/recordings/NN.npz` | 全部 60 段录像提取的跟驰、自由驾驶和换道机会；用于 IDM 人群、MOBIL 与条件行为评测。 |
-| `driver_behavior/interaction_response/` | 当前正净间距领车、侧向交互和观测横向趋势协议下的纵向响应输入。 |
+| `driver_behavior/interaction_response/` | `recordings/NN.npz` 保存纵向响应样本，`manifest.json` 的 `recordings` 汇总 60 段录像的划分与计数。 |
 | `driver_behavior/` 顶层文件 | Train／Val／Test 汇总事件与完整换道轨迹、道路初态、数据清单、覆盖及标签协议。 |
 
 场景条件与时序包含 96,055 个片段，按 `segment_id` 一一对应。42／9／9 段录像对应 72,771／13,133／10,151 个 Train／Val／Test 片段，其中 EVT 尾部共 2,964 条。时序中的历史前缀属于当前数组索引契约，不能直接裁剪。
+
+[响应数据提取](../../../hierarchical_world_model/src/stochastic_drivers/response_data.py)在准备过程中使用逐录像 JSON 续跑。程序核对录像编号、划分和样本数，成功写入汇总清单后移除临时 JSON。重新标定会校验提取定义，当前源码与旧清单的定义摘要不同，需在独立目录重新准备数据，保留原缓存供冻结模型使用。
 
 ## 数据分配
 

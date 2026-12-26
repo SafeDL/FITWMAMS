@@ -1,6 +1,5 @@
 """Search accounting and failure-discovery engine tests."""
 
-
 import json
 
 import numpy as np
@@ -32,7 +31,7 @@ from hierarchical_world_model.src.randomness import (
     WorldExogenousState,
 )
 
-# --- test_paired_statistics.py: Exact rare-event uncertainty and no pseudoreplication across training seeds. ---
+# Rare events and independent replication
 
 def records(failures, *, progress=100):
     return [
@@ -140,7 +139,7 @@ def test_three_search_repetitions_are_not_thousands_of_independent_failures():
     assert result["minimum_possible_nonzero_two_sided_p"] == 0.25
 
 
-# --- test_trajectory_diversity.py: Coordinate, participant and pre-contact metric invariants. ---
+# Coordinates, participants and distance before contact
 
 def test_translation_and_npc_permutation_do_not_create_diversity():
     states = np.zeros((21, 4, 6))
@@ -178,7 +177,7 @@ def test_cover_is_radius_cover_and_separated_representatives():
             assert (pairwise[np.triu_indices(len(chosen), 1)] > radius).all()
 
 
-# --- test_adaptive_subset.py: Terminal sets and dual ledgers: invariants, real execution and recovery. ---
+# Terminal sets, budget accounting and crash recovery
 
 def test_terminal_set_retains_distinct_frozen_parents_and_defers_children():
     rng = np.random.default_rng(7)
@@ -318,7 +317,7 @@ def test_probe_risk_quantile_is_invariant_to_same_root_replication():
     assert select(1)==select(100)==expected
 
 
-# --- test_paired_subset.py: Risk chains retain qualified states when feasibility/threshold checks reject. ---
+# Risk thresholds and retention of feasible states
 
 def test_subset_levels_use_empirical_elites_and_qualified_rejection_states():
     rng = np.random.default_rng(12)
@@ -364,7 +363,7 @@ def test_fresh_below_threshold_root_does_not_become_conditional_seed():
     assert pop.parent() == "fresh"
 
 
-# --- test_terminal_operator_allocation.py ---
+# Operator allocation in the terminal set
 
 def test_probability_floor_and_fixed_joint_share():
     allocation = OperatorAllocation(("initial", "response"), reference_cost_s=2)
@@ -497,3 +496,24 @@ def test_missing_or_zero_probability_kernel_is_rejected():
     for broken in ({k: v for k, v in q.items() if k != "driver_latent"}, {**q, "driver_latent": 0}):
         with pytest.raises(ValueError):
             propose_allocated(parent, broken, beta=0.2, rng=np.random.default_rng(90))
+
+
+# inD perturbation probabilities
+
+def test_reference_only_move_removed_without_redistributing_joint():
+    from ads.vector_planner.inD.effective_search import BLOCKS, EffectiveSearch
+
+    for arm in ("adaptive", "uniform"):
+        state = EffectiveSearch(arm, np.random.default_rng(1))
+        for phase in ("progress", "terminal"):
+            p = state.weights(phase)
+            assert set(p) == {*BLOCKS, "joint"}
+            assert p["joint"] == 0.2 and "reference" not in p
+            for move in BLOCKS:
+                assert p[move] == pytest.approx(0.8 / 3.0)
+            for _ in range(8 if state.adaptive else 0):
+                state.alloc.record(phase, "knots", utility=2.0, complete_cost_s=0.1)
+            q = state.weights(phase)
+            assert q["joint"] == 0.2 and sum(q.values()) == pytest.approx(1.0)
+            assert (q["knots"] > p["knots"]) == (arm == "adaptive")
+        assert state.next(np.random.default_rng(2), 1)[3] == "fresh"

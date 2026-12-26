@@ -1,6 +1,5 @@
 """Diffusion contract, continuation, and curved-domain tests."""
 
-
 from __future__ import annotations
 
 from pathlib import Path
@@ -11,6 +10,7 @@ import pandas as pd
 import pytest
 import torch
 
+from diffusion.comparison import matched_windows
 from diffusion.comparison.distribution_score import scores
 from diffusion.exid_ind.evaluation import (
     ARMS,
@@ -45,7 +45,7 @@ from normalizing_flow.highD.features import (
     initial_states_from_c0,
 )
 
-# --- test_highd ---
+# highD conditions and residual trajectories
 
 def test_compact_condition_layout() -> None:
     c0 = np.arange(26, dtype=np.float32)
@@ -328,7 +328,7 @@ def test_training_report_and_interrupted_resume(tmp_path, monkeypatch) -> None:
     assert "optimizer_state" not in checkpoint and "ema_model_state" not in checkpoint
 
 
-# --- test_exid_ind ---
+# exiD and inD reference trajectories
 
 
 @pytest.mark.parametrize("first,last", [(0, 149), (9, 121)])
@@ -344,6 +344,8 @@ def test_ind_low_speed_decode_preserves_progress_anchors(first, last):
         span = projected[(frames >= f0) & (frames <= f1)]
         assert np.all((span >= s0) & (span <= s1))
 
+
+# Matched windows and multi-draw scores
 
 def test_multidraw_distance_and_minade_exclude_ego_and_unobserved_frames():
     truth = np.zeros((2, 3, 6))
@@ -424,6 +426,22 @@ def test_reference_pairs_extracts_single_draw_support(monkeypatch):
     assert set(ARMS) | {"min_ade_k_m", "pairwise_distance_m", "weight", "draws"} <= set(pairs.columns)
     assert (pairs["draws"] == 8).all()
     np.testing.assert_allclose(pairs[SINGLE], [.25, .30])
+
+
+def test_matched_windows_score_last_visible_frame_and_each_draw_separately():
+    target = np.zeros((2, 3, 2))
+    visible = np.array([[True, True, False], [False, True, True]])
+    positions = np.zeros((9, 2, 3, 2))
+    positions[..., 0] = np.arange(9)[:, None, None]
+    positions[:, ~visible] = 99
+    positions[1, 0, 1, 0] = 4
+    ade, fde = matched_windows.distances(positions, target, visible)
+    summary = matched_windows.scores(ade, fde)
+    assert summary["first_ade"] == 1.75
+    assert summary["first_fde"] == 2.5
+    assert summary["best8_ade"] == 1.75
+    assert summary["best8_fde"] == 2.0
+    assert summary["mean8_ade"] == (36 + 0.75) / 8
 
 
 def test_position_energy_score_uses_mean_draw_error_and_distinct_pairs():

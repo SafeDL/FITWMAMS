@@ -4,7 +4,7 @@
 
 | 目录 | 内容 |
 | --- | --- |
-| [highway_env/](highway_env/) | 道路、车辆、环境、动作与观测实现。 |
+| [highway_env/](highway_env/) | [道路步进与碰撞](highway_env/road/road.py) · [车辆运动学](highway_env/vehicle/kinematics.py) · [项目中的闭环调用](../hierarchical_world_model/src/highway.py) |
 
 本工程的交通演化入口在 [hierarchical_world_model](../hierarchical_world_model/README.md)，[ADS 闭环环境](../ads/common/environment.py)负责连接策略与仿真。物理步长为 0.04 s（25 Hz），策略决策频率取决于模型和实验协议。highD 的[后端核验](../results/hierarchical_world_model/highD/bridge/README.md)说明了上游道路步进与项目控制器的分工。
 

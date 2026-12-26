@@ -22,6 +22,8 @@ Val 选择规则优先采用 ADE 与无越界跟踪率均改善的纯残差配�
 
 四域同窗比较沿用这 3,154 窗与 0.50 倍锚定解码。八抽均值轨迹 ADE 为 0.29024 m，固定单抽为 0.31651 m，零潜变量为 0.28361 m，八抽最小 ADE 为 0.28757 m，平均两两距离为 0.14859 m。[多抽逐窗结果](reference_multidraw_pairs.csv)
 
+[同窗重放](../../../diffusion/comparison/curved_draw_replay.py)按[冻结名单](../dataset_comparison/matched_counts.csv)对齐 4 段录像。`best8` 分别用实测轨迹选出 ADE 或 FDE 最小的一抽，两项可能来自不同轨迹，仅用于覆盖分析。
+
 ## 纵向与横向残差消融
 
 在 3 段 Val 的 1,873 窗上，单用纵向残差使完整窗跟踪率从 85.21% 升至 85.74%，ADE 从 0.29540 m 升至 0.29673 m。单用横向残差使 ADE 降至 0.28158 m，跟踪率降至 84.57%。保留纵向残差并降低、平滑横向修正的纯残差候选同时改善两项，ADE 为 0.29281 m、跟踪率为 85.96%。该配置由预设的 Val 规则选中，按相同 PCHIP 和跟踪器进入 4 段固定回归。[Val 六组对照](directional_val_summary.csv) · [Val 配置选择](directional_val_protocol.json)

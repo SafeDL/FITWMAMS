@@ -1,6 +1,5 @@
 """Scenario-condition Flow, training, curved-domain, and rounD staged tests."""
 
-
 from __future__ import annotations
 
 import sys
@@ -39,6 +38,7 @@ from normalizing_flow.highD.scenario import (
 )
 from normalizing_flow.highD.train import _fold_coordinates, _mask_log_prob
 from normalizing_flow.nflows.neural_networks import ResidualNet
+from normalizing_flow.rounD import parameter_matched_flow as matched_flow
 from normalizing_flow.rounD.conditions import DIM
 from normalizing_flow.rounD.conditions import Scene as RoundScene
 from normalizing_flow.rounD.conditions import legal as round_legal
@@ -69,7 +69,7 @@ from process_dataset.exid_ind.lanelet_graph import load_graph, recording_map
 from process_dataset.rounD.road import Route
 from process_dataset.shared.geometry import corners
 
-# --- test_scenario_flow ---
+# Scenario conditions and sampling
 
 class _GaussianFlow(torch.nn.Module):
     def __init__(self) -> None:
@@ -304,7 +304,7 @@ def test_road_projection_uses_rotated_footprints_and_rechecks_collisions():
         project_physical_c0(c0, mask, dims, road_lateral_bounds=(-0.5, 0.5))
 
 
-# --- test_training ---
+# Flow training
 
 def test_mask_density_uses_tail_support_and_selected_counts() -> None:
     arrays = {
@@ -449,7 +449,7 @@ def test_natural_training_cannot_overwrite_tail(tmp_path, linked_checkpoint):
     assert checkpoint.read_bytes() == b"frozen tail model"
 
 
-# --- test_curved_flow ---
+# exiD and inD scene conditions
 
 def test_structure_draw_matches_seed_and_never_reactivates_slots():
     model = SceneStructure(12, 3)
@@ -502,7 +502,21 @@ def test_relative_c0_preserves_direction_and_actors_entering_later():
     np.testing.assert_allclose(decode_start(baseline, encoded), initial, atol=1e-6)
 
 
-# --- test_round_staged_flow ---
+# rounD staged and joint flows
+
+
+def test_equal_flow_budget():
+    joint = matched_flow.ConditionalStage(
+        matched_flow.SLOTS,
+        matched_flow.DIM,
+        matched_flow.M_DIM,
+        matched_flow.ROOT,
+        widths=matched_flow.WIDTHS,
+    )
+    assert sum(p.numel() for p in joint.parameters()) == sum(
+        p.numel() for p in RoundStagedFlow().parameters()
+    )
+
 
 class TwoRoutes:
     def __init__(self):

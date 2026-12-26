@@ -1,8 +1,8 @@
 # highD 历史图件源表与解释范围
 
-[数值源表](source_data/) · [历史图注](captions.json) · [原图件清单](figure_manifest.json) · [行为与时序](../interaction/behavior_validation/README.md)
+[数值源表](source_data/) · [历史图注](captions.json) · [绘图输入与源码摘要](input_hashes.json) · [行为与时序](../interaction/behavior_validation/README.md)
 
-历史清单记录当时导出的图件。本目录保存源表和图注，论文表格从源表取数并在论文中编辑。可用的跨域图及绘图入口见[科研图索引](../../../../../figures/README.md)。
+这里保留 26 幅历史图的图注和相关数值源表，原导出图片已不在本目录。论文表格从源表取数并在论文中编辑。现用跨域图及绘图入口见[科研图索引](../../../../../figures/README.md)。
 
 ## 数值结论与局限
 

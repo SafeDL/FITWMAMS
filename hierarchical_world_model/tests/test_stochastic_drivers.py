@@ -1,6 +1,5 @@
 """Stochastic driver policy, lane execution, IDM, MOBIL, and history tests."""
 
-
 from __future__ import annotations
 
 import json
@@ -62,7 +61,7 @@ from hierarchical_world_model.src.stochastic_drivers.raw_data import (
 )
 from process_dataset.highD.loader import HighDRecording
 
-# --- test_driver_policy ---
+# Driver control and observation limits
 
 def correction():
     return {
@@ -306,7 +305,7 @@ def test_lane_only_model_cannot_activate_longitudinal_residual_overrides():
     assert controller._driver_source_y is None
 
 
-# --- test_natural_lane_execution ---
+# Recorded lane changes
 
 def test_lane_path_matches_current_motion_and_settles_at_target():
     state = torch.tensor([12.0, 0.5, 25.0, 0.2, 0.2, 0.1])
@@ -491,7 +490,7 @@ def test_joint_shape_fit_uses_velocity_and_acceleration_not_only_position(
     assert not np.allclose(original[:, 1:], changed[:, 1:], atol=1e-6, rtol=1e-6)
 
 
-# --- test_raw_driver_data ---
+# Driver observations and recording splits
 
 def test_frozen_recording_splits_cover_all_sixty_without_overlap():
     splits = recording_splits()
@@ -554,6 +553,62 @@ def test_complete_response_cache_cannot_bypass_shared_partition(tmp_path, monkey
     )
     with pytest.raises(ValueError, match="canonical highD"):
         response_data.prepare_response_data()
+
+
+def test_response_checkpoints_survive_failed_publication(tmp_path, monkeypatch):
+    splits = {"train": [1], "val": [2], "test": [3]}
+    monkeypatch.setattr(response_data, "RESPONSE_DATA_DIR", tmp_path)
+    monkeypatch.setattr(raw_data, "recording_splits", lambda: splits)
+    monkeypatch.setattr(response_data, "recording_splits", lambda: splits)
+    folder = tmp_path / "recordings"
+    folder.mkdir()
+    expected = []
+    for split, (recording,) in splits.items():
+        report = {"recording": recording, "split": split, "response_states": 1}
+        expected.append(report)
+        np.savez(folder / f"{recording:02d}.npz", recording=[recording])
+        (folder / f"{recording:02d}.json").write_text(json.dumps(report))
+
+    def fail_write(payload, path):
+        raise OSError("manifest write failed")
+
+    with monkeypatch.context() as patch:
+        patch.setattr(response_data, "save_json", fail_write)
+        with pytest.raises(OSError, match="manifest write failed"):
+            response_data.prepare_response_data()
+    assert len(list(folder.glob("*.json"))) == 3
+    assert response_data.prepare_response_data() == expected
+    assert not list(folder.glob("*.json"))
+    assert len(list(folder.glob("*.npz"))) == 3
+    assert response_data.prepare_response_data() == expected
+    (folder / "02.npz").unlink()
+    with pytest.raises(FileNotFoundError, match="02.npz"):
+        response_data.prepare_response_data()
+
+
+@pytest.mark.parametrize(
+    "split, recordings, expected_error",
+    [
+        ("test", [1], "recording and split"),
+        ("train", [2], "samples do not match"),
+        ("train", [1, 1], "samples do not match"),
+    ],
+)
+def test_response_checkpoint_rejects_mismatch(
+    tmp_path, monkeypatch, split, recordings, expected_error
+):
+    monkeypatch.setattr(response_data, "RESPONSE_DATA_DIR", tmp_path)
+    monkeypatch.setattr(response_data, "recording_splits", lambda: {"train": [1]})
+    folder = tmp_path / "recordings"
+    folder.mkdir()
+    np.savez(folder / "01.npz", recording=recordings)
+    checkpoint = folder / "01.json"
+    report = {"recording": 1, "split": split, "response_states": 1}
+    checkpoint.write_text(json.dumps(report))
+    with pytest.raises(ValueError, match=expected_error):
+        response_data.prepare_response_data()
+    assert checkpoint.exists()
+    assert not (tmp_path / "manifest.json").exists()
 
 
 def test_physical_neighbors_cover_full_scene_and_separate_direction_and_frame():
@@ -748,7 +803,7 @@ def test_direction_two_mirroring_matches_world_lateral_actions():
     assert states[len(states) // 2, 2] < 0
 
 
-# --- test_mobil_response ---
+# MOBIL lane changes
 
 THETA = torch.tensor([33.0, 2.0, 1.2, 1.4, 2.0]).view(1, 1, 5).expand(1, 6, 5)
 
@@ -824,7 +879,7 @@ def test_mobil_accepts_actor_local_tensor_parameters() -> None:
     assert not high_threshold.selected.any()
 
 
-# --- test_shared_idm ---
+# Shared IDM parameters
 
 def test_torch_and_numpy_idm_agree_and_do_not_brake_for_a_receding_leader():
     theta = np.asarray([35.0, 2.0, 1.0, 1.0, 2.0])
@@ -887,7 +942,7 @@ def test_leader_assignment_uses_lane_and_actual_vehicle_lengths():
     assert leader[0, 3] == -1
 
 
-# --- test_lane_choice ---
+# Lane choice
 
 def test_no_current_leader_does_not_use_an_unrelated_ego_speed():
     states = torch.zeros(1, 7, 6)
@@ -909,7 +964,7 @@ def test_no_current_leader_does_not_use_an_unrelated_ego_speed():
     torch.testing.assert_close(features[0, 0, :, 3], torch.zeros(2))
 
 
-# --- test_response_history ---
+# Observation history
 
 def test_own_acceleration_cannot_reenter_the_driver_correction():
     current = torch.zeros(2, 2, 6)

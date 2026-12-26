@@ -8,4 +8,4 @@
 | `carl/` | CaRL | 原生观测编码、渲染与执行接口，见 [exiD 适配](../../ads/carl/exiD/) |
 | `nuplan-devkit/` | nuPlan devkit | nuPlan 接口与 LQR 配置，见[工作区布局](../nuplan_workspace/README.md) |
 
-在仓库根目录激活 `tread` 后运行 `python -m tools.upstream_source`。该[核验程序](../../tools/upstream_source.py)读取现有工作树与登记的本地补丁。
+在仓库根目录激活 `tread` 后运行 `python -m tools.upstream_source`。[核验程序](../../tools/upstream_source.py)按登记的提交与补丁检查现有工作树。核对 CaRL 的本地改动时请同时查看[工作区补丁](carl-workspace.patch)。

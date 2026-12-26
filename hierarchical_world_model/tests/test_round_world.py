@@ -1,6 +1,5 @@
 """rounD interaction handover, qualification, published sources, and evidence tests."""
 
-
 import json
 from types import SimpleNamespace
 
@@ -37,7 +36,7 @@ from process_dataset.rounD.config import N
 from process_dataset.rounD.road import Route
 from process_dataset.shared.geometry import corners
 
-# --- test_round_interaction_handover ---
+# rounD control handover
 
 def test_role_requires_a_real_leading_or_shared_merge_relation():
     path = Route(np.array([[0., 0.], [100., 0.]]), [7], [100.])
@@ -151,7 +150,7 @@ def test_ego_attribution_compares_bounded_actions_without_mutating_visibility(mo
     assert not world.ego_changes_response(states, 1)
 
 
-# --- test_round_qualification ---
+# rounD physical admission
 
 class RoadFixture:
     def __init__(self):
@@ -216,7 +215,7 @@ def test_first_step_certificate_requires_overlap_for_all_controls():
     assert certified_early_collision(scene, trace, present, Control(), 5) is None
 
 
-# --- test_round_published_sources ---
+# rounD frozen sources
 
 def test_checked_in_world_matches_its_frozen_inputs():
     data, _ = world.verify_frozen()
@@ -246,7 +245,7 @@ def test_named_run_verifies_sources_from_the_project_root(tmp_path, monkeypatch)
         world.verify_frozen()
 
 
-# --- test_round_interaction_evidence ---
+# rounD interaction evidence
 
 def test_unobserved_late_actor_is_not_classified_as_no_neighbor():
     path = Route(np.array([[0., 0.], [100., 0.]]), [7], [100.])

@@ -11,7 +11,7 @@ highD 的结构描述六个背景车槽位是否占用，初态含 26 维运动�
 | [shared/](shared/) | 跨四域共享的样条／自回归模型构建、条件阶段与基础工具 | [model.py](shared/model.py) · [conditional_stage.py](shared/conditional_stage.py) · [utils.py](shared/utils.py) |
 | [highD/](highD/) | highD 长尾与自然 Flow 数据准备、自回归训练、五折评价与冻结复核 | [`__main__.py`](highD/__main__.py) · [scenario.py](highD/scenario.py) · [tail.yaml](highD/tail.yaml) · [natural.yaml](highD/natural.yaml) |
 | [exid_ind/](exid_ind/) | `exiD` 与 `inD` 共用的路线条件 Flow、条件编码、相对坐标与证据核查 | [`__main__.py`](exid_ind/__main__.py) · [curved_flow.py](exid_ind/curved_flow.py) |
-| [rounD/](rounD/) | 环岛场景三阶段 Flow 与单阶段基线对照 | [staged_flow.py](rounD/staged_flow.py) · [compare_flows.py](rounD/compare_flows.py) |
+| [rounD/](rounD/) | 环岛场景三阶段 Flow 与单阶段基线对照 | [staged_flow.py](rounD/staged_flow.py) · [compare_flows.py](rounD/compare_flows.py) · [等参数对照](rounD/parameter_matched_flow.py) |
 | [nflows/](nflows/) | 基于 `nflows 0.14` 的本地样条后端，使用项目包内导入 | [flows/](nflows/flows/) · [transforms/](nflows/transforms/) · [neural_networks/](nflows/neural_networks/) |
 | [tests/](tests/) | 四个数据集的场景、训练与条件采样测试 | [test_normalizing_flow.py](tests/test_normalizing_flow.py) |
 
@@ -27,5 +27,7 @@ highD 的结构描述六个背景车槽位是否占用，初态含 26 维运动�
 | exiD、inD 三阶段 Flow 训练与复核 | `python -m normalizing_flow.exid_ind exiD train`、`python -m normalizing_flow.exid_ind exiD verify`。交叉口使用 `inD` |
 | rounD 三阶段 Flow 与单阶段对照 | `python -m normalizing_flow.rounD.staged_flow` · `python -m normalizing_flow.rounD.compare_flows` |
 | 单元测试 | `python -m pytest -q normalizing_flow/tests` |
+
+rounD 的[等参数实验](../results/normalizing_flow/rounD/README.md#同母集长尾对照)固定母集、参数量与抽样条件。只复算联合距离区间时调用 `parameter_matched_flow.paired_bootstrap()`。运行整个模块会训练联合模型并写出结果。
 
 highD 运行接口 `DirectScenarioFlow.sample_scenarios()` 生成完整场景，`sample_constraints()` 接收固定初态，`sample_constraints_from_base_randomness()` 接收指定随机输入；发布结果分列原始提案与投影后的合法率。[投影与重测](../results/ads/highD/validation/road_geometry/README.md)

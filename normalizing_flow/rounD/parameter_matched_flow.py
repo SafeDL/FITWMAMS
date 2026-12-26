@@ -1,4 +1,4 @@
-"""Joint C0,K spline vs frozen factorization with paired structures, dimensions and noise."""
+"""Compare joint and staged rounD flows at the same parameter and sampling budgets."""
 
 import json
 from concurrent.futures import ProcessPoolExecutor
@@ -39,7 +39,7 @@ from normalizing_flow.shared.conditional_stage import ConditionalStage
 from normalizing_flow.shared.utils import set_seed
 
 WIDTHS = (158, 191, 161, 191, 165, 188)
-OUT = OUTPUT / "matched"
+OUT = OUTPUT / "parameter_matched_flow"
 DIM = C0_DIM + K_DIM
 
 
@@ -196,7 +196,7 @@ def run(pool, device="cuda"):
 
 
 def paired_bootstrap():
-    """Resample common draw indices, including rejects. Keep targets and directions fixed."""
+    """Recompute the paired distance interval from saved draws, including rejects."""
     draws = pd.read_csv(OUT / "draws.csv")
     summary = pd.read_csv(OUT / "summary.csv").set_index("arm")
     target = pd.read_csv(OUTPUT / "tail_observed_joint_risk.csv")[
@@ -243,7 +243,7 @@ def paired_bootstrap():
         estimates[arm] = sw
     delta = estimates["three_stage"] - estimates["single_stage"]
     low, high = np.quantile(delta[1:], [0.025, 0.975])
-    pd.DataFrame(
+    return pd.DataFrame(
         [
             {
                 "seed": SEED,
@@ -255,10 +255,11 @@ def paired_bootstrap():
                 "high95": high,
             }
         ]
-    ).to_csv(OUT / "paired.csv", index=False)
+    )
 
 
 if __name__ == "__main__":
     with ProcessPoolExecutor(max_workers=10) as workers:
         list(workers.map(int, range(10)))
         run(workers)
+    paired_bootstrap().to_csv(OUT / "paired.csv", index=False)

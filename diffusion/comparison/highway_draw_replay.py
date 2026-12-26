@@ -8,12 +8,12 @@ import pandas as pd
 import torch
 
 from diffusion.comparison.distribution_score import scores
-from diffusion.comparison.multidraw import PROJECT_ROOT, ROOT, load_yaml
-from diffusion.highD import data as source
+from diffusion.comparison.multidraw import ROOT, highd_batches
 from diffusion.highD.evaluate import _errors
-from diffusion.highD.train import load_checkpoint
 from hierarchical_world_model.src import qualification as q
+from hierarchical_world_model.src.core.utils import load_yaml
 from hierarchical_world_model.src.scene_geometry import SceneGeometry
+from tools.artifact_paths import PROJECT_ROOT
 
 
 def qualify(job):
@@ -102,61 +102,10 @@ def qualify(job):
 
 @torch.inference_mode()
 def replay():
-    directory = ROOT / "highD"
-    config_path = PROJECT_ROOT / "diffusion/highD/config.yaml"
-    config = load_yaml(config_path)
-    spec = config["evaluation"]
-    device = torch.device("cuda")
-    torch.set_float32_matmul_precision("high")
-    data = source.load_data_bundle(config, config_path.parent)
-    rows = source.split_rows(data.arrays, "test")
-    model, checkpoint = load_checkpoint(
-        directory / "checkpoints/best_background_diffusion.pt", device=device
-    )
-    model.eval()
-    contract = checkpoint["dataset_contract"]
-    loader = source.make_loader(
-        source.BackgroundTrajectoryDataset(data, rows, contract),
-        batch_size=spec["batch_size"],
-        shuffle=False,
-        workers=0,
-        seed=0,
-    )
-    random = torch.Generator(device=device).manual_seed(spec["seed"])
-    draws = spec["samples_per_condition"]
-    for i, b in enumerate(loader):
-        cond = b["condition"].to(device)
-        mask = b["target_mask"].to(device)
-        raw = model.sample_ddim(
-            cond.repeat_interleave(draws, dim=0),
-            mask.repeat_interleave(draws, dim=0),
-            inference_steps=spec["ddim_steps"],
-            generator=random,
-        )
-        zero = model.sample_ddim(
-            cond,
-            mask,
-            inference_steps=spec["ddim_steps"],
-            initial_noise=torch.zeros_like(mask, dtype=cond.dtype),
-        )
-        active = (
-            b["target_mask"][:, 0]
-            .numpy()
-            .reshape(len(cond), 6, 2)[:, :, 0]
-            .astype(bool)
-        )
-        pchip = b["trajectory_reference"].numpy()
-        samples = source.decode_residual_trajectory(
-            raw.cpu().numpy().reshape(len(cond), draws, 149, 12)[:, :8],
-            pchip[:, None],
-            active[:, None],
-            contract,
-        )
-        zero = source.decode_residual_trajectory(
-            zero.cpu().numpy(), pchip, active, contract
-        )
+    batches = highd_batches(torch.device("cuda"), draw_limit=8, workers=0)
+    for i, total, arrays, batch, pchip, zero, samples, active in batches:
         tracks = np.concatenate([pchip[:, None], zero[:, None], samples], axis=1)
-        yield i, len(loader), data.arrays, b, tracks, active
+        yield i, total, arrays, batch, tracks, active
 
 
 def main():

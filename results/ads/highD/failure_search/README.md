@@ -2,6 +2,8 @@
 
 本目录记录早期等费用搜索的三对技术重复及统计口径。下游结果见 [Diffusion Planner 三子集](../diffusion_planner/repair/README.md)与 [CaRL 三子集](../carl/repair/README.md)。当前[统一物理步对比](../../dataset_comparison/closed_loop/discovery_alignment_run0_summary.csv)另列。
 
+算法实现见 [ads/failure_search/](../../../../ads/failure_search/)，其中[预算分配](../../../../ads/failure_search/discovery_budget.py)和[覆盖效用](../../../../ads/failure_search/submodular_coverage.py)各自独立。历史产物路径中的 `search/` 标识相应实验批次。
+
 [冻结搜索协议](search_protocol.json) · [官方权重与保持清单引用](repair_protocol.json) · [历史隔离封存清单](cohorts/sealed.json)
 
 ## Diffusion Planner

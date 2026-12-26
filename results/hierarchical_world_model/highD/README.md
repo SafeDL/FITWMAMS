@@ -4,11 +4,11 @@
 
 | 位置 | 内容 |
 | --- | --- |
-| [模型资产](model_assets/) | IDM 人群参数、MOBIL、纵向修正、换道模型、经验误差库和发布选择。 |
+| [模型资产](model_assets/) | IDM 人群参数、MOBIL、纵向修正、换道模型、经验误差库和发布选择。重新标定所用的[响应样本与划分](../../../natural_dataset/highD/prepared/README.md#文件结构)单独存放。 |
 | [参考轨迹要求](../../../hierarchical_world_model/README.md) | 原场景重跑缺少 Val 和 Test 的 Diffusion 输出。实录邻车坐标不能替代模型参考。 |
 | [仿真后端与历史移交基线](bridge/README.md) | 标定、自然 Test、受控干预、耗时及诊断报告。 |
 | `npc_response/conditional_behavior/` | 高速公路 NPC 情境分层的行为统计。 |
-| [历史评价](evidence/) | 图件源表与[绘图输入和源码摘要](evidence/figures/input_hashes.json)、情境交互、冻结回归与初始独立评价。 |
+| [历史评价](evidence/) | [图件源表](evidence/figures/README.md)与[绘图输入和源码摘要](evidence/figures/input_hashes.json)、情境交互、冻结回归与初始独立评价。 |
 | [受控分叉](branches/response.csv) · [响应统计](response/responses.csv) | 同前缀干预、参考保持与响应时机。 |
 | [配对可行性](paired_feasibility/validation.csv) · [历史移交对照](paired_handover/validation.csv) | 固定误差库下的配对与消融结果。 |
 | [定向共形移交](conformal_handover/coverage.csv) | 自车预测器、校准分位数、净距覆盖与触发记录。 |

@@ -1,6 +1,5 @@
 """Diffusion planner materials, tracking, and repair tests."""
 
-
 from concurrent.futures import ThreadPoolExecutor
 from copy import deepcopy
 from dataclasses import replace
@@ -20,6 +19,7 @@ from ads.common.nuplan.teacher import demonstration
 from ads.common.reporting import write_json
 from ads.common.sampling import BalancedSampler
 from ads.common.setup import load_policy
+from ads.comparison.highD.brake_trial import acceleration, preservation
 from ads.diffusion_planner import prepare_data
 from ads.diffusion_planner.features import speed_condition
 from ads.diffusion_planner.repair import (
@@ -40,7 +40,7 @@ from ads.diffusion_planner.repair_objective import (
     tracker_objective,
 )
 
-# --- test_diffusion_planner_materials ---
+# Diffusion Planner training examples
 
 
 def test_correction_labels_use_observed_history_and_future(instance):
@@ -64,7 +64,7 @@ def test_last_decisions_have_partial_labels_without_fabricating_future(instance)
     np.testing.assert_array_equal(last["target"][~last["future_valid"]], 0)
 
 
-# --- test_full_native_materials.py: The full-pool protocol processes reserves without replacing historical reports. ---
+# Reserve samples and historical training reports
 
 def candidate(purpose, index):
     return {
@@ -140,7 +140,7 @@ def test_reserve_session_leakage_is_rejected():
         prepare_data.all_candidates(manifest)
 
 
-# --- test_native_noise_masks.py: Native corruption paths retain noise where future labels are unavailable. ---
+# Noise masking when future labels are missing
 
 @pytest.fixture(params=("diffusion_planner",))
 def native_policy(request):
@@ -258,7 +258,7 @@ def test_diffusion_partial_neighbor_future_matches_official_objective(instance):
     torch.testing.assert_close(actual, expected, rtol=1e-6, atol=1e-6)
 
 
-# --- test_protected_repair_roots.py: Dangerous validation is observed by search but excluded from all learning. ---
+# Exclusion of validation cases from training
 
 
 def test_ancestor_cannot_be_relabelled_validation_after_learning(instance, tmp_path):
@@ -268,7 +268,7 @@ def test_ancestor_cannot_be_relabelled_validation_after_learning(instance, tmp_p
         ledger.protect_roots([instance.root_sample_id])
 
 
-# --- test_repair_paper_evidence.py: Paper summaries must retain regressions and distinguish traffic-wide repair. ---
+# Regression cases and traffic outcomes
 
 def record(*, collision=False, offroad=False, background=False, progress=100):
     return dict(
@@ -282,7 +282,18 @@ def record(*, collision=False, offroad=False, background=False, progress=100):
     )
 
 
-# --- test_diffusion_planner_repair ---
+# Tracking, braking and policy updates
+
+
+def test_tracker_acceleration_and_one_sided_gradient():
+    prediction = torch.tensor(
+        [[[1.0, 0.0, 1.0, 0.0]], [[0.1, 0.0, 1.0, 0.0]], [[2.0, 0.0, 1.0, 0.0]]]
+    )
+    actual = acceleration(prediction, torch.ones(3), torch.full((3,), 12.0))
+    torch.testing.assert_close(actual, torch.tensor([-3.0, -8.0, 4.0]))
+    actual.requires_grad_()
+    preservation(actual, torch.tensor([-4.0, -6.0, 4.0])).backward()
+    assert actual.grad[0] > 0 and actual.grad[1:].eq(0).all()
 
 
 @pytest.fixture
@@ -634,7 +645,7 @@ def test_world_history_window_preserves_full_policy_history(instance):
     assert observation["history_valid"][:, 0].all()
 
 
-# --- test_capability_updates.py: Coverage, ancestry weighting and AdamW-displacement retention checks. ---
+# Coverage, ancestry weights and AdamW displacement
 
 def test_full_coverage_preserves_reference_learning_rate_mass_and_ema_age():
     from ads.diffusion_planner.repair import normalized_schedule
@@ -938,7 +949,7 @@ def test_reference_evaluation_restores_values_gradients_and_rng(
         assert torch.equal(torch.cuda.get_rng_state(), cuda_before)
 
 
-# --- test_three_source_repair.py: Regressions for rare correction strata, finite-horizon labels and paired missingness. ---
+# Rare corrections, finite horizons and missing pairs
 
 def test_stratification_fills_a_batch_when_the_conventional_window_has_one_anchor():
     class Pool(list):

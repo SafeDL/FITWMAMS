@@ -17,6 +17,8 @@
 
 2026-11-10 完整车身核查发现，旧物理报告使用未旋转车框，不能代表实际仿真几何合法率。活动代码已修复并加入固定道路约束；冻结样本中的 5 个重叠、168 个背景越界，以及投影和拒绝结果见[修复复测](../../ads/highD/validation/road_geometry/README.md)。旧样本、权重和统计保持原值，新分布不冒充原冻结评价结果。
 
+按 `id` 复查闭环轨迹时，分别查阅[主轮 30 次执行](../../ads/highD/validation/road_geometry/executions.json)与[道路补充轮 2 次执行](../../ads/highD/validation/road_geometry/road_executions.json)。初态投影通过后，仍需检查整段执行中的背景车越界。
+
 输入放在共享数据目录，运行入口见 [normalizing_flow](../../../normalizing_flow/README.md)。
 
 `natural/` 使用 Train＋Val 的全部 85,904 个自然片段，不做 EVT 筛选，训练 20 轮。权重位于本地 `natural/checkpoints/scenario_flow.pt`，数据结构、训练摘要和历史记录集中在 [natural/reports/](natural/reports/)。它构成自然生成分布 $Q_{\mathrm{natural}}$ 的初态与结点分布，结合冻结 Diffusion 和世界模型用于自然生成评价及能力保持材料。Test 不参与这个 Flow 的拟合。

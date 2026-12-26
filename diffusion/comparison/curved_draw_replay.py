@@ -1,7 +1,7 @@
 """Reproduce original eight-draw factual scores and check every decoded background."""
 
+import argparse
 import json
-import sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 from types import SimpleNamespace
@@ -10,9 +10,8 @@ import numpy as np
 import pandas as pd
 import torch
 
-from ads.comparison.protocol import sha256
-from diffusion.comparison import case_evidence as ce
-from diffusion.comparison import multidraw as md
+from diffusion.comparison import multidraw
+from diffusion.comparison.case_evidence import CURVED_DATASETS, ROOT, evidence_world
 from diffusion.exid_ind import evaluation as lane
 from diffusion.rounD import anchored_ablation as ring
 from hierarchical_world_model.exid_ind.curved_world import Control, qualify_background
@@ -20,6 +19,20 @@ from hierarchical_world_model.rounD.qualification import (
     background_metrics,
     background_world,
 )
+from process_dataset.shared.recording_split import sha256
+
+
+def replay_inputs(domain):
+    if domain == "rounD":
+        records = ring.read_events().query("split == 'test'").to_dict("records")
+        return {r["event_id"]: SimpleNamespace(**r) for r in records}, None
+    return None, lane.Observations(domain, evidence_world(domain))
+
+
+def replay_model(domain, observations):
+    if domain == "rounD":
+        return ring.References("cuda")
+    return lane.ReferenceSampler(observations, torch.device("cuda"))
 
 
 def reconstruct(domain, case, draws, zero, settings, events, obs):
@@ -31,7 +44,7 @@ def reconstruct(domain, case, draws, zero, settings, events, obs):
             1 : len(scene.routes), ring.HISTORY : ring.HISTORY + ring.N
         ].astype(bool)
         valid = visible & lane.active_frames(scene)
-        _, samples = md.roundabout_case_draws(scene, draws, 0.5)
+        _, samples = multidraw.roundabout_case_draws(scene, draws, 0.5)
         base = ring.curved_reference(scene, ring.ZERO)
         center = ring.curved_reference(scene, 0.5 * ring.anchored_residual(scene, zero))
 
@@ -113,8 +126,10 @@ def draw_batch(d, cases, model, events, obs):
     settings = None
     if d == "rounD":
         scenes = [ring.observation(events[c.event_id], ring.graph())[0] for c in cases]
-        draws = md.roundabout_residual_draws(model, scenes, [c.event_id for c in cases])
-        zero = md.roundabout_zero_latent(model, scenes)
+        draws = multidraw.roundabout_residual_draws(
+            model, scenes, [c.event_id for c in cases]
+        )
+        zero = multidraw.roundabout_zero_latent(model, scenes)
     else:
         scenes = [obs.scene(c.recording_id, c.slot_index)[0] for c in cases]
         draws = model.draw_set(
@@ -130,7 +145,7 @@ def draw_batch(d, cases, model, events, obs):
 def run(d, workers):
     global domain, events, control, obs, speed_limit, cache
     domain = d
-    directory = ce.ROOT / d
+    directory = ROOT / d
     src = directory / "position_scores.csv"
     cache = Path("/tmp") / (
         "eight_" + domain + "_" + sha256(Path(__file__))[:8] + sha256(src)[:8]
@@ -142,12 +157,8 @@ def run(d, workers):
         "exiD": 960,
         "inD": 384,
     }[d]
-    events = obs = None
+    events, obs = replay_inputs(d)
     if d == "rounD":
-        events = {
-            r["event_id"]: SimpleNamespace(**r)
-            for r in ring.read_events().query("split=='test'").to_dict("records")
-        }
         control = ring.Control(
             **json.loads((ring.BASELINES / "reference_tracking.json").read_text())[
                 "control"
@@ -155,18 +166,13 @@ def run(d, workers):
         )
         assert set(events) == set(df.event_id)
     else:
-        obs = lane.Observations(d, ce.evidence_world(d))
         opts = lane.tracking_options(obs)
         speed_limit = opts["speed_limit"]
         control = Control(**opts["control"])
     rows = []
     with ProcessPoolExecutor(workers) as pool:
         list(pool.map(int, range(workers)))
-        model = (
-            ring.References("cuda")
-            if d == "rounD"
-            else lane.ReferenceSampler(obs, torch.device("cuda"))
-        )
+        model = replay_model(d, obs)
         for i in range(0, len(df), 64):
             cases = [
                 SimpleNamespace(**r._asdict()) for r in df.iloc[i : i + 64].itertuples()
@@ -188,4 +194,8 @@ def run(d, workers):
 
 
 if __name__ == "__main__":
-    run(sys.argv[1], int(sys.argv[2]))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("domain", choices=CURVED_DATASETS)
+    parser.add_argument("workers", type=int)
+    args = parser.parse_args()
+    run(args.domain, args.workers)

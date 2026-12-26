@@ -2,6 +2,8 @@
 
 四种模式共用源场景与外生实现。实录给出已发生行为，始终参考与始终自主提供机制对照，完整模型依据当前可见约束选择交接。动作时刻按 `f × 0.04 s` 记录，执行后状态按 `(f+1) × 0.04 s` 记录。[总协议](protocol.json) · [短时协议](short_execution_protocol.json) · [长期协议](long_execution_protocol.json)
 
+冻结资产的核对结果见 [validation.json](validation.json) 的 `frozen`。复用六车场景的一致性检查见 [reuse_verification.json](reuse_verification.json) 的 `six_vehicle_parity`。
+
 | 实验 | 样本与统计单位 | 数值依据 |
 | --- | --- | --- |
 | 事实保持 | 175 个物理换道事件、1,225 次运行。先在事件内平均有效 NPC 与技术重复，再按事件等权统计。原全量 Test 有 10,151 个场景 | [事件队列](lane_cohort.csv) · [分层统计](lane_summary.csv) · 本地 `lane_error_timeseries.csv` |

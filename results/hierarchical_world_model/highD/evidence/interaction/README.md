@@ -2,6 +2,8 @@
 
 本页使用 highD 实录轨迹和受控拓扑场景，核对历史交通世界在短时闭环中的参考保持、因果选择性控制权移交、情境响应与可重复性。[执行身份](execution_identity.json) · [真实条件行为验证](behavior_validation/README.md) · [当前四域评价](../../../dataset_comparison/handover_deepening/)
 
+复核行为差异时读取[逐项配对差](behavior_validation/paired_differences.csv)。核对移交前两组是否共享相同历史时，查阅 [Val 公共前缀检查](handover_process/val_common_prefix_checks.json)。
+
 ## 核心有效性与判据
 
 | 核心需求 | 现有证据 | 解释口径 |

@@ -36,15 +36,6 @@ REASONS = {
 }
 
 
-def save_compact_json(value, path):
-    """Atomic bulk records; human-readable summaries still use save_json."""
-    path = Path(path)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    pending = path.with_name(path.name + ".pending")
-    pending.write_text(json.dumps(value, separators=(",", ":"), allow_nan=False))
-    pending.replace(path)
-
-
 def load_plans(data, split):
     """Check offline Diffusion inputs before any controller receives a plan."""
     rows = getattr(

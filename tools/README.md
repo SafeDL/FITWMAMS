@@ -2,7 +2,7 @@
 
 | 层 | 文件 | 用途 |
 | --- | --- | --- |
-| 路径与溯源 | [artifact_paths.py](artifact_paths.py) | 解析资产路径，核对迁移前后的协议与源码引用 |
+| 路径与溯源 | [artifact_paths.py](artifact_paths.py) | 解析迁移后的资产路径，在内存中比对协议与本地源码引用，保留磁盘上的原始记录 |
 | | [dataset_paths.py](dataset_paths.py) | 分域资产、评价输出及具名运行目录 |
 | | [upstream_source.py](upstream_source.py) | 核对上游源码工作树与安装来源 |
 | | [external_workspace.py](external_workspace.py) | 按环境变量、挂载位置或项目本地目录定位 nuPlan 工作区 |
@@ -19,7 +19,7 @@
 
 ## 核验与绘图
 
-从仓库根目录激活 `tread`，运行 `python -m tools.upstream_source` 核对[本地上游源码](../external_resources/upstream_code/README.md)。运行 `python -m pytest -q tools/tests` 检查共享工具。全仓测试入口为 `python -m pytest -q -p no:cacheprovider`，测试范围见 [pytest.ini](../pytest.ini)。
+从仓库根目录激活 `tread`，运行 `python -m tools.upstream_source` 核对[本地上游源码](../external_resources/upstream_code/README.md)。运行 `python -m tools.external_workspace` 查看[工作区](../external_resources/nuplan_workspace/README.md)的实际位置，运行 `python -m pytest -q tools/tests` 检查共享工具。全仓测试使用 `PYTHONUTF8=1 python -m pytest -q -p no:cacheprovider`，确保读写含中文的冻结清单时使用 UTF-8，测试范围见 [pytest.ini](../pytest.ini)。
 
 重绘可通过 `FITWMAMS_FIGURE_AUDIT_SCRIPTS` 指定已有的 nature-figure 审计脚本目录，通过 `FITWMAMS_FONT_DIR` 指定 Times New Roman 字体目录。实验入口随阶段源码维护。[数据预处理](../process_dataset/README.md) · [Flow](../normalizing_flow/README.md) · [Diffusion](../diffusion/README.md) · [交通世界](../hierarchical_world_model/README.md) · [ADS](../ads/README.md)
 

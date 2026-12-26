@@ -51,6 +51,8 @@ natural_dataset/*/maps/
 natural_dataset/**/*.csv
 natural_dataset/**/*.osm
 natural_dataset/**/*.xodr
+# Per-recording recovery files are folded into the completed response manifest.
+/natural_dataset/highD/prepared/driver_behavior/interaction_response/recordings/*.json
 *.mat
 
 # Generated binary arrays, databases, archives, checkpoints, and playback animations

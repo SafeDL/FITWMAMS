@@ -1,5 +1,4 @@
-"""Curved-domain rounD flow and inD vector planner tests."""
-
+"""Planner controls and observed states on ramps, roundabouts and intersections."""
 
 import json
 import math
@@ -11,6 +10,7 @@ import pytest
 import torch
 from highway_env.vehicle.kinematics import Vehicle
 
+from ads.common import new_ads_adaptation_data
 from ads.common.curved_execution_loss import diffusion_commands, flow_commands
 from ads.common.lanelet_witness import execution_labels
 from ads.common.nuplan.features import rear_offset
@@ -58,7 +58,7 @@ from process_dataset.exid_ind.lanelet_graph import load_graph, recording_map
 from process_dataset.rounD.config import N
 from process_dataset.rounD.road import Route
 
-# --- test_round_flow_planner ---
+# rounD Flow-Planner
 
 
 @pytest.mark.parametrize(
@@ -102,7 +102,7 @@ def test_five_differentiable_commands_match_the_native_tracker(integrate, tracke
     assert torch.isfinite(encoded.grad).all()
 
 
-# --- test_round_conditional_repair.py ---
+# rounD conditional policy repair
 
 def test_context_uses_current_visibility_and_sorts_by_measured_distance():
     neighbors = np.zeros((5, 3, 11), dtype=np.float32)
@@ -137,7 +137,7 @@ def test_zero_initialization_and_supervised_gradient_isolation():
         assert model.router[-1].bias.grad is None
 
 
-# --- test_round_flow_lqr.py ---
+# rounD Flow-Planner LQR tracking
 
 @pytest.mark.parametrize("speed0,speed_plan,curvature", [(6., 7., .04), (.0, .0, .0), (8., 5., -.03)])
 def test_differentiable_lqr_matches_native_tracker_and_vehicle(speed0, speed_plan, curvature):
@@ -175,7 +175,7 @@ def test_differentiable_lqr_matches_native_tracker_and_vehicle(speed0, speed_pla
     assert bool(torch.isfinite(policy.grad).all())
 
 
-# --- test_round_observed_witness.py ---
+# rounD counterfactuals from observed routes
 
 def test_observed_route_uses_lanelet_ids_and_ignores_hidden_actor_routes():
     road = graph()
@@ -199,7 +199,30 @@ def test_observed_route_uses_lanelet_ids_and_ignores_hidden_actor_routes():
     assert first.paths[2] is after.paths[2] is None
 
 
-# --- test_round_open_boundaries.py ---
+# exiD and inD observation masks
+
+def test_recorded_controls_preserve_planner_specific_entry_masks(monkeypatch):
+    data = new_ads_adaptation_data
+    frames = np.arange(data.FRAMES)
+    scene = SimpleNamespace(
+        size=np.array([[4.0, 2.0], [4.0, 2.0]]),
+        activity=np.array([[0, data.FRAMES - 1], [5, 20]]),
+    )
+    raw = np.zeros((2, data.FRAMES, 5))
+    raw[:, :, 3] = 3.0 + frames * data.DT
+    raw[:, :, 2] = 0.1 * frames * data.DT
+    observations = SimpleNamespace(scene=lambda record, slot: (scene, raw, None))
+    monkeypatch.setattr(data, "WorldInput", lambda log: log)
+    carl = data.recorded_inputs(observations, {"recording_id": 0, "slot_index": 0})
+    vector = data.recorded_world(scene, raw)
+    np.testing.assert_array_equal(carl.trace[:, 0], vector.trace[:, 0])
+    np.testing.assert_allclose(vector.trace[1:, 1, 4], 1.0)
+    np.testing.assert_array_equal(carl.trace[:8, 1, 4:], 0.0)
+    np.testing.assert_array_equal(carl.trace[8:21, 1], vector.trace[8:21, 1])
+    np.testing.assert_array_equal(carl.trace[21:, 1, 4:], 0.0)
+
+
+# rounD vehicle entry and exit
 
 def test_late_actor_enters_road_and_causal_history_at_its_boundary():
     path = Route(np.array([[0., 0.], [100., 0.]]), [1], [100.])
@@ -271,7 +294,7 @@ assert research_figure_directory(paths.RESULTS) == PROJECT_ROOT / 'figures/hiera
 """], check=True)
 
 
-# --- test_round_search_allocation.py ---
+# rounD search budget
 
 def test_ring_cem_direction_and_disabled_updates_reproduce_mutations():
     from ads.flow_planner.rounD import elite_search as cem
@@ -308,7 +331,7 @@ def test_root_yield_uses_charged_physical_steps_and_survives_checkpoint():
     assert copy.rate("slow") == population.rate("slow")
 
 
-# --- test_ind_vector_planner ---
+# inD VectorPlanner
 
 def vector_inputs(count):
     route = torch.zeros(count, len(STATIONS), 8)
@@ -802,7 +825,7 @@ def test_tail_gate_checks_progress_against_each_comparator(delta):
         assert development.tail_gates(statistics, powers, attribution) == dict(tail=False, power=True)
 
 
-# --- test_intersection_materials.py ---
+# Intersection training examples
 
 
 @pytest.mark.parametrize("safe_family", ["yield", "clear"])

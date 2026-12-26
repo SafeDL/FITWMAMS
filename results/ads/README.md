@@ -4,7 +4,7 @@
 
 ## 从策略名定位实验
 
-在[核心层配对表](dataset_comparison/closed_loop/natural_repair_acceptance_paired_effects.csv)中用 `group` 定位策略，用 `domain` 与 `planner` 拼接目录。两套 CaRL 共用 `planner=carl`，分别对应 `group=carl` 和 `group=exiD`。
+在[核心层投稿统计](dataset_comparison/closed_loop/paired_score_statistics.csv)中用 `group` 定位策略，用 `domain` 与 `planner` 拼接目录。两套 CaRL 共用 `planner=carl`，分别对应 `group=carl` 和 `group=exiD`。
 
 | 数据集与策略 | `group` | 分域实验目录 | 按覆盖增益选材 |
 | --- | --- | --- | --- |
@@ -14,7 +14,7 @@
 | rounD Flow-Planner | `rounD` | [rounD/flow_planner/](rounD/flow_planner/) | [选材名单](rounD/flow_planner/closed_loop/natural_repair/selection/roster.csv) |
 | inD VectorPlanner | `inD` | [inD/vector_planner/](inD/vector_planner/) | [选材名单](inD/vector_planner/closed_loop/natural_repair/selection/roster.csv) |
 
-核对主方案时，在各策略的 `closed_loop/natural_repair/selection/roster.csv` 与[选材容量表](dataset_comparison/closed_loop/natural_repair_capacity.csv)中筛选 `candidate=minimal_k_star_natural`，在配对表中筛选 `policy=minimal_k_star_natural`。rounD 名单另含固定一步对照 `fixed_k1_natural`，inD 名单另含全程教师对照 `full_teacher_natural`。按方案分别计数。
+核对主方案时，在各策略的 `closed_loop/natural_repair/selection/roster.csv` 与[选材容量表](dataset_comparison/closed_loop/natural_repair_capacity.csv)中筛选 `candidate=minimal_k_star_natural`，在[多方案配对表](dataset_comparison/closed_loop/natural_repair_acceptance_paired_effects.csv)中筛选 `policy=minimal_k_star_natural`。核心层与[跨世界投稿统计](dataset_comparison/closed_loop/cross_world_score_statistics.csv)已限定主方案，不含 `policy` 列。rounD 名单另含固定一步对照 `fixed_k1_natural`，inD 名单另含全程教师对照 `full_teacher_natural`。按方案分别计数。
 
 ## 如何区分实验
 
@@ -22,7 +22,7 @@
 
 | 评价 | 每套策略的计划规模 | 结果 |
 | --- | --- | --- |
-| 覆盖增益归零选材 | 长尾条件与自然先验各 5,000 个场景 | [核心层](dataset_comparison/closed_loop/natural_repair_acceptance_paired_effects.csv) · [分层](dataset_comparison/closed_loop/natural_repair_acceptance_risk_causal_strata.csv) |
+| 覆盖增益归零选材 | 长尾条件与自然先验各 5,000 个场景 | [核心层](dataset_comparison/closed_loop/paired_score_statistics.csv) · [长尾联合分层](dataset_comparison/closed_loop/strata_12cell_table.csv) · [完整分层](dataset_comparison/closed_loop/natural_repair_acceptance_risk_causal_strata.csv) |
 | 固定 32 例对照 | 各 7,500 个场景，含相同核心层 | [配对效应](dataset_comparison/closed_loop/acceptance_paired_effects.csv) |
 | 跨世界回测 | 1,024 个场景，在三种交通世界中复用 | [配对效应](dataset_comparison/closed_loop/natural_repair_cross_world_paired_effects.csv) |
 

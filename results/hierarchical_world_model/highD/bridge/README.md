@@ -2,6 +2,8 @@
 
 本页记录 [HighwayEnv](../../../../HighwayEnv/README.md) 的实际调用和冻结 16 对经验误差移交基线的数值检查。四域定向共形移交的判据与结果见[分层交通世界](../../../../hierarchical_world_model/README.md#交接判据与信息边界)。
 
+[桥接实现](../../../../hierarchical_world_model/src/evaluation/bridge.py)按场景顺序和坐标检查参考轨迹，拒收用实录坐标代替的模型输出。复核此处的汇总结果可直接读下列报告，重跑早期分叉和事实回放仍需补齐 Val、Test 的模型参考。
+
 ## 道路与车辆执行
 
 | 执行场景 | 工程实现 | 上游职责 |

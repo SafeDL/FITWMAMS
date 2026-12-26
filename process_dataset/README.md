@@ -2,6 +2,8 @@
 
 各域按录像读取车辆轨迹并构建约 6 秒的交互窗口。共享算子在自车航向系计算旋转安全包络侵入，按峰值和累计暴露汇总窗口风险。正式 POT–GPD 标定使用完整合格事件母集。外推诊断按整录像隔离，用 Train＋Val 拟合、留出录像检查目标超越率。[自然驾驶数据集](../natural_dataset/README.md) · [四域标定表](../results/evt/dataset_comparison/calibration.csv)
 
+[风险分层](shared/risk_bands.py)用于划分场景风险区间。复核 highD 留出录像的概率标定与 ADS 失效发现时，分别读取[尾部校准](../results/evt/highD/risk_validation/tail_calibration.csv)与[源事件对照](../results/evt/highD/risk_validation/source_method_comparison.csv)。
+
 | 子目录 | 内容 | 入口 / 产物 |
 | --- | --- | --- |
 | [shared/](shared/) | 四域共用的旋转安全包络风险、Lanelet2 几何、种子与摘要、POT–GPD 标定与 IO 工具 | [safety_envelope_risk.py](shared/safety_envelope_risk.py) · [multi_topology_evt.py](shared/multi_topology_evt.py) · [recording_split.py](shared/recording_split.py) |

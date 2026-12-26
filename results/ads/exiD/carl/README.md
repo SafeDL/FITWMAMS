@@ -1,6 +1,6 @@
 # exiD CaRL 基础适配与早期策略修复
 
-当前[按覆盖增益选材的实验](closed_loop/natural_repair/selection/roster.csv)与[跨域配对评价](../../dataset_comparison/README.md#等预算发现与策略参数微调)单独报告。
+当前主方案[选入 343 例](closed_loop/natural_repair/selection/roster.csv)，覆盖 41 个种子场景，[训练回执](closed_loop/natural_repair/training/minimal_k_star_natural/receipt.json)记录 250 次更新。[核心层统计](../../dataset_comparison/closed_loop/paired_score_statistics.csv)按 `group=exiD` 查阅。下文保留早期修复协议。
 
 本实验沿用整录像划分（64 段 Train、14 段 Val、15 段 Test）、主种子 `20260926`、10 Hz CaRL 决策与冻结的 25 Hz HighwayEnv 路网执行器。三组共享观测、动作映射与执行器。修复仅通过权重部署。[权重与开发放行](repair/development/decision.json) · [冻结世界](../../../hierarchical_world_model/exiD/world_assets/frozen.json)
 

@@ -1,6 +1,5 @@
 """highD logged, frozen, generated, contextual, and shared traffic evaluation tests."""
 
-
 from __future__ import annotations
 
 from types import SimpleNamespace
@@ -47,7 +46,7 @@ from hierarchical_world_model.src.takeover import (
 from hierarchical_world_model.src.tracking import TrackingConfig
 from hierarchical_world_model.tests.traffic_context import context
 
-# --- test_logged_traffic_evaluation ---
+# Recorded traffic evaluation
 
 def fixture(steps):
     c = context()
@@ -67,7 +66,7 @@ def fixture(steps):
     )
 
 
-# --- test_frozen_traffic_evaluation ---
+# Frozen traffic regression
 
 def road_inputs(count):
     cohort = {
@@ -230,7 +229,7 @@ def response_fixture():
     return trace, natural, spec, arrays
 
 
-# --- test_generated_npc_interface ---
+# Generated background vehicles
 
 def test_online_world_commits_and_redecides_every_25hz_tick() -> None:
     cfg = WorldModelConfig()
@@ -384,13 +383,13 @@ def test_composed_sample_execution_uses_its_explicit_response_horizon(
     assert result.offroad.shape == (1, 2, 7)
 
 
-# --- test_response_evidence ---
+# Response evidence
 
 
-# --- test_contextual_traffic_evaluation ---
+# Traffic response by context
 
 
-# --- test_shared_evaluation ---
+# Shared evaluation metrics
 
 def test_recording_bootstrap_keeps_constant_scene_error():
     rows = [{"recording_id": index // 2, "error": 0.25} for index in range(4)]

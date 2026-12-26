@@ -1,8 +1,14 @@
 # rounD Flow-Planner 策略参数微调与历史评价
 
+当前[发现、交还与微调](../../dataset_comparison/README.md#等预算发现与策略参数微调)使用独立的封存批次。在[核心层投稿统计](../../dataset_comparison/closed_loop/paired_score_statistics.csv)中按 `group=rounD` 查阅。
+
+[选材名单](closed_loop/natural_repair/selection/roster.csv)含主方案 463 例与固定一步对照 91 例。主方案覆盖 103 个种子场景，[训练回执](closed_loop/natural_repair/training/minimal_k_star_natural/receipt.json)记录 400 次更新。保持对照的权重来源和开发检查范围见[跨域说明](../../dataset_comparison/README.md#等预算发现与策略参数微调)。
+
+## 早期搜索与独立评价
+
 官方 Flow-Planner 在相同世界中接受实测自由流速度、短时物理支持和接触方位核查。构造反事实安全示范时，用当前在场邻车的位姿和静态 Lanelet2 推断邻车路线，以同一物理前缀和原生 LQR 验证安全后缀。历史等费用搜索登记共享 80 个长尾种子场景，每个搜索方法每次登记 450,000 个 25 Hz 物理步，合并得到 868 个去重碰撞示范和 102 个独立种子场景。[物理审计](audit/audit_gate.json) · [反事实安全示范](witness_gate_observed_routes/witness_gate.json)
 
-历史搜索记录中的部分协议摘要不一致，缺少逐行账本，三轮共用同一初始种子池，结果只作描述。当前[发现、交还与微调](../../dataset_comparison/README.md#等预算发现与策略参数微调)使用独立的封存批次。按 `group=rounD` 查阅配对表。[选材名单](closed_loop/natural_repair/selection/roster.csv)包含主方案和固定一步对照，按[方案字段](../../README.md#从策略名定位实验)分别计数。
+历史搜索记录中的部分协议摘要不一致，缺少逐行账本，三轮共用同一初始种子池，结果只作描述。
 
 自然保持与长尾纠正使用相同可训练层、官方初始化和 1,000 次更新。纠正组用连续决策的执行指令与分支联合概率监督让行、保速响应。保持对照覆盖环岛常规安全驾驶和原生 nuPlan 录像。[保持对照协议](repair/observed_routes/conditional_repair/training_protocol.json) · [保持对照权重](repair/observed_routes/conditional_repair/weights.json) · [原生保持回归](repair/observed_routes/conditional_repair/native_Natural-Keep-Only.csv) · [联合序列训练与开发验收](repair/observed_routes/joint_sequence_refit/development_gate.json)
 

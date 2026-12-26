@@ -1,7 +1,6 @@
 """Last observed NPC positions and equal-draw coverage on matched factual windows."""
 
 import argparse
-from types import SimpleNamespace
 
 import numpy as np
 import pandas as pd
@@ -9,9 +8,9 @@ import torch
 
 from ads.comparison.intervals import Clusters, interval
 from ads.comparison.protocol import DOMAINS
-from diffusion.comparison import eight_curves as curves
-from diffusion.comparison import eight_highd as straight
+from diffusion.comparison import curved_draw_replay, highway_draw_replay
 from diffusion.comparison.multidraw import ROOT
+from diffusion.highD.evaluate import _errors
 
 
 def distances(positions, target, visible):
@@ -38,9 +37,9 @@ def scores(ade, fde):
 
 def highway(frame):
     offset = 0
-    for b, n, arrays, batch, tracks, active in straight.replay():
+    for b, n, arrays, batch, tracks, active in highway_draw_replay.replay():
         truth = batch["future_states"].numpy()[:, :, 1:, :2]
-        ade, fde = straight._errors(tracks, truth, active)
+        ade, fde = _errors(tracks, truth, active)
         for j in np.flatnonzero(active.any(1)):
             index = batch["row_index"][j].item()
             assert frame.row_index.iloc[offset] == index
@@ -54,21 +53,15 @@ def highway(frame):
 
 
 def curved(d, frame):
-    events = obs = None
-    if d == "rounD":
-        events = {
-            r["event_id"]: SimpleNamespace(**r)
-            for r in curves.ring.read_events().query("split=='test'").to_dict("records")
-        }
-        model = curves.ring.References("cuda")
-    else:
-        obs = curves.lane.Observations(d, curves.ce.evidence_world(d))
-        model = curves.lane.ReferenceSampler(obs, torch.device("cuda"))
+    events, obs = curved_draw_replay.replay_inputs(d)
+    model = curved_draw_replay.replay_model(d, obs)
     for offset in range(0, len(frame), 64):
         cases = list(frame.iloc[offset : offset + 64].itertuples())
-        draws, zero, settings = curves.draw_batch(d, cases, model, events, obs)
+        draws, zero, settings = curved_draw_replay.draw_batch(
+            d, cases, model, events, obs
+        )
         for j, case in enumerate(cases):
-            _, base, _, samples, truth, valid = curves.reconstruct(
+            _, base, _, samples, truth, valid = curved_draw_replay.reconstruct(
                 d, case, draws[:, j], zero[j], settings, events, obs
             )
             assert case.original_frame_weight == valid.sum()
@@ -106,7 +99,8 @@ def replay(d):
     values.to_csv(ROOT / d / "matched_reference.csv.gz", index=False)
 
 
-def report():
+def matched_tables():
+    """Aggregate the stored reference and response windows without replaying or writing."""
     summary = []
     recordings = []
     counts = []
@@ -175,13 +169,11 @@ def report():
         recordings.append(
             grouped[cols].mean().assign(windows=grouped.size(), domain=d).reset_index()
         )
-    dest = ROOT / "dataset_comparison"
-    pd.concat(recordings, ignore_index=True).to_csv(
-        dest / "matched_by_recording.csv", index=False
-    )
-    pd.DataFrame(summary).to_csv(dest / "matched_scores.csv", index=False)
-    pd.DataFrame(counts).to_csv(dest / "matched_counts.csv", index=False)
-    print(pd.DataFrame(counts).to_string(index=False))
+    return {
+        "matched_by_recording": pd.concat(recordings, ignore_index=True),
+        "matched_scores": pd.DataFrame(summary),
+        "matched_counts": pd.DataFrame(counts),
+    }
 
 
 if __name__ == "__main__":
@@ -190,6 +182,9 @@ if __name__ == "__main__":
     args = p.parse_args()
     torch.set_num_threads(1)
     if args.domain == "report":
-        report()
+        tables = matched_tables()
+        for name, table in tables.items():
+            table.to_csv(ROOT / "dataset_comparison" / f"{name}.csv", index=False)
+        print(tables["matched_counts"].to_string(index=False))
     else:
         replay(args.domain)
