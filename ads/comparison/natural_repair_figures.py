@@ -181,7 +181,7 @@ def strata():
         for ax, (key, title) in zip(axes, INTERACTIONS.items(), strict=True):
             values = grid["difference"][key].loc[list(GROUPS), list(BANDS)]
             pairs = grid["pairs"][key].loc[values.index, values.columns]
-            image = signed_heatmap(ax, values, LABELS, BANDS, limit)
+            image = signed_heatmap(ax, values, LABELS, ("B1", "B2", "B3+"), limit)
             # 缺测格沿用白底并改成交叉线，与有观测的稀疏格区分。
             for patch in ax.patches:
                 patch.set_hatch("xx")
