@@ -27,7 +27,7 @@
 
 - 分域结果使用 `results/<模块>/<数据集>/`。风险标定由 `process_dataset/` 生成，写入 `results/evt/`。`exid_ind/` 是匝道与交叉口共用的源码目录，产物分别归入 `exiD/` 和 `inD/`。
 - 同口径汇总在各模块的 `dataset_comparison/`。ADS 在数据集下再按策略分目录，例如 [highD CaRL 的选材名单](ads/highD/carl/closed_loop/natural_repair/selection/roster.csv)。[统计口径](ads/dataset_comparison/README.md)区分当前核心层、固定 32 例对照与早期独立评价。
-- 新路径按内容或用途命名，沿用数据集原始大小写。时间和修订写在说明内，保留种子、录像编号、实例身份及既有冻结键。路径解析见[共享工具](../tools/README.md)，命名规则见[清理规范](../doc/CLEAN.md)。
+- 新结果优先复用已有目录，用文件名区分指标或实例。数据隔离、程序分批读写或冻结校验需要独立路径时才增设子目录。沿用数据集原始大小写，保留种子、录像编号、实例身份及既有冻结键。时间和修订写在说明内。路径解析见[共享工具](../tools/README.md)，命名规则见[清理规范](../doc/CLEAN.md)。
 
 ## 复核范围
 

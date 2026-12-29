@@ -27,15 +27,16 @@ def test_final_figure_contract():
 
     tree = ast.parse(Path(figures.__file__).read_text())
     calls = {node.attr for node in ast.walk(tree) if isinstance(node, ast.Attribute)}
-    assert {'bar', 'bar_label', 'imshow'} <= calls
+    assert {'bar', 'barh', 'plot'} <= calls
     assert not calls.intersection({'scatter', 'errorbar', 'forest_panel', 'hlines', 'vlines'})
     figure, axis = figures.plt.subplots()
-    figures.bars(axis, pd.DataFrame({'controller': [1, 2]}), 'Test', 2)
-    assert axis.get_ylim()[0] == 0 and all(bar.get_y() == 0 for bar in axis.patches)
+    table = pd.DataFrame({'baseline': [1, 2], 'controller': [3, 4]})
+    figures.seam_bars(axis, table, 'Test')
+    assert axis.get_xlim()[0] == 0 and all(bar.get_x() == 0 for bar in axis.patches)
     for missing in (np.nan, np.inf, -1):
         with pytest.raises(ValueError, match="Incomplete table"):
-            figures.bars(axis, pd.DataFrame({"controller": [1, missing]}), "Incomplete table")
-    assert len(axis.patches) == 2
+            figures.seam_bars(axis, table.assign(controller=[1, missing]), "Incomplete table")
+    assert len(axis.patches) == 4
     figures.plt.close(figure)
 
 

@@ -7,16 +7,15 @@ from pathlib import Path
 from typing import Any
 
 import numpy as np
-from matplotlib.ticker import FuncFormatter
 from scipy.stats import genpareto
 
 from tools.evt import fit_gpd_excess
 from tools.figure_paths import save_research_figure
 from tools.figure_qa import audit_manuscript_render, require_panel_alignment
 from tools.plot_style import (
-    GENERATED_COLOR,
     IEEE_DOUBLE_WIDTH,
-    REAL_COLOR,
+    PAPER_BLUE_DARK,
+    PAPER_ORANGE_DARK,
     REFERENCE_COLOR,
     manuscript_pyplot,
     style_axes,
@@ -222,7 +221,7 @@ def write_gpd_diagnostic_panel(
     plt = manuscript_pyplot()
     risk_math = _math_name(risk_variable)
     with plt.rc_context():
-        fig, axes = plt.subplots(2, 3, figsize=(IEEE_DOUBLE_WIDTH, 4.55))
+        fig, axes = plt.subplots(2, 3, figsize=(IEEE_DOUBLE_WIDTH, 5.0))
         axes = axes.ravel()
 
         x_limit = max(
@@ -232,10 +231,14 @@ def write_gpd_diagnostic_panel(
         if np.isfinite(plot_max):
             x_limit = min(x_limit, plot_max)
         clipped = values[values <= x_limit]
-        _counts, bins, _patches = axes[0].hist(
-            clipped,
-            bins=64,
-            color=REAL_COLOR,
+        counts, bins = np.histogram(clipped, bins=64)
+        axes[0].bar(
+            bins[:-1],
+            np.maximum(counts - 0.5, 0),
+            width=np.diff(bins),
+            align="edge",
+            bottom=0.5,
+            color=PAPER_BLUE_DARK,
             alpha=0.76,
             label="Observed",
         )
@@ -251,7 +254,7 @@ def write_gpd_diagnostic_panel(
         axes[0].plot(
             xs,
             np.maximum(tail_count * bin_width * density, 1.0e-12),
-            color=GENERATED_COLOR,
+            color=PAPER_ORANGE_DARK,
             linewidth=1.8,
             label="GPD tail",
         )
@@ -265,12 +268,12 @@ def write_gpd_diagnostic_panel(
             label=r"$u_e$",
         )
         axes[0].set_yscale("log")
-        axes[0].yaxis.set_major_formatter(FuncFormatter(lambda y, _: f"{y:g}"))
+
         axes[0].set_xlabel(rf"Original risk ${risk_math}$")
         axes[0].set_ylabel("Count")
-        axes[0].set_title("Peak distribution", pad=4)
-        axes[0].set_ylim(top=8.0e5)
-        axes[0].legend(frameon=False, loc="upper right", fontsize=8.2, handlelength=1.1)
+        axes[0].set_title("Risk distribution", pad=4)
+        axes[0].set_ylim(bottom=0.5, top=8.0e5)
+        axes[0].legend(loc="upper right", handlelength=1.1, labelspacing=0.18)
 
         survival_x = np.sort(values[values >= u])
         if np.isfinite(plot_max):
@@ -297,7 +300,7 @@ def write_gpd_diagnostic_panel(
                 survival_grid,
                 np.maximum(survival_low, 1.0e-12),
                 np.maximum(survival_high, 1.0e-12),
-                color=GENERATED_COLOR,
+                color=PAPER_ORANGE_DARK,
                 alpha=0.20,
                 linewidth=0.0,
                 label="95% CI",
@@ -305,7 +308,7 @@ def write_gpd_diagnostic_panel(
         axes[1].scatter(
             survival_x,
             empirical,
-            color=REAL_COLOR,
+            color=PAPER_BLUE_DARK,
             s=6,
             alpha=0.48,
             label="Empirical",
@@ -313,7 +316,7 @@ def write_gpd_diagnostic_panel(
         axes[1].plot(
             survival_grid,
             fitted_survival,
-            color=GENERATED_COLOR,
+            color=PAPER_ORANGE_DARK,
             linewidth=1.8,
             label="GPD fit",
         )
@@ -325,7 +328,7 @@ def write_gpd_diagnostic_panel(
             label=r"$u_e$",
         )
         axes[1].set_yscale("log")
-        axes[1].yaxis.set_major_formatter(FuncFormatter(lambda y, _: f"{y:g}"))
+
         axes[1].set_xlabel(rf"Original risk ${risk_math}$")
         axes[1].set_ylabel(rf"$\Pr({risk_math}>y)$")
         axes[1].set_title("Tail survival", pad=4)
@@ -340,7 +343,7 @@ def write_gpd_diagnostic_panel(
             frameon=False,
             loc="lower left",
             bbox_to_anchor=(0.06, 0.02),
-            fontsize=8.2,
+            fontsize=9.5,
             handlelength=1.1,
         )
 
@@ -354,7 +357,7 @@ def write_gpd_diagnostic_panel(
         cand_mod_scale_plot = cand_mod_scale[cand_plot_mask]
         mean_excess_plot = mean_excess[cand_plot_mask]
 
-        axes[2].plot(cand_u_plot, mean_excess_plot, color=REAL_COLOR, linewidth=1.5)
+        axes[2].plot(cand_u_plot, mean_excess_plot, color=PAPER_BLUE_DARK, linewidth=1.5)
         axes[2].axvline(
             u,
             color=REFERENCE_COLOR,
@@ -363,12 +366,12 @@ def write_gpd_diagnostic_panel(
             label=r"$u_e$",
         )
         axes[2].axvspan(
-            u, float(np.max(cand_u_plot)), color=GENERATED_COLOR, alpha=0.08
+            u, float(np.max(cand_u_plot)), color=PAPER_ORANGE_DARK, alpha=0.08
         )
         axes[2].set_xlabel(r"Threshold $u$")
         axes[2].set_ylabel("Mean excess")
         axes[2].set_title("Mean residual life", pad=4)
-        axes[2].legend(frameon=False, loc="lower left", fontsize=8.2, handlelength=1.1)
+        axes[2].legend(frameon=False, loc="lower left", fontsize=9.5, handlelength=1.1)
 
         band_u, xi_low, xi_high, scale_low, scale_high = (
             _bootstrap_threshold_stability_band(values, cand_u_plot)
@@ -376,45 +379,47 @@ def write_gpd_diagnostic_panel(
         ax_scale = axes[3].twinx()
         if band_u.size:
             axes[3].fill_between(
-                band_u, xi_low, xi_high, color=REAL_COLOR, alpha=0.17, linewidth=0.0
+                band_u, xi_low, xi_high, color=PAPER_BLUE_DARK, alpha=0.17, linewidth=0.0
             )
             ax_scale.fill_between(
                 band_u,
                 scale_low,
                 scale_high,
-                color=GENERATED_COLOR,
+                color=PAPER_ORANGE_DARK,
                 alpha=0.17,
                 linewidth=0.0,
             )
         line_xi = axes[3].plot(
-            cand_u_plot, cand_xi_plot, color=REAL_COLOR, linewidth=1.45, label=r"$\xi$"
+            cand_u_plot, cand_xi_plot, color=PAPER_BLUE_DARK, linewidth=1.45, label=r"$\xi$"
         )
         line_scale = ax_scale.plot(
             cand_u_plot,
             cand_mod_scale_plot,
-            color=GENERATED_COLOR,
+            color=PAPER_ORANGE_DARK,
             linewidth=1.45,
+            linestyle="--",
             label=r"$\sigma_u$",
         )
+        line_top = float(np.clip(stability_threshold_ymax, 0.0, 1.0))
         threshold_line = axes[3].axvline(
             u,
-            ymin=0.0,
-            ymax=float(np.clip(stability_threshold_ymax, 0.0, 1.0)),
+            ymin=0.20 * line_top,
+            ymax=line_top,
             color=REFERENCE_COLOR,
             linestyle="--",
             linewidth=1.2,
             label=r"$u_e$",
         )
-        axes[3].axhline(xi, color=REAL_COLOR, linestyle=":", linewidth=0.9, alpha=0.55)
-        axes[3].set_ylim(-0.39, -0.13)
-        ax_scale.set_ylim(0.22, 0.47)
+        axes[3].axhline(xi, color=PAPER_BLUE_DARK, linestyle=":", linewidth=0.9, alpha=0.55)
+        axes[3].set_ylim(-0.41, -0.13)
+        ax_scale.set_ylim(0.18, 0.47)
         axes[3].set_xlabel(r"Threshold $u$")
-        axes[3].set_ylabel(r"Shape $\xi$", color=REAL_COLOR)
-        ax_scale.set_ylabel(r"Modified scale $\sigma_u$", color=GENERATED_COLOR)
-        axes[3].tick_params(axis="y", colors=REAL_COLOR)
-        ax_scale.tick_params(axis="y", colors=GENERATED_COLOR)
-        axes[3].spines["left"].set_color(REAL_COLOR)
-        ax_scale.spines["right"].set_color(GENERATED_COLOR)
+        axes[3].set_ylabel(r"Shape $\xi$", color=PAPER_BLUE_DARK)
+        ax_scale.set_ylabel(r"Modified scale $\sigma_u$", color=PAPER_ORANGE_DARK)
+        axes[3].tick_params(axis="y", colors=PAPER_BLUE_DARK)
+        ax_scale.tick_params(axis="y", colors=PAPER_ORANGE_DARK)
+        axes[3].spines["left"].set_color(PAPER_BLUE_DARK)
+        ax_scale.spines["right"].set_color(PAPER_ORANGE_DARK)
         axes[3].set_title("Threshold stability", pad=4)
         legend_handles = [line_xi[0], line_scale[0], threshold_line]
         axes[3].legend(
@@ -424,14 +429,14 @@ def write_gpd_diagnostic_panel(
             loc="lower left",
             ncols=3,
             columnspacing=0.7,
-            fontsize=8.2,
+            fontsize=9.5,
             handlelength=1.0,
         )
 
         max_q = float(max(np.max(plot_excess), np.max(gpd_quantiles)))
         if np.isfinite(plot_max):
             max_q = min(max_q, max(float(plot_max - u), 1.0e-9))
-        axes[4].scatter(gpd_quantiles, plot_excess, color=REAL_COLOR, s=6, alpha=0.45)
+        axes[4].scatter(gpd_quantiles, plot_excess, color=PAPER_BLUE_DARK, s=6, alpha=0.45)
         axes[4].plot(
             [0.0, max_q],
             [0.0, max_q],
@@ -445,7 +450,7 @@ def write_gpd_diagnostic_panel(
         axes[4].set_ylabel("Empirical quantile")
         axes[4].set_title("QQ plot", pad=4)
 
-        axes[5].scatter(empirical_cdf, gpd_cdf, color=GENERATED_COLOR, s=6, alpha=0.45)
+        axes[5].scatter(empirical_cdf, gpd_cdf, color=PAPER_ORANGE_DARK, s=6, alpha=0.45)
         axes[5].plot(
             [0.0, 1.0], [0.0, 1.0], color=REFERENCE_COLOR, linestyle="--", linewidth=1.2
         )
@@ -460,7 +465,7 @@ def write_gpd_diagnostic_panel(
             ax.text(
                 -0.16,
                 1.04,
-                label,
+                f"({label})",
                 transform=ax.transAxes,
                 ha="left",
                 va="bottom",
@@ -471,8 +476,8 @@ def write_gpd_diagnostic_panel(
             )
         style_axes(ax_scale, grid=False)
         ax_scale.spines["right"].set_visible(True)
-        ax_scale.spines["right"].set_color(GENERATED_COLOR)
-        fig.subplots_adjust(left=0.105, right=0.985, bottom=0.10, top=0.93, wspace=0.78, hspace=0.52)
+        ax_scale.spines["right"].set_color(PAPER_ORANGE_DARK)
+        fig.subplots_adjust(left=0.098, right=0.98, bottom=0.11, top=0.92, wspace=0.80, hspace=0.55)
         fig.canvas.draw()
         require_panel_alignment(fig, axes=list(axes), panel_ids=list("abcdef"), strict=True)
         audit_manuscript_render(fig, path.stem)

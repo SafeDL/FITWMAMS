@@ -22,17 +22,36 @@ def test_no_forbidden_terms_or_prohibited_plots_in_renderer():
     bad = [
         q
         for q in quoted
-        if re.search(r"(?<![A-Za-z])(Emp|Det|Nom)(?![A-Za-z])", q)
-        and "no Emp" not in q
+        if re.search(r"(?<![A-Za-z])(Emp|Det|Nom)(?![A-Za-z])", q) and "no Emp" not in q
     ]
     assert not bad, f"Forbidden terms in figure labels: {bad}"
 
 
-def test_render_all_creates_six_300dpi_pngs():
-    outputs = [figs.FIG_DIR / name for name in figs.EXPECTED_FIGURES]
-    assert not list(figs.FIG_DIR.glob("*.pdf"))
-    for path in outputs:
-        assert path.exists() and path.stat().st_size > 10_000
-        with Image.open(path) as img:
-            dpi = img.info.get("dpi", (0, 0))
-            assert dpi[0] >= 299 and dpi[1] >= 299, f"Unexpected DPI for {path.name}: {dpi}"
+def test_supplement_renderers_only_write_retained_figures(tmp_path, monkeypatch):
+    from hierarchical_world_model.comparison import conformal_style_figures
+    from tools import figure_paths
+
+    root = figure_paths.FIGURES / "hierarchical_world_model"
+    expected = {
+        "conformal_handover/horizon_sensitivity_4domain.png",
+        "style_takeover/observability_contraction_4domain.png",
+        "style_takeover/benchmark_b_seams_4domain.png",
+        "handover_deepening/coverage_and_cascade.png",
+        "handover_deepening/external_npc_comparison.png",
+        "handover_deepening/pillar1_realism_matrix.png",
+        "handover_deepening/pillar3_stimulus_monotonicity.png",
+    }
+    monkeypatch.setattr(figure_paths, "FIGURES", tmp_path)
+    staged = tmp_path / "hierarchical_world_model"
+    conformal_style_figures.render_all()
+    figs.render_all(staged / "handover_deepening")
+    assert {
+        p.relative_to(staged).as_posix() for p in staged.rglob("*") if p.is_file()
+    } == expected
+    assert not list(root.rglob("*.pdf"))
+    for relative in expected:
+        for path in (staged / relative, root / relative):
+            assert path.stat().st_size > 10_000
+            with Image.open(path) as img:
+                assert img.width == 2148
+                assert min(img.info["dpi"]) >= 299

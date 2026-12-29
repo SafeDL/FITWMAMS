@@ -20,6 +20,8 @@
 
 各策略的 `closed_loop/` 下，`discovery/` 记录发现对照，`supply/` 保存供材搜索、交还复验和逐例选材依据。按覆盖增益选材的实验在 `natural_repair/` 下依次保存选材、训练、开发检查、核心层验收和跨世界回测。逐批执行文件和权重需要本地资产。
 
+早期 exiD [交还试验](exiD/carl/closed_loop/handback/)的逐例记录按 `cases/anchored/` 和 `cases/unanchored/` 分组，同一实例的文件共用 `<instance_id>.` 前缀。选择结果、尝试记录和轨迹分别以 `choices.csv`、`attempts.csv.gz` 和 `<监督方案>.npz` 结尾。复核汇总时直接读取试验目录的 `choices.csv.gz`。
+
 | 评价 | 每套策略的计划规模 | 结果 |
 | --- | --- | --- |
 | 覆盖增益归零选材 | 长尾条件与自然先验各 5,000 个场景 | [核心层](dataset_comparison/closed_loop/paired_score_statistics.csv) · [长尾联合分层](dataset_comparison/closed_loop/strata_12cell_table.csv) · [完整分层](dataset_comparison/closed_loop/natural_repair_acceptance_risk_causal_strata.csv) |
@@ -52,6 +54,8 @@
 
 highD 原三子集的[联合部署配对统计](highD/evaluation/paired_effects.csv)、[跨子集共同消除和新增](highD/evaluation/across_subsets.csv)及[护盾消融](highD/evaluation/shield_attribution.csv)用于归因。该批原版 Diffusion Planner 每层 5,000 例，不能作为续训 B 的分母或对照。[同源已知危险留出](highD/diffusion_planner/repair/independent/report.json)与独立先验采样分开报告。
 
-[历史搜索与多尺度覆盖](highD/failure_search/README.md) · [训练与开发输入](highD/training_inputs/README.md) · [整车交通审计](highD/validation/whole_traffic.json) · [道路投影复测](highD/validation/road_geometry/README.md) · [原图源表](highD/evaluation/figure_evidence/source_data/) · [分域复核说明](dataset_comparison/README.md)
+highD 原图源表包括 [CaRL 种子多样性](highD/evaluation/carl_root_diversity_mechanism.csv)、[等费用搜索产量](highD/evaluation/equal_cost_search_yield.csv)、[等费用轨迹覆盖](highD/evaluation/equal_cost_trajectory_coverage.csv)和[独立修复事件数](highD/evaluation/independent_repair_event_counts.csv)。
+
+[历史搜索与多尺度覆盖](highD/failure_search/README.md) · [训练与开发输入](highD/training_inputs/README.md) · [整车交通审计](highD/validation/whole_traffic.json) · [道路投影复测](highD/validation/road_geometry/README.md) · [分域复核说明](dataset_comparison/README.md)
 
 原 Diffusion Planner 三子集仍有权重和清单，缺少原 1,024 例开发实例、3,698 条已验证训练张量及原保持池实体。可以核对封存输出，无法从头复现原训练。原生 nuPlan 闭环评测已退出，保留的接口见 [ADS 代码入口](../../ads/README.md)。

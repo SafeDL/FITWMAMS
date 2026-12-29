@@ -1,23 +1,30 @@
-"""从等预算发现与冻结配对结果绘制策略修复图，精确计数和区间保留在源表中。"""
+"""从冻结配对结果绘制策略修复图，精确计数和区间保留在源表中。"""
 
 from contextlib import contextmanager
 
 import numpy as np
 import pandas as pd
-from matplotlib.patches import Rectangle
 from matplotlib.ticker import FuncFormatter
+from matplotlib.transforms import blended_transform_factory
 
-from ads.comparison.closed_loop_figures import BANDS, GROUPS, INTERACTIONS
+from ads.comparison.closed_loop_figures import (
+    BANDS,
+    GROUPS,
+    INTERACTIONS,
+    LABELS,
+)
 from ads.comparison.natural_repair_selection import MAIN_CANDIDATE
 from tools.figure_paths import FIGURES, ROOT, save_research_figure
+from tools.figure_qa import audit_manuscript_render, require_panel_alignment
 from tools.plot_style import (
     IEEE_DOUBLE_WIDTH,
-    PAPER_BG_NEUTRAL,
     PAPER_BLUE_LIGHT,
+    PAPER_GRID,
     PAPER_INK,
     PAPER_MUTED,
+    PAPER_ORANGE_MID,
+    freeze_layout,
     manuscript_pyplot,
-    signed_heatmap,
     style_axes,
 )
 from tools.plot_style import (
@@ -29,18 +36,11 @@ from tools.plot_style import (
 
 DATA = ROOT / "results/ads/dataset_comparison/closed_loop"
 OUTPUT = FIGURES / "ads/dataset_comparison/closed_loop"
-METHODS = {
-    "natural_clearance": ("Natural clearance", PAPER_BLUE_LIGHT),
-    "tail_prior": ("Tail sampling", PAPER_MUTED),
-    "cem": ("Cross-entropy search", ORANGE),
-    "adaptive_default": ("Ours", BLUE),
-}
 WORLDS = {
     "integrated_m2_final": "Ours",
     "litsim_deterministic": "LitSim-style handover",
     "full_autonomous": "Autonomous traffic",
 }
-LABELS = [name.replace(" ", "\n", 1) for name in GROUPS.values()]
 
 
 @contextmanager
@@ -51,60 +51,10 @@ def _figure(name, rows, cols, height, **options):
     )
     try:
         yield fig, axes
+        freeze_layout(fig)
         save_research_figure(fig, OUTPUT / f"natural_repair_{name}.png")
     finally:
         plt.close(fig)
-
-
-def discovery():
-    data = pd.read_csv(DATA / "discovery_alignment_run0_summary.csv")
-    if (
-        len(data) != len(GROUPS) * len(METHODS)
-        or not data.run.eq(0).all()
-        or not data.physical_steps.eq(450000).all()
-        or data.overlap.any()
-    ):
-        raise ValueError("首轮发现方法、物理步数或隔离条件不符")
-    panels = (
-        ("F", "(a) Behaviorally distinct failures"),
-        ("Q", "(b) Verified avoidable failures"),
-        ("max_single_root_share", "(c) Largest share from one seed"),
-    )
-    with _figure("discovery_run0", 3, 1, 6.05, sharex=True) as (fig, axes):
-        x = np.arange(len(GROUPS))
-        for ax, (key, title) in zip(axes, panels, strict=True):
-            table = data.pivot(index="group", columns="method", values=key)
-            values = table.loc[list(GROUPS), list(METHODS)].to_numpy()
-            percent = key == "max_single_root_share"
-            if not np.isfinite(values).all():
-                raise ValueError("首轮发现数据不完整")
-            for j, (label, color) in enumerate(METHODS.values()):
-                bars = ax.bar(
-                    x + (j - 1.5) * 0.207,
-                    values[:, j] * (100 if percent else 1),
-                    width=0.187,
-                    color=color,
-                    label=label,
-                )
-                if j >= 2:
-                    ax.bar_label(
-                        bars,
-                        fmt="%.1f" if percent else "%.0f",
-                        fontsize=8.4,
-                        padding=2,
-                        color=PAPER_INK,
-                    )
-            style_axes(ax, grid=False)
-            ax.set(
-                xlim=(-0.5, len(x) - 0.5),
-                ylim=(0, 80 if percent else 900),
-                ylabel="Share (%)" if percent else "Count",
-            )
-            ax.set_title(title, loc="left", weight="bold")
-        axes[-1].set_xticks(x, LABELS)
-        fig.legend(
-            *axes[0].get_legend_handles_labels(), loc="outside upper center", ncols=4
-        )
 
 
 def _effects(name, n):
@@ -123,7 +73,7 @@ def _effects(name, n):
 def acceptance():
     data = _effects("acceptance_paired_effects", 5000)
     endpoints = ("violation", "collision", "offroad")
-    colors = (BLUE, PAPER_BLUE_LIGHT, ORANGE)
+    colors = (BLUE, PAPER_BLUE_LIGHT, PAPER_ORANGE_MID)
     labels = ("Violation", "Collision", "Off-road")
     priors = {"tail": "Long tail", "natural": "Natural prior"}
     controls = {"Base": "Base", "Natural-Keep-Only": "retention only"}
@@ -150,69 +100,195 @@ def acceptance():
                     )
                 style_axes(ax, axis="x")
                 ax.axvline(0, color=PAPER_INK, lw=0.8)
-                ax.set_yticks(y, list(GROUPS.values()))
+                ax.axhline(1.5, color=PAPER_GRID, lw=0.8, ls="--")
+                ax.set_yticks(y, LABELS)
                 ax.set_ylim(len(y) - 0.5, -0.5)
-                ax.set_title(f"{name} vs. {title}", loc="left", weight="bold")
-                if i:
-                    ax.set_xlabel("Rate change (pp)")
+                letter = "abcd"[2 * i + j]
+                ax.set_title(
+                    f"({letter}) {name} vs. {title}", loc="left", weight="bold"
+                )
+        fig.supxlabel("Paired rate change (pp)", fontsize=10.5)
         fig.legend(
             *axes[0, 0].get_legend_handles_labels(), loc="outside upper center", ncols=3
         )
 
 
-def strata():
-    data = _effects("acceptance_risk_causal_strata", None)
-    joint = data.loc[
+def risk_breakdown(data):
+    """逐档核对三个结局以及按 Base 移交类型分解的综合违规净变化。"""
+    selected = data.loc[
         data.prior.eq("tail")
         & data.control.eq("Base")
         & data.anchor_policy.eq("Base")
-        & data.endpoint.eq("violation")
-        & data.stratum_type.eq("joint_12")
+        & data.policy.eq(MAIN_CANDIDATE)
     ]
-    if len(joint) != 60 or not joint.groupby("group").roots.sum().eq(5000).all():
-        raise ValueError("长尾联合分层场景数不符")
-    grid = joint.pivot(
-        index="group",
-        columns=["causal_class", "risk_band"],
-        values=["difference", "pairs"],
+    endpoints = ["violation", "collision", "offroad"]
+    index = pd.MultiIndex.from_product(
+        [GROUPS, BANDS, endpoints], names=["group", "risk_band", "endpoint"]
     )
-    limit = max(0.01, joint.loc[joint.pairs.ge(20), "difference"].abs().max())
-    with _figure("strata_12cell", 1, 4, 3.65, sharey=True) as (fig, axes):
-        for ax, (key, title) in zip(axes, INTERACTIONS.items(), strict=True):
-            values = grid["difference"][key].loc[list(GROUPS), list(BANDS)]
-            pairs = grid["pairs"][key].loc[values.index, values.columns]
-            image = signed_heatmap(ax, values, LABELS, ("B1", "B2", "B3+"), limit)
-            # 缺测格沿用白底并改成交叉线，与有观测的稀疏格区分。
-            for patch in ax.patches:
-                patch.set_hatch("xx")
-            for y, x in np.argwhere((pairs.lt(20) & values.notna()).to_numpy()):
-                ax.add_patch(
-                    Rectangle(
-                        (x - 0.5, y - 0.5),
-                        1,
-                        1,
-                        facecolor=PAPER_BG_NEUTRAL,
-                        edgecolor=PAPER_MUTED,
-                        linewidth=0.45,
-                        hatch="///",
-                        hatch_linewidth=0.5,
-                        rasterized=True,
-                    )
-                )
-            ax.set_title(title.replace(" ", "\n", 1), weight="bold", fontsize=9.3)
-        fig.colorbar(
-            image,
-            ax=axes,
-            location="bottom",
-            aspect=38,
-            pad=0.08,
-            label="Long-tail violation change vs. Base (pp)",
+    marginal = (
+        selected[selected.stratum_type.eq("m1_marginal")]
+        .set_index(index.names, verify_integrity=True)
+        .loc[index]
+    )
+    joint = selected[selected.stratum_type.eq("joint_12")]
+    counts = ["roots", "pairs", "before", "after", "eliminated", "added", "net"]
+    totals = joint.groupby(index.names)[counts].sum().loc[index]
+    if (
+        len(joint) != len(index) * len(INTERACTIONS)
+        or not marginal.groupby(level=["group", "endpoint"]).roots.sum().eq(5000).all()
+        or not totals.equals(marginal[counts])
+        or not marginal.pairs.gt(0).all()
+        or not marginal.pairs.unstack().nunique(axis=1).eq(1).all()
+    ):
+        raise ValueError("长尾联合分层与执行前风险分层的配对计数不符")
+    net = marginal.net.unstack().loc[:, endpoints]
+    pairs = marginal.xs("violation", level="endpoint").pairs
+    changes = net.div(pairs, axis=0) * 100
+    # 按全档有效对数归一化。保留稀疏格的计数，不单独估计格内违规率。
+    raw = joint.pivot(index=index.names, columns="causal_class", values="net").loc[
+        index, list(INTERACTIONS)
+    ]
+    if raw.isna().any().any():
+        raise ValueError("交互类型不全")
+    parts = raw.xs("violation", level="endpoint").div(pairs, axis=0) * 100
+    if not np.allclose(parts.sum(axis=1), changes.violation.loc[parts.index]):
+        raise ValueError("交互分量之和与风险档净差不符")
+    order = pd.MultiIndex.from_product([GROUPS, BANDS], names=pairs.index.names)
+    return changes.loc[order], net.loc[order], parts.loc[order]
+
+
+def _components(ax, y, parts):
+    """Show signed contributions without reusing the direction colors as categories."""
+    positive = np.zeros(len(y))
+    negative = np.zeros(len(y))
+    for key, color in [
+        ("uninteractive_offroad", PAPER_BLUE_LIGHT),
+        ("social_game", PAPER_INK),
+        ("single_hop_counterfactual", PAPER_GRID),
+        ("cascade_two_hop", PAPER_MUTED),
+    ]:
+        width = parts[key].to_numpy()
+        ax.barh(
+            y,
+            width,
+            left=np.where(width < 0, negative, positive),
+            height=0.69,
+            facecolor=color,
+            edgecolor="white",
+            linewidth=0.14,
+            label=INTERACTIONS[key][0],
         )
-        fig.supxlabel(
-            "Hatched: sparse (n < 20); see accompanying table",
-            fontsize=9,
-            color=PAPER_MUTED,
+        positive += np.maximum(width, 0)
+        negative += np.minimum(width, 0)
+
+
+def strata():
+    """D4. All four panels share a physical scale per percentage point."""
+    changes, net, parts = risk_breakdown(
+        _effects("acceptance_risk_causal_strata", None)
+    )
+    plt = manuscript_pyplot()
+    fig = plt.figure(figsize=(IEEE_DOUBLE_WIDTH, 5.34), dpi=300)
+    limits = [(-6.25, 0.75), (-5.6, 1.4), (-2.22, 2.78), (-6.4, 2.6)]
+    titles = ["(a) Violation", "(b) Collision", "(c) Off-road", "(d) By handover type"]
+    grid = fig.add_gridspec(
+        1,
+        31,
+        left=0.254,
+        right=0.983,
+        bottom=0.146,
+        top=0.834,
+        wspace=0,
+    )
+    axes = [
+        fig.add_subplot(grid[0, start:end])
+        for start, end in [(0, 7), (8, 15), (16, 21), (22, 31)]
+    ]
+    y = np.arange(len(changes)) + 0.60 * np.repeat(np.arange(len(GROUPS)), len(BANDS))
+    for ax, title, lim, ticks in zip(
+        axes,
+        titles,
+        limits,
+        [[-6, -4, -2, 0], [-4, -2, 0], [-2, 0, 2], [-6, -4, -2, 0, 2]],
+        strict=True,
+    ):
+        ax.set(xlim=lim, xticks=ticks, ylim=(y[-1] + 0.63, -0.63), yticks=[])
+        style_axes(ax, grid=False)
+        ax.set_title(title, weight="bold", fontsize=10.9, pad=8)
+        ax.spines["left"].set_visible(False)
+        ax.axvline(0, color=PAPER_MUTED, lw=0.73, zorder=0)
+        for pos in y[3::3]:
+            ax.axhline(pos - 0.8, color=PAPER_GRID, lw=0.75)
+    for ax, key in zip(axes[:3], changes, strict=True):
+        values = changes[key]
+        ax.barh(y, values, height=0.69, color=np.where(values > 0, ORANGE, BLUE))
+        for pos, value, count, overall in zip(
+            y, values, net[key], net.violation, strict=True
+        ):
+            if key != "violation" and overall != 0:
+                continue
+            side = 1 if value > 0 else -1
+            ax.text(
+                value + side * 0.22,
+                pos,
+                f"{count:+d}".replace("-", "−") if count else "0",
+                va="center",
+                ha="right" if side < 0 else "left",
+                color=ORANGE if value > 0 else PAPER_INK,
+                weight="bold",
+                fontsize=9.7,
+            )
+    _components(axes[-1], y, parts)
+    axes[0].set_yticks(y, ["Lower", "Elevated", "Extreme+"] * len(GROUPS))
+    axes[0].tick_params(axis="y", length=0, pad=4, labelsize=10)
+    for pos, label in zip(
+        y[1::3],
+        [
+            "highD\nCaRL",
+            "highD\nDP",
+            "exiD\nCaRL",
+            "rounD\nFlow-Planner",
+            "inD\nVectorPlanner",
+        ],
+        strict=True,
+    ):
+        axes[0].text(
+            0.071,
+            pos,
+            label,
+            ha="center",
+            va="center",
+            weight="bold",
+            fontsize=10,
+            transform=blended_transform_factory(fig.transFigure, axes[0].transData),
         )
+    fig.text(0.07, 0.861, "ADS", va="center", ha="center", weight="bold", fontsize=10.9)
+    fig.text(
+        0.202, 0.861, "Risk", va="center", ha="center", weight="bold", fontsize=10.9
+    )
+    fig.legend(
+        *axes[-1].get_legend_handles_labels(),
+        loc="center",
+        bbox_to_anchor=(0.50, 0.945),
+        ncol=4,
+        fontsize=10.2,
+        columnspacing=1.60,
+    )
+    fig.text(
+        0.5,
+        0.047,
+        "Rate change in long-tail scenes (Ours − Base, pp)      ·      Labels show net changes in scene counts",
+        ha="center",
+        va="center",
+        fontsize=10.4,
+    )
+    fig.canvas.draw()
+    require_panel_alignment(fig, strict=True)
+    output = OUTPUT / "natural_repair_strata_12cell.png"
+    audit_manuscript_render(fig, output.stem)
+    path = save_research_figure(fig, output)
+    plt.close(fig)
+    return path
 
 
 def cross_world():
@@ -237,21 +313,22 @@ def cross_world():
                 y, 100 * rows.added / rows.pairs, height=0.54, color=ORANGE, label="New"
             )
             ax.axvline(0, color=PAPER_INK, lw=0.8)
-            ax.set_title(title, weight="bold", fontsize=9.3)
+            ax.axhline(1.5, color=PAPER_GRID, lw=0.8, ls="--")
+            ax.set_title(title, weight="bold")
             ax.set_yticks(y, LABELS)
             ax.set_ylim(len(y) - 0.5, -0.5)
+            ax.set_xticks([-8, -6, -4, -2, 0, 2, 4])
             ax.xaxis.set_major_formatter(FuncFormatter(lambda x, _: f"{abs(x):g}"))
             style_axes(ax, axis="x")
         fig.legend(
             *axes[0].get_legend_handles_labels(), loc="outside upper center", ncols=2
         )
         fig.supxlabel(
-            "Changed violation outcomes vs. Base (% of valid pairs)", fontsize=9.5
+            "Changed violation outcomes vs. Base (% of valid pairs)", fontsize=10.5
         )
 
 
 def main():
-    discovery()
     acceptance()
     strata()
     cross_world()

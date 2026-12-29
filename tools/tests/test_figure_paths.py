@@ -19,6 +19,20 @@ def test_project_figure_paths_share_one_output_directory():
     assert figure_paths.research_figure_path(expected) == expected
 
 
+@pytest.mark.parametrize("topic", ["conformal_handover", "style_takeover", "handover_deepening"])
+def test_world_comparison_figures_are_grouped_directly_by_topic(topic):
+    source = figure_paths.ROOT / "results/hierarchical_world_model/dataset_comparison" / topic
+    expected = figure_paths.FIGURES / "hierarchical_world_model" / topic / "comparison.png"
+    assert figure_paths.research_figure_path(source / expected.name) == expected
+    assert figure_paths.research_figure_path(expected) == expected
+
+
+def test_other_modules_keep_their_dataset_comparison_directory():
+    relative = "ads/dataset_comparison/risk_quota/risk_exposure.png"
+    source = figure_paths.ROOT / "results" / relative
+    assert figure_paths.research_figure_path(source) == figure_paths.FIGURES / relative
+
+
 def test_frozen_highd_plot_writes_to_its_diagnostic_directory():
     root = figure_paths.FIGURES / "hierarchical_world_model/highD"
     for stem in ("long_horizon_natural_traffic", "long_horizon_traffic_distributions",
@@ -118,3 +132,27 @@ def test_missing_pairs_are_distinct_from_zero_changes():
     assert image.get_array().mask.tolist() == [[False, True]]
     assert len(ax.patches) == 1 and ax.patches[0].get_hatch()
     assert not ax.texts and not ax.tables
+
+
+def test_print_layout_does_not_move_between_audit_and_export(tmp_path, monkeypatch):
+    """The PNG must retain the axes measured in the temporary print proof."""
+    from matplotlib.backends.backend_agg import FigureCanvasAgg
+    from matplotlib.figure import Figure
+    from PIL import Image
+
+    from tools.plot_style import IEEE_SINGLE_WIDTH, PAPER_FIGURE_DPI, freeze_layout
+
+    monkeypatch.setattr(figure_paths, "FIGURES", tmp_path)
+    fig = Figure(figsize=(IEEE_SINGLE_WIDTH, 2.4), layout="constrained")
+    FigureCanvasAgg(fig)
+    axes = fig.subplots(1, 2)
+    axes[0].set_ylabel("Count")
+    axes[1].set_xlabel("Time (s)")
+    freeze_layout(fig)
+    bounds = [ax.get_position().bounds for ax in axes]
+    with figure_paths.temporary_geometry_pdf(fig):
+        pass
+    path = figure_paths.save_research_figure(fig, tmp_path / "output.png")
+    assert [ax.get_position().bounds for ax in axes] == bounds
+    with Image.open(path) as image:
+        assert image.width == round(IEEE_SINGLE_WIDTH * PAPER_FIGURE_DPI)

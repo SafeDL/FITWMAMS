@@ -108,8 +108,11 @@ def save_audited_panels(figure, axes, destination):
     labels = string.ascii_lowercase[:len(axes)]
     if len(axes) > 1:
         for label, axis in zip(labels, axes, strict=True):
-            axis.text(-.05, 1.04, label, transform=axis.transAxes, va="bottom", weight="bold",
-                      fontsize=10, gid=f"panel-label-{label}")
+            axis.annotate(
+                f"({label})", (0, 1), xycoords="axes fraction", xytext=(-8, 6),
+                textcoords="offset points", va="bottom", weight="bold",
+                fontsize=10.5, gid=f"panel-label-{label}",
+            )
     figure.canvas.draw()
     alignment = require_panel_alignment(figure, axes=axes, panel_ids=labels, strict=True)
     rendering = audit_manuscript_render(figure, destination.stem)

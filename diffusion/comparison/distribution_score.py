@@ -18,9 +18,11 @@ from normalizing_flow.shared.utils import select_device
 from process_dataset.shared.risk_construction import INTERVAL_REPLICATES
 from tools.figure_qa import save_audited_panels
 from tools.plot_style import (
-    GENERATED_COLOR,
     IEEE_DOUBLE_WIDTH,
-    REAL_COLOR,
+    PAPER_BLUE_DARK,
+    PAPER_BLUE_LIGHT,
+    PAPER_INK,
+    PAPER_ORANGE_DARK,
     manuscript_pyplot,
     style_axes,
 )
@@ -123,39 +125,39 @@ def summarize(dataset):
 def plot(result):
     plt = manuscript_pyplot()
     fig, axes = plt.subplots(1, 3, figsize=(IEEE_DOUBLE_WIDTH, 2.75))
-    fig.subplots_adjust(left=0.076, right=0.985, bottom=0.27, top=0.84, wspace=0.43)
+    fig.subplots_adjust(left=0.093, right=0.985, bottom=0.26, top=0.84, wspace=0.49)
     x = np.arange(len(result))
     actual, spread, energy = axes
     for j, (col, label, color) in enumerate(
         [
-            ("residual_zero_latent", "Zero latent", REAL_COLOR),
-            ("residual_single_draw", "One draw", GENERATED_COLOR),
+            ("residual_zero_latent", "Zero latent", PAPER_ORANGE_DARK),
+            ("residual_single_draw", "One draw", PAPER_BLUE_DARK),
         ]
     ):
         actual.bar(x + (j - 0.5) * 0.36, result[col] / result.pchip, width=0.33, color=color, label=label)
-    bars = spread.bar(x, result.pairwise_distance_m * 100, color=GENERATED_COLOR, width=0.62)
-    spread.bar_label(bars, fmt="%.1f", padding=2, fontsize=8.2)
+    bars = spread.bar(x, result.pairwise_distance_m * 100, color=PAPER_BLUE_DARK, width=0.62)
+    spread.bar_label(bars, fmt="%.1f", padding=2, fontsize=9.5)
     spread.set(ylim=(0, 20), ylabel="Pairwise distance (cm)")
     for j, (col, label, color) in enumerate(
-        [("fair_score_m", "Fair", REAL_COLOR), ("empirical_score_m", "Finite set", "#AABAC6")]
+        [("fair_score_m", "Fair", PAPER_BLUE_DARK), ("empirical_score_m", "Finite set", PAPER_BLUE_LIGHT)]
     ):
         energy.bar(x + (j - 0.5) * 0.36, result[col] / result.pchip, width=0.33, color=color, label=label)
     for axis, label, ymax in [(actual, "ADE / PCHIP", 1.48), (energy, "Score / PCHIP", 1.16)]:
         axis.set(ylim=(0, ymax), ylabel=label)
-        axis.axhline(1, color="#333333", lw=0.9, ls="--")
+        axis.axhline(1, color=PAPER_INK, lw=0.9, ls="--")
         axis.legend(
             loc="upper center",
             bbox_to_anchor=(0.5, -0.2),
-            fontsize=8.2,
+            fontsize=9.5,
             ncols=2,
             columnspacing=1.0,
             handlelength=1.0,
         )
     for axis, title in zip(
-        axes, ["Factual accuracy", "Within-condition spread", "Position energy score"], strict=True
+        axes, ["Factual accuracy", "Sample spread", "Energy score"], strict=True
     ):
-        axis.set_xticks(x, result.dataset, fontsize=8.2)
-        axis.set_title(title, fontsize=8.5, pad=7)
+        axis.set_xticks(x, result.dataset, fontsize=9.5)
+        axis.set_title(title, fontsize=10.5, pad=7)
         style_axes(axis, grid=False)
     path, _ = save_audited_panels(fig, list(axes), COMPARISON / "position_scores.png")
     print(path)

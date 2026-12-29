@@ -9,15 +9,14 @@ import numpy as np
 from scipy.stats import ks_2samp, wasserstein_distance
 
 from tools.artifact_paths import PROJECT_ROOT, read_artifact_json
-from tools.figure_paths import research_figure_directory, save_research_figure
-from tools.figure_qa import audit_manuscript_render, save_audited_panels
+from tools.figure_paths import research_figure_directory
+from tools.figure_qa import save_audited_panels
 from tools.plot_style import (
-    GENERATED_COLOR,
     IEEE_DOUBLE_WIDTH,
-    IEEE_SINGLE_WIDTH,
-    REAL_COLOR,
-    REFERENCE_COLOR,
-    SAMPLED_COLOR,
+    PAPER_BLUE_DARK,
+    PAPER_BLUE_LIGHT,
+    PAPER_MUTED,
+    PAPER_ORANGE_DARK,
     manuscript_pyplot,
     style_axes,
 )
@@ -25,7 +24,7 @@ from tools.plot_style import (
 from ..shared.utils import ensure_dir, save_json, select_device
 from .constraints import KNOT_FEATURE_NAMES, KNOT_TIMES_S
 from .data import dataset_dir_from_config, evt_tail_indices, output_dir_from_config
-from .features import SLOT_NAMES, feature_index, feature_valid_from_slot_mask
+from .features import SLOT_NAMES, feature_valid_from_slot_mask
 from .metrics import physical_validity_flags
 from .sampling import inverse_normalize_features, load_checkpoint_and_dataset
 from .scenario import (
@@ -319,135 +318,37 @@ def _quality(arrays, rows, sample, schema, seed):
     )
 
 
-def _figures(output, arrays, rows, sample, report):
+def _plot_method_comparison(output, comparison):
     plt = manuscript_pyplot()
-    figures = ensure_dir(research_figure_directory(output / "figures"))
-    history = np.genfromtxt(
-        output / "reports/training_history.csv", delimiter=",", names=True
-    )
-
-    def save_single(figure, name):
-        figure.canvas.draw()
-        audit_manuscript_render(figure, name)
-        save_research_figure(figure, figures / f"{name}.png")
-        plt.close(figure)
-
-    figure, axis = plt.subplots(figsize=(IEEE_SINGLE_WIDTH, 2.55))
-    figure.subplots_adjust(left=0.17, right=0.97, bottom=0.18, top=0.95)
-    axis.plot(history["epoch"], history["joint_nll"], color=GENERATED_COLOR)
-    axis.set(xlabel="Epoch", ylabel="Training NLL")
-    style_axes(axis)
-    save_single(figure, "training_diagnostics")
-
-    cv = report["cross_validation"]
-    names = ["Ours", "Gaussian", "GMM-8"]
-    values = [
-        cv["mean"]["c0_nll"] + cv["mean"]["k_nll"],
-        cv["mean"]["diagonal_gaussian_continuous_nll"],
-        cv["mean"]["diagonal_gmm8_continuous_nll"],
-    ]
-    figure, axis = plt.subplots(figsize=(IEEE_SINGLE_WIDTH, 2.55))
-    figure.subplots_adjust(left=0.19, right=0.97, bottom=0.14, top=0.95)
-    axis.bar(names, values, color=[GENERATED_COLOR, REFERENCE_COLOR, SAMPLED_COLOR])
-    axis.set(ylabel="5-fold held-out continuous NLL")
-    style_axes(axis, grid=False)
-    save_single(figure, "cross_validation_nll")
-
-    comparison = report["method_comparison"]
-    methods = list(comparison)
-    display_names = {
-        "flow": "Ours",
-        "empirical_bootstrap": "Boot-\nstrap",
-        "gaussian": "Gauss.",
-        "gmm8": "GMM\n8",
+    figures = research_figure_directory(output / "figures")
+    methods = {
+        "flow": ("Ours", PAPER_BLUE_DARK),
+        "empirical_bootstrap": ("Bootstrap", PAPER_ORANGE_DARK),
+        "gaussian": ("Gaussian", PAPER_MUTED),
+        "gmm8": ("GMM-8", PAPER_BLUE_LIGHT),
     }
-    x = np.arange(len(methods))
-    figure, axes = plt.subplots(1, 3, figsize=(IEEE_DOUBLE_WIDTH, 2.65))
-    figure.subplots_adjust(left=0.085, right=0.99, bottom=0.28, top=0.90, wspace=0.45)
+    figure, axes = plt.subplots(1, 3, figsize=(IEEE_DOUBLE_WIDTH, 2.45))
+    figure.subplots_adjust(left=0.093, right=0.99, bottom=0.06, top=0.77, wspace=0.54)
     metrics = (
-        ("c0_mean_ks", "Mean C0 KS"),
-        ("k_mean_ks", "Mean K KS"),
+        ("c0_mean_ks", "Initial state mean KS"),
+        ("k_mean_ks", "Knot mean KS"),
         ("classifier_auc_distance_from_0p5", "|C2ST AUC − 0.5|"),
     )
-    colors = [GENERATED_COLOR, REAL_COLOR, REFERENCE_COLOR, SAMPLED_COLOR]
-    for axis, (metric, label) in zip(axes, metrics):
-        axis.bar(x, [comparison[name][metric] for name in methods], color=colors)
-        axis.set_xticks(x, [display_names[name] for name in methods], rotation=0, fontsize=8.4)
-        axis.set_ylabel(label)
-        style_axes(axis, grid=False)
+    for axis, (metric, label) in zip(axes, metrics, strict=True):
+        for j, (key, (name, color)) in enumerate(methods.items()):
+            axis.bar(j, comparison[key][metric], width=0.76, color=color, label=name)
+        axis.set(xticks=[], ylabel=label)
+        style_axes(axis, axis="y")
+    figure.legend(*axes[0].get_legend_handles_labels(), loc="upper center", ncols=4)
     save_audited_panels(figure, list(axes), figures / "method_comparison.png")
-    plt.close(figure)
-
-    real_mask = np.asarray(arrays["slot_mask"])[rows].mean(0)
-    generated_mask = sample.slot_mask.mean(0)
-    x = np.arange(6)
-    figure, axis = plt.subplots(figsize=(IEEE_DOUBLE_WIDTH, 2.55))
-    figure.subplots_adjust(left=0.08, right=0.99, bottom=0.25, top=0.95)
-    axis.bar(x - 0.18, real_mask, 0.36, color=REAL_COLOR, label="EVT tail")
-    axis.bar(x + 0.18, generated_mask, 0.36, color=GENERATED_COLOR, label="Ours")
-    axis.set_xticks(x, [name.replace("_", "\n") for name in SLOT_NAMES])
-    axis.set(ylabel="Occupancy probability")
-    axis.legend(frameon=False)
-    style_axes(axis, grid=False)
-    save_single(figure, "mask_occupancy")
-
-    same_front = SLOT_NAMES.index("same_front")
-    real_mask = np.asarray(arrays["slot_mask"])[rows]
-    features = np.asarray(arrays["features"])[rows]
-    constraint = np.asarray(arrays["trajectory_constraint"])[rows]
-    front = real_mask[:, same_front]
-    generated_front = sample.slot_mask[:, same_front]
-    diagnostics = (
-        (features[:, feature_index(None, "ego_vx_mps")],
-         sample.c0[:, feature_index(None, "ego_vx_mps")], "Ego $v_x$ (m/s)"),
-        (features[:, feature_index("same_front", "rel_x_m")][front],
-         sample.c0[:, feature_index("same_front", "rel_x_m")][generated_front],
-         r"Front gap $\Delta x$ (m)"),
-        (features[:, feature_index("same_front", "rel_vx_mps")][front],
-         sample.c0[:, feature_index("same_front", "rel_vx_mps")][generated_front],
-         r"Front $\Delta v_x$ (m/s)"),
-        (constraint[:, same_front, 0][front],
-         sample.trajectory_constraint[:, same_front, 0][generated_front], "$x$ at 2 s (m)"),
-        (constraint[:, same_front, 4][front],
-         sample.trajectory_constraint[:, same_front, 4][generated_front], "$x$ at 5.96 s (m)"),
-        (constraint[:, same_front, 5][front],
-         sample.trajectory_constraint[:, same_front, 5][generated_front], "$y$ at 5.96 s (m)"),
-    )
-    figure, axes = plt.subplots(2, 3, figsize=(IEEE_DOUBLE_WIDTH, 4.35))
-    figure.subplots_adjust(left=0.075, right=0.99, bottom=0.09, top=0.92, wspace=0.30, hspace=0.42)
-    for axis, (real, generated, label) in zip(axes.flat, diagnostics):
-        for values, color, name in (
-            (real, REAL_COLOR, "EVT tail"),
-            (generated, GENERATED_COLOR, "Flow"),
-        ):
-            ordered = np.sort(values)
-            axis.plot(
-                ordered,
-                np.arange(1, len(ordered) + 1) / len(ordered),
-                color=color,
-                linewidth=1.4,
-                label=name,
-            )
-        axis.set(xlabel=label, ylabel="Empirical CDF")
-        style_axes(axis)
-    figure.legend(*axes[0, 0].get_legend_handles_labels(), loc="upper center", ncols=2,
-                  frameon=False, bbox_to_anchor=(0.54, 1.0))
-    save_audited_panels(figure, list(axes.flat), figures / "marginal_diagnostics.png")
     plt.close(figure)
 
 
 def render_saved_figures():
-    """Redraw the figures from the frozen evaluation outputs without resampling."""
+    """Render the method comparison directly from the frozen evaluation report."""
     output = PROJECT_ROOT / "results/normalizing_flow/highD"
-    with np.load(PROJECT_ROOT / "natural_dataset/highD/prepared/scenario_conditions/dataset.npz") as stored:
-        arrays = {key: stored[key] for key in stored.files}
-    with np.load(output / "samples/generated_samples.npz") as stored:
-        sample = ScenarioBatch(
-            stored["c0"], stored["slot_mask"], stored["trajectory_constraint"],
-            stored["trajectory_constraint_valid"], stored["vehicle_dimensions"],
-            stored["c0_normalized_reference"], stored["constraint_normalized_reference"],
-        )
-    _figures(output, arrays, evt_tail_indices(arrays), sample, read_artifact_json(output / "reports/evaluation_summary.json"))
+    report = read_artifact_json(output / "reports/evaluation_summary.json")
+    _plot_method_comparison(output, report["method_comparison"])
 
 
 def evaluate_tail_flow(
@@ -519,7 +420,7 @@ def evaluate_tail_flow(
         "sampling_device": str(device),
     }
     save_json(report, output / "reports/evaluation_summary.json")
-    _figures(output, arrays, rows, sample, report)
+    _plot_method_comparison(output, comparisons)
     return report
 
 

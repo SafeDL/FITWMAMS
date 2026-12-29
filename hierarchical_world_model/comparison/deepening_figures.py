@@ -1,4 +1,4 @@
-"""从冻结的四域移交与接管汇总表绘制六张研究图。"""
+"""从冻结的四域移交与接管汇总表绘制四张补充图。"""
 
 from __future__ import annotations
 
@@ -7,8 +7,10 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from matplotlib.colors import LinearSegmentedColormap
+from matplotlib.patches import Rectangle
+from matplotlib.ticker import MaxNLocator
 
-from tools.figure_paths import save_research_figure
+from tools.figure_paths import ROOT, research_figure_directory, save_research_figure
 from tools.plot_style import (
     IEEE_DOUBLE_WIDTH,
     PAPER_BG_NEUTRAL,
@@ -20,6 +22,7 @@ from tools.plot_style import (
     PAPER_ORANGE_DARK,
     PAPER_ORANGE_LIGHT,
     PAPER_ORANGE_MID,
+    freeze_layout,
     manuscript_pyplot,
     style_axes,
 )
@@ -27,9 +30,9 @@ from tools.plot_style import (
 DOMAINS = ("highD", "exiD", "rounD", "inD")
 ALPHA_SEL = {"highD": 1, "exiD": 5, "rounD": 1, "inD": 1}
 
-RESULTS = Path("results/hierarchical_world_model")
+RESULTS = ROOT / "results/hierarchical_world_model"
 CMP = RESULTS / "dataset_comparison/handover_deepening"
-FIG_DIR = Path("figures/hierarchical_world_model/dataset_comparison/handover_deepening")
+FIG_DIR = research_figure_directory(CMP)
 
 # Shared low-saturation blue / orange academic palette
 BLUE_DARK = PAPER_BLUE_DARK
@@ -41,12 +44,10 @@ ORANGE_LIGHT = PAPER_ORANGE_LIGHT
 NEUTRAL_MID = PAPER_MUTED
 
 EXPECTED_FIGURES = (
-    "convergence_curves.png",
     "coverage_and_cascade.png",
     "external_npc_comparison.png",
     "pillar1_realism_matrix.png",
     "pillar3_stimulus_monotonicity.png",
-    "pillar4_ranking_consistency.png",
 )
 
 # Display-label mappings (exact Chinese CSV keys -> clean English full academic names)
@@ -57,7 +58,6 @@ M2A_STYLE_ZH = "M2-A（充分收敛变分因果风格编码器）"
 BC_ZH = "BC-NPC（抗漂移闭环行为克隆）"
 DIFF_ZH = "Diffusion-NPC（严格因果局部滚动扩散）"
 REPLAY_ZH = "全程参考轨迹跟踪"
-AUTO_ZH = "全程自主背景交通"
 LITSIM_ZH = "类 LitSim 确定性冲突触发移交"
 
 GROUPS = ("carl", "diffusion_planner", "exiD", "rounD", "inD")
@@ -74,6 +74,7 @@ def _save(fig, out_dir, index):
     from matplotlib import pyplot as plt
 
     try:
+        freeze_layout(fig)
         return save_research_figure(fig, out_dir / EXPECTED_FIGURES[index])
     finally:
         plt.close(fig)
@@ -94,6 +95,9 @@ def _bars(ax, rows, labels, names, colors, title, ylabel):
             values,
             width * 0.94,
             color=color,
+            edgecolor=BLUE_DARK if color == BLUE_LIGHT else "none",
+            linewidth=0.7 if color == BLUE_LIGHT else 0,
+            linestyle="--" if color == BLUE_LIGHT else "-",
             label=name,
         )
     ax.set_xticks(positions, labels)
@@ -102,40 +106,30 @@ def _bars(ax, rows, labels, names, colors, title, ylabel):
     style_axes(ax, axis="y")
 
 
-def fig_m2a_convergence(out_dir):
-    pl = manuscript_pyplot()
-    fig, axes = pl.subplots(
-        2, 4, figsize=(IEEE_DOUBLE_WIDTH, 4.2)
-    )
-    fig.subplots_adjust(left=.097, right=.985, top=.83, bottom=.136, wspace=.385, hspace=.29)
-    for col, domain in enumerate(DOMAINS):
-        for i, (kind, validation) in enumerate(
-            (("predictor", "es_crps"), ("style", "val_total"))
-        ):
-            data = pd.read_csv(
-                RESULTS / domain / f"handover_deepening/convergence/{kind}_curve.csv"
-            )
-            ax = axes[i, col]
-            ax.plot(data.epoch, data.train_loss, color=BLUE_DARK, label="Training loss")
-            ax.plot(
-                data.epoch, data[validation], color=ORANGE_DARK, label="Held-out score"
-            )
-            best = data.loc[data.is_best, "epoch"].iloc[-1]
-            ax.axvline(best, ls="--", color=NEUTRAL_MID, lw=1, label="Selected epoch")
-            ax.set_ylim(bottom=0)
-            if i == 0:
-                ax.set_title(domain, weight="bold")
-            if col == 0:
-                ax.set_ylabel(
-                    "Predictor loss / CRPS" if i == 0 else "Style encoder loss"
-                )
-            style_axes(ax, axis="y")
-            ax.locator_params(nbins=4)
-    fig.legend(
-        *axes[0, 0].get_legend_handles_labels(), ncols=3, loc="outside upper center"
-    )
-    fig.supxlabel("Epoch", fontsize=9.5)
-    return _save(fig, out_dir, 0)
+def _bar_legend(fig, axis, **kwargs):
+    handles, labels = axis.get_legend_handles_labels()
+    fig.legend(handles, labels, ncols=len(labels), **kwargs)
+
+
+def _split_legend(fig, axis, titles, y):
+    """Separate the final series from the three sharing a comparison condition."""
+    handles, labels = axis.get_legend_handles_labels()
+    for part, x, title in zip(
+        [slice(3), slice(3, 4)], [0.352, 0.818], titles, strict=True
+    ):
+        fig.legend(
+            handles[part],
+            labels[part],
+            ncols=len(labels[part]),
+            loc="center",
+            bbox_to_anchor=(x, y),
+            title=title,
+            title_fontproperties={"weight": "bold", "size": 10.5},
+            fontsize=10.5,
+            columnspacing=1.1,
+            handlelength=1.65,
+            labelspacing=0.3,
+        )
 
 
 def fig_m2b_coverage_and_cascade(out_dir):
@@ -152,29 +146,46 @@ def fig_m2b_coverage_and_cascade(out_dir):
         t.set_index(["domain", "alpha_pct"], verify_integrity=True).loc[keys]
         for t in (comp, coverage)
     ]
-    fig = pl.figure(figsize=(IEEE_DOUBLE_WIDTH, 5.1), layout="constrained")
-    first, second = fig.subfigures(2, 1)
-    axes = first.subplots(1, 2)
-    for ax, (field, final, title, ylabel) in zip(
+    if not initial.parallel.equals(model.parallel) or not initial.pairs.equals(
+        model.pairs
+    ):
+        raise ValueError(
+            "Coverage comparisons require the same per-domain denominators"
+        )
+    fig, (axes, bottom) = pl.subplots(2, 2, figsize=(IEEE_DOUBLE_WIDTH, 5.5))
+    fig.subplots_adjust(
+        left=0.093, right=0.983, bottom=0.168, top=0.94, wspace=0.255, hspace=0.58
+    )
+    for ax, (field, title, ylabel) in zip(
         axes,
         [
-            ("margin_m", "margin_m", "(a) Directional margin", "Margin (m)"),
-            ("directional", "directional", "(b) Adjacent-lane triggers", "Count"),
+            ("margin_m", "(a) Directional margin", "Mean margin (m)"),
+            ("directional", "(b) Adjacent-lane alerts", "Flagged pairs"),
         ],
         strict=True,
     ):
         _bars(
             ax,
-            [initial[f"stage8_{field}"], initial[f"m2a_{field}"], model[final]],
+            [initial[f"stage8_{field}"], initial[f"m2a_{field}"], model[field]],
             DOMAINS,
             ["Initial calibration", "Converged predictor", "Ours"],
             [ORANGE_LIGHT, BLUE_LIGHT, BLUE_DARK],
             title,
             ylabel,
         )
-    first.legend(
-        *axes[0].get_legend_handles_labels(), loc="outside lower center", ncols=3
+    axes[1].set_xticks(
+        np.arange(len(DOMAINS)),
+        [f"{d}\n(n = {n:,})" for d, n in zip(DOMAINS, model.parallel, strict=True)],
     )
+    # The highD and exiD counts occupy less than 4% of the rounD scale.
+    for bars in axes[1].containers:
+        axes[1].bar_label(
+            bars,
+            labels=[str(int(n)) if n <= 5 else "" for n in bars.datavalues],
+            padding=2,
+            fontsize=10,
+        )
+    _bar_legend(fig, axes[0], loc="center", bbox_to_anchor=(0.52, 0.545), fontsize=10.5)
     cascade = pd.read_csv(CMP / "upgrades/cascade_summary.csv")
     world = pd.read_csv(CMP / "integrated/benchmark_b.csv")
     rows = [
@@ -186,7 +197,9 @@ def fig_m2b_coverage_and_cascade(out_dir):
         t.set_index("group", verify_integrity=True).loc[["exiD", "rounD", "inD"]]
         for t in rows
     ]
-    axes = second.subplots(1, 2)
+    if not all(v.scenarios.eq(1024).all() for v in variants):
+        raise ValueError("Expected 1,024 scenes per domain and traffic model")
+    axes = bottom
     for ax, (field, title) in zip(
         axes,
         [
@@ -202,12 +215,15 @@ def fig_m2b_coverage_and_cascade(out_dir):
             ["One hop", "Two hops", "Unbounded", "Ours"],
             [ORANGE_DARK, ORANGE_LIGHT, BLUE_LIGHT, BLUE_DARK],
             title,
-            "Count",
+            "Scenes per 1,024",
         )
-    second.legend(
-        *axes[0].get_legend_handles_labels(), loc="outside lower center", ncols=4
+    _split_legend(
+        fig,
+        axes[0],
+        ("Fixed predictor and calibration", "Full model with two hops"),
+        0.061,
     )
-    return _save(fig, out_dir, 1)
+    return _save(fig, out_dir, 0)
 
 
 def fig_m2c_external_npc(out_dir):
@@ -218,9 +234,19 @@ def fig_m2c_external_npc(out_dir):
     )
     world = pd.read_csv(CMP / "integrated/benchmark_b.csv")
     full = world[world.method == FINAL_ZH].set_index("group", verify_integrity=True)
-    fig = pl.figure(figsize=(IEEE_DOUBLE_WIDTH, 5.85), layout="constrained")
-    first, second = fig.subfigures(2, 1)
-    axes = first.subplots(1, 2)
+    fig = pl.figure(figsize=(IEEE_DOUBLE_WIDTH, 5.7))
+    grid = fig.add_gridspec(
+        2,
+        6,
+        height_ratios=[0.9, 1.1],
+        hspace=0.32,
+        wspace=1.02,
+        left=0.156,
+        right=0.985,
+        top=0.90,
+        bottom=0.146,
+    )
+    axes = [fig.add_subplot(grid[0, j : j + 3]) for j in (0, 3)]
     for ax, (key, title, unit, scale) in zip(
         axes,
         [
@@ -248,25 +274,24 @@ def fig_m2c_external_npc(out_dir):
             title,
             unit,
         )
-    first.legend(
-        *axes[0].get_legend_handles_labels(), loc="outside lower center", ncols=4
-    )
-    axes = second.subplots(1, 2, sharey=True)
-    for ax, (fields, title) in zip(
+    _bar_legend(fig, axes[0], loc="upper center")
+    left = fig.add_subplot(grid[1, :2])
+    axes = [left, *(fig.add_subplot(grid[1, j : j + 2], sharey=left) for j in (2, 4))]
+    for ax, (field, title) in zip(
         axes,
         [
-            (["ego_collisions"], "(c) Ego collisions"),
-            (
-                ["npc_npc_collisions", "background_invalid"],
-                "(d) Background collisions + invalids",
-            ),
+            ("ego_collisions", "(c) Ego collisions"),
+            ("npc_npc_collisions", "(d) NPC–NPC collisions"),
+            ("background_invalid", "(e) Invalid backgrounds"),
         ],
         strict=True,
     ):
         for i, (source, label, color) in enumerate(
             [(bc, "Behavior cloning", ORANGE_LIGHT), (full, "Ours", BLUE_DARK)]
         ):
-            vals = source.loc[list(GROUPS), fields].sum(axis=1, min_count=len(fields))
+            vals = source.loc[list(GROUPS), field]
+            if not np.isfinite(vals).all() or (vals < 0).any():
+                raise ValueError(f"Invalid counts for {field}")
             ax.barh(
                 np.arange(5) + (i - 0.5) * 0.37,
                 vals,
@@ -276,13 +301,13 @@ def fig_m2c_external_npc(out_dir):
             )
         ax.set_yticks(np.arange(5), [s.replace(" ", "\n", 1) for s in LABELS])
         ax.set_ylim(4.5, -0.5)
-        ax.set_title(title, weight="bold", loc="left", fontsize=9.2)
-        ax.set_xlabel("Count per 1,024 scenarios")
+        ax.tick_params(labelleft=ax is left)
+        ax.set_title(title, weight="bold", loc="left")
+        ax.xaxis.set_major_locator(MaxNLocator(nbins=4, integer=True))
         style_axes(ax, axis="x")
-    second.legend(
-        *axes[0].get_legend_handles_labels(), loc="outside lower center", ncols=2
-    )
-    return _save(fig, out_dir, 2)
+    axes[1].set_xlabel("Count per 1,024 scenarios")
+    _bar_legend(fig, axes[0], loc="lower center")
+    return _save(fig, out_dir, 1)
 
 
 def fig_m2d_pillar1_matrix(out_dir):
@@ -306,7 +331,7 @@ def fig_m2d_pillar1_matrix(out_dir):
         "distance", [PAPER_BG_NEUTRAL, BLUE_LIGHT, BLUE_MID, BLUE_DARK]
     )
     fig, axes = pl.subplots(
-        1, 2, figsize=(IEEE_DOUBLE_WIDTH, 6.8), layout="constrained"
+        1, 2, figsize=(IEEE_DOUBLE_WIDTH, 6.15), layout="constrained"
     )
     for ax, (name, key, order, title) in zip(
         axes,
@@ -326,7 +351,7 @@ def fig_m2d_pillar1_matrix(out_dir):
         table = data.set_index([key, "method"], verify_integrity=True)[fields].reindex(
             keys
         )
-        if table.dropna().shape[0] != len(data):
+        if table.notna().all(axis=1).sum() != len(data):
             raise ValueError(f"Incomplete realism metrics: {name}")
         im = ax.imshow(
             table.to_numpy(),
@@ -340,54 +365,103 @@ def fig_m2d_pillar1_matrix(out_dir):
         domains = (
             DOMAINS
             if key == "domain"
-            else ["highD CaRL", "highD Diffusion", "exiD", "rounD", "inD"]
+            else ["highD\nCaRL", "highD\nDiffusion\nPlanner", "exiD", "rounD", "inD"]
         )
-        labels = [
-            f"{domains[i // step]} · {names[m]}" if i % step == 0 else names[m]
-            for i, (_, m) in enumerate(keys)
-        ]
-        ax.set_yticks(range(len(keys)), labels, fontsize=8.3)
+        labels = [names[m] for _, m in keys]
+        ax.set_yticks(range(len(keys)), labels)
+        for tick in ax.get_yticklabels():
+            if tick.get_text() == "Ours":
+                tick.set_weight("bold")
+                tick.set_color(BLUE_DARK)
         ax.set_xticks(
             range(len(fields)),
             ["Speed", "Accel.", "Jerk", "Headway", "1 / TTC", "Mean"],
-            rotation=65,
+            rotation=68,
             ha="right",
-            fontsize=8.5,
+            va="center",
+            rotation_mode="anchor",
         )
+        ax.tick_params(length=0)
+        ax.tick_params(axis="x", pad=6)
+        for i, domain in enumerate(domains):
+            center = i * step + (step - 1) / 2
+            ax.annotate(
+                domain,
+                xy=(0, center),
+                xycoords=ax.get_yaxis_transform(),
+                xytext=(-54, 0),
+                textcoords="offset points",
+                ha="right",
+                va="center",
+                weight="bold",
+                fontsize=9.5,
+            )
+        missing = table.isna().all(axis=1).to_numpy()
+        for row in np.flatnonzero(missing):
+            ax.add_patch(
+                Rectangle(
+                    (-0.5, row - 0.5),
+                    len(fields),
+                    1,
+                    fc="white",
+                    ec=PAPER_GRID,
+                    hatch="////",
+                    lw=0,
+                )
+            )
         for pos in range(step, len(table), step):
             ax.axhline(pos - 0.5, color="white", lw=2.1)
-        ax.tick_params(length=0)
+        ax.axvline(len(fields) - 1.5, color="white", lw=2.1)
         ax.spines[:].set_visible(False)
         ax.set_title(title, weight="bold", loc="left")
-    fig.colorbar(
+    cb = fig.colorbar(
         im,
         ax=axes,
         location="bottom",
         pad=0.035,
         aspect=40,
-        label="Jensen–Shannon divergence (bits)   ·   Blank = not evaluated",
+        label="Jensen–Shannon divergence (bits)   ·   Hatching = not evaluated",
     )
-    return _save(fig, out_dir, 3)
+    cb.outline.set_visible(False)
+    return _save(fig, out_dir, 2)
 
 
 def fig_m2d_pillar3_monotonicity(out_dir):
     pl = manuscript_pyplot()
     data = pd.read_csv(CMP / "four_pillars/pillar3_stepped_monotonicity.csv")
-    fig, axes = pl.subplots(
-        2, 4, figsize=(IEEE_DOUBLE_WIDTH, 4.6), layout="constrained", sharey=True
+    # In the observed probes both variants have the same first-hop response
+    # at every input level. Assert equality before displaying one shared trace.
+    rates = data.pivot(
+        index=["domain", "stimulus_type", "level"],
+        columns="mode",
+        values="handover_rate_hop1",
+    )
+    if not rates[FINAL_H1_ZH].equals(rates[FINAL_ZH]):
+        raise ValueError(
+            "One-hop ablation and full model need separate first-hop traces"
+        )
+    if not data.scenarios.eq(64).all():
+        raise ValueError("Each stimulus requires 64 scenarios")
+    observed = data[["handover_rate_hop1", "handover_rate_hop2"]].to_numpy()
+    if not np.isfinite(observed).all() or observed.min() < 0 or observed.max() > 1:
+        raise ValueError("Expected handover rates in [0, 1]")
+    upper = np.ceil(observed.max() * 5) * 20
+
+    fig, axes = pl.subplots(2, 4, figsize=(IEEE_DOUBLE_WIDTH, 4.8), sharey=True)
+    fig.subplots_adjust(
+        left=0.089, right=0.985, top=0.932, bottom=0.239, wspace=0.147, hspace=0.59
     )
     for row, (kind, unit) in enumerate(
-        [("brake", "Braking (m/s²)"), ("lateral_cutin", "Cut-in offset (m)")]
+        [("brake", "Braking (m/s²)"), ("lateral_cutin", "Lateral input (m)")]
     ):
         for col, domain in enumerate(DOMAINS):
             ax = axes[row, col]
             part = data[(data.domain == domain) & (data.stimulus_type == kind)]
             for mode, label, color, ls, marker, hop in [
-                (REPLAY_ZH, "Reference", NEUTRAL_MID, ":", "o", 1),
-                (LITSIM_ZH, "LitSim-style", ORANGE_DARK, "-", "s", 1),
-                (FINAL_H1_ZH, "Ours (one-hop ablation)", BLUE_LIGHT, "-.", "^", 1),
-                (FINAL_ZH, "Ours (1-hop)", BLUE_DARK, "-", "D", 1),
-                (FINAL_ZH, "Ours (2-hop)", ORANGE_MID, "--", "v", 2),
+                (REPLAY_ZH, "Tracking", NEUTRAL_MID, ":", "o", 1),
+                (LITSIM_ZH, "LitSim-style", ORANGE_DARK, "--", "s", 1),
+                (FINAL_ZH, "Ours", BLUE_DARK, "-", "D", 1),
+                (FINAL_ZH, "Ours", BLUE_MID, "-.", "v", 2),
             ]:
                 rows = part[part["mode"] == mode].sort_values("level", key=abs)
                 if len(rows) != 5:
@@ -400,86 +474,36 @@ def fig_m2d_pillar3_monotonicity(out_dir):
                     color=color,
                     ls=ls,
                     marker=marker,
-                    ms=3.2,
-                    lw=1.25,
+                    ms=6.2 if hop == 2 else 3.7,
+                    markerfacecolor="none" if hop == 2 else color,
+                    lw=1.65 if mode == FINAL_ZH else 1.3,
                     label=label,
                 )
             if row == 0:
-                ax.set_title(domain, weight="bold")
+                ax.set_title(f"{domain}  (n = 64)", weight="bold")
             if not col:
-                ax.set_ylabel("Triggered scenes (%)")
-            ax.set(ylim=(-3, 103), yticks=[0, 25, 50, 75, 100], xlabel=unit)
+                ax.set_ylabel("Handover rate (%)")
+            ax.set(
+                ylim=(-5, upper + 5), yticks=np.arange(0, upper + 1, 20), xlabel=unit
+            )
             ax.set_xticks([0, 3, 6] if row == 0 else [0, 0.8, 1.6])
             style_axes(ax, axis="y")
-    fig.legend(
-        *axes[0, 0].get_legend_handles_labels(), loc="outside lower center", ncols=3
+    _split_legend(
+        fig,
+        axes[0, 0],
+        ("Direct response (first hop)", "Propagation (second hop)"),
+        0.067,
     )
-    return _save(fig, out_dir, 4)
-
-
-def fig_m2d_pillar4_ranking(out_dir):
-    """One symmetric pair per comparison, with complementary rank metrics."""
-    pl = manuscript_pyplot()
-    ranks = pd.read_csv(CMP / "four_pillars/pillar4_ranking_consistency.csv")
-    fig, axes = pl.subplots(
-        2,
-        2,
-        figsize=(IEEE_DOUBLE_WIDTH, 5.55),
-        layout="constrained",
-        sharex=True,
-        sharey=True,
-    )
-    modes = [REPLAY_ZH, AUTO_ZH, LITSIM_ZH, FINAL_ZH]
-    labels = ["Replay", "Autonomous", "LitSim-style", "Ours"]
-    cmap = LinearSegmentedColormap.from_list(
-        "agreement",
-        [ORANGE_DARK, ORANGE_LIGHT, PAPER_BG_NEUTRAL, BLUE_LIGHT, BLUE_DARK],
-        N=513,
-    )
-    cmap.set_bad(PAPER_GRID)
-    for ax, group, label in zip(axes.flat, GROUPS[1:], LABELS[1:], strict=True):
-        frame = ranks[ranks.group == group].set_index(
-            ["mode_a", "mode_b"], verify_integrity=True
-        )
-        if len(frame) != 6 or frame.checkpoints.nunique() != 1:
-            raise ValueError(f"Missing world comparisons in {group}")
-        values = np.full((4, 4), np.nan)
-        for i, j in zip(*np.triu_indices(4, 1)):
-            pair = frame.loc[modes[i], modes[j]]
-            values[i, j] = pair.spearman_rho_violation
-            values[j, i] = pair.kendall_tau_violation
-        if not np.isfinite(values[~np.eye(4, dtype=bool)]).all():
-            raise ValueError(f"Missing rank correlations in {group}")
-        im = ax.imshow(
-            values, cmap=cmap, aspect="auto", interpolation="nearest", vmin=-1, vmax=1
-        )
-        ax.set_xticks(range(4), labels, fontsize=8.5)
-        ax.set_yticks(range(4), labels)
-        ax.set_title(
-            f"{label}  (n = {frame.checkpoints.iloc[0]})", weight="bold", loc="left"
-        )
-        ax.spines[:].set_visible(False)
-        ax.tick_params(length=0)
-    fig.colorbar(
-        im,
-        ax=axes,
-        location="bottom",
-        aspect=40,
-        pad=0.06,
-        label="Checkpoint agreement   ·   Kendall τ below diagonal, Spearman ρ above",
-    )
-    return _save(fig, out_dir, 5)
+    return _save(fig, out_dir, 3)
 
 
 def render_all(out_dir: Path = FIG_DIR) -> list[Path]:
     out_dir.mkdir(parents=True, exist_ok=True)
     return [
-        fig_m2a_convergence(out_dir),
         fig_m2b_coverage_and_cascade(out_dir),
         fig_m2c_external_npc(out_dir),
         fig_m2d_pillar1_matrix(out_dir),
         fig_m2d_pillar3_monotonicity(out_dir),
-        fig_m2d_pillar4_ranking(out_dir),
     ]
 
 

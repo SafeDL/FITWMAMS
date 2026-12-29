@@ -42,14 +42,14 @@ python -m process_dataset.highD build-event-bank
 
 [最大值外推回测](comparison/tail_extrapolation.py)将原五档标定与样本最大值以外的预测分开。在 `tread` 中运行 `python -m process_dataset.comparison.tail_extrapolation`。[逐折表](../results/evt/dataset_comparison/tail_extrapolation.csv)中 `frozen` 用 Train＋Val 重拟合，对齐旧 Test 的千分之一水平与命中数。`small_fit` 在开发录像内按原五折每次拟合一折、评价其余四折。评价录像跨轮重复。以拟合最大值为固定查询点，对照 GPD、同阈值指数尾、经验生存率与秩基线。另查 $1/(2n_{\rm fit})$ 水平是否越过最大值和是否在评价录像命中。支持外事件单列并保留在实测分母中。旧 Test 四域均未观测到超过拟合最大值的事件。回测保留原事件库和参数。结果见[外推回测记录](../doc/EXPERIMENTS.md#61-哪些组件解释了前面的变化)，超过拟合最大值的条件见[风险标尺证明](../lean4/TailRisk.lean)。
 
-下面的原始诊断图对应已冻结的生成器训练口径。新筛选使用[四域选型表](../results/evt/dataset_comparison/selection.csv)。四域都以 Train＋Val 拟合的评估副本作图。六联图依次给出整窗风险分布、尾部生存概率、均值超额、形状参数、超额 Q–Q 和千分之一水平随阈值的变化。橙色竖线为评估副本选中的阈值。两联图给出固定拟合下的 Test 超越概率与逐录像 1% 阈值命中率。阴影为以录像为单位重抽 10,000 次的逐点 95% 区间，未重估拟合参数。对数轴上阴影下界触零时裁到 0.35 个窗口，原值在各域 `heldout_tail_survival.csv`。主库采样仍使用全母集标定，highD 原 `gpd_diagnostics.png` 保留其原有用途。
+下面的原始诊断图对应已冻结的生成器训练口径。新筛选使用[四域选型表](../results/evt/dataset_comparison/selection.csv)。四域都以 Train＋Val 拟合的评估副本作图。highD 的合图将阈值扫描与 200 次整录像重选排在左列，右列展示尾部拟合、分位数对照、逐录像超阈率和五档留出校准。其余三域的合图左列给出平均超额、形状参数、千分之一水平与超额 Q–Q，右列给出拟合生存曲线、留出生存曲线、逐录像 1% 水平命中率和五档校准。各域的风险分布图单独使用全母集标定。阴影为以录像为单位重抽 10,000 次的逐点 95% 区间，未重估拟合参数。对数轴上阴影下界触零时裁到 0.35 个窗口，原值在各域 `heldout_tail_survival.csv`。主库采样仍使用全母集标定，highD 原 `gpd_diagnostics.png` 保留其原有用途。
 
 | 数据集 | 评估图 | 留出录像 | 1% 水平实测 | 0.1% 水平实测 | 五档平均绝对误差（百分点） |
 | --- | --- | ---: | ---: | ---: | ---: |
-| highD | [拟合](../figures/evt/highD/pot_fit_diagnostics.png) · [留出](../figures/evt/highD/heldout_tail_diagnostics.png) | 9 | 122/10,151 | 9/10,151 | 0.0878 |
-| exiD | [拟合](../figures/evt/exiD/pot_fit_diagnostics.png) · [留出](../figures/evt/exiD/heldout_tail_diagnostics.png) | 15 | 333/23,741 | 46/23,741 | 0.2838 |
-| rounD | [拟合](../figures/evt/rounD/pot_fit_diagnostics.png) · [留出](../figures/evt/rounD/heldout_tail_diagnostics.png) | 4 | 48/3,169 | 3/3,169 | 0.2898 |
-| inD | [拟合](../figures/evt/inD/pot_fit_diagnostics.png) · [留出](../figures/evt/inD/heldout_tail_diagnostics.png) | 6 | 98/12,735 | 8/12,735 | 0.1098 |
+| highD | [阈值、拟合与验证](../figures/evt/highD/evt_reliability.png) · [留出](../figures/evt/highD/heldout_tail_diagnostics.png) | 9 | 122/10,151 | 9/10,151 | 0.0878 |
+| exiD | [全量分档](../figures/evt/exiD/exid_risk_tail.png) · [阈值、拟合与留出](../figures/evt/exiD/evt_reliability.png) | 15 | 333/23,741 | 46/23,741 | 0.2838 |
+| rounD | [全量分档](../figures/evt/rounD/round_risk_tail.png) · [阈值、拟合与留出](../figures/evt/rounD/evt_reliability.png) | 4 | 48/3,169 | 3/3,169 | 0.2898 |
+| inD | [全量分档](../figures/evt/inD/ind_risk_tail.png) · [阈值、拟合与留出](../figures/evt/inD/evt_reliability.png) | 6 | 98/12,735 | 8/12,735 | 0.1098 |
 
 [五档计数和区间](../results/evt/dataset_comparison/calibration.csv)显示，名义 0.1% 在 exiD 实测约 0.194%，在 inD 约 0.063%。rounD 最稀有档仅 3 个超越窗。对最深尾部应同时给出实际分母、阈值敏感性和支持边界。自动化的可验证目标是给定目标频率后选取阈值、标出可用范围并回查留出误差。固定风险值的单调映射保持排序，等量筛选不自动得到更多 ADS 失效。
 

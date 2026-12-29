@@ -21,7 +21,7 @@ Flow 采样车辆槽位、初态与交互结点，Diffusion 生成约 6 s 的背
 | `highD` 误差轨迹、驾驶模型与桥接标定 | [经验误差轨迹](highD/calibrate_error_trajectories.py) · [驾驶模型](highD/calibrate_drivers.py)。标定会更新模型资产 |
 | `exiD`、`inD` 标定、评价与准入 | `python -m hierarchical_world_model.exid_ind exiD --help` / `inD --help`（`calibrate_npc`、`evaluate`、`qualify`） |
 | `rounD` 闭环评价与交接验证 | [世界评价](rounD/world_evaluation.py) · [交接验证](rounD/causal_response_validation.py) |
-| 四域移交与接管图 | [绘图入口](comparison/conformal_style_figures.py)只读取汇总表，运行 `python -m hierarchical_world_model.comparison.conformal_style_figures` 会更新对应 PNG |
+| 微观交通仿真图 | [六张主图和补充证据](../figures/README.md#微观交通仿真图索引)按实验问题组织，各主图有独立重绘入口。运行 [`python -m hierarchical_world_model.comparison.conformal_style_figures`](comparison/conformal_style_figures.py) 重绘首轮预测时长、风格后验与交接连续性三张补充图。 |
 | 单元测试 | `python -m pytest -q hierarchical_world_model/tests` |
 
 短时事实回归检验参考保持（120 s 自主层仅作辅助诊断），受控刺激按机动与可见邻车上下文分层报告。误差轨迹与驾驶参数仅用 Train 拟合，交接在 Train／Val 标定。[共享录像划分](../natural_dataset/highD/prepared/README.md#数据分配) · [情境评价](../results/hierarchical_world_model/highD/evidence/interaction/README.md) · [事实参考保持](../results/hierarchical_world_model/dataset_comparison/factual_reference_preservation.csv) · [图件与源表](../results/hierarchical_world_model/highD/evidence/figures/README.md)
@@ -36,7 +36,7 @@ highD 的[纵向响应数据](src/stochastic_drivers/response_data.py)按录像�
 
 [双尺度预测器](src/deepening_models.py)在 Train 内按录像分开拟合与早停，在 Val 校准曲率分层的定向共形下界。[两跳移交](comparison/deepening_final.py)先判断自车偏离是否给邻车带来新增约束。已移交邻车实际偏离后，也可触发下一跳。接管时由风格编码器根据可见历史给出驾驶参数，物理控制器执行响应。[覆盖率](../results/hierarchical_world_model/dataset_comparison/handover_deepening/integrated/coverage.csv) · [闭环结果](../results/hierarchical_world_model/dataset_comparison/handover_deepening/integrated/benchmark_b.csv)
 
-[外部对照](comparison/deepening_external.py)与[分布和排序复核](comparison/deepening_pillars.py)共用每域 500 个强制移交窗口。各域 `style_takeover/forced_switch_roster_test.csv` 固定录像、窗口与移交帧，实录特征统一保存在 `handover_deepening/external_npc/bench_a_gt_features.npz`。[绘图入口](comparison/deepening_figures.py)从汇总表重绘六张图。
+[外部对照](comparison/deepening_external.py)与[分布和排序复核](comparison/deepening_pillars.py)共用每域 500 个强制移交窗口。各域 `style_takeover/forced_switch_roster_test.csv` 固定录像、窗口与移交帧，实录特征统一保存在 `handover_deepening/external_npc/bench_a_gt_features.npz`。运行 [`python -m hierarchical_world_model.comparison.deepening_figures`](comparison/deepening_figures.py) 从汇总表重绘预测与传播消融、外部控制器对照、行为分布差异、四域阶梯响应四张补充图。
 
 训练和逐窗复核依赖本地录像缓存。exiD、inD 使用各域 `slots/recordings/`，通过[槽位提取](../process_dataset/exid_ind/curved_slots.py)生成并与 `slots/windows.csv` 核对。rounD 使用 `execution/recordings/`，通过[事件提取](../process_dataset/rounD/events.py)生成并与[事件表](../results/evt/rounD/events.csv)核对。重建时先在独立目录验证原始输入摘要、录像划分和窗口顺序，保留已有封存文件。
 

@@ -296,9 +296,8 @@ def _run_cw_batch(args):
     return rows
 
 
-def summarize_cross_world(
-    out_root=ADS, *, include_controls=False, limit=cross.PANEL_SIZE, verify=False
-):
+def read_cross_world(out_root=ADS, *, include_controls=False, limit=cross.PANEL_SIZE):
+    """核对冻结权重与场景身份，保留三种正式环境的逐例结果。"""
     rows = []
     for group in supply.GROUPS:
         keys, roots, digest = cross.panel_ids(group)
@@ -321,7 +320,14 @@ def summarize_cross_world(
                         else _cw_path(out_root, group, name, world, start)
                     )
                     rows.extend(cross._check(job, pd.read_pickle(path), path=path))
-    out_df, eff_df = cross.summarize(pd.DataFrame(rows), formal_only=True)
+    return pd.DataFrame(rows)
+
+
+def summarize_cross_world(
+    out_root=ADS, *, include_controls=False, limit=cross.PANEL_SIZE, verify=False
+):
+    rows = read_cross_world(out_root, include_controls=include_controls, limit=limit)
+    out_df, eff_df = cross.summarize(rows, formal_only=True)
     dest = Path(out_root) / "dataset_comparison/closed_loop"
     report_table(dest / "natural_repair_cross_world_outcomes.csv", out_df, verify=verify)
     report_table(dest / "natural_repair_cross_world_paired_effects.csv", eff_df, verify=verify)

@@ -24,9 +24,9 @@ from hierarchical_world_model.src.core.utils import (
 from normalizing_flow.highD.constraints import derived_modes
 from tools.figure_paths import save_research_figure
 from tools.plot_style import (
-    GENERATED_COLOR,
     IEEE_DOUBLE_WIDTH,
-    REAL_COLOR,
+    PAPER_BLUE_DARK,
+    PAPER_ORANGE_DARK,
     manuscript_pyplot,
     style_axes,
 )
@@ -63,13 +63,14 @@ def plot_training_curves(history: list[dict[str, float]]):
         axis.plot(
             epochs,
             [row.get(f"train_{metric}", 0.0) for row in history],
-            color=REAL_COLOR,
+            color=PAPER_BLUE_DARK,
             label="Train",
         )
         axis.plot(
             epochs,
             [row.get(f"val_{metric}", 0.0) for row in history],
-            color=GENERATED_COLOR,
+            color=PAPER_ORANGE_DARK,
+            linestyle="--",
             label="Validation",
         )
         axis.set(title=title, xlabel="Epoch")
@@ -79,7 +80,7 @@ def plot_training_curves(history: list[dict[str, float]]):
         axis.text(
             -0.12,
             1.04,
-            label,
+            f"({label})",
             transform=axis.transAxes,
             fontsize=10,
             fontweight="bold",

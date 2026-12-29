@@ -30,6 +30,9 @@ def research_figure_directory(destination: str | Path) -> Path:
     if parts and parts[0] == "results":
         parts.pop(0)
     parts = [part for part in parts if part != "figures"]
+    # World-model figures are grouped directly by topic, unlike the source tables.
+    if parts[:2] == ["hierarchical_world_model", "dataset_comparison"]:
+        del parts[1]
     return FIGURES.joinpath(*parts)
 
 

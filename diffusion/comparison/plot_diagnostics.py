@@ -21,9 +21,13 @@ from process_dataset.shared.risk_construction import INTERVAL_REPLICATES
 from tools.dataset_paths import world_directory
 from tools.figure_qa import save_audited_panels
 from tools.plot_style import (
-    GENERATED_COLOR,
     IEEE_DOUBLE_WIDTH,
-    REAL_COLOR,
+    PAPER_BLUE_DARK,
+    PAPER_BLUE_LIGHT,
+    PAPER_GRID,
+    PAPER_MUTED,
+    PAPER_ORANGE_DARK,
+    PAPER_ORANGE_LIGHT,
     REFERENCE_COLOR,
     manuscript_pyplot,
     style_axes,
@@ -31,8 +35,8 @@ from tools.plot_style import (
 
 SERIES = (
     ("observed", "Recorded", REFERENCE_COLOR, "-"),
-    ("pchip", "PCHIP", REAL_COLOR, "--"),
-    ("residual", "Residual mean", GENERATED_COLOR, "-"),
+    ("pchip", "PCHIP", PAPER_ORANGE_DARK, "--"),
+    ("residual", "Residual mean", PAPER_BLUE_DARK, "-"),
 )
 CASE_TITLES = ("Typical lower-ADE window", "Typical higher-ADE window")
 
@@ -95,41 +99,41 @@ def paired_results():
 
 
 def plot_paired_accuracy(values, plt):
-    fig, (effects, fractions, metrics) = plt.subplots(1, 3, figsize=(IEEE_DOUBLE_WIDTH, 2.95))
-    fig.subplots_adjust(left=.085, right=.985, bottom=.31, top=.86, wspace=.38)
+    fig, (effects, fractions, metrics) = plt.subplots(1, 3, figsize=(IEEE_DOUBLE_WIDTH, 3.05))
+    fig.subplots_adjust(left=.089, right=.985, bottom=.325, top=.86, wspace=.44)
     groups = np.arange(len(values))
     delta = 100 * values[f"{MEAN}_difference_m"]
-    bars = effects.bar(groups, delta, color=np.where(delta.lt(0), REAL_COLOR, GENERATED_COLOR), width=.65)
-    effects.bar_label(bars, labels=[f"{value:+.2f}" for value in delta], padding=3, fontsize=8.2)
+    bars = effects.bar(groups, delta, color=np.where(delta.lt(0), PAPER_BLUE_DARK, PAPER_ORANGE_DARK), width=.65)
+    effects.bar_label(bars, labels=[f"{value:+.2f}" for value in delta], padding=3, fontsize=9.5)
     span = max(delta.max(), 0.) - min(delta.min(), 0.)
     effects.set_ylim(min(delta.min(), 0.) - .18 * span, max(delta.max(), 0.) + .18 * span)
     effects.axhline(0, color=REFERENCE_COLOR, linewidth=.75)
     effects.set(ylabel="ADE difference (cm)")
-    effects.set_title("Residual mean − PCHIP", fontsize=9, loc="left", x=.08, pad=6)
+    effects.set_title("Residual mean − PCHIP", fontsize=10, loc="left", x=.08, pad=6)
 
     bottom = np.zeros(len(values))
-    for field, color, label in (("lower_ade", REAL_COLOR, "Lower"), ("tied", "#DFDFDF", "Tied"),
-                                ("higher_ade", GENERATED_COLOR, "Higher")):
-        shares = 100 * values[f"{MEAN}_windows_{field}"] / values.windows
-        fractions.bar(groups, shares, bottom=bottom, width=.65, color=color, label=label)
-        bottom += shares.to_numpy()
+    for field, color, label in (("lower_ade", PAPER_BLUE_DARK, "Lower"), ("tied", PAPER_GRID, "Tied"),
+                                ("higher_ade", PAPER_ORANGE_DARK, "Higher")):
+        window_pct = 100 * values[f"{MEAN}_windows_{field}"] / values.windows
+        fractions.bar(groups, window_pct, bottom=bottom, width=.65, color=color, label=label)
+        bottom += window_pct.to_numpy()
     fractions.set(ylabel="Windows (%)", ylim=(0, 100))
-    fractions.set_title("Window-level change", fontsize=9, loc="left", x=.08, pad=6)
-    fractions.legend(loc="upper center", bbox_to_anchor=(.5, -.22), ncols=3, fontsize=8.2,
-                     columnspacing=.9, handlelength=1.2)
+    fractions.set_title("Window outcomes", fontsize=10, loc="left", x=.08, pad=6)
+    fractions.legend(loc="upper center", bbox_to_anchor=(.38, -.17), ncols=3, fontsize=9.5,
+                     columnspacing=.65, handlelength=.95)
 
-    colors = ("#8C9196", REAL_COLOR, "#8FA9C4", GENERATED_COLOR, "#D8B394")
+    colors = (PAPER_ORANGE_DARK, PAPER_MUTED, PAPER_BLUE_DARK, PAPER_BLUE_LIGHT, PAPER_ORANGE_LIGHT)
     for i, (column, label, color) in enumerate(zip(
             ("pchip_ade_m", f"{ZERO}_ade_m", f"{MEAN}_ade_m", f"{SINGLE}_ade_m", "min_ade_k_m"),
             ("PCHIP", "Zero latent", "Draw mean", "1-draw", "minADE"), colors, strict=True)):
         metrics.bar(groups + (i - 2) * .165, 100 * values[column], width=.155, label=label, color=color)
     metrics.set(ylabel="NPC ADE (cm)", ylim=(0, None))
-    metrics.set_title("Accuracy by draw mode", fontsize=9, loc="left", x=.08, pad=6)
-    metrics.legend(loc="upper center", bbox_to_anchor=(.5, -.22), ncols=2, fontsize=8.2,
+    metrics.set_title("Accuracy by mode", fontsize=10, loc="left", x=.08, pad=6)
+    metrics.legend(loc="upper center", bbox_to_anchor=(.5, -.17), ncols=2, fontsize=9.5,
                    columnspacing=.8, handlelength=1.2)
 
     for axis in (effects, fractions, metrics):
-        axis.set_xticks(groups, values.dataset, fontsize=8.2)
+        axis.set_xticks(groups, values.dataset, fontsize=9.5)
         style_axes(axis, grid=axis is not effects, axis="y")
     return fig, [effects, fractions, metrics]
 
@@ -138,9 +142,9 @@ def plot_case_tracks(rows, plt):
     from matplotlib.lines import Line2D
     from matplotlib.patches import Patch
 
-    figure, axes = plt.subplots(2, 2, figsize=(IEEE_DOUBLE_WIDTH, 4.90))
+    figure, axes = plt.subplots(2, 2, figsize=(IEEE_DOUBLE_WIDTH, 5.15))
     figure.subplots_adjust(
-        left=0.10, right=0.985, bottom=0.135, top=0.88, hspace=0.42, wspace=0.33
+        left=0.10, right=0.985, bottom=0.15, top=0.86, hspace=0.54, wspace=0.33
     )
     handles = [
         Line2D([], [], color=color, linestyle=ls, label=label)
@@ -158,22 +162,22 @@ def plot_case_tracks(rows, plt):
             label="Observed knot frame",
         )
     )
-    handles.append(Patch(facecolor=GENERATED_COLOR, alpha=.21, label="8-draw range"))
+    handles.append(Patch(facecolor=PAPER_BLUE_DARK, alpha=.21, label="8-draw range"))
     figure.legend(
         handles=handles,
         ncols=5,
         loc="upper center",
-        bbox_to_anchor=(0.54, 0.977),
-        columnspacing=1.5,
+        bbox_to_anchor=(0.5, 1.0),
+        columnspacing=1.15,
     )
     for col, (case, title) in enumerate(zip(CASE_NAMES, CASE_TITLES, strict=True)):
         track, error = axes[:, col]
         values = rows.loc[rows.case.eq(case)].sort_values("time_s")
         knots = values.loc[values.observed_knot_frame]
         track.fill_between(values.residual_progress_m, values.sample_offset_min_m, values.sample_offset_max_m,
-                           color=GENERATED_COLOR, alpha=.21, linewidth=0)
+                           color=PAPER_BLUE_DARK, alpha=.21, linewidth=0)
         error.fill_between(values.time_s, values.sample_error_min_m, values.sample_error_max_m,
-                           color=GENERATED_COLOR, alpha=.21, linewidth=0)
+                           color=PAPER_BLUE_DARK, alpha=.21, linewidth=0)
         for arm, _, color, ls in SERIES:
             track.plot(
                 values[f"{arm}_progress_m"],
@@ -201,7 +205,7 @@ def plot_case_tracks(rows, plt):
             0,
             1,
             transform=error.get_xaxis_transform(),
-            color="#D0D0D0",
+            color=PAPER_GRID,
             linewidth=0.55,
         )
         for arm, _, color, ls in SERIES[1:]:
@@ -224,7 +228,7 @@ def plot_case_tracks(rows, plt):
             0.10 + col * 0.49,
             0.025,
             f"{item.window_id} · NPC {item.npc_slot} · Window ΔADE {delta:+.3f} m",
-            fontsize=8.2,
+            fontsize=9.5,
         )
     for axis in axes.flat:
         style_axes(axis)
@@ -237,18 +241,16 @@ def plot_test_diagnostics(dataset, pairs, cases, plt):
     from matplotlib.patches import Patch
     from matplotlib.ticker import MaxNLocator, PercentFormatter
 
-    orange = "#B56A36"
-    pale_orange = "#EED9C8"
     figure, axes = plt.subplots(2, 2, figsize=(IEEE_DOUBLE_WIDTH, 5.3))
-    figure.subplots_adjust(left=.095, right=.985, bottom=.19, top=.92, hspace=.82, wspace=.30)
+    figure.subplots_adjust(left=.095, right=.985, bottom=.18, top=.92, hspace=.90, wspace=.37)
     summary, distribution, lower, higher = axes.flat
     draws = int(pairs.draws.iloc[0])
     best_label = f"Best of {draws}"
     methods = ("pchip", SINGLE, "min_ade_k_m")
     mean = np.average(pairs[list(methods)], weights=pairs.weight, axis=0) * 100
-    columns = summary.bar(np.arange(3), mean, width=.58, color=[REAL_COLOR, orange, pale_orange],
-                          edgecolor=[REAL_COLOR, orange, orange], linewidth=.7, zorder=2)
-    summary.bar_label(columns, labels=[f"{value:.2f}" for value in mean], padding=3, fontsize=8)
+    columns = summary.bar(np.arange(3), mean, width=.58, color=[PAPER_ORANGE_DARK, PAPER_BLUE_DARK, PAPER_BLUE_LIGHT],
+                          edgecolor=[PAPER_ORANGE_DARK, PAPER_BLUE_DARK, PAPER_BLUE_DARK], linewidth=.7, zorder=2)
+    summary.bar_label(columns, labels=[f"{value:.2f}" for value in mean], padding=3, fontsize=9.5)
     summary.set(xticks=np.arange(3), xticklabels=("PCHIP", "Diffusion\ndraw 1", f"{best_label}\n(post hoc)"),
                 ylabel="Mean ADE (cm)", ylim=(0, max(mean) * 1.28))
     summary.yaxis.set_major_locator(MaxNLocator(4, min_n_ticks=3))
@@ -259,8 +261,8 @@ def plot_test_diagnostics(dataset, pairs, cases, plt):
         ordered = np.sort(values)
         cumulative = np.arange(1, len(ordered) + 1) / len(ordered)
         distribution.step(np.r_[domain[0], ordered, domain[1]], np.r_[0, cumulative, 1],
-                          where="post", color=orange, linestyle=linestyle, linewidth=1.4, label=label)
-    distribution.axvline(0, color="#777777", linewidth=.8, zorder=1)
+                          where="post", color=PAPER_BLUE_DARK, linestyle=linestyle, linewidth=1.4, label=label)
+    distribution.axvline(0, color=PAPER_MUTED, linewidth=.8, zorder=1)
     distribution.set(xlabel="ADE change vs. PCHIP (cm)", ylabel="Cumulative windows", ylim=(0, 1.035),
                      yticks=[0, .25, .50, .75, 1])
     distribution.yaxis.set_major_formatter(PercentFormatter(1, decimals=0))
@@ -275,12 +277,12 @@ def plot_test_diagnostics(dataset, pairs, cases, plt):
         else:
             trace = trace.sort_values("time_s")
             axis.fill_between(trace.time_s, 100 * trace.draw_min_error_m, 100 * trace.draw_max_error_m,
-                              color=pale_orange, linewidth=0, zorder=2)
-            axis.plot(trace.time_s, 100 * trace.pchip_error_m, color=REAL_COLOR, linestyle="--", zorder=3)
-            axis.plot(trace.time_s, 100 * trace.draw_error_m, color=orange, zorder=4)
+                              color=PAPER_BLUE_LIGHT, alpha=.58, linewidth=0, zorder=2)
+            axis.plot(trace.time_s, 100 * trace.pchip_error_m, color=PAPER_ORANGE_DARK, linestyle="--", zorder=3)
+            axis.plot(trace.time_s, 100 * trace.draw_error_m, color=PAPER_BLUE_DARK, zorder=4)
         if dataset == "highD":
             for knot in (2, 4):
-                axis.axvline(knot, color="#8C8C8C", linewidth=.7, linestyle=":", zorder=2)
+                axis.axvline(knot, color=PAPER_MUTED, linewidth=.7, linestyle=":", zorder=2)
         axis.set(xlabel="Time in window (s)", ylabel="Mean position error (cm)", xlim=(0, 6),
                  xticks=np.arange(7))
     upper = 1 if cases.empty else 106 * cases[["pchip_error_m", "draw_max_error_m"]].max().max()
@@ -293,9 +295,9 @@ def plot_test_diagnostics(dataset, pairs, cases, plt):
         axis.set_title(title, loc="left", x=.065, pad=7, weight="bold")
         style_axes(axis, grid=axis in (lower, higher), axis="y")
 
-    figure.legend(handles=[Line2D([], [], color=REAL_COLOR, ls="--", label="PCHIP"),
-                           Line2D([], [], color=orange, label="Diffusion draw 1"),
-                           Patch(facecolor=pale_orange, label=f"Range across {draws} draws")],
+    figure.legend(handles=[Line2D([], [], color=PAPER_ORANGE_DARK, ls="--", label="PCHIP"),
+                           Line2D([], [], color=PAPER_BLUE_DARK, label="Diffusion draw 1"),
+                           Patch(facecolor=PAPER_BLUE_LIGHT, alpha=.58, label=f"Range across {draws} draws")],
                   loc="lower center", bbox_to_anchor=(.53, .008), ncols=3, handlelength=2.4)
     return figure, list(axes.flat)
 

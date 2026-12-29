@@ -21,7 +21,7 @@ PAPER_BG_NEUTRAL = "#F5F6F7"
 
 REAL_COLOR = PAPER_BLUE_MID
 GENERATED_COLOR = PAPER_ORANGE_MID
-SAMPLED_COLOR = "#6E8B74"
+SAMPLED_COLOR = PAPER_BLUE_DARK
 REFERENCE_COLOR = PAPER_INK
 PAPER_FIGURE_DPI = 300
 IEEE_DOUBLE_WIDTH = 7.16
@@ -108,12 +108,12 @@ def manuscript_pyplot() -> Any:
         "mathtext.sf": "Times New Roman",
         "mathtext.tt": "Times New Roman",
         "mathtext.cal": "Times New Roman",
-        "font.size": 9.5,
-        "axes.titlesize": 10.0,
-        "axes.labelsize": 9.5,
-        "xtick.labelsize": 8.8,
-        "ytick.labelsize": 8.8,
-        "legend.fontsize": 9.0,
+        "font.size": 10.0,
+        "axes.titlesize": 11.0,
+        "axes.labelsize": 10.5,
+        "xtick.labelsize": 9.5,
+        "ytick.labelsize": 9.5,
+        "legend.fontsize": 9.5,
         "figure.titlesize": 11.0,
         "axes.spines.top": False,
         "axes.spines.right": False,
@@ -139,6 +139,14 @@ def manuscript_pyplot() -> Any:
         "savefig.bbox": None,
     })
     return plt
+
+
+def freeze_layout(fig: Any) -> None:
+    """Keep constrained axes fixed across screen, print audit and PNG renderers."""
+    if fig.get_constrained_layout():
+        fig.set_dpi(PAPER_FIGURE_DPI)
+        fig.canvas.draw()
+        fig.set_layout_engine("none")
 
 
 def style_axes(ax: Any, *, grid: bool = True, axis: str = "both") -> None:

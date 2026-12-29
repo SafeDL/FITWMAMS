@@ -122,8 +122,7 @@ ads/*/artifacts/*.part
 /results/ads/rounD/flow_planner/search/fresh/[0-9]*/*/*/item.json
 /results/ads/exiD/carl/handback/cases/*/attempts.csv
 /results/ads/exiD/carl/handback/cases/*/choices.csv
-/results/ads/exiD/carl/closed_loop/handback/cases/anchored/*/choices.csv
-/results/ads/exiD/carl/closed_loop/handback/cases/unanchored/*/choices.csv
+/results/ads/exiD/carl/closed_loop/handback/cases/**/*choices.csv
 /results/ads/*D/*/closed_loop/supply/cases/*/choices.csv
 /results/ads/exiD/carl/handback/evaluation/training/[0-9a-f][0-9a-f][0-9a-f][0-9a-f]*.csv
 /results/ads/exiD/carl/handback/evaluation/development/[0-9a-f][0-9a-f][0-9a-f][0-9a-f]*.csv
