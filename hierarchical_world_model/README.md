@@ -55,7 +55,7 @@ highD 的[纵向响应数据](src/stochastic_drivers/response_data.py)按录像�
 
 首轮[共形移交](comparison/conformal_evaluation.py)的逐策略明细保存在各域本地 `conformal_handover/<planner>.csv.gz`。空间负对照见[跨域统计](../results/hierarchical_world_model/dataset_comparison/conformal_handover/spatial.csv)，本地 `conformal_handover/spatial.csv.gz` 仅见于 exiD、rounD 和 inD。
 
-**冻结复核范围**　`identity_audit` 核对冻结规则、录像划分、预测器、校准数据和共形计算代码后，读取本地 Val 评分。可运行 `python -m pytest -q hierarchical_world_model/tests/test_conformal_handover.py::test_frozen_val_identity_replay` 与四域[恒等检查](../results/hierarchical_world_model/dataset_comparison/conformal_handover/identity.csv)逐域比对。该检查只复算已有评分。首轮完整实验仍受原始提交和源码摘要约束，当前实现与部分摘要不符。保留原协议、评分文件与[覆盖率结果](../results/hierarchical_world_model/dataset_comparison/conformal_handover/coverage.csv)。
+**冻结复核范围**　`identity_audit` 核对冻结规则、录像划分、预测器、校准数据和共形计算代码后，读取各域首轮共形目录下的 `val_*_identity.npz`。可运行 `python -m pytest -q hierarchical_world_model/tests/test_conformal_handover.py::test_frozen_val_identity_replay` 与四域[恒等检查](../results/hierarchical_world_model/dataset_comparison/conformal_handover/identity.csv)逐域比对。保留原协议、[覆盖率结果](../results/hierarchical_world_model/dataset_comparison/conformal_handover/coverage.csv)、抽样索引、车对身份及复核所需的轨迹和尺寸。首轮全量 Val、Test 评分已清理。若按原提交重新生成全量 Val 评分，在新工作区执行 `python -m hierarchical_world_model.comparison.conformal_evaluation identity_inputs highD` 提取复核输入，其他域替换末尾域名。该命令拒绝覆盖已有文件。当前论文取数见[深化联合验证](../results/hierarchical_world_model/dataset_comparison/handover_deepening/integrated/)。
 
 ### 冻结 16 对经验误差移交基线
 

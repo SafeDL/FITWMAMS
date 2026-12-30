@@ -1,7 +1,0 @@
-domain,control,test,groups,common,gained,lost
-rounD,original,fallback,251,9,7,22
-rounD,original,scored,251,9,9,22
-rounD,fallback,scored,251,13,5,3
-exiD,original,fallback,47,0,3,0
-exiD,original,scored,47,0,3,0
-exiD,fallback,scored,47,3,0,0

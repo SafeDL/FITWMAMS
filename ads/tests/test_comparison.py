@@ -11,6 +11,7 @@ from scipy.stats import multinomial
 
 from ads.carl.exiD import highway_panel as evaluation
 from ads.common.independent_power import exact_paired_power, rejection_boundary
+from ads.common.native_policy_evaluation import ARMS
 from ads.common.reporting import paired_binary_difference_ci, paired_summary
 from ads.comparison import risk_challenge
 from ads.failure_search import control_margin
@@ -29,7 +30,7 @@ def test_witnesses_require_one_shared_intervention_frame(tmp_path):
 
 def test_sealed_highway_panel_preserves_execution_identity():
     directory = evaluation.PANEL.parent / "development"
-    for arm in evaluation.ARMS:
+    for arm in ARMS:
         path = directory / "windows" / arm / "protocol.json"
         if not path.exists():
             pytest.skip("Local exiD execution receipts are required")
@@ -319,5 +320,3 @@ def test_cutoff_execution_preserves_the_other_batch(tmp_path, domain, extra_coun
     with pytest.raises(ValueError, match="Unexpected challenge roster"):
         save(path, extra, selected.instance.iloc[1:], previous_cutoff=True)
     assert path.read_bytes() == expected
-
-

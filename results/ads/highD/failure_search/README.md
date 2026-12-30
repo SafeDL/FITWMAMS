@@ -54,4 +54,4 @@ CaRL 三个重复的合格失效产量均增加，组合覆盖与第三重复部
 
 - 本目录的协议和统计对应历史等费用搜索。当前[发现对齐实现](../../../../ads/comparison/discovery_alignment.py)按物理步数比较，统计口径见[跨域结果](../../dataset_comparison/README.md#等预算发现与策略参数微调)。
 - [Diffusion Planner 搜索](../diffusion_planner/search/)与 [CaRL 搜索](../carl/search/)含三对等费用流水、逐对产量、行为覆盖与碰撞前轨迹几何覆盖。
-- [Diffusion Planner](../diffusion_planner/repair/README.md#训练子集与冻结键) 和 [CaRL](../carl/repair/README.md#搜索对照与材料来源) 各自的本地 `repair/materials/` 保存训练与验证输入。两套策略的等预算自适应子集都标为 `equal_cost_adaptive`，具体来源见各自的材料清单。
+- [Diffusion Planner](../diffusion_planner/repair/README.md#训练子集与冻结键) 和 [CaRL](../carl/repair/README.md#搜索对照与材料来源) 的等费用子集都标为 `equal_cost_adaptive`。保留划分及结果摘要，历史训练明细和轨迹距离矩阵已清理。旧协议记录实验时的文件身份。当前排重输入见[隔离清单](../training_inputs/README.md)。

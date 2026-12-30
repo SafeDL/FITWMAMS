@@ -165,3 +165,6 @@ ads/*/artifacts/*.part
 /results/ads/inD/vector_planner/evaluation/2026*/Base.csv
 /results/ads/inD/vector_planner/evaluation/2026*/Natural-Keep-Only.csv
 /results/ads/inD/vector_planner/evaluation/2026*/Pure-Weight Tail-Repaired.csv
+
+# Local staging directory for Google Colab / Google Drive rclone sync
+/results/colab_staging/

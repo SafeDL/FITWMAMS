@@ -56,6 +56,8 @@ python -m ads.comparison.submission_audit --verify
 
 保留命令中的 `--verify`。`--summarize-only` 仍会写表。风险配额只运行上列只读入口，保持原始设计、批次和代码摘要不变。
 
+固定 32 例的 25 套历史候选权重已清理。只读复算通过训练协议、回执、[训练汇总](../results/ads/dataset_comparison/closed_loop/training_summary.csv)与封存分片核对策略身份。重新执行这些历史候选须恢复对应权重。当前主方案、基准、保持对照和 DP-B 的权重核验继续读取原文件。
+
 **场景重跑与隔离**　highD 的 3,584 个开发和机制场景存放在本地 `results/ads/highD/safety/scenarios/`，按 [streams.csv](../results/ads/highD/safety/streams.csv) 的 `file_sha256` 核对。独立验收另需[长尾](../results/ads/dataset_comparison/risk_quota/quota_admission.csv)和[自然](../results/ads/dataset_comparison/risk_quota/natural_admission.csv)清单登记的 660 个输入批次，其中核心层占 440 个。当前工作区缺少这些输入，已有逐例结局可用于统计复算，尚不能直接在原场景上追加策略。
 
 开发发现的只读复算核对隔离回执并重算跨轮重叠。完整重查仍需[原始准入和预留身份清单](../results/ads/dataset_comparison/README.md#复核范围)。例如 inD 三轮[供材隔离](../results/ads/dataset_comparison/closed_loop/supply_isolation.csv)各登记 75,064 个配额排除身份，现有配对名单与跨区间记录只能核对其中 45,064 个。

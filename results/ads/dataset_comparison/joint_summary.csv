@@ -1,6 +1,0 @@
-domain,ads,source,source_tail,retained,factual_n,emp_ade_m,mechanism_attempts,admitted,emp_F,det_F,incomparable,emp_only,det_only,legacy_emp_eligible,legacy_emp_Q,common_failure,emp_rule,separate,D,different_first,undetermined,diagnosis_steps,adaptive_history_unit,adaptive_history_min,adaptive_history_max
-highD,carl,96055,2964,2964,9841,0.0431293394385733,1268,1024,21,26,0,1,6,21.0,20.0,20,19,19,19,0,1,12687,active_execution_seconds,3333.305577,3560.893749
-highD,diffusion_planner,96055,2964,2964,9841,0.0431293394385733,1268,1024,24,157,0,2,135,24.0,23.0,22,21,21,21,0,1,15079,active_execution_seconds,4758.202876,5304.251911
-exiD,carl,157559,2005,1993,23703,1.0577546390934889,20771,1024,338,384,26,11,51,326.0,97.0,326,51,36,36,6,290,604901,physical_steps,450000.0,450000.0
-inD,vector_planner,79989,2734,750,1813,0.6023243369910498,22808,1024,452,482,54,20,40,442.0,226.0,429,150,133,130,12,299,1261758,physical_steps,450000.0,450000.0
-rounD,flow_planner,16861,1663,1321,3154,0.6572345241674936,5016,1024,372,338,61,84,75,368.0,236.0,253,130,102,100,28,153,382887,physical_steps,450000.0,450000.0

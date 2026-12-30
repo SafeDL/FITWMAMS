@@ -23,6 +23,32 @@ def test_frozen_val_identity_replay():
         assert evaluation.identity_audit(domain) == (row.val_adjacent_nodes, row.false_triggers)
 
 
+def test_extract_identity_pairs(tmp_path, monkeypatch):
+    monkeypatch.setattr(evaluation, "folder", lambda _: tmp_path)
+    monkeypatch.setattr(evaluation, "_identity_inputs", lambda _: (None, [3]))
+    ids = np.arange(12).reshape(4, 3)
+    sample = np.random.default_rng(evaluation.SEED + 3).permutation([1, 3])
+    pairs = {
+        "pred_ego": np.arange(96).reshape(2, 8, 6),
+        "true_other": np.arange(48).reshape(2, 8, 3),
+        "size_ego": np.ones((2, 2)),
+        "size_other": np.full((2, 2), 2.0),
+    }
+    src = tmp_path / "val_03_scores.npz"
+    inputs = dict(adjacent=[False, True, False, True], identity=ids, **pairs)
+    np.savez(src, sample=sample[::-1], **inputs)
+    with pytest.raises(AssertionError):
+        evaluation.save_identity_inputs("highD")
+    np.savez(src, sample=sample, **inputs)
+    evaluation.save_identity_inputs("highD")
+    with np.load(tmp_path / "val_03_identity.npz") as archive:
+        np.testing.assert_array_equal(archive["identity"], ids[sample])
+        for key, values in pairs.items():
+            np.testing.assert_array_equal(archive[key], values)
+    with pytest.raises(FileExistsError):
+        evaluation.save_identity_inputs("highD")
+
+
 def test_identity_rejects_unbound_rule(tmp_path, monkeypatch):
     source = evaluation.folder("highD")
     for name in ("conformal_protocol.json", "factual_design.json"):

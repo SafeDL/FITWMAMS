@@ -55,6 +55,10 @@ Adaptive 三轮多覆盖 5／8／9 个种子场景，最大单种子占比均更
 
 冻结训练协议的 `router_supervision` 文本沿用了第六轮描述。第七轮实际执行的三路等权配方由 `neutral_balance` 字段记录，训练代码和定向测试均可复核。[中性监督 `neutral_loss`](../../../ads/vector_planner/inD/repair.py) · [定向测试](../../../ads/tests/test_curved_planners.py)
 
+[开发放行复核](../../../ads/vector_planner/inD/development.py)读取[搜索隔离回执](vector_planner/search/verification.json)和四个检查点的逐例结果。独立评价使用第 250 步权重，[跨环境排序](../../../hierarchical_world_model/comparison/deepening_pillars.py)另用第 400 和 800 步权重。第 600 步保留[开发判定](vector_planner/repair/development/20260926/600/decision.json)、原始评价和训练回执。重新执行这一候选需要恢复两组权重。
+
+第七轮开发判定可从封存结果复算。重开该轮[独立评价](vector_planner/evaluation/seal.json)还需原来的六份搜索执行表、四份历史隔离输入和 `evaluation/references.npz`。这些文件在本地已缺失。
+
 ## 已发布独立评价
 
 第七轮冻结权重后一次封存长尾、常规各 5,000 个独立生成测试实例。种子场景和外生随机流均与前三次终测的 30,000 个生成实例、搜索、开发及两组保持面板零重合。六段固定留出录像的 1,813 窗用于回归。主种子执行 35,439 次，三种子共执行 82,691 次，均采用纯权重推理，软件回退为零。固定录像本轮执行 12,691 次，VectorPlanner 历次累计执行 50,764 次，归档外部策略另有 1,813 次。[独立封存](vector_planner/evaluation/seal.json) · [固定录像清单](vector_planner/cohorts/recorded_panel.json)

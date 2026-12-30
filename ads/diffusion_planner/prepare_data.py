@@ -17,7 +17,6 @@ from ads.common.instances import file_hash, json_hash
 from ads.common.nuplan.prepare_data import DATA_PROTOCOL, SEED, WORKSPACE, session_id
 from ads.common.nuplan.verify_data import REPORT
 from ads.common.reporting import write_json
-from tools.artifact_paths import resolve_artifact_path
 
 ROOT = DATA_PROTOCOL / "nuplan-v1.1/retention"
 MANIFEST = DATA_PROTOCOL / "nuplan-v1.1/retention/scenes.json"
@@ -289,57 +288,6 @@ def prepare(workers=4):
     write_json(MATERIAL_REPORT, report)
     print(f"Native material preparation complete: {MATERIAL_REPORT}", flush=True)
     return report
-
-
-def load_training_samples(report_path=MATERIAL_REPORT, *, purpose="replay"):
-    report = json.loads(resolve_artifact_path(report_path).read_text())
-    if (
-        report["status"] != "passed"
-        or report["model_config_sha256"] != file_hash(CONFIG)
-        or report["manifest_sha256"] != file_hash(MANIFEST)
-    ):
-        raise ValueError("Native material/config verification differs")
-    samples = []
-    keys = (
-        "ego_current_state",
-        "neighbor_agents_past",
-        "static_objects",
-        "lanes",
-        "lanes_speed_limit",
-        "lanes_has_speed_limit",
-        "route_lanes",
-        "route_lanes_speed_limit",
-        "route_lanes_has_speed_limit",
-    )
-    for row in report["scenes"][purpose]:
-        if (
-            row["source"]["purpose"] != purpose
-            or file_hash(row["path"]) != row["sha256"]
-        ):
-            raise ValueError("Native retention material identity mismatch")
-        with np.load(resolve_artifact_path(row["path"]), allow_pickle=False) as data:
-            neighbors = data["neighbor_agents_future"][:10]
-            target = np.concatenate(
-                (data["ego_agent_future"][None], neighbors), axis=0
-            ).astype(np.float32)
-            valid = np.concatenate(
-                (np.ones((1, 80), bool), np.any(neighbors != 0, axis=-1)), axis=0
-            )
-            samples.append(
-                {
-                    "features": {key: data[key].copy() for key in keys},
-                    "target": target,
-                    "future_valid": valid,
-                    "scene_id": row["scene_id"],
-                    "domain": "native",
-                    "source": "nuplan_train",
-                    "purpose": "repair" if purpose == "replay" else "development",
-                    "label_source": "native",
-                    "instance_id": row["scene_id"],
-                    "frame_id": 0,
-                }
-            )
-    return samples
 
 
 def main():

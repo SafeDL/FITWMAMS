@@ -8,7 +8,6 @@ from tools.artifact_paths import PROJECT_ROOT, resolve_artifact_path
 
 RESULTS = PROJECT_ROOT / "results/hierarchical_world_model/highD"
 REFERENCE_ASSETS = RESULTS / "evidence/reference/frozen_assets.json"
-WORLD_CONFIG = "hierarchical_world_model/config.yaml"
 WORLD_SELECTION = "results/hierarchical_world_model/highD/model_assets/selection.json"
 RELOCATED_LANE_MODEL_MTIME_NS = 1796885628287555267
 

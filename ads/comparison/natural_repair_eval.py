@@ -303,7 +303,7 @@ def read_cross_world(out_root=ADS, *, include_controls=False, limit=cross.PANEL_
         keys, roots, digest = cross.panel_ids(group)
         keys = keys[:limit]
         width = 8 if group == "rounD" else 16
-        stage_weights = stage_acceptance.weights(group)
+        stage_weights = stage_acceptance.baseline_weights(group)
         weights = {k: stage_weights[k] for k in cross.CONTROLS}
         weights.update(new_weights(group, out_root, include_controls=include_controls))
         for start in range(0, limit, width):

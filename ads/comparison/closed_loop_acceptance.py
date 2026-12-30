@@ -55,7 +55,7 @@ def names(group):
     return (*models.CONTROLS, *training.CANDIDATES, *extra)
 
 
-def weights(group):
+def baseline_weights(group):
     domain, planner = GROUPS[group]
     root = training.training(group)
     spec = json.loads((root / "protocol.json").read_text())
@@ -68,6 +68,16 @@ def weights(group):
     if group == "diffusion_planner":
         result[models.B] = released[native.ARMS[-1]]
         assert result[models.B] == BRAKING_SHA256
+    return result
+
+
+def weights(group, *, required=None):
+    """默认校验全部模型文件。仅复算分片时传空元组，执行时指定所需策略。"""
+    if required is None:
+        required = names(group)
+    result = baseline_weights(group)
+    domain, _ = GROUPS[group]
+    root = training.training(group)
     summary = pd.read_csv(
         TABLES / "closed_loop/training_summary.csv",
         dtype={"group": str, "candidate": str, "weight_sha256": str},
@@ -80,8 +90,20 @@ def weights(group):
         if name in result:
             continue
         dest = root / name
-        assert training.fit.complete(dest), dest
         receipt = json.loads((dest / "receipt.json").read_text())
+        path = dest / "weights.pth"
+        if name not in required and name in training.CANDIDATES and not path.exists():
+            if (
+                path.is_symlink()
+                or receipt["shield"]
+                or receipt["protocol"] != sha256(root / "protocol.json")
+                or receipt["selected"] != 32
+                or expected.at[name, "selected"] != 32
+                or receipt["weight"] != expected.at[name, "weight_sha256"]
+            ):
+                raise ValueError(f"固定 32 例对照的训练回执与冻结记录不符: {dest}")
+        elif not training.fit.complete(dest):
+            raise ValueError(f"缺少完整权重回执: {dest}")
         assert receipt["group"] == group and receipt["candidate"] == name
         assert receipt["updates"] == training.UPDATES[domain] and receipt["all_finite"]
         digest = receipt["weight_sha256"]
@@ -96,7 +118,7 @@ def weights(group):
 
 
 def policy(group, name):
-    if name not in weights(group):
+    if name not in weights(group, required=(name,)):
         raise ValueError(f"未登记策略 {group} {name}")
     if name in (*models.CONTROLS, models.B):
         return models.policy(group, name)
@@ -119,7 +141,7 @@ def init_worker():
 @lru_cache(None)
 def worker_weights(group):
     """核对父进程任务中的摘要。权重与解码图均在该进程内保持不变。"""
-    return weights(group)
+    return weights(group, required=())
 
 
 @lru_cache(None)
@@ -291,7 +313,7 @@ def input_batches(domain, roster):
 def tasks(group, out_root, selected=None):
     domain, planner = GROUPS[group]
     root = Path(out_root) / domain / planner / "closed_loop/acceptance"
-    sealed = weights(group)
+    sealed = weights(group, required=selected or names(group))
     batches = list(input_batches(domain, registry(domain)))
     for name in selected or names(group):
         for source, digest, records in batches:

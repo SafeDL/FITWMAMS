@@ -1,6 +1,6 @@
 # rounD 交通世界与物理准入
 
-当前移交与接管实验见[定向共形覆盖率](conformal_handover/coverage.csv)、[风格接管续演](style_takeover/benchmark_a_test.csv)和[跨域联合评价](../dataset_comparison/handover_deepening/integrated/benchmark_b.csv)。
+当前论文使用[深化联合评价](../dataset_comparison/handover_deepening/integrated/benchmark_b.csv)。[首轮覆盖率](conformal_handover/coverage.csv)和[首轮风格接管](style_takeover/benchmark_a_test.csv)保留供回归核对。
 
 复核离场前后的响应时，使用共同的[交互机会](response/opportunities.csv)与[背景车记录](response/background.csv)，再分别读取[原始响应](response/responses.csv)和[离场回放响应](response/exit_replay/responses.csv)。
 

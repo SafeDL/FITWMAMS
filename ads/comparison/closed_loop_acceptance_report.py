@@ -254,7 +254,7 @@ def read(group, out_root=ADS, *, core_weights=None):
     """核心层复用已封存基线，新增策略的结果从指定目录读取。"""
     n = study.N if core_weights is None else study.panel.intake.CORE
     domain, planner = study.GROUPS[group]
-    weights = study.weights(group)
+    weights = study.weights(group, required=())
     if set(weights) != set(study.names(group)):
         raise ValueError(f"{group} 验收方案不完整")
     roster = sealed_registry(domain, n)

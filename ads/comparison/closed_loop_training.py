@@ -277,24 +277,6 @@ def _check_draws(domain, samples):
     return count
 
 
-def dry_case(group, row, out_root):
-    """单例冒烟只检验特征、原生抽样与隔离，不写正式协议和权重。"""
-    domain, _ = GROUPS[group]
-    torch.set_num_threads(1)
-    source = retention_source(group, out_root)
-    with supply.typed_inputs(), counterfactual_world.integrated_world(domain):
-        samples = pool(group, pd.DataFrame([row]), *runtime(group), out_root)
-    data, count = samples[0]
-    return {
-        "group": group,
-        "arm": row["arm"],
-        "frames": len(data["actor"] if domain == "exiD" else data),
-        "corrections": count,
-        "draws": _check_draws(domain, samples),
-        "overlap": source["overlap"],
-    }
-
-
 def _protocol(group, out_root):
     domain, planner = GROUPS[group]
     root = supply.folder(group, out_root)

@@ -97,7 +97,9 @@ $$
 
 ### 本地权重与材料
 
-历史训练权重保存在本地 `execution/`。冻结清单保留了历史回放和示范的路径，其中部分缓存和张量已缺失。
+历史训练权重保存在本地 `execution/`。等费用搜索的本地划分报告 `../search/materials/report.json` 记录了 1,433 条训练示范和 537 条留出示范。原场景和监督张量已缺失，三份重复登记这些路径的清单已清理。排重仍需[历史隔离输入](../../training_inputs/README.md)中的 `historical_exclusions.csv`。
+
+核对三子集的 4,724 条历史候选时，按 `materials/split.json` 定位各子集的训练与验证名单，再从 `materials/exclusions.json` 查被排除的实例及原因。两份重复列出原路径的索引已清理。
 
 ## 无护盾制动保持补充实验
 

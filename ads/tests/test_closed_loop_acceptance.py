@@ -1,5 +1,6 @@
 """冻结验收、配对归因、交通世界切换与图件契约。"""
 
+import json
 import re
 from contextlib import contextmanager, nullcontext
 from itertools import product
@@ -20,6 +21,44 @@ from ads.comparison import closed_loop_figures as figures
 from ads.comparison import cross_world_robustness as cross
 from ads.comparison.protocol import ADS, sha256
 from tools import figure_paths
+
+
+def test_retired_checkpoint_only_for_sealed_reports(tmp_path, monkeypatch):
+    group, name = "carl", study.OFFLINE
+    root = tmp_path / "closed_loop"
+    dest = root / "training" / name
+    dest.mkdir(parents=True)
+    protocol = dest.parent / "protocol.json"
+    protocol.write_text("{}")
+    weights = dest / "weights.pth"
+    weights.write_bytes(b"original")
+    digest = sha256(weights)
+    receipt = dict(
+        group=group, candidate=name, selected=32, weight=digest, weight_sha256=digest,
+        protocol=sha256(protocol), shield=False, all_finite=True,
+        updates=study.training.UPDATES["highD"],
+    )
+    path = dest / "receipt.json"
+    path.write_text(json.dumps(receipt))
+    pd.DataFrame([receipt]).to_csv(root / "training_summary.csv", index=False)
+    monkeypatch.setattr(study, "TABLES", tmp_path)
+    monkeypatch.setattr(study, "baseline_weights", lambda _: {})
+    monkeypatch.setattr(study, "names", lambda _: (name,))
+    monkeypatch.setattr(study.training, "training", lambda _: dest.parent)
+    monkeypatch.setattr(study.training, "CANDIDATES", (name,))
+    assert study.weights(group) == {name: digest}
+    weights.write_bytes(b"changed")
+    with pytest.raises(AssertionError):
+        study.weights(group, required=())
+    weights.unlink()
+    assert study.weights(group, required=()) == {name: digest}
+    with pytest.raises(FileNotFoundError):
+        study.weights(group)
+    with pytest.raises(FileNotFoundError):
+        study.policy(group, name)
+    path.write_text(json.dumps(dict(receipt, weight="changed", weight_sha256="changed")))
+    with pytest.raises(ValueError, match="训练回执"):
+        study.weights(group, required=())
 
 
 def test_cross_world_verification_never_simulates_missing_batches(tmp_path, monkeypatch):

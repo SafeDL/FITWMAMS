@@ -344,16 +344,6 @@ def batch_items(cases,roster,group,start):
     return [bench.mech.source.load(domain,cases[key],roster.at[key,"root"]) for key in keys]
 
 
-def panel_sanity(group):
-    cases,roster,old = panel_inputs(group)
-    batch = batch_items(cases,roster,group,0)
-    with flow_decoder_graph(bench.mech.panel.joint.traffic.policy("Base").network) if group=="rounD" else nullcontext():
-        sanity(group,batch,old)
-        for name in ("hop1","hop2",B3):
-            outputs,duration = panel_run(bench.mech.panel.domain,batch,name)
-            print(group,name,duration,outputs[0][0],flush=True)
-
-
 def panel_events(domain,trace,controller):
     if domain=="highD":
         return cascade.high_events(trace,controller)

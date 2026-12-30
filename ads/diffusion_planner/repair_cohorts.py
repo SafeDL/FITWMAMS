@@ -20,7 +20,6 @@ SETTINGS = REPO_ROOT / "ads/configs/highd.yaml"
 OUTPUT = REPO_ROOT / "results/ads/highD/diffusion_planner/repair"
 FINAL = OUTPUT / "independent"
 ARCHIVE = REPO_ROOT / "results/ads/highD/failure_search"
-HISTORY = REPO_ROOT / "results/ads/highD/training_inputs/baseline_corrections"
 PRIOR = REPO_ROOT / "results/ads/highD/training_inputs"
 RUN = "diffusion_planner_three_source_repair"
 WORK = REPO_ROOT / "results/ads/highD/diffusion_planner/repair/execution"
@@ -75,28 +74,6 @@ def verify(ref):
 def cohort_settings(run):
     settings = yaml.safe_load(SETTINGS.read_text())
     return {**settings, "run_kind": run}
-
-
-def checked_inputs(path, *, purpose, kind, digest):
-    if file_hash(path) != digest:
-        raise ValueError("frozen evaluation identity manifest changed")
-    rows = read(path)
-    ids, roots, external = set(), set(), set()
-    for row in rows:
-        if file_hash(row["path"]) != row["file_sha256"]:
-            raise ValueError("evaluation input bytes changed")
-        instance = GeneratedInstance.load(row["path"])
-        exogenous = array_hash(instance.event.exogenous_state.as_dict(), {})
-        if (instance.instance_hash != row["instance_id"] or instance.root_sample_id != row["root"]
-                or exogenous != row["exogenous_sha256"] or instance.purpose != purpose
-                or instance.source_kind != kind):
-            raise ValueError("evaluation instance identity, use or complete random realization differs")
-        if row["instance_id"] in ids or row["root"] in roots or exogenous in external:
-            raise ValueError("evaluation has related variants rather than independent generated inputs")
-        ids.add(row["instance_id"])
-        roots.add(row["root"])
-        external.add(exogenous)
-    return rows
 
 
 def save_checkpoint(policy, path):

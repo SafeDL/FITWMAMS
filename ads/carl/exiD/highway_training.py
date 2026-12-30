@@ -1,4 +1,4 @@
-"""Projected, symmetric pure-weight fine-tuning of the exiD CaRL highway Base."""
+"""Rebuild the exiD CaRL training streams and check execution-aligned targets."""
 
 import shutil
 from collections import defaultdict
@@ -16,13 +16,9 @@ from ads.carl.exiD.training_inputs import load_batch
 from ads.carl.repair_objective import actor
 from ads.common.new_ads_cases import freeze
 from process_dataset.shared.recording_split import SEED, sha256
-from tools.artifact_paths import (
-    resolve_artifact_path,
-)
+from tools.artifact_paths import resolve_artifact_path
 
 UPDATES = 250
-STABILITY_SEEDS = (SEED + 1, SEED + 2)
-STABILITY_OUTPUT = ROOT / "repair/seed_stability"
 FEATURE_KEYS = ("bev_semantics", "measurements", "value_measurements")
 KEEP_BUCKETS = ("high_speed_cruise", "following_brake", "curved_ramp", "edge_recovery")
 
@@ -205,33 +201,3 @@ def verify_alignment(anchors, assets, manifest):
             },
         },
     )
-
-
-def correction_loss(network, files, by_file, device, assets, direction_weight, case_weights):
-    losses = execution_loss(network, files, device, assets)
-    paired = [i for i, file in enumerate(files) if by_file[file].get("alternative")]
-    if paired:
-        other = [by_file[files[i]]["alternative"] for i in paired]
-        second = execution_loss(network, other, device, assets)
-        first = losses[paired]
-        target = torch.minimum(first, second)
-        for pos, i in enumerate(paired):
-            r = by_file[files[i]]
-            preference = r.get("preference", 0)
-            if preference not in (-1, 0, 1):
-                raise ValueError("Undefined directional evidence")
-            if preference:
-                preferred = first[pos] if (preference < 0) == (r["bucket"] == "yield") else second[pos]
-                target = target.index_add(
-                    0, torch.tensor([pos], device=device), (direction_weight * preferred).view(1)
-                )
-        losses = losses.index_copy(0, torch.tensor(paired, device=device), target)
-    return (losses * losses.new_tensor([case_weights[by_file[f]["instance_id"]] for f in files])).mean()
-
-
-
-
-
-
-
-

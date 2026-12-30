@@ -111,3 +111,36 @@
     - **逐项核对结论：** 主实验、基线和消融统计须可追溯至既有封存结果、协议与统计脚本，保留支撑理论边界的证明及影响方法定型的关键负结果。
     - **区分统计复算与新场景补充：** 如实区分“已封存结果的只读复算”与“按需基于冻结生成模型和权重开展新零重叠场景补充”；历史旧批次缺失时，以既有封存结果的只读复算满足首投需求，仅在审稿返修确有要求时再行补测。
     - **按实际用途清理：** 按 [CLEAN.md](CLEAN.md) 第 3 节清理冗余旧脚本、试跑产物与重复副本，保留原始冻结标识与统计口径。
+    - **模拟审稿双约束（不管语言、仅依文本评审）：** 开展模拟审稿与投稿前自审时，须严格在两项前提下评审：（1）**不管语言**——不将中文/英文语种载体、中英切换或纯文字润色作为审稿问题（中文稿面向英文顶刊投稿，评审聚焦研究问题、方法创新、论文结构、论证逻辑与实验证据本身）；（2）**仅看文本、不对代码**——严格以真实审稿人视角，仅依据论文正文、图表及补充材料文本评审，**不对照仓库源代码、工程脚本或本地内部记录挑刺**（源码与源表核查仅限作者侧核验事实，不作为模拟审稿人的输入或意见来源）。
+
+---
+
+## 7. 论文正式实验白名单与历史数据禁用范围
+
+17. **先确定研究问题和比较条件，再选择证据。**
+
+    论文的核心贡献是自动驾驶长尾场景测试框架。依次检验长尾分布构建、交互式交通仿真、等预算自适应失效搜索，最后用策略修复验证失效案例的应用价值。以 highD 解释机制，跨域结论覆盖实际检验的全部路网和策略。优先展示直接检验创新机制、有同条件对照、能从封存记录复算的证据。可以调整案例、图型和叙述顺序，不能按收益大小、显著性、方向或图面效果选择版本、种子、子集和分母。
+
+    正文、摘要、补充材料、图注和答审统一从[论文取数索引](../results/README.md)定位源表。[v9 正文](../manuscript/中文初稿+v9.docx)和[补充材料](../manuscript/中文初稿+v9_补充材料.docx)用于定位问题与表号。旧稿、实验台账、图中取整值及全仓搜索结果不能直接作为数值来源。改版后按研究问题匹配，表号随文稿更新。
+
+18. **正式实验白名单。** 下表文件名相对于对应的链接目录。白名单限定到实验用途、数据行和统计口径。同目录的其他文件不自动取得主结果资格。
+
+    | 论文用途 | 正式来源与选行依据 | 禁止混用 |
+    | --- | --- | --- |
+    | 表 I、S4　自然分布与模型规模 | [源窗分母](../results/ads/dataset_comparison/source_denominators.csv)分列 `source`、`tail`、`tail_retained`。[全量标定](../results/evt/)用 highD 的 `evt_model.json`，其余三域用各域 `evt_population.json`。参数与开销用[开销表](../results/ads/dataset_comparison/closed_loop/efficiency_summary.csv) | [留出校准](../results/evt/dataset_comparison/calibration.csv)只评价整录像泛化。`refit.csv` 只作重拟合对照。不得用留出标尺替换全量标尺，或用全量拟合声称独立验证 |
+    | 表 II　合规交付与风险配额 | [配额实验](../results/ads/dataset_comparison/risk_quota/)中 `conditional_knots.csv` 取 `method=evt` 的 64 个固定初态。`quota_comparison.csv` 按域、策略、规模、方法和配比定位，主配额用 `evt` 的 3:2:1、2:2:2、1:2:3。exiD 每组 600 例，其余每组 1,200 例。等步可避免数取 `equal_qualified`，自由抽样用 `free`，同策略核对 `equal_steps` | 四域统一 600 例仅用于共同规模比较，单独标注。禁止把 `qualified`、`equal_failures`、`equal_qualified` 互换。上级目录的 `risk_quota.csv`、`risk_mixtures.csv` 为早期开发结果 |
+    | 表 II　风险档与违规暴露 | [经验移交分档](../results/ads/dataset_comparison/risk_quota/quota_bands.csv)比较同一长尾池 B1 与 B3，取 `vs_B1_rr` 和单侧 Fisher 检验。[跨世界富集](../results/ads/dataset_comparison/closed_loop/risk_enrichment_across_worlds.csv)的本文方法取 `world=integrated_handover`，按终点报告站点标准化 B0 与 B3 及单侧 CMH 检验 | 16 对经验误差移交仅用于指定基线。分清配额划分方法 `method=empirical` 与交通环境 `world=empirical_handover`。不得把长尾档间倍率写成相对自然总体的倍率 |
+    | 表 III　交通保持、交互及风格 | [联合验证](../results/hierarchical_world_model/dataset_comparison/handover_deepening/integrated/)取 `method` 或 `variant` 为 `M2-Final` 开头的行。覆盖取 `coverage.csv` 的 Test 总体，事实误差取 `spatial_factual.csv` 的 `full_ade`，续演与闭环分别取 `benchmark_a.csv`、`benchmark_b.csv`。[传播消融](../results/hierarchical_world_model/dataset_comparison/handover_deepening/upgrades/cascade_summary.csv)、[行为分布](../results/hierarchical_world_model/dataset_comparison/handover_deepening/four_pillars/pillar1_post_handover_realism.csv)和[外部对照](../results/hierarchical_world_model/dataset_comparison/handover_deepening/external_npc/)分列 | [首轮事实对照](../results/hierarchical_world_model/dataset_comparison/conformal_handover/factual_accuracy.csv)仅取相同窗口的指定基线。事实窗口总数与可评分数分列，ADE 按非缺失窗口计算。禁止用首轮共形、风格试验、单跳或单组件消融代替完整模型 |
+    | 表 IV　策略排序 | [排序实验](../results/hierarchical_world_model/dataset_comparison/handover_deepening/four_pillars/)使用 `pillar4_planner_outcomes.csv` 与 `pillar4_ranking_consistency.csv`，固定策略组、检查点、场景和终点 | 保留并列及反转。旧检查点是排序对照，不代表最终修复效果。不得把任一环境的排序当作道路真值 |
+    | 表 V、S5　失效发现与覆盖 | [闭环实验](../results/ads/dataset_comparison/closed_loop/)的 `discovery_alignment_run0_summary.csv` 按五套策略、四种方法、每轮 450,000 物理步报告首轮。仅 exiD、rounD 用 `discovery_exid_round_3round_summary.csv` 报三轮配对均值。`search_avoidability.csv`、`search_diversity.csv`、`search_diversity_sites.csv` 用于复验与覆盖分解 | 首轮不冒充三轮均值或公共随机数配对。区分去重有效失效 F、通过替代行为复验的 Q、独立种子数和最大单种子占比。早期等秒搜索、暂停的搜索及开发筛选不能替代正式四方法比较 |
+    | 表 V　交还与选材 | [交还交集](../results/ads/dataset_comparison/closed_loop/handback_intersection_summary.csv)按 `scope=single_ads` 区分三轮供材池、交还通过数与入选数。[选材表](../results/ads/dataset_comparison/closed_loop/natural_repair_capacity.csv)取 `candidate=minimal_k_star_natural` | 730 例和 4,477 例先导均不能并入正式供材。三轮合并池、三轮均值和单轮发现数分别统计，汇总行不得重复计入 |
+    | 表 VI–VII、S6–S8　独立评价与敏感性 | [投稿统计](../results/ads/dataset_comparison/closed_loop/)用 `paired_score_statistics.csv`、`cross_world_score_statistics.csv`，按 `group`、`prior` 或 `world`、`control`、`endpoint` 取数。长尾与自然各 5,000 个场景，跨环境每套 1,024 个，实际分母取 `pairs`。支持范围、风险和交互分解分别用 `observed_support_sensitivity.csv`、`round_b1_risk_decomposition.csv`、`round_b1_social_sensitivity.csv` 和 `strata_12cell_table.csv` | 五套策略均须核对，不能按 `journal_core` 筛掉策略。Base 与 Natural-Keep-Only 分列。禁止以早期 `paired_safety.csv`、含护盾部署、开发门控或带扩展层的 7,500 例结果替代独立核心层 |
+    | 表 S7　训练对照 | 固定 32 例、DP-B、固定一步和全程教师仅用于指定对照。按[核心层读取逻辑](../ads/comparison/closed_loop_acceptance_report.py)对齐 5,000 个实例和随机流，用[多方案配对](../results/ads/dataset_comparison/closed_loop/natural_repair_acceptance_paired_effects.csv)核查对应策略与对照 | 旧 `acceptance_*.csv`、`cross_world_*.csv` 中的阶段 10 汇总不能替代核心层重算。旧表的保守区间不能标成 Tango 区间 |
+
+    生成分布、轨迹案例、刺激强度和补充图沿用[图件索引](../figures/README.md)中对应实验的逐例源数据和绘图脚本，核对脚本读取的策略、环境、规模与样本名单。个案只说明过程。新增实验先冻结预算、比较组、评价指标与复验条件，再独立核验并明确其证据用途，不能自动覆盖本表。
+
+19. **冲突裁决与安全清理。**
+
+    - 每个拟报告数值须能定位到源文件、筛选键、统计单位、分母和计算方法。先核对录像划分、模型与权重、场景池、随机流、交通环境、预算、复验与截尾。不同条件分列解释。同条件数值冲突时，从冻结名单与逐例分片按原协议复算。未查清前暂停引用争议值，保留相关证据。
+    - 写作前执行 `python -m ads.comparison.submission_audit --verify`。九表以外按[只读复算命令](../ads/README.md#复核)及对应模块单独核对。核验通过只说明指定源表可复算，稿件数字和图注还须逐项比对。不得在核验时覆盖源表。
+    - 可清理已被替代且无独立用途的缓存、候选权重、重复分片和中间训练材料。保留正式对照、关键负结果及停止依据、身份排除名单、训练与运行依赖和封存复核输入。旧明细仅用于排重时，提取必要标识，逐项核对清理前后排除集合相等。严禁按结果好坏决定去留。

@@ -1,6 +1,0 @@
-dataset,ads,policy,pairs,base,keep,repaired,removed,added,base_collisions,repaired_collisions,base_offroad,repaired_offroad,base_stalled,repaired_stalled,both_safe,progress_delta_m,delta_pp,lo_pp,hi_pp,exact_p
-highD,carl,carl_adaptive_matched_tail,256,23,,15,11,3,7,4,16,11,0.0,0.0,230,-2.404453576129416,-3.125,-5.859375,-0.390625,0.057373046875
-highD,diffusion_planner,recent,256,38,,4,37,3,38,4,0,0,0.0,0.0,215,26.219758322072583,-13.28125,-17.96875,-8.984375,1.946500560734421e-08
-exiD,carl,pure_weight,56,31,30.0,28,3,0,19,19,12,10,,,25,0.6397955229682083,-5.357142857142857,-12.5,0.0,0.25
-rounD,flow_planner,pure_weight,32,11,11.0,6,6,1,11,5,0,1,,,20,-1.4501304324015947,-15.625,-31.25,0.0,0.125
-inD,vector_planner,pure_weight,40,20,20.0,20,0,0,9,9,11,11,,,20,-0.03488195375730703,0.0,0.0,0.0,1.0

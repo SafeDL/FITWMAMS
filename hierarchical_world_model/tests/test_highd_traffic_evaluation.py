@@ -203,32 +203,6 @@ def test_road_actions_match_direct_frozen_policy_with_the_same_inputs():
         previous = actual
 
 
-def response_fixture():
-    trace = {
-        "states": np.zeros((149, 7, 6), np.float32),
-        "actions": np.zeros((149, 6, 2), np.float32),
-        "crashed": np.zeros((149, 7), bool),
-        "pairs": np.zeros((149, 7, 7), bool),
-    }
-    trace["states"][:, 0, 0] = 30
-    trace["states"][..., 2] = 20
-    natural = {k: v.copy() for k, v in trace.items()}
-    spec = {
-        "actor": 0,
-        "onset_frame": 25,
-        "kind": "acceleration",
-        "cohort": "existing",
-        "case": 1,
-        "row": 0,
-        "recording": 4,
-        "sequence_id": "nat_04_000001_000001",
-    }
-    arrays = {
-        "vehicle_dimensions": np.tile(np.array([4.8, 1.8], np.float32), (1, 7, 1))
-    }
-    return trace, natural, spec, arrays
-
-
 # Generated background vehicles
 
 def test_online_world_commits_and_redecides_every_25hz_tick() -> None:

@@ -1758,12 +1758,32 @@ def _identity_inputs(domain):
     return config, split["val"]
 
 
+def save_identity_inputs(domain):
+    """Extract the original adjacent pairs used by the frozen identity replay."""
+    _, records = _identity_inputs(domain)
+    for rec in records:
+        dest = folder(domain) / f"val_{rec:02}_identity.npz"
+        with np.load(folder(domain) / f"val_{rec:02}_scores.npz") as scores:
+            adjacent = np.flatnonzero(scores["adjacent"])
+            sample = np.random.default_rng(SEED + rec).permutation(adjacent)[:512]
+            np.testing.assert_array_equal(sample, scores["sample"])
+            pairs = {
+                key: scores[key]
+                for key in ("pred_ego", "true_other", "size_ego", "size_other")
+            }
+            if any(len(data) != len(sample) for data in pairs.values()):
+                raise ValueError(f"{domain} Val {rec} 车对与抽样索引不一致")
+            pairs.update(sample=sample, identity=scores["identity"][sample])
+        with dest.open("xb") as output:
+            np.savez_compressed(output, **pairs)
+
+
 def identity_audit(domain):
-    """Replay only the frozen Val scores, without running a new panel."""
+    """Replay the frozen Val pairs without running a new panel."""
     config, records = _identity_inputs(domain)
     total = failed = 0
     for rec in records:
-        with np.load(folder(domain) / f"val_{rec:02}_scores.npz") as z:
+        with np.load(folder(domain) / f"val_{rec:02}_identity.npz") as z:
             for a, b, u, v in zip(
                 z["pred_ego"],
                 z["true_other"],
@@ -2302,6 +2322,8 @@ if __name__ == "__main__":
     action, *args = sys.argv[1:]
     if action == "validate":
         validate(*args)
+    elif action == "identity_inputs":
+        save_identity_inputs(*args)
     elif action == "identity":
         save_identity(*args)
     elif action == "fast_check_blind":

@@ -375,7 +375,7 @@ def run(*, limit=None, out_root=ADS, group=None, policies=None, workers=None, ve
             and set(selected) <= set(names(key))
         ):
             raise ValueError(f"{key} 须选基准与至少一套可用对比策略")
-        weights = acceptance.weights(key)
+        weights = acceptance.weights(key, required=() if verify else selected)
         for name in selected:
             rows = _execute(key, name, weights[name], limit, workers, out_root, verify=verify)
             if len(rows) != len(WORLDS) * limit:

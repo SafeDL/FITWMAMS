@@ -144,7 +144,7 @@ highD 说明方法，另外三域检验相同方法在匝道、环岛与路口�
 
 inD 的换出组与换入组分别有 46 起和 61 起碰撞，碰撞率从 23.00% 升至 30.50%。越界从 32 起增至 50 起，越界率从 16.00% 升至 25.00%。两组综合违规率相差 16.50 个百分点。计入两份名单共有的 400 例后，整批差值为 33/600，即 5.50 个百分点。
 
-主种子为 `20260926`。图中直接采用[原 600 例名单](../results/ads/dataset_comparison/risk_quota/quota_roster.csv)，每套 ADS 的三种配额保持站点构成不变。按组累加共 9,000 例次，其中 88 例次背景无效，均保留在分母中。由于部分场景被复用，三种配比不能视为独立重复。表 III 的最大交付规模仍为 highD、rounD、inD 每组 1,200 例，exiD 每组 600 例。两种规模的结果及 exiD 库存约束见[交付规模核查](../doc/exiD_quota_scale.md)。
+主种子为 `20260926`。图中直接采用[原 600 例名单](../results/ads/dataset_comparison/risk_quota/quota_roster.csv)，每套 ADS 的三种配额保持站点构成不变。按组累加共 9,000 例次，其中 88 例次背景无效，均保留在分母中。由于部分场景被复用，三种配比不能视为独立重复。表 III 的最大交付规模仍为 highD、rounD、inD 每组 1,200 例，exiD 每组 600 例。两种规模的结果见[配额对比](../results/ads/dataset_comparison/risk_quota/quota_comparison.csv)。按站点和风险档核对 exiD 的[可用库存与缺额](../results/ads/dataset_comparison/risk_quota/quota_cells.csv)。
 
 **同样的仿真预算能发现多少有效失效？** [原等预算对照](../results/ads/dataset_comparison/risk_quota/quota_comparison.csv)单独报告自由抽样和高风险配额（1∶2∶3）的有效失效数（`equal_failures`）。highD CaRL 为 24 对 30，highD Diffusion Planner 为 34 对 46，exiD 为 181 对 179，rounD 为 448 对 555，inD 为 545 对 565。各组结果对应一次冻结的随机顺序。预算在同一套 ADS 内对齐，含全池筛查、ADS 执行和复验步数。exiD 两组均交付 600 例，预算内分别完成 599 和 560 次 ADS 执行。
 

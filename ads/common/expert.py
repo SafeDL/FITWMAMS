@@ -1,6 +1,5 @@
-"""Bounded closed-loop expert; only validated successful executions yield labels."""
+"""Generate, execute and rank closed-loop expert candidates."""
 
-import time
 from dataclasses import dataclass, replace
 
 import numpy as np
@@ -181,35 +180,3 @@ def expert_rank(execution, event):
     if len(normalized) > 1:
         smoothness += float(np.square(np.diff(normalized, axis=0)).mean())
     return True, -intent_change, -smoothness, execution.reward, execution.progress
-
-
-def successful_expert(instance, factory, *, budget=128):
-    if not 1 <= budget <= 128:
-        raise ValueError("expert candidate budget must be in [1,128]")
-    started = time.perf_counter()
-    executions, tried = [], set()
-    coarse = coarse_candidates(instance.event)[: min(64, budget)]
-    for candidate in coarse:
-        executions.append(execute_candidate(instance, factory, candidate))
-        tried.add(candidate)
-    coarse_count = len(executions)
-    rank = lambda execution: expert_rank(execution, instance.event)
-    leaders = sorted(executions, key=rank, reverse=True)[:8]
-    for candidate in refine_candidates([e.candidate for e in leaders]):
-        if len(executions) == budget:
-            break
-        if candidate not in tried:
-            executions.append(execute_candidate(instance, factory, candidate))
-            tried.add(candidate)
-    success = [e for e in executions if e.success]
-    return (max(success, key=rank) if success else None), {
-        "instance_hash": instance.instance_hash,
-        "candidates": len(executions),
-        "candidate_budget": budget,
-        "coarse_candidates": coarse_count,
-        "refined_candidates": len(executions) - coarse_count,
-        "successful_candidates": len(success),
-        "qualified_demonstration": bool(success),
-        "selection_rule": "minimum_intent_change_then_smoothness_v1",
-        "elapsed_s": time.perf_counter() - started,
-    }

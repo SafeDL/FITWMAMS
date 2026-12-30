@@ -191,7 +191,7 @@ def _weight(group, name, out_root):
     domain, planner = supply.GROUPS[group]
     if name in BASELINES:
         if domain != "highD":
-            return stage_acceptance.weights(group)[name]
+            return stage_acceptance.baseline_weights(group)[name]
         spec = json.loads((training.train_dir(group) / "protocol.json").read_text())
         assert (spec["group"], spec["domain"], spec["planner"]) == (group, domain, planner)
         assert spec["master"] == SEED and not spec["shield"]

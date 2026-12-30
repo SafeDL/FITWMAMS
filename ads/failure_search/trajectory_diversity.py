@@ -9,23 +9,6 @@ import pandas as pd
 from scipy.optimize import linear_sum_assignment
 
 RADII_M = (0.25, 0.5, 1.0, 2.0, 4.0)
-CONTRACT = {
-    "schema": "precontact_assignment_rms_v1",
-    "dt_s": 0.04,
-    "phase_samples": 31,
-    "coordinates": "road axes, initial ego origin; NPC positions relative to ego",
-    "participant_matching": "minimum total squared trajectory RMS, no actor IDs",
-    "different_actor_counts": "separate strata, infinite cross-stratum distance",
-    "horizon": "strictly before first ego contact, including initial state",
-    "different_lengths": "linear interpolation on normalized observed phase [0,1]",
-    "duration_scale_m_per_s": 2.0,
-    "distance_m": "max(ego displacement RMS, assigned NPC relative-position RMS, 2*abs(duration difference))",
-    "radii_m": list(RADII_M),
-    "cover": "deterministic farthest-first maximal radius-separated representatives; approximate cover, not exact clustering",
-    "interpretation": "geometric pre-contact shape and duration; context classes and root counts reported separately",
-}
-
-
 def representation(states, valid, *, dt_s=0.04, samples=31):
     states = np.asarray(states, dtype=np.float64)
     valid = np.asarray(valid, dtype=bool)
@@ -129,5 +112,3 @@ def counts(data, signature, shapes, steps):
         for radius in RADII_M:
             result[f"{name}_cover_{radius:g}m"] = int((radii > radius).sum())
     return result
-
-
