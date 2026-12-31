@@ -1,0 +1,68 @@
+{
+  "master": 20260926,
+  "new_physical_steps": 0,
+  "anchor_checks": {
+    "Base_decrease_equal_increase": {
+      "actual": [
+        14,
+        1,
+        0
+      ],
+      "expected": [
+        14,
+        1,
+        0
+      ],
+      "status": "MATCH"
+    },
+    "Base_common": {
+      "actual": [
+        1022,
+        1022,
+        974,
+        833,
+        918
+      ],
+      "expected": [
+        1022,
+        1022,
+        974,
+        833,
+        918
+      ],
+      "status": "MATCH"
+    },
+    "Natural-Keep-Only_decrease_equal_increase": {
+      "actual": [
+        13,
+        2,
+        0
+      ],
+      "expected": [
+        13,
+        2,
+        0
+      ],
+      "status": "MATCH"
+    },
+    "keep_inD": {
+      "actual": 919,
+      "expected": 919,
+      "status": "MATCH"
+    }
+  },
+  "groups": [
+    "carl",
+    "diffusion_planner",
+    "exiD",
+    "rounD",
+    "inD"
+  ],
+  "identity": [
+    "instance_id",
+    "root_id",
+    "policy_stream"
+  ],
+  "candidate": "minimal_k_star_natural",
+  "source": "natural_repair_eval.read_cross_world"
+}

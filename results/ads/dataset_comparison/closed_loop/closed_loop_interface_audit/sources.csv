@@ -1,0 +1,16 @@
+group,source,Q,H,selected,trained
+carl,all,1031,1020,348,348
+carl,K_only,247,246,98,98
+carl,cascade,2,2,2,2
+diffusion_planner,all,1605,1605,309,309
+diffusion_planner,K_only,181,181,26,26
+diffusion_planner,cascade,4,4,2,2
+exiD,all,575,533,343,343
+exiD,K_only,216,200,127,127
+exiD,cascade,1,1,1,1
+rounD,all,840,664,463,463
+rounD,K_only,251,199,151,151
+rounD,cascade,0,0,0,0
+inD,all,818,602,435,435
+inD,K_only,359,272,158,158
+inD,cascade,22,19,13,13

@@ -42,4 +42,6 @@
 
 本地 `bridge/natural_records.json.gz` 按回合保存自然评测记录，`bridge/intervention_traces.npz` 含 204 个回合的逐帧干预轨迹。[来源记录](bridge/provenance.json)保存历史协议、源码哈希和场景复用依据。[桥接验证结果](bridge/verification.json)记录当次校验范围。
 
+早期实验保留[移交记录](bridge/reference_handover_audit/records.json)、[受控交互配对结果](evidence/interaction/controlled/paired_event_metrics.csv)、[行为验证队列](evidence/interaction/behavior_validation/cohort.csv)和[换道与干预逐例统计](evidence/reference/README.md)。旧协议中的文件摘要用于识别原批次。逐帧轨迹、行为验证场景副本和两组早期配对验证的逐步决策日志已清理，复查这些细节需要恢复原输入并重跑。
+
 [开发证据](evidence/regression/development_evidence.json)保留候选训练记录。原机动识别的完整复核依赖外部轨迹和本地已清理的输入清单。长期自主层的[录像汇总](evidence/reference/long_summary.json)与[分布统计](evidence/reference/long_distribution_summary.csv)仅作辅助诊断。

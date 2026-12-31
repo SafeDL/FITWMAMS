@@ -4,7 +4,7 @@
 
 [原审计](audit.json)记录 26 项检查，包括执行前冻结的时间顺序。当时的复核读取了 591 个源事件、2,364 次保存的 ADS 执行及 3,200 个方法分配，核对选样、准入、输入、执行轨迹、原审计和结果表。迁移后的文件修改时间不能独立证明原始先后顺序。旧未旋转车框合法率和旋转车身准入率须分别报告。
 
-论文制表时按 `method` 从[源事件对照](source_method_comparison.csv)读取事件计数、失效率和区间，比例转百分数时乘 100。[尾部校准](tail_calibration.csv)按各方法跨目标概率取 `absolute_error` 的均值，乘 100 得到以百分点表示的 MAE。保留原始精度至排版时再取整。
+这项历史对照按 `method` 从[源事件对照](source_method_comparison.csv)读取事件计数、失效率和区间，比例转百分数时乘 100。[尾部校准](tail_calibration.csv)按各方法跨目标概率取 `absolute_error` 的均值，乘 100 得到以百分点表示的 MAE。保留原始精度至排版时再取整。
 
 ## 协议与统计单位
 
@@ -25,7 +25,7 @@
 
 ## 证据入口
 
-优先查阅[逐录像校准](tail_calibration_by_recording.csv)、[逐事件结局](source_event_outcomes.csv)和[等预算比较](source_method_comparison.csv)。原实验的 `source/` 源码快照已清理，[实验程序](../../../../process_dataset/highD/run_risk_construction.py)仍会校验该快照。现有报告可直接查阅，完整重跑需要原冻结源码。
+优先查阅[逐录像校准](tail_calibration_by_recording.csv)、[逐事件结局](source_event_outcomes.csv)和[等预算比较](source_method_comparison.csv)。原实验的 `source/` 源码快照已清理，[实验程序](../../../../process_dataset/highD/run_risk_construction.py)仍会校验该快照。逐事件结局、逐录像计数和方法对照已经逐项复算。原始生成输入、执行回执和逐帧轨迹缓存已移除，冻结清单中的路径仅记录当时的实例身份。重跑需要原冻结源码并重新生成输入。
 
 | 文件 | 内容 |
 | --- | --- |
@@ -38,7 +38,7 @@
 | `source_event_outcomes.csv`、`source_method_comparison.csv`、`source_test_summary.json` | 全部事件的四次结果、等预算比较及录像分组区间 |
 | `joint_prior_evidence.json` | 联合先验拟合与初态可用率 |
 | `reference_pca.json`、`initial_conditions_pca.*`、`motion_knots_pca.*` | 真实尾部参考坐标下的初态／结点三维 PCA、完整投影点和可复现变换参数 |
-| `execution/` | 按事件保存的生成输入、执行回执与实际轨迹 |
+| [逐录像计数](source_outcomes_by_recording.csv) | 各方法在 9 段留出录像中的事件数与失效数，供录像级重采样 |
 | [源码清单](execution_source_manifest.json) | 保存实验当时的源码摘要与运行库版本。当前实现见[实验入口](../../../../process_dataset/highD/run_risk_construction.py)与[风险分析](../../../../process_dataset/shared/risk_construction.py) |
 | [原审计回执](audit.json) | 记录冻结、准入、执行轨迹及统计核验结果 |
 

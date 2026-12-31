@@ -182,9 +182,6 @@ if __name__ == "__main__":
     args = p.parse_args()
     torch.set_num_threads(1)
     if args.domain == "report":
-        tables = matched_tables()
-        for name, table in tables.items():
-            table.to_csv(ROOT / "dataset_comparison" / f"{name}.csv", index=False)
-        print(tables["matched_counts"].to_string(index=False))
+        print(matched_tables()["matched_counts"].to_string(index=False))
     else:
         replay(args.domain)

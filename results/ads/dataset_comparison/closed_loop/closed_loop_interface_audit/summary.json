@@ -1,0 +1,146 @@
+{
+  "master": 20260926,
+  "new_physical_steps": 0,
+  "anchor_checks": {
+    "all": {
+      "actual": [
+        4869,
+        4424,
+        1898
+      ],
+      "expected": [
+        4869,
+        4424,
+        1898
+      ],
+      "status": "MATCH"
+    },
+    "K_only": {
+      "actual": [
+        1254,
+        1098,
+        560
+      ],
+      "expected": [
+        1254,
+        1098,
+        560
+      ],
+      "status": "MATCH"
+    },
+    "cascade": {
+      "actual": [
+        29,
+        26,
+        18
+      ],
+      "expected": [
+        29,
+        26,
+        18
+      ],
+      "status": "MATCH"
+    },
+    "K_trained": {
+      "actual": [
+        98,
+        26,
+        127,
+        151,
+        158
+      ],
+      "expected": [
+        98,
+        26,
+        127,
+        151,
+        158
+      ],
+      "status": "MATCH"
+    },
+    "unverified": {
+      "actual": 0,
+      "expected": 0,
+      "status": "MATCH"
+    },
+    "prefixes": {
+      "actual": [
+        340,
+        303,
+        331,
+        445,
+        415
+      ],
+      "expected": [
+        340,
+        303,
+        331,
+        445,
+        415
+      ],
+      "status": "MATCH"
+    },
+    "equal_total": {
+      "actual": 1834,
+      "expected": 1834,
+      "status": "MATCH"
+    },
+    "seed_cells": {
+      "actual": [
+        457,
+        451,
+        444,
+        438
+      ],
+      "expected": [
+        457,
+        451,
+        444,
+        438
+      ],
+      "status": "MATCH"
+    },
+    "saturation": {
+      "actual": [
+        1898,
+        1889,
+        1845,
+        1834
+      ],
+      "expected": [
+        1898,
+        1889,
+        1845,
+        1834
+      ],
+      "status": "MATCH"
+    },
+    "inD_gain": {
+      "actual": 11,
+      "expected": 11,
+      "status": "MATCH"
+    },
+    "quota_increasing": {
+      "actual": 5,
+      "expected": 5,
+      "status": "MATCH"
+    }
+  },
+  "groups": [
+    "carl",
+    "diffusion_planner",
+    "exiD",
+    "rounD",
+    "inD"
+  ],
+  "variants": [
+    "full",
+    "risk",
+    "interaction",
+    "neither"
+  ],
+  "quota": "results/ads/dataset_comparison/risk_quota/mechanism_audit/exposure.csv",
+  "quota_sha256": "d5656aa4b3d6829c8ea959c03e102e7a5d8f9e136e0018de4205403976e8acfb",
+  "source": "supply/discovery, supply/choices, natural_repair/selection/roster, training/minimal_k_star_natural/draws",
+  "rule": "rank 从 0 计，-1 未选。按 ADS 取四种饱和容量的最小前缀，种子×原风险×原交互格在各 ADS 内去重后加总。教师模式和时长未用于选材。仅作结构覆盖证据。"
+}

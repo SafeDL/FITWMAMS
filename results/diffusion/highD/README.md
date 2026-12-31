@@ -8,7 +8,7 @@
 
 四域汇总在同一窗口保留首抽 ADE 0.05268 m、16 抽最小 ADE 0.03894 m 和两两样本平均距离 0.04317 m。冻结逐窗归档提供逐抽 ADE，原权重与随机流的只读重放补齐了均值轨迹、零潜变量和样本间距。[四域逐窗源表](reference_multidraw_pairs.csv)
 
-[四域同窗评价](../dataset_comparison/matched_counts.csv)在这 9,841 窗上统一取前 8 抽。[逐窗重放](../../../diffusion/comparison/highway_draw_replay.py)与 [16 抽评测](../../../diffusion/comparison/multidraw.py)共用批次和随机流。`mean8_ade` 先计算每抽的 ADE 再取平均，均值轨迹的 ADE 则先平均位置再计算误差。
+[八抽匹配诊断](../../../diffusion/comparison/matched_windows.py)在这 9,841 窗上统一取前 8 抽。[逐窗重放](../../../diffusion/comparison/highway_draw_replay.py)与 [16 抽评测](../../../diffusion/comparison/multidraw.py)共用批次和随机流。`mean8_ade` 先计算每抽的 ADE 再取平均，均值轨迹的 ADE 则先平均位置再计算误差。
 
 评测给定真实位置结点，衡量结点之间的轨迹重建；固定结点的端点误差不代表未来预测精度。使用当前 Diffusion 的完整 Test 动作执行评测已完成，单独保存在[世界模型结果](../../hierarchical_world_model/highD/README.md)。
 

@@ -1,0 +1,45 @@
+{
+  "master": 20260926,
+  "new_physical_steps": 0,
+  "anchor_checks": {
+    "tail_safe_collision_to_offroad_only_and_net_offroad": {
+      "actual": [
+        47,
+        31,
+        42
+      ],
+      "expected": [
+        47,
+        31,
+        42
+      ],
+      "status": "MATCH"
+    },
+    "rounD_tail_pairs": {
+      "actual": 4920,
+      "expected": 4920,
+      "status": "MATCH"
+    },
+    "natural_safe_collision_to_offroad_only_and_net_offroad": {
+      "actual": [
+        38,
+        9,
+        31
+      ],
+      "expected": [
+        38,
+        9,
+        31
+      ],
+      "status": "MATCH"
+    }
+  },
+  "candidate": "minimal_k_star_natural",
+  "source": "submission_audit._policies / core 5000 per prior",
+  "states": [
+    "safe",
+    "collision_only",
+    "offroad_only",
+    "both"
+  ]
+}

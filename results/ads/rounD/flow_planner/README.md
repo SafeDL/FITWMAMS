@@ -6,6 +6,8 @@
 
 ## 早期搜索与独立评价
 
+早期结点对照保留 256 个[起点身份](mechanism/knots/roots.json)、[准入记录](mechanism/knots/admission.csv)和[逐起点结果](../../../normalizing_flow/rounD/knot_comparison/by_origin.csv)。清单中的 `shared/` 路径只记录当时的场景位置。本地仍保留机制面板的 1,024 个场景。论文[条件结点统计](../../dataset_comparison/risk_quota/conditional_knots.csv)使用独立的 64 个起点，每个起点抽样 32 次。
+
 官方 Flow-Planner 在相同世界中接受实测自由流速度、短时物理支持和接触方位核查。构造反事实安全示范时，用当前在场邻车的位姿和静态 Lanelet2 推断邻车路线，以同一物理前缀和原生 LQR 验证安全后缀。历史等费用搜索登记共享 80 个长尾种子场景，每个搜索方法每次登记 450,000 个 25 Hz 物理步，合并得到 868 个去重碰撞示范和 102 个独立种子场景。[物理审计](audit/audit_gate.json) · [反事实安全示范](witness_gate_observed_routes/witness_gate.json)
 
 历史搜索记录中的部分协议摘要不一致，缺少逐行账本，三轮共用同一初始种子池，结果只作描述。

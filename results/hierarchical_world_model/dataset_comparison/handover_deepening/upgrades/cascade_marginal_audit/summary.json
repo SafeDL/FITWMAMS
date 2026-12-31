@@ -1,0 +1,89 @@
+{
+  "master": 20260926,
+  "new_physical_steps": 0,
+  "anchor_checks": {
+    "handovers": {
+      "actual": [
+        1246,
+        1369,
+        1381
+      ],
+      "expected": [
+        1246,
+        1369,
+        1381
+      ],
+      "status": "MATCH"
+    },
+    "npc_npc_collision": {
+      "actual": [
+        69,
+        37,
+        35
+      ],
+      "expected": [
+        69,
+        37,
+        35
+      ],
+      "status": "MATCH"
+    },
+    "background_invalid": {
+      "actual": [
+        74,
+        43,
+        41
+      ],
+      "expected": [
+        74,
+        43,
+        41
+      ],
+      "status": "MATCH"
+    },
+    "hop2_events": {
+      "actual": 149,
+      "expected": 149,
+      "status": "MATCH"
+    },
+    "hop2": {
+      "actual": [
+        123,
+        32,
+        3.84
+      ],
+      "expected": [
+        123,
+        32,
+        3.84
+      ],
+      "status": "MATCH"
+    },
+    "unbounded": {
+      "actual": [
+        12,
+        2,
+        6.0
+      ],
+      "expected": [
+        12,
+        2,
+        6.0
+      ],
+      "status": "MATCH"
+    },
+    "eliminated": {
+      "actual": [
+        34,
+        3.62
+      ],
+      "expected": [
+        34,
+        3.62
+      ],
+      "status": "MATCH"
+    }
+  },
+  "source": "handover_deepening/cascade/*_{scenarios,events}.csv.gz",
+  "unit": "独立偏离源按域、场景、触发移交的非自车 source 去重。单跳→两跳→无界。"
+}

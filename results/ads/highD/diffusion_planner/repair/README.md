@@ -2,14 +2,14 @@
 
 当前主方案从 14 个种子场景[选入 309 例](../closed_loop/natural_repair/selection/roster.csv)，[训练回执](../closed_loop/natural_repair/training/minimal_k_star_natural/receipt.json)记录 250 次更新。[核心层投稿统计](../../../dataset_comparison/closed_loop/paired_score_statistics.csv)按 `group=diffusion_planner` 查阅。
 
-下文的三项历史实验使用不同的策略和评价集。
+下文的三项历史实验使用不同的策略和评价集。`braking/early/` 和 `braking/student/coverage/` 保留训练记录、排重身份、开发结局与权重摘要，已移除两批开发用的锚点张量和候选权重。早期 B、D 和扩样 B 的 `args.json` 与[原 B 配置](braking/student/B/args.json)逐字节相同，只保留这一份。表 IV 和 S7 使用的原 B 权重仍在 `braking/student/B/candidate.pth`。
 
 读取历史执行对齐候选时，使用本地 `execution/action_aligned/tracking_execution_retention/training/<候选>/deployment/` 下的 `candidate.pth` 和同目录 `args.json`。候选键为 `early`、`conservative`、`recent`，权重与训练来源的对应关系见 [recent 训练回执](action_aligned/tracking_execution_retention/recent_training.json)。
 
 | 实验 | 规模与解释 |
 | --- | --- |
 | [三子集联合部署](independent/report.json) | 长尾条件、自然先验各 5,000 对，区分微调与推理时制动回退的影响。 |
-| [制动保持方案 B](#无护盾独立验收结果) | 各 3,072 对。[早期独立配对表](../../../dataset_comparison/application.csv)采用此方案。 |
+| [制动保持方案 B](#无护盾独立验收结果) | 各 3,072 对。见[本批配对结果](braking/student/independent/paired.csv)。 |
 | [扩样 B](#b-的训练样本扩充) | 各 1,024 对，仅作开发检查。 |
 
 ## B 的训练样本扩充
@@ -25,7 +25,7 @@ L=\lVert\theta-\theta_{250}\rVert_2^2+
 \operatorname{mean}_{i\in\mathcal B}\operatorname{Huber}\left([\operatorname{clip}(a_i,-8,4)-a^{\mathrm{Base}}_i]_+\right).
 $$
 
-主种子 20260926，Adam 学习率 $10^{-5}$，随机打乱后遍历一次，62 批各 8 例、末批 4 例。[训练前](braking/student/coverage/preflight.csv)有 225 个样本的制动项对预测轨迹有非零梯度。[实际训练](braking/student/coverage/training.csv)覆盖 500 个不同种子场景，其中 33 个提供非零制动梯度，458 个在轮到时已经满足单侧目标，9 个请求达到或超过加速度上限。原 B 对应的非零梯度样本数为 23。这些计数只描述制动项的梯度，不估计单样本对最终安全收益的贡献。[权重回执](braking/student/coverage/weights.csv) · [扩样 B](braking/student/coverage/B/)
+主种子 20260926，Adam 学习率 $10^{-5}$，随机打乱后遍历一次，62 批各 8 例、末批 4 例。[训练前](braking/student/coverage/preflight.csv)有 225 个样本的制动项对预测轨迹有非零梯度。[实际训练](braking/student/coverage/training.csv)覆盖 500 个不同种子场景，其中 33 个提供非零制动梯度，458 个在轮到时已经满足单侧目标，9 个请求达到或超过加速度上限。原 B 对应的非零梯度样本数为 23。这些计数只描述制动项的梯度，不估计单样本对最终安全收益的贡献。[权重回执](braking/student/coverage/weights.csv) · [共用配置](braking/student/B/args.json)
 
 **开发复核。** 在[原开发实例](braking/student/coverage/development.csv)上重新执行 Base 和扩样 B，共 4,096 次无护盾闭环。按实例、种子场景、外生实现与策略随机数配对。两组的综合违规均为碰撞，越界均为零。开发安全判据要求长尾综合违规严格减少，自然先验综合违规不增加，两组的碰撞、越界分别不增加。共同安全配对的平均进度差仅说明效率代价。`safety_passed` 按现行安全判据从原始结果复算。[逐例结果](braking/student/coverage/outcomes.csv) · [配对统计与判据](braking/student/coverage/gate.csv)
 

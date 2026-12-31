@@ -132,6 +132,13 @@ ads/*/artifacts/*.part
 /results/hierarchical_world_model/*D/conformal_handover/*/[0-9][0-9][0-9][0-9].csv
 /results/hierarchical_world_model/*D/style_takeover/*_mech/[0-9][0-9][0-9][0-9].csv
 
+# Local audit shards. Keep freeze records, rosters and summaries visible.
+/results/hierarchical_world_model/dataset_comparison/handover_deepening/conformal_audit/*D/chunk_[0-9][0-9][0-9][0-9].json
+/results/ads/dataset_comparison/closed_loop/avoidability_library_audit/*/[0-9a-f][0-9a-f][0-9a-f][0-9a-f]*.json
+
+# The submission project has its own Git repository.
+/manuscript/my_ieee_paper/
+
 # Machine-local nuPlan symlinks (/media/hp/DATA1/...) and large retention corpus
 /results/ads/nuplan/data_protocol/maps/
 /results/ads/nuplan/data_protocol/nuplan-v1.1/splits

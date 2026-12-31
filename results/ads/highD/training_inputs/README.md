@@ -2,7 +2,7 @@
 
 本目录中的大部分材料由[忽略规则](../../../../.gitignore)排除，克隆仓库后需另备本地文件。冻结清单中的路径和标识用于关联旧批次，目录名中的重复编号保留实验原值。
 
-需要核对 highD 的开发与机制场景时，按[随机流清单](../safety/streams.csv)的 `panel`、`shard` 和 `draw` 定位场景。`root` 表示种子场景，`instance` 标识具体实例，`file_sha256` 用于核验本地文件。
+按[随机流清单](../safety/streams.csv)的 `panel`、`shard` 和 `draw` 定位场景。`root` 表示种子场景，`instance` 标识具体实例。本地保留 `natural`、`tail`、`mechanism` 各 1,024 个场景，可用 `file_sha256` 核验。旧 `calibration` 与 `knots` 各 256 个场景仅保留身份和原文件摘要，供排重和[旧结点对照](../../../normalizing_flow/highD/knot_comparison/by_origin.csv)追溯。
 
 | 相对路径 | 取用方式 |
 | --- | --- |

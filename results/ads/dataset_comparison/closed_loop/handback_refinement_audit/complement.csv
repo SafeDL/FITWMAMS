@@ -1,0 +1,7 @@
+group,Q,both,finite_only,full_only,neither,full_failed,discordant
+carl,1031,1019,1,10,1,2,11
+diffusion_planner,1605,1579,26,0,0,26,26
+exiD,575,458,75,39,3,78,114
+rounD,840,579,85,161,15,100,246
+inD,818,281,321,32,184,505,353
+pooled,4869,3916,508,242,203,711,750

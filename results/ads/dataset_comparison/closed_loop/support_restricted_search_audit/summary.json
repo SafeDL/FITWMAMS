@@ -1,0 +1,66 @@
+{
+  "master": 20260926,
+  "new_physical_steps": 0,
+  "anchor_checks": {
+    "exiD_C_1m_delta": {
+      "actual": [
+        4,
+        17,
+        9
+      ],
+      "expected": [
+        4,
+        17,
+        9
+      ],
+      "status": "MATCH"
+    },
+    "rounD_C_1m_delta": {
+      "actual": [
+        17,
+        52,
+        25
+      ],
+      "expected": [
+        17,
+        52,
+        25
+      ],
+      "status": "MATCH"
+    },
+    "positive_scales": {
+      "actual": 24,
+      "expected": 24,
+      "status": "MATCH"
+    },
+    "carl_Q": {
+      "actual": [
+        242,
+        221
+      ],
+      "expected": [
+        242,
+        221
+      ],
+      "status": "MATCH"
+    },
+    "carl_C_1m": {
+      "actual": [
+        56,
+        74
+      ],
+      "expected": [
+        56,
+        74
+      ],
+      "status": "MATCH"
+    }
+  },
+  "coverage": "全局最远优先，instance_id 破平。效用按 q_at、attempt 顺序。两支持分层共用全部预算，不能相加。",
+  "contrast": "adaptive_default - cem",
+  "sources": [
+    "discovery_alignment_run0_summary",
+    "discovery_development_totals",
+    "discovery_exid_round_3round_summary"
+  ]
+}

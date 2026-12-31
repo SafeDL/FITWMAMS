@@ -1,0 +1,136 @@
+{
+  "master": 20260926,
+  "new_physical_steps": 0,
+  "anchor_checks": {
+    "H": {
+      "actual": 4424,
+      "expected": 4424,
+      "status": "MATCH"
+    },
+    "Q": {
+      "actual": 4869,
+      "expected": 4869,
+      "status": "MATCH"
+    },
+    "shortened": {
+      "actual": 1201,
+      "expected": 1201,
+      "status": "MATCH"
+    },
+    "percent": {
+      "actual": 27.15,
+      "expected": 27.15,
+      "status": "MATCH"
+    },
+    "per_group": {
+      "actual": [
+        132,
+        524,
+        148,
+        264,
+        133
+      ],
+      "expected": [
+        132,
+        524,
+        148,
+        264,
+        133
+      ],
+      "status": "MATCH"
+    },
+    "saved": {
+      "actual": 1699,
+      "expected": 1699,
+      "status": "MATCH"
+    },
+    "minimum_untested": {
+      "actual": 176,
+      "expected": 176,
+      "status": "MATCH"
+    },
+    "complement": {
+      "actual": [
+        3916,
+        508,
+        242,
+        203
+      ],
+      "expected": [
+        3916,
+        508,
+        242,
+        203
+      ],
+      "status": "MATCH"
+    },
+    "full_failed": {
+      "actual": 711,
+      "expected": 711,
+      "status": "MATCH"
+    },
+    "discordant": {
+      "actual": 750,
+      "expected": 750,
+      "status": "MATCH"
+    },
+    "rounD_full_only": {
+      "actual": 161,
+      "expected": 161,
+      "status": "MATCH"
+    },
+    "inD_failed_rescued": {
+      "actual": [
+        505,
+        321
+      ],
+      "expected": [
+        505,
+        321
+      ],
+      "status": "MATCH"
+    },
+    "first": {
+      "actual": [
+        2067,
+        0
+      ],
+      "expected": [
+        2067,
+        0
+      ],
+      "status": "MATCH"
+    },
+    "last": {
+      "actual": [
+        2067,
+        0
+      ],
+      "expected": [
+        2067,
+        0
+      ],
+      "status": "MATCH"
+    },
+    "amplitude": {
+      "actual": [
+        4248,
+        0
+      ],
+      "expected": [
+        4248,
+        0
+      ],
+      "status": "MATCH"
+    }
+  },
+  "groups": [
+    "carl",
+    "diffusion_planner",
+    "exiD",
+    "rounD",
+    "inD"
+  ],
+  "source": "supply/choices.csv.gz + cases/*/attempts.csv.gz",
+  "rule": "粗网格取 phase=coarse 的最短非零通过解。撤除按最终解查全尝试表，含复用记录。passed 仅在 tested 为真时计入。"
+}

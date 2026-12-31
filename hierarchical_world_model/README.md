@@ -24,7 +24,7 @@ Flow 采样车辆槽位、初态与交互结点，Diffusion 生成约 6 s 的背
 | 微观交通仿真图 | [六张主图和补充证据](../figures/README.md#微观交通仿真图索引)按实验问题组织，各主图有独立重绘入口。运行 [`python -m hierarchical_world_model.comparison.conformal_style_figures`](comparison/conformal_style_figures.py) 重绘首轮预测时长、风格后验与交接连续性三张补充图。 |
 | 单元测试 | `python -m pytest -q hierarchical_world_model/tests` |
 
-短时事实回归检验参考保持（120 s 自主层仅作辅助诊断），受控刺激按机动与可见邻车上下文分层报告。误差轨迹与驾驶参数仅用 Train 拟合，交接在 Train／Val 标定。[共享录像划分](../natural_dataset/highD/prepared/README.md#数据分配) · [情境评价](../results/hierarchical_world_model/highD/evidence/interaction/README.md) · [事实参考保持](../results/hierarchical_world_model/dataset_comparison/factual_reference_preservation.csv) · [图件与源表](../results/hierarchical_world_model/highD/evidence/figures/README.md)
+短时事实回归检验参考保持（120 s 自主层仅作辅助诊断），受控刺激按机动与可见邻车上下文分层报告。误差轨迹与驾驶参数仅用 Train 拟合，交接在 Train／Val 标定。[共享录像划分](../natural_dataset/highD/prepared/README.md#数据分配) · [情境评价](../results/hierarchical_world_model/highD/evidence/interaction/README.md) · [完整模型的事实误差](../results/hierarchical_world_model/dataset_comparison/handover_deepening/integrated/spatial_factual.csv) · [图件与源表](../results/hierarchical_world_model/highD/evidence/figures/README.md)
 
 highD 的[纵向响应数据](src/stochastic_drivers/response_data.py)按录像提取并汇总到[共享缓存](../natural_dataset/highD/prepared/README.md#文件结构)。冻结模型推理可直接加载现有参数。重新标定前需核对数据提取定义与录像划分，当前提取定义摘要和旧缓存不一致。
 
@@ -46,7 +46,7 @@ highD 的[纵向响应数据](src/stochastic_drivers/response_data.py)按录像�
 
 ### 首轮单跳移交与接管实验
 
-1. [路线 Frenet 预测器](src/frenet_conformal.py)用本域 Train 拟合，在 Val 校准单边定向共形分位数。在线仅预测自车，将未来 1.6 s 内的净距下界和标称分支对照，同时检查跟驰压力与通道释放。[移交门控结果](../results/hierarchical_world_model/dataset_comparison/conformal_handover/blind_gates.csv)
+1. [路线 Frenet 预测器](src/frenet_conformal.py)用本域 Train 拟合，在 Val 校准单边定向共形分位数。在线仅预测自车，将未来 1.6 s 内的净距下界和标称分支对照，同时检查跟驰压力与通道释放。[首次开封门控与未通过项](../results/hierarchical_world_model/dataset_comparison/conformal_handover/blind_gates.csv)
 2. [变分因果风格编码器](src/style_encoder.py)读取移交前至多 1.8 s 的邻车历史，为[物理控制器](src/style_autonomous.py)提供驾驶参数。缺少社会交互证据时，让行参数的后验保持先验。[接管门控结果](../results/hierarchical_world_model/dataset_comparison/style_takeover/four_domain_gates.csv)
 
 [强制接管续演](../results/hierarchical_world_model/dataset_comparison/style_takeover/benchmark_a_4domain.csv)衡量给定前缀后的轨迹误差，[自然首次移交](../results/hierarchical_world_model/dataset_comparison/style_takeover/benchmark_b_seams_4domain.csv)衡量闭环接管处的连续性。先导验证保留[验证汇总](../results/hierarchical_world_model/dataset_comparison/style_takeover_pilot/benchmark_a_val.csv)，测试窗口和原始名单保存在各域 `style_takeover/`。适用范围与未通过项见[实验记录](../doc/EXPERIMENTS.md)。
@@ -105,11 +105,11 @@ highD 以 Train 整段带符号的位置和航向误差划分 8 组，每组 32 
 
 同窗对齐后，highD 新增 5 个接触窗，inD 新增 1 个，其他两域没有新增。inD 的两个接触窗都有车辆在接触前或同一步被标为越界，基线自车在 18 窗中已有 9 窗被标记。exiD 和 inD 各有一次额外交接发生时已有越界标记。表中保留仿真器原始标记，不能排除脚本、道路边界或原参考的影响，接触计数不用于认定 ADS 责任或排序世界质量。
 
-[事实主表](../results/hierarchical_world_model/dataset_comparison/factual_reference_preservation.csv)另按冻结回归口径统计。highD 的 10,151 个唯一 Test 场景中有 9,841 个含 NPC，98 个场景重跑、10,053 个精确复用。该 Test 曾用于开发诊断。始终自主在此口径缺项，仅在[27 窗换道补表](../results/hierarchical_world_model/dataset_comparison/highD_lane_change_supplement.csv)中做三模式对比。
+[highD 早期回归报告](../results/hierarchical_world_model/highD/bridge/test_report.json)按冻结场景统计。highD 的 10,151 个唯一 Test 场景中有 9,841 个含 NPC，98 个场景重跑、10,053 个精确复用。该 Test 曾用于开发诊断。始终自主在此口径缺项，仅在[27 窗换道补表](../results/hierarchical_world_model/highD/evidence/figures/source_data/factual_estimates.csv)中做三模式对比。
 
 ### 经验误差移交与零误差标称配对对照
 
-[配对汇总](../results/hierarchical_world_model/dataset_comparison/nominal.csv)复用原 121 个 Val 窗，保留未触发、接触和越界记录。冻结基线使用 16 对经验误差轨迹，零误差标称配对对照仅将误差置零。每组的无干预分支和脚本分支均运行 149 步，242 对的刺激前状态、移交及动作完全一致。各域 `branches/nominal/shadow.csv.gz` 记录同一可见状态下的两套判据及历史是否一致。影子判据不改变控制，未评估帧留空。
+[标称配对实验](comparison/nominal.py)复用原 121 个 Val 窗，保留未触发、接触和越界记录。冻结基线使用 16 对经验误差轨迹，零误差标称配对对照仅将误差置零。每组的无干预分支和脚本分支均运行 149 步，242 对的刺激前状态、移交及动作完全一致。各域 `branches/nominal/shadow.csv.gz` 记录同一可见状态下的两套判据及历史是否一致。影子判据不改变控制，未评估帧留空。
 
 **先定车次与方向。** 在全程参考轨迹跟踪的无干预和脚本两条轨迹上，选第 25 步两车均可见的 NPC。只用每帧当时的速度、位置和朝向，匀速投影 0 至 1.5 s（间隔 0.1 s）。在 NPC 前方 50 m 和两车半宽之和加 1 m 的横向带内，取最小纵向净距，带内无车记 50 m。两分支净距首次相差超过 0.5 m 即登记变化，收紧预期减速，放宽预期加速。此代理只评价可判方向的纵向响应。选取窗口、车次和预期方向时不使用两组的失效、移交或动作信息。缺少入场信息不能当作没有邻车。
 

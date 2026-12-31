@@ -10,6 +10,10 @@
 | | [figure_paths.py](figure_paths.py) · [figure_qa.py](figure_qa.py) | 统一 300 dpi 栅格存储，核查字体、排版与图元碰撞 |
 | 统计与常量 | [evt.py](evt.py) | POT–GPD 尾部拟合和概率变换 |
 | | [idm_ego.py](idm_ego.py) | 固定 HighwayEnv IDM 自车参数键集合 |
+| Colab 协同 | [colab.env](colab.env) · [colab_ctl.sh](colab_ctl.sh) | 项目隔离配置与 CLI-first 会话 / Drive 控制器 |
+| | [colab_bundle.py](colab_bundle.py) | 双通道代码快照（`bundle`/`github`）与全量只读数据底座打包 |
+| | [colab_runner.py](colab_runner.py) | 声明式原子分片清单、云端 SSD 自举、确定性冒烟与软超时自停 |
+| | [colab_verify.py](colab_verify.py) | 云端产物本机四道入库验核与原子晋升 |
 
 ## 路径与命名
 
@@ -23,4 +27,4 @@
 
 重绘可通过 `FITWMAMS_FIGURE_AUDIT_SCRIPTS` 指定已有的 nature-figure 审计脚本目录，通过 `FITWMAMS_FONT_DIR` 指定 Times New Roman 字体目录。实验入口随阶段源码维护。[数据预处理](../process_dataset/README.md) · [Flow](../normalizing_flow/README.md) · [Diffusion](../diffusion/README.md) · [交通世界](../hierarchical_world_model/README.md) · [ADS](../ads/README.md)
 
-[实验结果索引](../results/README.md) · [图件与数值来源](../figures/README.md)
+[实验结果索引](../results/README.md) · [图件与数值来源](../figures/README.md) · [Colab 协同工作流](../doc/colab_workflow.md)

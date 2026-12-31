@@ -20,6 +20,15 @@ source "$ENV_FILE"
 COLAB_BIN="${COLAB_BIN:-/home/hp/.local/bin/colab}"
 RCLONE_BIN="${RCLONE_BIN:-/home/hp/.local/bin/rclone}"
 COLAB_CLI_CONFIG="${COLAB_CLI_CONFIG:-}"
+FORBIDDEN_REMOTE_SEGMENTS=("av-causal-risk" "meta-learning-av-testing")
+
+for _seg in "${FORBIDDEN_REMOTE_SEGMENTS[@]}"; do
+    if [ "$COLAB_GDRIVE_ROOT" = "$_seg" ] || [[ "$COLAB_GDRIVE_ROOT" == "${_seg}/"* ]] || [[ "$COLAB_GDRIVE_ROOT" == *"/${_seg}"* ]]; then
+        echo "[ERROR] Forbidden cross-project COLAB_GDRIVE_ROOT: '${COLAB_GDRIVE_ROOT}'" >&2
+        exit 1
+    fi
+done
+unset _seg
 
 RCLONE_COPY_FLAGS=(
     --fast-list
@@ -48,6 +57,8 @@ Drive commands:
   init-remote [exp]                                Create datasets/checkpoints/metrics/logs (plus optional <exp> subdirs)
   push-data [local_path] [remote_subdir] [--dry-run]
                                                    Copy local inputs to Drive (default: ${COLAB_LOCAL_STAGING}/datasets -> datasets)
+  push-files <files_from_txt> <remote_subdir> [source_root] [--dry-run]
+                                                   Copy files listed in <files_from_txt> directly to Drive via rclone --files-from
   pull-results [remote_subdir|all] [local_path] [--dry-run]
                                                    Copy Drive outputs locally (default: checkpoints, metrics, logs -> ${COLAB_LOCAL_STAGING})
   ls [remote_subdir]                               List files under ${COLAB_RCLONE_REMOTE}:${COLAB_GDRIVE_ROOT}/[remote_subdir]
@@ -58,6 +69,14 @@ Session commands (never call 'colab stop --all'):
   exec [exp] [colab exec flags...]                 Execute in ${COLAB_SESSION_PREFIX}-<exp> with injected project env vars
   run [exp] [colab run flags...] <script.py> [args...]
                                                    Run ephemeral script on ${COLAB_SESSION_PREFIX}-<exp>
+  ssh [exp] [colab ssh flags...] -- <cmd> [args...]
+                                                   Run one-shot command over SSH on ${COLAB_SESSION_PREFIX}-<exp>
+  upload [exp] <local_path> <remote_path>          Upload a single file to ${COLAB_SESSION_PREFIX}-<exp>
+  download [exp] <remote_path> <local_path>        Download a single file from ${COLAB_SESSION_PREFIX}-<exp>
+  install [exp] [colab install args...]            Install Python packages on ${COLAB_SESSION_PREFIX}-<exp>
+  url [exp]                                        Print browser URL for ${COLAB_SESSION_PREFIX}-<exp>
+  log [exp] [colab log flags...]                   Inspect history logs for ${COLAB_SESSION_PREFIX}-<exp>
+  drivemount [exp] [colab drivemount flags...]     Mount Google Drive on ${COLAB_SESSION_PREFIX}-<exp> (interactive)
   stop [exp]                                       Stop only ${COLAB_SESSION_PREFIX}-<exp> (refuses flags like --all)
   help | --help | -h                               Show this help message
 EOF
@@ -117,6 +136,13 @@ validate_rel_subdir() {
             echo "[ERROR] Invalid path segment '${seg}' in remote subdir: '${subdir}'" >&2
             return 1
         fi
+        local forbidden
+        for forbidden in "${FORBIDDEN_REMOTE_SEGMENTS[@]}"; do
+            if [ "$seg" = "$forbidden" ]; then
+                echo "[ERROR] Forbidden cross-project Drive segment '${seg}' in remote subdir: '${subdir}'" >&2
+                return 1
+            fi
+        done
     done
 }
 
@@ -265,6 +291,46 @@ cmd_push_data() {
         "${RCLONE_COPY_FLAGS[@]}" "${extra_flags[@]}"
 }
 
+cmd_push_files() {
+    require_rclone_remote
+    local args=()
+    local dry_run=""
+    local arg
+    for arg in "$@"; do
+        if [ "$arg" = "--dry-run" ]; then
+            dry_run="--dry-run"
+        else
+            args+=("$arg")
+        fi
+    done
+
+    if [ "${#args[@]}" -lt 2 ] || [ "${#args[@]}" -gt 3 ]; then
+        echo "[ERROR] Usage: push-files <files_from_txt> <remote_subdir> [source_root] [--dry-run]" >&2
+        exit 2
+    fi
+
+    local files_from="${args[0]}"
+    local remote_subdir="${args[1]}"
+    local source_root="${args[2]:-$(cd "${SCRIPT_DIR}/.." && pwd)}"
+    validate_rel_subdir "$remote_subdir"
+
+    if [ ! -f "$files_from" ]; then
+        echo "[ERROR] Files-from manifest does not exist: ${files_from}" >&2
+        exit 1
+    fi
+    if [ ! -d "$source_root" ]; then
+        echo "[ERROR] Source root directory does not exist: ${source_root}" >&2
+        exit 1
+    fi
+
+    local extra_flags=()
+    [ -n "$dry_run" ] && extra_flags+=("--dry-run")
+
+    echo "Uploading files listed in ${files_from} from ${source_root} -> ${COLAB_RCLONE_REMOTE}:${COLAB_GDRIVE_ROOT}/${remote_subdir}"
+    "$RCLONE_BIN" copy "$source_root" "${COLAB_RCLONE_REMOTE}:${COLAB_GDRIVE_ROOT}/${remote_subdir}" \
+        --files-from "$files_from" "${RCLONE_COPY_FLAGS[@]}" "${extra_flags[@]}"
+}
+
 cmd_pull_results() {
     require_rclone_remote
     local args=()
@@ -362,6 +428,124 @@ cmd_run() {
     run_colab run -s "$session" "$@"
 }
 
+cmd_ssh() {
+    local exp="$COLAB_DEFAULT_EXPERIMENT"
+    if [ $# -ge 1 ] && [[ "$1" != -* ]] && [ "$1" != "--" ]; then
+        exp="$1"
+        shift
+    fi
+    local has_sep=0
+    local has_cmd=0
+    local arg
+    local -a pre_args=()
+    for arg in "$@"; do
+        if [ "$has_sep" -eq 0 ]; then
+            if [ "$arg" = "--" ]; then
+                has_sep=1
+            else
+                pre_args+=("$arg")
+            fi
+        else
+            has_cmd=1
+            break
+        fi
+    done
+    if [ "$has_sep" -eq 0 ] || [ "$has_cmd" -eq 0 ]; then
+        echo "[ERROR] ssh requires '-- <cmd> [args...]'; bare interactive ssh is disabled." >&2
+        exit 2
+    fi
+    if [ "${#pre_args[@]}" -gt 0 ]; then
+        reject_session_override "${pre_args[@]}"
+    fi
+    local session
+    session="$(normalize_session_name "$exp")"
+    run_colab ssh -s "$session" "$@"
+}
+
+cmd_upload() {
+    local exp="$COLAB_DEFAULT_EXPERIMENT"
+    if [ $# -eq 3 ]; then
+        exp="$1"
+        shift
+    elif [ $# -ne 2 ]; then
+        echo "[ERROR] Usage: upload [exp] <local_path> <remote_path>" >&2
+        exit 2
+    fi
+    reject_session_override "$@"
+    local session
+    session="$(normalize_session_name "$exp")"
+    run_colab upload -s "$session" "$@"
+}
+
+cmd_download() {
+    local exp="$COLAB_DEFAULT_EXPERIMENT"
+    if [ $# -eq 3 ]; then
+        exp="$1"
+        shift
+    elif [ $# -ne 2 ]; then
+        echo "[ERROR] Usage: download [exp] <remote_path> <local_path>" >&2
+        exit 2
+    fi
+    reject_session_override "$@"
+    local session
+    session="$(normalize_session_name "$exp")"
+    run_colab download -s "$session" "$@"
+}
+
+cmd_install() {
+    local exp="$COLAB_DEFAULT_EXPERIMENT"
+    if [ $# -ge 1 ] && [[ "$1" != -* ]]; then
+        exp="$1"
+        shift
+    fi
+    if [ $# -eq 0 ]; then
+        echo "[ERROR] Usage: install [exp] <package|-r requirements.txt>..." >&2
+        exit 2
+    fi
+    reject_session_override "$@"
+    local session
+    session="$(normalize_session_name "$exp")"
+    run_colab install -s "$session" "$@"
+}
+
+cmd_url() {
+    if [ $# -gt 1 ]; then
+        echo "[ERROR] url accepts at most one [exp] argument." >&2
+        exit 2
+    fi
+    local arg="${1:-}"
+    if [ -n "$arg" ] && [[ "$arg" == -* ]]; then
+        reject_session_override "$arg"
+    fi
+    local session
+    session="$(normalize_session_name "$arg")"
+    run_colab url -s "$session"
+}
+
+cmd_log() {
+    local exp="$COLAB_DEFAULT_EXPERIMENT"
+    if [ $# -ge 1 ] && [[ "$1" != -* ]]; then
+        exp="$1"
+        shift
+    fi
+    reject_session_override "$@"
+    local session
+    session="$(normalize_session_name "$exp")"
+    run_colab log -s "$session" "$@"
+}
+
+cmd_drivemount() {
+    local exp="$COLAB_DEFAULT_EXPERIMENT"
+    if [ $# -ge 1 ] && [[ "$1" != -* ]]; then
+        exp="$1"
+        shift
+    fi
+    reject_session_override "$@"
+    local session
+    session="$(normalize_session_name "$exp")"
+    run_colab drivemount -s "$session" "$@"
+}
+
 cmd_stop() {
     if [ $# -ge 1 ] && [[ "$1" == -* ]]; then
         echo "[ERROR] Refusing flag '${1}' in stop: this wrapper only stops '${COLAB_SESSION_PREFIX}-<exp>' sessions." >&2
@@ -389,11 +573,19 @@ main() {
         status)       cmd_status "$@" ;;
         init-remote)  cmd_init_remote "$@" ;;
         push-data)    cmd_push_data "$@" ;;
+        push-files)   cmd_push_files "$@" ;;
         pull-results) cmd_pull_results "$@" ;;
         ls)           cmd_ls "$@" ;;
         new)          cmd_new "$@" ;;
         exec)         cmd_exec "$@" ;;
         run)          cmd_run "$@" ;;
+        ssh)          cmd_ssh "$@" ;;
+        upload)       cmd_upload "$@" ;;
+        download)     cmd_download "$@" ;;
+        install)      cmd_install "$@" ;;
+        url)          cmd_url "$@" ;;
+        log)          cmd_log "$@" ;;
+        drivemount)   cmd_drivemount "$@" ;;
         stop)         cmd_stop "$@" ;;
         help|--help|-h) usage ;;
         *)

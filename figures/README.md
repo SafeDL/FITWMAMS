@@ -416,6 +416,8 @@ C5 用从起点开始的替代驾驶验证失效可避免。D1 对同一物理�
 
 ## 主实验与回放
 
+固定 32 例的四张图仅用于历史对照。其独立评价含扩展层，不能用于正文表 VI–VII。正文修复效果见[独立测试](ads/dataset_comparison/closed_loop/repair_holdout.png)和[跨环境复测](ads/dataset_comparison/closed_loop/repair_overlap.png)。
+
 | 研究问题 | 图件 | 数值来源 | 绘图入口 |
 | --- | --- | --- | --- |
 | highD 的风险控制与修复 | [筛查与交付](ads/highD/highd_screening_quota.png) · [最短指导、示范覆盖与违规变化](ads/highD/highd_repair_mechanisms.png) | [尾部标定](../results/evt/highD/) · [配额与重采样](../results/ads/dataset_comparison/risk_quota/) · [指导与配对统计](../results/ads/dataset_comparison/closed_loop/) | [plot_screening.py](../ads/comparison/highD/plot_screening.py) · [highd_evidence_figures.py](../ads/comparison/highd_evidence_figures.py) |

@@ -1,3 +1,0 @@
-arm,draws,projected,admitted,invalid,violations,valid_failure,per_1000,joint_admitted,joint_failures,background_steps,ads_steps
-single_stage,3000,2753,645,12,249,249,83.0,455,163,410197.0,72504.0
-three_stage,3000,2764,642,4,263,263,87.66666666666667,455,165,411836.0,72192.0

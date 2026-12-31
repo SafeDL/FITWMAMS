@@ -1,0 +1,85 @@
+{
+  "master": 20260926,
+  "new_physical_steps": 0,
+  "anchor_checks": {
+    "carl_exclusive_inventory": {
+      "actual": 7500,
+      "expected": 7500,
+      "status": "MATCH"
+    },
+    "carl_B3_plus_identity": {
+      "actual": 1943,
+      "expected": 1943,
+      "status": "MATCH"
+    },
+    "diffusion_planner_exclusive_inventory": {
+      "actual": 7500,
+      "expected": 7500,
+      "status": "MATCH"
+    },
+    "diffusion_planner_B3_plus_identity": {
+      "actual": 1943,
+      "expected": 1943,
+      "status": "MATCH"
+    },
+    "exiD_exclusive_inventory": {
+      "actual": 7500,
+      "expected": 7500,
+      "status": "MATCH"
+    },
+    "exiD_B3_plus_identity": {
+      "actual": 2876,
+      "expected": 2876,
+      "status": "MATCH"
+    },
+    "rounD_exclusive_inventory": {
+      "actual": 7500,
+      "expected": 7500,
+      "status": "MATCH"
+    },
+    "rounD_B3_plus_identity": {
+      "actual": 954,
+      "expected": 954,
+      "status": "MATCH"
+    },
+    "inD_exclusive_inventory": {
+      "actual": 7500,
+      "expected": 7500,
+      "status": "MATCH"
+    },
+    "inD_B3_plus_identity": {
+      "actual": 1723,
+      "expected": 1723,
+      "status": "MATCH"
+    }
+  },
+  "edges": {
+    "highD": [
+      0.5346742868423462,
+      0.781993143913047,
+      1.1004011266882396,
+      1.3825095891952517
+    ],
+    "exiD": [
+      0.8465257287025452,
+      0.8744803408001577,
+      1.094983026581445,
+      1.4237189292907717
+    ],
+    "rounD": [
+      0.6694183349609375,
+      0.9135854628266864,
+      1.1233424020477285,
+      1.4729644060134888
+    ],
+    "inD": [
+      0.6028290390968323,
+      0.7285058882951961,
+      1.014801344226689,
+      1.3295533657073977
+    ]
+  },
+  "source": "quota_pool + closed_loop/acceptance/Base/tail{,_extension}",
+  "primary": "assigned",
+  "rule": "按 u、z(1%)、z(0.1%)、观测上界右闭分档。B3_plus 含 B3 和超观测部分。倍率和百分点用原始率，std 列以同口径支持内尾部三档总量为权重在共同站点标准化，CMH 按站分层，Fisher 单侧。空分母、零参照率倍率或零方差检验记 undefined。文档未给逐档事件初值。"
+}

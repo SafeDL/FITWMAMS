@@ -1,0 +1,58 @@
+{
+  "master": 20260926,
+  "new_physical_steps": 0,
+  "anchor_checks": {
+    "highD_max_abs_mu_sigma_drift": {
+      "actual": [
+        0.0,
+        0.0
+      ],
+      "expected": [
+        0.0,
+        0.0
+      ],
+      "status": "MATCH"
+    },
+    "exiD_max_abs_mu_sigma_drift": {
+      "actual": [
+        0.0,
+        0.0
+      ],
+      "expected": [
+        0.0,
+        0.0
+      ],
+      "status": "MATCH"
+    },
+    "rounD_max_abs_mu_sigma_drift": {
+      "actual": [
+        0.0,
+        0.0
+      ],
+      "expected": [
+        0.0,
+        0.0
+      ],
+      "status": "MATCH"
+    },
+    "inD_max_abs_mu_sigma_drift": {
+      "actual": [
+        0.0,
+        0.0
+      ],
+      "expected": [
+        0.0,
+        0.0
+      ],
+      "status": "MATCH"
+    }
+  },
+  "weight_sha256": {
+    "highD": "9fdeeeca3911dadcab9289815ebbcc677fbbabc8802043109d5ccea3887a748c",
+    "exiD": "4caa06db84373ca2a2d5b65be09c42371bd4283d38eed631d4260cd85af145eb",
+    "rounD": "e5c06fe8845d7dfcab2459f57018277137da0d363a011ef4dc516312f2abefe2",
+    "inD": "8e3341e5b73a4982fcb25a60a0a9d2164f6e8545d282f0ed3d4895ee5c4678f1"
+  },
+  "source": "seam_smooth/style_0.25.pt + style_takeover/forced_switch_roster_test.csv",
+  "intervention": "实录第 50 帧及此前历史，固定 context（含原社会证据）及前两路门控。对照 e_soc=0，分别代入观测门控与 1，后验均值解码，shift=0。"
+}

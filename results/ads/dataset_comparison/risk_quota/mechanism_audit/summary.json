@@ -1,0 +1,139 @@
+{
+  "master": 20260926,
+  "new_physical_steps": 0,
+  "anchor_checks": {
+    "highD_two": {
+      "actual": [
+        29,
+        39,
+        45,
+        47
+      ],
+      "expected": [
+        29,
+        39,
+        45,
+        47
+      ],
+      "status": "MATCH"
+    },
+    "exiD_two": {
+      "actual": [
+        17,
+        24,
+        30,
+        34
+      ],
+      "expected": [
+        17,
+        24,
+        30,
+        34
+      ],
+      "status": "MATCH"
+    },
+    "rounD_two": {
+      "actual": [
+        11,
+        19,
+        24,
+        35
+      ],
+      "expected": [
+        11,
+        19,
+        24,
+        35
+      ],
+      "status": "MATCH"
+    },
+    "inD_two": {
+      "actual": [
+        13,
+        17,
+        20,
+        22
+      ],
+      "expected": [
+        13,
+        17,
+        20,
+        22
+      ],
+      "status": "MATCH"
+    },
+    "draws": {
+      "actual": 8192,
+      "expected": 8192,
+      "status": "MATCH"
+    },
+    "carl_exposure": {
+      "actual": [
+        17,
+        21,
+        28
+      ],
+      "expected": [
+        17,
+        21,
+        28
+      ],
+      "status": "MATCH"
+    },
+    "diffusion_planner_exposure": {
+      "actual": [
+        22,
+        33,
+        44
+      ],
+      "expected": [
+        22,
+        33,
+        44
+      ],
+      "status": "MATCH"
+    },
+    "exiD_exposure": {
+      "actual": [
+        168,
+        177,
+        191
+      ],
+      "expected": [
+        168,
+        177,
+        191
+      ],
+      "status": "MATCH"
+    },
+    "rounD_exposure": {
+      "actual": [
+        477,
+        554,
+        647
+      ],
+      "expected": [
+        477,
+        554,
+        647
+      ],
+      "status": "MATCH"
+    },
+    "inD_exposure": {
+      "actual": [
+        534,
+        539,
+        566
+      ],
+      "expected": [
+        534,
+        539,
+        566
+      ],
+      "status": "MATCH"
+    }
+  },
+  "source": "conditional_knots / quota_roster (evt) / acceptance Base tail + extension",
+  "ci": "初态整簇有放回抽样 10000 次，95% 百分位。首达从 1 计，event=False 为第 32 次右删失。合规率含合规超支持尝试，仅 B1/B2/B3 计入可达。",
+  "exposure": "预分配总数为分母，另列背景无效、截尾与可用违规。替换在同站比较互斥子集。"
+}

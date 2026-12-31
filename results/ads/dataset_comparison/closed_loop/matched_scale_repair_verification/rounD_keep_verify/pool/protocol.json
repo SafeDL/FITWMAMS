@@ -1,0 +1,65 @@
+{
+  "study": "rounD_keep_verify",
+  "domain": "rounD",
+  "group": "rounD",
+  "master": 20260926,
+  "purpose": "final_test",
+  "shield": false,
+  "world": "M2-Final",
+  "hz": 25,
+  "target": 5000,
+  "batch_size": 50,
+  "streams": {
+    "tail": 2116869999,
+    "natural": 4116088212
+  },
+  "gpu_family": "NVIDIA GeForce RTX 4090 D",
+  "torch": "2.6.0+cu124",
+  "arms": [
+    "Base",
+    "Natural-Keep-Only",
+    "keep_verify",
+    "463"
+  ],
+  "primary": "463 vs keep_verify",
+  "endpoints": [
+    "violation",
+    "collision",
+    "offroad"
+  ],
+  "max_ads_steps": 5960000,
+  "notice": "\u8865\u5145\u6750\u6599\u72ec\u7acb\u9a8c\u8bc1\u8868\u3002\u4e25\u7981\u4e0e\u6b63\u6587\u8868 VI \u8de8\u6c60\u6df7\u62fc\u3001\u5408\u5e76\u5206\u6bcd\u6216\u62e9\u4f18\u66ff\u6362\u3002\u4e0d\u7eb3\u5165\u6b63\u6587 20 \u9879 Holm \u68c0\u9a8c\u65cf\u3002\u6837\u672c\u89c4\u6a21\u4e00\u81f4\uff0c\u529f\u6548\u53d6\u51b3\u4e8e\u4e0d\u4e00\u81f4\u4e8b\u4ef6\u6570\u3002\u672a\u68c0\u51fa\u663e\u8457\u5dee\u5f02\u4e0d\u80fd\u63a8\u65ad\u7b49\u6548\u3002\u96f6\u91cd\u53e0\u4ec5\u9488\u5bf9\u53ef\u6838\u9a8c\u51bb\u7ed3\u8eab\u4efd\u96c6\u5408\u548c\u672c\u7814\u7a76\u4e24\u6c60\u3002",
+  "exclusions_sha256": "c0b68db64911e360da19cbfd1cb131096d527702dbbf72db4ca4da880b1a6184",
+  "evt": [
+    0.9135854628266864,
+    1.1233424020477285,
+    1.4729644060134888,
+    2.3454581154352736
+  ],
+  "files": {
+    "ads/comparison/matched_scale_repair_eval.py": "9c7952846b9f28e313ce2d5160e8c943748eb44c2720d066f2ae583cda514ca1",
+    "ads/comparison/acceptance_intake.py": "f37d8d6dd60d5c32ed5fd44b77baf4c9d71381fe6e9aba949a8fdd30a047126a",
+    "ads/comparison/prior_controls.py": "a1307698889bfb7a38ce4d2065a91c031fb70b03f762bd0b9cbd4ccd51f54898",
+    "ads/comparison/highD/discovery.py": "960ecfb81c7e105a5267e62ef51380d62b0dbb4188cd5b43abc40b753d96667f",
+    "ads/comparison/curved_intake.py": "258246cb80e6652b5a6ea00e06ee9745dd152f0acf8b511a5aefc6df4a73a55a",
+    "ads/comparison/frozen_exclusions.py": "0f7479cc23f7e2226b45b6d4635028b441ed3d017ca593647508828c75228d57",
+    "ads/comparison/closed_loop_acceptance.py": "bbd014ab98c8589a57133a41c4f63dfd859c2bbcc57798fa5b37a69e2d5ca7e5",
+    "ads/comparison/acceptance_execution.py": "c8bf71c0931e754ac39c0bf5a096a1c71d46fd37420e66920195f3f0d2665863",
+    "ads/common/counterfactual_world.py": "f5f1158deebd54eb194cb9780b0b8d9498935b76a5d6b5bc592495924ca8442c",
+    "hierarchical_world_model/comparison/deepening_final.py": "14b9f848d4dec1e05b484efa80284191f119da5fe11261579bb423289383d86f",
+    "hierarchical_world_model/comparison/deepening_upgrades.py": "8298ca7a0321be7b5b2bf3385df1b27bc2d7e83a6306cca8459cbc4b0d60262e",
+    "ads/comparison/natural_repair_training.py": "bb1a19e0d5e31283e5cbff1937f1e6fb0bf3c1f520e090e9327cc771b44d5db6",
+    "ads/comparison/highD/handback_training.py": "090a79a740527566af57de1be40442b6e0b5c7bdb6ed0a8ab1b581e414bd2509",
+    "ads/flow_planner/rounD/handback_training.py": "b023abefe8c8aafd8a11def71157e4a20e545cbe4646a0a8909d838a31133644",
+    "ads/comparison/submission_audit.py": "50d3893aceb39391e12a62f6bbdd164b8ad3cac2faba5de2169ba3dbb155f0e5",
+    "ads/comparison/highD/support306_retrain.py": "5b2ad682266821eb4188268b7a497a77a0eb83e266819f25f8773e7698d99dac",
+    "results/normalizing_flow/rounD/tail_staged_flow.pt": "f7f1e6698b60ef61095d362ca7e167ad94fe562e9c7b2d0622c53c31656d5c92",
+    "results/normalizing_flow/rounD/natural_staged_flow.pt": "25f729ed8a1a1d04f7815d10c7b76a3809cf4a09a8c46b0523ca4d2088918473",
+    "results/diffusion/rounD/reference_diffusion.pt": "5232cf7eb2e88d6fe8a0171a5297a17d5d4df45352a3010c45dd98b7e0df18e4",
+    "results/hierarchical_world_model/dataset_comparison/handover_deepening/upgrades/seam_lambda_selection.csv": "5472ba229fc303c344941c38c7aaca5df8d21efe9c424ec10989764d557093e3",
+    "results/hierarchical_world_model/rounD/handover_deepening/seam_smooth/style_0.25.pt": "e5c06fe8845d7dfcab2459f57018277137da0d363a011ef4dc516312f2abefe2",
+    "results/hierarchical_world_model/rounD/handover_deepening/dual_scale/predictor.pt": "ea2b3c8db5aad395e76ca3176eb283e4505ea20d4b266e50dc1f43aaa79a692b",
+    "results/hierarchical_world_model/rounD/handover_deepening/dual_scale/calibration.json": "f3024071b1e322846f926c4d745f2bdfaceeddfbae68dd8fea77ea64a44349b1",
+    "results/hierarchical_world_model/rounD/handover_deepening/integrated/calibration_curvature_dual_scale.json": "9c8780c12c40a7b823fc9c11e8896d03cfaa9c12b6dfd3a9f713e0d7e7279f5d"
+  }
+}

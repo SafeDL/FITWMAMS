@@ -12,7 +12,7 @@
 | `rounD/` | 城郊／城市环岛交互，24 段录像 / 3 地点（0–2）/ 396.5 min（Neuweiler 22 段为主实验，另 2 处各 1 段作跨地点核查） | `data/`、`maps/`（`lanelets/`、`opendrive/`）、`changes.txt` | `results/{evt,normalizing_flow,diffusion,hierarchical_world_model}/rounD/` |
 
 - **上游命名保留（受冻结清单约束）：** `exiD/maps/lanelet2/` 与 `inD`/`rounD` 的 `maps/lanelets/` 目录名由 [lanelet_graph.py](../process_dataset/exid_ind/lanelet_graph.py) 统一映射；`inD/maps/*/01_bendplatz_constuction/` 沿用 RWTH 原始目录拼写；`highD` 底图为 `NN_highway.png`（其余三域为 `NN_background.png`）；`exiD` 元信息文件为 `changelog.txt` / `maps/readme.txt`（`inD`/`rounD` 为 `changes.txt` / `maps/README.txt`）。
-- **地图实际读取边界：** 代码直接读取 `exiD`、`inD`、`rounD` 的 `.osm`（Lanelet2），以及历史 OpenDRIVE 越界核查曾读取的 `exiD`、`inD` `.xodr`；同目录下的 `.fbx`/`.osgb` 三维网格与 `.url` 快捷方式为未使用的上游随附文件。
+- **地图实际读取边界：** 代码直接读取 `exiD`、`inD`、`rounD` 的 `.osm`（Lanelet2），以及历史 OpenDRIVE 越界核查曾读取的 `exiD`、`inD` `.xodr`；本地保留所有航拍底图、矢量地图和轨迹。上游随附的 `.fbx`、`.osgb` 三维网格与 `.url` 快捷方式不参与仿真，已从工作区移除。
 
 highD 纵向响应样本按录像存入 NPZ。核对录像编号、划分和样本量时，读取[共享数据](highD/prepared/README.md#文件结构)中的 `interaction_response/manifest.json`。提取和断点续跑见 [response_data.py](../hierarchical_world_model/src/stochastic_drivers/response_data.py)。
 

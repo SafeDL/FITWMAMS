@@ -52,7 +52,9 @@ rounD 主方案从已有的保持权重继续微调 400 步。正式验收的 `N
 
 v9 补充表 S7 使用固定 32 例与 DP-B 对照。早期经验移交、按执行秒数匹配的搜索和含护盾的部署使用不同场景及统计口径。目录顶层的旧汇总仅供[实验台账](../../../doc/EXPERIMENTS.md)核查，论文制表使用上文的 `risk_quota/`、`handover_deepening/` 和 `closed_loop/`。
 
-三域早期 Emp 与 Det 联合复验保留实例名单和执行统计。逐帧缓存已清理，重算[历史响应敏感性](response_sensitivity.csv)需先重放原实验。exiD 的 730 例早期交还试验只保留汇总、隔离名单和训练记录，区别于后续 4,477 例先导与五套策略正式供材。
+三域早期 Emp 与 Det 联合复验保留实例名单和执行统计。逐帧缓存已清理，[双响应统计](joint_response.csv)可查共同结局，重算逐帧响应敏感性需先重放原实验。exiD 的 730 例早期交还试验只保留汇总、隔离名单和训练记录，区别于后续 4,477 例先导与五套策略正式供材。
+
+[历史方法清单](method_freeze.json)记录当时的文件指纹，部分原始批次已经退出。两域的新增事件表和[交还先导逐例结果](closed_loop/handback_pilot_outcomes.csv)仍用于[冻结排重核验](closed_loop/frozen_exclusions/manifest.json)。
 
 ## 四域控制余量筛选与修复回归
 

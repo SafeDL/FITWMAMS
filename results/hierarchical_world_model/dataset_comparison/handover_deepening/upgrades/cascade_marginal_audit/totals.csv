@@ -1,0 +1,13 @@
+domain,method,n,cases_with_npc_sources,handovers,triggers_hop1,triggers_hop2,triggers_hop3plus,active_npc_sources,hop2_sources,npc_npc_collision,background_invalid
+exiD,hop1,1024,0,472,472,0,0,0,0,16,17
+exiD,hop2,1024,53,518,461,57,0,54,54,4,5
+exiD,unbounded,1024,53,522,461,56,5,58,53,4,5
+inD,hop1,1024,0,568,568,0,0,0,0,33,35
+inD,hop2,1024,70,626,553,73,0,70,70,20,22
+inD,unbounded,1024,70,633,553,72,8,78,70,18,20
+rounD,hop1,1024,0,206,206,0,0,0,0,20,22
+rounD,hop2,1024,19,225,206,19,0,19,19,13,16
+rounD,unbounded,1024,19,226,206,19,1,20,19,13,16
+pooled,hop1,3072,0,1246,1246,0,0,0,0,69,74
+pooled,hop2,3072,142,1369,1220,149,0,143,143,37,43
+pooled,unbounded,3072,142,1381,1220,147,14,156,142,35,41
