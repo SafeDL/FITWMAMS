@@ -34,7 +34,46 @@
 | 修复 · 安全结局与共同有效对 | Z1 [结局转移](ads/dataset_comparison/closed_loop/safety_transition_audit/transitions.csv)与[有效性](ads/dataset_comparison/closed_loop/safety_transition_audit/validity_joint.csv) · Z2 [跨世界共同有效对](ads/dataset_comparison/closed_loop/cross_world_common_valid_audit/paired.csv) | 区分碰撞、越界和二者同时发生。共同有效对与逐环境有效对分报 |
 | 修复 · 独立匹配验证 | P0-7 [rounD 保持对照](ads/dataset_comparison/closed_loop/matched_scale_repair_verification/rounD_keep_verify/evaluation/supplementary_paired.csv) · P1-1 [highD CaRL 支持内重训](ads/dataset_comparison/closed_loop/matched_scale_repair_verification/highD_support306/evaluation/supplementary_paired.csv) | 两个独立验证池各含长尾、自然各 5,000 例。按各自有效对报告，不并入表 VI 和 20 项 Holm 校正 |
 
-**P1-3 复核范围**　[冻结清单](ads/dataset_comparison/closed_loop/avoidability_library_audit/roster_manifest.json)中的脚本摘要与[当前脚本](../ads/comparison/avoidability_library_audit.py)不同，直接运行 `summarize` 会在版本校验处停止。冻结名单、803 份逐例记录和五套策略的汇总计数已单独核对。完整复现需使用冻结版本的脚本。
+### 补充实验分片的恢复与复核
+
+日常核对直接读取上表的封存结果。以下分片存放在 `gdrive:FITWMAMS/checkpoints/`。九张投稿统计表的 `--verify` 仍可在本地运行。
+
+| 项目 | Drive 下的相对路径 | 本地保留与完整复算条件 |
+| --- | --- | --- |
+| P0-2 | `p0_2/p0_2_full.tar.gz` | 保留四域冻结协议和 8 张 CSV。将归档解到临时目录，在解出的 `conformal_audit/` 上运行[受控反事实审计](../hierarchical_world_model/comparison/controlled_counterfactual_audit.py)的 `truth-table` 和 `summarize`，可逐表核对。 |
+| P0-7 | `p0_7/rounD_keep_verify_pool.tar.gz` | 保留准入名单、计费、封存协议及评价分片。完整复算还要核对归档中的 200 个输入批次。 |
+| P1-1 | `p1_1/highD_support306_pool.tar.gz` | 同上。另保留 [306 例重训权重](ads/dataset_comparison/closed_loop/matched_scale_repair_verification/highD_support306/training/weights.pth)。 |
+| P1-3 | `p1_3/<策略>/<实例编号>.json` | 本地保留[逐例结局](ads/dataset_comparison/closed_loop/avoidability_library_audit/audit_cases.csv.gz)、五组汇总、名单与摘要。803 份原始动作记录已逐例核对。[冻结清单](ads/dataset_comparison/closed_loop/avoidability_library_audit/roster_manifest.json)中的脚本摘要与[当前脚本](../ads/comparison/avoidability_library_audit.py)不同，完整运行 `summarize` 仍需冻结版本。 |
+
+从仓库根目录激活 `tread` 环境后，可用以下命令复核两个匹配池。各池使用独立的临时目录，复算只写评价副本。归档中的 `pool/` 包含原始协议与分片。
+
+```bash
+(
+    set -eu
+    base=results/ads/dataset_comparison/closed_loop/matched_scale_repair_verification
+    work=$(mktemp -d)
+    trap 'rm -rf -- "$work"' EXIT
+    for key in p0_7 p1_1; do
+        case "$key" in
+            p0_7) study=rounD_keep_verify ;;
+            p1_1) study=highD_support306 ;;
+        esac
+        tmp="$work/$key"
+        mkdir "$tmp"
+        archive="${study}_pool.tar.gz"
+        for file in "$archive" "$archive.sha256"; do
+            rclone copyto "gdrive:FITWMAMS/checkpoints/$key/$file" "$tmp/$file" --immutable
+        done
+        (cd "$tmp" && sha256sum -c "$archive.sha256" && tar -xzf "$archive")
+        cp -a "$base/$study/evaluation" "$tmp/"
+        python -m ads.comparison.matched_scale_repair_eval summarize \
+            --study "$study" --pool-dir "$tmp/pool" --out-dir "$tmp/evaluation"
+        for table in cost.csv supplementary_paired.csv; do
+            cmp "$base/$study/evaluation/$table" "$tmp/evaluation/$table"
+        done
+    done
+)
+```
 
 ## 从实现到结果
 

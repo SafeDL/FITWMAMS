@@ -1,8 +1,17 @@
 # 科研图与数值来源
 
-本目录含 **91 张静态图**。其中 21 张分别展示 exiD、rounD 和 inD 的长尾场景证据。另存 5 组历史与论文版 GIF。静态图为 300 dpi PNG，单栏 3.50 英寸（1,050 像素），双栏 7.16 英寸（2,148 像素）。采用 Times New Roman，主要刻度和图例为 9.5 pt，轴标题为 10.5 pt。按对应栏宽插入论文，双栏图缩到单栏会使字号接近减半。
+本目录含 **93 张静态图**。其中 21 张分别展示 exiD、rounD 和 inD 的长尾场景证据。另存 5 组历史与论文版 GIF。静态图为 300 dpi PNG，单栏 3.50 英寸（1,050 像素），双栏 7.16 英寸（2,148 像素）。采用 Times New Roman，主要刻度和图例为 9.5 pt，轴标题为 10.5 pt。按对应栏宽插入论文，双栏图缩到单栏会使字号接近减半。
 
 [共享样式](../tools/plot_style.py)使用雾蓝、陶土橙和中性灰。方法对照中深蓝突出 Ours，结果图中颜色与线型、角标或位置共同区分方向，具体含义见图例。论文表格用[源数据](../results/README.md)直接编排。图内仅保留必要标注，遵循[绘图规范](../doc/INVARIANTS.md)。
+
+## 中文初稿 v10 新增引用
+
+以下两张双栏 PNG 与[正文](../manuscript/中文初稿+v10.docx)中的嵌入图逐字节一致。
+
+| 图号与原图 | 取数与核对 |
+| --- | --- |
+| 图 7 [四域受控干预中的冲突检出与两跳传播](hierarchical_world_model/handover_deepening/controlled_counterfactual_audit.png) | 每域 1,024 例。检出率、精确率和提前时间见[检测器表](../results/hierarchical_world_model/dataset_comparison/handover_deepening/conformal_audit/detectors.csv)，单跳与两跳的同场景差异见[配对表](../results/hierarchical_world_model/dataset_comparison/handover_deepening/conformal_audit/paired.csv)。 |
+| 图 14 [关闭外部安全护盾后的四域配对结果](ads/dataset_comparison/closed_loop/four_domain_repair_summary.png) | 以原策略为参照，分开核对[核心层](../results/ads/dataset_comparison/closed_loop/paired_score_statistics.csv)与[跨环境复测](../results/ads/dataset_comparison/closed_loop/cross_world_score_statistics.csv)。highD 斜线柱使用专用制动分支 DP-B，另查[核心层执行分片](../results/ads/highD/diffusion_planner/closed_loop/acceptance/DP-B/)与[跨环境执行分片](../results/ads/highD/diffusion_planner/closed_loop/cross_world/DP-B/)。 |
 
 ## 论文选图顺序
 

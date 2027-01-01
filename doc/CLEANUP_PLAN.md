@@ -1,238 +1,309 @@
-# FITWMAMS 全仓工程整理与清理复核报告
+# FITWMAMS 全仓逐文件深度清理计划
 
-## 第二轮清理结果
+> **第三轮核验结果（2027-01-01）**　不计根目录 `.git/` 和 3 个符号链接，普通文件从 **92,675** 减至 **89,847**。移除 **2,828 个文件，合计 562.14 MiB**（按文件长度计算），其中 Git 跟踪 17 个。清理后项目约 **26.08 GiB**。第 1 节为执行前快照，第 4、5 节记录实际去留。第 6 节的稿件和图件全部保留，后续变动仍须逐项明确授权。
 
-本轮按[中文初稿 v9](../manuscript/中文初稿+v9.docx)、[补充材料](../manuscript/中文初稿+v9+补充材料.docx)和[正式取数索引](../results/README.md)核对四域风险配额、交互移交、等预算发现和独立修复评价。保留全部稿件与图件、自然数据、阶段 13 的 27,718 个文件（含原始分片）、冻结排重的 8,221 个来源和仍被程序读取的旧训练输入。第 1–6 节的目录体量和 Git 状态均为首轮快照。
-
-本轮删除 **1,319 个文件和 17 个空目录**，净减少约 **67.4 MiB**。不计根目录 `.git/`，普通文件从 118,246 个减至 116,927 个，其中 `results/` 从 114,929 个减至 113,684 个。起点与首轮结束时相差 74 个再生的 Numba 缓存。
-
-| 目录 | 删除文件 | 去留依据与核验 |
-| --- | ---: | --- |
-| [highD 场景](../results/ads/highD/training_inputs/README.md)与 [rounD 场景](../results/ads/rounD/flow_planner/README.md) | 768 | highD 旧校准、旧结点和 rounD 旧结点各 256 份。保留身份、准入与统计，两个旧结点对照的 8,192 条提案可复算 1,024 条逐起点记录和 4 行汇总。保留的 4,096 个开发和机制场景全部加载通过，四域隔离检查均为零重叠。 |
-| [highD 制动保持](../results/ads/highD/diffusion_planner/repair/README.md) | 3 | 退出部署的三个候选配置与原 B 配置逐字节相同。保留 DP-B 权重和共用配置。 |
-| [highD 交通世界](../results/hierarchical_world_model/highD/README.md) | 438 | 清理两张逐帧表、7 份移交轨迹、147 份受控回放和 282 份旧输入。核对 1,225 次换道运行、301 次干预、350 次移交运行、147 对受控回放及入选队列，保留逐例记录和协议。 |
-| 四域 `paired_feasibility/` 与 `paired_handover/` | 32 | 核对 204,808 条逐步决策的数量、既有异常、入场异常及移交调整次数。保留逐窗、逐车、枚举、汇总和停止依据。 |
-| [Diffusion](../diffusion/README.md) | 4 | 从 14,339 个窗口复核四域旧 `eight_summary.csv` 的样本量、通过数和误差点估计。保留逐窗数据与同窗对照。 |
-| `hierarchical_world_model/**/__pycache__/` | 74 | 清除 51 个 `.nbc` 和 23 个 `.nbi`。本轮测试将 Numba 缓存写到仓库外。 |
-
-移除 [ADS 风险混合旧报表入口](../ads/comparison/risk_challenge.py)和[历史响应报表入口](../ads/comparison/response_sensitivity.py)，保留现行分带、富集分解与共同前缀核验。Diffusion 的 `matched_windows report` 只打印匹配数，四域结果与旧表一致。历史协议中的路径和摘要仍标识原实验，已清理批次的逐帧复查需另行恢复输入或重跑。
-
-**第二轮复核**　相关测试 103 项、全仓测试 1,234 项全部通过。第 5.2 节的 12 项只读检查输出与清理前逐字节一致，包括投稿九表 420 行、四域排重摘要、既有 8 条历史缺失路径和开发候选未通过门控的结论。Lean 4.36.0 在临时副本上复核通过，输出与 [verification.txt](../lean4/verification.txt) 一致。
-
-**既有复现限制**　[P1-3](../results/README.md) 的脚本摘要仍与冻结版本不符，直接运行 `summarize` 会停止。独立核对冻结名单、803 份逐例记录及五套策略汇总，共 1,350,057 个物理步，计数一致。相对链接按 URL 解码后仅 [INVARIANTS.md](INVARIANTS.md) 第 124 行的补充材料文件名有误，受保护文档保持原样。
-
-**第一轮快照**
-
-> **状态**　第一轮清理已完成，并通过全链只读复核。总占用 `du` 由 31 GB 降至 29 GB；非 `.git` 文件数 126,897 → 118,172（−8,725）；实际释放约 1.50 GB；`.git/` 840 MB → 814.2 MB。
-> **依据**　[CLEAN.md](CLEAN.md) · [INVARIANTS.md](INVARIANTS.md)（§7 白名单、§14 科技论文导向、§16 务实复现、§17/§19 冲突裁决与安全清理）· [results/README.md](../results/README.md) · [figures/README.md](../figures/README.md)
-> **取数边界**　论文取数以[正式实验白名单](INVARIANTS.md#7-论文正式实验白名单与历史数据禁用范围)和[论文取数索引](../results/README.md)为准。[实验记录](EXPERIMENTS.md)仅供追溯历史决策。
-> **体量口径**　目录体量取去重后的块占用（硬链接只计一次），`du` 值按块取整，两者相差属正常。
+> **规范依据**　[CLEAN.md](CLEAN.md) · [INVARIANTS.md](INVARIANTS.md)（§7 正式白名单、§14 科技论文导向、§16 务实复现、§17–§19 安全清理、§20 论文插图与版式保护）· [results/README.md](../results/README.md) · [figures/README.md](../figures/README.md)
+> **主稿对齐**　当前活跃主稿为 [中文初稿+v10.docx](../manuscript/中文初稿+v10.docx)（`6.19 MiB`，含 4 域 × 4 套代表性策略 `highD DP-B`、`exiD CaRL`、`rounD FP`、`inD VP`），历史稿件与实验台账 [EXPERIMENTS.md](EXPERIMENTS.md) 仅作溯源。
 
 ---
 
-## 1. 清理原则与七条绝对保留红线
+## 1. 第三轮清理前盘点与前两轮清理摘要
 
-1. **不按结果好坏决定去留**（[INVARIANTS.md](INVARIANTS.md) §19）。凡确认无用的冗余产物直接删除，不换名留存、不建兼容转发（[CLEAN.md](CLEAN.md) §3.2）。
-2. **混合目录只拆不留**：不因少量活跃文件有用而整批保留无关中间产物。
-3. **语义命名、克制新建文件**：阶段 13 新产物统一归口 [results/README.md](../results/README.md) 索引。
-4. **论文唯一权威数据源与防冲突**：删留依据是“是否已被最新完整版本替代且无依赖”，而非单指标是否有利。已被替代的早期原型、旧口径表与现行主表同名相近，写作时易混用或误引弱原型，应清除。最新正式版本内部的全部正式对照（`Natural-Keep-Only`、表 S7 固定 32 例、`DP-B`）、真实安全—效率权衡与停止依据（`challenge_cost.csv`、`challenge_cutoff.csv`）一律保留。
+### 1.1 清理前顶层目录体量（2027-01-01）
 
-| 红线 | 绝对保留资产 | 核查依据 |
-| --- | --- | --- |
-| R1 | 白名单九表与全部只读复算输入，含 `highD_support306/training/weights.pth`（7.6 MB） | [ads/README.md](../ads/README.md) 的 9 条 `--verify` 命令 |
-| R2 | `results/ads/*/*/closed_loop/{discovery,supply}/` 下约 418 MB 的 `progress.pkl` 与 `traces/*.pkl.gz` | 受 `receipt.json` SHA-256 锁定（[closed_loop_discovery_report.py](../ads/comparison/closed_loop_discovery_report.py)、[discovery_alignment.py](../ads/comparison/discovery_alignment.py)），[search_lineage.py](../ads/comparison/highD/search_lineage.py) 与 [search_allocation.py](../ads/comparison/highD/search_allocation.py) 读取首轮 `progress.pkl` |
-| R3 | 表 IV 排序对照权重：highD `official/conservative/early/recent` 与 `braking/student/B/candidate.pth`；exiD `base.pth`、`Natural-Keep-Only`、`Pure-Weight Tail-Repaired`、`imitation/Full`；inD `candidate.pth` 与 `weights_{400,800}.pth`；rounD `natural_keep`、`tail_repaired` | [deepening_pillars.py](../hierarchical_world_model/comparison/deepening_pillars.py) L683–730 |
-| R4 | 运行时冻结权重与观测：`ads/*/artifacts/*.pth`（108.5 MB）、四域 M1 Flow/Diffusion 权重、`results/normalizing_flow/{exiD,inD}/observations/`（116.4 MB）、M2 权重、`highD/bridge/intervention_traces.npz` | `curved_flow.py`、`curved_consistency.py`、`curved_qualification.py`、`cross_domain_seal.py` |
-| R5 | [external_resources/](../external_resources/)（6.7 MB，917 文件）、[HighwayEnv/](../HighwayEnv/)（460 KB，39 文件）、[lean4/](../lean4/)（28 KB，5 文件） | [upstream_source.py](../tools/upstream_source.py) 树哈希，3 个有效符号链接 |
-| R6 | [frozen_exclusions/](../results/ads/dataset_comparison/closed_loop/frozen_exclusions/)（83.4 MB）及其登记的 **8,221 个来源文件**（exiD 3,077 / highD 2,940 / inD 1,124 / rounD 1,095） | `python -m ads.comparison.frozen_exclusions verify`。清单含 `braking/early/` 6 张表、`braking/student/coverage/` 6 张表、`inD/base_adaptation/train_inputs/` 21 张表、`highD/safety/retention/` 3 张表、`rounD/.../joint_sequence_refit/` 1 张表，以及 `exiD_added_events.csv`、`rounD_added_events.csv`、`handback_pilot_outcomes.csv` |
-| R7 | 活跃代码与测试直接读取的权重、训练输入、回放与动态测试表（见下） | 本轮复核逐项核对 |
-
-**R7 明细**
-
-- `results/ads/inD/vector_planner/repair/20260926/*/weights_250.pth`（9.3 MB）：`release.json`、`completion.json`、`seal.json` 锁定 `selected_update=250`，[development.py](../ads/vector_planner/inD/development.py) 按该步数取权重并校验哈希。
-- `results/ads/inD/vector_planner/base_adaptation/{train_inputs,recovery_inputs}/`（619.0 + 11.5 MB）：[handback_training.py](../ads/vector_planner/inD/handback_training.py) 经 `load_train()` 校验，[repair.py](../ads/vector_planner/inD/repair.py) 读取，另有 21 张表在排重清单内。
-- `results/ads/rounD/flow_planner/repair/observed_routes/joint_sequence_refit/training_batches.npz`（118.1 MB）与 `handback/native/replay/`（75.9 MB，1,148 文件）：[joint_sequence_refit.py](../ads/flow_planner/rounD/joint_sequence_refit.py)、[handback_training.py](../ads/flow_planner/rounD/handback_training.py)、[handback_native.py](../ads/flow_planner/rounD/handback_native.py) 读取并校验。
-- `results/ads/highD/safety/retention/`（196.6 MB，108 文件）：锚点由 [handback_training.py](../ads/comparison/highD/handback_training.py) 读取，`instances/` 由 [retention.py](../ads/comparison/highD/retention.py) 读取。
-- `results/hierarchical_world_model/dataset_comparison/style_takeover/benchmark_b_4domain.csv`：[test_style_takeover.py](../hierarchical_world_model/tests/test_style_takeover.py) L48 按 `{name}_4domain.csv` 动态读取。
-
----
-
-## 2. 第一轮清理实绩与现况
-
-### 2.1 已执行项
-
-| 层级 | 动作 | 效果 |
-| --- | --- | --- |
-| Tier 0 | 清除 `ads/`、`process_dataset/`、`tools/` 等处 Python 字节码；删除 5 个 0 B `avoidability_library_audit/*/audit.lock`；[.gitignore](../.gitignore) 增 7 行（屏蔽 1,028 个 `conformal_audit/*D/chunk_*.json`、805 个 `avoidability_library_audit/*/<hex>*.json` 与 `/manuscript/my_ieee_paper/`）；无损 `git repack -d` | `.git/` 840 → 814.2 MB；散对象 3,503 个（207.81 MiB）→ 1,262 个（9.63 MiB），3 个 pack 共 803.65 MiB；全部对象、引用与 reflog 保留 |
-| Tier 1A | 删除 `natural_dataset/{exiD,inD,rounD}/maps/` 下 30 个 `.osgb`/`.fbx` 与 2 个 `.url`；精简 `braking/early/`（55.8 MB / 277 文件 → 6.6 MB / 20）与 `braking/student/coverage/`（34.7 MB / 595 → 4.7 MB / 12），保留训练记录、排重表、开发结局、权重摘要及 `braking/student/B/candidate.pth`；移除 [colab_runner.py](../tools/colab_runner.py) 的 `exp1`–`exp10` 占位清单及 [测试](../tools/tests/test_colab_workflow.py) 中对应断言 | −1.27 GB（−32 文件）；−79.2 MB（−840 文件）；`colab_runner.py` 现 881 行，仅留 `p0_2`/`p0_6`/`p0_7`/`p1_1`/`p1_2`/`p1_3`，测试 6 项 |
-| Tier 1B | 删除 33 份零代码、零测试依赖的过时冲突表；核实保留 18 份（§3.2）；同步更新 13 份非受保护 `README.md`，[results/README.md](../results/README.md) 已索引阶段 13 全部 15 项产物并隔离阶段 10 旧表，[figures/README.md](../figures/README.md) 已隔离 4 张固定 32 例图 | −392.9 KB；全仓非受保护 `.md` 无残留引用，`.py` 零引用 |
-| Tier 2B（已核实部分） | 删除 `results/evt/highD/risk_validation/execution/`；逐事件结局、逐录像计数与方法对照已复算，保留统计表、协议与 `audit.json`，[README](../results/evt/highD/risk_validation/README.md) 已改写 | −115.7 MB（−7,720 文件） |
-
-### 2.2 顶层目录前后对比
-
-| 目录 | 清理前 | 清理后 | 说明 |
+| 顶层路径 | 文件数 | 逻辑体量 | 当前状态 |
 | --- | ---: | ---: | --- |
-| [natural_dataset/](../natural_dataset/) | 18 GB / 1,059 | 16.1 GiB / 1,027 | 三维网格与快捷方式已删；轨迹、底图、矢量地图全保留 |
-| [results/](../results/) | 11.2 GiB / 123,527 | 11.2 GiB / 114,929 | −8,598 文件 |
-| `.git/` | 840 MB | 814.2 MB | 仅重打包 |
-| [manuscript/](../manuscript/) | 173 MB / 401 | 171.9 MB / 401 | 全部保留 |
-| [ads/](../ads/) | 113 MB / 412 | 112.4 MB / 409 | |
-| [figures/](../figures/) | 81 MB / 102 | 80.1 MB / 102 | 全部保留（91 PNG 29.7 MB + 10 GIF 50.1 MB） |
-| [external_resources/](../external_resources/) | 7.7 MB / 917 | 6.7 MB / 917 | 内容未变 |
-| [hierarchical_world_model/](../hierarchical_world_model/) | 2.6 MB / 167 | 2.2 MB / 153 | 不计缓存文件 |
-| [normalizing_flow/](../normalizing_flow/) | 704 KB / 82 | 648 KB / 82 | |
-| [process_dataset/](../process_dataset/) | 616 KB / 54 | 516 KB / 45 | |
-| [HighwayEnv/](../HighwayEnv/) | 488 KB / 39 | 460 KB / 39 | |
-| [diffusion/](../diffusion/) | 372 KB / 29 | 344 KB / 29 | |
-| [doc/](../doc/) | 228 KB / 7 | 280 KB / 8 | 含本文件 |
-| [tools/](../tools/) | 292 KB / 24 | 232 KB / 21 | |
-| [lean4/](../lean4/) | 32 KB / 5 | 28 KB / 5 | |
-| 根配置与 `.vscode/` | ~16 KB | ~20 KB | |
+| [natural_dataset/](../natural_dataset/) | 1,027 | 16.40 GiB | 四域轨迹、底图、`.osm`/`.xodr` 地图，全部保留 |
+| [results/](../results/) | 88,869 | 9.88 GiB | 含权威结果、冻结排重、阶段 13 产物及 Tier 0/1 候选 |
+| [manuscript/](../manuscript/) | 385 | 156.47 MiB | 含 `v10` 主稿、旧稿、分章节初稿、`my_ieee_paper/` 及参考图 |
+| [ads/](../ads/) | 641 | 113.29 MiB | 3 份预训练权重 `108.5 MiB` + 源码 + `232` 个 `.pyc` |
+| [figures/](../figures/) | 104 | 80.24 MiB | `93` 张 PNG（`30.04 MiB`）+ `10` 部 GIF（`50.10 MiB`）+ `README.md` |
+| [external_resources/](../external_resources/) | 1,028 | 5.31 MiB | 上游源码快照（R5 保护）+ `111` 个 `.pyc` |
+| [hierarchical_world_model/](../hierarchical_world_model/) | 245 | 2.80 MiB | 源码与测试 + `92` 个 `.pyc` |
+| [normalizing_flow/](../normalizing_flow/) | 144 | 0.74 MiB | 源码与测试 + `62` 个 `.pyc` |
+| [HighwayEnv/](../HighwayEnv/) | 71 | 0.67 MiB | 仿真底座（R5 保护）+ `32` 个 `.pyc` |
+| [process_dataset/](../process_dataset/) | 68 | 0.54 MiB | 源码与测试 + `23` 个 `.pyc` |
+| [diffusion/](../diffusion/) | 42 | 0.36 MiB | 源码与测试 + `13` 个 `.pyc` |
+| [doc/](../doc/) | 8 | 0.25 MiB | 4 份受保护规范 + 4 份辅助规划/记录文档 |
+| [tools/](../tools/) | 33 | 0.23 MiB | Colab 工具与测试 + `12` 个 `.pyc` |
+| [lean4/](../lean4/) | 5 | 0.02 MiB | 形式化核验源码与 `verification.txt`（R5 保护） |
+| 根目录 5 文件（`.gitignore`、`.gitattributes`、`AGENTS.md`、`pytest.ini`、`.vscode/settings.json`） | 5 | ~0.01 MiB | 全部保留 |
+| **合计（不含 `.git/`）** | **92,675** | **26.63 GiB** | **全仓相对 Markdown 断链数：0** |
+| `.git/` | — | **828 MiB** | `1,634` 个松散对象（`22.05 MiB`）+ `3` 个 pack（`803.65 MiB`），`garbage=0` |
 
-### 2.3 本轮复核的新发现
+### 1.2 第三轮开始时的 Git 工作区快照（41 项）
 
-1. **Numba 缓存会再生**。`PYTHONDONTWRITEBYTECODE=1` 只抑制 `.pyc`，运行测试时 Numba 仍会向 `hierarchical_world_model/{src,exid_ind,comparison}/__pycache__/` 写 `.nbc`/`.nbi`（约 696 KB）。这些文件已被 [.gitignore](../.gitignore) 屏蔽，属运行时缓存，可在收尾时删除。
-2. **P1-3 脚本指纹与冻结清单不一致**（清理前已存在）。[roster_manifest.json](../results/ads/dataset_comparison/closed_loop/avoidability_library_audit/roster_manifest.json) 的 `audit_sha256`（`4829f997…`）不同于当前[脚本](../ads/comparison/avoidability_library_audit.py)（`79a9e44e…`），直接运行 `summarize` 会在版本校验处停止。冻结名单、803 份逐例记录与五套策略汇总计数已单独核对，说明见 [results/README.md](../results/README.md)。
-3. **`search_controlled_ablation` 的分片不受哈希校验**。[search_controlled_ablation.py](../ads/comparison/search_controlled_ablation.py) L51 只校验 `protocol.json`、`attempts.csv.gz`、`events.csv.gz`，`traces/`（877.1 MB）与 `progress.pkl`（97.7 MB）均不在其内。
-4. **链接与引用**。全仓相对 Markdown 链接仅 2 处既有断链，均在受保护或非本轮范围：[INVARIANTS.md](INVARIANTS.md) L124 的 `中文初稿+v9_补充材料.docx` 笔误（受保护文档，未改动），以及 `results/ads/exiD/carl/README.md` L17 对文件名含空格的 `Pure-Weight Tail-Repaired.csv` 的 `%20` 链接（文件存在，仅为链接编码问题）。
+- **已修改（5 项）：** `doc/CLEANUP_PLAN.md`、`doc/EXPERIMENTS.md`、`doc/INVARIANTS.md`、`doc/RESEARCH.md`、`doc/current_exp.md`
+- **已删除（25 项）：** `manuscript/中文初稿_v4.docx` 及 `manuscript/插图/` 下 24 份旧草图/搬迁文件
+- **未跟踪（11 项）：** `figures/ads/dataset_comparison/closed_loop/four_domain_repair_summary.png`、`figures/hierarchical_world_model/handover_deepening/controlled_counterfactual_audit.png`、`manuscript/中文初稿+v10.docx`、`manuscript/论文修订意见.pdf`、以及迁入 `manuscript/插图/参考图片/` 的 7 张 PNG
 
----
+### 1.3 已完成的前两轮清理摘要
 
-## 3. 论文唯一权威数据源与过时表处置
-
-### 3.1 唯一权威数据源总表
-
-正文制表和定量陈述一律从下表路径取数，旧版本表不得混用。
-
-| 论文模块 | 权威源与阶段 13 补强入口 | 取数口径 |
-| --- | --- | --- |
-| **表 I、S4** · 自然数据、全量标定与模型规模 | [source_denominators.csv](../results/ads/dataset_comparison/source_denominators.csv) · [highD](../results/evt/highD/evt_model.json)、[exiD](../results/evt/exiD/evt_population.json)、[rounD](../results/evt/rounD/evt_population.json)、[inD](../results/evt/inD/evt_population.json) · [efficiency_summary.csv](../results/ads/dataset_comparison/closed_loop/efficiency_summary.csv) | 整录像留出泛化仅取 [calibration.csv](../results/evt/dataset_comparison/calibration.csv)，不与全量标尺混用 |
-| **表 II** · M1 风险配额与富集 | [risk_quota/](../results/ads/dataset_comparison/risk_quota/)（`quota_comparison.csv`、`conditional_knots.csv`、`quota_bands.csv`）· [risk_enrichment_across_worlds.csv](../results/ads/dataset_comparison/closed_loop/risk_enrichment_across_worlds.csv) · 补强 [mechanism_audit/](../results/ads/dataset_comparison/risk_quota/mechanism_audit/)（P0-1）、[conformal_band_exposure_audit/](../results/ads/dataset_comparison/risk_quota/conformal_band_exposure_audit/)（Z3） | 按主规模交付口径取数；四域共同 600 例单独标注 |
-| **表 III–IV** · M2 保持、交互、风格与排序 | [handover_deepening/](../results/hierarchical_world_model/dataset_comparison/handover_deepening/)（`integrated/`、`external_npc/`、`four_pillars/`、`upgrades/cascade_summary.csv`）· 补强 [conformal_audit/](../results/hierarchical_world_model/dataset_comparison/handover_deepening/conformal_audit/)（P0-2）、[style_gate_audit/](../results/hierarchical_world_model/dataset_comparison/handover_deepening/style_gate_audit/)、[cascade_marginal_audit/](../results/hierarchical_world_model/dataset_comparison/handover_deepening/upgrades/cascade_marginal_audit/)（P0-3） | 主方案取 `M2-Final`；首轮共形与旧 `style_takeover` 不替代 `integrated/` |
-| **表 V、S5** · 等预算失效发现、交还与选材 | [closed_loop/](../results/ads/dataset_comparison/closed_loop/)（`discovery_alignment_run0_summary.csv`、`discovery_exid_round_3round_summary.csv`、`search_avoidability.csv`、`search_diversity*.csv`、`handback_intersection_summary.csv`、`natural_repair_capacity.csv`）· 补强 [search_controlled_ablation/summary/](../results/ads/dataset_comparison/closed_loop/search_controlled_ablation/summary/)（P0-6）、[search_to_handback_conversion/](../results/ads/dataset_comparison/closed_loop/search_to_handback_conversion/)（P1-2）、[avoidability_library_audit/](../results/ads/dataset_comparison/closed_loop/avoidability_library_audit/)（P1-3）、[handback_refinement_audit/](../results/ads/dataset_comparison/closed_loop/handback_refinement_audit/)（P0-5）、[support_restricted_search_audit/](../results/ads/dataset_comparison/closed_loop/support_restricted_search_audit/)（Z4）、[closed_loop_interface_audit/](../results/ads/dataset_comparison/closed_loop/closed_loop_interface_audit/)（P0-4） | 首轮与两域三轮均值分报；选材取主方案 `minimal_k_star_natural` |
-| **表 VI–VII、S6–S8** · 独立修复评价与敏感性 | [closed_loop/](../results/ads/dataset_comparison/closed_loop/)（`paired_score_statistics.csv`、`cross_world_score_statistics.csv`、`observed_support_sensitivity.csv`、`round_b1_*.csv`、`strata_12cell_table.csv`、`natural_repair_acceptance_outcomes.csv`）· 补强 [matched_scale_repair_verification/](../results/ads/dataset_comparison/closed_loop/matched_scale_repair_verification/)（P0-7、P1-1）、[safety_transition_audit/](../results/ads/dataset_comparison/closed_loop/safety_transition_audit/)（Z1）、[cross_world_common_valid_audit/](../results/ads/dataset_comparison/closed_loop/cross_world_common_valid_audit/)（Z2） | 五套策略全报；核心层每层 5,000、跨世界 1,024；表 S7 固定 32 例与 `DP-B` 取自 [natural_repair_acceptance_paired_effects.csv](../results/ads/dataset_comparison/closed_loop/natural_repair_acceptance_paired_effects.csv) |
-
-### 3.2 原 51 份候选的最终处置：删 33，留 18
-
-**已删除 33 份（合计 392.9 KB，零代码、零测试、零文档引用）**
-
-- `results/ads/dataset_comparison/`（12）：`risk_quota`、`risk_mixtures`、`paired_safety`、`safety_table`（[INVARIANTS.md](INVARIANTS.md) §18 点名禁用）、`search_root_overlap`、`braking_safety`、`braking_retention`、`application`、`generated_denominators`、`matched_flow`、`response_prefix`、`response_sensitivity`，均为 `.csv`。
-- `results/hierarchical_world_model/dataset_comparison/`（13）：顶层 8 份（`factual_reference_preservation`、`highD_lane_change_supplement`、`nominal`、`paired_enumeration`、`paired_playback`、`response_responses`、`route_check`、`spatial_handover_control`）与 `paired_handover/` 5 份（`paired_collisions`、`policy_reversal`、`quantization`、`risk_states`、`triggered_realism`）。
-- `results/evt/dataset_comparison/`（4）：`source_contrasts`、`source_pool`、`source_rejections`、`source_strata`。
-- `results/diffusion/dataset_comparison/`（4）：`eight_summary`、`matched_by_recording`、`matched_counts`、`matched_scores`。
-
-**核实保留 18 份**
-
-| 保留依据 | 文件 | 防冲突边界 |
-| --- | --- | --- |
-| [实验记录](EXPERIMENTS.md)直接引用，涉及历史对照、负结果与停止依据（13） | `ads/dataset_comparison/` 的 `four_domain_equal_budget`、`tail_discovery`、`diagnostic_cost`、`joint_response`、`matched_flow_pairs`、`mechanism_totals`、`recorded_regression`、`tangent`；`closed_loop/handback_pilot_ablation`；`hierarchical_world_model/.../conformal_handover/missed_cases`；`.../style_takeover/{benchmark_a_4domain,seam_4domain}`；`evt/dataset_comparison/source_yields` | 仅供追溯，不用于论文表 |
-| 冻结排重来源（2） | `exiD_added_events.csv`、`rounD_added_events.csv` | 受 R6 保护 |
-| 历史文件指纹（1） | `method_freeze.json` | [目录 README](../results/ads/dataset_comparison/README.md) 已说明部分批次已退出 |
-| 首次开封门控与未通过项（1） | `conformal_handover/blind_gates.csv` | 不得改写首次开封结论 |
-| 测试动态读取（1） | `style_takeover/benchmark_b_4domain.csv` | 表 III 使用 [M2-Final](../results/hierarchical_world_model/dataset_comparison/handover_deepening/integrated/)，不得用本表替代 |
-
-### 3.3 受锁定而保留的旧口径数据与历史图件
-
-| 类别 | 路径 | 锁定依据 | 现状 |
+| 轮次 | 主要清理项 | 释放规模 | 核验结果 |
 | --- | --- | --- | --- |
-| 阶段 10 固定 32 例 / 7,500 场景旧区间表 | `closed_loop/acceptance_{outcomes,paired_effects,risk_causal_strata}.csv`、`cross_world_{outcomes,paired_effects}.csv` | `closed_loop_acceptance_report --verify`、`cross_world_robustness --verify` | [results/README.md](../results/README.md) 已注明仅供原协议复核，不得替代表 VI–VII |
-| 阶段 10 固定 32 例静态图 | `figures/ads/dataset_comparison/closed_loop/{acceptance_orthogonal_safety,acceptance_risk_causal_matrix,cross_world_robustness,discovery_and_supply_curation}.png` | 仍被 [figures/README.md](../figures/README.md) 索引 | 已在该 README 加隔离说明，正文用 `repair_holdout.png`、`repair_overlap.png` |
-| 单域早研评价与搜索目录 | `exiD/carl/independent`（83.8 MB）、`rounD/flow_planner/independent`（39.2 MB）、`inD/vector_planner/evaluation`（37.1 MB）、`highD/carl/repair/independent`（36.3 MB）、`highD/diffusion_planner/repair/independent`（7.9 MB）、三域 `diagnostic_search/`（117.5 MB） | `quota_spectrum.py`、`matching_search.py`、`quota_isolation.py`、`closed_loop_discovery.py` 与 `reserved.csv.gz` | 保留；另有 4 个 `reserved.csv.gz` 与 4 个 rounD 搜索身份清单已在 `frozen_exclusions verify` 输出的历史缺失源清单中，属清理前既有状态 |
+| 第一轮 | `natural_dataset/{exiD,inD,rounD}/maps/` 下 `30` 个 `.osgb`/`.fbx` + `2` 个 `.url`；`braking/{early,student/coverage}` 瘦身（−840 文件）；`33` 份零引用旧冲突表；`results/evt/highD/risk_validation/execution/`（−7,720 文件）；`colab_runner.py` 移除 `exp1`–`exp10`；`.git repack -d` | 约 **1.50 GB**（−8,725 文件） | `submission_audit` 9/9、8 条只读复算、`frozen_exclusions`、1,234 项测试全通过 |
+| 第二轮 | `search_controlled_ablation/{traces,progress.pkl}`（−13,146 文件，Drive `p0_6` 已备）；`search_to_handback_conversion/shards/`（−11,669 文件，Drive `p1_2` 已备）；`highD/rounD` 旧输入 `768` 份；`highD` 重复配置 `3` 份；`highD` 交通世界逐帧冗余 `438` 份；四域 `paired_*` `32` 份；`diffusion` 旧表 `4` 份；Numba 缓存 `74` 份 | 约 **1.19 GB + 67.4 MiB** | `submission_audit` 9/9、12 项只读检查逐字节一致、1,234 项测试全通过、`Lean 4.36.0` 临时副本通过 |
+
+> **既有复现限制**　 `P1-3`（`avoidability_library_audit/roster_manifest.json`）记录的脚本摘要 `4829f997…` 与当前 [avoidability_library_audit.py](../ads/comparison/avoidability_library_audit.py)（`79a9e44e…`）不同，直接运行 `summarize` 会停在版本校验；冻结名单、803 份逐例记录与五套策略汇总计数已单独核对一致。
 
 ---
 
-## 4. 逐目录复核
+## 2. 清理原则与七条绝对保留红线（R1–R7）
 
-### 4.1 `ads/`（112.4 MB，409 文件）
-预训练权重 3 份共 108.5 MB，源码与测试约 2.8 MB。唯一零导入文件 [base_training.py](../ads/carl/exiD/base_training.py) 已被 `results/ads/exiD/carl/README.md` 登记为独立重建脚本，保留。`comparison/highD/plot_*.py` 为复绘入口，保留。第一轮仅清除缓存。
+1. **严格按版本替代与依赖关系删留**（[INVARIANTS.md](INVARIANTS.md) §19）：严禁按单指标好坏筛选或删除同一最新正式版本内的对照、权衡与停止依据；确认无用的冗余直接删除，不换名留存、不建转发（[CLEAN.md](CLEAN.md) §3.2）。
+2. **保护论文机制图、现有数据图与版式**（[INVARIANTS.md](INVARIANTS.md) §20）：涉及 `manuscript/`、`figures/` 的任何删除、归档或替换动作（即下述 **Tier 2**），均须由用户逐项明确授权。
+3. **混合目录只拆不留**：不因少量活跃文件有用而整批保留无关中间产物。
+4. **防新旧数据冲突**：已被最新权威源取代且零运行依赖的旧口径汇总优先清理，避免后续写作或审稿复核误引。
 
-### 4.2 `diffusion/`（344 KB，29 文件）
-全部模块均有代码或 [figures/README.md](../figures/README.md) 引用。[README](../diffusion/README.md) 已去掉对已删 `matched_*` 表的链接。保留。
-
-### 4.3 `doc/`（280 KB，8 文件）
-四份受保护文档、`colab_workflow.md`、`conference_paper_plan.md`、`current_exp.md` 与本文件。`current_exp.md` 首投 15/15 已完成，留作审稿返修备选方案。
-
-### 4.4 `external_resources/`（6.7 MB，917 文件）
-`upstream_code/` 与 `nuplan_workspace/third_party/` 的 3 个符号链接均有效。`tools.upstream_source` 复核通过。保留（R5）。
-
-### 4.5 `figures/`（80.1 MB，102 文件）
-91 张 PNG（29.7 MB）与 10 部 GIF（50.1 MB，被 `.gitignore` 忽略）。5 部论文版 GIF（约 23.0 MB）须保留供重绘事件帧。5 部历史修复演示 GIF（约 27.1 MB）为用户可选项（§7 Opt-2）。4 张固定 32 例图已在 README 隔离。
-
-### 4.6 `hierarchical_world_model/`（2.2 MB，153 文件）
-全部非测试模块均有引用。[README](../hierarchical_world_model/README.md) 已把对已删表的链接改为现行 `integrated/spatial_factual.csv`、`highD/bridge/test_report.json` 等来源。`__pycache__/` 现仅余 Numba 缓存（§2.3）。
-
-### 4.7 `HighwayEnv/`（460 KB，39 文件）
-物理仿真底座，保留（R5）。
-
-### 4.8 `lean4/`（28 KB，5 文件）
-证明源码与 `verification.txt` 完整。本机未装 `lean`/`lake`，`check.sh` 未运行。
-
-### 4.9 `manuscript/`（171.9 MB，401 文件）
-现行主稿 `中文初稿+v9.docx`（4.9 MB）与 `v9+补充材料.docx`（8.2 MB）保留。旧稿 `v1`–`v8` 与 `_v4`、`v8_补充材料`、`研究记录`（约 29.0 MB）、`分章节初稿/`（33.8 MB）、`10.1109_tits.2025.3649971.pdf`（14.5 MB）、`插图/`（32.2 MB，含 `.vsdx`/`.pptx`/`.svg` 可编辑源图）全部保留。`my_ieee_paper/`（49.1 MB，独立 Git 仓库，`.git/` 32.3 MB、`build/` 13.5 MB、空目录 `myfigures/`）已由 [.gitignore](../.gitignore) 屏蔽，仍在本地。
-
-### 4.10 `natural_dataset/`（16.1 GiB，1,027 文件）
-highD `data/` 4.5 GB、`prepared/` 4.2 GB；exiD `data/` 5.1 GB；inD `data/` 1.7 GB；rounD `data/` 0.6 GB。三域 `maps/` 现仅余 `.osm`/`.xodr`（exiD 7.0 MB、inD 2.0 MB、rounD 1.6 MB），均被代码读取。[README](../natural_dataset/README.md) 已改写地图读取边界。航拍底图因硬链接实际仅约 58.6 MB，全部保留。
-
-### 4.11 `normalizing_flow/`（648 KB，82 文件）
-全部模块均有引用，保留。
-
-### 4.12 `process_dataset/`（516 KB，45 文件）
-全部模块均有引用，保留。
-
-### 4.13 `results/`（11.2 GiB，114,929 文件）
-
-**(a) `results/ads/`（6.6 GB，111,341 文件）**
-
-| 路径 | 现状 | 处置 |
+| 红线 | 绝对保留资产 | 锁定依据 |
 | --- | --- | --- |
-| 阶段 13 全部 15 个产物目录（`results/` 内） | 合计 1,797.8 MB（27,718 文件），其中 `closed_loop/` 十个、`risk_quota/` 两个、`handover_deepening/` 三个 | 汇总表、回执与摘要全部保留 |
-| `…/search_controlled_ablation/` | 992.0 MB（13,316 文件）：`traces/` 877.1 MB、`progress.pkl` 97.7 MB、汇总 0.02 MB | 重型分片不受哈希校验（§2.3），已备份 `gdrive:FITWMAMS/checkpoints/p0_6`，见 §7 Opt-1 |
-| `…/matched_scale_repair_verification/` | 531.5 MB（835 文件）：两个 `pool/` 共 515.6 MB | 已备份 `p0_7`、`p1_1`，见 Opt-1 |
-| `…/search_to_handback_conversion/` | 168.1 MB（11,675 文件）：`shards/` 161.1 MB | 已备份 `p1_2`，见 Opt-1 |
-| `…/avoidability_library_audit/` | 3.5 MB（813 文件），`audit.lock` 已删 | 逐例 JSON 已被 `.gitignore` 屏蔽 |
-| `…/frozen_exclusions/` | 83.4 MB（5 文件） | R6，保留 |
-| `highD/diffusion_planner/repair/braking/{early,student/coverage,student/B}` | 6.6 MB + 4.7 MB + 23.2 MB | 已瘦身，`B/candidate.pth` 保留（R3） |
-| `inD/vector_planner/base_adaptation/{train_inputs,recovery_inputs}` | 630.5 MB | R7，保留（原计划 Tier 2B 项，复核后撤销） |
-| `rounD/.../joint_sequence_refit/training_batches.npz`、`handback/native/replay/` | 118.1 MB + 75.9 MB | R7，保留（同上） |
-| `highD/safety/retention/` | 196.6 MB | R7，保留（同上） |
-| 单域早研评价与搜索目录 | 见 §3.3 | 保留 |
-| `highD/training_inputs/` | 67.6 MB（394 文件） | 被 6 个脚本引用，保留 |
-
-**(b) `results/hierarchical_world_model/`（4.2 GB，2,889 文件）**：`exiD/slots/`（3.3 GB）、`inD/slots/`（178.3 MB）、`rounD/execution/`（474.6 MB）共 3.95 GB，被 `ads/common/*`、`hierarchical_world_model/*` 与 [colab_bundle.py](../tools/colab_bundle.py) 依赖，Drive `datasets/` 另有副本，默认保留（Opt-4）。`dataset_comparison/` 已删 13 份旧表。`conformal_audit/` 17.0 MB（1,040 文件），逐例 JSON 已被 `.gitignore` 屏蔽。
-
-**(c) `results/normalizing_flow/`（296.5 MB，344 文件）**：冻结权重与观测，保留（R4）。
-
-**(d) `results/evt/`（94.7 MB，286 文件）**：`risk_validation/execution/` 已删；`dataset_comparison/` 已删 4 份 `source_*`，保留 `source_yields.csv` 与六份标定表。
-
-**(e) `results/diffusion/`（36.9 MB，68 文件）**：`dataset_comparison/` 现仅余 `paired_reference_accuracy.csv` 与 `position_scores.csv`；`highD`、`rounD` README 已改链接。
-
-### 4.14 `tools/`（232 KB，21 文件）
-5 个 Colab 协同文件与 4 个测试文件；`exp1`–`exp10` 已移除；[README](../tools/README.md) 已登记 Colab 工具。
-
-### 4.15 根目录与 `.git/`
-`.git/` 814.2 MB，历史未重写。[.gitignore](../.gitignore) 已增阶段 13 逐例 JSON 与 `manuscript/my_ieee_paper/` 规则。`.vscode/settings.json` 保留。
+| **R1** | 正式白名单九表及其只读复算输入，含 `highD_support306/training/weights.pth` | [ads/README.md](../ads/README.md) 9 条 `--verify` 命令 |
+| **R2** | `results/ads/*/*/closed_loop/{discovery,supply}/` 下 `progress.pkl` 与 `traces/*.pkl.gz` | `receipt.json` SHA-256 锁定（`closed_loop_discovery_report.py`、`discovery_alignment.py`、`search_lineage.py`、`search_allocation.py`） |
+| **R3** | 策略排序对照权重：highD `official/conservative/early/recent`、`braking/student/B/candidate.pth`；exiD `base.pth`、`Natural-Keep-Only`、`Pure-Weight Tail-Repaired`、`imitation/Full`；inD `candidate.pth`、`weights_{400,800}.pth`；rounD `natural_keep`、`tail_repaired` | `hierarchical_world_model/comparison/deepening_pillars.py` L683–730 |
+| **R4** | 运行时冻结权重与观测：`ads/*/artifacts/*.pth`（`108.5 MiB`）、四域 M1 Flow/Diffusion 权重、`results/normalizing_flow/{exiD,inD}/observations/`（`116.0 MiB`）、M2 权重、`highD/bridge/intervention_traces.npz` | `curved_flow.py`、`curved_consistency.py`、`curved_qualification.py`、`cross_domain_seal.py` |
+| **R5** | [external_resources/](../external_resources/)、[HighwayEnv/](../HighwayEnv/)、[lean4/](../lean4/) | `tools/upstream_source.py` 树哈希、3 个有效符号链接与形式化核验源码 |
+| **R6** | [frozen_exclusions/](../results/ads/dataset_comparison/closed_loop/frozen_exclusions/)（`83.35 MiB`，5 文件）及其 `manifest.json` 登记的 **8,221 个来源文件**（`exiD` 3,077 / `highD` 2,940 / `inD` 1,124 / `rounD` 1,095） | `python -m ads.comparison.frozen_exclusions verify`（高占比锁定子树：`exiD/carl/repair` 2,254、`highD/diffusion_planner/closed_loop` 1,624、`highD/carl/closed_loop` 1,050、`rounD/flow_planner/closed_loop` 897、`inD/vector_planner/closed_loop` 838、`exiD/carl/closed_loop` 632、`risk_quota/*_conditional_knots` 256、`inD/base_admission` 99、`rounD/diagnostic_search` 81、`exiD/diagnostic_search` 79、`highD/safety/discovery` 57、`highD/diffusion_planner/repair` 59、`inD/diagnostic_search` 36、`inD/repair` 35、`highD/carl/repair` 23、`inD/base_adaptation` 22） |
+| **R7** | 活跃代码与测试直接读取的输入与权重：`inD/vector_planner/repair/20260926/*/weights_250.pth`、`inD/vector_planner/base_adaptation/{train_inputs,recovery_inputs}/`（`630.40 MiB`）、`rounD/flow_planner/repair/observed_routes/joint_sequence_refit/training_batches.npz` + `handback/native/replay/`、`highD/safety/retention/`（`196.37 MiB`）、`style_takeover/benchmark_b_4domain.csv` | `development.py`、`handback_training.py`、`joint_sequence_refit.py`、`handback_native.py`、`retention.py`、`test_style_takeover.py` |
 
 ---
 
-## 5. 回归复核记录与后续守门命令
+## 3. 第三轮清理总览
 
-### 5.1 第一轮清理后实测
+| 层级 | 处理范围 | 移除文件 | 文件长度合计 |
+| --- | --- | ---: | ---: |
+| Tier 0 | Python 缓存、过时汇总与计时记录 | 583 | 4.05 MiB |
+| Tier 1 | 已核对的归档分片及重复中间数据 | 2,245 | 558.10 MiB |
+| Tier 2 | 保留全部稿件、科研图、回放、文档与独立子仓库。在图件索引补登记两张已有正文图 | 0 | 0 |
+| Tier 3 | 保留源码、原始数据、权重、正式对照、关键负结果及复核依赖 | 0 | 0 |
 
-| 检查 | 结果 |
-| --- | --- |
-| `submission_audit --verify` | 通过，9/9 表、420 行 |
-| `ads/README.md` 其余 8 条只读复算 | 全部通过（8/8） |
-| `frozen_exclusions verify` | 通过：4 域 8,221 个来源，自然与配额池各 7,500 行均 0 缺失 |
-| `tools.upstream_source` / `tools.external_workspace` | 通过：Flow-Planner `366df76`、CaRL `2677d14`、nuPlan devkit `e924167`，3 个符号链接有效 |
-| `pytest -q -p no:cacheprovider` | **1,234 passed**（219.85 s，0 失败；清理前基线 1,143，增量来自阶段 13 新测试，减量来自移除 `exp1`–`exp10` 断言） |
-| 全仓相对 Markdown 链接 | 无新增断链（既有 2 处见 §2.3） |
-| 已删 33 表引用 | 全仓 `.py` 零引用，非受保护 `.md` 零残留 |
-| `lean4/check.sh` | 本机无 `lean`/`lake`，未运行 |
+合计按原始字节计算。空目录及根仓库 Git 对象重打包另计。
 
-### 5.2 后续每次清理必跑
+## 4. Tier 0｜已清理的缓存、过时文件与空目录
+
+### 4.1 Python 字节码缓存（577 文件 / 4.04 MiB）
+
+| 顶级目录 | `.pyc` 文件数 | 体积 | 清理方式 |
+| --- | ---: | ---: | --- |
+| `ads/` | 232 | 1,734.2 KiB | 删除 `**/__pycache__/`（可再生，`.gitignore` 已屏蔽） |
+| `external_resources/` | 111 | 546.7 KiB | 同上 |
+| `hierarchical_world_model/` | 92 | 994.3 KiB | 同上（注意后续跑测试时设 `NUMBA_CACHE_DIR=/tmp/numba_cache` 防 `.nbc`/`.nbi` 再生） |
+| `normalizing_flow/` | 62 | 289.7 KiB | 同上 |
+| `HighwayEnv/` | 32 | 289.5 KiB | 同上 |
+| `process_dataset/` | 23 | 144.9 KiB | 同上 |
+| `diffusion/` | 13 | 94.7 KiB | 同上 |
+| `tools/` | 12 | 44.3 KiB | 同上 |
+
+### 4.2 已删除的过渡表与计时记录（6 文件 / 4.2 KiB）
+
+| 文件路径 | 体积 | 处置 | 核对依据 |
+| --- | ---: | --- | --- |
+| `results/ads/dataset_comparison/generated_panel_failure_enrichment.csv` | 0.9 KiB | 已删除 | 早期面板不能替代独立核心层。正式配对取[投稿统计](../results/ads/dataset_comparison/closed_loop/paired_score_statistics.csv)，旧表无读取依赖 |
+| `results/hierarchical_world_model/dataset_comparison/handover_deepening/convergence/style_seam_comparison.csv` | 2.5 KiB | 已删除 | 历史风格对照的派生输出。保留[联合验证](../results/hierarchical_world_model/dataset_comparison/handover_deepening/integrated/)和仍由程序读取的基线表 |
+| `results/hierarchical_world_model/dataset_comparison/handover_deepening/conformal_audit/highD/timing_chunk_0000.csv` | 0.2 KiB | 已删除 | 按批次生成的计时记录，不参与结果汇总 |
+| `results/hierarchical_world_model/dataset_comparison/handover_deepening/conformal_audit/exiD/timing_chunk_0000.csv` | 0.2 KiB | 已删除 | 同上 |
+| `results/hierarchical_world_model/dataset_comparison/handover_deepening/conformal_audit/rounD/timing_chunk_0000.csv` | 0.2 KiB | 已删除 | 同上 |
+| `results/hierarchical_world_model/dataset_comparison/handover_deepening/conformal_audit/inD/timing_chunk_0000.csv` | 0.2 KiB | 已删除 | 同上 |
+
+### 4.3 空目录与 Git 无损重打包
+
+移除 96 个清空的 `__pycache__/` 和无源文件引用的空目录 `manuscript/my_ieee_paper/myfigures/`。根仓库执行 `git repack -d` 后，松散对象从 1,634 个降至 1,261 个。全部 28,480 个对象 ID 及引用前后一致，`git fsck --full --no-dangling` 通过。未清理不可达对象或改写历史。
+
+---
+
+## 5. Tier 1｜逐项核验与处理结果
+
+归档位置与匹配池复算命令见[补充实验分片的恢复与复核](../results/README.md#补充实验分片的恢复与复核)。每个匹配池的 207 个文件均已归档，保留本地协议、两套准入名单、计费表及封存回执。复算匹配池需恢复原始批次，程序继续逐批验证其 SHA-256。
+
+| 项目 | 核查范围 | 移除文件 | 去留依据 |
+| --- | --- | ---: | --- |
+| T1-1 | [highD 支持内 306 例验证池](../results/ads/dataset_comparison/closed_loop/matched_scale_repair_verification/highD_support306/pool/) | 200 | 长尾、自然各 100 个输入批次。归档回读和 SHA-256 核对通过。保留训练权重、选材记录和评价分片 |
+| T1-2 | [rounD 匹配保持对照](../results/ads/dataset_comparison/closed_loop/matched_scale_repair_verification/rounD_keep_verify/pool/) | 200 | 同上。两池本地合计减少 501.15 MiB |
+| T1-3 | `results/ads/highD/safety/scenarios/` | 0 | 3,072 个 NPZ 逐个匹配[封存摘要](../results/ads/highD/safety/streams.csv)。[开发门控](../ads/comparison/natural_repair_dev_gate.py)和[机制对照](../ads/comparison/highD/traffic_modes.py)按实例读取，测试期间也读取了这些场景。另有标定、结点对照各 256 个文件在本轮开始前已缺失 |
+| T1-4 | [四域受控反事实](../results/hierarchical_world_model/dataset_comparison/handover_deepening/conformal_audit/) | 1,024 | 逐个核对归档中的分片和四份冻结协议。从云端恢复后复算的 8 张 CSV 与本地逐字节一致。保留协议和全部表 |
+| T1-5 | [五套 ADS 动作库](../results/ads/dataset_comparison/closed_loop/avoidability_library_audit/) | 803 | 按相对路径、长度和 Drive MD5 核对 813 个文件。原始动作 JSON 已归档，保留其余 10 份文件。按名单核对 803 条结局与五组统计，既有脚本版本差异见第 1 节 |
+| T1-6 | `results/normalizing_flow/rounD/baselines/single_stage_flow/` | 0 | [分布与固定初态对照](../normalizing_flow/rounD/compare_flows.py)直接校验两套权重和资产清单。等参数对照的研究问题不同，四份文件均保留 |
+| T1-7 | [highD 历史交互验证](../results/hierarchical_world_model/highD/evidence/) | 3 | 删除 `candidate_events.csv`、`natural_population_factual_cdf.csv`、`current_road_maneuver_events.csv`。已核实 43,078 个候选的 108 行分组统计与 282 条入选记录，复核两组各 9,841 个场景的误差分布、逐录像换道率与形态分布样本数。保留 167 份文件，包括冻结输入、文档直链和原始动作分布 |
+| T1-8 | `results/evt/*/source_ranking/` | 12 | 从 exiD 扩展到其余三域。四域 `selected.csv` 均保留对应候选字段及全部执行窗口，[跨域合表](../results/evt/dataset_comparison/source_yields.csv)覆盖 51 条汇总，最大数值差小于 10⁻¹⁴。删除各域 `candidates.csv`、`yields.csv` 和 exiD、rounD 的 `history.csv.gz`、`pressure_windows.csv.gz`。保留逐例结局、对照、分层、拒绝记录和协议 |
+| T1-9 | `results/evt/{exiD,inD}/execution/` | 0 | 126 个文件全部被测试读取，并与[槽位提取](../process_dataset/exid_ind/curved_slots.py)的冻结摘要逐一匹配。[重拟合](../process_dataset/comparison/refit_evt.py)也直接读取。两域全量标定、留出校准与四域汇总均在临时目录复算通过 |
+| T1-10 | `results/hierarchical_world_model/exiD/qualification/repair_keep_qualification/` | 3 | [历史排重](../ads/common/cross_domain_materials.py)读取 `natural.json` 和 `natural_instances.json`，896 对身份与历史排除集逐一相符。保留二者，移除旧准入尝试表、分布表和参考轨迹。原准入面板已无法直接重放。[现行 CaRL 保持样本](../ads/carl/exiD/highway_materials.py)与开发面板不受影响 |
+
+> **注（明确不列入 Tier 1 的大目录）：** `results/ads/dataset_comparison/risk_quota/{base,natural_base}/`（`44.49 MiB` / 7,500 文件）被 `quota_report.py` 与 `quota_spectrum.py` 读取，暂保留；`results/ads/highD/diffusion_planner/repair/braking/`（`57.39 MiB`）含 R3 权重 `candidate.pth` 与 32 个 R6 排重文件，保留；`results/ads/highD/training_inputs/`（`66.89 MiB`）含 11 个 R6 排重文件并被 3 个脚本引用，保留。
+
+---
+
+## 6. Tier 2｜稿件、图件与文档逐文件清单（严守 `INVARIANTS.md §20`，须用户授权）
+
+### 6.1 `manuscript/` 全部文件与目录（156.47 MiB，385 文件）
+
+#### （a）活跃与必备源件（建议**全部保留**，共 24.69 MiB）
+
+| 路径 | 体积 | 角色 |
+| --- | ---: | --- |
+| `manuscript/中文初稿+v10.docx` | 6.19 MiB | **当前活跃定稿**（内嵌 `image1..4.png` 为独有机制图，`image12` 对应下方参考图） |
+| `manuscript/中文初稿+v9.docx` | 4.92 MiB | `INVARIANTS.md` §17 基线参照稿 |
+| `manuscript/中文初稿+v9+补充材料.docx` | 8.23 MiB | 配套补充材料（引用 20 张仅补充材料 PNG） |
+| `manuscript/论文修订意见.pdf` | 4.62 MiB | 作者修订意见原件 |
+| `manuscript/插图/PPT插图.pptx` | 0.32 MiB | 原始可编辑机制图源文件（已恢复至 `HEAD`） |
+| `manuscript/插图/参考图片/exid_handback_birdseye.png` | 0.33 MiB | **高危防误删！** 经 SHA-256 核实为 `v10.docx` `图 12`（`word/media/image12.png`）原图 |
+| `manuscript/my_ieee_paper/` 核心源码（`main.tex`、`refs.bib`、`IEEEtran.*`、`sections/`、`authors/`、`IEEE-Transactions-LaTeX2e-templates-and-instructions/`） | 3.31 MiB | 英文 LaTeX 投稿工程源码 |
+
+#### （b）历史完整草稿与记录（10 文件，26.10 MiB，全部可选归档至外部或删除）
+
+| 文件路径 | 体积 | 说明 |
+| --- | ---: | --- |
+| `manuscript/中文初稿+v1.docx` | 3.01 MiB | 早期全稿，已被 `v10` 替代 |
+| `manuscript/中文初稿+v2.docx` | 2.04 MiB | 同上 |
+| `manuscript/中文初稿+v3.docx` | 1.43 MiB | 同上 |
+| `manuscript/中文初稿+v4.docx` | 2.00 MiB | 同上（注意 git 跟踪的 `中文初稿_v4.docx` 已删，此处为 `+v4`） |
+| `manuscript/中文初稿+v5.docx` | 3.41 MiB | 同上 |
+| `manuscript/中文初稿+v6.docx` | 5.96 MiB | 同上 |
+| `manuscript/中文初稿+v7.docx` | 3.92 MiB | 同上 |
+| `manuscript/中文初稿+v8.docx` | 2.50 MiB | 同上 |
+| `manuscript/中文初稿+v8_补充材料.docx` | 1.81 MiB | 旧版补充材料，已被 `v9+补充材料.docx` 替代 |
+| `manuscript/研究记录.docx` | 0.04 MiB | 早期 Word 笔记 |
+
+#### （c）`manuscript/分章节初稿/` 全部 23 文件（33.78 MiB，可选归档/删除）
+
+| 文件名 | 体积 | 类别 |
+| --- | ---: | --- |
+| `文献调研+20260626.pdf` | 26.30 MiB | 早期文献调研大 PDF（占本目录 78% 体积） |
+| `文献调研+20260830.pdf` | 0.37 MiB | 文献调研更新版 |
+| `insights+20260911.pdf` | 0.80 MiB | 阶段研究笔记 PDF |
+| `研究方案整理+20260626.pdf` / `研究方案整理+20260926.pdf` | 0.04 / 0.36 MiB | 早期方案 PDF |
+| `研究方法框架+20260826.docx` | 0.06 MiB | 早期框架草稿 |
+| `绘图参考.docx` | 1.96 MiB | 早期绘图风格参考 |
+| `中文初稿+v3_引言重构_IEEE双栏修订.docx` / `中文初稿+v3_第2_3部分修订.docx` | 1.42 / 1.42 MiB | `v3` 局部修订副本 |
+| `exprimental+v1.docx` ~ `exprimental+v5.docx`（5 文件） | 0.05/0.05/0.04/0.05/0.03 MiB | 早期实验草稿 |
+| `introducion+v1.docx` ~ `introducion+v3.docx`（3 文件） | 0.16/0.04/0.04 MiB | 早期引言草稿 |
+| `Method_Chain_2_Figure_Plan.docx` | 0.20 MiB | 旧绘图规划 |
+| `Section_II_问题定义与全文符号表.docx` | 0.04 MiB | 早期符号草稿 |
+| `交通仿真因果反应增强修改计划.docx` | 0.26 MiB | 阶段改造计划 |
+| `方法论A_长尾交互事件挖掘_公式精简排版版.docx` | 0.03 MiB | 早期方法 A 草稿 |
+| `方法论B_事实保持的交互式交通测试环境_精简修订版.docx` | 0.04 MiB | 早期方法 B 草稿 |
+| `方法论_C_策略反馈驱动的多失效域搜索与闭环修复.docx` | 0.04 MiB | 早期方法 C 草稿 |
+
+#### （d）外部参考 PDF 与 LaTeX 构建产物（59.46 MiB）
+
+| 路径 | 体积 | 文件数 | 说明与建议 |
+| --- | ---: | ---: | --- |
+| `manuscript/10.1109_tits.2025.3649971.pdf` | 14.52 MiB | 1 | 外部 IEEE T-ITS 范文 PDF；如不再需本地留档可删 |
+| `manuscript/my_ieee_paper/build/` | 13.43 MiB | 10 | 可再生 LaTeX 编译产物（`.pdf`/`.aux`/`.log` 等），可安全清空 |
+| `manuscript/my_ieee_paper/.git/` | 31.51 MiB | 292 | 独立子仓库 Git 历史（已被根 `.gitignore` 屏蔽）；若需保留英文稿版本历史勿删 |
+
+#### （e）`manuscript/插图/参考图片/` 其余 18 张参考 PNG（9.20 MiB，不含 `exid_handback_birdseye.png`）
+
+- 大体积素材（5 张，8.10 MiB）：`随机噪声图.png`（`3.75 MiB`）、`cutin场景参考图.png`（`1.26 MiB`）、`灰色背景车.png`（`1.08 MiB`）、`cutin车辆.png`（`1.01 MiB`）、`ADS ego车辆.png`（`1.00 MiB`）——若无再绘制机制图需求可移至外部或删除。
+- 小体积早期参考图（13 张，1.10 MiB）：`PCA分析重建场景与原始场景的一致性.png`（`68.2 KiB`）、`t-SNE分析重建场景与原始场景的一致性.png`（`39.0 KiB`）、`全文框架参考图1.png`（`170.4 KiB`）、`分析生成场景和原始场景的得分概率分布.png`（`34.6 KiB`）、`变道开始的时候原始速度和生成速度的状态分布.png`（`113.3 KiB`）、`变道结束的时候原始速度和生成速度的分布.png`（`106.2 KiB`）、`场景重建的指标分析.png`（`112.4 KiB`）、`扩散模型架构图.png`（`18.7 KiB`）、`框架图参考.png`（`132.4 KiB`）、`框架图参考2.png`（`101.6 KiB`）、`测试场景参考.png`（`32.1 KiB`）、`重建和原始场景的比较.png`（`185.8 KiB`）、`重建场景的速度和位置均方差.png`（`26.4 KiB`）。
+
+---
+
+### 6.2 `figures/` 全量 104 文件分类台账（80.24 MiB）
+
+#### A 类：`v10` 正文现用原图（9 文件 / 3.60 MiB，**绝对保留**）
+
+| `v10.docx` 槽位 | 仓库原图路径 | 体积 | 备注 |
+| --- | --- | ---: | --- |
+| `word/media/image5.png`（图 5） | `figures/evt/highD/highd_tail_interactions.png` | 240.2 KiB | 已登记 `figures/README.md` |
+| `word/media/image6.png`（图 6） | `figures/normalizing_flow/rounD/round_conditional_futures.png` | 573.1 KiB | 同上 |
+| `word/media/image7.png`（图 7） | `figures/hierarchical_world_model/handover_deepening/controlled_counterfactual_audit.png` | 153.4 KiB | 已登记 [图件索引](../figures/README.md#中文初稿-v10-新增引用) |
+| `word/media/image8.png`（图 8） | `figures/hierarchical_world_model/handover_deepening/round_cascade_response.png` | 713.5 KiB | 已登记 |
+| `word/media/image9.png`（图 9） | `figures/hierarchical_world_model/handover_deepening/highd_planner_ordering.png` | 266.5 KiB | 已登记 |
+| `word/media/image10.png`（图 10） | `figures/ads/dataset_comparison/closed_loop/search_repeats.png` | 317.7 KiB | 已登记 |
+| `word/media/image11.png`（图 11） | `figures/ads/inD/ind_search_diversity.png` | 830.1 KiB | 已登记 |
+| `word/media/image13.png`（图 13） | `figures/ads/dataset_comparison/closed_loop/topology_paired_replays.png` | 442.3 KiB | 已登记 |
+| `word/media/image14.png`（图 14） | `figures/ads/dataset_comparison/closed_loop/four_domain_repair_summary.png` | 146.8 KiB | 已登记 [图件索引](../figures/README.md#中文初稿-v10-新增引用) |
+
+> 注：`v10.docx` 的 `image1..4.png` 为仅内嵌于 DOCX 的独有机制图（无仓库散图副本）；`image12.png` 对应 `manuscript/插图/参考图片/exid_handback_birdseye.png`。
+
+#### B 类：`v9+补充材料.docx` 在用图（20 文件 / 8.65 MiB，建议保留）
+
+`figures/normalizing_flow/highD/{highd_conditional_futures,highd_joint_motion,highd_neighborhood}.png` · `figures/ads/exiD/exid_search_diversity.png` · `figures/ads/highD/{highd_repair_mechanisms,highd_screening_quota,highd_search_allocation,highd_search_diversity,highd_search_lineage}.png` · `figures/ads/dataset_comparison/risk_quota/avoidable_failure_yield.png` · `figures/ads/dataset_comparison/closed_loop/{natural_repair_strata_12cell,repair_overlap,search_diversity}.png` · `figures/hierarchical_world_model/style_takeover/highd_style_response.png` · `figures/hierarchical_world_model/conformal_handover/{highd_factual_preservation,highd_selective_response}.png` · `figures/hierarchical_world_model/handover_deepening/{external_npc_comparison,highd_stimulus_response}.png` · `figures/evt/highD/highd_risk_tail.png` · `figures/evt/dataset_comparison/refit.png`
+
+#### C 类：仅 `v9` 主稿曾用、`v10` 未选用图（5 文件 / 1.34 MiB，可选归档/删除）
+
+| 文件路径 | 体积 | 说明 |
+| --- | ---: | --- |
+| `figures/ads/highD/highd_guidance_replay.png` | 348.7 KiB | `v10` 已改用 `exid_handback_birdseye.png` 展示交还案例 |
+| `figures/ads/highD/highd_search_avoidability.png` | 504.1 KiB | `v10` 未嵌入 |
+| `figures/ads/dataset_comparison/risk_quota/quota_yield.png` | 143.5 KiB | `v10` 未嵌入（数据保留在表 II） |
+| `figures/ads/dataset_comparison/closed_loop/natural_repair_acceptance_core.png` | 171.0 KiB | `v10` 已改用 `four_domain_repair_summary.png` |
+| `figures/hierarchical_world_model/handover_deepening/pillar3_stimulus_monotonicity.png` | 207.5 KiB | `v10` 已改用 `controlled_counterfactual_audit.png` |
+
+#### D 类：阶段 10 固定 32 例旧口径静态图（4 文件 / 0.72 MiB，隔离或可选删除）
+
+`figures/ads/dataset_comparison/closed_loop/` 下的 `acceptance_orthogonal_safety.png`（`226.8 KiB`）、`acceptance_risk_causal_matrix.png`（`184.7 KiB`）、`cross_world_robustness.png`（`167.0 KiB`）、`discovery_and_supply_curation.png`（`162.4 KiB`）。已于 `figures/README.md` 标明隔离；若确认不再回看阶段 10 旧图，可删除并同步 README。
+
+#### E 类：已登记 `figures/README.md` 的单域/诊断备用 PNG（55 文件 / 15.73 MiB，默认保留）
+
+- `figures/diffusion/`（16 文件）：`dataset_comparison/{paired_reference_accuracy,position_scores}.png`、`highD/{evaluation_diagnostics,training_curves}.png`、`{exiD,inD,rounD}/{evaluation_diagnostics,reference_reconstruction,sampling_diagnostics,training_curves}.png`
+- `figures/evt/`（14 文件）：`highD/{evt_reliability,gpd_diagnostics,heldout_tail_diagnostics,joint_prior_reliability}.png`、`exiD/{evt_reliability,exid_risk_tail,exid_tail_interactions}.png`、`inD/{evt_reliability,ind_risk_tail,ind_tail_interactions}.png`、`rounD/{evt_reliability,round_risk_tail,round_tail_interactions,source_risk_and_evt}.png`
+- `figures/normalizing_flow/`（10 文件）：`highD/method_comparison.png`、`exiD/{exid_conditional_futures,exid_joint_motion,exid_neighborhood}.png`、`inD/{ind_conditional_futures,ind_joint_motion,ind_neighborhood}.png`、`rounD/{round_joint_motion,round_neighborhood,source_distribution}.png`
+- `figures/ads/`（10 文件）：`dataset_comparison/risk_quota/risk_exposure.png`、`dataset_comparison/closed_loop/{natural_repair_cross_world,repair_holdout}.png`、`highD/{highd_guidance_coverage,highd_handover_paths,highd_paired_replays,highd_search_efficiency}.png`、`exiD/exid_screening_quota.png`、`inD/ind_screening_quota.png`、`rounD/round_screening_quota.png`
+- `figures/hierarchical_world_model/`（5 文件）：`style_takeover/{benchmark_b_seams_4domain,observability_contraction_4domain}.png`、`conformal_handover/horizon_sensitivity_4domain.png`、`handover_deepening/{coverage_and_cascade,pillar1_realism_matrix}.png`
+
+#### F 类：GIF 动画（10 文件 / 50.10 MiB，全部已被 `.gitignore` 屏蔽）
+
+| 组别 | 文件清单 | 体积 | 建议 |
+| --- | --- | ---: | --- |
+| 论文帧源 GIF（5 部） | `figures/ads/highD/{highD_CaRL,highD_Diffusion_Planner}.gif`、`exiD/exiD_CaRL.gif`、`rounD/rounD_Flow-Planner.gif`、`inD/inD_VectorPlanner.gif` | 23.01 MiB | **保留**（重绘事件帧底材） |
+| 历史修复演示 GIF（5 部） | `exiD/tail_eliminated.gif`（`6.37 MiB`）、`inD/tail_eliminated_collision.gif`（`6.52 MiB`）、`rounD/tail_low_speed_rear_repaired.gif`（`6.21 MiB`）、`highD/tail_generated_carl_guided_tail_repaired_05604b4c8913.gif`（`4.12 MiB`）、`highD/tail_generated_rear_closing_repaired.gif`（`3.88 MiB`） | **27.09 MiB** | **高性价比可选删除项**（体积占 `figures/` 三分之一强） |
+
+---
+
+### 6.3 `doc/` 全部 8 个文件（272 KiB）
+
+| 文件 | 体积 | 保护等级 | 建议 |
+| --- | ---: | --- | --- |
+| `doc/INVARIANTS.md` | 40.3 KiB | 需明确指令 | **保留**（含 §20 新规则） |
+| `doc/RESEARCH.md` | 52.7 KiB | 需明确指令 | **保留** |
+| `doc/EXPERIMENTS.md` | 27.3 KiB | 需明确指令 | **保留** |
+| `doc/CLEAN.md` | 4.7 KiB | 需明确指令 | **保留** |
+| `doc/CLEANUP_PLAN.md` | 本文件 | 维护文档 | **保留** |
+| `doc/colab_workflow.md` | 31.9 KiB | 普通文档 | **保留**（远程 Colab 运维指南） |
+| `doc/conference_paper_plan.md` | 21.3 KiB | 普通文档 | **保留**（顶会独立专篇与 MR-HIL 方案） |
+| `doc/current_exp.md` | 44.0 KiB | 普通文档 | 阶段 13 补测 15/15 已完结；可保留作返修备选方案，不再作为日常待办 |
+
+---
+
+## 7. Tier 3｜代码目录与 `results/` 权威数据保护核对（防误删）
+
+### 7.1 项目 Python 入口核对（不计 external_resources/ 中的 660 份上游文件，共 746 个 .py）
+
+全仓非测试、非 `HighwayEnv/` 的 Python 文件中，共有 **15 个**没有被其他 `.py` 文件 `import`，逐一核查均在对应 `README.md` 登记为**独立命令行/绘图/重建入口**，全部保留：
+
+- 独立训练/标定/构建（3）：`ads/carl/exiD/base_training.py`、`hierarchical_world_model/highD/calibrate_drivers.py`、`process_dataset/highD/run_risk_construction.py`
+- 绘图入口（12）：`ads/comparison/{highd_dynamics,highd_evidence_figures,paired_replay_figures,plot_curved_futures,plot_repair_overlap,plot_risk_exposure}.py`、`ads/comparison/highD/{plot_guidance_coverage,plot_guidance_replay,plot_search_allocation,plot_search_avoidability}.py`、`diffusion/comparison/plot_evidence.py`、`process_dataset/comparison/plot_curved_interactions.py`
+
+### 7.2 `results/ads/dataset_comparison/closed_loop/` 全部 40 个顶层文件角色速查
+
+| 角色类别 | 数量 | 文件清单（全部保留） |
+| --- | ---: | --- |
+| **投稿白名单核心表（§18）** | 12 | `paired_score_statistics.csv`、`cross_world_score_statistics.csv`、`efficiency_summary.csv`、`risk_enrichment_across_worlds.csv`、`handback_intersection_summary.csv`、`observed_support_sensitivity.csv`、`round_b1_risk_decomposition.csv`、`round_b1_social_sensitivity.csv`、`strata_12cell_table.csv`、`discovery_alignment_run0_summary.csv`、`discovery_exid_round_3round_summary.csv`、`natural_repair_capacity.csv` |
+| **主流程核验与配套表** | 22 | `acceptance_isolation.csv`、`discovery_development_{gate.json,isolation.csv,summary.csv,totals.csv}`、`guidance_coverage.csv`、`handback_pilot_{outcomes.csv,summary.csv}`、`natural_repair_acceptance_{outcomes.csv,paired_effects.csv,risk_causal_strata.csv}`、`natural_repair_cross_world_{outcomes.csv,paired_effects.csv}`、`natural_repair_dev_{gate.csv,isolation.csv}`、`repair_overlap.csv`、`search_avoidability.csv`、`search_diversity.csv`、`search_diversity_sites.csv`、`supply_capacity.csv`、`supply_isolation.csv`、`training_summary.csv` |
+| **阶段 10 锁定旧口径表（`--verify` 读取，禁混作主表）** | 5 | `acceptance_{outcomes,paired_effects,risk_causal_strata}.csv`、`cross_world_{outcomes,paired_effects}.csv` |
+| **历史台账参照（仅溯源）** | 1 | `handback_pilot_ablation.csv` |
+
+### 7.3 四大保留重资产目录说明
+
+- `natural_dataset/`（**16.40 GiB**，1,027 文件）：四域原始轨迹与地图，不可删。
+- `results/hierarchical_world_model/{exiD/slots,inD/slots,rounD/execution}/`（**3.92 GiB**，303 文件）：供 `colab_bundle.py`、测试及返修新场景复验使用（Drive 另有副本，默认保留本地）。
+- `results/ads/*/*/closed_loop/{discovery,supply}/`（受 R2 SHA-256 锁定）：包含 4 域首轮/三轮搜索与供给流。
+- `results/ads/inD/vector_planner/base_adaptation/`（`636.62 MiB`）、`results/ads/highD/safety/retention/`（`196.37 MiB`）、`results/ads/rounD/flow_planner/{repair/observed_routes,handback,weights}/`（`318.33 MiB`）：受 R6/R7 锁定。
+
+---
+
+## 8. 清理复核与 Git 提交建议
+
+### 8.1 第三轮复核范围
+
+清理前后各执行一次第 8.2 节的命令。投稿九表共 420 行全部通过，12 个非测试进程的标准输出逐字节一致。四域排除集的来源计数和 SHA-256 均未变化，8,221 份冻结来源全部保留。P0-2、P0-7、P1-1 从云端恢复到临时目录后，复算的 12 张表均与封存表逐字节一致。
+
+两次测试均为 **1,234 项通过**。清理后警告从 578 条增至 582 条，新增 4 条来自重新解析上游 Diffusion Planner 文档字符串时的转义警告。1,406 份 Python 文件均能解析。58 份 Markdown 的本地相对路径没有断链，3 个符号链接都能解析。
+
+### 8.2 每次清理后必跑的 12 条只读守门命令
 
 ```bash
-PY="conda run -n tread env PYTHONUTF8=1 PYTHONDONTWRITEBYTECODE=1 python"
+PY="conda run -n tread env PYTHONUTF8=1 PYTHONDONTWRITEBYTECODE=1 NUMBA_CACHE_DIR=/tmp/numba_cache python"
 $PY -m ads.comparison.submission_audit --verify
 $PY -m ads.comparison.quota_cache
 $PY -m ads.comparison.quota_spectrum report
@@ -247,28 +318,10 @@ $PY -m tools.upstream_source && $PY -m tools.external_workspace
 $PY -m pytest -q -p no:cacheprovider
 ```
 
-删除 `results/ads/` 下任何历史明细前，先保存 `frozen_exclusions verify` 的四域计数与 `sha256`，删除后核对严格相等。
+> 删除 `results/ads/` 下任何历史明细前，须先记录 `frozen_exclusions verify` 的四域 `source_count` 与 `sha256`，删后核对完全相等。
 
----
+### 8.3 清理前既有修改的分组建议（本次未执行提交）
 
-## 6. Git 状态与提交建议
-
-当前 `git status -s` 共 98 项：22 项修改、33 项删除、43 项未跟踪（展开为 209 个文件，其中 `results/` 下对 Git 可见的仅 17.06 MB）。1,833 个逐例 JSON 与 `manuscript/my_ieee_paper/` 已被屏蔽。
-
-建议分两次提交（本次未执行任何提交）：
-
-1. **阶段 13 实验与稿件**：16 份审计与重训脚本及测试、5 份 `tools/colab_*` 文件、阶段 13 汇总表与回执、`doc/` 四份更新、`manuscript/中文初稿+v9.docx`。
-2. **第一轮清理**：33 份已删表、`.gitignore`、13 份 README 改动、本文件。
-
----
-
-## 7. 保留范围
-
-| 编号 | 内容 | 首轮估算体量 | 保留依据 |
-| --- | --- | ---: | --- |
-| Opt-1 | 阶段 13 重型分片：`search_controlled_ablation` 的 `traces/` 与 `progress.pkl`（975 MB）、两个 `pool/`（515.6 MB）、`search_to_handback_conversion/shards/`（161.1 MB），共约 1.65 GB / 25,229 文件 | 1.65 GB | 用户明确保留全部原始分片。保留本地权重、逐例评价、回执和汇总表。首轮登记的备份位置为 `gdrive:FITWMAMS/checkpoints/`。 |
-| Opt-2 | `manuscript/` 旧稿与分章节稿、参考 PDF、`my_ieee_paper/build/`、5 部历史 GIF、4 张固定 32 例 PNG | 约 211 MB | 用户明确保留全部稿件。投稿工程、可编辑源图和图件一并保留。 |
-| Opt-3 | 单域早研评价与搜索目录（§3.3），需先锁定 `frozen_exclusions` | 约 384 MB | 建议保留 |
-| Opt-4 | `hierarchical_world_model` 的 `slots/` 与 `execution/` | 3.95 GB | 建议本地保留，供审稿返修与新场景补测 |
-
-重复复核可将 `NUMBA_CACHE_DIR` 指向仓库外的临时目录，避免在源码目录中生成缓存。
+1. **规范与研究台账（5 项）**　`doc/{INVARIANTS,RESEARCH,EXPERIMENTS,CLEANUP_PLAN,current_exp}.md`
+2. **定稿 `v10` 与新增正图（4 项）**　`manuscript/中文初稿+v10.docx`、`manuscript/论文修订意见.pdf`、`figures/ads/dataset_comparison/closed_loop/four_domain_repair_summary.png`、`figures/hierarchical_world_model/handover_deepening/controlled_counterfactual_audit.png`
+3. **插图目录整理与旧稿删除（32 项）**　`manuscript/中文初稿_v4.docx` 删除、`manuscript/插图/` 24 项删除与 `参考图片/` 7 项新增迁入

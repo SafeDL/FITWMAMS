@@ -2,7 +2,7 @@
 
 [数值源表](source_data/) · [历史图注](captions.json) · [绘图输入与源码摘要](input_hashes.json) · [行为与时序](../interaction/behavior_validation/README.md)
 
-这里保留 26 幅历史图的图注和相关数值源表，原导出图片已不在本目录。论文表格从源表取数并在论文中编辑。现用跨域图及绘图入口见[科研图索引](../../../../../figures/README.md)。
+这里保留 26 幅历史图的图注和相关数值源表，原导出图片已不在本目录。事实误差的累积分布可从[逐次运行表](../reference/natural_population_reused_runs.csv)按 `arm`、`row` 对 `ADE_m` 求均值，剔除缺失后各有 9,841 个场景。长期换道保留[逐录像统计](source_data/road_recording_equal_metrics.csv)、[换道率分解](source_data/road_lane_change_rate_decomposition.csv)和[形态分布](source_data/current_maneuver_shape_densities.csv)，已移除旧绘图用的逐机动中间表。行为验证的[候选统计](../interaction/behavior_validation/coverage.csv)和[入选名单](../interaction/behavior_validation/cohort.csv)分别用于核对抽样分母与 282 个入选事件。现用跨域图及绘图入口见[科研图索引](../../../../../figures/README.md)。
 
 ## 数值结论与局限
 

@@ -58,7 +58,9 @@ python -m ads.comparison.submission_audit --verify
 
 固定 32 例的 25 套历史候选权重已清理。只读复算通过训练协议、回执、[训练汇总](../results/ads/dataset_comparison/closed_loop/training_summary.csv)与封存分片核对策略身份。重新执行这些历史候选须恢复对应权重。当前主方案、基准、保持对照和 DP-B 的权重核验继续读取原文件。
 
-**场景重跑与隔离**　highD 的 3,584 个开发和机制场景存放在本地 `results/ads/highD/safety/scenarios/`，按 [streams.csv](../results/ads/highD/safety/streams.csv) 的 `file_sha256` 核对。独立验收另需[长尾](../results/ads/dataset_comparison/risk_quota/quota_admission.csv)和[自然](../results/ads/dataset_comparison/risk_quota/natural_admission.csv)清单登记的 660 个输入批次，其中核心层占 440 个。当前工作区缺少这些输入，已有逐例结局可用于统计复算，尚不能直接在原场景上追加策略。
+**场景重跑与隔离**　highD 的 [streams.csv](../results/ads/highD/safety/streams.csv) 登记了 3,584 个场景。本地 `results/ads/highD/safety/scenarios/` 保留自然、长尾和机制场景各 1,024 个，均已逐个核对 `file_sha256`。标定和结点对照各 256 个场景仅保留清单。重跑开发门控和机制对照时，[开发门控](comparison/natural_repair_dev_gate.py)与[交通模式对照](comparison/highD/traffic_modes.py)按实例编号读取对应的 NPZ 文件。
+
+独立验收另需[长尾](../results/ads/dataset_comparison/risk_quota/quota_admission.csv)和[自然](../results/ads/dataset_comparison/risk_quota/natural_admission.csv)清单登记的 660 个输入批次，其中核心层占 440 个。当前工作区缺少这些输入，已有逐例结局可用于统计复算，尚不能直接在原场景上追加策略。阶段 13 的两个独立匹配池另按[补充实验归档说明](../results/README.md#补充实验分片的恢复与复核)恢复。
 
 开发发现的只读复算核对隔离回执并重算跨轮重叠。完整重查仍需[原始准入和预留身份清单](../results/ads/dataset_comparison/README.md#复核范围)。例如 inD 三轮[供材隔离](../results/ads/dataset_comparison/closed_loop/supply_isolation.csv)各登记 75,064 个配额排除身份，现有配对名单与跨区间记录只能核对其中 45,064 个。
 
